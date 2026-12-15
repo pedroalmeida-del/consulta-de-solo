@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const html=fs.readFileSync('index.html','utf8');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'laplace-point-'));
+const leafletTag=html.match(/<script src="(https:[^"]+leaflet\.min\.js)"[^>]*integrity="sha512-([^"]+)"[^>]*><\/script>/);
+assert(leafletTag,'Pinned Leaflet script missing');
+const leaflet=execFileSync('curl',['--fail','--silent','--show-error','--location','--max-time','35',leafletTag[1]],{maxBuffer:2*1024*1024});
+assert.equal(createHash('sha512').update(leaflet).digest('base64'),leafletTag[2],'Leaflet integrity');
+fs.writeFileSync(path.join(temp,'leaflet.min.js'),leaflet);
+const stub=String.raw`
+window.__testErrors=[];
+window.addEventListener("error",e=>{if(e.error)window.__testErrors.push(String(e.error.stack||e.error));});
+const oldError=console.error;console.error=(...args)=>{if(args[0]==="AML tools:")window.__testErrors.push(args.map(String).join(" "));oldError.apply(console,args);};
+const originalMap=L.map;L.map=function(...args){const result=originalMap.apply(this,args);window.__testMap=result;return result;};
+L.TileLayer.prototype.createTile=function(){const c=document.createElement("canvas");c.width=256;c.height=256;return c;};
+window.fetch=async (input,opts={})=>{
+ if(opts.signal?.aborted)throw new DOMException("Aborted","AbortError");
+ const url=new URL(typeof input==="string"?input:input.url,location.href);
+ const result={type:"FeatureCollection",features:[],links:[],layers:[],records:[],sources:[],candidates:[],rules:[],municipalities:{}};
+ const polygon=(x,y)=>({type:"Polygon",coordinates:[[[x-.0005,y-.0005],[x+.0005,y-.0005],[x+.0005,y+.0005],[x-.0005,y+.0005],[x-.0005,y-.0005]]]});
+ const bbox=url.searchParams.get("bbox")?.split(",").map(Number),x=bbox?(bbox[0]+bbox[2])/2:-8.9,y=bbox?(bbox[1]+bbox[3])/2:38.57;
+ if(url.pathname.endsWith("/collections/crus/items"))result.features=[{type:"Feature",geometry:polygon(x,y),properties:{municipio:"Palmela",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:x< -8.89?"Espaços habitacionais - tipo H1":"Espaços habitacionais - tipo H2",data_pub_origem:"2026-08-10",situacao_pdm:"Vigente"}}];
+ if(url.pathname.endsWith("/collections/srup_ren_areal/items")&&x> -8.89)result.features=[{type:"Feature",geometry:polygon(x,y),properties:{tipo:"REN fictícia"}}];
+ return new Response(JSON.stringify(result),{status:200,headers:{"Content-Type":"application/json"}});
+};
+`;
+const actions=String.raw`
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const wait=async(fn,label)=>{for(let i=0;i<80;i++){if(fn())return;await new Promise(r=>setTimeout(r,25));}throw Error("Timeout: "+label);};
+ const check=(v,label)=>{if(!v)throw Error(label);};
+ try{
+ check(window.__testMap,"map initialized");
+ const click=(lat,lng)=>window.__testMap.fire("click",{latlng:L.latLng(lat,lng)});
+ click(38.57,-8.90);
+ await wait(()=>!$("lp-point-quick").hidden&&$("lp-pq-zone").textContent.includes("H1"),"point classification");
+ await wait(()=>$("lp-pq-status").textContent.includes("Potencial"),"point summary");
+ $("lp-pq-area").value="1000";$("lp-pq-area").dispatchEvent(new Event("input",{bubbles:true}));
+ await wait(()=>$("lp-pq-capacity").textContent.includes("500 m²"),"live area scenario");
+ check(!document.querySelector(".panel").classList.contains("lp-parcel-mode"),"must not require drawing");
+ $("lp-pq-pdf").click();check($("lp-report-dialog").open,"PDF dialog opens");
+ check($("lp-report-area").value==="1000","area prefilled");
+ $("lp-report-form").requestSubmit();
+ await wait(()=>$("lp-report-preview").open,"report preview");
+ check($("lp-preview-content").textContent.includes("Área indicada (não delimitada)"),"point report");
+ check($("lp-preview-content").textContent.includes("500 m²"),"scenario in report");
+ $("lp-preview-close").click();
+ click(38.57,-8.88);
+ await wait(()=>$("lp-pq-zone").textContent.includes("H2"),"new location");
+ check($("lp-pq-area").value==="","new point resets area");
+ await wait(()=>$("lp-pq-findings").textContent.includes("REN"),"restriction in point summary");
+ $("lp-pq-area").value="1000";$("lp-pq-area").dispatchEvent(new Event("input",{bubbles:true}));
+ check(!$("lp-pq-capacity").textContent.includes("650 m²"),"restriction suppresses automatic scenario");
+ check(!window.__testErrors.length,window.__testErrors.join("; "));
+ document.body.dataset.pointTest="passed";
+ }catch(e){document.body.dataset.pointTest="failed";document.body.dataset.pointError=String(e.stack||e);document.body.dataset.pointState=JSON.stringify({status:$("lp-pq-status")?.textContent,zone:$("lp-pq-zone")?.textContent,capacity:$("lp-pq-capacity")?.textContent,errors:window.__testErrors});}
+})();
+`;
+const fixture=html.replace(/<link[^>]*https?:\/\/[^>]*>/gi,'').replace(leafletTag[0],'<script src="leaflet.min.js"></script><script>'+stub+'</script>').replace(/<script src="https:[^"]+leaflet\.vectorgrid[^>]*><\/script>/,'').replace('</body>','<script>'+actions+'</script></body>');
+const input=path.join(temp,'point.html');fs.writeFileSync(input,fixture);
+const output=execFileSync(process.env.CHROME_BIN||'google-chrome',['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--virtual-time-budget=10000','--dump-dom',pathToFileURL(input).href],{encoding:'utf8',timeout:60000,maxBuffer:12*1024*1024});
+assert(output.includes('data-point-test="passed"'),output.match(/<body[^>]*>/)?.[0]||'full page point test failed');
+console.log('Full application point test passed: startup, click, area, preview, new point and REN restriction (mock data).');

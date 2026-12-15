@@ -5,6 +5,7 @@ on:
     paths:
       - index.html
       - scripts/test-report-browser.mjs
+      - scripts/test-point-browser.mjs
       - .github/workflows/test-report-browser.yml
 permissions:
   contents: read
@@ -15,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/test-report-browser.mjs
+      - run: node scripts/test-point-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: ficha-pdf-exemplo-ficticio
