@@ -6,6 +6,8 @@ on:
       - "index.html"
       - "data/aml-pdm-parameter-rules.json"
       - "scripts/build-legal-article-index.py"
+      - "scripts/check-legal-coverage.mjs"
+      - "legal.html"
       - "scripts/test-report-browser.mjs"
       - ".github/workflows/legal-links.yml"
 permissions:
@@ -20,7 +22,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 playwright
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: python scripts/build-legal-article-index.py
+      - run: node scripts/check-legal-coverage.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -28,6 +34,9 @@ jobs:
           path: |
             data/legal-article-index.js
             data/legal-link-audit.json
+            data/legal-local-index.js
+            data/legal-sections/
+            data/legal-reference-coverage.json
   report:
     runs-on: ubuntu-latest
     timeout-minutes: 5
