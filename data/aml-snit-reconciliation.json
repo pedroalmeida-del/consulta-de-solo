@@ -12590,9 +12590,18 @@
       "metadata": "https://ogcapi.dgterritorio.gov.pt/collections/snig/items/aeffa83a-b74c-4414-afb0-21de6b4ee40e?f=html",
       "date": "2026-03-06",
       "status": "a_reconciliar",
-      "documentCandidates": [],
-      "documentMatchMethod": "municipio + tipo + correspondência nominal exata, sem fuzzy match",
-      "documentReferenceCount": 0,
+      "documentCandidates": [
+        {
+          "url": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163",
+          "title": "Aviso 19629/2022 — artigo 5.º, n.º 4, alínea p), Quinta da Fonte (Paço de Arcos)",
+          "kind": "Diploma / referência legal",
+          "status": "por_validar",
+          "access": "enumeração oficial identificada",
+          "published": "2022-10-13"
+        }
+      ],
+      "documentMatchMethod": "distinção nominal entre códigos 823 (Quinta da Fonte, Carnaxide) e 824 (Quinta da Fonte); confronto com as alíneas i) e p) do PDM de 2022",
+      "documentReferenceCount": 1,
       "reviewCandidates": [
         {
           "label": "Quinta da Fonte, Carnaxide",
@@ -12627,7 +12636,12 @@
             }
           ]
         }
-      ]
+      ],
+      "legalBaseline": {
+        "status": "official_reference",
+        "source": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163",
+        "note": "Correspondência inferida por distinção dos dois títulos no catálogo DGT e das duas entradas no PDM de 2022. Confirmar perímetro e diploma próprio de Paço de Arcos; não usar o Aviso 11092/2013 de Carnaxide neste plano."
+      }
     },
     {
       "municipio": "Oeiras",
@@ -14415,12 +14429,19 @@
     "plansWithCandidates": {
       "PDM": 18,
       "PU": 21,
-      "PP": 143
+      "PP": 144
     },
-    "totalWithCandidates": 182,
+    "totalWithCandidates": 183,
     "distinctMunicipalityUrlReferences": 1115,
-    "remaining": 1,
-    "possibleNameVariants": 1,
-    "possibleNameVariantsNote": "Sugestões para revisão manual, por semelhança de palavras. Não constituem correspondência confirmada, não contam como planos documentados e não são aplicadas automaticamente."
+    "remaining": 0,
+    "possibleNameVariants": 0,
+    "possibleNameVariantsNote": "Sugestões para revisão manual, por semelhança de palavras. Não constituem correspondência confirmada, não contam como planos documentados e não são aplicadas automaticamente.",
+    "identityCheckPending": [
+      {
+        "municipio": "Oeiras",
+        "code": "824",
+        "reason": "Correspondência documental inferida por distinção do plano homónimo Carnaxide, código 823; confirmar perímetro e diploma individual."
+      }
+    ]
   }
 }
