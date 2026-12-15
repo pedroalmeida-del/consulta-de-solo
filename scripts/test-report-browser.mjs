@@ -31,7 +31,7 @@ const lpDocZoneMatches=()=>false;
 const amlDocs={palmela:[["Urbanismo — município","https://example.org/municipio"]]};
 const lpMunicipalAudit={palmela:"Dados fictícios — teste de impressão."};
 const amlSnit="https://example.org/snit";
-function lpRegulatoryBox(){const root=lpEl("div");root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);const duplicate=lpEl("div","lp-metric");duplicate.append(lpEl("span","","Área máxima de construção"),lpEl("b","","600 m²"));g.append(duplicate);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste — artigo 1.º","https://example.org/pdm");amlLink(root,"Regulamento de referência","https://example.org/pdm");return root;}
+function lpRegulatoryBox(p){const root=lpEl("div");if(p?.municipio==="loures"){root.append(lpEl("p","lp-rule-ref","Loures · art. 70.º — fixture fictícia"));const g=lpEl("div","lp-metrics");for(const [k,v] of [["IUS máximo (loteamento)","0,60"],["Pisos máximos","3"]]){const e=lpEl("div","lp-metric");e.append(lpEl("span","",k),lpEl("b","",v));g.append(e);}root.append(g,lpEl("p","lp-note","Obras avulsas seguem morfologia; índice de loteamento."));amlLink(root,"Regulamento de teste — artigo 70.º","https://example.org/loures");return root;}root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);const duplicate=lpEl("div","lp-metric");duplicate.append(lpEl("span","","Área máxima de construção"),lpEl("b","","600 m²"));g.append(duplicate);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste — artigo 1.º","https://example.org/pdm");amlLink(root,"Regulamento de referência","https://example.org/pdm");return root;}
 `;
 const fixture=String.raw`
 (async()=>{
@@ -87,6 +87,13 @@ const fixture=String.raw`
  check(map.textContent.includes("OpenStreetMap contributors"),"atribuição cartográfica");
  const fallback=await lpReportLocationMap(setCtx,async()=>{throw Error("tile indisponível");});
  check(fallback.textContent.includes("Cartografia de fundo indisponível"),"falha de cartografia explícita");
+ const loures={...ctx,total:2000,municipalities:["loures"],exactLot:null,hits:[],zones:[{p:{municipio:"loures",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Habitacional de teste"},area:2000,versionUnique:true}],covered:2000};
+ await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Loteamento"});
+ check(root.textContent.includes("Construção por IUS máximo (loteamento)"),"motor incluído no PDF");
+ check(root.textContent.includes("Programa excede o cenário condicional de referência"),"comparar programa com cenário condicional");
+ await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
+ check(!root.textContent.includes("Construção por IUS máximo (loteamento)"),"não aplicar índice loteamento à obra avulsa no PDF");
+ check(root.textContent.includes("Dependente")==false||root.textContent.includes("Levantar alturas"),"interpretação morfológica");
  root.innerHTML=saved;
 
  document.body.dataset.test="passed";
