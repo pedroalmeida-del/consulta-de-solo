@@ -1,0 +1,18 @@
+name: Validar mapa e catálogos
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'data/**'
+      - 'scripts/validate-map.mjs'
+      - '.github/workflows/validate-map.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/validate-map.mjs

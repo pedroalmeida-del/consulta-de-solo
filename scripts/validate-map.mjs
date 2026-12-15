@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const read=n=>JSON.parse(fs.readFileSync(n,'utf8'));
+const html=fs.readFileSync('index.html','utf8');
+for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){
+ if(!/\bsrc\s*=/.test(m[1])&&m[2].trim())new vm.Script(m[2],{filename:'inline-'+i+'.js'});
+}
+for(const f of fs.readdirSync('data').filter(n=>n.endsWith('.json')))read('data/'+f);
+const b=read('data/aml-snit-reconciliation.json'),r=read('data/aml-pdm-parameter-rules.json'),c=read('data/aml-crus-designation-coverage.json'),m=read('data/aml-document-coverage-manifest.json');
+assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
+assert.equal(b.documentCrosswalk.totalWithCandidates,b.candidates.filter(p=>p.documentCandidates.length).length);
+assert.equal(m.parameterCoverage.additionalRules,r.rules.length);
+const ruleIds=new Set(r.rules.map(p=>p.municipio+'|'+p.id));
+assert.equal(ruleIds.size,r.rules.length);
+for(const p of b.candidates){assert.equal(p.documentReferenceCount,p.documentCandidates.length);assert.equal(new Set(p.documentCandidates.map(d=>d.url)).size,p.documentCandidates.length);for(const d of p.documentCandidates)assert.match(d.url,/^https?:\/\//);}
+for(const mu of c.municipalities)for(const row of mu.rows)for(const id of row.newRuleMatches||[])assert(ruleIds.has(mu.municipio+'|'+id),'orphan rule '+mu.municipio+'|'+id);
+const start=html.indexOf('const lpRulePalmela='),end=html.indexOf('\n  function render(){',start);
+assert(start>=0&&end>start,'missing rule section');
+class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
+const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
+vm.createContext(env);
+vm.runInContext(html.slice(start,end)+'\nthis.testRule=lpRegulatoryBox;this.matchAdditional=lpAdditionalRuleMatches;this.additional=lpAdditionalMunicipalities;',env);
+const out=[];
+for(const mu of c.municipalities){
+ let matched=0,unmatched=[],context=0;
+ for(const row of mu.rows){
+  const p={municipio:mu.municipio,designacao_no_plano:row.designacao,categoria_2021:row.categoria,classe_2021:row.classe,data_pub_origem:row.dataPubOrigem};
+  if(env.additional.has(mu.municipio)){const matches=env.matchAdditional(r,mu.municipio,[row.designacao,row.categoria],row.classe);assert.deepEqual(Array.from(matches,x=>x.id).sort(),[...(row.newRuleMatches||[])].sort(),mu.municipio+' '+row.designacao);if(matches.length===1){matched++;if(matches[0].coverageKind==='enquadramento_sem_indice')context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem});}
+  else {let n=env.testRule(p,undefined);let flat=n?JSON.stringify(n):'';if(flat.includes('lp-rule-ref'))matched++;else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem,reason:flat.includes('lp-rule-alert')?'alert only':'no rule'});}
+ }
+ out.push({municipio:mu.municipio,observed:mu.rows.length,matched,contextOnly:context,partial:!mu.completePages,unmatched});
+}
+console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,coverage:out},null,2));
