@@ -463,6 +463,8 @@
 .lp-status-negative{color:#a43b3b!important;background:#f8e9e7!important;border-color:#e6c6c2!important}
 .lp-point-priority{margin:12px 0;padding:12px;border:1px solid #d5c6b8;border-radius:10px;background:#faf6f0}.lp-point-priority h3{margin:0 0 6px;font-size:14px}.lp-priority-row{border-top:1px solid #e8dfd5;padding:8px 0;display:grid;gap:3px}.lp-priority-row>span,.lp-priority-row>small{font-size:11px;color:#625850;line-height:1.45}.lp-priority-row>strong{font-size:14px;color:#292929}.lp-priority-row button{justify-self:start;padding:5px 9px;border:1px solid #dfc3b6;border-radius:6px;color:#934d34;background:#fff;font-size:11px;cursor:pointer}.lp-point-warning{margin:10px 0;padding:10px;border:1px solid #dcbba6;background:#fbf0e5;border-radius:8px;font-size:12px}.lp-point-warning p{margin:5px 0}.lp-docbuttons button{border:1px solid #dfc3b6;border-radius:6px;background:#fff;color:#934d34;padding:6px 9px;font-size:11.5px;font-weight:650;cursor:pointer}
 .lp-point-check{border:1px solid #ded5ce;border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}.lp-point-check h3{margin:0 0 6px;font-size:13px;font-weight:700;color:#292929}.lp-point-check p{margin:5px 0}.lp-decision .lp-rule-alert{margin:8px 0}.lp-decision .aml-hit{margin:5px 0}
+ .lp-v-check{display:flex;align-items:flex-start;gap:7px;line-height:1.4;margin:8px 0}.lp-v-check input{width:auto!important;flex:none;margin-top:3px}.lp-report-head{border-bottom:2px solid #a34f30;padding:0 0 12px;margin-bottom:12px}.lp-report-brand{font-size:23pt;font-weight:800;letter-spacing:.04em}.lp-report-kicker{font-size:8pt;letter-spacing:.12em;color:#a34f30}.lp-report-head h1{margin-top:12px!important}.lp-report-head p{margin:3px 0}
+ @media print{body:has(#aml-print .lp-report-head) .sheet{display:none!important}#aml-print .lp-card,#aml-print .lp-rule-card,#aml-print .lp-decision,#aml-print .lp-point-priority{break-inside:auto!important}#aml-print .lp-feature,#aml-print .lp-metrics,#aml-print .lp-priority-row,#aml-print .lp-area-class{break-inside:avoid}#aml-print h3,#aml-print .lp-card-title{break-after:avoid}#aml-print .lp-audit{break-inside:auto}#aml-print .lp-sec-head{position:static}#aml-print a{overflow-wrap:anywhere}#aml-print .lp-docbuttons{display:block}#aml-print .lp-docbuttons a{display:inline-block;margin-bottom:3px}#aml-print .lp-report-head{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -501,7 +503,7 @@
     <section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
     <div id="out"></div>
     <section id="aml-results" aria-live="polite"></section>
-    <details class="aml-tools" id="aml-viability"><summary>Simulação de capacidade construtiva</summary><p class="aml-note">Introduzir valores confirmados no regulamento. O cálculo é um cenário, não um direito de construção.</p><div class="aml-inline"><input id="aml-v-area" type="number" min="0" step="any" placeholder="Área de referência m²" aria-label="Área de referência m²"><button type="button" id="aml-v-use">Área desenhada</button></div><div class="aml-inline"><input id="aml-v-ius" type="number" min="0" step="any" placeholder="Índice de utilização" aria-label="Índice de utilização"><input id="aml-v-iimp" type="number" min="0" max="100" step="any" placeholder="Implantação %" aria-label="Implantação %"></div><div class="aml-inline"><input id="aml-v-pisos" type="number" min="1" step="1" placeholder="Pisos" aria-label="Pisos"><input id="aml-v-ced" type="number" min="0" max="100" step="any" placeholder="Cedências %" aria-label="Cedências %"></div><input id="aml-v-ref" type="text" placeholder="Diploma, artigo e base de cálculo" aria-label="Referência legal"><div class="aml-inline"><button type="button" id="aml-v-calc">Calcular cenário</button></div><div id="aml-v-result" aria-live="polite"></div></details>
+    <details class="aml-tools" id="aml-viability"><summary>Simulação de capacidade construtiva</summary><p class="aml-note">Introduzir valores confirmados no regulamento. O cálculo é um cenário, não um direito de construção.</p><div class="aml-inline"><input id="aml-v-area" type="number" min="0" step="any" placeholder="Área de referência m²" aria-label="Área de referência m²"><button type="button" id="aml-v-use">Área desenhada</button></div><div class="aml-inline"><input id="aml-v-ius" type="number" min="0" step="any" placeholder="Índice de utilização" aria-label="Índice de utilização"><input id="aml-v-iimp" type="number" min="0" max="100" step="any" placeholder="Implantação %" aria-label="Implantação %"></div><div class="aml-inline"><input id="aml-v-pisos" type="number" min="1" step="1" placeholder="Pisos" aria-label="Pisos"><input id="aml-v-ced" type="number" min="0" max="100" step="any" placeholder="Cedências %" aria-label="Cedências %"></div><div class="aml-inline"><input id="aml-v-cap" type="number" min="0" step="any" placeholder="Teto de construção m²" aria-label="Teto de construção m²"><input id="aml-v-density" type="number" min="0" step="any" placeholder="Fogos/ha" aria-label="Densidade máxima em fogos por hectare"></div><div class="aml-inline"><input id="aml-v-fogos" type="number" min="0" step="1" placeholder="Fogos previstos" aria-label="Fogos previstos"><input id="aml-v-parking" type="number" min="0" step="any" placeholder="Lugares/fogo" aria-label="Lugares de estacionamento por fogo"></div><div class="aml-inline"><input id="aml-v-imper" type="number" min="0" max="100" step="any" placeholder="Impermeabilização %" aria-label="Impermeabilização máxima em percentagem"><input id="aml-v-height" type="number" min="0" step="any" placeholder="Altura máxima m" aria-label="Altura máxima em metros"></div><label class="lp-tool-note lp-v-check"><input id="aml-v-same" type="checkbox"> Confirmo que os limites de construção usam a mesma base de área e são cumulativos.</label><input id="aml-v-ref" type="text" placeholder="Diploma, artigo e base de cálculo" aria-label="Referência legal"><div class="aml-inline"><button type="button" id="aml-v-calc">Calcular cenário</button></div><div id="aml-v-result" aria-live="polite"></div></details>
     <div class="src" id="src"></div>
   </aside>
 </div>
@@ -1493,7 +1495,7 @@
  {id:"pzep",group:"Palmela",label:"Zonas especiais de proteção",source:"Câmara Municipal de Palmela · PDM 2026",type:"arcImage",url:palmela,ids:[81],color:"#a43b3b"},
  {id:"pmp",group:"Palmela",label:"Medidas preventivas — novo aeroporto",source:"Câmara Municipal de Palmela · confirmar vigência",type:"arcImage",url:"https://geoportal.cm-palmela.pt/arcgis/rest/services/medidas_preventivas/MapServer",ids:[0],color:"#444"}
  ];
- const state={}; let currentMunicipality=[], clickSeq=0, clickController=null, selected=null, areaSeq=0, areaController=null, selectedParcel=null, pickParcel=false;
+ const state={}; let currentMunicipality=[], pointReady=false, areaReady=false, clickSeq=0, clickController=null, selected=null, areaSeq=0, areaController=null, selectedParcel=null, pickParcel=false;
  const params=o=>new URLSearchParams(o).toString();
  async function get(url,signal){const ctrl=new AbortController();const abort=()=>ctrl.abort();if(signal?.aborted)ctrl.abort();else signal?.addEventListener("abort",abort,{once:true});const timer=setTimeout(()=>ctrl.abort(),25000);try{const res=await fetch(url,{signal:ctrl.signal});if(!res.ok)throw Error("HTTP "+res.status);return res;}finally{clearTimeout(timer);signal?.removeEventListener("abort",abort);}}
  async function json(url,signal){let j=await (await get(url,signal)).json();if(j.error)throw Error(j.error.message||"Erro da fonte");return j;}
@@ -1581,7 +1583,7 @@
    return el;}
 
  async function inspect(p,municipality){
-  if(municipality!==undefined)currentMunicipality=[...new Set((Array.isArray(municipality)?municipality:[municipality]).map(amlNorm).filter(Boolean))];if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;selected=p;let seq=++clickSeq;if(clickController)clickController.abort();clickController=new AbortController();const pointSignal=clickController.signal;results.replaceChildren();
+  pointReady=false;lpInvalidateScenario();if(municipality!==undefined)currentMunicipality=[...new Set((Array.isArray(municipality)?municipality:[municipality]).map(amlNorm).filter(Boolean))];if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;selected=p;let seq=++clickSeq;if(clickController)clickController.abort();clickController=new AbortController();const pointSignal=clickController.signal;results.replaceChildren();
   const planning=lpEl("section","lp-sec"),conditions=lpEl("section","lp-sec"),auditSection=lpEl("section","lp-sec");planning.id="lp-planning";conditions.id="lp-conditions";auditSection.id="lp-audit";
   function section(node,title){let h=lpEl("div","lp-sec-head");h.append(lpEl("h3","",title));let count=lpEl("span","","");h.append(count);node.append(h);return count;}
   let pc=section(planning,"Instrumentos e operações urbanísticas"),cc=section(conditions,"Condicionantes e outras sobreposições");
@@ -1609,7 +1611,7 @@
     const more=lpEl("div","lp-docbuttons"),b=lpEl("button","","Ver fontes consultadas");b.type="button";b.onclick=()=>{audit.open=true;auditSection.scrollIntoView({behavior:"smooth",block:"start"});};more.append(b);card.append(more);
     const law=pad.querySelector(".lp-rule-card h3");if(law)law.textContent=relevant.length?"Parâmetros do PDM — referência":"Regime de edificabilidade";
   }
-  if(!active.length){update();return;}
+  if(!active.length){update();pointReady=!!currentMunicipality.length;return;}
   const failedSources=[];const retryButton=lpEl("button","","Repetir consulta das fontes");retryButton.type="button";retryButton.hidden=true;retryButton.onclick=()=>inspect(p,currentMunicipality.slice());audit.append(retryButton);
   function syncPointPriority(){
     if(seq!==clickSeq)return;
@@ -1631,7 +1633,7 @@
    syncPointPriority();
   }catch(e){if(seq===clickSeq){line.textContent=s.d.label+" — indisponível, não verificado"+(e?.message?" ("+String(e.message).slice(0,140)+")":"");fail++;failedSources.push(s.d.id);retryButton.hidden=false;}}
   finally{if(seq===clickSeq){done++;update();}}}
-  await Promise.all(Array.from({length:Math.min(6,active.length)},async()=>{while(i<active.length&&seq===clickSeq)await one(active[i++]);}));
+  await Promise.all(Array.from({length:Math.min(6,active.length)},async()=>{while(i<active.length&&seq===clickSeq)await one(active[i++]);}));if(seq===clickSeq)pointReady=!!currentMunicipality.length;
  }
  document.getElementById("aml-search").onsubmit=e=>{e.preventDefault();let m=document.getElementById("aml-coord").value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);if(!m){msg.textContent="Use latitude, longitude (ex.: 38.7067, -8.9739).";return;}let lat=Number(m[1]),lng=Number(m[2]);if(lat<36.96||lat>42.11||lng< -9.79||lng> -6){msg.textContent="Coordenadas fora do âmbito continental.";return;}msg.textContent="";map.setView([lat,lng],17);if(selectedParcel)clear();query(lat,lng);inspect(L.latLng(lat,lng),"");};
  let drawing=false,pts=[],shape=null,marks=L.layerGroup().addTo(map);let measuring=false,measurePts=[],measureLine=null;const measureMarks=L.layerGroup().addTo(map);
@@ -1681,7 +1683,7 @@
  }
  async function analyseParcel(parcel){
    const seq=++areaSeq;if(areaController)areaController.abort();areaController=new AbortController();const signal=areaController.signal;
-   selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);const panel=document.querySelector(".panel");panel.classList.add("lp-parcel-mode");document.getElementById("lp-tools").open=false;if(window.innerWidth>860)panel.scrollTop=0;
+   areaReady=false;lpInvalidateScenario();selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);const panel=document.querySelector(".panel");panel.classList.add("lp-parcel-mode");document.getElementById("lp-tools").open=false;if(window.innerWidth>860)panel.scrollTop=0;
    try{
     const t=await turfLoad();if(seq!==areaSeq)return;
     const total=t.area(parcel), bb=t.bbox(parcel).join(",");
@@ -1706,8 +1708,8 @@
       const g=clipUnion(t,parcel,data.features);areaData.set(s.d.id,{d:s.d,g,limited:!!data.limited,features:data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f))});if(data.limited)areaUnavailable++;const next=hitRow(s.d.label,metric(t,g,total)+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos"),g?data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f)):[],s.d);if(g&&t.area(g)>0.01){row.remove();areaOut.insertBefore(next,areaPending);}else row.replaceWith(next);
     }catch(e){if(seq===areaSeq){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
     let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
-    if(seq===areaSeq){lpAreaDecision(t,parcel,total,decision,zoneRules,crusComplete,zoneCoverage,zoneOverlap,areaData,chosen,areaUnavailable);msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
-   }catch(e){if(seq===areaSeq)areaLine("Cálculo indisponível",e.message||"Erro de geometria ou ligação.");}
+    if(seq===areaSeq){lpAreaDecision(t,parcel,total,decision,zoneRules,crusComplete,zoneCoverage,zoneOverlap,areaData,chosen,areaUnavailable);areaReady=true;msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
+   }catch(e){if(seq===areaSeq){areaReady=false;areaLine("Cálculo indisponível",e.message||"Erro de geometria ou ligação.");}}
  }
 
  const mapStatus=lpEl("div","lp-map-status");mapStatus.hidden=true;map.getContainer().append(mapStatus);
@@ -1721,7 +1723,7 @@
  document.getElementById("aml-parcel").onclick=()=>{clear();pickParcel=true;msg.textContent="Clique no interior de uma parcela cadastral."};
 
  function drawArea(p){const R=6371008.8,rad=Math.PI/180;let sum=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];sum+=(b.lng-a.lng)*rad*(2+Math.sin(a.lat*rad)+Math.sin(b.lat*rad));}return Math.abs(sum*R*R/2);}
- function clear(){if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
+ function clear(){areaReady=false;lpInvalidateScenario();if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
  document.getElementById("aml-draw").onclick=()=>{clear();drawing=true;mapStatus.textContent="Desenhar · clique nos vértices";mapStatus.hidden=false;document.getElementById("aml-finish").hidden=false;document.getElementById("aml-clear").hidden=false;msg.textContent="Clique nos vértices do terreno; depois Concluir.";};
  document.getElementById("aml-clear").onclick=clear;
  document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;mapStatus.hidden=true;document.getElementById("aml-finish").hidden=true;msg.textContent="Terreno desenhado. A analisar interseções…";analyseParcel(drawParcel());};
@@ -1790,16 +1792,37 @@
  }
  document.getElementById("aml-find-plans").onclick=()=>{planResults.replaceChildren();planStatus.textContent="Catálogo local de PU/PP da AML. As plantas são solicitadas à fonte oficial apenas quando selecionadas.";mountPlanCatalogue(planResults,"");};
  const vResult=document.getElementById("aml-v-result");
+ const lpScenarioIds=["area","ius","iimp","pisos","ced","cap","density","fogos","parking","imper","height","ref","same"];let lpScenarioKey=null;
+ function lpCurrentScenarioKey(){return selectedParcel?"area:"+areaSeq:selected?"point:"+clickSeq:"independent";}
+ function lpInvalidateScenario(){const el=document.getElementById("aml-v-result");if(el)el.replaceChildren();lpScenarioKey=null;}
+ for(const id of lpScenarioIds){const el=document.getElementById("aml-v-"+id);el.addEventListener("input",lpInvalidateScenario);el.addEventListener("change",lpInvalidateScenario);}
  document.getElementById("aml-v-use").onclick=async()=>{if(!selectedParcel){msg.textContent="Desenhe ou selecione um terreno primeiro.";return;}try{let t=await turfLoad();document.getElementById("aml-v-area").value=String(Math.round(t.area(selectedParcel)));}catch(e){msg.textContent="Área indisponível.";}};
- document.getElementById("aml-v-calc").onclick=()=>{vResult.replaceChildren();const num=id=>{let v=document.getElementById(id).value;return v===""?null:Number(v);};const a=num("aml-v-area"),ius=num("aml-v-ius"),imp=num("aml-v-iimp"),floors=num("aml-v-pisos"),ced=num("aml-v-ced"),ref=document.getElementById("aml-v-ref").value.trim();
-  if(!(a>0)||!ref||[ius,imp,floors,ced].some(v=>v!==null&&(!Number.isFinite(v)||v<0))||(imp!==null&&imp>100)||(ced!==null&&ced>100)||(floors!==null&&(!Number.isInteger(floors)||floors<1))){vResult.append(hitRow("Dados insuficientes ou inválidos","Área de referência positiva, referência legal obrigatória e parâmetros válidos."));return;}
-  if(ius===null&&imp===null){vResult.append(hitRow("Falta um parâmetro","Introduza o IUS ou a percentagem de implantação."));return;}
-  let h=document.createElement("h3");h.textContent="Cenário indicativo — parâmetros introduzidos";vResult.append(h,hitRow("Referência indicada",ref),hitRow("Área de referência",fmtArea(a)));
-  if(ius!==null)vResult.append(hitRow("Construção por índice de utilização",fmtArea(a*ius)+" · IUS "+ius));
-  if(imp!==null)vResult.append(hitRow("Implantação por índice",fmtArea(a*imp/100)+" · "+imp+"%"));
-  if(imp!==null&&floors!==null)vResult.append(hitRow("Construção por implantação × pisos",fmtArea(a*imp/100*floors)+" · "+floors+" pisos (hipótese de pisos iguais)"));
-  if(ced!==null)vResult.append(hitRow("Cedências indicativas",fmtArea(a*ced/100)+" · "+ced+"%"));
-  vResult.append(hitRow("Atenção","Os índices podem incidir sobre áreas de referência diferentes, e o IUS de uma UOPG pode não ser atribuível a cada prédio. Não se aplica automaticamente a cedência ao denominador. Validar o regulamento, o regime de execução e as restantes condicionantes."));
+ function lpComputeScenario(v){
+   const {a,ius,imp,floors,ced,cap,density,fogos,parking,imper,height,same}=v;
+   const opts=[ius,imp,floors,ced,cap,density,fogos,parking,imper,height];
+   if(!Number.isFinite(a)||a<=0||opts.some(n=>n!==null&&(!Number.isFinite(n)||n<0))||[imp,ced,imper].some(n=>n!==null&&n>100)||floors!==null&&(!Number.isInteger(floors)||floors<1)||fogos!==null&&!Number.isInteger(fogos))return null;
+   const byIus=ius===null?null:a*ius,footprint=imp===null?null:a*imp/100,byFloors=footprint===null||floors===null?null:footprint*floors;
+   const limits=[byIus,byFloors,cap].filter(n=>n!==null);
+   return {byIus,footprint,byFloors,combined:same&&limits.length?Math.min(...limits):null,ceded:ced===null?null:a*ced/100,impervious:imper===null?null:a*imper/100,dwellings:density===null?null:Math.floor(a*density/10000+1e-10),parkingPlaces:fogos===null||parking===null?null:Math.ceil(fogos*parking-1e-10)};
+ }
+ document.getElementById("aml-v-calc").onclick=()=>{
+   lpInvalidateScenario();const num=id=>{let v=document.getElementById("aml-v-"+id).value;return v===""?null:Number(v);};
+   const v={a:num("area"),ius:num("ius"),imp:num("iimp"),floors:num("pisos"),ced:num("ced"),cap:num("cap"),density:num("density"),fogos:num("fogos"),parking:num("parking"),imper:num("imper"),height:num("height"),same:document.getElementById("aml-v-same").checked};
+   const ref=document.getElementById("aml-v-ref").value.trim(),r=lpComputeScenario(v);
+   if(!ref||!r){vResult.append(hitRow("Dados insuficientes ou inválidos","Área positiva, referência legal obrigatória e parâmetros válidos."));return;}
+   if([v.ius,v.imp,v.cap,v.density,v.imper,v.ced,v.height,v.parking].every(n=>n===null)){vResult.append(hitRow("Falta um parâmetro","Introduza pelo menos um parâmetro urbanístico."));return;}
+   const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2}),m2=n=>fmt(n)+" m²";
+   const h=lpEl("h3","","Cenário indicativo — parâmetros introduzidos");vResult.append(h,hitRow("Referência indicada",ref),hitRow("Área de referência",m2(v.a)));
+   const rows=[["Construção por índice",r.byIus,v.ius===null?"":"IUS "+fmt(v.ius)],["Implantação por índice",r.footprint,v.imp===null?"":fmt(v.imp)+"%"],["Construção por implantação × pisos",r.byFloors,v.floors===null?"":v.floors+" pisos iguais (hipótese)"],["Teto de construção introduzido",v.cap,""],["Limite aritmético cumulativo",r.combined,"Menor dos limites confirmados pelo utilizador"],["Cedências indicativas",r.ceded,v.ced===null?"":fmt(v.ced)+"%"],["Impermeabilização máxima",r.impervious,v.imper===null?"":fmt(v.imper)+"%"]];
+   for(const [label,n,note] of rows)if(n!==null)vResult.append(hitRow(label,m2(n)+(note?" · "+note:"")));
+   if(r.dwellings!==null)vResult.append(hitRow("Fogos por densidade (cenário)",String(r.dwellings)+" · "+fmt(v.density)+" fogos/ha; arredondado por defeito"));
+   if(v.fogos!==null)vResult.append(hitRow("Fogos previstos",String(v.fogos)));
+   if(r.parkingPlaces!==null)vResult.append(hitRow("Estacionamento por fogo (cenário)",r.parkingPlaces+" lugares · "+fmt(v.parking)+" lugares/fogo; arredondado por excesso"));
+   if(v.height!==null)vResult.append(hitRow("Altura máxima introduzida",fmt(v.height)+" m"));
+   if(v.fogos!==null&&r.dwellings!==null&&v.fogos>r.dwellings)vResult.append(hitRow("A rever","Os fogos previstos excedem o limite aritmético de densidade."));
+   if(!v.same)vResult.append(hitRow("Limites independentes","Não foram combinados: a base comum e a aplicação cumulativa não foram confirmadas."));
+   vResult.append(hitRow("Atenção","Cenário manual. Validar área de referência, âmbito dos índices, exceções, cedências, estacionamento de visitantes, acessibilidades, afastamentos, regime de execução e títulos. Não é uma determinação de edificabilidade."));
+   lpScenarioKey=lpCurrentScenarioKey();
  };
 
  let searchInProgress=false,lastAddressSearch=0;
@@ -1818,13 +1841,14 @@
  document.getElementById("aml-share").onclick=async()=>{if(!selected){msg.textContent="Selecione um ponto no mapa.";return;}const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("lat",selected.lat.toFixed(7));u.searchParams.set("lon",selected.lng.toFixed(7));try{await navigator.clipboard.writeText(u.href);msg.textContent="Ligação do ponto copiada.";}catch(e){msg.textContent=u.href;}};
  document.getElementById("aml-geojson").onclick=()=>{if(!selectedParcel&&!selected){msg.textContent="Selecione um ponto ou terreno.";return;}const f=selectedParcel||{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[selected.lng,selected.lat]}};const blob=new Blob([JSON.stringify({type:"FeatureCollection",features:[f]},null,2)],{type:"application/geo+json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="laplace-localizacao.geojson";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  document.getElementById("aml-export").onclick=()=>{
-   const hasArea=!!selectedParcel&&areaOut.children.length>0,hasPoint=!!selected&&!!document.querySelector("#out .muni");
+   const hasArea=!!selectedParcel&&areaOut.children.length>0,hasPoint=!selectedParcel&&!!selected&&!!document.querySelector("#out .muni");
    if(!hasArea&&!hasPoint){msg.textContent="Consulte um ponto ou analise um terreno primeiro.";return;}
+   if(hasArea&&!areaReady||hasPoint&&!pointReady){msg.textContent="Consulta ainda não concluída. Termine a análise antes de exportar.";return;}
    const report=document.getElementById("aml-print");report.replaceChildren();
-   const h=document.createElement("h1");h.textContent="LAPLACE | Ficha urbanística";report.append(h);
+   const head=lpEl("header","lp-report-head"),brand=lpEl("div","lp-report-brand","LAPLACE");head.append(brand,lpEl("div","lp-report-kicker","REAL ESTATE INTELLIGENCE"),lpEl("h1","","Ficha urbanística"),lpEl("p","lp-note","Consulta indicativa de ordenamento do território · Área Metropolitana de Lisboa"));report.append(head);
    const p=document.createElement("p");p.textContent="Consulta indicativa · "+new Date().toLocaleString("pt-PT")+(hasArea?" · terreno selecionado":" · ponto "+selected.lat.toFixed(6)+", "+selected.lng.toFixed(6));report.append(p);
-   const srcs=hasArea?[areaOut]:[document.getElementById("out"),results];if(vResult.children.length)srcs.push(vResult);
-   for(const node of srcs){const c=node.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("button,input,select").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>{x.open=!x.classList.contains("lp-technical");});report.append(c);}
+   const srcs=hasArea?[areaOut]:[document.getElementById("out"),results];if(vResult.children.length&&lpScenarioKey===lpCurrentScenarioKey())srcs.push(vResult);
+   for(const node of srcs){const c=node.cloneNode(true);c.removeAttribute("id");c.querySelectorAll(".lp-plan-catalog,.lp-technical").forEach(x=>x.remove());c.querySelectorAll("button,input,select").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>{x.open=true;});report.append(c);}
    const foot=document.createElement("p");foot.textContent="Fonte: CRUS/DGT, SRUP/DGT, municípios e demais fontes identificadas. Informação indicativa; resultados parciais ou indisponíveis não confirmam ausência de condicionantes. Não constitui certidão, parecer municipal nem determinação de edificabilidade.";report.append(foot);
    window.print();
  };
