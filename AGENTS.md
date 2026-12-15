@@ -1,6 +1,8 @@
 # PDM Portugal
 
-O repositório `pedroalmeida-del/consulta-de-solo` contém a app Consulta de Solo. A cobertura da Área Metropolitana de Lisboa é o âmbito documentado da app atual. O orquestrador na conversa principal é o interlocutor do utilizador e responde por prioridades, delegação, verificação e próximos passos.
+O repositório `pedroalmeida-del/consulta-de-solo` contém a app Consulta de Solo. O orquestrador na conversa principal é o interlocutor do utilizador e responde por prioridades, delegação, verificação e próximos passos.
+
+Nesta fase, concentra o desenvolvimento, a recolha de dados e a validação nos 18 municípios da Área Metropolitana de Lisboa (AML). O Porto fica para uma fase posterior, quando o utilizador indicar que é altura de avançar.
 
 ## Iniciar e retomar trabalho
 
