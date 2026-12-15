@@ -1528,33 +1528,42 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpArticleRefs(content){
    const refs=[],article=String.raw`\d{1,4}(?:\s*\.?\s*[º°])?(?:\s*[-–]\s*[A-Z](?![A-Za-z]))?`,
-     number=String.raw`n\.?\s*[º°]s?\.?\s*(\d{1,3})(?:\s*\.?\s*[º°])?`,
-     letter=String.raw`al[ií]nea\s+([a-z])\)?`,
+     number=String.raw`n(?:\.\s*[º°o]s?\.?|[º°]s?\.?)\s*(\d{1,3})(?:\s*\.?\s*[º°])?`,
+     letter=String.raw`al[ií]neas?\s+([a-z])\)?`,
      prefix=String.raw`\b(?:art(?:igo)?s?\.?)\s+`;
    const canonical=x=>x.replace(/\s|[.º°]/g,"").replace(/–/g,"-").toUpperCase();
    const add=(start,end,a,n=null,l=null)=>{if(end>start&&!refs.some(r=>start<r.end&&end>r.start))refs.push({start,end,article:canonical(a),paragraph:n,letter:l});};
-   // Portuguese reverse references: alínea b) do n.º 4 do artigo 31.º.
-   const reverse=new RegExp("(?:"+letter+"\\s+d[eo]\\s+)?"+number+"\\s+d[eo]\\s+"+prefix+"("+article+")","gi");
+   const numList=new RegExp("("+number+")((?:\\s*(?:[,;–—-]|\\be\\b|\\ba\\b)\\s*\\d{1,3}(?:\\s*\\.?\\s*[º°])?)*)","i");
+   function addNumbers(value,offset,a){
+     const n=numList.exec(value);if(!n||n.index!==0)return null;
+     add(offset,offset+n[1].length,a,n[2]);let pos=n[1].length,last=n[2],count=1;
+     const more=/(\s*(?:[,;–—-]|\be\b|\ba\b)\s*)(\d{1,3})(?:\s*\.?\s*[º°])?/gi;
+     for(const m of n[3].matchAll(more)){const at=pos+m.index+m[1].length;add(offset+at,offset+pos+m.index+m[0].length,a,m[2]);last=m[2];count++;}
+     return {length:n[0].length,last,count};
+   }
+   function addLetters(value,offset,a,n){
+     const lm=new RegExp("^(\\s*[,;]?\\s*)("+letter+"|([a-z])\\))","i").exec(value);
+     if(!lm)return 0;const l=lm[3]||lm[4];add(offset+lm[1].length,offset+lm[0].length,a,n,l);
+     let pos=lm[0].length;const more=/^(\s*(?:[,;]|\be\b|\ba\b|[-–])\s*)([a-z])\)/i;let m;
+     while((m=more.exec(value.slice(pos)))){add(offset+pos+m[1].length,offset+pos+m[0].length,a,n,m[2]);pos+=m[0].length;}
+     return pos;
+   }
+   // Explicit reverse references: alínea b) do n.º 4 do artigo 31.º; n.os 2 a 9 do artigo 50.º.
+   const reverse=new RegExp("(?:"+letter+"\\s+d[eo]\\s+)?("+number+"(?:\\s*(?:[,;–—-]|\\be\\b|\\ba\\b)\\s*\\d{1,3}(?:\\s*\\.?\\s*[º°])?)*)\\s+d[eo]\\s+"+prefix+"("+article+")","gi");
    for(const m of content.matchAll(reverse)){
-     const a=m[3],full=m[0],at=full.search(new RegExp(prefix,"i")),numAt=full.search(new RegExp(number,"i"));
-     if(m[1]){const lm=new RegExp(letter,"i").exec(full);if(lm)add(m.index+lm.index,m.index+lm.index+lm[0].length,a,m[2],m[1]);}
-     const nm=new RegExp(number,"i").exec(full);if(nm)add(m.index+nm.index,m.index+nm.index+nm[0].length,a,m[2]);
+     const a=m[4],full=m[0],at=full.search(new RegExp(prefix,"i")),numAt=full.search(new RegExp(number,"i")),nums=addNumbers(full.slice(numAt),m.index+numAt,a);
+     if(m[1]&&nums?.count===1){const lm=new RegExp(letter,"i").exec(full);if(lm)add(m.index+lm.index,m.index+lm.index+lm[0].length,a,nums.last,m[1]);}
      add(m.index+at,m.index+full.length,a);
    }
    const re=new RegExp(prefix+"("+article+")(?=\\s|[,.;:()–—-]|$)","gi");
    for(const m of content.matchAll(re)){
      let a=m[1],pos=m.index+m[0].length;add(m.index,pos,a);
-     // Explicitly enumerate endpoints and listed articles, not unknown intermediate articles.
      const next=new RegExp("^(\\s*(?:[,;–—-]|\\be\\b|\\ba\\b)\\s*)("+article+")(?=\\s|[,.;:()–—-]|$)","i");
      let tail=content.slice(pos),q;
      while((q=next.exec(tail))){if(!/[º°]/.test(q[2])&&!/[–—-]/.test(q[1]))break;const i=pos+q[1].length;add(i,pos+q[0].length,q[2]);a=q[2];pos+=q[0].length;tail=content.slice(pos);}
-     // Subdivisions are linked only when a single article provides the context.
      if(a!==m[1])continue;
-     const sub=new RegExp("^\\s*[,;]?\\s*("+number+")","i").exec(tail);
-     if(sub){const off=pos+sub[0].indexOf(sub[1]);add(off,off+sub[1].length,a,sub[2]);pos+=sub[0].length;tail=content.slice(pos);
-       const al=new RegExp("^\\s*[,;]?\\s*("+letter+")","i").exec(tail);
-       if(al){const j=pos+al[0].indexOf(al[1]);add(j,j+al[1].length,a,sub[2],al[2]);}
-     }
+     const lead=/^\s*[,;]?\s*/.exec(tail)[0].length,nums=addNumbers(tail.slice(lead),pos+lead,a);
+     if(nums?.count===1)addLetters(tail.slice(lead+nums.length),pos+lead+nums.length,a,nums.last);
    }
    return refs.sort((a,b)=>a.start-b.start);
  }
