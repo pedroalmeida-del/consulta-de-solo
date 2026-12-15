@@ -613,10 +613,45 @@ async function verifyPointNavigation({page,select}){
       const top=await page.locator('#lp-pq-status').boundingBox();
       const bar=await nav.boundingBox();
       assert(top.y>=bar.y+bar.height && top.y<viewport.height/2,'O resumo deve mostrar a conclusão');
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Sem deslocação horizontal');
+      const width=await page.evaluate(()=>document.documentElement.scrollWidth);
+      assert(width<=viewport.width,`A ficha ocupa ${width} px num ecrã de ${viewport.width} px`);
       await nav.locator('[data-jump="map"]').click();
       assert(await page.locator('#aml-address').evaluate(e=>e.getBoundingClientRect().top>=0));
       assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+      if(viewport.width===390){
+        const map=page.locator('#map'),draw=page.locator('#lp-pq-draw');
+        const actions=page.locator('.lp-map-draw-actions');
+        await draw.click();
+        assert.equal(await page.evaluate(()=>scrollY),0);
+        assert.equal(await page.locator('#legend').isVisible(),false);
+        await map.click({position:{x:120,y:105}});
+        await actions.getByText('Cancelar').click();
+        assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+        await draw.click();
+        for(const [x,y] of [[120,105],[250,180],[250,105],[120,180]])await map.click({position:{x,y}});
+        await actions.getByText('Concluir').click();
+        await page.locator('#aml-area-results').getByText('Geometria inválida').first().waitFor({timeout:5000});
+        await page.locator('#lp-open-pdf').click();
+        assert(!await page.locator('#lp-report-dialog').isVisible(),'Nunca abrir a ficha anterior num desenho inválido');
+        await page.getByText('Voltar a desenhar',{exact:true}).click();
+        for(const [x,y] of [[120,105],[250,105],[250,180]])await map.click({position:{x,y}});
+        const finish=actions.getByText('Concluir');
+        assert(await finish.isEnabled());
+        await actions.getByText('Desfazer').click();
+        assert(await finish.isDisabled());
+        await map.click({position:{x:210,y:190}});
+        await finish.click();
+        await page.locator('.lp-area-hero').waitFor({timeout:5000});
+        assert(!await page.locator('#lp-point-quick').isVisible());
+        await page.waitForFunction(()=>document.querySelector('#aml-message').textContent.includes('Análise do terreno concluída'),null,{timeout:8000});
+        await page.locator('#lp-open-pdf').click();
+        assert(await page.locator('#lp-report-geometry').isVisible());
+        assert.notEqual(await page.locator('#lp-report-area').inputValue(),area);
+        await page.locator('#lp-report-generate').click();
+        await page.locator('#lp-report-preview').waitFor({timeout:5000});
+        await closeDialogs(page);
+        await page.locator('#aml-clear').evaluate(el=>el.click());
+      }
     }
   }finally{await page.setViewportSize(original)}
 }
