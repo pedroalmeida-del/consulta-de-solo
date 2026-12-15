@@ -74,6 +74,19 @@ const fixture=String.raw`
  check(root.textContent.includes("não foi identificado um lote individual inequívoco"),"perímetro não comprova parâmetros do lote");
  check(root.textContent.includes("Documentação a obter junto do município: alvará; planta de síntese / quadro do lote; aditamentos"),"documentos ausentes explícitos");
  check(!root.querySelector('a[href="https://example.org/alvara"]'),"não reutilizar o título de outra seleção");
+ const pSet={municipio:"setubal",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"};
+ const setCtx={...ctx,total:1699.03,municipalities:["setubal"],exactLot:null,hits:[],zones:[{p:pSet,area:1699.03,versionUnique:true}],covered:1699.03};
+ const rule=lpReportSetubalContext(pSet,1699.03);check(rule.index===.5&&Math.abs(rule.construction-849.515)<.00001,"art. 123 n.º 9");
+ check(lpReportSetubalContext({...pSet,designacao_no_plano:"Espaços Habitacionais Consolidados — Tipo II"},1000).construction===1500,"Tipo II");
+ await lpBuildReport(setCtx,{area:1699.03,existing:null,target:null,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
+ check(root.textContent.includes("849,52")&&root.textContent.includes("apenas se"),"cenário condicional não é direito de construção");
+ check(root.textContent.includes("não equivale à implantação"),"impermeabilização distinta da implantação");
+ const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=";
+ const map=await lpReportLocationMap(setCtx,async()=>png);
+ check(map.querySelectorAll("svg image").length>0&&map.querySelector("svg path"),"mapa de localização com geometria e tiles");
+ check(map.textContent.includes("OpenStreetMap contributors"),"atribuição cartográfica");
+ const fallback=await lpReportLocationMap(setCtx,async()=>{throw Error("tile indisponível");});
+ check(fallback.textContent.includes("Cartografia de fundo indisponível"),"falha de cartografia explícita");
  root.innerHTML=saved;
 
  document.body.dataset.test="passed";
