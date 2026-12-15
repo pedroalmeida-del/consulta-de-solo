@@ -31,7 +31,7 @@ const lpDocZoneMatches=()=>false;
 const amlDocs={palmela:[["Urbanismo — município","https://example.org/municipio"]]};
 const lpMunicipalAudit={palmela:"Dados fictícios — teste de impressão."};
 const amlSnit="https://example.org/snit";
-function lpRegulatoryBox(){const root=lpEl("div");root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste — artigo 1.º","https://example.org/pdm");return root;}
+function lpRegulatoryBox(){const root=lpEl("div");root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);const duplicate=lpEl("div","lp-metric");duplicate.append(lpEl("span","","Área máxima de construção"),lpEl("b","","600 m²"));g.append(duplicate);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste — artigo 1.º","https://example.org/pdm");amlLink(root,"Regulamento de referência","https://example.org/pdm");return root;}
 `;
 const fixture=String.raw`
 (async()=>{
@@ -54,6 +54,7 @@ const fixture=String.raw`
  check(root.querySelector(".lp-r-capacity").textContent.includes("Alvará n.º 5/2026"),"identidade do título junto da capacidade");
  check(txt.includes("Alvarás e loteamentos incidentes"),"secção própria do alvará");
  check(root.querySelector('a[href="https://example.org/pdm"]').closest(".lp-r-item"),"fonte PDM na classificação");
+ check(root.querySelectorAll('a[href="https://example.org/pdm"]').length===1,"não repetir URL do regulamento na mesma secção");
  check(root.querySelector('a[href="https://example.org/alvara"]').closest(".lp-r-item"),"título na secção do instrumento");
  check(root.querySelector('a[href="https://example.org/planta"]'),"planta do inventário coincidente");
  check(root.querySelector('a[href="https://example.org/aditamento"]'),"aditamento do inventário coincidente");
