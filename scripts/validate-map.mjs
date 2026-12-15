@@ -36,7 +36,7 @@ assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;',env);
 env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
@@ -134,6 +134,43 @@ assert(interpret("odivelas","verde","Ampliação / alteração",{existing:200}).
 const buildings=env.surroundingBuildings({elements:[{type:"way",id:12,center:{lat:38.5,lon:-9},tags:{building:"yes",height:"12.5 m","building:levels":"4"}},{type:"way",id:13,center:{lat:38.5002,lon:-9},tags:{building:"yes","building:levels":"3"}},{type:"way",id:14,center:{lat:38.5003,lon:-9},tags:{building:"yes",height:"unknown"}}]},[-9,38.5]);
 assert.equal(buildings[0].height,12.5);assert.equal(buildings[1].height,null);assert.equal(buildings[1].levels,3);assert.equal(buildings[2].height,null);
 
+// Manual legal checks against the saved official CRUS designations and real municipal records.
+const review=read('data/aml-interpretation-review.json');
+assert.equal(new Set(review.municipalities.map(x=>x.municipio)).size,18);
+for(const entry of review.municipalities){
+ const mu=c.municipalities.find(x=>x.municipio===entry.municipio);
+ assert(mu?.rows.some(x=>x.designacao===entry.designation),entry.municipio);
+ assert.match(entry.source,/^https:\/\//);
+ assert(entry.article&&entry.manual);
+}
+const pSet=(d)=>({municipio:"setubal",designacao_no_plano:d});
+const operation=(d,op="Loteamento",use="Habitação")=>env.setubalOperation(pSet(d),1000,use,op);
+assert.equal(operation("Solo Urbano - Espaços Habitacionais a Consolidar -Tipo I").value,500);
+assert.equal(operation("Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II","Edificação de impacte relevante / semelhante a loteamento").value,1500);
+assert.equal(operation("Solo Urbano - Espaços Habitacionais a Consolidar — Tipo I","Construção nova"),null);
+assert.equal(operation("Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"),null);
+assert.equal(operation("Solo Urbano - Espaços Centrais a Consolidar").value,1500);
+assert.equal(operation("Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Industriais a Consolidar","Loteamento","Indústria / logística").extra[0][1],800);
+assert.equal(operation("Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Industriais a Consolidar"),null);
+assert.equal(cs("mafraConsolidado",{level:"2"},true,null).value,9.5);
+assert.equal(cs("mafraConsolidado",{level:"2"},true,null).extra[0][1],3);
+assert.equal(env.contextScenario({profile:{kind:"alcocheteUC",cap:3},values:{neighborFloors:4},verified:true,area:null}).value,3);
+assert.equal(env.contextScenario({profile:{kind:"alcocheteUC",cap:4},values:{neighborFloors:2},verified:true,area:null}).value,2);
+assert(interpret("loures","colmatar-a","Loteamento").scenarios.some(x=>x.value===1400&&/não apenas habitação/.test(x.condition)));
+assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.value===13&&/10–13 fogos/.test(x.condition)));
+const realPalmela=read("data/palmela-loteamentos-sig.json").records.find(x=>x.objectid===1214);
+assert.equal(realPalmela.nprocesso,"L-30/01");assert.equal(realPalmela.numalvara,"247");
+const realPlanDocs=[realPalmela.plantasintesepdf,realPalmela.plantasintesedwf].map(url=>({type:"plan",url}));
+assert.deepEqual(realPlanDocs.map(x=>env.permitPlanVersion(x.url)).sort(),[3,4]);
+assert.match(env.permitPlanWarning(realPlanDocs,realPalmela.alteracoes),/aditamentos distintos \(3, 4\)/);
+assert.match(env.permitPlanWarning([realPlanDocs[0]],realPalmela.alteracoes),/última versão/);
+const realSeixal=read("data/seixal-loteamentos-sig.json").records.find(x=>x.objectid===4233);
+assert.equal(realSeixal.alvara,"4/81;10/24");
+const realSeixalRow=inventory.find(x=>x.municipio==="seixal"&&x.process==="95A73");
+assert(realSeixalRow);assert(!env.inventoryExact(inventory,"seixal","","4/81").some(x=>x.id===realSeixalRow.id));
+assert(env.inventoryExact(inventory,"seixal","95A73","").some(x=>x.id===realSeixalRow.id));
+assert(realSeixalRow.links.every(x=>/Ficha oficial do objeto SIG/.test(x.label)));
+
 const out=[];let designationCases=0;
 const descendants=(node)=>node?[node,...(node.children||[]).flatMap(descendants)]:[];
 for(const mu of c.municipalities){
@@ -148,4 +185,4 @@ for(const mu of c.municipalities){
  }
  out.push({municipio:mu.municipio,observed:mu.rows.length,matched,interpreted,contextOnly:context,partial:!mu.completePages,unmatched});
 }
-console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,inventoryRecords:inventory.length,coverage:out},null,2));
+console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,manualMunicipalityChecks:review.municipalities.length,realDocumentCases:review.realDocumentCases.length,inventoryRecords:inventory.length,coverage:out},null,2));
