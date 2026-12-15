@@ -60,9 +60,10 @@ for (const id of tasks.keys()) visit(id, new Set());
 
 const readEvents = file => read(file).trim().split(/\r?\n/).map(line => JSON.parse(line));
 const productEvents = readEvents('aplicacao.jsonl');
+const publicFields = new Set(['data', 'tarefa', 'tipo', 'agente', 'modelo', 'esforco', 'descricao', 'referencia']);
 for (const event of productEvents) {
-  assert(event.tipo !== 'consumo' && !('janela' in event) && !('tokens' in event),
-    'Guardar métricas da conta apenas em privado');
+  assert(event.tipo !== 'consumo' && Object.entries(event).every(([key, value]) => publicFields.has(key) && filled(value)),
+    'Usar apenas campos públicos de texto e guardar as métricas da conta em privado');
 }
 const events = [...readEvents('historico.jsonl'), ...productEvents];
 let previousTime = 0;
