@@ -489,6 +489,71 @@ async function verifyMunicipalGap({page,select}) {
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
 }
 
+async function verifyHistoricalLibrary({page}){
+  await page.locator('#lp-open-library').click();
+  await page.locator('#lp-library-inv-tab').click();
+  const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
+  const result=page.locator('#lp-library-main .lp-library-entry');
+  await search.fill('odivelas arroja 1/77');
+  assert.equal(await result.count(),1);
+  assert.match(await result.innerText(),/1\/1977 - Arroja/);
+  await result.locator('summary').filter({hasText:'lotes históricos'}).click();
+  const text=normalize(await result.innerText());
+  assert.match(text,/dados de arquivo.*lote 1 · 8 fogos · r\/c \+ 3.*923,40 m².*238,00 m²/);
+  assert.match(text,/lote 4 · 7 fogos · cave \+ r\/c \+ 2.*887,50 m².*245,70 m².*t2 na cave/);
+  for(const id of [7590,7591])assert.equal(await result.locator('a[href*="/file/'+id+'/"]').count(),1);
+  await search.fill('1/1977 arroja');
+  assert.equal(await result.filter({hasText:'Consultar lotes históricos'}).count(),1);
+  await search.fill('arroja 1/77 lote 2');
+  assert.equal(await result.filter({hasText:'Consultar lotes históricos'}).count(),0);
+  await search.fill('odivelas casAl do Marco 2/DPU/2005');
+  assert.equal(await result.count(),1);
+  assert.equal(await result.locator('.lp-history-lot').count(),0);
+  await page.locator('#lp-close-library').click();
+}
+
+async function verifyStreet({page,select}){
+  const sample={...fixtures.find(f=>f.municipio==='setubal'),sourceDate:'2026-09-30'};
+  for(const failure of [false,true]){
+    await select(sample,failure);
+    await page.locator('#lp-pq-pdf').click();
+    const host=page.locator('#lp-report-context-inputs');
+    if(failure){
+      assert(await host.isHidden());
+      await closeDialogs(page);
+      continue;
+    }
+    const result=host.locator('#lp-context-live'),confirm=host.locator('#lp-context-verified');
+    assert(await host.isVisible());
+    await host.locator('#lp-context-meanHeight').fill('11.5');
+    await host.locator('#lp-context-maxHeight').fill('13');
+    assert.equal(await result.innerText(),'');
+    await confirm.check();
+    assert.match(await result.innerText(),/11,5 m/);
+    await host.locator('#lp-context-maxHeight').fill('10');
+    assert.equal(await result.innerText(),'');
+    await confirm.check();
+    assert.match(await result.innerText(),/10 m/);
+    assert.equal(await page.locator('#lp-height-budget').inputValue(),'');
+    await page.locator('#lp-report-use').selectOption({label:'Comércio / serviços'});
+    assert(await host.isHidden());
+    assert(await confirm.isDisabled());
+    await page.locator('#lp-report-use').selectOption({label:'Habitação'});
+    assert(!await confirm.isChecked());
+    await confirm.check();
+    await page.getByText('Simulação aritmética (opcional)',{exact:true}).click();
+    await page.locator('#lp-report-imp').fill('40');
+    await page.locator('#lp-report-ref').fill('Simulação com altura de referência');
+    await page.locator('#lp-report-confirm').check();
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor({state:'visible',timeout:6000});
+    const report=normalize(await page.locator('#lp-preview-content').innerText());
+    assert.match(report,/altura de fachada — cenario pela envolvente 10 m/);
+    assert.doesNotMatch(report,/estimativa fisica/);
+    await closeDialogs(page);
+  }
+}
+
 async function verifyStoreys({page,select}) {
   await select(fixtures.find(f=>f.municipio==='setubal'),true);
   await page.locator('#lp-pq-pdf').click();
@@ -862,6 +927,8 @@ async function run() {
     }
     await verifySearch(harness);
     await verifyPointNavigation(harness);
+    await verifyHistoricalLibrary(harness);
+    await verifyStreet(harness);
     await verifyStoreys(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
