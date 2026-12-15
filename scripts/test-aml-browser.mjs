@@ -595,6 +595,44 @@ async function verifyResidual({page, state}) {
   console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
+async function verifySearch({page,state}){
+  const fixture=fixtures.find(f=>f.municipio==='lisboa');
+  const [lon,lat]=fixture.pt;
+  const field=page.locator('#aml-address'),results=page.locator('#aml-address-results');
+  const search=async q=>{await field.fill(q);await field.press('Enter')};
+  let calls=0;
+  const route='https://nominatim.openstreetmap.org/**';
+  await page.route(route,async request=>{
+    calls++;
+    const q=new URL(request.request().url()).searchParams.get('q');
+    const match={lat,lon,display_name:'Local de ensaio, Lisboa'};
+    await request.fulfill({headers:{'access-control-allow-origin':'*'},json:q==='1000-001'?[match,{...match,lat:0}]:[]});
+  });
+  try{
+    await search('ab');
+    assert.match(await results.innerText(),/três caracteres/);
+    await search('-9.13, 38.71');
+    assert.match(await results.innerText(),/latitude/);
+    assert.equal(calls,0);
+    await search('Morada fictícia');
+    await results.getByText('Introduzir coordenadas').click();
+    assert(await page.locator('#aml-coord').isVisible());
+    await page.locator('#lp-tools summary').first().click();
+    state.fixture=fixture;
+    await search(lat.toString().replace('.',',')+'; '+lon.toString().replace('.',','));
+    await page.waitForFunction(pt=>document.querySelector('#lp-pq-coords').textContent===pt,lat.toFixed(6)+', '+lon.toFixed(6));
+    assert.equal(calls,1);
+    await page.waitForTimeout(1250);
+    await search('1000-001');
+    await results.getByText('Local de ensaio, Lisboa').waitFor();
+    assert.equal(await results.locator('button').count(),1);
+    await results.locator('button').click();
+    assert.equal(await field.inputValue(),'Local de ensaio, Lisboa');
+    assert.equal(await results.innerText(),'');
+    assert.equal(calls,2);
+  }finally{await page.unroute(route)}
+}
+
 async function verifyPointNavigation({page,select}){
   const original=page.viewportSize();
   try{
@@ -686,6 +724,7 @@ async function run() {
         await closeDialogs(page);
       }
     }
+    await verifySearch(harness);
     await verifyPointNavigation(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
