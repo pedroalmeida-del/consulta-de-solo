@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consulta de Solo</title>
+<meta name="description" content="Veja como qualquer terreno em Portugal Continental está classificado no PDM em vigor.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAMIklEQVR42u1bfYxU13X/nXvvezOzu3xEqhM53x9qI+2mVE5cF9jFxmmo0iapGktv69YsGDuJo7SRGtvB7OLkzVNidgmqKlEpihEGAYuNZvolR6SiiYrBLBAX2tiGbatYlZ2kpIndxgvMzsy7957TP2YGhmX5WHZ2WQvuX7vSvPvu+d17zvmd37kPuDlujpvjRh40Wy8SgCBTWBg1HnuLD4ljVYgifU3PFiItIvSWPAESxwr5RKi+74e/EuU63v5r2bGxsSs+u2ABsKj/6V81/i9EkY4KRSZq/YmYCQBI4pgoSRgARtbd/9uk+F4An1JEt3hmEBFdxlVE1Vb2sgL9rRb3N7dv2P3zBqiNeeckACJCRCQAMNK/8iNGq7Ui6G0Lw0zqPTwz6CpDQagVlCKMp+l/C6vNIY8/efvG4lghinRvsejnHACN3ZE4Vkfdf60FVH8uMPPL1oIZniAkIJoKnEQkRikdGo2ytS+y44e7Nw7/cxzHKp8kQi0IktRK4w/2r7klIN6WDfWnq9bDs3gQFDW/R4RBJCIAASK1gC8ACLU/Lvi9iAiBOBNo7VlSx/7xpRt2bRKp/X66IFCrjH/+sb73GqOKbaG5o1S1XgSK6AJDGABCo1WgNRTVzawjwCJgFlSdB4t4EVHNsUJEWCmlMkajnKabugeH1+L843JdAIjjWCVJwoe++sA7dei+mwuCj45XrQPBNO8gQMiFhgCgYt1PBXKSBCeg8BNicqzQToLfgKALwKL2bNBRdR7Oswegm+dSRJwNjS5V7eaFYeWrRXS6ZBqBkaZFbOKYnsOrYWj52XmZzIozlaojombjOTBaKSJUnRtRkK0c4HvdyfAvLzXvwf41nYH2fyyMB9rC4N3jqRUROZc5RMR1ZENTqth9qJQ/u+SvipW6ITK7ANSP/qF1fd+YlwsfL1VSh2bjWTgbGmU9/8ILD6TBB3fenSSuZgSo2BupWzp/ee79y7GcKUmkwf4OD6x6l0C+Fij9EIvAMQsRcUcm0KWK3cvO/EnPpm1natjMsgs0jD88sOoOTfScABkvQueCl8BnQ6NT51/y7O/rHhw+cbWERuJYYXSUqJ7qRtatXKOV+jaIMtnAUNnafT41Uc3482l3dgGov3ikv+/Z9kz4mVJqPdV9VUQ4FwYqdf4lWPepxd/a/bP98V1meXLAT+WYxnGsukZHqbdY9IfX90UB6T2W+bmSL9+zYmNxrFWkaMoANIjIyPqVSw30AS+iz80lwkZrYsj/eO9/r3tw+MT++C5zd3LAXWENlwKGClGkeotFf2jdqj+ET4/1bNpzqpWMUE31gaizs7ZYUV/IhsaIgJuB1IrIOu6/nPEiQoUo0lI3/jIFk/QWiz6OY9UztPPZnk17TomAWkmHaWppDypJwMcG7ru1yup4YPStrsZvFQCfDYwer6YHsh9oW/GxU7d6TMLWJu5ecxCrAzJpRJ9YXLVqmKn8uGs0IqCIKsxHw4BuTZ0XIlIN5ioiUKS+fftDW2whinQvwBP9mpKEf9B/7zs6dGYVs9x5ZEDmHxmgHxPo72nDjr2XcgtKEkbS+srNXBsH4MWBDmE9MwAtIhIarSrWnWLx3weAqFDk5vPVIE0H+/vuymj1VDYwH2IWCABFdKdjfvDwQN/2MMj9+cfyT5briX/GBZEpxYCoUGQAUILbLlRviAOtQUQ/Wjb09K8EF+bmuvEysv5P3xcotTtj9IfOVlJXts6XU8ulqvWp835hW25NNa18g4gkH8ezolZNBQAiqtUmDLydRdBQaxoVDSCjAFCMogvmzdcPjmLzZ+2Z4F2lqm0wRk1EiggaInSmknqCfPFo/5rOJEk4jmM1ZwBobOdz+fszitAm0nw6hTwLAHptMspMScIn4igUyIrUeZn0vUTKMaMtE7YJ8ScAIN81SnPKBQBgHjIKgJaJiVwEXrh8KeTOIsyCMF9qjPHSBQZBRHjhbGmWUwbgDKoMwNMEGxURjKIFl0q05uftZRH6P0UkchmGyQISwhtzDoCGwcvzO6pCKF0o65EoRRChD15Aluo5vRBF+vYtWywB/xgYTSD4SYznQCuMV+1pYvknAMif7JxTWUAapIUYrysiNAoRIoBZILV6HhOZWlQosADEznynVElf6ciEAQQOgAfgReCJiNqzoSKSzUuHhl9ppM055QLF3lp09yLHL0QGKvUeRPitF9bf/x4BqDmCE5FAgJ5N206JcveUU3c8FxrTFga6LQx0RybQmsifHq9sXPLjSl5EKF8rjWd8XBMRMkodTb1HXfYCEciz+LYweFupUv0sAZsLo6NqQqdH4jhWS5Pk5e99+b6PL5yPzwjLJ4iwEIKTTvi7dw4N/7C5LYS51hpruMCR/gffwWSPBVq927l6LSDCoTEq9e4/coFa8g94/+l8Pi8T6/XLHe16mT1pS6xWC1w836yXww0DRtb1be3IhQ+erVhPdF4LaM+E6mwl/WbP0K6v7Y9j01CBJgJZ7I1U1NkpeQBdo6MUdXbK1VR5rRBBpuUCXaM1cqKV2lquutV14+uyNlEltRxo/ejIwOqj3UmydzIQajT5ys2NOIbKJxAC5Oj6VY8KyV4i+vdWNkemzAMa9fniDTuOssje9jCguiYAAsiLEClkjcL25x/r67k7SVwhivRUaW0hinSSgAmQkf6+fEc2s4lE7Xn+sb739haL/lobri3VBF94vO82FjpIoDbXpAmKCIdGK8c8xsxf7B4c3tMwqpEWJ/q6AJSPY+rqGqWot8gEyL5HVrbPC9W3wkB/yTrvMoExVedPMOynu594+rVWpMrpq8L9fV+flw2Ts9XzumADBKO1EhF45q0ksnHp0PArE/05n8/TZG2uw+tXfpJASdYEd4xbJ406vC00umLdi/D0R0s27nh1ujFh2n2BI/NPZ+T1N/a1ZcNl49WUzwkkjbYWEbWFAcZT+wZARU/8d1W2Lz8ffvj15t3bH6/Omqp6p4ZbJoruVYRPZoxBObUT5oRvzwS6VE1/xOI/3jP09JuNGmLWO0Pn5PHH7/9NJThIJAucv6j9LQBYK6VzgUbZOngvPxXgNSH8jIAqAQtE5P1E9L5sYN6miDCeWojIBcY3JPdcxujx1A7fcmbh53598+b0UqlzVnqD51TidavWZEOzLXXOSy240oTUJwCYCCrQirRSNRYFQCBgAZz3cJ65fqQnmaPWbKla/28q8MsXJ7tPT9cFpi049BaLXIgi3T20c3vZ2i25MNCNrDAh9VE9ZZJ1nivW+fHU+vHU+nLqfCW17Lw0NEZ90eaIsNGKrPNves9rFie7T8dxrK5LY2QyYgMCfvDYF+a3mfLBnAkWTfTd6b6CCBxqo8dt+rllg8NPtYoLtGSBRBDEMa3YuGWMhD5vvR/TWpGISIsA5lwQ6LK125uMvz6NkUuCkCRciCK9dMPOF6qOBwKliIi4BdduOBcaPZ6mx03IfyEiFNWMbwm4Gi0chdFRdEWR/oMtz7yweumiD3Rkg9tSx57o2oAWETFaEYu86Tz1dj+x69U8oOjAAbluktgVAoqc7CyKAGREHilV0pPZQOvG7ZApL64mt1Nq+dFlQzuOF6JIt/qWWMtl5yQBI47pd4Z2/S+IHrCezxqlMNV4IIDPhYEup3brso27trXS72cUgInxwDEPBEarqcQDEeFcYHS5av9Vh/yIAFRvyshbAoBmftAzuOuvx63d054JtAj81fp96vwYgDWLk92nEcc0E7dEZxQAAHKypg6Trbgvl6p29CrigSgi1kqRdfzwksGdL82E38/qbfFz1+jW9/WEUPsAZB0LNV+hay50OrKBPlNJt/QM7nqoye9lzjRGrjUeLHti1yHLvK4WDy6myo18X6rYY1nOrRWRGfP7GeMBV+IHv//kM0dXL/3Ih9uz4aLUs6f6BtT8XhOzjJFS99wx+NRreUDR3QdkzrXGpssPCOFXSlX7nxlzPh4oItZE5Lx7ePE3t784034/6wA084Mlg0/9gsV/3rOUdY0f2FwY6Kqz3+keGt7e6tvgc+aTmYn6wZH1fQ9nTfCXShFK1fRf2Aa/+/2295RadQt8zg6pfVChRECH1q165tjX1/zkh2tXdZ1rfuAG+lhLCpHe/6Woo/mG2A054hto5y/+vuhG3vmb4+a4Oa77+H/FiPka8phHuwAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+      integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+  :root{
+    --brand:#C67A5E; --brand-deep:#A4431F; --accent:#E6BEAF;
+    --ink:#2A2A2A; --body:#3F3F3F; --muted:#767676;
+    --grey:#F0F0F0; --line:#E4E4DE; --white:#fff;
+    --wash:#FBF3EF;
+    --r:10px;
+    --hdr:64px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; font-family:Figtree,system-ui,-apple-system,sans-serif;
+    color:var(--body); background:var(--white); -webkit-font-smoothing:antialiased;
+    font-size:15px; line-height:1.5;
+  }
+  button{font-family:inherit;}
+
+  /* ---------- header ---------- */
+  .hdr{
+    height:var(--hdr); flex:0 0 var(--hdr); background:var(--ink); color:#fff;
+    display:flex; align-items:center; gap:14px; padding:0 20px;
+  }
+  .logo{height:27px;width:auto;flex:0 0 auto;display:block;}
+  .divr{width:1px;height:24px;background:#4A4A4A;flex:0 0 1px;}
+  .tool{font-size:14.5px;font-weight:600;color:#fff;line-height:1.1;white-space:nowrap;}
+  .hdr .sp{flex:1 1 auto;}
+  .lang{display:flex;border:1px solid #4A4A4A;border-radius:50px;overflow:hidden;}
+  .lang button{
+    background:transparent;border:0;color:#B9B3AF;font-size:11.5px;font-weight:600;
+    letter-spacing:.06em;padding:6px 11px;cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:var(--brand);color:#fff;}
+
+  /* ---------- shell ---------- */
+  .shell{display:flex;height:calc(100% - var(--hdr));}
+  #map{flex:1 1 auto;min-width:0;background:var(--grey);}
+  .panel{
+    flex:0 0 400px;width:400px;border-left:1px solid var(--line);
+    display:flex;flex-direction:column;overflow-y:auto;background:var(--white);
+  }
+  @media (max-width:520px){
+    .hdr{padding:0 13px;gap:10px;}
+    .logo{height:21px;}
+    .divr{display:none;}
+    .tool{font-size:12.5px;}
+  }
+  @media (max-width:360px){ .tool{display:none;} }
+  @media (max-width:860px){
+    html,body{height:auto;}
+    .shell{flex-direction:column;height:auto;}
+    #map{flex:0 0 44vh;height:44vh;}
+    .panel{flex:1 1 auto;width:100%;border-left:0;border-top:1px solid var(--line);
+           overflow:visible;}
+  }
+
+  /* ---------- mode ---------- */
+  .mode{display:flex;gap:7px;padding:16px 20px 0 20px;}
+  .mode button{
+    flex:1 1 0;background:var(--white);border:1px solid var(--line);border-radius:50px;
+    padding:9px 10px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;
+    transition:.12s;
+  }
+  .mode button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+  .pad{padding:18px 20px 22px 20px;}
+
+  /* ---------- empty ---------- */
+  .empty{text-align:center;padding:20px 24px 30px 24px;}
+  .empty > svg{margin-bottom:14px;}
+  .empty h2{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 7px 0;letter-spacing:-.01em;}
+  .empty p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.52;}
+
+  .locbtn{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+    background:var(--white);border:1px solid var(--line);border-radius:50px;
+    padding:9px 16px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  .locbtn:hover{border-color:var(--brand);color:var(--brand-deep);}
+  /* icons were landing at flex-start, sitting ~7px above the text centre */
+  .locbtn,.btn{line-height:1.15;}
+  .locbtn svg,.btn svg{align-self:center;flex:0 0 auto;display:block;margin:0;}
+
+  /* ---------- result ---------- */
+  .muni{font-size:11.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--brand-deep);}
+  .klass{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.14;margin-top:7px;}
+  .kat{font-size:15.5px;font-weight:600;color:var(--brand-deep);margin-top:5px;line-height:1.3;}
+
+  .desig{
+    margin-top:16px;background:var(--wash);border-radius:var(--r);padding:13px 15px;
+    font-size:13.5px;line-height:1.46;color:var(--ink);
+  }
+  .desig .lbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--brand-deep);margin-bottom:5px;}
+
+  .rows{margin-top:16px;border-top:1px solid var(--line);}
+  .row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .row .k{flex:0 0 136px;font-size:12px;color:var(--muted);line-height:1.38;}
+  .row .v{flex:1 1 auto;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.38;}
+  .row .v small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px;}
+
+  .flag{
+    margin-top:14px;border-left:2px solid var(--brand);background:var(--wash);
+    border-radius:0 var(--r) var(--r) 0;padding:12px 14px;font-size:12.5px;line-height:1.5;color:var(--ink);
+  }
+  .flag b{font-weight:700;}
+
+  .cta{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);}
+  .cta h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 6px 0;letter-spacing:-.01em;}
+  .cta p{font-size:13px;color:var(--muted);margin:0 0 13px 0;line-height:1.5;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;
+    text-decoration:none;border:0;border-radius:50px;padding:12px 22px;
+    font-size:14px;font-weight:600;cursor:pointer;transition:.12s;
+  }
+  .btn:hover{background:var(--brand-deep);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand-deep);background:transparent;}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;}
+
+  .btn.big{width:100%;justify-content:center;padding:15px 22px;font-size:15.5px;}
+  .bhint{font-size:12px;color:var(--muted);margin:9px 0 0 0;line-height:1.45;text-align:center;}
+.done{margin-top:14px;padding:14px;border:1px solid var(--rule);border-radius:12px;background:#fff;text-align:center;}
+.done .ok{font-weight:700;color:#2A2A2A;font-size:14px;margin:0 0 4px;}
+.done p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.45;}
+.done .btn{width:100%;}
+  .gate{position:fixed;inset:0;z-index:4000;background:rgba(20,20,18,.55);
+        display:flex;align-items:center;justify-content:center;padding:20px;}
+  .gate .bx{background:#fff;border-radius:14px;width:100%;max-width:400px;padding:26px 24px 22px 24px;
+            box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:92vh;overflow-y:auto;}
+  .gate h3{margin:0 0 6px 0;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.015em;}
+  .gate p.sub{margin:0 0 16px 0;font-size:13px;color:var(--muted);line-height:1.45;}
+  .gate label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin:12px 0 5px 0;}
+  .gate input,.gate select{width:100%;border:1px solid var(--line);border-radius:9px;
+        padding:11px 12px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;}
+  .gate input:focus,.gate select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
+  /**
+ * ▶▶ A VERTICAL SWIPE BELONGS TO THE PAGE. THE BROWSER ENFORCES IT.
+ *
+ * Leaflet sets `touch-action:none` on its container, which claims every
+ * gesture including the one a thumb makes to scroll past the map. `pan-y`
+ * hands vertical panning back to the browser and keeps the rest: a horizontal
+ * drag still moves the map, pinch still zooms, a tap still looks up.
+ *
+ * 🔴 TWO EARLIER ATTEMPTS, BOTH MEASURED WRONG BEFORE THIS ONE.
+ *   1. Disable dragging until the map is tapped. Fixed the first swipe only:
+ *      measured 486px before the tap and 0px after, for the rest of the visit,
+ *      and the tap is the one thing every visitor must do.
+ *   2. Enable dragging only while two fingers are down. The page scrolled
+ *      correctly, but the map never moved: `matrix(1,0,0,1,0,0)` after a full
+ *      two-finger drag, because enabling Leaflet's handler mid-gesture leaves
+ *      it with no start point. It would have advertised a gesture that does
+ *      nothing, which is worse than the bug.
+ *
+ * 🔴 AND A THIRD ATTEMPT, `touch-action:pan-y` ALONE, ALSO MEASURED WRONG.
+ *      With Leaflet dragging enabled the map panned horizontally as intended
+ *      but the page still moved 0px vertically, because Leaflet's drag handler
+ *      calls `preventDefault` on touchmove and a `preventDefault`ed gesture
+ *      never reaches the browser's scroller whatever `touch-action` says.
+ *
+ * 🔑 SO DRAGGING IS OFF ON TOUCH, FULL STOP, and this declaration is the belt
+ * to that braces: with no handler claiming the gesture, the vertical swipe is
+ * the page's by default. What it costs is one-finger panning of the map, which
+ * is the right trade for a tool whose gesture is a TAP: pinch still zooms, the
+ * zoom buttons still work, and the page can always be scrolled past. Trapping
+ * every scroll to preserve a pan nobody asked for is the worse bargain.
+ */
+#map, #map .leaflet-container{touch-action:pan-y;}
+
+.maphint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;
+    background:rgba(42,42,42,.86);color:#fff;font-size:12.5px;font-weight:600;
+    padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;
+    box-shadow:0 2px 10px rgba(0,0,0,.25);}
+  /* 🔑 44px MINIMUM ON TOUCH. Measured at 26px (PT/EN), 28px (zones) and 35px
+     (the mode tabs), against the 44px both platform guidelines ask for. These
+     are the controls that decide which audience the visitor is, so a missed
+     tap here costs the segmentation the whole tool is built on. */
+  @media (pointer: coarse){
+    .lang button{min-height:44px;min-width:52px;}
+    .mode button{min-height:44px;}
+    .ztoggle{min-height:44px;padding-left:14px;padding-right:14px;}
+  }
+  .cta.done h3{color:var(--brand-deep);}
+  .cta.done .more{font-size:13px;color:var(--muted);margin:14px 0 0 0;text-align:left;}
+  .cta.done .btn{margin-top:12px;}
+  .gate label.chk{display:flex;gap:9px;align-items:flex-start;margin:16px 0 0 0;
+    font-size:13px;font-weight:400;line-height:1.45;color:var(--ink);cursor:pointer;}
+  .gate label.chk input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0 0;
+    padding:0;accent-color:var(--brand);cursor:pointer;}
+  .gate p.cnote{margin:7px 0 0 25px;font-size:12px;line-height:1.4;color:var(--muted);}
+  .gate .err2{color:var(--brand-deep);font-size:12.5px;margin-top:10px;display:none;}
+  /* 🔴 THE PRIMARY ACTION IS ALWAYS VISIBLE. On a 320px-wide, 568px-tall phone
+     the four fields plus the consent line are taller than the dialog, which
+     then scrolls internally and pushes "Continuar" 61px below its own fold.
+     Measured: button bottom 629 in a 568px window. A submit button a person
+     has to discover by scrolling a box they did not know scrolled is a form
+     they abandon. Sticky costs nothing on a large screen, where the bar simply
+     sits where it would have anyway. */
+  .gate .acts{display:flex;gap:9px;margin-top:18px;position:sticky;bottom:-22px;
+    background:#fff;padding:12px 0 10px 0;margin-bottom:-10px;
+    box-shadow:0 -10px 14px -10px rgba(0,0,0,.14);}
+  .gate .acts .btn{flex:1 1 auto;justify-content:center;}
+  .caveat{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:16px;}
+  .src{font-size:10.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);
+      padding:14px 20px calc(22px + env(safe-area-inset-bottom,0px)) 20px;margin-top:auto;}
+  .src a{color:var(--muted);}
+
+  .spin{text-align:center;padding:40px 20px;color:var(--muted);font-size:13.5px;}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brand);
+       margin:0 3px;animation:b 1s infinite ease-in-out;}
+  .dot:nth-child(2){animation-delay:.16s;} .dot:nth-child(3){animation-delay:.32s;}
+  @keyframes b{0%,80%,100%{opacity:.25;transform:translateY(0);}40%{opacity:1;transform:translateY(-4px);}}
+
+  .err{margin:0 20px;background:#FDF6F2;border:1px solid var(--accent);border-radius:var(--r);
+       padding:14px 16px;font-size:13px;line-height:1.5;color:var(--ink);}
+
+  .leaflet-container{font-family:Figtree,sans-serif;}
+  .legend{
+    position:absolute;z-index:500;left:12px;bottom:22px;background:rgba(255,255,255,.96);
+    border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.09);max-width:200px;
+  }
+  .legend .lt{font-family:inherit;font-size:10px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+  .legend .li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);margin-top:5px;}
+  .legend .sw{width:14px;height:14px;border-radius:3px;flex:0 0 14px;}
+  .legend .zoomnote{font-size:11px;line-height:1.4;color:var(--brand-deep);margin-top:8px;
+    padding-top:7px;border-top:1px solid var(--line);}
+  .ztoggle{
+    position:absolute;z-index:500;right:12px;top:12px;background:rgba(255,255,255,.96);
+    border:1px solid var(--line);border-radius:50px;padding:7px 14px;font-family:inherit;
+    font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.09);
+  }
+  .ztoggle[aria-pressed="false"]{color:var(--muted);}
+  @media (max-width:520px){ .legend{left:8px;bottom:18px;padding:8px 10px;max-width:170px;}
+    .legend .li{font-size:11px;} .ztoggle{right:8px;top:8px;padding:6px 12px;font-size:12px;} }
+  .hint{
+    position:absolute;z-index:500;left:50%;transform:translateX(-50%);top:14px;
+    background:rgba(42,42,42,.9);color:#fff;font-size:12.5px;font-weight:600;
+    padding:8px 16px;border-radius:50px;pointer-events:none;white-space:nowrap;
+    transition:opacity .3s;
+  }
+
+  /* ---------- print: the one-pager ---------- */
+  .sheet{display:none;}
+  @media print{
+    @page{size:A4;margin:16mm;}
+    body{font-size:11pt;}
+    .hdr,.shell,.src{display:none !important;}
+    .sheet{display:block;}
+    .sheet .sh{border-bottom:2px solid #2A2A2A;padding-bottom:9mm;}
+    .sheet .shlogo{height:11mm;width:auto;display:block;}
+    .sheet h1{font-size:22pt;font-weight:800;letter-spacing:-.03em;color:#2A2A2A;margin:9mm 0 1mm 0;line-height:1.1;}
+    .sheet .k2{font-size:13pt;font-weight:600;color:#A4431F;margin:0 0 7mm 0;}
+    .sheet .m2{font-size:9pt;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#A4431F;}
+    .sheet table{width:100%;border-collapse:collapse;margin-top:3mm;}
+    .sheet td{padding:3mm 0;border-bottom:1px solid #E4E4DE;font-size:10pt;vertical-align:top;}
+    .sheet td.k{width:52mm;color:#767676;}
+    .sheet td.v{font-weight:600;color:#2A2A2A;}
+    .sheet .note{margin-top:7mm;background:#FBF3EF;padding:5mm;font-size:9pt;line-height:1.5;color:#2A2A2A;}
+    .sheet .ft{margin-top:9mm;border-top:1px solid #E4E4DE;padding-top:4mm;font-size:8pt;color:#767676;line-height:1.55;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAB8CAYAAACfQkKLAAAoRklEQVR42u2dedhd0/n3P3fmRGZDyEDETIOSIEcRs2pRc6me9k0NNZZqq++pVlt+J1pt/bSU6lvqoIaaap6J4ZgSIghJESEJiQiJDDKu94+1Hj2ePsM+e629zz7Pub/Xta9WzrPX3ntN97qn7y3GmB7AQMLgQxFZiULR4DDG9AH6BGhqDTBfRFZpryqSRrmQF2ATYAtgM2AEsAGwvpvP3YFOQFc3N1cDK4FlwALgA2Am8A4wDXglVywt0p5NB2KM2RO4IlB7h4vIq9qtn2/qewFnJdT828DZWdnojTEXA5tmqPuXAouAua6vpgBTRGRFSv1xGnB6gKaWuHU1Q1fU5327DnAx0D+hR5wmIjMbSIivDewG7OSuEcA6ngfSVU7AzwNeBZ4FngBeyxVLKzIyj4YBR3WQYZwrIteJMeYg4M5AjY4SkUm65Xw+Yf6QoECf6/p7Vka+dSKwY8aHZBFwDXC9iDyXcH8Ugf8boKlP3ThP1xX1ed/uAjztNMUkkBeRazu4EO8FHAh8C/g60CWlR88GrgZuyBVLU2s8j8YCj3WQIZ0kIqO6OBOKIvxk6QaMSfAR6wHbALO0tyOjr9OaTzfGTAXOEpEHE3pWN+3uxJBLUJgDHA5c20EF+UigABwC9KzBKwwBzgXOLRfyr7kD9qW5YmmZTmt/dAF6azckglFY01VSEKy56AHt6ljYGnjAGHMD8BsReVm7pC4OymsBX0n4MfsZY3qLyOIOIsT7YU3qZ7r/zcphcxvgt8DZ5UL+auAm4OVcsWR0psdDJ+2CxLAT1g+VJMYYY/RA5odjgJuMMWONMboeso8hwOiEn9ET2K4DCPLO5UL+K1gT9z+BvTNqORoE/BS4GzizXMivr9NcBXrW8JUU+neYuxR+2AIbR3KwCvXMY1tgKOmY9etZmA8F/g48AhwK9KiTw9ofgCfLhfy4ciGvbiuqN7krCG4W7AuMTOFRvZ0m8br2ujf6AH8DTgNu0O7I9EEZFeitCvIezrR+EjC8Tsd4U+By4OhyIV8AXlQzvGrotT5pDknpWTupVhkMA4HfGGMGa1eQZVdWGtjKGDOE+hLmw4EScF4dC3Mqgkr3A24GTnH58QoV6DXBl4G1UnrWrtiIdwXB3BjXG2PUekXmLF+9SS81ckOSzVIJLcwPBJ4CjqQ+zOtRMQK4FPinS7VTqEBPddPp5IRsmoeHjbXng2IscIp2Q+ZwaIpBXT1TXsc+wvzXwL9IzypYCxwOvFIu5LfQZYD60FPEYNLz84GlYNwFeEa7PijOMMY8LCJTtSsyg4NTft5OxpguWaXddQxvBeCHDTL+I4AHyoX8CcAjuWJpjS4J1dDTmHRbpfzM0drtiYzj940xoodlsmD5EmDnlB87HFg3o8K8D/B7wtAL1xM2wpL+7F0u5Dvryvhvga5CPSzGOK2ZDhj520gQ4DBsYQpimmwVYTfytFM018cWKsmaMO8PXAd8uwZ7DRnJW78ZOFqXxX8L9H7aDXUvXIcaY0Z2kP5bDSxu4foEeL/ZNRdbBIIE3SfH6ZTOBHar0f44JmPCfBBwGXBQjZSxNdiCQU3rcnmNuqI/8OdyIX+4Lg2+YBZUDZ2gAXG5GmmTRwKvdIBunCwio6qkAh0LHI8tNtEtcL+eYIz5i4gs1BleUxxWo+fuaoy5PAs0sC5161LgiDS2M2wZ1BeBl4BJwFRgdq5YWtWC+X8zLJXrzsD2WB6Ovgm/Yz/gxnIhPyZXLE2s8fAszkB1SfXzBcbuhKstXy32Bn7RaB0uIkuAe4B7jDFbYMtqfjXgIzZ2m9NTOr1rdlBuqgxGjQrBDCMb5E1XpiDMnwH+CDyZK5ZmR+qgYulTJ/hfxBW1KRfyXZxgPwQ4keRSa7sAE8qF/Pa5YunfNRybwSLyqUa5dywciV/94M5OK4yDHYwxPUWkYasWicg0Y8zRWPrI7waa352BvYwxT4uIslXVBrvgZ3lZ5TEX1qXGbIxOMz8B+B7JuLjexPqkb8kVS1OCnIKsFj8RmFgu5C8EDgDyWNfJgMDvfwkwQ5eJCnQSIHmJi9uBPTxOsj2cJvl8Iw+AiHxqjDkbawLcI6BA6Quo2Z26Y4f7AOuK2tfz+TdS28qNf/A47LeGmdiiLZfmiqWZiZk4iqUlwK3lQv4uYB/gDGAv/AP6VgNXAb9o7gZQga7A0yzYD/gS8QNNLsMWnfAxTe3Z6ALdCfVFxpifALcRhmxjZzc2KtDr76D8mFsT+9bo+b7a+fpOAw3JPLkSGyV/bq5YmpPWt+SKpRXAveVC/kGnsf8v8bMIVgN/Bs7KFUurdYmgeeiET1eLmxe5AHgHa6LywTd1GD7HC27TIhDH+1bapTU5KA/E1q6Pi8exAV0rPdrYzhgzgBqUPwXGB86/fw1L0HNCmsK8uTk+VyzdjQ1m/R+qj5RfDZwPFFSYq0BPCvt43PuhuyZ7bjwjjTGDdCjA+btDVk3bUnuVWuWf+xTLmQK8i/UTx0V3Tw0fjxTYwwLt0wa4FTg6VyzdnwVBmCuWZgEXYIPm5lapmf8+Vywt1uWhAj0pFisfkoO3RGQp1jT4AX4BXGN0RD4X6i+7QxKBaqYr0seBxC82YoBXgTkBXFHfqAF5zOWESf1aDVwPfCtXLL2WpcHNFUuf5YqlEvB1ogUeXoU1s6swV4GeGLbE+ljjoil/fCrW9N5wdZwTRCmgpkiV9dUVfgflrvjxt88QkcUisjKAQE+bMOo4wrl5fgl8N1csLc/qWLs88j2xgXq0kbZ3iprZ2xbo/bUbqCU73HKnRSAiawJsPLsYY5TjmC/40glU416RLobgR71aSbT0En6sgsOMMcNS0s77AmcHaGoVcC5QrAchmCuW5mIDEF9swcLwV+BUjWZvX6Dr5k+QKOi4mO808yZMDkCEso4Oyed4M1A7a2tXpo7N8CNqeqni/78HfFTDdV4NTsMWhsHTZ341ML6eqpI5MpvTgGkVwvwm4DQV5mpyJwWzYF9snmhczGkm0H019A2AzXVkPse8QHzvfT0qryniu498+vwRvpiP7ks+clAK2nnPQNr5nU6jrbsSo7li6Rkskc5CbADc913Km0IFOmmkq/mcpl8XkcrJ+pYT8ngExh2mwwIVboyFgXjd1T2V3kF5AH7538uocLe4mub3eb7WwcaYbgl/+rcC0Ec/C5ydK5ZW1vEUeNodoAqOWlaBEsuQEulFP8+0mkoBtNoYcxdwkkeb+zU6DWwzrNADcN1huGeA56si0jwI7D7g5x77Xn/gy8BzCWnnXbEBbHgW6TgrVyy9VdemGWtZeFKXgW5Q1Fm51Fdb+Lf7PdscRvq1oxvh4Kp+dFKle10rUEAcFVSn79eQta49fBX/4MvfJnXgUKhAp4ObBQdhA3cIvPFMdEEtcdEHW1BCx8j6vfsErAWtIPN0r60dlOfj70fPJRFL4Qqw+Nb2ngz8b65Y0iJCKtAVMTAC8GFm+6QVjWE2ljnOB6NdffZGRx/iE5M0h/ry6qMgi6EFkhIXT/Gy53ttja3AFhob4kcK9Rnwt1yxpPUGVKAriM8e5VMx6JWWSnK6f3shQISwpq/ZQxeBqDMXaHeShlVlY/wyNea2oYm/gF9MxbCEyJsOwKacxsVz2DQ1BepbVFS/6fQE9vdsZlIbvz0KfM2j7R2cMJvX4EO1Q6B2FjrGsajopaskNo72TFd7pY15/zzWKrZRzLZ7O4F+R+Bv3ttzP/5/rkwpCabUdeM/rJj9sKRYHwBTc8XSJzptsyHQ19JuiIXBHpsCFakZreFe4PcebfcEtsemsDQyDgnUzpwY6YMKYpcB9sHrbaQqvoWlV/ZZu6OMMZ2cCT+EoOxN/NLLYF139yQkxAUbj3M0tob5YCy/fHcs6cti4MNyIf8scDdwT52ny1HvJvce2g2xsA1+ecnGaeG0kj/9BtaXTj3WcSYbVpSh+HGBNxcEiuTHrHMAk/bLrQlbl48+MQCDXUg/+lCsDz0ursgVSx8nIMzXA27Euil+io1rGFoh0HsB67m98HvA7cAL5UJ+Z3cQUKgPnUaJwp0hIgsS5iHftcHHaFzAtl7RKZ8KtsOatfHIRHgt4XU1OEB2CwFT9P6RgDDf11k6jqI6V8B22Pzxi3Qqoz70OtEi1sM//zyKgHgev7KNw40xm4vI9AYco9FOawgVEDdJZ34q2Mvz/o9oP9f8hQCK0BHAU4G+eR+Pez+IcICpVpifDFzoUbq1K3B2uZAfgKWf/awB5m23FFgEW9ybKmN7VKATu5Smb573G0TLK13jYUkRrA/5ogYT5r2xjFsbBmpyNi3nNSvIXMzDPGy+eVt4B/gYGODxnD2MMT1E5LMAgWYjPZp4PiRfe7mQ3wq4IFAd9nHAtHIhf1ED5MZfTpiaEdXi/UrufxXo1MREBtHyYacD73pyxe/fSALdGNMLuAybBhQK9+NPSKJof+zWxd9/PllElrbH72+MmQjsi19Vw6H4V/MbgF966QsBhXkv4Gb8ueQrUXTv+FgHn75H1ui50ysFuvrQqQnd65KIGvqcANXXdjLGdKUxBMLmwN+B4wLO7TXAHVWmrCmIzZ3gO26PRPw7XwHTD7/I9Mp2+mUktuOEQN9Es2yPnzlLhAINiutoLFZNp6p5ESqFLeOLNZ2JyZS2ZQcX5D2MMf8HuBXr2ww5r2eg3Nj1sq6WOzcVEa0uBGBj9I3m7kt8a98yrAUvhHbeD5ualgR2SeCgoECD4kIIj23xZx97CctmFWmtuaAsn41j3zqK0u5ijFk7wql/MDAa61LYLyBfe/NguF+JyHyd+Ymvqy7AHp7NfAC8R7Syui8ZY94HNvB43lhs+poPedM6HgfQdwnHXngQ4UiYmmMt4EwgrzNdNfSs4ZsB2njV5cNGwTu0H+TTHo6ivtKW5rdzzXWHoiuxBS36JPQuzwK3xby3uy4VqmX02wT/4MUFVdKl+uDLAQ73/TwDAJcETMNNcs7myoV8f53myQt01dKrw+4B2nid6nipZ3k+b1QErVfxRSwE/iQicTdM9RlStbndl6xlWpXsbZM9n9fTCXVf7RWPYkErAvX/ZgmP70DCBtspWhHoPbUbiGoW7A6M8mxmMVVETIvIcuBh/ANTxugIVoW/YSN+FaQWaNo5gZKptBMhbgIE8lEjt+cSYGUA/3kXki/k1Autb6Am94xhNP5mqblE95834T4sbzLKGpcKngQuEJHV2hWp8QZsR/psftOAmXW8rkyAA0mTHEhaFnTW+gYq0LOGnQO08TatF45oDW9iGbB8sKPjyVbQbmDV8SLysXZFahjqLlJ0ZTWNta/ZfSNjzCY16reegVymK7H11JPEyhDWBIUKdDLE3w7weEs10GmfDcjXj76FuxStYwEwrhGpcmuMPfDjbwd4X0SqWiMuPuL5AHvo4Z6CDo+UN+9ANsfiNovkY1IW6lRXgU5GzILD8KNoBEtS8ni1N7mIeN989CH4E+J0ZHwMfE1E7tOuSHVdCWHynx+kdkxr++MX2IZHylsov/RLCQ/1LPzS+xQq0AkdtDME/8IRcU/CzwXwYeV0GP8Lq52WtruIPKvdkTo2IAzx0eMx7wvhzhrtUZhjgechvV+gcXgQ64JIytdf0jrpKtDJmP+8ZwqFI5I8QW/rIvUVFquAG4BjRUSLr9QGG2NravtiKvGDVOdQOzbGjz0CXvsD6wcah0kJMiLOA/6lUx1liiM7LFa7BGjqrfYKR7SBKcBS/Exsw92p/m0dVT4AfgDcrjztNcUu+Ec/r4lbQlRElhljJuDvTtvVrdFqsQhrdo9LurIN/mmt5IqlVeVC/hIsY1xoRe8WIjL41THGE44TgCqtvirQqd4suHGAdqbEvVFEVhhjHgAO9Xh+f2dpaGSBPhu4Bri82iAqqndxKNpPVwsR1/G2BwEQwN3AKZ6CLOdKaFaLT9wVV6DvGHBIJgAXU1G9KwBmAuMboHzqeBH5lAyY3EW3lkinYF+mtc+IbxZswkOe9wtwcIOO4RvA+cCBwC8TFuYAPXTZtIvB+BdkgerT1WghH903TXGkMaZ/zOhvH2rnUaEGw9VVPx//VD4qiseMyxVLs3WqpyfQe2s3tItvB9C45gbwg08I8C1jjDHr0PF9468AV2MLQowQka1E5BciMiUlE7selIlE1DQ4QDtP4R+B7UswMyKOtSFXLK3CEhnFxVblQn54QKG+EGt2fxD/rJE9csXSozrNNSiODJkFBxDGfz4bG1Hrq0ksIhvug6RwHdbPH+faABv1211EthWRcSJyrYjM0JlMVuufU8OUtZBpoX2Iz1PxEDYOIC6OCDooxdIsbCrhxTEsFyuBu4B9csXSCzrFVaBnDcM8SyxWFo5Yhd/GsxoPPzz/KRqyfYb7e6mIzIl5fSAii6os0KGgrpkXF1M9hzutFGpZHaAIUqeY7qBPPJ57YrmQ7x5YqH8C/BgYh40x+CSCeX0y8FPguFyx9KJObzTKnWyWdQxRwGaxMWZX/KorgX8pVYCcMebvGt2toHaWrz6E4W+fBWxvjBkYIOZhCZZ9LS42x8bafEj11ruZxK9GthmwN3BvYKG+GrijXMjfhc2Q2RdLorOx66+Vbj+aANwJTM8VS4t1dqtAz+qm05Vw7Gqnu4uMUNgOpYqqbwpFAtp5iP1nS8KwvREoyG/zagV6rlhaUS7ky/iVYj2+XMg/nCuWgqdOOcH+lruucNXZegArc8XScp3KKtDrBesHMgtmDSOATVWgK2qIvTrofro/8DTxmO6+S3wL3linQd+T9Ee6QD7VxFEfer1hM2zKWkeD1kdX1BpHd9DvOigmDeyDwL89njsA+FG5kO+qU0sFuoJW+dtFI4wVCkK6sjbHWok6IjYiRinYXLG0CLjf89m7AcfqDFOBriCxcqlZxc6O0laRTAUxzUNv+6DcUTEA2DrmvTfjl77WGbiwXMhvpVNMBbrivwPiduzAn9gfG8CjIBFfqh6WWsdOHfz7RrtDHTFS554LEPdzTrmQ71/vnVgu5AeWC3k9GFcp0HtpN9Ca+WrtBvhGBYmwxOlG1PJBea0GEOi7xuFmd3znvyIMs+UP61yYb4R1QeymQr06ga5aOsmzL+k3KhSAZV0c3gAWiLhsjI/gz03fCRsgd3ydCvMhwJ+x1MDXA9/QZaMmd/Wft4+vOIIPhSJNYde/g39jH2Bb4qeEXRTgHXoCF5UL+T3qTJh3c99/gPunocAfy4W8WhNVoBPXLNgX//rI9YAeDWD+VGjmCPWURZIrlq4GJhImTubhehHqjrDmVuCYZrJpKHB/uZDfVpePCnRikl40it9mrA63IqWD8rrAl3RdRcIvgOWBAjTvKBfyP3Hab1aF+abYKP+vt/InvYBnyoX8oepTV4FeLfZpoG8dZYzprEOuSAEbY6OwGwEjjDHDPO5/HLiPcBktvwJ+kLXo93IhL+VCfjugRPu+8l7AH9FAORXoVWgRnWmsYLEtsTSwCkXSOBhb7a8R0Bk4kvhm92XAmcB7hHOvXQjcUi7kN8yIMO8BfAsbCDiGaFbRocBtKtRVoEfFSGBQA33vEGWNU6RwUO4BfLXBPnt//DjTZ2IDxJYG3O/3Bp4vF/I/LhfyvWsozHcEbgH+SvXpwWuj0e9ocRZSq9EMMB14gmjMT52JxwfQVAzCp+RjV2xg3NU69IoEsQFh0tWWYE3RCyL+/VoxFZcvY61XPtjRGNNJRHzY3652fBFHBhyLQUAR2LNcyF8O3OsqqqUhyAcBJ7lrsEdTTdHv83PF0pO6vCzEGPMY4QKjRonIpDrXJEpYYgZfjBeRQsLv2gl4Fpuv6YMXgZ1FZJXHu0wMxKx3pYic1AHIUyYGEAgAn7p1Nb3O++RAwlQCmwrsLiIfJfy+PwZ+G6CpbURkagCSlVeBpDTq57BBeBOSKodaLuQHAye7KyRh11JgTK5YmhJjjMcCjwV6j74i8ikZMLn30HPN5wO8NrBDoOZeS/w0Zk/+02tVUEKhhE2kz9/+VtLC3OGNQO3sjn+50pkkW51uZ+ABYGa5kL+8XMhvEUiIdy0X8seVC/lHgJnAuQmwbzZFv2v1SKzJVsvtfTF3NETAyKqAGwIRTPu+GOi063d0CigSOCivE1Cgv5bSa78DLPJ0Z4ENsL0igFC/t1zI/x1bMz0pDAK+D5xQLuRnYOu6v+j2mFmuP5Zh0+lMhQzp4awHA7BV9LbDuixyWJKdpPEuMENXWngf+nHOjFErfCwiV+HHYhViAn4MfJjSN78JrMAveliAg7CkDopsoRswzhjzYQ3fYYqIPORx/4bA9hnTnNvDAuDtAO/9FWNMn0Dm2LOx1LlbknyE/qbu+g7/cf28B3wELAZWV0TP98emIw6qgYK4FDg+Vyx9QO1ZN5fV+B2WhBboZ9b4g6YDV3mUvAxF9zoXmJfSN09zi2wDz3Z2Ncb0E5GFKkMzhe7AOTV+hysBH4E+OqCmlpaG/pFbW9sHGL+dsKlZvlr6gnIhfxZwUwDLATHobLfO2NpYA5yXK5aezsC73JuBd3hF/Xz/wXrAZoTz832W4iEmhPY2lI5fNENR3/7zVfgXLiFifMpnAa0BIetCPAwUKjTkRsYNwMXaDWgeegvYlHD559PSemlnynsvEPHEl3QaKMhuKuhUEVmS4nu/RW3ro7dWvOVa4MEGn1MvAReklW6nAr3+8A3C+H9WYlNM0sS0gH4gpYFVEDAgbmPCWb4ercG6WhOgna2JX061JaG+CBsc93aDTqulwOm5YukNXWEq0FvLGz6QcP7zySl/Qii/4h5Y5jiFIhS+E7CttAlE5hKdwIZ23FljQ75Yrliah41In91g82kZcGpG/OYq0Mku/enQgJvAWym/f6jnbQZsotNBQTar+U1L+d0XBBLo3fAnf2pJqD9E4/mQb8XSvipUoLeK7QgXNfpvEVma8vu/ETCNUQkaCJL201ktX6YbNsI7BFYQhnOBKuNT5gRqbidjTBIpXX8EnmqQKTUT+GGuWFqpW0zrAl2JZcJGob5Sg/efB7yfwb5Qgd7Y2AHoGait6SJSi408lFVgIxJwZznhdiwd35++BDg0Vyx9qMtKqV+jEMqQIea2ajUJg+UOJ1B9dLXcKMhQuhqklK5Gy8RNITAAW8mRBIT6e8B5Tuh1RBjgf3LF0ku6pNTk3p5ZsDdhiorUUkMHeIZw+fg76dJQBMAxAdt6ntqRVS0OtNceSbI52Rd20Hl0R65YGq/LSQV6FByGH20qzdIp3qzRd0wJ2NZROi0UngflwYQrdASWUKUWeB2YH0qZNsb0T0hLX40NkOtopUQnAj/QFaUCPSoODtjWUyJSK6KDNzIamaxAze2eWEz63A5UFGmZS7hsmo2SetFcsbQEW/r5zQ4yhxYApzmXgkIFeiT+9pDm5VrmRr6HjQQOgW1cbr5CgQd/OwED4lbV4iNcIF6oSl49SMiP3qzUahGo95oMK4DxwAu6lFSgU0Xk6bCA7dVs8onIioAbTzdglC4PRcyDcmdXOpM6K8hCCvnvuRTe9xrgsjoPgrsTuCRXLK3RFaUCPSp2J5uMbWTA7L6vLg9FTGxAWIKiV+k4Aj3xtFAnBMdTu7gDX5TRfPN4ip0xZiegVwf5nqUi8nwVmsRGBORYBp6soQ8dY8yW2LrEITBPRKZW8ewDsKk5BKhU9zz1raF2xWZOdJSU0DkiMr2K7+/lvj9ULv40EXm/huM5ENg2UHMrRKScilQs5DcFngMG1tFc+wzYL1csPZnCuK4H7O0RAJ0F68Ea/pOuuERQKBQKRYdEuZA/DLi5joiOxuWKpat15FCTu0KhUCioNL/fBlxSJ697pwpzFegKhUKhaB0XuiCzLONF4Ec6VH5Qk7tCoVDQ4U3vmwITgMEZfL3FWL/5MzpSqqErFAqFgjZN728CPwMWZezVlgM/xAbvKVSgKxQKhYJofO9XZyzf/G7gWs03R03uCoVCoaAa03tPLD/61mSDp/3gXLH0vo6MCnSFQqFQVC/Uh2LJcmrJP7IaGJUrlibriKAmd4VCoVAQx58+C/gelsSlVsJ8nApzFegKhUKh8BfqNwLXY/3YaeMO4DodBRXoCoVCoQiDnwOPpvzMKcB3NQhOBbpCoVAowmnp7wNnEa7ee3uYDZyeK5YWa++rQFcoFAoFwStEFrD54CTsNz8fW0lNoQJdoVAoFAmUWr0aW8AlSX/6P4GrcsXSKu11NG1NoVAoFCSVyjYAuA0Ym0DzLwFjc8XSIu1pFegKhUKhSF6oj8QGya1DWJ72A3LF0tPaw6jJXaFQKBSkYX5/BfgO1t9NIGrXU1WYp4cuAMaYrkCPZr+tFJHIxAPGmLXaOCCsEpFlVbTVB1guIiuquKc70A1YKiKrk+ow926tYYWILI/YTm9gELAQ+EhETDt/3wvo7PtsY0xPrGVmWYRndqZtNinj+ntNK/d3A7q3drOIfBpoTJqe0+bYG2M6ue9Z0XxuVfy2qq157/qvSxuv0+q6McaIe0anau9tNh5VrY1mz14DfNbe2LexvhZHvdf11RBgvoh8Emgvaa+POlX00cpWfltZxTrt7NZpF2BWa3O9yvVa1X6YMu4D/gacGKCt67C57gpSNLkbY44AftHstzXAVOAvIjIhwgS+C9iolZ+fEJHTIi6EEVjigSdF5NQqNoEfAXngmyIyNUGBPqWNn0si8rt27h+CjSodA/Rz0aVvusl/R2sbtTHmRtrmX/6biFwSYYP9h9vUThCRd9v5+9FucbeGpa6/32nl/pOBk9sQ6NsGGpPjgTPaG3tjzGDgJuA1Efl+K789JCK/bqONPwF7tLUhisg5rdzbH7iR1ktY3tLOs7d2918uIpdX2UdNz/438FMRWVLl/U3ra28R+TDCAesU4DhgILbC1xPABSIyz3MvabV/3b3D3XeWReSHrfx2S3vr1P39DsAvgc2dcH4L+K2IPBrh3rbW6wQROZ3smt43Bq4FdvVo5lVgz1yxNF/FLKmb3AcCI53G9ZG7lgFHArcYYzaL0NbmwJYV91de1QRDfMO9y8nGmPWruG99d1/PhPtspDuxt/SdS9pZ5AOAB5yQ6wa8ALyPDUT5O/ClNm5fWPGcAW6zWFbxb0sjvPtWwFeB/SIGv6xs9n0j3Ubb9N8L2jHPDXL3LGulv0Jh3Yhj3831wUnGmENb+W1IO218WvH+vdxzpeLf2sqx7QxsAQyLM3/c9zXNv2rR9OzhMV1tTeuraztzvBM2Peli96zXgbWA04H73RqIspcMb6WPFkcY462BM40xe7Xy2wYRBPLOTlvdH/gYeBfYG7jNGHNkhG/Y1F0tfcOnZNv0PsONV9z3XACcpsKc2pjcK/BjEXmwYlKfAVwCnAqcGaG9RSKyp4em1RU4xE2IgcBhwJ8z2G+PiMixcdYKsI3b8M5vMgkaY9YBRonIi21osydV9NPvgROAb4vI9Cqe/zVneVnm+rbUpvlGZDKwZ8VzjdNuqx3jat8zDfzVGPOQiFRFciEihYr+OBv4HVAQkbuqaGayzzrJOLZw+8VEYKyILDHG9AAuAM4GjgUui9DOdM8+EuBaY8yIqOb1ZviB24MOB+4SEWOM2dblUf/MGHN3BLP5e/U6zrli6aVyIX+yUzS6VHHrGkceMwFF5oLiJlacmNPAfsB2wO+Bt4FDnPmuo6ApenRSpX9PROaLyP1JPtgYM9QJ8eexZsd9jDF9G3Tev+OsHBc5H6kiHLZxGvlVTWZ95/P+A3AeMMtp8UljhtPEf+3iB6rFzlj3xMNNMQMiMgVb1OQftBEb0oFwE3AN0YPk1gB/BW7RZZAxge4WwRj3n9OinoqNMd2aXV2r1CC7O83xXmB7YHQW+y3md37gJv04Y0zOGLNOzM0mDkZjTabXAnc598o+KT27eV/V+pD2CHC3s3Lk6mj+1AOaTOpzmlk25ojIr0XkXxEDy3z3knuAx5ymvWOM7+iJDbJc2uw7bhKR30YM8pN6HmdHAnO+UwKi4GXg3FyxtAIFWTC5j3dmRIC+wLbAPOAvEdvrV6HVN2EmcFAEDbIf1kdVFpFZxphLsYE1hwNZS3vYv4XvnAiMa+e+Z9wm83XgAKz//FVjzG3AbdVEAsfAocB8rA9/IfAGcIYx5vZqI55j4FaaUUsaY3ZP+Htph4byRKeBXWCMOSTl5+/YwvyZCnyTjsNtscaN8+ZYM3uldeTm5oKSluM9Yu0lDivcepzqxvjwGvTFhjH3iSwJ9ZnlQv504Ml2YlRmA2eq3zxbGnofYG1gY2AXF6l4dBUa+hr+OwAk6qa9AzACuNOdhKcBLwL7tZMqVgusiBP4JyKL3AGlyY843WmIfwUeNsZsSDLm9t7O+jEJmOPSxe4HdnMbZ9L4pIX+qmm1JRGZi/XpjgF+ljLJ0soW+mMhHdenfl7F9Z2IgaurPPaSpjGe6Z65J/CjGnz7Gs8A4awI9UlYV0NbB/9zcsXSEypSs6WhnwdMcEL9WSe4Xq5Cg1sMHNGCNhQl13N/95/djTFNp/D3gX2xpuIskfo/1UKe5sqIm8xC4CZjzM1Af3d4OhE4yWntVybwvkdiA3wWAl+zsW0Yd6A70GkxSeIMbGoezaLFa41r3OHqOKwZnhQLYhzRggDriHgCGIW13lVTA/vtOHtJC7jMtfM9rIUsTcxp4RtW1uk4/tMpIy1ZOq5yvysyJtA/EpE5wBxjzHVuEXwPG8kb6UQqInHSkYZhA7a6AL9p4fdTjTHPpGAajorlMb+zUrAbbDrMxy63+TvOQpEEmg4fx7irEocYY/4UMxI4Kj727a+EtPQVxpifYf2tl2HTmlLR0LPYH4Sj+gQXAOoOsJOc9amL01CjzLVVIfpIRJYZY34O3I7N2Ikasb0M6GmM6VkZze7SHYcDV0dwGa3uKOOcK5ZWlQv5Y4HJfNGq9zZwivrNyXyU+0/c4jwxYu6oD/YENqswjzVdB7gT/j7A0HrvbGPMKGPMOY51q3nwYXdnkUgiun1nbCDcns2uf2GzCvZr4DXwDJY8ZATW5aTww6tOGJ7cNM+dBe6bWL6Ap6tNFQyAR4HxWJ6MqDwVT2Ozew5sRrR0rbPoLKPxqGFXYANJmw4pi4B9c8XScp322dTQv2AaNsZcifU9fd8Yc2EEDbmPY3lqjudF5Pw27jvcTZJrRWRGM4G0idOedsOmi7SHi40xLfkjjwpIt7h7K995u4hc1QYV5PFuQZxojJmE9QlujY1A/7cTuqFxjPMPXycijzd7p6XYIKPDEnp2E64wxixpYY4dRO21dGOMucYJnF1SeuzIVubP/SISJUf7GGNMS5Hbv4vA6jga6/JZHXXuVompwOVYYpK3jDFPY8mIRjntLioV6Kat9NGEKCxvzcZ4tTHmL8BR2EDfKLjUzYdrjTGnOOVmP2xg6fkRLVpDYu6HWUYZy0lyBXB2rlh6W8Vo9gT6QmyAVvPI0+uBvZyG/Bcs4Qtt5PbSSs767DY0yB5YFqrHgVkt/Mnj7tS/tTGma3N+5gp86L5hEC0zaYXKfZ3exneu28amstQY8yts1sB+2Ejn7u6U+y8spWTUxfEh1ie9MgJ/9x7YiPbHWviTF7DxAIOMMb0iRB5PxzJmRcV8d8+QhOfxAvec5RGCGV9vPh9F5BNjzDmO3Wx2Fc/92D13cRXR9TNcf2zeSpnJtrC8nfnXJ+KzN2nh9/UizLnptOPrF5FVzsT9qTuo59y+chvwSxGZHTGHvLVvnB5hjKc2t3aJyHxjzE+BYkRL2AvAd4FfO+tNJ5e+9Rssg1x7mOnGo6r9sA60dFMu5G/FxuTcoCI0W/j/01D/M1YB2BcAAAAASUVORK5CYII=" alt="Laplace Real Estate Intelligence">
+  <span class="divr" aria-hidden="true"></span>
+  <div class="tool" id="hNm">Consulta de Solo</div>
+  <div class="sp"></div>
+  <div class="lang" id="lang" role="group" aria-label="Idioma">
+    <button id="btPT" aria-pressed="true">PT</button>
+    <button id="btEN" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<div class="shell">
+  <div id="map" style="position:relative">
+    <div class="hint" id="hint"></div>
+    <button class="ztoggle" id="btZones" aria-pressed="true"></button>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <aside class="panel">
+    <div class="mode" role="group" aria-label="Modo">
+      <button id="btOwn" aria-pressed="true"></button>
+      <button id="btPro" aria-pressed="false"></button>
+    </div>
+    <div id="out"></div>
+    <div class="src" id="src"></div>
+  </aside>
+</div>
+
+<div class="sheet" id="sheet"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+        integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet.vectorgrid@1.3.0/dist/Leaflet.VectorGrid.bundled.min.js"
+        integrity="sha512-N/O9KGV8Uh4+g2BMEQzkGWbMXWWD4XgrGS+5iDCwkabvKaxgqvo28km+nWidjTC00zV7t9NXflzU1TsFph6CfQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ============ copy, both locales ============ */
+  var T = {
+    pt:{
+      title:"Consulta de Solo",
+      own:"Sou proprietário", pro:"Sou profissional",
+      emptyH:"Toque no seu terreno",
+      emptyP:"Veja como qualquer terreno em Portugal Continental está classificado no plano municipal em vigor.",
+      loc:"Usar a minha localização",
+      hint:"Toque no mapa",
+      zonesOn:"Zonas visíveis", zonesOff:"Mostrar zonas",
+      legend:"Classificação do solo",
+      urbano:"Solo Urbano", rustico:"Solo Rústico", outro:"Outra classe",
+      zoomIn:"Aproxime o mapa para ver as zonas desenhadas.",
+      loading:"A consultar a carta nacional",
+      muni:"Município",
+      desig:"Designação no plano",
+      rows:{plan:"Plano em vigor desde", sit:"Situação do plano", esc:"Escala do levantamento",
+            zona:"Área desta categoria", reg:"Registo", fonte:"Origem dos dados"},
+      zonaNote:"área total da categoria, não do seu terreno",
+      escNote:"limites indicativos a esta escala",
+      yrs:function(n){return n+(n===1?" ano":" anos");},
+      oldH:"Este plano tem mais de dez anos.",
+      oldP:"Planos antigos são normalmente os primeiros a ser revistos, e a revisão é o momento em que um proprietário pode pronunciar-se sobre o que passa a ser permitido no seu terreno.",
+      ctaOwnH:"O que é que isto permite construir?",
+      ctaOwnP:"A classificação diz o que o terreno é. O que lá pode ser construído está no regulamento do plano e depende da sua parcela. É isso que o diagnóstico responde.",
+      ctaOwnB:"Pedir o diagnóstico gratuito",
+      ctaProH:"Leve este dado ao seu cliente",
+      ctaProP:"Uma imagem para enviar, ou uma página para imprimir. Ambas indicam a fonte dos dados.",
+      ctaProB:"Descarregar imagem",
+      ctaProBshare:"Partilhar imagem",
+      ctaProB2:"Imprimir em PDF",
+      ctaProHint:"Uma imagem pronta a enviar por WhatsApp ou a juntar a um anúncio.",      doneSaved:"Imagem guardada nas Transferências.",      doneShared:"Imagem pronta para enviar.",      doneP:"Quer também uma página para imprimir ou guardar em PDF?",      doneB:"Guardar em PDF",
+      gateH:"Só precisamos de saber quem é",
+      gateP:"Uma vez apenas. Depois pode gerar as imagens que quiser.",
+      gName:"Nome", gEmail:"Email", gPhone:"Telefone", gRole:"Profissão",
+      gRoles:["Agente imobiliário","Arquiteto","Advogado ou notário","Promotor",
+              "Banca ou fundo","Proprietário","Outra"],
+      gSubmit:"Continuar", gCancel:"Cancelar",
+      gOwnH:"Peça a análise deste terreno",
+      gOwnP:"Deixe o contacto e a equipa da Laplace analisa o que o plano permite nesta parcela. Já sabemos de que concelho e de que classe se trata.",
+      gOwnSubmit:"Pedir a análise",
+      gRoleOwner:"Proprietário",
+      tapHint:"Toque no mapa para consultar",
+      okOwnH:"Recebido.",
+      okOwnP:"A equipa da Laplace vai analisar esta parcela e entra em contacto.",
+      okOwnMore:"Quer dar mais detalhe agora?",
+      okOwnB:"Completar o diagnóstico",
+      gReq:"Preencha o nome e um email válido.",
+      gConsent:"Autorizo a Laplace a guardar estes dados e a contactar-me sobre este caso.",
+      gConsentReq:"Precisamos desta autorização para guardar os seus dados.",
+      gConsentNote:"Não enviamos newsletters a partir daqui. Pode pedir a remoção a qualquer momento.",
+      building:"A preparar a imagem",
+      caveat:"Esta consulta mostra a classificação do solo no plano municipal em vigor. Os limites são indicativos à escala indicada e não substituem uma certidão camarária. Não indica índices, áreas de construção nem viabilidade.",
+      none:"Não há dados neste ponto. A carta cobre apenas Portugal Continental, por isso as Regiões Autónomas e o mar não têm resultado.",
+      fail:"O serviço de dados respondeu com um erro. Tente novamente dentro de instantes.",
+      blocked:"Não foi possível contactar o serviço de dados. Isto acontece quando a página está a ser vista dentro de uma pré-visualização, sem ligação à internet, ou numa rede que bloqueia pedidos externos. Abra o ficheiro diretamente no navegador, ou publique-o num endereço web.",
+      noGeo:"Não foi possível obter a sua localização.",
+      outside:"Esse ponto está fora de Portugal Continental.",
+      sheetTitle:"Classificação do solo",
+      sheetBy:"Análise por Laplace Real Estate Intelligence",
+      sheetNote:"Esta página indica a classificação do solo no plano municipal em vigor à data da consulta. Não indica índices de construção, área edificável nem viabilidade, que dependem do regulamento do plano e da parcela em concreto.",
+      consulted:"Consultado em",
+      coords:"Coordenadas",
+      src:'Fonte: Carta do Regime de Uso do Solo (CRUS), Direção-Geral do Território, licença CC BY 4.0. Mapa base OpenStreetMap.'
+    },
+    en:{
+      title:"Land Lookup",
+      own:"I own land", pro:"I'm a professional",
+      emptyH:"Tap your land",
+      emptyP:"See how any parcel in mainland Portugal is classified under the municipal plan in force.",
+      loc:"Use my location",
+      hint:"Tap the map",
+      zonesOn:"Zones showing", zonesOff:"Show zones",
+      legend:"Land classification",
+      urbano:"Urban land", rustico:"Rural land", outro:"Other class",
+      zoomIn:"Zoom in to see the zones drawn on the map.",
+      loading:"Querying the national map",
+      muni:"Municipality",
+      desig:"Designation in the plan",
+      rows:{plan:"Plan in force since", sit:"Plan status", esc:"Survey scale",
+            zona:"Area of this category", reg:"Registration", fonte:"Data origin"},
+      zonaNote:"total area of the category, not of your parcel",
+      escNote:"boundaries are indicative at this scale",
+      yrs:function(n){return n+(n===1?" year":" years");},
+      oldH:"This plan is more than ten years old.",
+      oldP:"Older plans are usually the first to be revised, and a revision is the moment an owner can have a say in what their land is permitted to become.",
+      ctaOwnH:"So what can be built on it?",
+      ctaOwnP:"The classification tells you what the land is. What may be built on it sits in the plan's written regulation and depends on your parcel. That is what the diagnostic answers.",
+      ctaOwnB:"Request the free diagnostic",
+      ctaProH:"Take this to your client",
+      ctaProP:"An image to send, or a page to print. Both cite where the data came from.",
+      ctaProB:"Download image",
+      ctaProBshare:"Share image",
+      ctaProB2:"Print as PDF",
+      ctaProHint:"An image ready to send on WhatsApp or attach to a listing.",      doneSaved:"Image saved to your Downloads.",      doneShared:"Image ready to send.",      doneP:"Would you like a page to print or save as PDF too?",      doneB:"Save as PDF",
+      gateH:"We just need to know who you are",
+      gateP:"Once only. After that, generate as many as you like.",
+      gName:"Name", gEmail:"Email", gPhone:"Phone", gRole:"Profession",
+      gRoles:["Estate agent","Architect","Lawyer or notary","Developer",
+              "Bank or fund","Owner","Other"],
+      gSubmit:"Continue", gCancel:"Cancel",
+      gOwnH:"Ask for an analysis of this plot",
+      gOwnP:"Leave your details and the Laplace team will look at what the plan allows on this parcel. We already know the municipality and the class.",
+      gOwnSubmit:"Request the analysis",
+      gRoleOwner:"Owner",
+      tapHint:"Tap the map to look up",
+      okOwnH:"Received.",
+      okOwnP:"The Laplace team will look at this parcel and be in touch.",
+      okOwnMore:"Want to add more detail now?",
+      okOwnB:"Complete the diagnostic",
+      gReq:"Please fill in your name and a valid email.",
+      gConsent:"I allow Laplace to store these details and contact me about this case.",
+      gConsentReq:"We need this permission before we can store your details.",
+      gConsentNote:"No newsletter is sent from here. You can ask to be removed at any time.",
+      building:"Preparing the image",
+      caveat:"This lookup shows the land classification in the municipal plan in force. Boundaries are indicative at the scale shown and do not replace an official council certificate. It does not give building indices, buildable area or feasibility.",
+      none:"No data at this point. The map covers mainland Portugal only, so the autonomous regions and the sea return nothing.",
+      fail:"The data service returned an error. Please try again in a moment.",
+      blocked:"Could not reach the data service. This happens when the page is viewed inside a preview, is offline, or sits on a network that blocks outside requests. Open the file directly in a browser, or publish it to a web address.",
+      noGeo:"Your location could not be determined.",
+      outside:"That point is outside mainland Portugal.",
+      sheetTitle:"Land classification",
+      sheetBy:"Analysis by Laplace Real Estate Intelligence",
+      sheetNote:"This page states the land classification under the municipal plan in force on the date of the lookup. It does not give building indices, buildable area or feasibility, which depend on the plan's written regulation and on the specific parcel.",
+      consulted:"Looked up on",
+      coords:"Coordinates",
+      src:'Source: Carta do Regime de Uso do Solo (CRUS), Direção-Geral do Território, licensed CC BY 4.0. Base map OpenStreetMap.'
+    }
+  };
+
+  /* ============ config ============ */
+  var LOGO_DARK = "data:image/png;base64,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";
+  /* ======================================================================
+     SETTINGS  —  the only part that normally needs editing
+     ====================================================================== */
+  var CONFIG = {
+    /* 🔴 THE DIAGNOSTIC, NOT THE CONTACT PAGE. The owner's button says "pedir
+       o diagnóstico gratuito" and used to link to /contactos, a general contact
+       form: the button named one destination and delivered another, and the
+       seven-field qualified-lead form the copy promises was never reached.
+
+       ⚠️ RELATIVE, AND OPENED WITH target="_top". This tool runs in an iframe
+       on the site, so a plain relative link loads the destination INSIDE the
+       little frame. `_top` navigates the whole window; standalone it is just
+       the window, so it is correct either way. Never `_blank` here: a new tab
+       on a phone is where conversions go to die. */
+    diagnosticPath: { pt: "https://www.laplace-intelligence.com/diagnostico", en: "https://www.laplace-intelligence.com/en/diagnostic" },
+
+    /* Where a professional's details go when they ask for an image or a
+       printable page.  The map itself is NEVER gated: anyone can tap a parcel
+       and read its classification with no form and no account.
+
+       This is the site's own endpoint, posted as multipart form data with
+       form_type=consulta_solo.  It stores the row in `enquiries` (so it appears
+       in /admin/enquiries like every other lead) and sends two emails: a
+       confirmation to the professional and a notification to the team.
+
+       ⚠️ A RELATIVE PATH, so it only works when this tool is served FROM
+       laplace-intelligence.com.  Embedded there it is same-origin and needs no
+       CORS.  Opened as a loose file, or hosted anywhere else, the POST simply
+       fails and the person still gets their image (see postLead).
+
+       LEAVE IT EMPTY and the tool is completely open: no form appears at all. */
+    leadEndpoint: "",
+
+    // Recorded against the lead so the team can tell this page's leads apart.
+    leadSourcePath: "/consulta-de-solo"
+  };
+  /* ====================================================================== */
+
+  /* ======================================================================
+     WHAT HAPPENED, WITHOUT WHO IT HAPPENED TO.
+
+     The map is open to everybody and asks for nothing, so until somebody
+     fills in the form there is no lead to report. These four events are the
+     tier below that: enough shape to read a funnel, no identity at all.
+
+     🔑 CONSENT IS ALREADY HANDLED, AND NOT HERE. The site sets Consent Mode v2
+     defaults to DENIED before the tag loads and replays the visitor's stored
+     choice; `gtag` itself then decides whether an event is sent, pinged
+     cookielessly, or dropped. Re-checking consent here would be a second copy
+     of that rule, and the copy that rots.
+
+     🔑 IT READS `window.parent` FIRST. This tool runs inside a same-origin
+     iframe on the site, where the tag lives in the PARENT document, not in
+     here. Cross-origin, that read throws SecurityError, which is why the whole
+     thing sits in a try.
+
+     🔴 NO-OP WHEN THE TAG IS ABSENT, DELIBERATELY. Opened as a loose file,
+     served from anywhere else, or with the tag blocked, `gtag` is simply
+     undefined. Analytics must never be able to break the thing it measures,
+     so every call is guarded and nothing is queued: an event describing a
+     moment is worthless replayed out of order.
+
+     ⚠️ NO CONCELHO AND NO COORDINATES GO IN HERE, on purpose. Where somebody
+     is looking is the most useful field on a VERIFIED lead, where there is a
+     ticked consent box and a lawful basis, and it is stored there. Attached to
+     an anonymous session it is the one parameter that could tie that session
+     to a person later, and `lib/analytics-events.ts` already draws this line
+     in the same place. `classe` is two values wide and ties to nobody.
+     ====================================================================== */
+  /**
+   * ▶▶ HEIGHT SYNC: THE TOOL TELLS THE PAGE HOW TALL IT IS.
+   *
+   * 🔴 THE DEFECT THIS FIXES. Embedded at a fixed 680px the tool was TALLER
+   * than an iPhone 14's 664px viewport and still scrolled internally, so a
+   * phone had two nested scrollers, the inner one bigger than the screen.
+   * Measured on production: iframe 680px, inner content 746px, viewport 664px.
+   *
+   * With the parent resizing to fit, the inner document never scrolls and the
+   * page is the only scroller. Nothing to get stuck in.
+   *
+   * ⚠️ SAME-ORIGIN IS NOT ASSUMED. postMessage is used rather than reaching
+   * into `parent.document`, so this is correct whether the tool is embedded on
+   * the site, embedded elsewhere, or opened on its own, and it degrades to
+   * nothing in the last case.
+   */
+  function postHeight(){
+    try{
+      if(window.parent === window) return;
+      var h = Math.ceil(document.documentElement.scrollHeight);
+      if(h && h !== postHeight.last){
+        postHeight.last = h;
+        window.parent.postMessage({ type:"laplace-tool-height", id:"consulta-de-solo", height:h }, "*");
+      }
+    }catch(e){}
+  }
+  if(typeof ResizeObserver !== "undefined"){
+    try{ new ResizeObserver(postHeight).observe(document.documentElement); }catch(e){}
+  }
+  /**
+   * 🔴 WHERE THE READER ACTUALLY IS, which this document cannot work out alone.
+   *
+   * `position: fixed` inside an iframe anchors to the IFRAME's viewport, not
+   * the screen. Once the frame grew to fit its contents (see postHeight) that
+   * viewport became 777px on an iPhone 14 and 1600px with the overlay open, so
+   * a "centred" dialog centres in a box far taller than the phone and lands
+   * wherever the reader is not. The old fixed-height embed hid this, because
+   * frame and screen were nearly the same size.
+   *
+   * The host posts the slice of this frame that is currently on screen, and
+   * the overlay is positioned into that slice instead. No host, no message,
+   * and `hostView` stays null: standalone, `position: fixed` is correct and is
+   * what the stylesheet already does.
+   */
+  var hostView = null;
+  window.addEventListener("message", function(e){
+    var d = e.data;
+    if(!d || d.type !== "laplace-host-view") return;
+    if(e.source !== window.parent) return;
+    hostView = { top: Number(d.visibleTop) || 0, height: Number(d.visibleHeight) || 0 };
+    placeGate();
+  });
+
+  /** Pins an open overlay into the part of this frame the reader can see. */
+  function placeGate(){
+    var g = document.querySelector(".gate");
+    if(!g) return;
+    if(!hostView || !hostView.height){ g.removeAttribute("style"); return; }
+    g.style.position = "absolute";
+    g.style.top = hostView.top + "px";
+    g.style.height = hostView.height + "px";
+    g.style.bottom = "auto";
+    var bx = g.querySelector(".bx");
+    /* The box must fit the SCREEN, not the frame: `max-height:92vh` in the
+       stylesheet is 92% of a 1600px frame once the overlay is open. */
+    if(bx) bx.style.maxHeight = Math.max(240, hostView.height - 32) + "px";
+  }
+
+  window.addEventListener("load", postHeight);
+  window.addEventListener("resize", postHeight);
+
+  function track(name, params){
+    try{
+      var g = (window.parent && window.parent !== window && window.parent.gtag) || window.gtag;
+      if(typeof g !== "function") return;
+      g("event", name, params || {});
+    }catch(e){ /* blocked, cross-origin or no tag: never surfaces to anyone */ }
+  }
+  function classeOf(p){
+    var c = String((p && p.classe_2021) || "").toLowerCase();
+    if(c.indexOf("urbano") > -1) return "urbano";
+    if(c.indexOf("rústico") > -1 || c.indexOf("rustico") > -1) return "rustico";
+    return "outro";
+  }
+
+  var API  = "https://ogcapi.dgterritorio.gov.pt/collections/crus/items";
+  var TILES= "https://ogcapi.dgterritorio.gov.pt/collections/crus/tiles/WebMercatorQuad/{z}/{y}/{x}?f=mvt";
+  var ZONE_MIN_ZOOM = 13;   // below this the tiles are megabytes, so zones stay off
+  var BOUNDS = [36.96, -9.79, 42.11, -6.0];           // mainland, from the collection extent
+  /* Portuguese by default. `?lang=en` lets the page that embeds this hand it
+     the reader's locale, so the two never disagree in front of somebody; the
+     PT/EN buttons still override it. Anything else is ignored rather than
+     trusted: this value indexes into the copy table. */
+  var lang = "pt", mode = "own", last = null;
+  try{
+    var q = new URLSearchParams(window.location.search).get("lang");
+    if(q === "en" || q === "pt") lang = q;
+  }catch(e){}
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){
+    return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  };
+  var t = function(){ return T[lang]; };
+
+  /* ============ map ============ */
+  /**
+   * 🔴 ON TOUCH, ONE-FINGER DRAG IS OFF UNTIL THE MAP IS TAPPED.
+   *
+   * Measured on production, iPhone 14, a real touch drag upward with the thumb
+   * on the map: THE PAGE MOVED 0px and the map panned instead. The map sits
+   * roughly 1000px down a page whose whole job is capturing a lead, so a
+   * visitor scrolling with their thumb where their thumb naturally lands was
+   * simply stopped, with no indication why.
+   *
+   * ⚠️ A WHEEL TEST DOES NOT FIND THIS. `mouse.wheel` over the same spot
+   * scrolled the page 400px quite happily, because a wheel event is not a
+   * touch drag and Leaflet only claims the latter. The first measurement said
+   * the page was fine. It was the wrong instrument, not a wrong reading.
+   *
+   * The remedy is the pattern every embedded map uses: the map is inert to a
+   * one-finger drag until the visitor taps it, so a scroll passes straight
+   * over it, and once tapped it behaves normally. Two-finger drag keeps
+   * working throughout, as does the zoom control, so nothing is taken away
+   * from somebody who means to use the map.
+   *
+   * 🔑 TOUCH ONLY. With a mouse there is no ambiguity about intent, so
+   * desktop keeps plain dragging and loses nothing.
+   */
+  /**
+   * ▶▶ EMBEDDED, THE HOST OWNS THE LANGUAGE. STANDALONE, THIS DOES.
+   *
+   * 🔴 👤 John, 2026-12-11: *"there is already a core language selected on the
+   * page and now a language selector in the new map area, they can both be
+   * different."* They could, and it cost more than mismatched chrome:
+   * `postLead` sends `locale: lang`, which the route feeds straight to the
+   * confirmation builder. A Portuguese visitor on a Portuguese page who tapped
+   * EN in here was recorded as `en` and sent the ENGLISH email. The generated
+   * image and print sheet followed the same variable.
+   *
+   * 🔑 THE SITE'S OWN SWITCH IS THE COMPLETE ONE. It is a real navigation
+   * between `/consulta-de-solo` and `/en/land-lookup`, so it moves the URL,
+   * the canonical, the hreflang and this tool together. This control moved
+   * only this tool and told nobody: the one message it ever sends its host is
+   * its height.
+   *
+   * ⚠️ HIDDEN, NOT DELETED. Opened on its own or embedded on somebody else's
+   * page there is no host locale to inherit, and then this is the only
+   * language control there is. `window.parent === window` is the same test
+   * `postHeight` already uses to decide whether it has a host at all.
+   */
+  if (window.parent !== window) {
+    var langBox = document.getElementById("lang");
+    /**
+     * 🔴🔴 HIDDEN, NEVER REMOVED. `remove()` here took `btPT` and `btEN` out
+     * of the document, and the wiring further down does
+     * `$("btPT").addEventListener(...)` unconditionally. That threw
+     * `Cannot read properties of null`, which killed the rest of this IIFE —
+     * including `map.on("click")`. The map went dead and the result panel
+     * never rendered, on BOTH platforms, on production.
+     *
+     * 🔑 THE TELL I MISSED: this block runs BEFORE the handlers are attached,
+     * so deleting a node here is deleting something later code assumes. The
+     * element stays in the DOM and is hidden; the listeners bind to buttons
+     * nobody can reach, which costs nothing.
+     */
+    if (langBox) { langBox.hidden = true; langBox.style.display = "none"; }
+  }
+
+  var isTouch = (("ontouchstart" in window) || navigator.maxTouchPoints > 0);
+  var map = L.map("map", {
+               zoomControl:true, attributionControl:true,
+               dragging: !isTouch,
+               tap: false
+             })
+             .setView([38.7067, -8.9739], 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:19, attribution:'&copy; OpenStreetMap'
+  }).addTo(map);
+  map.setMaxBounds([[33.5,-13.5],[44.5,-3.0]]);
+
+  /**
+   * ▶▶ ONE FINGER SCROLLS THE PAGE. ALWAYS. TWO FINGERS MOVE THE MAP.
+   *
+   * 🔴 THE EARLIER FIX ONLY COVERED THE FIRST GESTURE. One tap called
+   * `map.dragging.enable()` and left it on for the rest of the visit, so the
+   * trap came back the moment the visitor did the one thing the tool exists
+   * for. 👤 John, 2026-12-11: *"on mobile it can be hard to scroll past the
+   * map, sometimes it keeps scrolling within the map and not the page."*
+   * "Sometimes" was exact: before the tap, never after it.
+   *
+   * MEASURED on production, iPhone 14, the same swipe twice:
+   *   before any tap   page moved 486px
+   *   after one tap    page moved   0px   (and 0px again on a retry)
+   *
+   * That is the worst possible timing. The visitor taps to get their answer,
+   * then wants to scroll down to read it and reach the call to action, and
+   * that is the exact moment the map starts eating the gesture.
+   *
+   * 🔑 SCOPED TO THE GESTURE, NOT TO THE SESSION. Dragging is enabled while a
+   * second finger is down and disabled the moment the gesture ends, so there
+   * is no state left behind to surprise the next swipe. One finger therefore
+   * always means the page, which is the only rule a thumb can rely on, and
+   * tapping still performs the lookup because a tap is not a drag.
+   *
+   * ⚠️ THE OLD HINT SAID "TAP TO ACTIVATE", WHICH IS NO LONGER TRUE and would
+   * now teach the wrong gesture. It names two fingers instead, and it stays:
+   * removing it after the first touch, as before, left the rule undiscoverable
+   * for the rest of the visit.
+   */
+  if(isTouch){
+    var mapEl = document.getElementById("map");
+    var hint = document.createElement("div");
+    hint.className = "maphint";
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = t().tapHint;
+    mapEl.appendChild(hint);
+  }
+
+  // the container is sized by flexbox after init, so Leaflet needs telling
+  function resize(){ map.invalidateSize({animate:false}); postHeight(); }
+  setTimeout(resize, 60); setTimeout(resize, 400);
+  window.addEventListener("resize", resize);
+  window.addEventListener("orientationchange", function(){ setTimeout(resize, 250); });
+
+
+  var marker = null, zoneLayer = null, zonesWanted = true;
+
+  var ZCOL = {
+    "Solo Urbano":  { fill:"#C67A5E", line:"#A4431F" },
+    "Solo Rústico": { fill:"#7E9B7E", line:"#4F6B50" }
+  };
+  var hiFid = null;
+  function zoneStyle(props){
+    var c = ZCOL[props.classe_2021] || { fill:"#9A9A93", line:"#6E6E66" };
+    // light wash so the map stays readable; the boundary is what carries the meaning
+    return { weight:1.2, color:c.line, opacity:.85,
+             fill:true, fillColor:c.fill, fillOpacity:.18 };
+  }
+  function zoneHighlight(props){
+    var c = ZCOL[props.classe_2021] || { fill:"#9A9A93", line:"#6E6E66" };
+    return { weight:3, color:c.line, opacity:1,
+             fill:true, fillColor:c.fill, fillOpacity:.52 };
+  }
+  // paint the zone the person actually clicked, so "mine" stands out from "nearby"
+  function highlightZone(props){
+    if(!zoneLayer || !props || props.fid == null) return;
+    try{
+      if(hiFid != null) zoneLayer.resetFeatureStyle(hiFid);
+      hiFid = props.fid;
+      zoneLayer.setFeatureStyle(hiFid, zoneHighlight(props));
+    }catch(e){ /* styling a feature not in the current tiles is harmless */ }
+  }
+
+  function buildZones(){
+    if(typeof L.vectorGrid === "undefined") return;      // plugin blocked: map still works
+    zoneLayer = L.vectorGrid.protobuf(TILES, {
+      rendererFactory: L.canvas.tile,
+      minZoom: ZONE_MIN_ZOOM, maxNativeZoom: 16, maxZoom: 19,
+      interactive: false, attribution: "",
+      getFeatureId: function(f){ return f.properties && f.properties.fid; },
+      vectorTileLayerStyles: { crus: function(props){ return zoneStyle(props); } }
+    });
+    zoneLayer.on("tileerror", function(){ /* a missing tile must never break the map */ });
+    // tiles load lazily, so re-apply the highlight as new ones arrive
+    zoneLayer.on("load", function(){ if(last) highlightZone(last.p); });
+    if(zonesWanted) zoneLayer.addTo(map);
+  }
+
+  function zonesVisible(){ return zonesWanted && map.getZoom() >= ZONE_MIN_ZOOM; }
+
+  function paintLegend(){
+    var L_ = t(), far = map.getZoom() < ZONE_MIN_ZOOM;
+    $("btZones").textContent = zonesWanted ? L_.zonesOn : L_.zonesOff;
+    $("btZones").setAttribute("aria-pressed", zonesWanted);
+    var lg = $("legend");
+    if(!zonesWanted){ lg.style.display = "none"; return; }
+    lg.style.display = "block";
+    lg.innerHTML =
+      '<div class="lt">' + esc(L_.legend) + '</div>' +
+      '<div class="li"><span class="sw" style="background:#C67A5E"></span>' + esc(L_.urbano) + '</div>' +
+      '<div class="li"><span class="sw" style="background:#7E9B7E"></span>' + esc(L_.rustico) + '</div>' +
+      (far ? '<div class="zoomnote">' + esc(L_.zoomIn) + '</div>' : '');
+  }
+
+  function showHint(){
+    var h = $("hint");
+    h.textContent = t().hint;
+    h.style.opacity = "1";
+    setTimeout(function(){ h.style.opacity = "0"; }, 3200);
+  }
+
+  /* ============ query ============ */
+  // the collection is zone polygons; a ~1 m box behaves as a point query.
+  // widen once on a miss so clicks on a boundary still answer.
+  function bbox(lat, lon, d){
+    return [(lon-d).toFixed(6),(lat-d).toFixed(6),(lon+d).toFixed(6),(lat+d).toFixed(6)].join(",");
+  }
+
+  function fetchAt(lat, lon){
+    var tries = [0.000005, 0.00004, 0.00020];
+    var i = 0;
+    function attempt(){
+      var url = API + "?bbox=" + bbox(lat,lon,tries[i]) + "&limit=4&skipGeometry=true&f=json";
+      return fetch(url, { headers:{ "Accept":"application/geo+json,application/json" } })
+        .then(function(r){
+          if(!r.ok){ var e=new Error("HTTP " + r.status); e.http=true; throw e; }
+          return r.json();
+        })
+        .then(function(d){
+          var fs = (d && d.features) || [];
+          if(fs.length === 0 && ++i < tries.length) return attempt();
+          return fs;
+        });
+    }
+    return attempt();
+  }
+
+  function query(lat, lon){
+    var h = $("hint"); if(h) h.style.opacity = "0";   // never let it sit over a result
+    if(lat < BOUNDS[0] || lat > BOUNDS[2] || lon < BOUNDS[1] || lon > BOUNDS[3]){
+      render_error(t().outside); return;
+    }
+    if(marker) map.removeLayer(marker);
+    marker = L.circleMarker([lat,lon], {
+      radius:8, color:"#A4431F", weight:3, fillColor:"#C67A5E", fillOpacity:.9
+    }).addTo(map);
+
+    $("out").innerHTML =
+      '<div class="spin">' + esc(t().loading) +
+      '<div style="margin-top:10px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>';
+
+    fetchAt(lat, lon)
+      .then(function(fs){
+        if(!fs.length){ render_error(t().none); return; }
+        last = { p: fs[0].properties || {}, lat:lat, lon:lon, extra: fs.length - 1 };
+        highlightZone(last.p);
+        render();
+        /* The denominator for everything else: how many people got an answer
+           at all. `mode` is the tab they chose themselves, which is the only
+           segmentation available before anybody fills anything in. */
+        track("land_lookup", { tool:"consulta_solo", locale:lang,
+                               mode: mode === "own" ? "owner" : "professional",
+                               classe: classeOf(last.p) });
+      })
+      .catch(function(e){
+        console.error("CRUS lookup failed:", e);
+        // a thrown TypeError means the request never completed: CSP, offline or
+        // a blocking network. An HTTP status means the service answered badly.
+        render_error(e && e.http ? t().fail : t().blocked);
+      });
+  }
+
+  function render_error(msg){
+    last = null;
+    $("out").innerHTML = '<div class="pad"><div class="err">' + esc(msg) + '</div></div>';
+  }
+
+  /* ============ helpers ============ */
+  function titleCase(s){
+    if(!s) return "";
+    return String(s).toLowerCase().replace(/(^|[\s\-\/()])([a-zà-ÿ])/g, function(m,a,b){
+      return a + b.toUpperCase();
+    });
+  }
+  function planYear(iso){
+    if(!iso) return null;
+    var d = new Date(iso);
+    return isNaN(d) ? null : d;
+  }
+  function fmtDate(d){
+    if(!d) return null;
+    try{ return d.toLocaleDateString(lang==="pt"?"pt-PT":"en-GB",{year:"numeric",month:"long",day:"numeric"}); }
+    catch(e){ return d.toISOString().slice(0,10); }
+  }
+
+  /* ============ render ============ */
+  function render(){
+    if(!last){ render_empty(); return; }
+    var p = last.p, L_ = t();
+    var pd  = planYear(p.data_pub_origem);
+    var age = pd ? Math.floor((Date.now() - pd.getTime()) / 31557600000) : null;
+
+    var rows = "";
+    function row(k, v, note){
+      if(v == null || v === "") return;
+      rows += '<div class="row"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) +
+              (note ? '<small>' + esc(note) + '</small>' : '') + '</div></div>';
+    }
+    row(L_.rows.plan, pd ? fmtDate(pd) : null, age != null ? L_.yrs(age) : null);
+    row(L_.rows.sit,  titleCase(p.situacao_pdm));
+    row(L_.rows.esc,  p.escala_origem, L_.escNote);
+    if(p.area_ha != null) row(L_.rows.zona, Number(p.area_ha).toLocaleString(lang==="pt"?"pt-PT":"en-GB",{maximumFractionDigits:1}) + " ha", L_.zonaNote);
+    row(L_.rows.reg,  p.registo_ou_deposito);
+    row(L_.rows.fonte, p.fonte);
+
+    var flag = "";
+    if(age != null && age >= 10){
+      flag = '<div class="flag"><b>' + esc(L_.oldH) + '</b> ' + esc(L_.oldP) + '</div>';
+    }
+
+    var cta;
+    if(mode === "own"){
+      /* 🔑 THE SAME OVERLAY THE PROFESSIONAL GETS. Until now the owner, who is
+         the larger audience, was handed an off-site link at the single moment
+         of highest interest and captured NOTHING: no row, no event, and the
+         concelho and classification the tool had just worked out were thrown
+         away. The professional, one tab across, got a form that captures
+         everything without leaving the page. 👤 John, 2026-12-11: *"when I
+         state I am the property owner I get directed to the website contact
+         form but when I say I am a professional I get the overlay form box
+         which I think is a better ui."* */
+      cta = '<div class="cta"><h3>' + esc(L_.ctaOwnH) + '</h3><p>' + esc(L_.ctaOwnP) + '</p>' +
+            '<button class="btn big" id="btAsk">' + esc(L_.ctaOwnB) + '</button></div>';
+    } else {
+      var canShare = !!(navigator.canShare && navigator.share);
+      cta = '<div class="cta"><h3>' + esc(L_.ctaProH) + '</h3><p>' + esc(L_.ctaProP) + '</p>' +
+            '<button class="btn big" id="btImg">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              (canShare ? '<path d="M4 12v8h16v-8M12 16V3M8 7l4-4 4 4"/>'
+                        : '<path d="M4 15v4h16v-4M12 3v12M7 11l5 5 5-5"/>') + '</svg>' +
+              esc(canShare ? L_.ctaProBshare : L_.ctaProB) + '</button>' +
+            '<p class="bhint">' + esc(L_.ctaProHint) + '</p>' +
+            '<div class="btnrow" style="margin-top:12px">' +
+            '<button class="btn ghost" id="btPrint">' + esc(L_.ctaProB2) + '</button>' +
+            '<a class="btn ghost" href="' + esc(diagUrl()) + '" target="_top">Laplace</a>' +
+            '</div>' +
+            /* 🔑 FILLED ONLY AFTER A FILE HAS ACTUALLY BEEN DELIVERED, never
+               before. An empty promise here would be the "Recebido" problem in
+               a different costume. `showDone` writes it; nothing else does. */
+            '<div class="done" id="dn" hidden></div>' +
+            '</div>';
+    }
+
+    $("out").innerHTML =
+      '<div class="pad">' +
+        '<div class="muni">' + esc(titleCase(p.municipio)) + '</div>' +
+        '<div class="klass">' + esc(p.classe_2021 || "") + '</div>' +
+        '<div class="kat">' + esc(p.categoria_2021 || "") + '</div>' +
+        (p.designacao_no_plano
+          ? '<div class="desig"><div class="lbl">' + esc(L_.desig) + '</div>' + esc(p.designacao_no_plano) + '</div>'
+          : '') +
+        flag +
+        '<div class="rows">' + rows + '</div>' +
+        cta +
+        '<p class="caveat">' + esc(L_.caveat) + '</p>' +
+      '</div>';
+
+    var bp = $("btPrint");
+    if(bp) bp.addEventListener("click", function(){
+      track("land_document", { tool:"consulta_solo", locale:lang, kind:"print" });
+      buildSheet(); window.print();
+    });
+    var bi = $("btImg");
+    if(bi) bi.addEventListener("click", function(){
+      track("land_document", { tool:"consulta_solo", locale:lang, kind:"image" });
+      wantImage();
+    });
+    var ba = $("btAsk");
+    /* ⚠️ ALWAYS SHOWN, never skipped for a remembered visitor. The
+       professional's overlay is a GATE — once they are known it gets out of the
+       way. This one is a REQUEST, and a request has to be made each time it is
+       meant. It prefills from whatever is remembered so that costs no typing. */
+    if(ba) ba.addEventListener("click", function(){ window.open(diagUrl(), "_blank", "noopener"); });
+    buildSheet();
+  }
+
+  function render_empty(){
+    var L_ = t();
+    $("out").innerHTML =
+      '<div class="empty">' +
+        '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C67A5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13M15 4v13"/></svg>' +
+        '<h2>' + esc(L_.emptyH) + '</h2>' +
+        '<p>' + esc(L_.emptyP) + '</p>' +
+        '<button class="locbtn" id="btLoc">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/></svg>' +
+          esc(L_.loc) + '</button>' +
+      '</div>';
+    var b = $("btLoc");
+    if(b) b.addEventListener("click", locate);
+  }
+
+  function locate(){
+    if(!navigator.geolocation){ render_error(t().noGeo); return; }
+    var b = $("btLoc");
+    if(b) b.textContent = "...";
+    navigator.geolocation.getCurrentPosition(
+      function(pos){
+        var la = pos.coords.latitude, lo = pos.coords.longitude;
+        map.setView([la,lo], 17);
+        query(la,lo);
+      },
+      function(){ render_error(t().noGeo); },
+      { enableHighAccuracy:true, timeout:10000, maximumAge:60000 }
+    );
+  }
+
+  /* ============ printable one-pager ============ */
+  function buildSheet(){
+    if(!last){ $("sheet").innerHTML = ""; return; }
+    var p = last.p, L_ = t();
+    var pd = planYear(p.data_pub_origem);
+    var tr = function(k,v){ return v ? '<tr><td class="k">'+esc(k)+'</td><td class="v">'+esc(v)+'</td></tr>' : ""; };
+
+    $("sheet").innerHTML =
+      '<div class="sh"><img class="shlogo" src="' + LOGO_DARK + '" alt="Laplace Real Estate Intelligence"></div>' +
+      '<div class="m2">' + esc(titleCase(p.municipio)) + '</div>' +
+      '<h1>' + esc(p.classe_2021 || "") + '</h1>' +
+      '<div class="k2">' + esc(p.categoria_2021 || "") + '</div>' +
+      '<table>' +
+        tr(L_.desig, p.designacao_no_plano) +
+        tr(L_.rows.plan, pd ? fmtDate(pd) : null) +
+        tr(L_.rows.sit, titleCase(p.situacao_pdm)) +
+        tr(L_.rows.esc, p.escala_origem) +
+        tr(L_.rows.reg, p.registo_ou_deposito) +
+        tr(L_.coords, last.lat.toFixed(5) + ", " + last.lon.toFixed(5)) +
+        tr(L_.consulted, fmtDate(new Date())) +
+      '</table>' +
+      '<div class="note">' + esc(L_.sheetNote) + '</div>' +
+      '<div class="ft"><b>' + esc(L_.sheetBy) + '</b><br>' + esc(L_.src) + '</div>';
+  }
+
+
+  /* ============ shareable image, drawn on a canvas ============ */
+  var LEAD_KEY = "laplace_pro_v1";
+
+  function wantImage(){
+    var gated = !!CONFIG.leadEndpoint;
+    var known = false;
+    try{ known = !!localStorage.getItem(LEAD_KEY); }catch(e){}
+    if(gated && !known) showGate(makeImage);
+    else makeImage();
+  }
+
+  /** The locale's diagnostic URL. Relative, so it stays first-party. */
+  function diagUrl(){
+    return (CONFIG.diagnosticPath && CONFIG.diagnosticPath[lang]) || "/diagnostico";
+  }
+
+  /**
+   * One overlay, two jobs.
+   *
+   *   kind "pro"   — a GATE. Unlocks the branded image or printable page, and
+   *                  is skipped once the browser remembers them.
+   *   kind "owner" — a REQUEST. Asks Laplace to analyse this parcel. Shown
+   *                  every time, prefilled from anything remembered.
+   *
+   * 🔑 BOTH POST THE SAME `form_type`, `consulta_solo`, and are told apart by
+   * `role`. That needed no new enum value and no delta: the route already
+   * reads `role` into the team email as "Profissão", so an owner's request
+   * arrives saying Proprietário and triages itself.
+   *
+   * ⚠️ NOT `diagnostico`. These leads carry four fields; a real /diagnostico
+   * submission carries seven including the objective and the case detail.
+   * Mixing them would have the team open a thin lead expecting a rich one, and
+   * the cost of that lands on the follow-up call rather than in any gate.
+   */
+  function showGate(done, kind){
+    var owner = kind === "owner";
+    var L_ = t();
+    var w = document.createElement("div");
+    w.className = "gate";
+    w.innerHTML =
+      '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="gH">' +
+        '<h3 id="gH">' + esc(owner ? L_.gOwnH : L_.gateH) + '</h3>' +
+        '<p class="sub">' + esc(owner ? L_.gOwnP : L_.gateP) + '</p>' +
+        '<label for="gn">' + esc(L_.gName) + '</label><input id="gn" type="text" autocomplete="name">' +
+        '<label for="ge">' + esc(L_.gEmail) + '</label><input id="ge" type="email" autocomplete="email" inputmode="email">' +
+        '<label for="gp">' + esc(L_.gPhone) + '</label><input id="gp" type="tel" autocomplete="tel" inputmode="tel">' +
+        /* No profession select for an owner: `role` is already known, and a
+           dropdown whose answer we have is a question that costs a conversion
+           for nothing. */
+        (owner ? '' :
+          '<label for="gr">' + esc(L_.gRole) + '</label><select id="gr">' +
+          L_.gRoles.map(function(r){ return '<option>' + esc(r) + '</option>'; }).join("") +
+          '</select>') +
+        /* 🔴 A REAL TICK BOX, NEVER A HIDDEN FIELD. `consented_at` is NOT NULL
+           in the enquiries table because it is the RGPD evidence, and evidence
+           of a box nobody saw is worth nothing. The endpoint refuses a
+           submission with no ticked consent field, which is the right way
+           round: the form cannot quietly lose the record. */
+        '<label class="chk" for="gc">' +
+          '<input id="gc" type="checkbox">' +
+          '<span>' + esc(L_.gConsent) + '</span>' +
+        '</label>' +
+        '<p class="cnote">' + esc(L_.gConsentNote) + '</p>' +
+        '<div class="err2" id="gerr"></div>' +
+        '<div class="acts">' +
+          '<button class="btn ghost" id="gx">' + esc(L_.gCancel) + '</button>' +
+          '<button class="btn" id="gok">' + esc(owner ? L_.gOwnSubmit : L_.gSubmit) + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(w);
+    placeGate();
+    /* Prefill from a previous submission so a returning visitor retypes
+       nothing. Wrapped: localStorage throws in a few contexts and an empty
+       form is a far better outcome than no form. */
+    try{
+      var prev = JSON.parse(localStorage.getItem(LEAD_KEY) || "null");
+      if(prev){
+        if(prev.name)  $("gn").value = prev.name;
+        if(prev.email) $("ge").value = prev.email;
+        if(prev.tel)   $("gp").value = prev.tel;
+      }
+    }catch(e){}
+    $("gn").focus();
+    /* 🔑 THE NUMBER THAT MAKES THE FUNNEL READABLE is this one minus
+       `generate_lead`: how many people the form itself turned away. There is
+       deliberately no "abandoned" event — a close, a tab away and a browser
+       crash are indistinguishable, and a subtraction is honest about that. */
+    track("form_start", { form:"consulta_solo", locale:lang, kind: owner ? "owner" : "professional" });
+
+    function close(){ w.remove(); }
+    function fail(msg){
+      var e = $("gerr");
+      e.textContent = msg;
+      e.style.display = "block";
+    }
+
+    $("gx").addEventListener("click", close);
+    w.addEventListener("click", function(e){ if(e.target === w) close(); });
+
+    $("gok").addEventListener("click", function(){
+      var name  = $("gn").value.trim(),
+          email = $("ge").value.trim(),
+          tel   = $("gp").value.trim(),
+          role  = owner ? L_.gRoleOwner : $("gr").value;
+
+      /* The same permissive test the site's own endpoint uses. Address validity
+         is settled by delivery, not by a regular expression: strict patterns
+         reject real addresses (apostrophes, plus-addressing, long new TLDs). */
+      if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fail(L_.gReq); return; }
+      if(!$("gc").checked){ fail(L_.gConsentReq); return; }
+
+      var d = { name:name, email:email, tel:tel, role:role,
+                municipality: last && last.p ? (last.p.municipio || "") : "",
+                classification: last && last.p ? (last.p.designacao_no_plano || "") : "",
+                /* 🔑 THE PARCEL, NOT JUST ITS NAME. The confirmation email links
+                   back to the exact plot, and without these it could only link
+                   to the tool's front door — asking someone who has just handed
+                   over their details to find their land on the map a second
+                   time. The sheet already prints them, so they cost nothing. */
+                lat: last ? last.lat : null,
+                lon: last ? last.lon : null,
+                at: new Date().toISOString() };
+
+      close();
+      /* The image is generated IMMEDIATELY, before the POST resolves. Whoever
+         is standing in front of this has given their details and asked for a
+         document; making them wait on our server, or lose the document because
+         our server is down, would be the wrong trade in both directions. */
+      done();
+      postLead(d);
+    });
+  }
+
+  /**
+   * Sends the professional to the site's own /api/submit.
+   *
+   * ⚠️ `remember` IS SET BY THE RESPONSE, NOT BY THE SUBMIT. If the POST did
+   * not land, the local flag stays off, so the next image asks again and the
+   * lead gets a second chance. The earlier version cached "known" the moment
+   * the button was clicked and fired the request blind, which meant a rejected
+   * or dropped POST lost the lead permanently and silently — with the person
+   * never asked again, because their own browser said they had already been.
+   */
+  function postLead(d){
+    if(!CONFIG.leadEndpoint) return;
+
+    var fd = new FormData();
+    fd.append("form_type", "consulta_solo");
+    fd.append("name",  d.name);
+    fd.append("email", d.email);
+    fd.append("tel",   d.tel);
+    fd.append("role",  d.role);
+    fd.append("municipality",   d.municipality);
+    /* Unclaimed field names land in `payload` untouched (lib/submission.ts),
+       so these need no column and no migration. */
+    if(d.lat != null && d.lon != null){
+      fd.append("lat", String(d.lat));
+      fd.append("lon", String(d.lon));
+    }
+    fd.append("classification", d.classification);
+    /* The consent the person actually ticked above. `rgpd` is the field name
+       the endpoint recognises; without it the submission is refused outright
+       rather than stored without evidence. */
+    fd.append("rgpd", "on");
+    fd.append("locale", lang);
+    fd.append("source_path", CONFIG.leadSourcePath || "/consulta-de-solo");
+    /* ⚠️ `company` is the endpoint's honeypot. Never send it, under any name:
+       a filled `company` is answered as a normal success and silently dropped. */
+
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    if(ctl) setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 8000);
+
+    fetch(CONFIG.leadEndpoint, {
+      method: "POST", body: fd, credentials: "same-origin",
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){
+      if(!r.ok){ console.warn("lead POST rejected:", r.status); return; }
+      try{ localStorage.setItem(LEAD_KEY, JSON.stringify(d)); }catch(e){}
+      /* ⚠️ FIRED ON THE SERVER'S YES, not on the button. A rejected POST is a
+         lead that does not exist, and counting it here would put a number in
+         André's report that is not in his inbox. `generate_lead` is GA4's own
+         recommended name, so it lands in the standard reports. */
+      track("generate_lead", { form:"consulta_solo", locale:lang });
+    }).catch(function(err){
+      console.warn("lead POST failed:", err && err.message ? err.message : err);
+    });
+  }
+
+  /**
+   * What an owner sees after asking. The professional gets a file; the owner
+   * gets an answer that a person is now involved, plus one optional step up to
+   * the full diagnostic.
+   *
+   * 🔑 THE LEAD IS ALREADY SENT BEFORE THIS RENDERS. The old flow had the
+   * diagnostic form as the ONLY capture, so anybody who did not finish it was
+   * never a lead at all. Capturing four fields first and offering the seven
+   * after means a drop-off still leaves André a name, an email and a parcel.
+   */
+  function ownerThanks(){
+    var L_ = t();
+    var box = document.getElementById("out");
+    if(!box) return;
+    var el = document.createElement("div");
+    el.className = "cta done";
+    el.innerHTML =
+      '<h3>' + esc(L_.okOwnH) + '</h3>' +
+      '<p>' + esc(L_.okOwnP) + '</p>' +
+      '<p class="more">' + esc(L_.okOwnMore) + '</p>' +
+      /* target="_top" escapes the iframe; see CONFIG.diagnosticPath. */
+      '<a class="btn" href="' + esc(diagUrl()) + '" target="_top">' + esc(L_.okOwnB) + '</a>';
+    var old = box.querySelector(".cta");
+    if(old) old.replaceWith(el); else box.appendChild(el);
+    el.scrollIntoView({ block:"nearest", behavior:"smooth" });
+  }
+
+  /* ---- canvas helpers ---- */
+  function loadImg(src){
+    return new Promise(function(res, rej){
+      var i = new Image();
+      i.crossOrigin = "anonymous";
+      i.onload = function(){ res(i); };
+      i.onerror = rej;
+      i.src = src;
+    });
+  }
+  function wrap(ctx, text, x, y, maxW, lh, max){
+    var words = String(text).split(/\s+/), line = "", n = 0;
+    for(var i = 0; i < words.length; i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if(ctx.measureText(test).width > maxW && line){
+        ctx.fillText(line, x, y + n * lh); n++; line = words[i];
+        if(max && n >= max){ ctx.fillText(line.slice(0, 28) + "...", x, y + n * lh); return n + 1; }
+      } else line = test;
+    }
+    if(line) { ctx.fillText(line, x, y + n * lh); n++; }
+    return n;
+  }
+  function fitFont(ctx, text, maxW, start, weight){
+    var sz = start;
+    while(sz > 26){
+      ctx.font = weight + " " + sz + "px Figtree, sans-serif";
+      if(ctx.measureText(text).width <= maxW) break;
+      sz -= 3;
+    }
+    return sz;
+  }
+
+  // OpenStreetMap sends Access-Control-Allow-Origin: *, so tiles can be drawn
+  // onto the canvas without tainting it.
+  function drawMap(ctx, lat, lon, x, y, w, h, z){
+    var n = Math.pow(2, z), S = 256;
+    var wx = (lon + 180) / 360 * n * S;
+    var wy = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n * S;
+    var left = wx - w / 2, top = wy - h / 2;
+    var t0 = Math.floor(left / S), t1 = Math.floor((left + w) / S);
+    var r0 = Math.floor(top / S),  r1 = Math.floor((top + h) / S);
+    var jobs = [];
+    for(var tx = t0; tx <= t1; tx++){
+      for(var ty = r0; ty <= r1; ty++){
+        (function(tx, ty){
+          var sub = "abc"[Math.abs(tx + ty) % 3];
+          jobs.push(
+            loadImg("https://" + sub + ".tile.openstreetmap.org/" + z + "/" +
+                    ((tx % n) + n) % n + "/" + ty + ".png")
+            .then(function(im){ return { im:im, tx:tx, ty:ty }; })
+            .catch(function(){ return null; })
+          );
+        })(tx, ty);
+      }
+    }
+    return Promise.all(jobs).then(function(ts){
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.fillStyle = "#E8E6E1"; ctx.fillRect(x, y, w, h);
+      ts.forEach(function(o){
+        if(!o) return;
+        ctx.drawImage(o.im, x + o.tx * S - left, y + o.ty * S - top, S, S);
+      });
+      // the point itself
+      var cx = x + w / 2, cy = y + h / 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 17, 0, 6.2832);
+      ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, 12, 0, 6.2832);
+      ctx.fillStyle = "#C67A5E"; ctx.fill();
+      ctx.lineWidth = 3.5; ctx.strokeStyle = "#A4431F"; ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = "#E4E4DE"; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+    });
+  }
+
+  function makeImage(){
+    if(!last) return;
+    var btn = $("btImg"), L_ = t(), orig = btn ? btn.innerHTML : "";
+    if(btn){ btn.disabled = true; btn.textContent = L_.building + "..."; }
+
+    var W = 1080, H = 1350, M = 76, p = last.p;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function(){ return loadImg(LOGO_DARK); }).then(function(logo){
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = "alphabetic";
+
+      var lw = 300, lh = lw * logo.height / logo.width;
+      ctx.drawImage(logo, M, 72, lw, lh);
+
+      ctx.fillStyle = "#2A2A2A"; ctx.fillRect(M, 196, W - 2 * M, 3);
+
+      ctx.fillStyle = "#A4431F";
+      ctx.font = "700 26px Figtree, sans-serif";
+      if("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+      ctx.fillText(String(p.municipio || "").toUpperCase(), M, 254);
+      if("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+      var cls = p.classe_2021 || "";
+      var sz = fitFont(ctx, cls, W - 2 * M, 78, "800");
+      ctx.fillStyle = "#2A2A2A";
+      ctx.font = "800 " + sz + "px Figtree, sans-serif";
+      ctx.fillText(cls, M, 330);
+
+      ctx.fillStyle = "#A4431F";
+      ctx.font = "600 36px Figtree, sans-serif";
+      var catSz = fitFont(ctx, p.categoria_2021 || "", W - 2 * M, 36, "600");
+      ctx.font = "600 " + catSz + "px Figtree, sans-serif";
+      ctx.fillText(p.categoria_2021 || "", M, 386);
+
+      var mapY = 428, mapH = 392;
+      return drawMap(ctx, last.lat, last.lon, M, mapY, W - 2 * M, mapH, 15).then(function(){
+        var y = mapY + mapH + 62;
+        ctx.fillStyle = "#767676";
+        ctx.font = "500 22px Figtree, sans-serif";
+        ctx.fillText(L_.desig.toUpperCase(), M, y);
+        ctx.fillStyle = "#2A2A2A";
+        ctx.font = "600 28px Figtree, sans-serif";
+        var lines = wrap(ctx, p.designacao_no_plano || "", M, y + 40, W - 2 * M, 38, 2);
+
+        var ry = y + 40 + lines * 38 + 34;
+        var pd = planYear(p.data_pub_origem);
+        var rows = [[L_.rows.plan, pd ? fmtDate(pd) : "-"],
+                    [L_.rows.esc,  p.escala_origem || "-"],
+                    [L_.coords,    last.lat.toFixed(5) + ", " + last.lon.toFixed(5)]];
+        rows.forEach(function(r, i){
+          var yy = ry + i * 54;
+          ctx.strokeStyle = "#EDEBE7"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(M, yy - 30); ctx.lineTo(W - M, yy - 30); ctx.stroke();
+          ctx.fillStyle = "#767676"; ctx.font = "500 24px Figtree, sans-serif";
+          ctx.fillText(r[0], M, yy);
+          ctx.fillStyle = "#2A2A2A"; ctx.font = "600 24px Figtree, sans-serif";
+          ctx.textAlign = "right"; ctx.fillText(r[1], W - M, yy); ctx.textAlign = "left";
+        });
+
+        ctx.fillStyle = "#767676";
+        ctx.font = "500 19px Figtree, sans-serif";
+        wrap(ctx, L_.src, M, H - 96, W - 2 * M, 26, 2);
+        ctx.fillStyle = "#2A2A2A";
+        ctx.font = "700 20px Figtree, sans-serif";
+        ctx.fillText(L_.sheetBy, M, H - 134);
+
+        return new Promise(function(res){ cv.toBlob(res, "image/png"); });
+      });
+    }).then(function(blob){
+      if(btn){ btn.disabled = false; btn.innerHTML = orig; }
+      if(blob) deliver(blob, p);
+    }).catch(function(e){
+      console.error("image build failed:", e);
+      if(btn){ btn.disabled = false; btn.innerHTML = orig; }
+      render_error(t().fail);
+    });
+  }
+
+  function deliver(blob, p){
+    var nm = "laplace-" + String(p.municipio || "consulta").toLowerCase()
+               .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-") + ".png";
+    var file = null;
+    try{ file = new File([blob], nm, { type:"image/png" }); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share){
+      navigator.share({ files:[file] })
+        .then(function(){ showDone("shared"); })
+        .catch(function(){ download(blob, nm); showDone("saved"); });
+    } else { download(blob, nm); showDone("saved"); }
+  }
+  /**
+   * ▶▶ WHAT JUST HAPPENED, SAID OUT LOUD, AND THE OBVIOUS NEXT STEP.
+   *
+   * 🔴 👤 John, 2026-12-11: *"I filled the form and cannot see the PDF
+   * output. Where is it?"* The image had downloaded correctly and silently,
+   * which on a desktop means it is in a folder the reader is not looking at.
+   * A generated file with no acknowledgement reads as nothing having happened.
+   *
+   * 🔑 CALLED FROM `deliver`, AFTER THE FILE EXISTS, never from the click.
+   * `how` is "shared" or "saved" because those are genuinely different claims:
+   * the share sheet hands the file to another app and nothing lands in
+   * Downloads, so telling a phone user to look in Downloads would be wrong.
+   *
+   * The PDF button is surfaced HERE rather than only in the row above, because
+   * this is the moment the reader is looking for an output and the print sheet
+   * is the one they have not seen yet.
+   */
+  function showDone(how){
+    var el = $("dn"); if(!el) return;
+    var L_ = t();
+    el.innerHTML =
+      '<p class="ok">' + esc(how === "shared" ? L_.doneShared : L_.doneSaved) + '</p>' +
+      '<p>' + esc(L_.doneP) + '</p>' +
+      '<button class="btn" id="btPdfNow">' + esc(L_.doneB) + '</button>';
+    el.hidden = false;
+    var b = $("btPdfNow");
+    if(b) b.addEventListener("click", function(){
+      track("land_document", { tool:"consulta_solo", locale:lang, kind:"print" });
+      buildSheet(); window.print();
+    });
+  }
+
+  function download(blob, nm){
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = u; a.download = nm;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+  }
+
+  /* ============ chrome ============ */
+  function paint(){
+    var L_ = t();
+    document.documentElement.lang = lang;
+    document.title = L_.title;
+    $("hNm").textContent = L_.title;
+    $("btOwn").textContent = L_.own;
+    $("btPro").textContent = L_.pro;
+    $("src").innerHTML = esc(L_.src);
+    paintLegend();
+    $("btPT").setAttribute("aria-pressed", lang==="pt");
+    $("btEN").setAttribute("aria-pressed", lang==="en");
+    $("btOwn").setAttribute("aria-pressed", mode==="own");
+    $("btPro").setAttribute("aria-pressed", mode==="pro");
+    render();
+  }
+
+  $("btPT").addEventListener("click", function(){ lang="pt"; paint(); });
+  $("btEN").addEventListener("click", function(){ lang="en"; paint(); });
+  $("btOwn").addEventListener("click", function(){ mode="own"; paint(); });
+  $("btPro").addEventListener("click", function(){ mode="pro"; paint(); });
+  map.on("click", function(e){ query(e.latlng.lat, e.latlng.lng); });
+
+  buildZones();
+  map.on("zoomend", paintLegend);
+  $("btZones").addEventListener("click", function(){
+    zonesWanted = !zonesWanted;
+    if(zoneLayer){ zonesWanted ? zoneLayer.addTo(map) : map.removeLayer(zoneLayer); }
+    paintLegend();
+  });
+
+  paint();
+  paintLegend();
+
+  /**
+   * ▶▶ THE PARCEL THIS LINK NAMES, RESTORED.
+   *
+   * 🔑 The confirmation email used to link to the tool's front door, so a
+   * professional who lost the downloaded image had to find their plot on the
+   * map a second time. `lat`/`lon` make the email's link resolve to the land
+   * they actually looked at, and one tap then regenerates the image or the
+   * print sheet.
+   *
+   * ⚠️ VALIDATED, NOT TRUSTED. These arrive from a URL anyone can edit;
+   * `query` already refuses anything outside BOUNDS, and a non-numeric pair is
+   * ignored rather than passed on. Nothing here reaches the network before
+   * that check.
+   */
+  var restored = false;
+  try{
+    var qp = new URLSearchParams(window.location.search);
+    var qla = parseFloat(qp.get("lat")), qlo = parseFloat(qp.get("lon"));
+    if(isFinite(qla) && isFinite(qlo)){
+      map.setView([qla, qlo], 17);
+      query(qla, qlo);
+      restored = true;
+    }
+  }catch(e){}
+
+  /* The hint says "tap the map". It would be wrong over a result the reader
+     did not ask for and is already looking at. */
+  if(!restored) showHint();
+})();
+</script>
+</body>
+</html>
