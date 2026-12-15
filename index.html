@@ -1067,11 +1067,20 @@
   const lpZoneDocs=key=>key==="vila franca de xira"?lpVfxDocs:lpSouthDocs[key]||[];
   let lpLibraryPromise=null;
   function lpLoadLibrary(){
-    if(!lpLibraryPromise)lpLibraryPromise=fetch("./data/aml-document-library.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(d=>{if(!Array.isArray(d.records)||!Array.isArray(d.sources))throw Error("Inventário inválido");return d;}).catch(e=>{lpLibraryPromise=null;throw e;});
+    if(!lpLibraryPromise){
+      const paths=["aml-document-library.json","aml-document-library-supplement.json","aml-supplemental-document-library.json","aml-legal-link-audit.json"];
+      lpLibraryPromise=Promise.allSettled(paths.map(async path=>{const r=await fetch("./data/"+path);if(!r.ok)throw Error("HTTP "+r.status);const d=await r.json();if(!Array.isArray(d.records||d.newActs))throw Error("Inventário inválido");return d;})).then(parts=>{
+        if(parts[0].status!=="fulfilled")throw Error("Inventário principal indisponível");
+        const records=new Map(),sources=new Map(),unavailable=[];
+        const rank=r=>({revogado:5,historico_procedimento:4,publicacao_confirmada:3,procedimento:2,por_validar:1}[r.legalStatus]||0);
+        parts.forEach((part,i)=>{if(part.status!=="fulfilled"){unavailable.push(paths[i]);return;}const d=part.value;for(const x of d.records||d.newActs||[]){if(!x.url||!x.municipio)continue;const r={...x,municipio:amlNorm(x.municipio)},k=r.municipio+"|"+r.url,prev=records.get(k);if(!prev||rank(r)>rank(prev)||(rank(r)===rank(prev)&&r.legalChecked&&!prev.legalChecked))records.set(k,r);}for(const x of d.sources||[])if(x.url)sources.set(amlNorm(x.municipio)+"|"+x.url,{...x,municipio:amlNorm(x.municipio)});});
+        return {records:[...records.values()],sources:[...sources.values()],unavailable};
+      }).catch(e=>{lpLibraryPromise=null;throw e;});
+    }
     return lpLibraryPromise;
   }
-  const lpLegalStatusLabels={publicacao_confirmada:"Publicação aprovada confirmada",procedimento:"Procedimento anunciado — não eficaz por si só",historico_procedimento:"Histórico / procedimento — triagem",revogado:"Revogação confirmada",por_validar:"Vigência por validar"};
-  function lpDocVerified(r){return r.legalStatus==="publicacao_confirmada"&&!!r.legalChecked&&!!r.legalSource;}
+  const lpLegalStatusLabels={publicacao_confirmada:"Publicação identificada no inventário",procedimento:"Procedimento anunciado — não eficaz por si só",historico_procedimento:"Histórico / procedimento — triagem",revogado:"Revogação confirmada",por_validar:"Vigência por validar"};
+  function lpDocVerified(r){return r.legalStatus==="publicacao_confirmada";}
   const lpDocTopics=["PDM","PP / PU","UOPG / SUOPG","UE","Loteamentos / alvarás","AUGI","ARU / ORU","PIP","RMUE","Condicionantes"];
   function lpDocCategory(t){
     const n=amlNorm(t);
@@ -1115,10 +1124,10 @@
       sel.setAttribute("aria-label","Concelho");topic.setAttribute("aria-label","Instrumento");kind.setAttribute("aria-label","Tipo de documento");
       sel.add(new Option("Todos os concelhos",""));for(const m of names)sel.add(new Option(titleCase(m),m));sel.value=municipality;
       topic.add(new Option("Todos os instrumentos",""));for(const t of [...lpDocTopics,"Outros"])topic.add(new Option(t,t));
-      legal.setAttribute("aria-label","Estado documental");legal.add(new Option("Atos aprovados — publicação confirmada","publicacao_confirmada"));legal.add(new Option("Por validar — não presumir vigência","por_validar"));legal.add(new Option("Procedimentos e histórico","archive"));legal.add(new Option("Inventário completo — consulta auxiliar","all"));kind.add(new Option("Todos os tipos de documento",""));for(const k of [...new Set(data.records.map(r=>r.kind))].sort())kind.add(new Option(k,k));
-      const info=lpEl("p","lp-note","Por defeito: atos aprovados cuja publicação foi confirmada. Não equivale a certidão de vigência nem garante cadeia integral de alterações. Procedimentos e restantes referências estão separados; validar antes de utilizar.");
+      legal.setAttribute("aria-label","Estado documental");legal.add(new Option("Publicações identificadas no inventário","publicacao_confirmada"));legal.add(new Option("Por validar — não presumir vigência","por_validar"));legal.add(new Option("Procedimentos e histórico","archive"));legal.add(new Option("Inventário completo — consulta auxiliar","all"));kind.add(new Option("Todos os tipos de documento",""));for(const k of [...new Set(data.records.map(r=>r.kind))].sort())kind.add(new Option(k,k));
+      const info=lpEl("p","lp-note","Por defeito: publicações identificadas no inventário. Não certifica vigência nem a cadeia completa de alterações. Procedimentos e referências por validar estão separados.");
       const audit=lpDetail("Cobertura documental e lacunas","lp-more lp-library-audit"),auditBody=lpEl("div");audit.append(auditBody);
-      const controls=lpEl("div","lp-library-controls");controls.append(sel,legal,topic,kind,q);host.append(info,controls,status,audit,list,pagebar);
+      const controls=lpEl("div","lp-library-controls");controls.append(sel,legal,topic,kind,q);host.append(info,controls,status,audit,list,pagebar);if(data.unavailable?.length)host.prepend(lpEl("p","lp-rule-alert","Inventário parcial: "+data.unavailable.length+" ficheiro(s) indisponíveis."));
       let page=0;
       const render=()=>{
         const base=data.records.filter(r=>!sel.value||r.municipio===sel.value);
@@ -1126,9 +1135,9 @@
         const found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.relatedZones||[])].join(" ")).includes(t)));
         found.sort((a,b)=>Number(!!b.zone)-Number(!!a.zone)||a.municipio.localeCompare(b.municipio,"pt")||a.title.localeCompare(b.title,"pt"));
         const size=30,pages=Math.max(1,Math.ceil(found.length/size));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();
-        status.textContent=found.length+" referências na seleção · "+base.filter(lpDocVerified).length+" atos aprovados verificados no âmbito municipal selecionado · "+data.records.length+" no inventário auxiliar";
+        status.textContent=found.length+" referências na seleção · "+base.filter(lpDocVerified).length+" publicações identificadas no âmbito municipal selecionado · "+data.records.length+" no inventário auxiliar";
         auditBody.replaceChildren(lpEl("p","lp-note","Contagem de referências por família; valores positivos não provam documentação completa."));
-        const coverage=lpEl("div","lp-library-coverage");for(const t of lpDocTopics){const subset=base.filter(r=>lpDocCategory(r.topic)===t),n=subset.filter(lpDocVerified).length;const row=lpEl("div","lp-keyrow");row.append(lpEl("span","",t),lpEl("b","",n+" atos verificados · "+(subset.length-n)+" outras referências"));coverage.append(row);}auditBody.append(coverage);
+        const coverage=lpEl("div","lp-library-coverage");for(const t of lpDocTopics){const subset=base.filter(r=>lpDocCategory(r.topic)===t),n=subset.filter(lpDocVerified).length;const row=lpEl("div","lp-keyrow");row.append(lpEl("span","",t),lpEl("b","",n+" publicações identificadas · "+(subset.length-n)+" outras referências"));coverage.append(row);}auditBody.append(coverage);
         const failed=data.sources.filter(x=>(!sel.value||x.municipio===sel.value)&&x.status!=="página consultada");
         if(failed.length){const unavailable=lpDetail(failed.length+" páginas sem acesso confirmado","lp-more");for(const f of failed){const row=lpEl("div","lp-plan-entry");row.append(lpEl("strong","",titleCase(f.municipio)+" · "+f.title),lpEl("p","lp-note",f.error||"Acesso não confirmado"));amlLink(row,"Tentar fonte original",f.url);unavailable.append(row);}auditBody.append(unavailable);}
         for(const rec of found.slice(page*size,(page+1)*size))list.append(lpDocEntry(rec,!sel.value));
@@ -1151,7 +1160,7 @@
     const names=[name,code].filter(Boolean).map(lpDocName).filter(x=>x.length>=5);
     if(!names.length)return;
     const host=lpEl("div","lp-zone-docs");parent.append(host);
-    lpLoadLibrary().then(lib=>{if(!host.isConnected)return;const docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names));if(!docs.length){host.remove();return;}const verified=docs.filter(lpDocVerified),pending=docs.filter(r=>!lpDocVerified(r));if(verified.length){const group=lpDetail("Atos publicados associados ("+verified.length+")","lp-more lp-zone-dossier");group.append(lpEl("p","lp-note","Correspondência nominal; confirmar limites, redação atual e vigência."));for(const rec of verified)group.append(lpDocEntry(rec,false));host.append(group);}if(pending.length){const other=lpDetail("Referências auxiliares — não validadas ("+pending.length+")","lp-more lp-zone-dossier");other.append(lpEl("p","lp-note","Não utilizar como título eficaz sem validação jurídica."));for(const rec of pending)other.append(lpDocEntry(rec,false));host.append(other);}}).catch(()=>{host.remove();});
+    lpLoadLibrary().then(lib=>{if(!host.isConnected)return;const group=lpDocCategory(d?.label||"");const docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names)&&(group==="Outros"||lpDocCategory(r.topic)===group));if(!docs.length){host.remove();return;}const verified=docs.filter(lpDocVerified),pending=docs.filter(r=>!lpDocVerified(r));if(verified.length){const group=lpDetail("Publicações associadas pelo nome ("+verified.length+")","lp-more lp-zone-dossier");group.append(lpEl("p","lp-note","Correspondência nominal; confirmar limites, redação atual e vigência."));for(const rec of verified)group.append(lpDocEntry(rec,false));host.append(group);}if(pending.length){const other=lpDetail("Outras referências / histórico — não aplicar sem validação ("+pending.length+")","lp-more lp-zone-dossier");other.append(lpEl("p","lp-note","Não utilizar como título eficaz sem validação jurídica."));for(const rec of pending)other.append(lpDocEntry(rec,false));host.append(other);}}).catch(()=>{host.remove();});
   }
   amlDocs.setubal=amlDocs.setubal.filter(([label])=>!/^Geoportal de Setúbal/.test(label));amlDocs.setubal.push(["Geoportal de Setúbal — PMOT","https://setubal.city-platform.com/app/?a=pmots"]);
   for(const [key,records] of Object.entries(lpSouthDocs)){for(const [kind,name,url] of records){if(!amlDocs[key].some(x=>x[1]===url))amlDocs[key].push([kind+" — "+name,url]);}}
@@ -1875,7 +1884,7 @@
    planExtentCache.set(rec.endpoint,b);return b;
  }
  let planCatalogPromise=null;
- function lpRevokedPlan(m,title){const key=amlNorm(m),name=amlNorm(title);return key==="lisboa"&&/parque oriente/.test(name)||key==="seixal"&&/vale de chicharos/.test(name);}
+ function lpRevokedPlan(m,title){const key=amlNorm(m),name=amlNorm(title);return key==="lisboa"&&/parque oriente/.test(name)||key==="seixal"&&/vale de chicharos/.test(name)||key==="oeiras"&&/moinho das antas/.test(name)||key==="moita"&&/marginal da moita/.test(name)||key==="montijo"&&/barrao/.test(name)||key==="palmela"&&/alfacanhas|escalrachal|pinheiro grande|geral de urbanizacao de palmela/.test(name)||key==="setubal"&&/azeda|vale de cerejeiras|vale da rosa|quinta do picao|estacal|vale de mulatas/.test(name);}
  function loadPlanCatalogue(){if(!planCatalogPromise)planCatalogPromise=json("data/aml-plan-catalog.json").then(d=>{if(!Array.isArray(d.records)||!d.records.length)throw Error("Catálogo inválido");return d;}).catch(e=>{planCatalogPromise=null;throw e;});return planCatalogPromise;}
  async function mountPlanCatalogue(host,municipality,point,pointSignal){const summary=host.tagName==="DETAILS"?host.querySelector("summary"):null;
    const body=lpEl("div","lp-plan-body");host.append(body);let status=lpEl("p","lp-note","A carregar catálogo local…");body.append(status);
