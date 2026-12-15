@@ -287,7 +287,13 @@ async function verifyIdentity(page, fixture) {
   else if(fixture.municipio==='seixal')assert.match(parking,/ate 120 m² por fogo 1,5 lugares.*2,5 lugares.*30% do total/);
   else if(fixture.municipio==='oeiras')assert.match(parking,/1,2 lugares por 80 m².*suplemento publico.*40% dos lugares/);
   else if(fixture.municipio==='cascais')assert.match(parking,/t2 2 t3 e t4 3 t5 ou superior confirmar.*sobrepoem-se.*loteamento/);
-  else if(fixture.municipio==='sesimbra')assert.doesNotMatch(parking,/1,5 lugares/);
+  else if(fixture.municipio==='sesimbra'){
+    assert.doesNotMatch(parking,/1,5 lugares/);
+    assert.match(parking,/sem atribuicao ao terreno.*pinhal do general.*fogo\* ou 1 por 120 m².*igual ou superior a 150 m².*hb2.*5 m.*proibida a garagem/);
+    const sources=report.locator('.lp-r-parking');
+    for (const name of ['1_1_sesimbra','2_1_alfarim','3_1_quinta','edital_35_pdm','2912029125.pdf#page=3','2912029125.pdf#page=4'])
+      assert.equal(await sources.locator('a[href*="'+name+'"]').count(),1,name);
+  }
   const checks={
     alcochete:/1,25 lugares por 100 m².*1 novo lugar por unidade/,
     almada:/t4 ou superior.*abaixo de 200 m²/,

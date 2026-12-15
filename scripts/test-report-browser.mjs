@@ -86,9 +86,9 @@ const fixture=String.raw`
   check(!legalItem.textContent.includes("Regulamento republicado — artigo 123"),"eliminar ligação de regulamento repetida");
   check([...legalItem.querySelectorAll("td a")].some(a=>a.textContent==="art. 123.º, n.º 15"&&decodeURIComponent(a.href).includes("construção de caves")),"citação agrupada preservada no PDF");
   check([...legalItem.querySelectorAll("td a")].some(a=>a.textContent==="n.º 15"&&decodeURIComponent(a.href).includes("construção de caves")),"número isolado resolve no âmbito do artigo no PDF");
- const parkingTest=(municipio,use,hits=[])=>{
+ const parkingTest=(municipio,use,hits=[],designacao_no_plano="")=>{
    const host=lpEl("div");
-   lpReportParking(host,{municipalities:[municipio],zones:[{p:{municipio}}],hits},{use},lpReportLinkCollector());
+   lpReportParking(host,{municipalities:[municipio],zones:[{p:{municipio,designacao_no_plano}}],hits},{use},lpReportLinkCollector());
    return host.textContent;
  };
  const puParking=parkingTest("lisboa","Habitação",[{d:{label:"PU do Vale de Santo António"},planning:true}]);
@@ -98,6 +98,10 @@ const fixture=String.raw`
  check( parkingTest("barreiro","Outro / a definir").includes("divergência"),"Divergência na republicação do Barreiro");
  check( parkingTest("montijo","Comércio / serviços").includes("exatamente em 2 000 m²"),"Montijo · lacuna entre escalões comerciais");
  check( parkingTest("montijo","Indústria / logística").includes("0,5 de pesado por 500 m²"),"Montijo · estacionamento de pesados");
+ const puQuinta=parkingTest("sesimbra","Habitação",[{d:{label:"PU da Quinta do Conde"},planning:true}],"H3");
+ check(puQuinta.includes("sem atribuição ao terreno")&&!puQuinta.includes("1,5 lugares"),"Sesimbra · PU impede adoção automática da referência H3");
+ check(parkingTest("sesimbra","Comércio / serviços",[],"Espaços residenciais H4").includes("1 lugar por 50 m²"),"Sesimbra · designação residencial completa");
+ check(!parkingTest("sesimbra","Habitação",[],"Agrícola").includes("HB2"),"Sesimbra · sem exemplos urbanos em solo agrícola");
  const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=";
  const map=await lpReportLocationMap(setCtx,async()=>png);
  check(map.querySelectorAll("svg image").length>0&&map.querySelector("svg path"),"mapa de localização com geometria e tiles");
