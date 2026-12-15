@@ -143,6 +143,13 @@ async function installRoutes(context, state, vendor) {
         state.renFailures++;
         return payload({title: 'REN temporariamente indisponível (simulado)'}, 503);
       }
+      if (url.pathname === unavailablePath && state.localTest) {
+        const [x,y]=state.fixture.pt;
+        const bounds=url.searchParams.get('bbox').split(',').map(Number);
+        if(bounds[2]-bounds[0]>.0001)state.localTest.calls++;
+        return payload(collection([feature(state.fixture),feature({...state.fixture,pt:[x+.0012,y]}),
+          feature({...state.fixture,pt:[x+.0015,y+.0012]})]));
+      }
       if (url.pathname === unavailablePath && state.renFeature) return payload(collection([state.renFeature]));
       if (url.pathname === '/collections/srup_ren_linear/items' && state.renLine) {
         return payload(collection([state.renLine]));
@@ -487,6 +494,49 @@ async function verifyMunicipalGap({page,select}) {
   await select(palmela);
   assert.doesNotMatch(await page.locator('#lp-point-quick').innerText(),notice);
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
+}
+
+async function verifyLocalLayers({page,state,select}){
+  const sample=fixtures.find(f=>f.municipio==='lisboa');
+  state.localTest={calls:0};
+  const panel=page.locator('#lp-local');
+  try{
+    await select(sample);
+    const here=panel.locator('[data-layer="here-renv"]');
+    assert.equal(state.localTest.calls,0);
+    assert.equal(await panel.locator('[data-layer="here-crus"]').count(),1);
+    assert(await panel.locator('#lp-local-radius').isHidden());
+    await here.click();
+    assert.equal(await here.getAttribute('aria-pressed'),'true');
+    await here.click();
+    assert.equal(await here.getAttribute('aria-pressed'),'false');
+    await panel.getByText('Perto',{exact:true}).click();
+    const radius=panel.locator('#lp-local-radius'),output=panel.locator('.lp-local-output');
+    await radius.fill('1001');
+    await radius.press('Enter');
+    assert.match(await output.innerText(),/1 000 m/);
+    assert.equal(state.localTest.calls,0);
+    await panel.getByText('50 m',{exact:true}).click();
+    await output.locator('details').waitFor({state:'attached'});
+    assert.equal(await output.locator('.lp-map-item').count(),0);
+    await radius.fill('150');
+    await radius.press('Enter');
+    const nearby=output.locator('[data-layer="near-renv-0"]');
+    await nearby.waitFor();
+    assert.match(await nearby.innerText(),/ · 10\d m/);
+    await nearby.click();
+    assert.equal(await nearby.getAttribute('aria-pressed'),'true');
+    await preview(page);
+    assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),/distância aproximada ao elemento| · 10\d m\b/);
+    await closeDialogs(page);
+    await radius.fill('75');
+    assert.equal(await output.innerText(),'');
+    assert.equal(state.localTest.calls,2);
+    await select(fixtures.find(f=>f.municipio==='moita'));
+    assert(await radius.isHidden());
+    assert.equal(await output.innerText(),'');
+    assert.equal(await panel.locator('[aria-pressed="true"].lp-map-item').count(),0);
+  }finally{state.localTest=null;}
 }
 
 async function verifyHistoricalLibrary({page}){
@@ -927,6 +977,7 @@ async function run() {
     }
     await verifySearch(harness);
     await verifyPointNavigation(harness);
+    await verifyLocalLayers(harness);
     await verifyHistoricalLibrary(harness);
     await verifyStreet(harness);
     await verifyStoreys(harness);
