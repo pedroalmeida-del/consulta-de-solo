@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const html=fs.readFileSync('index.html','utf8');
+const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j);};
+const styles=[...html.matchAll(/<style[^>]*>[\s\S]*?<\/style>/gi)].map(x=>x[0]).join('\n');
+const pure=slice('// LP_REPORT_START','// LP_REPORT_PURE_END');
+const renderer=slice('function lpReportTable','document.getElementById("lp-report-close").onclick');
+const fields=slice('function lpKey(k)','function lpFeature(pr,d)');
+const mock=String.raw`
+const amlNorm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const titleCase=s=>String(s||"").replace(/\b\w/g,x=>x.toUpperCase());
+const lpEl=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e;};
+const amlLink=(parent,label,url)=>{const a=lpEl("a","",label+" ↗");a.href=url;parent.append(a);};
+const lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
+const lpAdditionalMunicipalities=new Set();
+const lpLoadAdditionalRules=async()=>({municipalities:{},rules:[]});
+const lpLegalVersion=p=>({m:p.municipio,date:"2026-01-01"});
+const lpRuleMatch=()=>null;
+const lpLoadLibrary=async()=>({records:[],sources:[]});
+const loadSnitRecon=async()=>new Map();
+const lpDocCategory=t=>t;
+const lpDocName=amlNorm;
+const lpDocNameEligible=n=>n.length>=5;
+const lpDocZoneMatches=()=>false;
+const amlDocs={palmela:[["Urbanismo — município","https://example.org/municipio"]]};
+const lpMunicipalAudit={palmela:"Dados fictícios — teste de impressão."};
+const amlSnit="https://example.org/snit";
+function lpRegulatoryBox(){const root=lpEl("div");root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste","https://example.org/pdm");return root;}
+`;
+const fixture=String.raw`
+(async()=>{
+ try{
+ const pr={nlote:"12",numalvara:"5/2026",areaedif:600,npisosma:2,altedifm:6.5,nfogosma:2,docalvara:"https://example.org/alvara"};
+ const d={id:"testlot",label:"Lotes de alvará",scope:"lot",group:"Palmela"};
+ const hit={d,features:[{properties:pr}],planning:true,area:1000,limited:false};
+ const ctx={point:false,total:1000,center:[-8.9,38.5],municipalities:["palmela"],zones:[{p:{municipio:"palmela",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"H1"},area:1000,versionUnique:true}],complete:true,covered:1000,overlap:0,missing:[],hits:[hit,{d:{id:"renv",label:"REN — área vetorial",group:"Condicionantes vetoriais DGT"},features:[],area:150,planning:false},{d:{id:"aru",label:"ARU",group:"Palmela"},features:[],area:1000,planning:true}],exactLot:{d,properties:pr},geometry:{type:"Polygon",coordinates:[[[-8.9,38.5],[-8.8997,38.5],[-8.8997,38.5003],[-8.9,38.5003],[-8.9,38.5]]]}};
+ await lpBuildReport(ctx,{area:1000,existing:null,target:700,dwellings:2,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
+ const root=document.getElementById("aml-print"),txt=root.textContent;
+ function check(c,m){if(!c)throw Error(m);}
+ check(txt.includes("Programa excede"),"comparação programa");
+ check(txt.includes("100 m²"),"diferença programa");
+ check(txt.includes("REN — área vetorial"),"condicionante");
+ check(txt.includes("Enquadramento e procedimentos"),"separação ARU");
+ check((txt.match(/Área máxima de construção/g)||[]).length===1,"duplicação de parâmetro");
+ check(root.querySelector("svg path"),"geometria");
+ check(root.querySelectorAll('a[href="https://example.org/alvara"]').length===1,"duplicação ligação");
+ check(root.querySelector(".lp-r-capacity").textContent.includes("600"),"capacidade lote");
+ document.body.dataset.test="passed";
+ }catch(e){document.body.dataset.test="failed";document.body.dataset.error=String(e.stack||e);}
+})();
+`;
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'laplace-report-'));
+const input=path.join(temp,'fixture.html');
+fs.writeFileSync(input,'<!doctype html><html lang="pt"><head><meta charset="utf-8">'+styles+'</head><body><div class="sheet" id="aml-print"></div><script>'+mock+fields+pure+renderer+fixture+'</script></body></html>');
+const chrome=process.env.CHROME_BIN||'google-chrome',flags=['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--virtual-time-budget=5000'];
+const url=pathToFileURL(input).href;
+const output=execFileSync(chrome,[...flags,'--dump-dom',url],{encoding:'utf8',timeout:60000,maxBuffer:8*1024*1024});
+assert(output.includes('data-test="passed"'),output.match(/<body[^>]*>/)?.[0]||'render failed');
+const dest=path.resolve('test-output');fs.mkdirSync(dest,{recursive:true});
+const pdf=path.join(dest,'ficha-exemplo-ficticio.pdf');
+execFileSync(chrome,[...flags,'--no-pdf-header-footer','--print-to-pdf='+pdf,url],{timeout:60000});
+assert(fs.statSync(pdf).size>5000,'PDF missing or empty');
+try{const info=execFileSync('pdfinfo',[pdf],{encoding:'utf8'});console.log(info.split('\n').filter(l=>/^Pages:|^Page size:/.test(l)).join('\n'));const txt=execFileSync('pdftotext',[pdf,'-'],{encoding:'utf8'});assert(txt.includes('Capacidade construtiva'),"PDF não contém a secção principal");assert(txt.includes('REN'),"PDF não contém condicionante");}catch(e){if(e.code!=='ENOENT')throw e;console.log('Poppler indisponível; PDF criado pelo Chromium.');}
+console.log('Browser smoke test passed; fictional parcel and PDF.');
