@@ -451,6 +451,13 @@
 .lp-area-audit{margin:8px 0}
 #aml-area-results .lp-area-audit .aml-hit{border:0;padding:4px 0}
 #aml-area-results .lp-area-audit .aml-hit strong{font-size:11px}
+
+.lp-rule-card{margin:12px 0 5px;padding:12px;border:1px solid #e6dfd9;border-radius:8px;background:#faf9f7}
+.lp-rule-card h3{margin:0 0 7px;font-size:14px}.lp-rule-ref{font-size:11px;font-weight:650;color:#934d34;margin:5px 0}
+.lp-rule-card a{display:block;color:#934d34;font-size:11.5px;font-weight:650;margin:6px 0}
+.lp-rule-alert{font-size:12px;color:#86502c;line-height:1.5}
+.lp-rule-input{display:block;width:100%;margin:6px 0;padding:9px;border:1px solid #dfd6ce;border-radius:6px;background:#fff;font:inherit;box-sizing:border-box}
+.lp-rule-result{font-size:12px;font-weight:650;line-height:1.5;padding:9px;background:#f2e7df;border-radius:6px}
 </style>
 </head>
 <body>
@@ -978,6 +985,7 @@
   amlDocs.mafra.push(["UE — Paço d’Ilhas","https://www.cm-mafra.pt/p/unidadeexecucao"],["GeoMafra — acesso ao SIG municipal","https://www.cm-mafra.pt/pages/812"]);
   amlDocs.almada.push(["PDM em vigor — alterações e medidas preventivas","https://www.cm-almada.pt/planeamento-urbanistico/plano-diretor-municipal-almada/pdm-em-vigor"],["Catálogo de dados geográficos municipais","https://www.cm-almada.pt/informacao-territorial"]);
   amlDocs.amadora.push(["PDM — regulamento e plantas","https://cm-amadora.pt/pt/territorio/urbanismo/plano-diretor-municipal/647-plano-diretor-municipal.html"]);amlDocs.almada.push(["Informação territorial municipal","https://www.cm-almada.pt/informacaoterritorial"]);amlDocs.setubal.push(["Planeamento e instrumentos territoriais — município","https://www.mun-setubal.pt/atividade-municipal/urbanismo/"]); 
+  amlDocs.setubal.unshift(["PDM — 2.ª alteração, 30/09/2026","https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087"]);amlDocs.barreiro.unshift(["PDM — revisão de 26/09/2025","https://diariodarepublica.pt/dr/detalhe/aviso/23824-2025-936743457"]);amlDocs.mafra.unshift(["PDM — alteração de 2023","https://www.cm-mafra.pt/pages/2392"]);amlDocs.montijo.push(["ARU — serviço cartográfico municipal","https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/ARU/MapServer"]); 
   amlDocs.cascais.push(["AUGI — dados oficiais (14/12/2026)","https://dadosabertos.cascais.pt/dataset/geocascais-augi"],["PDM — catálogo UOPG (fonte histórica, sem recurso atual confirmado)","https://dados.gov.pt/pt/datasets/pdm-ordenamento-uopg/"],["Planos de ordenamento — catálogo","https://dados.gov.pt/pt/datasets/pdm-planos-de-ordenamento/"]);
   amlDocs.oeiras.push(["Monitorização IUS UOPG 2017–2024","https://dados.gov.pt/datasets/dashboard-de-monitorizacao-e-execucao-ius-do-pdm-de-oeiras-2017-2024"]);
   amlDocs.sintra.push(["UE — serviço de cartografia municipal (acesso direto requer autenticação)","https://sig.cm-sintra.pt/MuniSIG/REST/sites/INTER_PlanosOnline/map/mapservices/104"]);
@@ -1000,13 +1008,13 @@
    ["Alvará n.º","numalvara|numeroalvara|nalvara|alvara"],
    ["Data do alvará","dataalvara|datalvara","date"],
    ["Ano de entrada","anoentrada|anoprocesso|ano"],
-   ["Situação","sitproc|situacao|estado|status|situacaoplano|situacaopdm|estadoigt|estadoexecucao"],
+   ["Situação","sitproc|situacao|estado|status|situacaoplano|situacaopdm|estadoigt|estadoexecucao|fase"],
    ["Uso dominante","usodominante|uso|usoprincipal|utilizacao"],
    ["N.º de lotes","numlotes|numerolotes|nlotes|totallotes","number"],
    ["N.º de fogos","numtotalfogos|numfogos|numerofogos|nfogos|totalfogos","number"],
    ["Área total dos lotes","areatotallotes|arealotes","number"],
    ["Área de implantação da propriedade","areaimplprop","number"],
-   ["Área de intervenção","areaintervencao|aream2|areatotalm2","number"],
+   ["Área de intervenção","areaintervencao|aream2|areatotalm2|areaautm","number"],
    ["Área de construção","areaconstrucao|areabrutaconstrucao|abc|areatotalconstrucao","number"],
    ["Área de implantação","areaimplantacao|areaimplantacaototal","number"],
    ["Índice de utilização","indiceutilizacao|ius|indiceconstrucao","number"],
@@ -1019,12 +1027,12 @@
    ["Alteração","dataalteracao|dataactualizacao|dataatualizacao","date"],
    ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo"],
    ["Tipo / classe","tipologia|tipo|classe|categoria|classificacao|nivel|perigosidade|risco"],
-   ["Freguesia","freguesia"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao"]
+   ["Freguesia","freguesia"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao|diplomleg"],["Observações","observ|obs"],["Alterações ao alvará","alteracoes"]
   ];return spec.flatMap(([label,keys,kind])=>{let v=lpPick(pr,keys);return v===null?[]:[[label,lpValue(v,kind)]];});}
-  function lpDocLabel(k,pr){let n=lpKey(k);if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
+  function lpDocLabel(k,pr){let n=lpKey(k);if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/alterac/.test(n))return "Alterações ao instrumento";if(/desgrafico|elemgraficos/.test(n))return "Elementos gráficos";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
 
   function lpFeature(pr,d){let el=lpEl("div","lp-feature"),fields=lpFields(pr),values=Object.fromEntries(fields);
-   let name=lpPick(pr,"nome|designacao|designacaooficial|nomeplano|designacaoplano|designacaoue|descricao|name|titulo|ti|p");
+   let name=lpPick(pr,"nome|designacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");
    let permit=values["Alvará n.º"],proc=values["Processo"],ref=values["Código / referência"],kind=amlNorm(d?.label||"");
    let head=lpEl("div","lp-feature-head");let headline=permit?"Alvará n.º "+permit:name||ref||"";
    if(headline)head.append(lpEl("div","lp-feature-id",headline));
@@ -1055,6 +1063,28 @@
    if(list.length||d?.group==="Condicionantes vetoriais DGT")add(more,"SNIT — pesquisa documental",amlSnit);
    if(more.children.length>1)parent.append(more);}
    
+
+  // Reviewed rules only, associated by municipality, publication and explicit category.
+  // Never infer a building right from soil classification or use a universal index.
+  const lpRulesVersion="2026-12-15";
+  const lpRulePalmela={H1:{index:0.5,road:0.75,height:6.5,floors:2},H2:{index:0.65,road:1,height:9.5,floors:3},H3:{index:1,road:1.5,height:13,floors:4}};
+  const lpLegalLinks={palmela:"https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513",montijo:"https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305",setubal:"https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",barreiro:"https://diariodarepublica.pt/dr/detalhe/aviso/23824-2025-936743457"};
+  const lpLatest={palmela:"2026-08-10",setubal:"2026-09-30",barreiro:"2025-09-26"};
+  function lpLegalVersion(p){const m=amlNorm(p.municipio),d=planYear(p.data_pub_origem);return {m,date:d?d.toISOString().slice(0,10):"",latest:lpLatest[m]||""};}
+  function lpRuleMatch(p){const v=lpLegalVersion(p),d=amlNorm(p.designacao_no_plano),c=amlNorm(p.classe_2021);
+   if(v.m==="palmela"&&v.date==="2026-08-10"&&c==="solo urbano"){let x=d.match(/espacos? habitaciona(?:l|is)\s*(?:-|–|—)?\s*(?:do\s+)?tipo\s*h?([123])\b/);if(!x&&/habitacion/.test(d))x=d.match(/\bh([123])\b/);if(x)return {code:"H"+x[1],...lpRulePalmela["H"+x[1]]};}return null;}
+  function lpPalmelaCapacity(area,roadArea,rule){if(!Number.isFinite(area)||area<=0||!Number.isFinite(roadArea)||roadArea<0||roadArea>area)return null;return Math.max(area*rule.index,roadArea*rule.road);}
+  function lpRegulatoryBox(p,area){const v=lpLegalVersion(p),rule=lpRuleMatch(p),box=lpEl("section","lp-rule-card"),fmt=n=>Number(n).toLocaleString("pt-PT",{maximumFractionDigits:2});box.append(lpEl("h3","","Regime de edificabilidade"));
+   if(v.latest&&(!v.date||v.date<v.latest)){box.append(lpEl("p","lp-rule-alert","A cartografia CRUS pode ser anterior ao diploma de "+v.latest.split("-").reverse().join("/")+". Confirmar a planta eficaz; não calcular índices a partir desta classificação."));amlLink(box,"Diploma publicado",lpLegalLinks[v.m]);return box;}
+   if(rule){box.append(lpEl("p","lp-rule-ref","Palmela · "+rule.code+" · artigos 49.º, 60.º–62.º e 145.º · Aviso 19743/2026/2"));
+    const grid=lpEl("div","lp-metrics");for(const [k,val] of [["Índice global",fmt(rule.index)],["Índice faixa ≤ 30 m",fmt(rule.road)],["Altura máxima da fachada",fmt(rule.height)+" m"],["N.º máximo de pisos",rule.floors]]){let e=lpEl("div","lp-metric");e.append(lpEl("span","",k),lpEl("b","",val));grid.append(e);}box.append(grid);
+    box.append(lpEl("p","lp-note","Uso predominantemente habitacional. Art. 62.º: maior dos dois cálculos de área de construção; o segundo utiliza apenas a parte do prédio na faixa até 30 m da via pública infraestruturada. Morfotipologia, estudo urbanístico, exceções e condicionantes podem alterar a aplicação dos valores."));
+    if(Number.isFinite(area)&&area>0){box.append(lpEl("div","lp-keyrow"));let line=box.lastChild;line.append(lpEl("span","","Área desenhada nesta subcategoria"),lpEl("b","",fmt(area)+" m²"));let field=lpEl("label","lp-note","Área na faixa marginal até 30 m (m²) — confirmar manualmente");let input=lpEl("input","lp-rule-input");input.type="number";input.min="0";input.max=String(area);input.step="any";input.placeholder="Introduzir área da faixa";field.append(input);box.append(field);let result=lpEl("div","lp-rule-result","Parcela global × índice: "+fmt(area*rule.index)+" m². Segundo cálculo por confirmar.");box.append(result);input.oninput=()=>{if(input.value===""){result.textContent="Parcela global × índice: "+fmt(area*rule.index)+" m². Segundo cálculo por confirmar.";return;}let n=lpPalmelaCapacity(area,Number(input.value),rule);if(n===null){result.textContent="A área da faixa deve estar entre zero e a área da subcategoria.";return;}let pc=Math.max(0,Math.floor(.2*((n-500)/100)));result.textContent="Maior dos dois cálculos: "+fmt(n)+" m² de construção (cenário). Fogos a preço controlado: simulação "+pc+", se esta for a edificabilidade concreta relevante no art. 145.º.";};}
+    box.append(lpEl("p","lp-note","O art. 61.º prevê fogos a preço controlado em função da edificabilidade concreta. Não equivale a uma licença, e não substitui loteamento, UE ou PP aplicável."));amlLink(box,"Regulamento oficial — arts. 49.º, 60.º a 62.º e 145.º",lpLegalLinks.palmela);return box;}
+   if(v.m==="montijo"&&/^espaco urbano\b/.test(amlNorm(p.designacao_no_plano))){box.append(lpEl("p","lp-rule-ref","Montijo · referência ao regulamento original — artigos 7.º a 11.º"));box.append(lpEl("p","lp-note","A hierarquia do aglomerado e a zona (a preservar, consolidada ou a reabilitar) condicionam os parâmetros. O quadro do art. 11.º e os instrumentos mais específicos exigem confirmação; não é atribuído um índice automático."));amlLink(box,"Consultar diploma original e quadro de parâmetros",lpLegalLinks.montijo);amlLink(box,"Consultar alterações do diploma","https://diariodarepublica.pt/dr/analise-juridica/modificacoes/resolucao-conselho-ministros/15-1997-570305");return box;}
+   return null;
+  }
+
   function render(){
     if(!last){ render_empty(); return; }
     var p = last.p, L_ = t();
@@ -1102,6 +1132,7 @@
     if(primary.children.length)pad.append(primary);
     const extra=lpDetail("Detalhes do PDM e restantes documentos","lp-more");
     for(const node of [...pad.querySelectorAll(".rows,.caveat")])extra.append(node);
+    const legalBox=lpRegulatoryBox(p,null);if(legalBox)pad.append(legalBox);
     extra.append(amlDocumentBox(p));if(age!=null&&age>=10)extra.append(lpEl("p","lp-note","Data do plano original: "+fmtDate(pd)+". Confirmar alterações em vigor."));pad.append(extra);
 
   }
@@ -1169,6 +1200,17 @@
  const palmela="https://geoportal.cm-palmela.pt/arcgis/rest/services/PDM2026_raster_internet/MapServer";
  const srup="https://servicos.dgterritorio.pt/SDISNITWMSSRUP_";
  const layers=[
+ {"id":"maru","group":"Montijo","label":"ARU","source":"Câmara Municipal do Montijo · delimitação municipal","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/ARU/MapServer","ids":[0],"color":"#cc842b","min":12},
+ {"id":"mced","group":"Montijo","label":"Áreas de cedência","source":"Câmara Municipal do Montijo · SIG municipal","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/AREAS_CEDENCIA/MapServer","ids":[0],"color":"#8c7139","min":14},
+ {"id":"mcap","group":"Montijo","label":"Perímetros de proteção de captações","source":"Câmara Municipal do Montijo · servidões","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/SERVIDOES/MapServer","ids":[23],"color":"#337ca4","min":12},
+ {"id":"mnal","group":"Montijo","label":"Medidas preventivas — novo aeroporto","source":"Câmara Municipal do Montijo · confirmar eficácia temporal","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/NAL/MapServer","ids":[0],"color":"#775694","min":12},
+ {"id":"mdph","group":"Montijo","label":"Domínio público hídrico","source":"Câmara Municipal do Montijo · PDM","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM/MapServer","ids":[66],"color":"#278fc5","min":12},
+ {"id":"saru","group":"Seixal","label":"ARU","source":"Câmara Municipal do Seixal · gestão municipal","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[943],"color":"#cc842b","min":12},
+ {"id":"pphist","group":"Palmela","label":"Centro histórico de Palmela","source":"Câmara Municipal de Palmela · plantas de localização","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[2],"color":"#aa6130","min":14},
+ {"id":"pppin","group":"Palmela","label":"PP Pinheiro Grande — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[7],"color":"#a76731","min":14},
+ {"id":"ppcan","group":"Palmela","label":"PP Quinta da Canastra / Terrim — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[8],"color":"#a76731","min":14},
+ {"id":"ppbac","group":"Palmela","label":"PP Bacelos — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[32],"color":"#a76731","min":14},
+
  {"id":"flood20","group":"Condicionantes APA","label":"Inundação — 20 anos (probabilidade elevada)","source":"APA · Diretiva Inundações, 2.º ciclo","type":"arc","url":"https://sniambgeoogc.apambiente.pt/getogc/rest/services/Visualizador/Diretiva60CE2007_2ciclo_v2/MapServer","ids":[230],"color":"#087ab6","min":14},
  {"id":"flood100f","group":"Condicionantes APA","label":"Inundação fluvial — 100 anos","source":"APA · Diretiva Inundações, 2.º ciclo","type":"arc","url":"https://sniambgeoogc.apambiente.pt/getogc/rest/services/Visualizador/Diretiva60CE2007_2ciclo_v2/MapServer","ids":[179],"color":"#388bc2","min":14},
  {"id":"flood100c","group":"Condicionantes APA","label":"Inundação costeira — 100 anos","source":"APA · Diretiva Inundações, 2.º ciclo","type":"arc","url":"https://sniambgeoogc.apambiente.pt/getogc/rest/services/Visualizador/Diretiva60CE2007_2ciclo_v2/MapServer","ids":[210],"color":"#5966bf","min":14},
@@ -1291,8 +1333,8 @@
   let progress=lpEl("p","lp-note","A consultar fontes oficiais…"),audit=lpDetail("Fontes consultadas e cobertura","lp-audit"),auditList=lpEl("ul");audit.append(auditList);
   auditSection.append(progress,audit,lpEl("p","lp-note","Consulta indicativa. A ausência de resultados não confirma ausência de condicionantes. "+p.lat.toFixed(6)+", "+p.lng.toFixed(6)));
   results.append(planning,conditions,auditSection);
-  const isPlan=s=>/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar/i.test(s.d.label);
-  let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality&&["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group))||(currentMunicipality&&amlNorm(s.d.group)===currentMunicipality&&isPlan(s)&&!["arcImage","wms"].includes(s.d.type))));
+  const isPlan=s=>/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar|ced.ncia/i.test(s.d.label);
+  let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality&&["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group))||(currentMunicipality&&amlNorm(s.d.group)===currentMunicipality&&["arc","arcDiscover","ogc","local"].includes(s.d.type))));
   active.sort((a,b)=>Number(isPlan(b))-Number(isPlan(a)));
   let done=0,plans=0,conds=0,fail=0,partial=0;
   let pEmpty=lpEl("p","lp-note","A verificar instrumentos…"),cEmpty=lpEl("p","lp-note","A verificar condicionantes…");pList.append(pEmpty);cList.append(cEmpty);
@@ -1343,7 +1385,7 @@
        let data=crusData||await ogcFeatures({d:{url:sourceDGT+"crus/items"}},bb,signal);
        const groups=new Map();for(const f of polyFeatures(data.features)){const p=f.properties||{};let k=[p.municipio||"",p.classe_2021||"Classe não indicada",p.categoria_2021||"Categoria não indicada",p.designacao_no_plano||""].filter(Boolean).join(" · ");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}
        if(seq!==areaSeq)return;const box=hitRow("PDM / CRUS",data.limited?"Resultado parcial — limite de paginação":"Classificação, qualificação e designação no plano");
-       for(const [k,fs] of groups){const g=clipUnion(t,parcel,fs);if(g&&t.area(g)>0.01){let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");docs.append(amlDocumentBox(fs[0].properties||{}));box.append(docs);}}
+       for(const [k,fs] of groups){const g=clipUnion(t,parcel,fs);if(g&&t.area(g)>0.01){let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");const pr=fs[0].properties||{};docs.append(amlDocumentBox(pr));box.append(docs);const versions=new Set(fs.map(f=>String(f.properties?.data_pub_origem||"")));if(versions.size===1){const law=lpRegulatoryBox(pr,data.limited?null:t.area(g));if(law)box.append(law);}}}
        const cov=clipUnion(t,parcel,data.features);box.append(hitRow("Área com dados CRUS",metric(t,cov,total)));if(!data.limited&&(!cov||t.area(cov)<total*0.999))box.append(hitRow("Área sem cobertura CRUS devolvida",fmtArea(Math.max(0,total-(cov?t.area(cov):0)))));
        crusRow.replaceWith(box);
       }catch(e){if(seq===areaSeq)crusRow.replaceWith(hitRow("PDM / CRUS","Não verificado — "+(e.message||"fonte indisponível")));}}];
