@@ -450,6 +450,51 @@ async function verifyMunicipalGap({page,select}) {
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
 }
 
+async function verifyParking({page,select}) {
+  // Synthetic positive control, distinct from the original point and its cartographic date.
+  const sample={...fixtures.find(f=>f.municipio==='setubal'),sourceDate:'2026-09-30'};
+  const table=page.locator('#lp-preview-content .lp-r-parking');
+  for(const failure of [false,true]){
+    await select(sample,failure);
+    await page.locator('#lp-pq-pdf').click();
+    const form=page.locator('#lp-report-parking');
+    await form.locator('summary').click();
+    for (const [id,n] of Object.entries({t0:2,t1:4,t2:1,p0:6,p1:4,p3:2}))await form.locator('#lp-park-'+id).fill(String(n));
+    await page.locator('#lp-report-generate').click();
+    await table.waitFor({state:'visible',timeout:6000});
+    const text=normalize(await table.innerText());
+    assert.match(text,/t2 e t3 1,5 lugares/);
+    assert.match(text,/programa · 7 fogos/);
+    assert.match(text,/lugares de base 10 acrescimo publico 2 total aritmetico 12/);
+    assert(await table.locator('a[href*="15851-2025-922535813"]').count());
+    if(failure){
+      assert.match(text,/comparacao de capacidade suspensa/);
+      assert.doesNotMatch(text,/fogos por grupo|defice de base/);
+    }else{
+      assert.match(text,/uma cave duas caves.*area minima em cave 180 m² 300 m².*defice de base 4 lugares 0 lugares/);
+      assert.match(text,/fogos por grupo.*t2 e t3 4 6/);
+      await page.emulateMedia({media:'print'});
+      const printed=page.locator('#aml-print .lp-r-parking');
+      assert(await printed.isVisible());
+      assert.equal(normalize(await printed.innerText()),text);
+      await page.pdf({path:path.join(output,'aml-setubal-estacionamento-simulado.pdf'),preferCSSPageSize:true,printBackground:true});
+      await page.emulateMedia({media:'screen'});
+    }
+    await closeDialogs(page);
+  }
+  await select(sample);
+  await page.locator('#lp-pq-pdf').click();
+  await page.locator('#lp-report-use').selectOption({label:'Comércio / serviços'});
+  assert(await page.locator('#lp-report-parking').isHidden());
+  await page.locator('#lp-report-generate').click();
+  await table.waitFor({state:'visible',timeout:6000});
+  const business=normalize(await table.innerText());
+  assert.match(business,/1 lugar por 25 m²/);
+  assert.doesNotMatch(business,/t2 e t3|fogos por grupo/);
+  await closeDialogs(page);
+  console.log('Setúbal · programa misto de 7 fogos, duas caves, falha territorial, mudança de uso e impressão validados com dados simulados.');
+}
+
 async function verifyResidual({page, state}) {
   const palmela = fixtures.find(f => f.municipio === 'palmela');
   const parcel = feature(palmela);
@@ -542,6 +587,7 @@ async function run() {
         await closeDialogs(page);
       }
     }
+    await verifyParking(harness);
     await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);
     await verifyResidual(harness);

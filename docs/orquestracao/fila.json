@@ -258,7 +258,7 @@
       "id": "PDM-013",
       "titulo": "Mostrar estacionamento por uso no PDF e testar a limitação de fogos em Setúbal",
       "prioridade": "P1",
-      "estado": "em_curso",
+      "estado": "concluida",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-006"],
@@ -267,9 +267,31 @@
         {"id":"cenarios","descricao":"Comparar uma e duas caves, lugares públicos e misturas de fogos com limites de aplicação explícitos."},
         {"id":"revisao","descricao":"Auditar as regras e confirmar a apresentação no PDF sem extrapolar a outros municípios."}
       ],
+      "evidencias": [
+        {"criterio":"fonte","referencia":"https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087","resultado":"Dotações base e públicas por tipologia e uso, estudos, exceções e prevalência dos instrumentos locais.","verificado":true},
+        {"criterio":"cenarios","referencia":"scripts/validate-map.mjs","resultado":"Casos de fogos mistos, limites por lugares públicos e por cave, frações sem arredondamento, ausência de lugares, incoerências e bloqueios.","verificado":true},
+        {"criterio":"revisao","referencia":"scripts/test-aml-browser.mjs","resultado":"Inspeção da impressão de duas páginas, testes da procura, suspensão e diferença entre usos. Revisão independente das regras e limites.","verificado":true}
+      ],
+      "auditoria": {"agente":"auditoria","revisor":"auditoria_parque","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"aprovado"},
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-014",
+      "titulo": "Completar estacionamento e critérios por uso nos 18 municípios",
+      "prioridade": "P1",
+      "estado": "em_curso",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-013"],
+      "criterios": [
+        {"id":"fontes","descricao":"Identificar diploma, artigo, quadro e âmbito aplicável por município. Distinguir remissões e regras especiais."},
+        {"id":"pdf","descricao":"Apresentar as dotações verificadas por uso na ficha e no PDF, com cenários só onde a evidência permitir."},
+        {"id":"revisao","descricao":"Auditar as conclusões e testar limites, exceções e casos com dados insuficientes."}
+      ],
       "evidencias": [],
       "bloqueio": null,
-      "proximo_passo": "Cruzar os artigos 143.º e 143.º-A com os restantes requisitos municipais e testar o cenário na impressão."
+      "proximo_passo": "Triar as referências dos excertos oficiais e priorizar as lacunas que condicionam a estimativa de fogos."
     }
   ]
 }
