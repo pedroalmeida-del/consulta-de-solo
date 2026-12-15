@@ -1,0 +1,555 @@
+{
+  "date": "2026-12-15",
+  "purpose": "Matriz de lacunas para orientar recolha completa antes de integração visual. Não soma entidades de inventários que podem sobrepor-se.",
+  "sources": {
+    "snit": "https://snit-sgt.dgterritorio.gov.pt/igt",
+    "srup": "https://www.dgterritorio.gov.pt/atividades/ordenamento/sgt/srup",
+    "ren": "https://cnt.dgterritorio.gov.pt/ren-vigor"
+  },
+  "totals": {
+    "general": 2090,
+    "main": 1948,
+    "supplemental": 142,
+    "augi": 615,
+    "subdivisionFolders": 274,
+    "subdivisionDocumentLinks": 488,
+    "seixal": 478,
+    "palmelaCommitments": 537,
+    "palmelaSig": 273,
+    "setubal": 439,
+    "montijoLayers": 282,
+    "ppPu": 165,
+    "pdm": 18,
+    "ren": 15
+  },
+  "blockers": [
+    "SNIT browser: seleção múltipla confirmada, mas consulta final não executada; sem lista jurídica exaustiva.",
+    "REN: faltam metadados nacionais de Alcochete, Barreiro e Montijo; tentativas de WMS devolveram 404, não significa ausência de REN.",
+    "RAN e demais SRUP: cobertura individual por verificar.",
+    "Mafra, Oeiras, serviços REST com token e erros de acesso em alguns portais.",
+    "Ficheiros adicionais não estão integrados no frontend; validação jurídica e geográfica pendentes.",
+    "Inventário Setúbal 2024 deve ser conferido com alterações posteriores.",
+    "Biblioteca principal e suplementar armazenam referências, não cópias integrais dos PDFs."
+  ],
+  "records": [
+    {
+      "municipio": "Alcochete",
+      "documentReferences": 63,
+      "topics": {
+        "PDM": 8,
+        "RMUE": 2,
+        "PP / PU": 1,
+        "Outros": 2,
+        "UE": 1,
+        "Loteamentos": 2,
+        "PP": 44,
+        "Condicionantes": 1,
+        "UE / UOPG": 1,
+        "Cartografia": 1
+      },
+      "legalStatuses": {
+        "por_validar": 37,
+        "publicacao_confirmada": 6,
+        "historico_procedimento": 2,
+        "procedimento": 18
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 0,
+      "ppPuMetadata": 12,
+      "augiDgt": 0,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://munigeo.cm-alcochete.pt/MuniSIG/REST/sites/INTER_IGTs/map",
+        "status": "catálogo público acessível; REST de dados exige token"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Almada",
+      "documentReferences": 278,
+      "topics": {
+        "PDM": 24,
+        "PP / PU": 11,
+        "UE": 1,
+        "PU": 10,
+        "PP": 216,
+        "Outros": 2,
+        "RMUE": 2,
+        "AUGI": 7,
+        "UE / UOPG": 5
+      },
+      "legalStatuses": {
+        "por_validar": 275,
+        "historico_procedimento": 1,
+        "publicacao_confirmada": 1,
+        "procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 10,
+      "augiDgt": 98,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://www.cm-almada.pt/urbanismo/gestao-urbanistica/augis-legalizacoes",
+        "status": "página consultada; inventário de títulos não extraído"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Amadora",
+      "documentReferences": 88,
+      "topics": {
+        "PDM": 21,
+        "RMUE": 1,
+        "PP": 51,
+        "AUGI": 2,
+        "Loteamentos": 1,
+        "Outros": 4,
+        "Cartografia": 1,
+        "PP / PU": 7
+      },
+      "legalStatuses": {
+        "por_validar": 85,
+        "publicacao_confirmada": 2,
+        "procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 18,
+      "augiDgt": 1,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://geoportal.cm-amadora.pt",
+        "status": "geoportal identificado; pasta REST pública não enumera serviços"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Barreiro",
+      "documentReferences": 29,
+      "topics": {
+        "PDM": 19,
+        "UOPG / SUOPG": 2,
+        "Outros": 2,
+        "RMUE": 1,
+        "AUGI": 2,
+        "ARU / ORU": 3
+      },
+      "legalStatuses": {
+        "por_validar": 27,
+        "publicacao_confirmada": 1,
+        "historico_procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 0,
+      "ppPuMetadata": 1,
+      "augiDgt": 13,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://cm-barreiro.pt/conhecer-o-barreiro-e-agora-mais-simples",
+        "status": "geoportal identificado; inventário não extraído"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Cascais",
+      "documentReferences": 299,
+      "topics": {
+        "PDM": 9,
+        "PP / PU": 162,
+        "UE": 6,
+        "PP": 111,
+        "Outros": 2,
+        "AUGI": 3,
+        "UOPG / SUOPG": 1,
+        "RMUE": 2,
+        "UE / UOPG": 2,
+        "Loteamentos": 1
+      },
+      "legalStatuses": {
+        "por_validar": 283,
+        "historico_procedimento": 14,
+        "publicacao_confirmada": 2
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 18,
+      "augiDgt": 62,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://geocascais.cascais.pt/",
+        "status": "consulta de loteamento na interface; endpoint WFS negou autorização"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Lisboa",
+      "documentReferences": 505,
+      "topics": {
+        "PDM": 21,
+        "PP": 480,
+        "PU": 1,
+        "UE": 1,
+        "RMUE": 1,
+        "Loteamentos": 1
+      },
+      "legalStatuses": {
+        "por_validar": 392,
+        "publicacao_confirmada": 2,
+        "revogado": 1,
+        "historico_procedimento": 110
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 35,
+      "augiDgt": 10,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://gisapps.cm-lisboa.pt/arcgis/rest/services/APP_AUGI_PROD/AUGI_PROD_consulta/MapServer",
+        "status": "serviço AUGI confirmado; inventário de loteamentos pendente"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Loures",
+      "documentReferences": 119,
+      "topics": {
+        "UE": 105,
+        "PDM": 6,
+        "Outros": 1,
+        "Condicionantes": 2,
+        "RMUE": 3,
+        "AUGI": 2
+      },
+      "legalStatuses": {
+        "por_validar": 112,
+        "historico_procedimento": 1,
+        "publicacao_confirmada": 4,
+        "procedimento": 2
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 4,
+      "augiDgt": 113,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica?f=pjson",
+        "status": "serviços PDM e condicionantes 2025 enumerados"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Mafra",
+      "documentReferences": 16,
+      "topics": {
+        "PDM": 8,
+        "PP / UE": 1,
+        "UE": 2,
+        "Outros": 3,
+        "RMUE": 2
+      },
+      "legalStatuses": {
+        "por_validar": 10,
+        "historico_procedimento": 2,
+        "publicacao_confirmada": 3,
+        "procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 4,
+      "augiDgt": 0,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://cm-mafra.pt/p/geomafra",
+        "status": "portal municipal identificado; falhas de acesso"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Moita",
+      "documentReferences": 27,
+      "topics": {
+        "PDM": 9,
+        "UOPG / SUOPG": 2,
+        "RMUE": 1,
+        "PP": 10,
+        "ARU / ORU": 5
+      },
+      "legalStatuses": {
+        "por_validar": 23,
+        "publicacao_confirmada": 1,
+        "revogado": 3
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 0,
+      "augiDgt": 0,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://cm-moita.pt/viver/urbanismo/sig",
+        "status": "ligações oficiais KML/KMZ de ordenamento, REN, RAN e ARU; não verificadas individualmente"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Montijo",
+      "documentReferences": 22,
+      "topics": {
+        "PDM": 15,
+        "ARU / ORU": 1,
+        "RMUE": 3,
+        "PP": 2,
+        "Condicionantes": 1
+      },
+      "legalStatuses": {
+        "por_validar": 15,
+        "publicacao_confirmada": 3,
+        "procedimento": 3,
+        "revogado": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 0,
+      "ppPuMetadata": 1,
+      "augiDgt": 0,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://mtgeo.mun-montijo.pt/arcgis/rest/services",
+        "status": "282 entradas de camadas e grupos catalogadas, com duplicados de serviços; loteamentos não localizados"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Odivelas",
+      "documentReferences": 19,
+      "topics": {
+        "PDM": 7,
+        "RMUE": 2,
+        "Loteamentos": 1,
+        "PP": 2,
+        "UE": 4,
+        "AUGI": 2,
+        "UE / UOPG": 1
+      },
+      "legalStatuses": {
+        "publicacao_confirmada": 5,
+        "por_validar": 11,
+        "procedimento": 1,
+        "historico_procedimento": 2
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 5,
+      "augiDgt": 52,
+      "subdivisionDossiers": 231,
+      "geo": {
+        "url": "https://www.cm-odivelas.pt/areas-de-intervencao/urbanismo/mapas-interativos-e-alvaras-de-loteamento",
+        "status": "231 dossiers consultados, 375 ligações documentais"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Oeiras",
+      "documentReferences": 40,
+      "topics": {
+        "PDM": 3,
+        "Outros": 1,
+        "UOPG / SUOPG": 1,
+        "PP": 18,
+        "PU": 5,
+        "UE": 4,
+        "ARU / ORU": 1,
+        "RMUE": 3,
+        "Loteamentos": 1,
+        "UE / UOPG": 3
+      },
+      "legalStatuses": {
+        "por_validar": 35,
+        "publicacao_confirmada": 3,
+        "historico_procedimento": 1,
+        "procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 20,
+      "augiDgt": 0,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://oeirasinterativa.oeiras.pt",
+        "status": "município anuncia inventário desde 1970; extração bloqueada por erro de acesso"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Palmela",
+      "documentReferences": 62,
+      "topics": {
+        "PDM": 35,
+        "RMUE": 1,
+        "Loteamentos": 2,
+        "Condicionantes": 1,
+        "PP / PU": 1,
+        "PU": 8,
+        "PP": 12,
+        "Cartografia": 2
+      },
+      "legalStatuses": {
+        "por_validar": 60,
+        "publicacao_confirmada": 2
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 3,
+      "augiDgt": 18,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer/4",
+        "status": "273 registos extraídos; relatório 2026 adicional com 287 registos de loteamento"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Seixal",
+      "documentReferences": 199,
+      "topics": {
+        "UE": 126,
+        "PDM": 27,
+        "PP": 13,
+        "PU": 6,
+        "Loteamentos": 16,
+        "RMUE": 2,
+        "AUGI": 2,
+        "UE / UOPG": 7
+      },
+      "legalStatuses": {
+        "por_validar": 194,
+        "historico_procedimento": 1,
+        "publicacao_confirmada": 2,
+        "procedimento": 1,
+        "revogado": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 11,
+      "augiDgt": 136,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer/957",
+        "status": "478 registos extraídos; 469 com número e ano de alvará"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Sesimbra",
+      "documentReferences": 131,
+      "topics": {
+        "PP / PU": 101,
+        "PDM": 23,
+        "Outros": 3,
+        "Loteamentos": 1,
+        "PU": 2,
+        "RMUE": 1
+      },
+      "legalStatuses": {
+        "por_validar": 129,
+        "publicacao_confirmada": 1,
+        "historico_procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 10,
+      "augiDgt": 32,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://sesimbra.pt/viver/urbanismo/informacao-geografica",
+        "status": "fonte localizada; inventário não extraído"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Setúbal",
+      "documentReferences": 123,
+      "topics": {
+        "PDM": 112,
+        "RMUE": 1,
+        "Outros": 3,
+        "UOPG / SUOPG": 1,
+        "Loteamentos": 1,
+        "PP": 5
+      },
+      "legalStatuses": {
+        "por_validar": 120,
+        "historico_procedimento": 2,
+        "publicacao_confirmada": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 6,
+      "augiDgt": 4,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://www.mun-setubal.pt/wp-content/uploads/2024/11/RPDM_Relatorio_Compromissos_Urbanisticos.pdf",
+        "status": "439 linhas da tabela de 2024, 438 números distintos; situação atual pendente"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Sintra",
+      "documentReferences": 28,
+      "topics": {
+        "PP / PU": 10,
+        "UE": 7,
+        "RMUE": 2,
+        "PDM": 5,
+        "PU": 1,
+        "AUGI": 2,
+        "Outros": 1
+      },
+      "legalStatuses": {
+        "por_validar": 18,
+        "publicacao_confirmada": 9,
+        "procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 5,
+      "augiDgt": 66,
+      "subdivisionDossiers": 0,
+      "geo": {
+        "url": "https://sig.cm-sintra.pt/MuniSIG/REST/sites/INTER_PlanosOnline/map",
+        "status": "catálogo público; serviços diretos de UE e licenciamento exigem token"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    },
+    {
+      "municipio": "Vila Franca de Xira",
+      "documentReferences": 42,
+      "topics": {
+        "PDM": 6,
+        "RMUE": 1,
+        "AUGI": 2,
+        "UE": 4,
+        "ARU / ORU": 8,
+        "Outros": 1,
+        "PP": 2,
+        "UOPG": 3,
+        "Alvará AUGI": 9,
+        "UE / UOPG": 6
+      },
+      "legalStatuses": {
+        "por_validar": 40,
+        "publicacao_confirmada": 1,
+        "procedimento": 1
+      },
+      "pdmMetadata": 1,
+      "renMetadata": 1,
+      "ppPuMetadata": 2,
+      "augiDgt": 10,
+      "subdivisionDossiers": 43,
+      "geo": {
+        "url": "https://www.cm-vfxira.pt/atendimento-ao-publico/urbanismo/portal-geografico",
+        "status": "43 dossiers AUGI, 113 ligações documentais; restantes loteamentos pendentes"
+      },
+      "completion": "Parcial — não existe denominador oficial consolidado; não declarar documentação completa."
+    }
+  ]
+}
