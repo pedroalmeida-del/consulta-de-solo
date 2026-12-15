@@ -18,12 +18,23 @@ def blocks(html):
     soup=BeautifulSoup(html,"html.parser")
     for e in soup(["script","style","noscript","svg","nav","footer","header"]): e.decompose()
     body=soup.body or soup
-    # Leaf semantic blocks; don't count parent and child twice.
+    # Preserve the boundaries of explicit line breaks without splitting
+    # inline references or counting nested elements twice.
+    for br in body.find_all("br"): br.replace_with("\n")
     out=[]
-    for e in body.find_all(["p","h1","h2","h3","h4","h5","h6","li","div","td","th"]):
-        if e.find(["p","h1","h2","h3","h4","h5","h6","li","div","td","th"]): continue
-        t=clean(e.get_text(" ",strip=True))
-        if t: out.append(t)
+    tags=["p","h1","h2","h3","h4","h5","h6","li","div","td","th"]
+    heading_prefix=re.compile(r'^[«“"]?\s*((?:artigo|art\.)\s+\d{1,4}\s*\.?\s*[º°](?:\s*[-–]\s*[A-Z](?!\w))?)(?:\s+)(.+)$',re.I)
+    for e in body.find_all(tags):
+        if e.find(tags): continue
+        for line in e.get_text(" ",strip=False).splitlines():
+            t=clean(line)
+            if not t: continue
+            h=heading_prefix.fullmatch(t)
+            # Some DR templates put article number and epigraph in one block.
+            # Only split short headings; a prose paragraph is not a heading.
+            if h and len(h[2])<=130 and not re.search(r'[.;]\s|\d+\s*[-–]\s+',h[2]):
+                out.extend([clean(h[1]),clean(h[2])])
+            else: out.append(t)
     return out, norm(body.get_text(" ",strip=True))
 def choose(t, full):
     # A text fragment must match exactly once in the entire source, not just its article.
@@ -47,7 +58,7 @@ def index_document(html, document_id=None):
     lines,full=blocks(html)
     all_sections=[]
     for i,t in enumerate(lines):
-        m=HEAD.fullmatch(t.lstrip("«“"))
+        m=HEAD.fullmatch(t.strip("«»“”\" "))
         if m: all_sections.append((i,key(m)))
     sections=all_sections[:]
     scope="publication"
@@ -57,17 +68,22 @@ def index_document(html, document_id=None):
         # is required. Partial amendment extracts do not establish this scope.
         candidates=[]
         for j,(i,a) in enumerate(all_sections):
-            if a=="1" and i+1<len(lines) and norm(lines[i+1])==norm(expected):
-                if j+1<len(all_sections) and all_sections[j+1][1]=="2":
-                    candidates.append(j)
+            if a!="1": continue
+            nearby=" ".join(lines[i+1:i+5])
+            # Compare the verified title at the start; tolerate split
+            # formatting, case and line boundaries.
+            if not norm(nearby).startswith(norm(expected)): continue
+            following={a for _,a in all_sections[j+1:j+20]}
+            if not {"2","3","4"}.issubset(following): continue
+            selected=all_sections[j:]
+            if len({a for _,a in selected})>=15:candidates.append(j)
         if candidates:
-            # Manual title is verified for each specific source; retain the
-            # integral section only if it includes a substantial article sequence.
-            selected=all_sections[candidates[-1]:]
-            if len({a for _,a in selected})>=15:
-                sections=selected; scope="republication"
+            sections=all_sections[candidates[-1]:]; scope="republication"
     if expected and scope!="republication":
-        raise ValueError("verified republication start not found")
+        sample=[(i,lines[max(0,i-2):i+5]) for i,a in all_sections if a=="1"]
+        # The failure report contains heading context, so a failed source
+        # can be investigated without guessing where its republication starts.
+        raise ValueError("verified republication start not found; candidates="+repr(sample)[:1200])
     if not expected:
         # Only use a standalone, explicit republication heading followed by
         # the initial articles of a substantial regulation.
@@ -160,7 +176,7 @@ def fetch(u):
         if not report["headings"]: raise ValueError("no article headings recognized after browser rendering")
         return i,idx,{"source":u,"status":"parsed","retrieval":mode,**report,"verified_fragments":len(idx),"source_sha256":hashlib.sha256(html.encode()).hexdigest()},local,excerpt
     except Exception as e:
-        return i,{},{"source":u,"status":"failed","error":str(e)[:300],"verified_fragments":0},{},{}
+        return i,{},{"source":u,"status":"failed","error":str(e)[:1400],"verified_fragments":0},{},{}
 def selftest():
     html="""<html><body><p>Artigo 10.º</p><p>Condições urbanísticas específicas da zona de teste</p><p>1 - Requisito completamente singular da primeira parcela nesta simulação.</p><p>a) Condição singular para uma autorização na parcela de teste.</p><p>Artigo 11.º</p><p>Primeira redação do artigo repetido</p><p>Artigo 11.º</p><p>Segunda redação do artigo repetido</p></body></html>"""
     d,a,local,excerpt=index_document(html)
