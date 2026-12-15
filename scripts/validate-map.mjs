@@ -120,14 +120,18 @@ assert(interpret("odivelas","verde","Ampliação / alteração",{existing:200}).
 const buildings=env.surroundingBuildings({elements:[{type:"way",id:12,center:{lat:38.5,lon:-9},tags:{building:"yes",height:"12.5 m","building:levels":"4"}},{type:"way",id:13,center:{lat:38.5002,lon:-9},tags:{building:"yes","building:levels":"3"}},{type:"way",id:14,center:{lat:38.5003,lon:-9},tags:{building:"yes",height:"unknown"}}]},[-9,38.5]);
 assert.equal(buildings[0].height,12.5);assert.equal(buildings[1].height,null);assert.equal(buildings[1].levels,3);assert.equal(buildings[2].height,null);
 
-const out=[];
+const out=[];let designationCases=0;
+const descendants=(node)=>node?[node,...(node.children||[]).flatMap(descendants)]:[];
 for(const mu of c.municipalities){
- let matched=0,unmatched=[],context=0;
+ let matched=0,unmatched=[],context=0,interpreted=0;
  for(const row of mu.rows){
   const p={municipio:mu.municipio,designacao_no_plano:row.designacao,categoria_2021:row.categoria,classe_2021:row.classe,data_pub_origem:row.dataPubOrigem};
-  if(env.additional.has(mu.municipio)){const matches=env.matchAdditional(r,mu.municipio,[row.designacao,row.categoria],row.classe);assert.deepEqual(Array.from(matches,x=>x.id).sort(),[...(row.newRuleMatches||[])].sort(),mu.municipio+' '+row.designacao);if(matches.length===1){matched++;if(matches[0].coverageKind==='enquadramento_sem_indice')context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem});}
-  else {let n=env.testRule(p,undefined);let flat=n?JSON.stringify(n):'';if(flat.includes('lp-rule-ref')){matched++;if(flat.includes('lp-rule-context'))context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem,reason:flat.includes('lp-rule-alert')?'alert only':'no rule'});}
+  let ruleInput=null;
+  if(env.additional.has(mu.municipio)){const matches=env.matchAdditional(r,mu.municipio,[row.designacao,row.categoria],row.classe);assert.deepEqual(Array.from(matches,x=>x.id).sort(),[...(row.newRuleMatches||[])].sort(),mu.municipio+' '+row.designacao);if(matches.length===1){matched++;const rr=matches[0];ruleInput={rows:rr.metrics||[],notes:[rr.title,rr.conditions,row.designacao,row.categoria],scope:rr.scope,source:rr.source};if(rr.coverageKind==='enquadramento_sem_indice')context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem});}
+  else {let n=env.testRule(p,undefined);let flat=n?JSON.stringify(n):'';if(flat.includes('lp-rule-ref')){matched++;const nodes=descendants(n),metrics=nodes.filter(x=>x.kind==="lp-metric").map(x=>[x.children[0]?.textContent,x.children[1]?.textContent]).filter(x=>x[0]&&x[1]!==undefined);ruleInput={rows:metrics,notes:[row.designacao,row.categoria,...nodes.filter(x=>["lp-note","lp-rule-alert","lp-rule-context"].includes(x.kind)).map(x=>x.textContent)],source:nodes.filter(x=>x.kind==="lp-rule-ref").map(x=>x.textContent).join("; ")};if(flat.includes('lp-rule-context'))context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem,reason:flat.includes('lp-rule-alert')?'alert only':'no rule'});}
+  for(const operation of operationCases){const result=env.interpretRule({...ruleInput,rows:ruleInput?.rows||[],notes:ruleInput?.notes||[],area:1500,use:"Habitação",operation,complete:true});assert(result.modes.length,mu.municipio+" "+row.designacao);assert(result.scenarios.every(x=>Number.isFinite(x.value)&&x.condition));if(!ruleInput)assert.equal(result.scenarios.length,0);designationCases++;}
+  if(ruleInput)interpreted++;
  }
- out.push({municipio:mu.municipio,observed:mu.rows.length,matched,contextOnly:context,partial:!mu.completePages,unmatched});
+ out.push({municipio:mu.municipio,observed:mu.rows.length,matched,interpreted,contextOnly:context,partial:!mu.completePages,unmatched});
 }
-console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,inventoryRecords:inventory.length,coverage:out},null,2));
+console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,inventoryRecords:inventory.length,coverage:out},null,2));
