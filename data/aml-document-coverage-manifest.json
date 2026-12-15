@@ -752,7 +752,7 @@
     "Validar versões e incidência territorial, bem como aditamentos e revogações.",
     "Quatro bibliotecas base já ligadas à aplicação; concluir validação e integração espacial dos restantes inventários e candidatos.",
     "Investigar os 755 erros técnicos da auditoria; validar pertinência e conteúdo integral de cada documento, bem como vigência e ligação espacial.",
-    "Completar a extração dos artigos por designação CRUS, incluindo categorias rurais, verificando alterações, medidas preventivas e regras específicas. Obter as páginas em falta de Cascais, Loures, Mafra, Palmela e Sintra através de fonte oficial ou nova consulta respeitando limites."
+    "Confirmar integralmente os artigos e alterações por designação, incluindo medidas preventivas e regras específicas. Inventário de atributos completo; parâmetros e vigência integral ainda por validar."
   ],
   "pcgt": {
     "path": "data/aml-pcgt-source-index.json",
@@ -767,9 +767,7 @@
     "SNIT: pesquisa Em Vigor executada, 183 resultados; sem exportação visível e lista nominal incompleta.",
     "PCGT: HTTP 503 durante recolha em lote; zero novos dossiers PCGT extraídos nesta execução.",
     "Lisboa e Mafra: zero páginas HTML obtidas na recolha em lote; Oeiras: uma página HTML, sem novos candidatos.",
-    "Mafra: pesquisa manual recuperou dossiers de PP e UE; falta descarregar e verificar as peças individuais.",
-    "CRUS: HTTP 429 em Cascais, Loures, Mafra, Palmela e Sintra; 13 municípios com paginação integral.",
-    "Nova recolha CRUS sequencial (Actions 49582113371): Cascais novamente HTTP 429 após 1.000 polígonos; interrompida sem substituir o snapshot anterior."
+    "Mafra: pesquisa manual recuperou dossiers de PP e UE; falta descarregar e verificar as peças individuais."
   ],
   "candidateFiles": [
     "data/aml-bulk-document-discovery.json",
@@ -910,7 +908,7 @@
   },
   "parameterCoverage": {
     "path": "data/aml-pdm-parameter-rules.json",
-    "additionalRules": 221,
+    "additionalRules": 232,
     "municipalitiesWithReferenceLogic": 18,
     "municipalitiesFullyValidated": null,
     "originalNineNotReaudited": false,
@@ -945,20 +943,20 @@
       },
       {
         "municipio": "loures",
-        "observedDesignations": 42,
-        "matchedReferences": 42,
+        "observedDesignations": 52,
+        "matchedReferences": 52,
         "ambiguous": 0,
-        "completePages": false,
-        "rules": 42,
-        "contextOnly": 0
+        "completePages": true,
+        "rules": 51,
+        "contextOnly": 4
       },
       {
         "municipio": "mafra",
-        "observedDesignations": 16,
-        "matchedReferences": 16,
+        "observedDesignations": 17,
+        "matchedReferences": 17,
         "ambiguous": 0,
-        "completePages": false,
-        "rules": 16,
+        "completePages": true,
+        "rules": 17,
         "contextOnly": 0
       },
       {
@@ -999,11 +997,11 @@
       },
       {
         "municipio": "sintra",
-        "observedDesignations": 19,
-        "matchedReferences": 19,
+        "observedDesignations": 20,
+        "matchedReferences": 20,
         "ambiguous": 0,
-        "completePages": false,
-        "rules": 17,
+        "completePages": true,
+        "rules": 18,
         "contextOnly": 0
       },
       {
@@ -1228,25 +1226,24 @@
           "unmatched": []
         }
       ],
-      "notes": "Auditoria do código sobre as designações efetivamente recolhidas. Não comprova a aplicabilidade atual das referências nem a extração integral de índices. Cinco municípios têm recolha parcial."
+      "notes": "Auditoria do código sobre as designações efetivamente recolhidas. Não comprova a aplicabilidade atual das referências nem a extração integral de índices. Cinco municípios têm recolha parcial.",
+      "previousSnapshot": true
     }
   },
   "crusDesignationAudit": {
     "path": "data/aml-crus-designation-coverage.json",
     "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49574504924",
     "municipalities": 18,
-    "completePages": 13,
-    "partialMunicipalities": [
-      "cascais",
-      "loures",
-      "mafra",
-      "palmela",
-      "sintra"
-    ],
-    "observedFeatures": 10213,
-    "observedDesignationVersionCombinations": 439,
-    "note": "CRUS harmonizada não substitui planta regulamentar; cinco municípios retornaram 429 após 1000 polígonos, sem presumir exaustividade.",
-    "recoveryRun": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49582113371"
+    "completePages": 18,
+    "partialMunicipalities": [],
+    "observedFeatures": 14355,
+    "observedDesignationVersionCombinations": 453,
+    "note": "Inventário de atributos CRUS completo para os 18 municípios no conjunto de fontes recolhido. Os cinco anteriormente limitados foram reconciliados com GPKG oficial de novembro de 2026; não equivale a planta eficaz nem atualização posterior.",
+    "recoveryRun": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49582113371",
+    "gpkgRecovery": {
+      "path": "data/aml-crus-gpkg-2026-11-audit.json",
+      "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49592808924"
+    }
   },
   "snitReconciliation": {
     "path": "data/aml-snit-reconciliation.json",

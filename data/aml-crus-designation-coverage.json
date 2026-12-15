@@ -1,12 +1,13 @@
 {
   "generatedUtc": "2026-12-15T15:21:11.475730+00:00",
   "source": "https://ogcapi.dgterritorio.gov.pt/collections/crus/items",
-  "method": "DTCC-filtered official OGC API; paginate without retaining geometry. Designation/category/date/status combination. Reported areas not used as legal limits.; correspondência recalculada após atualização de aliases.",
+  "method": "DTCC-filtered official OGC API; paginate without retaining geometry. Designation/category/date/status combination. Reported areas not used as legal limits.; correspondência recalculada após atualização de aliases.; cinco municípios completados via snapshot oficial GPKG de novembro de 2026, atributos sem áreas nem geometrias.",
   "notes": [
     "Coverage is for this CRUS snapshot only, not a census of all effective plans.",
     "Matches are new additional rules only; original nine municipalities require separate rule testing.",
     "Missing or unmatched records are unknown, not zero development rights.",
-    "Correspondência pode ser qualitativa/genérica, não confirma vigência ou parâmetros numéricos. Oeiras tem referência geral para solo urbano, não índice de lote."
+    "Correspondência pode ser qualitativa/genérica, não confirma vigência ou parâmetros numéricos. Oeiras tem referência geral para solo urbano, não índice de lote.",
+    "As áreas agregadas dos cinco municípios recuperados foram colocadas a null: não extrapolar a área da amostra incompleta anterior."
   ],
   "municipalities": [
     {
@@ -1125,278 +1126,297 @@
     {
       "municipio": "cascais",
       "dtcc": "1105",
-      "completePages": false,
-      "pages": 10,
+      "completePages": true,
+      "pages": null,
       "expectedFeatures": 2001,
-      "features": 1000,
-      "designations": 24,
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "features": 2001,
+      "designations": 25,
+      "error": null,
       "rows": [
         {
-          "classe": "Não Atribuída",
-          "categoria": "Não Atribuída",
           "designacao": "Indefinido",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Não Atribuída",
+          "classe": "Não Atribuída",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
-          "polygons": 1,
-          "reportedAreaHa": 0.008,
+          "polygons": 38,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Aglomerado Rural",
-          "designacao": "Solo Rústico - Espaço de Aglomerados Rurais",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 9,
-          "reportedAreaHa": 22.142,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
           "designacao": "Solo Rústico - Espaço Agrícola - Espaço Agrícola de Nível 1",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 24,
-          "reportedAreaHa": 122.346,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
           "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 94,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
           "designacao": "Solo Rústico - Espaço Agrícola - Espaço Agrícola de Nível 2",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
-          "polygons": 19,
-          "reportedAreaHa": 62.066,
+          "polygons": 34,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
+          "designacao": "Solo Rústico - Espaço Florestal - Espaço Florestal de Nível 1",
           "categoria": "Espaço Florestal",
-          "designacao": "Solo Rústico - Espaço Florestal - Espaço Florestal de Nível 2",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 51,
-          "reportedAreaHa": 254.465,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
           "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 1",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 161,
-          "reportedAreaHa": 176.53,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 2",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 233,
-          "reportedAreaHa": 144.111,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 3",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 46,
-          "reportedAreaHa": 31.315,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Equipamentos e Infraestruturas",
-          "designacao": "Solo Rústico - Espaço de Equipamento e Infraestruturas",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
           "polygons": 2,
-          "reportedAreaHa": 18.079,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
+          "designacao": "Solo Rústico - Espaço Florestal - Espaço Florestal de Nível 2",
+          "categoria": "Espaço Florestal",
           "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 127,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 1",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 235,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 2",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 357,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 3",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 126,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaço de Aglomerados Rurais",
+          "categoria": "Aglomerado Rural",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 16,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaço de Equipamento e Infraestruturas",
           "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 15,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
           "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Espaço Rústico de Proteção a Infraestruturas",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
-          "polygons": 12,
-          "reportedAreaHa": 18.846,
+          "polygons": 32,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
-          "designacao": "Solo Rústico - Espaço de Recursos Energéticos e Geológicos",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 6.18,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Ocupação Turística",
           "designacao": "Solo Rústico - Espaço de Ocupação Turística - Espaço de Ocupação Turística de Nível 1",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Espaço de Ocupação Turística",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
           "polygons": 4,
-          "reportedAreaHa": 17.508,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Ocupação Turística",
           "designacao": "Solo Rústico - Espaço de Ocupação Turística - Espaço de Ocupação Turística de Nível 2",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Espaço de Ocupação Turística",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 6,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaço de Recursos Energéticos e Geológicos",
+          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
           "polygons": 5,
-          "reportedAreaHa": 4.355,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Central",
           "designacao": "Solo Urbano - Espaço Central",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 9,
-          "reportedAreaHa": 62.715,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
           "categoria": "Espaço Central",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 14,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
           "designacao": "Solo Urbano - Espaço Central - Espaço Central Histórico",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Espaço Central",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
-          "polygons": 17,
-          "reportedAreaHa": 152.898,
+          "polygons": 38,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
           "designacao": "Solo Urbano - Espaço Habitacional",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 63,
-          "reportedAreaHa": 419.122,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
           "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano - Espaço Habitacional - Espaço Habitacional Singular e Turístico",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
-          "polygons": 1,
-          "reportedAreaHa": 1.181,
+          "polygons": 95,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
+          "designacao": "Solo Urbano - Espaço Habitacional - Espaço Habitacional Singular e Turístico",
+          "categoria": "Espaço Habitacional",
           "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 8,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
           "designacao": "Solo Urbano - Espaço Verde - Espaço Verde de Proteção a Infraestruturas",
-          "dataPubOrigem": "2023-10-20T00:00:00",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 46,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço Verde - Espaço Verde de Proteção e Conservação",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 165,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço Verde - Espaço Verde de Recreio e Produção",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 311,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Atividades Económicas",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 47,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Atividades Económicas - Espaço Estratégico de Atividades Económicas",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 16,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial - Espaço de Equipamento",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
+          "situacaoPdm": "Vigente",
+          "polygons": 149,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial - Espaço de Infraestruturas Estruturantes",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-10-20",
           "situacaoPdm": "Vigente",
           "polygons": 21,
-          "reportedAreaHa": 42.977,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano - Espaço Verde - Espaço Verde de Proteção e Conservação",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 90,
-          "reportedAreaHa": 51.859,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano - Espaço Verde - Espaço Verde de Recreio e Produção",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 124,
-          "reportedAreaHa": 100.941,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaço de Atividades Económicas",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 25,
-          "reportedAreaHa": 176.21,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaço de Atividades Económicas - Espaço Estratégico de Atividades Económicas",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 13,
-          "reportedAreaHa": 90.042,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano - Espaço de Uso Especial - Espaço de Equipamento",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 58,
-          "reportedAreaHa": 145.615,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano - Espaço de Uso Especial - Espaço de Infraestruturas Estruturantes",
-          "dataPubOrigem": "2023-10-20T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 9,
-          "reportedAreaHa": 54.157,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         }
-      ]
+      ],
+      "previousPartialSnapshot": {
+        "features": 1000,
+        "designations": 24,
+        "pages": 10,
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "source": "https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg",
+      "sourceSnapshot": "2026-11"
     },
     {
       "municipio": "lisboa",
@@ -1622,780 +1642,939 @@
     {
       "municipio": "loures",
       "dtcc": "1107",
-      "completePages": false,
-      "pages": 10,
+      "completePages": true,
+      "pages": null,
       "expectedFeatures": 2022,
-      "features": 1000,
-      "designations": 42,
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "features": 2022,
+      "designations": 52,
+      "error": null,
       "rows": [
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo Rústico - Espaços Agrícolas - Outras Áreas Agrícolas Prioritárias",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 94,
-          "reportedAreaHa": 575.511,
-          "newRuleMatches": [
-            "agricola-prioritaria"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo Rústico - Espaços Agrícolas -Áreas Agrícolas Prioritárias de Baixas Aluvionares",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 45,
-          "reportedAreaHa": 655.456,
-          "newRuleMatches": [
-            "agricola-aluvial"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Florestal",
-          "designacao": "Solo Rústico -  Espaços Florestais  de Proteção",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 111,
-          "reportedAreaHa": 1242.835,
-          "newRuleMatches": [
-            "florestal-protecao"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Florestal",
-          "designacao": "Solo Rústico -  Espaços Florestais Mistos",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 45,
-          "reportedAreaHa": 253.121,
-          "newRuleMatches": [
-            "florestal-misto"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
           "designacao": "Rio Tejo",
-          "dataPubOrigem": "2023-09-11T00:00:00",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
           "polygons": 1,
-          "reportedAreaHa": 106.286,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "natural-tejo"
           ],
           "coverage": "one_reference"
         },
         {
+          "designacao": "Solo Rústico -  Aglomerados Rurais",
+          "categoria": "Aglomerado Rural",
           "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico- Espaços Naturais",
-          "dataPubOrigem": "2023-09-11T00:00:00",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
-          "polygons": 67,
-          "reportedAreaHa": 1723.273,
+          "polygons": 23,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "natural"
+            "rural-aglomerados"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
+          "designacao": "Solo Rústico -  Espaço destinado a Equipamentos e Outras Estruturas -   Equipamentos – Parque Municipal de Montachique",
           "categoria": "Espaço de Equipamentos e Infraestruturas",
-          "designacao": "Solo Rústico -  Espaço destinado a Equipamentos e Outras Estruturas -  Indústrias Isoladas",
-          "dataPubOrigem": "2023-09-11T00:00:00",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
           "polygons": 1,
-          "reportedAreaHa": 0.396,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rural-montachique"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico -  Espaço destinado a Equipamentos e Outras Estruturas -  Indústrias Isoladas",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 19,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "industria-isolada"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-A Colmatar de Habitacionais tipo A",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 8,
-          "reportedAreaHa": 46.353,
-          "newRuleMatches": [
-            "colmatar-a"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-A Colmatar de Habitacionais tipo B",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 10.738,
-          "newRuleMatches": [
-            "colmatar-b"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-A Colmatar de Habitacionais tipo C",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 16,
-          "reportedAreaHa": 33.245,
-          "newRuleMatches": [
-            "colmatar-c"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível I",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 17,
-          "reportedAreaHa": 115.903,
-          "newRuleMatches": [
-            "habitacional-consolidado-1"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível II",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 22.838,
-          "newRuleMatches": [
-            "habitacional-consolidado-2"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível III",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 28,
-          "reportedAreaHa": 152.796,
-          "newRuleMatches": [
-            "habitacional-consolidado-3"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível IV",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 19.853,
-          "newRuleMatches": [
-            "habitacional-consolidado-4"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível V",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 25,
-          "reportedAreaHa": 155.046,
-          "newRuleMatches": [
-            "habitacional-consolidado-5"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 10,
-          "reportedAreaHa": 85.673,
-          "newRuleMatches": [
-            "reestruturar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo A",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 12.103,
-          "newRuleMatches": [
-            "augi-a"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo A1",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 32.198,
-          "newRuleMatches": [
-            "augi-a1"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo B",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 19,
-          "reportedAreaHa": 172.883,
-          "newRuleMatches": [
-            "augi-b"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo B1",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 18.258,
-          "newRuleMatches": [
-            "augi-b1"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo C",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 17,
-          "reportedAreaHa": 111.563,
-          "newRuleMatches": [
-            "augi-c"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo D",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 10,
-          "reportedAreaHa": 12.419,
-          "newRuleMatches": [
-            "augi-d"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo E",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 14.757,
-          "newRuleMatches": [
-            "augi-e"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo F",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 9.272,
-          "newRuleMatches": [
-            "augi-f"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano-Espaços Verdes-A Colmatar de Verde de Recreio e Lazer",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 17,
-          "reportedAreaHa": 113.051,
-          "newRuleMatches": [
-            "verde-colmatar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano-Espaços Verdes-Verde Misto",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 29,
-          "reportedAreaHa": 49.089,
-          "newRuleMatches": [
-            "verde-misto"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano-Espaços Verdes-Verde de Proteção e Enquadramento",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 110,
-          "reportedAreaHa": 285.491,
-          "newRuleMatches": [
-            "verde-protecao"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano-Espaços Verdes-Verde de Recreio e Lazer",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 46,
-          "reportedAreaHa": 126.686,
-          "newRuleMatches": [
-            "verde-recreio"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano-Espaços Verdes-Áreas de Requalificação Ambiental",
-          "dataPubOrigem": "2023-09-11T00:00:00",
+          "designacao": "Solo Rústico -  Espaço destinado a Equipamentos e Outras Estruturas - Infraestruturas aeroportuárias – Heliporto de Salemas",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
           "polygons": 1,
-          "reportedAreaHa": 5.577,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "requalificacao-ambiental"
+            "rural-heliporto"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Ciência e Tecnologia",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 28.978,
-          "newRuleMatches": [
-            "ciencia"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano-Espaços de Atividades Económicas-A Colmatar de Indústria e Terciário",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 10,
-          "reportedAreaHa": 73.393,
-          "newRuleMatches": [
-            "industria-colmatar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Consolidadas Terciárias",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 10,
-          "reportedAreaHa": 46.076,
-          "newRuleMatches": [
-            "terciaria-consolidada"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Consolidadas de Indústria e Terciário",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 48,
-          "reportedAreaHa": 298.786,
-          "newRuleMatches": [
-            "industria-consolidada"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Indústria e Terciário a Reestruturar",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 25,
-          "reportedAreaHa": 136.833,
-          "newRuleMatches": [
-            "industria-reestruturar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Mistas a Reestruturar",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 8,
-          "reportedAreaHa": 21.999,
-          "newRuleMatches": [
-            "mista-reestruturar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Terciárias a Reestruturar",
-          "dataPubOrigem": "2023-09-11T00:00:00",
+          "designacao": "Solo Rústico -  Espaço destinado a Equipamentos e Outras Estruturas - Outras Infraestruturas",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
           "polygons": 2,
-          "reportedAreaHa": 6.863,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "terciaria-reestruturar"
+            "rural-infra"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano-Espaços de Uso Especial-A Colmatar de Equipamentos e Outros Usos de Interesse Público",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 20.691,
-          "newRuleMatches": [
-            "equip-colmatar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano-Espaços de Uso Especial-Consolidadas de Equipamentos e Outros Usos de Interesse Público",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 111,
-          "reportedAreaHa": 232.94,
-          "newRuleMatches": [
-            "equip-consolidado"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano-Espaços de Uso Especial-Infraestruturas Aeroportuárias - Aeroporto de Lisboa",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 1,
-          "reportedAreaHa": 83.003,
-          "newRuleMatches": [
-            "aeroporto"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano-Espaços de Uso Especial-Outras Infraestruturas",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 41.365,
-          "newRuleMatches": [
-            "infraestrutura"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano-Sistemas de Circulação e Mobilidade-Sistemas de Circulação e Mobilidade-Rede Ferroviária Pesada",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 18.955,
-          "newRuleMatches": [
-            "ferrovia"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano-Sistemas de Circulação e Mobilidade-Sistemas de Circulação e Mobilidade-Rede Viária Arterial",
-          "dataPubOrigem": "2023-09-11T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 5,
-          "reportedAreaHa": 84.095,
-          "newRuleMatches": [
-            "rodovia"
-          ],
-          "coverage": "one_reference"
-        }
-      ]
-    },
-    {
-      "municipio": "mafra",
-      "dtcc": "1109",
-      "completePages": false,
-      "pages": 10,
-      "expectedFeatures": 1709,
-      "features": 1000,
-      "designations": 16,
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
-      "rows": [
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Aglomerado Rural",
-          "designacao": "Solo rústico - Aglomerados rurais",
-          "dataPubOrigem": "2023-03-13T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 94,
-          "reportedAreaHa": 259.013,
-          "newRuleMatches": [
-            "rural-aglomerado"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo rústico - Espaços agrícolas complementares",
-          "dataPubOrigem": "2023-03-13T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 26,
-          "reportedAreaHa": 898.913,
-          "newRuleMatches": [
-            "agricola-complementar"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo rústico - Espaços agrícolas de produção",
-          "dataPubOrigem": "2023-03-13T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 27,
-          "reportedAreaHa": 1786.38,
-          "newRuleMatches": [
-            "agricola-producao"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
+          "designacao": "Solo Rústico -  Espaços Florestais  de Proteção",
           "categoria": "Espaço Florestal",
-          "designacao": "Solo rústico - Espaços florestais",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
-          "polygons": 48,
-          "reportedAreaHa": 4297.085,
+          "polygons": 232,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "florestal"
+            "florestal-protecao"
           ],
           "coverage": "one_reference"
         },
         {
+          "designacao": "Solo Rústico -  Espaços Florestais Mistos",
+          "categoria": "Espaço Florestal",
           "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo rústico - Espaços naturais e paisagísticos",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
-          "polygons": 58,
-          "reportedAreaHa": 2664.454,
+          "polygons": 145,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "florestal-misto"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Afetos a Atividades Industriais",
+          "categoria": "Espaço de Atividades Industriais",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 19,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rural-industria"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Afetos à Exploração de Recursos Geológicos",
+          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 2,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rural-geologia"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Agrícolas - Outras Áreas Agrícolas Prioritárias",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 209,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "agricola-prioritaria"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Agrícolas -Áreas Agrícolas Prioritárias de Baixas Aluvionares",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 118,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "agricola-aluvial"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços de Ocupação Turística",
+          "categoria": "Espaço de Ocupação Turística",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 7,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rural-turismo"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico - Sistemas de Circulação e Mobilidade - Rede Viária Arterial",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 8,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rural-rede-viaria"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico- Espaços Naturais",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 182,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "natural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Atividades Industriais",
-          "designacao": "Solo rústico - Espaços de atividades industriais",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Ciência e Tecnologia",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 4,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "ciencia"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-A Colmatar de Habitacionais tipo A",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 11,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "colmatar-a"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-A Colmatar de Habitacionais tipo B",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 6,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "colmatar-b"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-A Colmatar de Habitacionais tipo C",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 26,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "colmatar-c"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível I",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 39,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-consolidado-1"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível II",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 11,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-consolidado-2"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível III",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 41,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-consolidado-3"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível IV",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 10,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-consolidado-4"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Consolidadas Habitacionais de nível V",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 47,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-consolidado-5"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 16,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "reestruturar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo A",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 4,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-a"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo A1",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
           "situacaoPdm": "Vigente",
           "polygons": 5,
-          "reportedAreaHa": 2.705,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-a1"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo B",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 22,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-b"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo B1",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 11,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-b1"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo C",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 34,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-c"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo D",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 27,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-d"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo E",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 12,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-e"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Residenciais-Habitacionais a Reestruturar e Legalizar de tipo F",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 3,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "augi-f"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Verdes-A Colmatar de Verde de Recreio e Lazer",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 41,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "verde-colmatar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Verdes-Verde Misto",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 33,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "verde-misto"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Verdes-Verde de Proteção e Enquadramento",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 194,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "verde-protecao"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Verdes-Verde de Recreio e Lazer",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 73,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "verde-recreio"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços Verdes-Áreas de Requalificação Ambiental",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 2,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "requalificacao-ambiental"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-A Colmatar de Indústria e Terciário",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 17,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "industria-colmatar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Consolidadas Terciárias",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 12,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "terciaria-consolidada"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Consolidadas de Indústria e Terciário",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 71,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "industria-consolidada"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Indústria e Terciário a Reestruturar",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 41,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "industria-reestruturar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Indústria e Terciário a Reestruturar",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2024-08-14",
+          "situacaoPdm": "Vigente",
+          "polygons": 2,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "industria-reestruturar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Mistas a Reestruturar",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 12,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "mista-reestruturar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Atividades Económicas-Terciárias a Reestruturar",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 6,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "terciaria-reestruturar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Uso Especial-A Colmatar de Equipamentos e Outros Usos de Interesse Público",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 9,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "equip-colmatar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Uso Especial-Consolidadas Turísticas",
+          "categoria": "Espaço de Uso Especial - Turístico",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 7,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "turismo-consolidado"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Uso Especial-Consolidadas de Equipamentos e Outros Usos de Interesse Público",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 170,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "equip-consolidado"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Uso Especial-Infraestruturas Aeroportuárias - Aeroporto de Lisboa",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 1,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "aeroporto"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Espaços de Uso Especial-Outras Infraestruturas",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 15,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "infraestrutura"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Sistemas de Circulação e Mobilidade-Sistemas de Circulação e Mobilidade-Rede Ferroviária Pesada",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 7,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "ferrovia"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano-Sistemas de Circulação e Mobilidade-Sistemas de Circulação e Mobilidade-Rede Viária Arterial",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-09-11",
+          "situacaoPdm": "Vigente",
+          "polygons": 11,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rodovia"
+          ],
+          "coverage": "one_reference"
+        }
+      ],
+      "previousPartialSnapshot": {
+        "features": 1000,
+        "designations": 42,
+        "pages": 10,
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "source": "https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg",
+      "sourceSnapshot": "2026-11"
+    },
+    {
+      "municipio": "mafra",
+      "dtcc": "1109",
+      "completePages": true,
+      "pages": null,
+      "expectedFeatures": 1709,
+      "features": 1709,
+      "designations": 17,
+      "error": null,
+      "rows": [
+        {
+          "designacao": "Solo rústico - Aglomerados rurais",
+          "categoria": "Aglomerado Rural",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 120,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "rural-aglomerado"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo rústico - Espaços agrícolas complementares",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 303,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "agricola-complementar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo rústico - Espaços agrícolas de produção",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 100,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "agricola-producao"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo rústico - Espaços de atividades industriais",
+          "categoria": "Espaço de Atividades Industriais",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 20,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "industrial-rural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Equipamentos e Infraestruturas",
-          "designacao": "Solo rústico - Espaços destinados a equipamentos, infraestruturas e outras estruturas ou ocupações",
-          "dataPubOrigem": "2023-03-13T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 31,
-          "reportedAreaHa": 91.116,
-          "newRuleMatches": [
-            "equip-rural"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
           "designacao": "Solo rústico - Espaços de exploração de recursos energéticos e geológicos",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
           "polygons": 3,
-          "reportedAreaHa": 6.707,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "extracao"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo urbano - Espaços habitacionais - Áreas a estruturar",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "designacao": "Solo rústico - Espaços destinados a equipamentos, infraestruturas e outras estruturas ou ocupações",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
-          "polygons": 354,
-          "reportedAreaHa": 1498.168,
+          "polygons": 64,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "estruturar"
+            "equip-rural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo urbano - Espaços habitacionais - Áreas consolidadas",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "designacao": "Solo rústico - Espaços florestais",
+          "categoria": "Espaço Florestal",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
-          "polygons": 174,
-          "reportedAreaHa": 1895.079,
+          "polygons": 66,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "consolidado"
+            "florestal"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo urbano - Espaços habitacionais - Áreas consolidadas de valor patrimonial",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "designacao": "Solo rústico - Espaços naturais e paisagísticos",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 111.133,
+          "polygons": 183,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "patrimonial"
+            "natural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo urbano - Espaços verdes",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "designacao": "Solo rústico - Áreas de edificação dispersa",
+          "categoria": "Área de Edificação Dispersa",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
-          "polygons": 65,
-          "reportedAreaHa": 135.052,
+          "polygons": 2,
+          "reportedAreaHa": null,
           "newRuleMatches": [
-            "verde"
+            "rural-disperso"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
           "designacao": "Solo urbano - Espaços de atividades económicas - Áreas a estruturar",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
-          "polygons": 10,
-          "reportedAreaHa": 70.457,
+          "polygons": 25,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "economico-estruturar"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
           "designacao": "Solo urbano - Espaços de atividades económicas - Áreas consolidadas",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
-          "polygons": 40,
-          "reportedAreaHa": 162.877,
+          "polygons": 43,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "economico-consolidado"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
           "designacao": "Solo urbano - Espaços de uso especial - Áreas de equipamentos",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
           "polygons": 58,
-          "reportedAreaHa": 192.136,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "equip-urbano"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
           "designacao": "Solo urbano - Espaços de uso especial - Áreas de infraestruturas",
-          "dataPubOrigem": "2023-03-13T00:00:00",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
           "situacaoPdm": "Vigente",
           "polygons": 4,
-          "reportedAreaHa": 1.771,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "infra-urbana"
           ],
           "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo urbano - Espaços habitacionais - Áreas a estruturar",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 387,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "estruturar"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo urbano - Espaços habitacionais - Áreas consolidadas",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 213,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "consolidado"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo urbano - Espaços habitacionais - Áreas consolidadas de valor patrimonial",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 3,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "patrimonial"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo urbano - Espaços verdes",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2023-03-13",
+          "situacaoPdm": "Vigente",
+          "polygons": 115,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "verde"
+          ],
+          "coverage": "one_reference"
         }
-      ]
+      ],
+      "previousPartialSnapshot": {
+        "features": 1000,
+        "designations": 16,
+        "pages": 10,
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "source": "https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg",
+      "sourceSnapshot": "2026-11"
     },
     {
       "municipio": "moita",
@@ -3522,542 +3701,561 @@
     {
       "municipio": "palmela",
       "dtcc": "1508",
-      "completePages": false,
-      "pages": 10,
+      "completePages": true,
+      "pages": null,
       "expectedFeatures": 1256,
-      "features": 1000,
-      "designations": 48,
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "features": 1256,
+      "designations": 49,
+      "error": null,
       "rows": [
         {
-          "classe": "Solo Rústico",
-          "categoria": "Aglomerado Rural",
-          "designacao": "Solo Rústico - Aglomerados Rurais",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 2,
-          "reportedAreaHa": 9.436,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo Rústico - Espaços Agrícolas - de Conservação - tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 72,
-          "reportedAreaHa": 1957.488,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo Rústico - Espaços Agrícolas - de Conservação - tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 1,
-          "reportedAreaHa": 156.361,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo Rústico - Espaços Agrícolas - de Produção",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 127,
-          "reportedAreaHa": 7814.855,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Florestal",
-          "designacao": "Solo Rústico - Espaços Florestais - de Conservação",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 72,
-          "reportedAreaHa": 4613.871,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Florestal",
-          "designacao": "Solo Rústico - Espaços Florestais - de Produção",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 93,
-          "reportedAreaHa": 9804.951,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
           "designacao": "Solo Rústico -  Espaços Naturais e Paisagísticos - Marateca e Zambujal - Tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
           "polygons": 21,
-          "reportedAreaHa": 142.947,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
           "designacao": "Solo Rústico -  Espaços Naturais e Paisagísticos - Marateca e Zambujal - Tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
-          "polygons": 41,
-          "reportedAreaHa": 1531.269,
+          "polygons": 43,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
           "designacao": "Solo Rústico -  Espaços Naturais e Paisagísticos - Marateca e Zambujal - Tipo 3",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
-          "polygons": 51,
-          "reportedAreaHa": 378.432,
+          "polygons": 55,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
+          "designacao": "Solo Rústico - Aglomerados Rurais",
+          "categoria": "Aglomerado Rural",
           "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Arrábida /Encostas do Castelo",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 1,
-          "reportedAreaHa": 13.9,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Galerias Ripícolas",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 31,
-          "reportedAreaHa": 278.44,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Complementar - Tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 6,
-          "reportedAreaHa": 939.953,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Complementar - Tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 111.219,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Parcial - Tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
           "polygons": 2,
-          "reportedAreaHa": 35.501,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Parcial - Tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 534.587,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Plano de Água",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 10,
-          "reportedAreaHa": 173.597,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Complementar - tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 9,
-          "reportedAreaHa": 93.832,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Complementar - tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 2,
-          "reportedAreaHa": 3.123,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Paecial - tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 1,
-          "reportedAreaHa": 7.682,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Parcial - tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 5,
-          "reportedAreaHa": 92.065,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Total",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 5,
-          "reportedAreaHa": 22.219,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Equipamentos e Infraestruturas",
           "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Equipamentos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 27,
-          "reportedAreaHa": 39.639,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
           "categoria": "Espaço de Equipamentos e Infraestruturas",
-          "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Equipamentos Propostos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 10.986,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
           "classe": "Solo Rústico",
-          "categoria": "Espaço de Equipamentos e Infraestruturas",
-          "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Infraestruturas",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 34,
-          "reportedAreaHa": 240.964,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Equipamentos e Infraestruturas",
-          "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Infraestruturas Propostos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 37.349,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
-          "designacao": "Solo Rústico - Espaços de Exploração de Recursos Geológicos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 8,
-          "reportedAreaHa": 81.567,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Ocupação Turística",
-          "designacao": "Solo Rústico - Espaços de Ocupação Turística",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 19,
-          "reportedAreaHa": 90.835,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Área de Edificação Dispersa",
-          "designacao": "Solo Rústico - Áreas de Edificação Dispersa - Tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 52.751,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Área de Edificação Dispersa",
-          "designacao": "Solo Rústico - Áreas de Edificação Dispersa - Tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 60,
-          "reportedAreaHa": 1998.815,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Área de Edificação Dispersa",
-          "designacao": "Solo Rústico - Áreas de Edificação Dispersa - Tipo 3",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 25,
-          "reportedAreaHa": 1333.961,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Central",
-          "designacao": "Solo Urbano - Espaços Centrais - Centralidade Local",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 21.266,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Central",
-          "designacao": "Solo Urbano - Espaços Centrais - Centralidade Principal",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 33.264,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano - Espaços Habitacionais - de Génese Ilegal",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 14,
-          "reportedAreaHa": 165.421,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano - Espaços Habitacionais - do tipo 1",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 36,
-          "reportedAreaHa": 541.136,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano - Espaços Habitacionais - do tipo 2",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 12,
-          "reportedAreaHa": 62.183,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano - Espaços Habitacionais - do tipo 3",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 4,
-          "reportedAreaHa": 8.51,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Urbano de Baixa Densidade",
-          "designacao": "Solo Urbano - Espaços Urbanos de Baixa Densidade",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 19,
-          "reportedAreaHa": 218.457,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano - Espaços Verdes -  de Proteção",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 16,
-          "reportedAreaHa": 32.752,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano - Espaços Verdes - Espaços Verdes de Uso Público",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 16,
-          "reportedAreaHa": 27.408,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços Industriais",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 19,
-          "reportedAreaHa": 475.103,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Logísticas",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 19,
-          "reportedAreaHa": 438.008,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Multiusos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 7,
-          "reportedAreaHa": 114.115,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
-          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Pontualizadas",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 33,
-          "reportedAreaHa": 54.042,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial - Turístico",
-          "designacao": "Solo Urbano - Espaço de Uso Especial Turismo - Espaços Turísticos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
-          "situacaoPdm": "Vigente",
-          "polygons": 3,
-          "reportedAreaHa": 37.033,
-          "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Equipamentos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
           "polygons": 30,
-          "reportedAreaHa": 56.303,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Equipamentos Propostos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Equipamentos Propostos",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
           "polygons": 5,
-          "reportedAreaHa": 18.778,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Infraestruturas",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Infraestruturas",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
-          "polygons": 14,
-          "reportedAreaHa": 14.989,
+          "polygons": 36,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
-          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Infraestruturas Propostos",
-          "dataPubOrigem": "2026-08-10T00:00:00",
+          "designacao": "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Infraestruturas Propostos",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 5,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Agrícolas - de Conservação - tipo 1",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 84,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Agrícolas - de Conservação - tipo 2",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
           "situacaoPdm": "Vigente",
           "polygons": 2,
-          "reportedAreaHa": 3.59,
+          "reportedAreaHa": null,
           "newRuleMatches": [],
-          "coverage": "original_code_not_assessed"
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Agrícolas - de Produção",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 144,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Culturais",
+          "categoria": "Espaço Cultural",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 3,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Florestais - de Conservação",
+          "categoria": "Espaço Florestal",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 83,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Florestais - de Produção",
+          "categoria": "Espaço Florestal",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 100,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Arrábida /Encostas do Castelo",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 1,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Galerias Ripícolas",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 36,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Complementar - Tipo 1",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 6,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Complementar - Tipo 2",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 4,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Parcial - Tipo 1",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 2,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Parcial - Tipo 2",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 3,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Plano de Água",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 10,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Complementar - tipo 1",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 9,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Complementar - tipo 2",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 3,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Paecial - tipo 1",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 1,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Parcial - tipo 1",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 5,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Total",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 5,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços de Exploração de Recursos Geológicos",
+          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 8,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Espaços de Ocupação Turística",
+          "categoria": "Espaço de Ocupação Turística",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 19,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Áreas de Edificação Dispersa - Tipo 1",
+          "categoria": "Área de Edificação Dispersa",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 5,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Áreas de Edificação Dispersa - Tipo 2",
+          "categoria": "Área de Edificação Dispersa",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 69,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Rústico - Áreas de Edificação Dispersa - Tipo 3",
+          "categoria": "Área de Edificação Dispersa",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 28,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Equipamentos",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 45,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Equipamentos Propostos",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 17,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Infraestruturas",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 24,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Infraestruturas Propostos",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 5,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaço de Uso Especial Turismo - Espaços Turísticos",
+          "categoria": "Espaço de Uso Especial - Turístico",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 7,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Centrais - Centralidade Local",
+          "categoria": "Espaço Central",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 9,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Centrais - Centralidade Principal",
+          "categoria": "Espaço Central",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 6,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Habitacionais - de Génese Ilegal",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 21,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Habitacionais - do tipo 1",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 63,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Habitacionais - do tipo 2",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 15,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Habitacionais - do tipo 3",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 6,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Urbanos de Baixa Densidade",
+          "categoria": "Espaço Urbano de Baixa Densidade",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 44,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Verdes -  de Proteção",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 39,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços Verdes - Espaços Verdes de Uso Público",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 21,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços Industriais",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 24,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Logísticas",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 31,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Multiusos",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 11,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
+        },
+        {
+          "designacao": "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Pontualizadas",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2026-08-10",
+          "situacaoPdm": "Vigente",
+          "polygons": 41,
+          "reportedAreaHa": null,
+          "newRuleMatches": [],
+          "coverage": "inline_code_audit"
         }
-      ]
+      ],
+      "previousPartialSnapshot": {
+        "features": 1000,
+        "designations": 48,
+        "pages": 10,
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "source": "https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg",
+      "sourceSnapshot": "2026-11"
     },
     {
       "municipio": "seixal",
@@ -4885,261 +5083,282 @@
     {
       "municipio": "sintra",
       "dtcc": "1111",
-      "completePages": false,
-      "pages": 10,
+      "completePages": true,
+      "pages": null,
       "expectedFeatures": 2154,
-      "features": 1000,
-      "designations": 19,
-      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "features": 2154,
+      "designations": 20,
+      "error": null,
       "rows": [
         {
-          "classe": "Solo Rústico",
-          "categoria": "Aglomerado Rural",
-          "designacao": "Solo Rústico – Aglomerados rurais",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 12,
-          "reportedAreaHa": 26.101,
-          "newRuleMatches": [
-            "aglomerado-rural"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Agrícola",
-          "designacao": "Solo Rústico – Espaços agrícolas",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 131,
-          "reportedAreaHa": 4441.15,
-          "newRuleMatches": [
-            "agricola"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Florestal",
           "designacao": "Solo Rústico –  Espaços florestais 1",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço Florestal",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 132,
-          "reportedAreaHa": 1274.871,
+          "polygons": 200,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "florestal-1"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Florestal",
           "designacao": "Solo Rústico –  Espaços florestais 2",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço Florestal",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 171,
-          "reportedAreaHa": 1581.967,
+          "polygons": 280,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "florestal-2"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
           "designacao": "Solo Rústico –  Espaços naturais 1",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço Natural e Paisagístico",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 51,
-          "reportedAreaHa": 948.883,
+          "polygons": 174,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "natural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço Natural e Paisagístico",
           "designacao": "Solo Rústico –  Espaços naturais 2",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 15,
-          "reportedAreaHa": 107.64,
-          "newRuleMatches": [
-            "natural"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
           "categoria": "Espaço Natural e Paisagístico",
-          "designacao": "Solo Rústico –  Espaços naturais 3",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 34,
-          "reportedAreaHa": 445.299,
+          "polygons": 29,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "natural"
           ],
           "coverage": "one_reference"
         },
         {
+          "designacao": "Solo Rústico –  Espaços naturais 3",
+          "categoria": "Espaço Natural e Paisagístico",
           "classe": "Solo Rústico",
-          "categoria": "Espaço de Atividades Industriais",
-          "designacao": "Solo Rústico – Espaços de atividades industriais",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 4,
-          "reportedAreaHa": 7.506,
+          "polygons": 182,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "natural"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico – Aglomerados rurais",
+          "categoria": "Aglomerado Rural",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 14,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "aglomerado-rural"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico – Espaços agrícolas",
+          "categoria": "Espaço Agrícola",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 155,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "agricola"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Rústico – Espaços de atividades industriais",
+          "categoria": "Espaço de Atividades Industriais",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 40,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "industrial-rural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Equipamentos e Infraestruturas",
           "designacao": "Solo Rústico – Espaços de equipamentos e infraestruturas",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço de Equipamentos e Infraestruturas",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 39,
-          "reportedAreaHa": 246.301,
+          "polygons": 51,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "equip-rural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
-          "designacao": "Solo Rústico –Espaços de exploração de recursos geológicos",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 6,
-          "reportedAreaHa": 98.437,
-          "newRuleMatches": [
-            "recursos"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Rústico",
-          "categoria": "Espaço de Ocupação Turística",
           "designacao": "Solo Rústico – Espaços de ocupação turística",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço de Ocupação Turística",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 6,
-          "reportedAreaHa": 18.526,
+          "polygons": 28,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "turismo-rural"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Central",
-          "designacao": "Solo Urbano  – Espaços Centrais",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "designacao": "Solo Rústico –Espaços de exploração de recursos geológicos",
+          "categoria": "Espaço de Exploração de Recursos Energéticos e Geológicos",
+          "classe": "Solo Rústico",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
           "polygons": 6,
-          "reportedAreaHa": 77.754,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "recursos"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano  – Espaços Centrais",
+          "categoria": "Espaço Central",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 14,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "central"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Habitacional",
-          "designacao": "Solo Urbano – Espaços habitacionais 2",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 158,
-          "reportedAreaHa": 2311.31,
-          "newRuleMatches": [
-            "habitacional-2"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Urbano de Baixa Densidade",
-          "designacao": "Solo Urbano – Espaços urbanos de baixa densidade",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 76,
-          "reportedAreaHa": 616.182,
-          "newRuleMatches": [
-            "baixa-densidade"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço Verde",
-          "designacao": "Solo Urbano – Espaços verdes urbanos",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 77,
-          "reportedAreaHa": 391.859,
-          "newRuleMatches": [
-            "verde"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Atividades Económicas",
           "designacao": "Solo Urbano – Espaços de atividades económicas",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço de Atividades Económicas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 6,
-          "reportedAreaHa": 466.904,
+          "polygons": 125,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "economico"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial - Turístico",
-          "designacao": "Solo Urbano – Espaços de uso especial – Turismo",
-          "dataPubOrigem": "2020-02-24T00:00:00",
-          "situacaoPdm": "vigente",
-          "polygons": 14,
-          "reportedAreaHa": 24.457,
-          "newRuleMatches": [
-            "turismo-urbano"
-          ],
-          "coverage": "one_reference"
-        },
-        {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
           "designacao": "Solo Urbano – Espaços de uso especial – Equipamentos",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
-          "polygons": 48,
-          "reportedAreaHa": 118.793,
+          "polygons": 236,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "equip-urbano"
           ],
           "coverage": "one_reference"
         },
         {
-          "classe": "Solo Urbano",
-          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
           "designacao": "Solo Urbano – Espaços de uso especial – Infraestruturas estruturantes",
-          "dataPubOrigem": "2020-02-24T00:00:00",
+          "categoria": "Espaço de Uso Especial Equipamentos e Infraestruturas",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
           "situacaoPdm": "vigente",
           "polygons": 14,
-          "reportedAreaHa": 22.777,
+          "reportedAreaHa": null,
           "newRuleMatches": [
             "infraestrutura"
           ],
           "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano – Espaços de uso especial – Turismo",
+          "categoria": "Espaço de Uso Especial - Turístico",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 14,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "turismo-urbano"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano – Espaços habitacionais 1",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 1,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-1"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano – Espaços habitacionais 2",
+          "categoria": "Espaço Habitacional",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 249,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "habitacional-2"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano – Espaços urbanos de baixa densidade",
+          "categoria": "Espaço Urbano de Baixa Densidade",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 264,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "baixa-densidade"
+          ],
+          "coverage": "one_reference"
+        },
+        {
+          "designacao": "Solo Urbano – Espaços verdes urbanos",
+          "categoria": "Espaço Verde",
+          "classe": "Solo Urbano",
+          "dataPubOrigem": "2020-02-24",
+          "situacaoPdm": "vigente",
+          "polygons": 78,
+          "reportedAreaHa": null,
+          "newRuleMatches": [
+            "verde"
+          ],
+          "coverage": "one_reference"
         }
-      ]
+      ],
+      "previousPartialSnapshot": {
+        "features": 1000,
+        "designations": 19,
+        "pages": 10,
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "source": "https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg",
+      "sourceSnapshot": "2026-11"
     },
     {
       "municipio": "vila franca de xira",
@@ -5584,5 +5803,9 @@
     }
   ],
   "ruleFile": "data/aml-pdm-parameter-rules.json",
-  "recalculated": "2026-12-15"
+  "recalculated": "2026-12-15",
+  "gpkgRecovery": {
+    "path": "data/aml-crus-gpkg-2026-11-audit.json",
+    "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49592808924"
+  }
 }
