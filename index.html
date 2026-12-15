@@ -2152,7 +2152,7 @@ function lpRegulatoryBox(p,area){const v=lpLegalVersion(p),rule=lpRuleMatch(p),b
    const number=v=>{const s=String(v).trim();return /^\d+(?:[.,]\d+)?$/.test(s)?Number(s.replace(",",".")):null;},ratio=v=>{const s=String(v).trim();if(/^\d+(?:[.,]\d+)?\s*%$/.test(s)){const p=number(s.replace("%","").trim())/100;return p<=1?p:null;}const n=number(s);return n!==null&&n<=1?n:null;};
    if(!rows.length){mode("Regra específica não extraída");need("Obter artigo e quadro aplicáveis à designação exata.");return out;}
    const categories=[
-     [/envolvente|morfotip|morfolog|valor modal|moda da frente|frente edificada|edificios confinantes|empenas confinantes|edificio demolido/,"Dependente da envolvente","Levantar alturas, pisos, alinhamentos e tipologia da frente edificada de referência."],
+     [/envolvente|morfotip|morfolog|valor modal|moda da frente|frente edificada|edificios confinantes|empenas confinantes|cercea dos confinantes|edificio demolido/,"Dependente da envolvente","Levantar alturas, pisos, alinhamentos e tipologia da frente edificada de referência."],
      [/faixa marginal|faixa (ate|≤)|faixa junto/,"Dependente da faixa marginal","Medir a área elegível junto da via e confirmar os requisitos de infraestrutura."],
      [/nucleo (i|urbano)|perimetros i|\buth\b|\bunop\b|por densidade|polaridade|marcacao a/,"Dependente da subzona","Confirmar núcleo, subzona ou perímetro e escolher exclusivamente o regime correspondente."],
      [/saldo uopg|titulo eficaz|titulos validos|titulo valid|alvara eficaz|licenca individual|operacao aprovada/,"Dependente de título","Obter título eficaz, alterações, saldo e parâmetros específicos."],
