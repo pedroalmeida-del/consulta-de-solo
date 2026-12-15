@@ -35,6 +35,22 @@ assert(env.inventoryExact(inventory,'seixal','30A82','8/88').every(x=>x.municipi
 assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
+const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;',env);
+env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
+const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
+assert.match(env.reportDecision(base).status,/Potencial a verificar/);
+assert.match(env.reportDecision({...base,zones:[],complete:false}).status,/não determinada/);
+assert.match(env.reportDecision({...base,zones:[{p:{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'}}]}).status,/restritivo/);
+assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'Unidade de execução'}}]}).status,/condicionado/);
+assert.match(env.reportDecision({...base,missing:['REN']}).status,/condicionado/);
+assert(env.reportDecision({...base,point:true}).reasons.some(x=>x.includes('Consulta pontual')));
+assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).construction,600);
+assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).footprint,400);
+assert.equal(env.reportArithmetic(1000,.6,40,'',true),false);
+assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',false),false);
+assert.equal(env.reportArithmetic(1000,.6,101,'art. 1',true),false);
+assert.equal(env.reportArithmetic(null,null,null,'',false),null);
 const out=[];
 for(const mu of c.municipalities){
  let matched=0,unmatched=[],context=0;
