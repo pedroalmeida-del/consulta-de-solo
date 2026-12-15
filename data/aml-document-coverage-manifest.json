@@ -729,7 +729,7 @@
   "nationalSources": [
     {
       "url": "https://snit-sgt.dgterritorio.gov.pt/igt",
-      "note": "Consulta em vigor; seleção múltipla confirmada, extração integral não concluída."
+      "note": "Pesquisa Em Vigor concluída: 183 PDM/PU/PP. Extração individual incompleta; contagem coincide com os 183 candidatos SNIG, sem comprovar equivalência."
     },
     {
       "url": "https://www.dgterritorio.gov.pt/atividades/ordenamento/sgt/srup",
@@ -764,7 +764,7 @@
   "blockers": [
     "Limite diário de Fetch TinyFish atingido em 15/12/2026; reposição 00:00 UTC.",
     "Alguns serviços municipais exigem autenticação ou devolvem erro de acesso; não foi tentado contornar.",
-    "A consulta SNIT em browser terminou antes de executar a pesquisa; lista oficial de IGT em vigor ainda não obtida integralmente.",
+    "SNIT: pesquisa Em Vigor executada, 183 resultados; sem exportação visível e lista nominal incompleta.",
     "PCGT: HTTP 503 durante recolha em lote; zero novos dossiers PCGT extraídos nesta execução.",
     "Lisboa e Mafra: zero páginas HTML obtidas na recolha em lote; Oeiras: uma página HTML, sem novos candidatos.",
     "Mafra: pesquisa manual recuperou dossiers de PP e UE; falta descarregar e verificar as peças individuais.",
@@ -1016,5 +1016,11 @@
     "observedFeatures": 10213,
     "observedDesignationVersionCombinations": 439,
     "note": "CRUS harmonizada não substitui planta regulamentar; cinco municípios retornaram 429 após 1000 polígonos, sem presumir exaustividade."
+  },
+  "snitReconciliation": {
+    "path": "data/aml-snit-reconciliation.json",
+    "searchCount": 183,
+    "catalogCount": 183,
+    "individualReconciliationComplete": false
   }
 }
