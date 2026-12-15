@@ -330,7 +330,7 @@
       <form class="aml-inline" id="aml-search"><input type="text" id="aml-coord" placeholder="Latitude, longitude" aria-label="Coordenadas"><button>Localizar</button></form>
       <form class="aml-inline" id="aml-address-search"><input type="text" id="aml-address" placeholder="Morada ou localidade" aria-label="Morada" maxlength="160" required><button>Pesquisar</button></form><div id="aml-address-results" aria-live="polite"></div>
       <details id="aml-layers"><summary>Camadas de informação</summary><div id="aml-layer-list"></div><p class="aml-note">Ative apenas as camadas necessárias. A ausência de informação não prova a ausência de condicionantes. Fontes indicadas por camada.</p></details>
-      <div class="aml-inline aml-draw"><button type="button" id="aml-draw">Desenhar terreno</button><button type="button" id="aml-finish" hidden>Concluir</button><button type="button" id="aml-parcel">Selecionar cadastro</button><button type="button" id="aml-clear" hidden>Limpar</button></div><div class="aml-note" id="aml-message" aria-live="polite"></div><div class="aml-inline"><button type="button" id="aml-export">Ficha urbanística (PDF)</button><button type="button" id="aml-share">Copiar localização</button></div>
+      <div class="aml-inline aml-draw"><button type="button" id="aml-draw">Desenhar terreno</button><button type="button" id="aml-finish" hidden>Concluir</button><button type="button" id="aml-parcel">Selecionar cadastro</button><button type="button" id="aml-clear" hidden>Limpar</button></div><div class="aml-note" id="aml-message" aria-live="polite"></div><div class="aml-inline"><button type="button" id="aml-export">Ficha urbanística (PDF)</button><button type="button" id="aml-share">Copiar localização</button><button type="button" id="aml-geojson">GeoJSON</button></div>
     </section>
     <div id="out"></div>
     <section id="aml-results" aria-live="polite"></section><section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
@@ -823,7 +823,7 @@
   var amlSnit="https://snit-sgt.dgterritorio.gov.pt/igt";
   function amlNorm(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
   function amlLink(parent,label,url){try{let u=new URL(url);if(!["https:","http:"].includes(u.protocol)||u.username||u.password)return;let a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";parent.append(a);}catch(e){}}
-  function amlDocumentBox(p){let node=document.createElement("div");node.className="aml-docs";let h=document.createElement("h3");h.textContent="Regulamentação e documentos oficiais";node.append(h);let key=amlNorm(p.municipio);(amlDocs[key]||[]).forEach(([label,url])=>amlLink(node,label,url));amlLink(node,"SNIT — pesquisar instrumentos eficazes do concelho",amlSnit);let n=document.createElement("small");n.textContent="Confirmar redação atual, alterações e suspensões. A lista municipal não é um documento específico da zona.";node.append(n);
+  function amlDocumentBox(p){let node=document.createElement("div");node.className="aml-docs";let h=document.createElement("h3");h.textContent="Regulamentação e documentos oficiais";node.append(h);let key=amlNorm(p.municipio);(amlDocs[key]||[]).forEach(([label,url])=>amlLink(node,label,url));amlLink(node,"SNIT — pesquisar instrumentos eficazes do concelho",amlSnit);amlLink(node,"MapasPT — análise oficial de sobreposições e IntelIGT","https://mapaspt.dgterritorio.gov.pt/");amlLink(node,"IntelIGT — consulta regulamentar (DGT)","https://point.dgterritorio.gov.pt/sistemas/intelligt");let n=document.createElement("small");n.textContent="Confirmar redação atual, alterações e suspensões. A lista municipal não é um documento específico da zona.";node.append(n);
    if(key==="palmela"&&String(p.data_pub_origem||"").slice(0,10)<"2026-08-10"){let w=document.createElement("p");w.className="aml-coverage";w.textContent="Atenção: revisão do PDM publicada em 10/08/2026; a data da CRUS é anterior. Confirmar a nova carta e o novo regulamento antes de usar a classificação.";node.append(w);}
    return node;}
   function amlFeatureDocs(parent,pr,d){let seen=new Set(),box=document.createElement("div");box.className="aml-docs";let key=amlNorm(d?.group||pr.municipio);
@@ -1069,9 +1069,9 @@
     let note=document.createElement("p");note.className="aml-note";note.textContent="Interseções geométricas sobre dados oficiais. A mesma área pode integrar várias condicionantes. Não somar percentagens de camadas diferentes; confirmar vigência e regulamentos.";areaOut.append(note);
     let crusRow=areaLine("PDM / CRUS","A consultar classificação e qualificação…");
     const required=["renv","ranv","apv","zpe","zec","firev","agua","albuf","arvores","aero","militar"];
-    const chosen=Object.values(state).filter(x=>required.includes(x.d.id)||(x.active&&!x.d.base&&!["cad","caop"].includes(x.d.id)));
+    let crusData=null;try{crusData=await ogcFeatures({d:{url:sourceDGT+"crus/items"}},bb,signal);}catch(e){}if(seq!==areaSeq)return;const munis=new Set((crusData?.features||[]).filter(f=>f.geometry&&t.booleanIntersects(parcel,f)).map(f=>amlNorm(f.properties?.municipio)).filter(Boolean));const chosen=Object.values(state).filter(x=>required.includes(x.d.id)||(x.active&&!x.d.base&&!["cad","caop"].includes(x.d.id))||(munis.has(amlNorm(x.d.group))&&!x.d.base&&["arc","arcDiscover","ogc"].includes(x.d.type)));
     let work=[async()=>{try{
-       let data=await ogcFeatures({d:{url:sourceDGT+"crus/items"}},bb,signal);
+       let data=crusData||await ogcFeatures({d:{url:sourceDGT+"crus/items"}},bb,signal);
        const groups=new Map();for(const f of polyFeatures(data.features)){const p=f.properties||{};let k=[p.classe_2021||"Classe não indicada",p.categoria_2021||"Categoria não indicada",p.designacao_no_plano||""].filter(Boolean).join(" · ");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}
        if(seq!==areaSeq)return;const box=hitRow("PDM / CRUS",data.limited?"Resultado parcial — limite de paginação":"Classificação, qualificação e designação no plano");
        for(const [k,fs] of groups){const g=clipUnion(t,parcel,fs);if(g&&t.area(g)>0.01){let hit=hitRow(k,metric(t,g,total));let pr=fs[0].properties||{};hit.append(amlDocumentBox(pr));box.append(hit);}}
@@ -1084,7 +1084,7 @@
       const g=clipUnion(t,parcel,data.features);row.replaceWith(hitRow(s.d.label,metric(t,g,total)+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos; cobertura legal não confirmada."),data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f)),s.d));
     }catch(e){if(seq===areaSeq)row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}});}
     let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
-    if(seq===areaSeq){const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais e as camadas municipais ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
+    if(seq===areaSeq){const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
    }catch(e){if(seq===areaSeq)areaLine("Cálculo indisponível",e.message||"Erro de geometria ou ligação.");}
  }
  function drawParcel(){const coords=pts.map(p=>[p.lng,p.lat]);coords.push(coords[0]);return {type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[coords]}};}
@@ -1112,6 +1112,7 @@
    }catch(e){msg.textContent="Pesquisa por morada indisponível. Utilize coordenadas.";}finally{searchInProgress=false;}
  };
  document.getElementById("aml-share").onclick=async()=>{if(!selected){msg.textContent="Selecione um ponto no mapa.";return;}const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("lat",selected.lat.toFixed(7));u.searchParams.set("lon",selected.lng.toFixed(7));try{await navigator.clipboard.writeText(u.href);msg.textContent="Ligação do ponto copiada.";}catch(e){msg.textContent=u.href;}};
+ document.getElementById("aml-geojson").onclick=()=>{if(!selectedParcel&&!selected){msg.textContent="Selecione um ponto ou terreno.";return;}const f=selectedParcel||{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[selected.lng,selected.lat]}};const blob=new Blob([JSON.stringify({type:"FeatureCollection",features:[f]},null,2)],{type:"application/geo+json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="laplace-localizacao.geojson";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  document.getElementById("aml-export").onclick=()=>{
    const hasArea=!!selectedParcel&&areaOut.children.length>0,hasPoint=!!selected&&!!document.querySelector("#out .muni");
    if(!hasArea&&!hasPoint){msg.textContent="Consulte um ponto ou analise um terreno primeiro.";return;}
