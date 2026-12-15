@@ -66,6 +66,21 @@ def index_document(html, document_id=None):
             selected=all_sections[candidates[-1]:]
             if len({a for _,a in selected})>=15:
                 sections=selected; scope="republication"
+    if expected and scope!="republication":
+        raise ValueError("verified republication start not found")
+    if not expected:
+        # Only use a standalone, explicit republication heading followed by
+        # the initial articles of a substantial regulation.
+        markers=[i for i,t in enumerate(lines) if len(t)<160 and re.fullmatch(r'Republicação\s+d[eo]\s+(?:Regulamento|Plano Diretor Municipal|PDM)(?:\s+.+)?',t,re.I)]
+        candidates=[]
+        for i in markers:
+            after=[(j,k) for j,(k,a) in enumerate(all_sections) if i<k<=i+20 and a=="1"]
+            for j,k in after:
+                if j+1<len(all_sections) and all_sections[j+1][1]=="2":
+                    selected=all_sections[j:]
+                    if len({a for _,a in selected})>=15:candidates.append(j)
+        if len(set(candidates))==1:
+            sections=all_sections[candidates[0]:]; scope="republication"
     grouped=collections.defaultdict(list)
     for k,(start,a) in enumerate(sections):
         end=sections[k+1][0] if k+1<len(sections) else len(lines)
@@ -165,7 +180,7 @@ def main():
             audit.append(r)
             print(r["status"],i,r["verified_fragments"],r.get("error",""),flush=True)
     (OUT/"legal-article-index.js").write_text("/* Generated only from unique passages in official DR documents. */\nconst LP_LEGAL_ARTICLE_INDEX = "+json.dumps(idx,ensure_ascii=False,sort_keys=True,separators=(",",":"))+";\n")
-    (OUT/"legal-link-audit.json").write_text(json.dumps({"sources":len(urls),"parsed":sum(r["status"]=="parsed" for r in audit),"verified_fragments":sum(r["verified_fragments"] for r in audit),"documents":audit},ensure_ascii=False,indent=2)+"\n")
+    (OUT/"legal-link-audit.json").write_text(json.dumps({"sources":len(urls),"parsed":sum(r["status"]=="parsed" for r in audit),"verified_fragments":sum(r["verified_fragments"] for r in audit),"local_fragments":sum(len(v) for v in locals_by_doc.values()),"documents":audit},ensure_ascii=False,indent=2)+"\n")
     (OUT/"legal-local-index.js").write_text("const LP_LEGAL_LOCAL_INDEX = "+json.dumps(locals_by_doc,sort_keys=True,separators=(",",":"))+";\n")
     if not idx: raise SystemExit("No documents indexed; do not publish an empty verification.")
 if __name__=="__main__": main()
