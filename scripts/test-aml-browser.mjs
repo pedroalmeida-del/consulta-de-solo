@@ -284,6 +284,9 @@ async function verifyIdentity(page, fixture) {
   }else if(fixture.municipio==='palmela')assert.match(parking,/total por fogo 2 lugares.*0,5 lugares publicos por fogo/);
   else if(fixture.municipio==='barreiro')assert.match(parking,/consolidada.*reconversao.*expansao/);
   else if(fixture.municipio==='moita')assert.match(parking,/1 lugar por fogo.*nucleos antigos/);
+  else if(fixture.municipio==='seixal')assert.match(parking,/ate 120 m² por fogo 1,5 lugares.*2,5 lugares.*30% do total/);
+  else if(fixture.municipio==='oeiras')assert.match(parking,/1,2 lugares por 80 m².*suplemento publico.*40% dos lugares/);
+  else if(fixture.municipio==='cascais')assert.match(parking,/t2 2 t3 e t4 3 t5 ou superior confirmar.*sobrepoem-se.*loteamento/);
   else if(fixture.municipio==='sesimbra')assert.doesNotMatch(parking,/1,5 lugares/);
   if(fixture.municipio!=='setubal')assert.doesNotMatch(parking,/t4 a t6|30 m² por lugar de ligeiro/);
   assert.equal(findings.includes(warning),gap);

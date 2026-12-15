@@ -2914,6 +2914,49 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      cite("Barreiro · PDM, art. "+article+".º",url,article);
      return;
    }
+   if(m==="oeiras"&&(housing||commerce||industry||inputs.use==="Turismo")){
+     note("Oeiras · regra geral por área bruta de construção (ABC) do uso. Nos núcleos históricos previstos no PSPCACO e nas áreas consolidadas a regenerar, verificar o regulamento municipal. Na influência de interfaces assinalados na planta, exige-se estudo de tráfego.");
+     if(housing){
+       lpReportTable(section,[["Coletiva","1,2 lugares por 80 m² de ABC habitacional"],["Moradia unifamiliar","1 lugar por 100 m² de ABC e suplemento público de 0,5 lugares por fogo"]]);
+     }else if(commerce){
+       lpReportTable(section,[["Comércio","1 lugar por 35 m² de ABC comercial"],["Serviços","1,2 lugares por 50 m² de ABC de serviços"]]);
+       note("Num edifício misto, o estacionamento de comércio com ABC inferior a 100 m² é público e à superfície. Acima de 500 m² de ABC comercial, exige-se estudo de tráfego.");
+     }else if(industry)note("Indústria ou armazéns · 2 lugares para ligeiros e 1 para pesados por 500 m² de ABC.");
+     else note("Empreendimentos turísticos ou equiparados seguem critérios da legislação setorial.");
+     if(housing||commerce)note("Na habitação coletiva, comércio e serviços, prever preferencialmente 40% dos lugares apurados na via ou parque público. Esta parcela integra o total.");
+     note(general);
+     cite("Oeiras · PDM, art. 68.º","https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163","68");
+     return;
+   }
+   if(m==="seixal"){
+     note("Seixal · mínimos totais para ligeiros. A percentagem de uso público faz parte do total. Os restantes lugares podem ser privados ou públicos.");
+     if(housing)lpReportTable(section,[["Residencial ou equiparado · até 120 m² por fogo","1,5 lugares por fogo"],["Acima de 120 m² por fogo","2,5 lugares por fogo"],["Uso público","30% do total"]]);
+     else if(commerce){
+       lpReportTable(section,[["Comércio · área de construção","1 por 30 m² até 1 000 m², 1 por 25 m² entre 1 000 e 2 500 m² e 1 por 15 m² a partir de 2 500 m². Confirmar limites dos escalões."],["Serviços · por 100 m² de construção","2 lugares até 500 m² e 3,5 acima de 500 m²"],["Uso público","80% do total"]]);
+       note("Verificar zonas de serviço e estudo de tráfego, obrigatório em unidades comerciais com mais de 2 500 m².");
+     }else if(industry)note("Indústria ou equiparado · 2 lugares por 100 m² de construção industrial, com 20% de uso público. Confirmar enquadramento da logística e zonas de serviço.");
+     else if(inputs.use==="Turismo")note("O quadro indica 1 lugar por 8 unidades de alojamento local. Confirmar o regime próprio de outros empreendimentos.");
+     else note("Verificar a linha do uso no quadro oficial e as condições especiais de atividades automóveis.");
+     note("Para ligeiros, prever 20 m² por lugar à superfície ou 30 m² em estrutura. Confirmar dimensões, acessos, regime de inundação e estudos de tráfego. "+general);
+     cite("Seixal · PDM, arts. 70.º e 71.º · quadro original","https://files.diariodarepublica.pt/2s/2015/03/044000000/0541605449.pdf#page=13");
+     cite("Condições e exceções · art. 71.º","https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805","71");
+     return;
+   }
+   if(m==="cascais"){
+     note("Cascais · quadro 1 do art. 122.º, n.º 9. Verificar plano local, título e eventual regulamento municipal superveniente nos termos do art. 124.º-A.");
+     if(housing){
+       lpReportTable(section,[["Interior do lote ou parcela","Lugares por fogo"],["Até T1","1"],["T2","2"],["T3 e T4","3"],["T5 ou superior","Confirmar com o município. As linhas de 3 lugares a partir de T3 e 4 a partir de T5 sobrepõem-se."]]);
+       note("Em loteamento, prever ainda 1 lugar público por fogo. Acima de 30 fogos, exige-se também estudo de mobilidade.");
+     }else if(commerce){
+       note("Serviços e saúde sem internamento · 1 lugar por 50 m² de superfície de pavimento. Em edifícios coletivos para serviços, acrescem lugares públicos equivalentes a 30% dos privativos.");
+       note("Retalho e restauração · confirmar escalões no quadro original. Há intervalos sobrepostos e o valor exato de 1 000 m² não está abrangido de forma inequívoca. Distinguir área bruta de construção e superfície de pavimento.");
+     }else if(inputs.use==="Turismo"){
+       note("Apartamentos e aldeamentos turísticos · 1 lugar por unidade de alojamento até T3, 2 acima. Nos hotéis, verificar o conjunto das componentes de alojamento, restauração, conferências, acesso e estudos.");
+     }else note("Verificar as componentes do uso específico no quadro 1 e as regras de carga e descarga.");
+     note("Verificar lugares acessíveis, bicicletas e motociclos, mobilidade e eventual dispensa ou compensação. "+general);
+     cite("Cascais · PDM, art. 122.º","https://diariodarepublica.pt/dr/detalhe/aviso/20120-2023-223078678","122");
+     return;
+   }
    if(m==="moita"&&(housing||commerce||industry)){
      note(housing?"Moita · 1 lugar por fogo e/ou unidade de ocupação em habitação, incluindo comércio ou serviços no primeiro piso, fora dos núcleos antigos e do âmbito de loteamento ou impacte semelhante.":"Moita · para edifícios exclusivamente de comércio, serviços, armazenagem ou indústria, verificar os mínimos da Portaria 75/2024 na redação aplicável, sem acréscimos públicos do artigo 55.º, n.º 4.");
      note("Núcleos antigos exigem análise individual. Confirmar alternativas, dispensa e compensação com o município. "+general);
