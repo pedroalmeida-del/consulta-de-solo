@@ -302,6 +302,61 @@
 #aml-address-results button{display:block;width:100%;text-align:left;margin:4px 0;white-space:normal}.aml-inline.aml-draw{flex-wrap:wrap}
 @media print{#aml-print{display:block!important;font:10pt Figtree,Arial,sans-serif;color:#222}#aml-print h1{font-size:20pt;margin:0 0 8px}#aml-print h2{font-size:14pt;margin:14px 0 6px}#aml-print .aml-hit{break-inside:avoid}#aml-print .pad{padding:0}#aml-print a{color:#444;text-decoration:underline}#aml-print .aml-docs{break-inside:avoid}#aml-print .row{padding:4px 0}#aml-print details{display:block}#aml-print .aml-note{font-size:9pt}#aml-print .src{display:block!important;padding:8px 0}#aml-print .aml-docs a{font-size:9pt}}
 #aml-plan-results .aml-hit button{margin:5px 5px 0 0}.aml-tools input[type=number]{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px}#aml-v-result{font-size:12px}#aml-v-result .aml-note{color:#555}
+
+/* Laplace — curated urbanistic information */
+.panel{background:#f8f7f5;flex:0 0 432px;width:432px}
+@media(min-width:861px) and (max-width:1200px){.panel{flex-basis:390px;width:390px}}
+@media(max-width:860px){.panel{flex:1 1 auto;width:100%}}
+.lp-toolbar{padding:10px 16px;background:#fff;border-bottom:1px solid #e8e4df}
+.lp-toolbar .aml-inline{margin:0 0 6px}
+.lp-toolbar>details>summary{cursor:pointer;font-size:12px;font-weight:700;color:#605750;padding:5px 0}
+.lp-toolbar .aml-tools{padding:7px 0 0;border:0;background:#fff}
+#out .pad{padding:15px 18px 13px;background:#fff;border-bottom:1px solid #e8e4df}
+#out .muni{font-size:11px;letter-spacing:.13em;margin-bottom:4px}
+#out .klass{font-size:26px;line-height:1.15}
+#out .kat{font-size:15px;margin-top:3px}
+#out .desig{margin:10px 0 0;padding:10px 12px;border-radius:7px;font-size:13px}
+#out .desig .lbl{font-size:9px;margin-bottom:4px}
+.lp-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 7px}
+.lp-pill{border:1px solid #e4e0db;border-radius:5px;padding:4px 7px;font-size:11px;font-weight:650;color:#5a514b;background:#faf9f7}
+.lp-pill.good{background:#eef4ee;color:#386047;border-color:#dbe8dd}
+.lp-docbuttons{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 2px}
+.lp-docbuttons a{display:inline-flex!important;align-items:center;border:1px solid #dfc3b6;border-radius:6px;padding:6px 9px;color:#934d34!important;background:#fff;font-size:11.5px!important;font-weight:650;text-decoration:none!important;line-height:1.35;max-width:100%;margin:0!important;overflow-wrap:anywhere}
+.lp-docbuttons a:hover{background:#f5ebe5;border-color:#c67a5e}
+.lp-sec{padding:13px 16px 0}
+.lp-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.lp-sec-head h3{margin:0;font-size:14px;font-weight:750;color:#292929}
+.lp-sec-head span{font-size:10px;color:#7a726d}
+#aml-results{padding:0 0 12px}
+#aml-results:empty{display:none}
+.lp-card{border:1px solid #e6dfd9;border-radius:9px;background:#fff;padding:12px;margin:0 0 8px;overflow:hidden}
+.lp-card-title{font-size:14px;font-weight:750;line-height:1.25;color:#292929;display:block}
+.lp-card-sub{font-size:11px;color:#716862;margin:4px 0}
+.lp-card-name{font-size:13px;font-weight:700;color:#39332f;margin:6px 0}
+.lp-feature+.lp-feature{border-top:1px solid #e9e5e0;margin-top:12px;padding-top:12px}
+.lp-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.lp-metric{background:#f7f5f2;padding:8px;border-radius:6px;min-width:0}
+.lp-metric span{display:block;color:#736c66;font-size:10.5px;line-height:1.2;margin-bottom:4px}
+.lp-metric b{font-size:13px;line-height:1.25;color:#292929;display:block;overflow-wrap:anywhere}
+.lp-doclabel{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:#846a5e;margin-top:10px}
+.lp-technical,.lp-audit,.lp-more{font-size:11px;color:#716862;margin-top:8px}
+.lp-technical>summary,.lp-audit>summary,.lp-more>summary{cursor:pointer;font-weight:650;padding:5px 0;line-height:1.4}
+.lp-technical dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 9px;margin:5px 0}
+.lp-technical dt,.lp-technical dd{font-size:10px;overflow-wrap:anywhere;margin:0}
+.lp-technical dd{color:#39332f}
+.lp-audit{background:#fff;border:1px solid #e5dfd9;border-radius:7px;padding:6px 10px;margin:8px 0}
+.lp-audit ul{padding-left:15px;margin:5px 0}
+.lp-audit li{margin:4px 0;line-height:1.4}
+.lp-note{font-size:11px;line-height:1.45;color:#6b625b;margin:7px 0}
+.lp-warn{color:#96552e}
+.lp-more .aml-docs{padding:0;border:0;margin:4px 0}
+.lp-more a{display:block;font-size:11px;margin:5px 0;color:#934d34}
+#aml-area-results:not(:empty){background:#fff;border-top:1px solid var(--line);padding-top:14px!important}
+#aml-area-results .lp-card{margin-top:7px}
+#out .flag{font-size:11px;padding:8px 10px;margin:8px 0}
+#out .caveat{font-size:10.5px;margin:8px 0}
+@media print{#aml-print .lp-card{break-inside:avoid}#aml-print .lp-technical{display:none}#aml-print .lp-docbuttons a{border:0;padding:0 4px}#aml-print .lp-sec{padding:0}}
+
 </style>
 </head>
 <body>
@@ -326,14 +381,16 @@
 
   <aside class="panel">
 
-    <section class="aml-tools">
+    <div class="lp-toolbar">
       <div class="aml-inline"><select id="aml-city" aria-label="Concelho da AML"><option value="">Área Metropolitana de Lisboa</option></select></div>
-      <form class="aml-inline" id="aml-search"><input type="text" id="aml-coord" placeholder="Latitude, longitude" aria-label="Coordenadas"><button>Localizar</button></form>
       <form class="aml-inline" id="aml-address-search"><input type="text" id="aml-address" placeholder="Morada ou localidade" aria-label="Morada" maxlength="160" required><button>Pesquisar</button></form><div id="aml-address-results" aria-live="polite"></div>
+      <details id="lp-tools"><summary>Camadas e ferramentas</summary><section class="aml-tools">
+      <form class="aml-inline" id="aml-search"><input type="text" id="aml-coord" placeholder="Latitude, longitude" aria-label="Coordenadas"><button>Localizar</button></form>
       <details id="aml-plan-search"><summary>Descobrir PU, PP e outros planos (SNIG)</summary><div class="aml-inline"><button type="button" id="aml-find-plans">Procurar na área do mapa</button><button type="button" id="aml-remove-plan">Retirar plano</button></div><div id="aml-plan-status" class="aml-note">Pesquisa de metadados oficiais; o resultado não demonstra incidência legal.</div><div id="aml-plan-results"></div></details>
       <details id="aml-layers"><summary>Camadas de informação</summary><div id="aml-layer-list"></div><p class="aml-note">Ative apenas as camadas necessárias. A ausência de informação não prova a ausência de condicionantes. Fontes indicadas por camada.</p></details>
       <div class="aml-inline aml-draw"><button type="button" id="aml-draw">Desenhar terreno</button><button type="button" id="aml-finish" hidden>Concluir</button><button type="button" id="aml-parcel">Selecionar cadastro</button><button type="button" id="aml-clear" hidden>Limpar</button></div><div class="aml-note" id="aml-message" aria-live="polite"></div><div class="aml-inline"><button type="button" id="aml-export">Ficha urbanística (PDF)</button><button type="button" id="aml-share">Copiar localização</button><button type="button" id="aml-geojson">GeoJSON</button></div>
-    </section>
+    </section></details>
+    </div>
     <div id="out"></div>
     <section id="aml-results" aria-live="polite"></section><section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
     <details class="aml-tools" id="aml-viability"><summary>Simulação de capacidade construtiva</summary><p class="aml-note">Introduzir valores confirmados no regulamento. O cálculo é um cenário, não um direito de construção.</p><div class="aml-inline"><input id="aml-v-area" type="number" min="0" step="any" placeholder="Área de referência m²" aria-label="Área de referência m²"><button type="button" id="aml-v-use">Área desenhada</button></div><div class="aml-inline"><input id="aml-v-ius" type="number" min="0" step="any" placeholder="Índice de utilização" aria-label="Índice de utilização"><input id="aml-v-iimp" type="number" min="0" max="100" step="any" placeholder="Implantação %" aria-label="Implantação %"></div><div class="aml-inline"><input id="aml-v-pisos" type="number" min="1" step="1" placeholder="Pisos" aria-label="Pisos"><input id="aml-v-ced" type="number" min="0" max="100" step="any" placeholder="Cedências %" aria-label="Cedências %"></div><input id="aml-v-ref" type="text" placeholder="Diploma, artigo e base de cálculo" aria-label="Referência legal"><div class="aml-inline"><button type="button" id="aml-v-calc">Calcular cenário</button></div><div id="aml-v-result" aria-live="polite"></div></details>
@@ -759,6 +816,7 @@
 
   var amlQuerySeq=0;
   function query(lat, lon){
+    const panel=document.querySelector(".panel");if(panel&&window.innerWidth>860)panel.scrollTop=0;
     var seq=++amlQuerySeq;
     var h = $("hint"); if(h) h.style.opacity = "0";   // never let it sit over a result
     if(lat < BOUNDS[0] || lat > BOUNDS[2] || lon < BOUNDS[1] || lon > BOUNDS[3]){
@@ -832,19 +890,54 @@
   function amlDocumentBox(p){let node=document.createElement("div");node.className="aml-docs";let h=document.createElement("h3");h.textContent="Regulamentação e documentos oficiais";node.append(h);let key=amlNorm(p.municipio);(amlDocs[key]||[]).forEach(([label,url])=>amlLink(node,label,url));amlLink(node,"SNIT — pesquisar instrumentos eficazes do concelho",amlSnit);amlLink(node,"MapasPT — análise oficial de sobreposições e IntelIGT","https://mapaspt.dgterritorio.gov.pt/");amlLink(node,"IntelIGT — consulta regulamentar (DGT)","https://point.dgterritorio.gov.pt/sistemas/intelligt");let n=document.createElement("small");n.textContent="Confirmar redação atual, alterações e suspensões. A lista municipal não é um documento específico da zona.";node.append(n);
    if(key==="palmela"&&String(p.data_pub_origem||"").slice(0,10)<"2026-08-10"){let w=document.createElement("p");w.className="aml-coverage";w.textContent="Atenção: revisão do PDM publicada em 10/08/2026; a data da CRUS é anterior. Confirmar a nova carta e o novo regulamento antes de usar a classificação.";node.append(w);}
    return node;}
-  function amlFeatureDocs(parent,pr,d){let seen=new Set(),box=document.createElement("div");box.className="aml-docs";let key=amlNorm(d?.group||pr.municipio);
-   function add(label,url){if(!seen.has(url)){seen.add(url);amlLink(box,label,url);}}
-   for(const [k,v] of Object.entries(pr)){if(typeof v!=="string")continue;let value=v.trim();if(/^https?:\/\/[^\s]+$/i.test(value)&&/url|link|regul|diploma|document|aviso|memoria|planta|publica|consulta/i.test(k)){add("Documento indicado pela fonte — "+k,value);}}
-   let all=amlNorm(Object.values(pr).filter(v=>typeof v==="string").join(" "));
-   if(key==="seixal"&&d&&["sue","suopg"].includes(d.id)){for(const [match,label,url] of amlSpecific){if(all.includes(match))add(label,url);}}
-   if(key==="cascais"&&d&&/execu|\bue\b/i.test(d.label)){for(const [match,label,url] of amlCascaisSpecific){if(new RegExp(match+"(?![a-z0-9])","i").test(all))add(label,url);}}
-   if(key==="mafra"&&/paco d[’' ]*ilhas/.test(all))add("UE Paço d’Ilhas — documentos municipais","https://www.cm-mafra.pt/p/unidadeexecucao");
-   let list=amlDocs[key]||[],topic=amlNorm(d?.label||"");let filtered=list.filter(([label])=>/unidade|^ue|\bue\b/.test(topic)?/\bUE\b/.test(label):/pormenor|\bpp\b/.test(topic)?/\bPP\b|Planos em vigor/.test(label):/urbanizacao|\bpu\b/.test(topic)?/\bPU\b|Planos em vigor/.test(label):/PDM/.test(label));
-   for(const [label,url] of filtered.length?filtered:list)add(label,url);
-   if(d?.documentUrl)add("Fonte oficial e dados",d.documentUrl);else if(d?.url&&/^https?:/.test(d.url))add("Ficha técnica da camada (fonte geográfica)",d.url.replace(/\/items$/,""));
-   if(list.length||d?.group==="Condicionantes vetoriais DGT")add("SNIT — pesquisa documental",amlSnit);
-   if(box.children.length)parent.append(box);}
 
+  function lpEl(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e;}
+  function lpDetail(label,cls){let d=lpEl("details",cls||"lp-technical");d.append(lpEl("summary","",label));return d;}
+  function lpKey(k){return amlNorm(k).replace(/[^a-z0-9]/g,"");}
+  function lpUrl(v){return typeof v==="string"&&/^https?:\/\/[^\s]+$/i.test(v.trim());}
+  function lpPick(pr,keys){for(let k of keys.split("|")){let pair=Object.entries(pr).find(([key,v])=>lpKey(key)===k&&v!==null&&v!==undefined&&v!==""&&!lpUrl(v)&&typeof v!=="object");if(pair)return pair[1];}return null;}
+  function lpValue(v,kind){if(kind==="date"){let d;if(typeof v==="number"||/^\d{11,14}$/.test(String(v)))d=new Date(Number(v));else if(/^\d{4}-\d{2}-\d{2}/.test(String(v)))d=new Date(v);else return String(v);return isNaN(d.getTime())?String(v):d.toLocaleDateString("pt-PT",{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"});}
+   if(kind==="number"){let n=Number(v);if(Number.isFinite(n))return n.toLocaleString("pt-PT",{maximumFractionDigits:2});}return String(v);}
+  function lpFields(pr){let spec=[
+   ["Processo","nprocesso|numprocesso|numeroprocesso|processo|referenciaprocesso|codprocesso"],
+   ["Alvará n.º","numalvara|numeroalvara|nalvara|alvara"],
+   ["Data do alvará","dataalvara|datalvara","date"],
+   ["Ano de entrada","anoentrada|anoprocesso|ano"],
+   ["Situação","sitproc|situacao|estado|status|situacaoplano|situacaopdm|estadoigt|estadoexecucao"],
+   ["Uso dominante","usodominante|uso|usoprincipal|utilizacao"],
+   ["N.º de lotes","numlotes|numerolotes|nlotes|totallotes","number"],
+   ["N.º de fogos","numtotalfogos|numfogos|numerofogos|nfogos|totalfogos","number"],
+   ["Área total dos lotes","areatotallotes|arealotes","number"],
+   ["Área de implantação da propriedade","areaimplprop","number"],
+   ["Área de intervenção","areaintervencao|aream2|areatotalm2","number"],
+   ["Aprovação","dataaprovacao|dtaprovacao|dataaprov|datapublicacao","date"],
+   ["Alteração","dataalteracao|dataactualizacao|dataatualizacao","date"],
+   ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo"],
+   ["Tipo / classe","tipologia|tipo|classe|categoria|classificacao|nivel|perigosidade|risco"],
+   ["Freguesia","freguesia"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao"]
+  ];return spec.flatMap(([label,keys,kind])=>{let v=lpPick(pr,keys);return v===null?[]:[[label,lpValue(v,kind)]];});}
+  function lpDocLabel(k,pr){let n=lpKey(k);if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
+  function lpFeature(pr,d){let el=lpEl("div","lp-feature");let name=lpPick(pr,"nome|designacao|designacaooficial|nomeplano|designacaoplano|designacaoue|descricao|name|titulo|ti|p");if(name)el.append(lpEl("div","lp-card-name",name));
+   let fields=lpFields(pr),grid=lpEl("div","lp-metrics");for(let [label,value] of fields){let cell=lpEl("div","lp-metric");cell.append(lpEl("span","",label),lpEl("b","",value));grid.append(cell);}if(grid.children.length)el.append(grid);
+   if(fields.some(([k])=>k.startsWith("Área")))el.append(lpEl("p","lp-note","Áreas conforme a fonte; confirmar unidades no documento original."));
+   amlFeatureDocs(el,pr,d);
+   let tech=lpDetail("Dados técnicos da fonte","lp-technical"),dl=lpEl("dl");for(const [k,v] of Object.entries(pr)){if(v===null||v===""||typeof v==="object")continue;dl.append(lpEl("dt","",k));let dd=lpEl("dd");if(lpUrl(v))amlLink(dd,"Abrir ligação",v);else dd.textContent=String(v);dl.append(dd);}tech.append(dl);if(dl.children.length)el.append(tech);return el;}
+
+
+  function amlFeatureDocs(parent,pr,d){let seen=new Set(),direct=lpEl("div","lp-docbuttons"),more=lpDetail("Outras referências oficiais","lp-more"),key=amlNorm(d?.group||pr.municipio);
+   function add(box,label,url){if(!seen.has(url)){seen.add(url);amlLink(box,label,url);}}
+   for(const [k,v] of Object.entries(pr)){if(!lpUrl(v))continue;let label=lpDocLabel(k,pr);if(label)add(direct,label,v.trim());}
+   let all=amlNorm(Object.values(pr).filter(v=>typeof v==="string"&&!lpUrl(v)).join(" "));
+   if(key==="seixal"&&d&&["sue","suopg"].includes(d.id)){for(const [match,label,url] of amlSpecific){if(all.includes(match))add(direct,label,url);}}
+   if(key==="cascais"&&d&&/execu|\bue\b/i.test(d.label)){for(const [match,label,url] of amlCascaisSpecific){if(new RegExp(match+"(?![a-z0-9])","i").test(all))add(direct,label,url);}}
+   if(key==="mafra"&&/paco d[’' ]*ilhas/.test(all))add(direct,"UE Paço d’Ilhas — documentos municipais","https://www.cm-mafra.pt/p/unidadeexecucao");
+   if(direct.children.length)parent.append(lpEl("div","lp-doclabel","Documentos da zona"),direct);
+   let list=amlDocs[key]||[],topic=amlNorm(d?.label||"");let filtered=list.filter(([label])=>/unidade|^ue|\bue\b/.test(topic)?/\bUE\b/.test(label):/pormenor|\bpp\b/.test(topic)?/\bPP\b|Planos em vigor/.test(label):/urbanizacao|\bpu\b/.test(topic)?/\bPU\b|Planos em vigor/.test(label):/PDM/.test(label));
+   for(const [label,url] of filtered.length?filtered:list)add(more,label,url);
+   if(d?.documentUrl)add(more,"Fonte oficial e dados",d.documentUrl);else if(d?.url&&/^https?:/.test(d.url))add(more,"Ficha técnica da camada",d.url.replace(/\/items$/,""));
+   if(list.length||d?.group==="Condicionantes vetoriais DGT")add(more,"SNIT — pesquisa documental",amlSnit);
+   if(more.children.length>1)parent.append(more);}
+   
   function render(){
     if(!last){ render_empty(); return; }
     var p = last.p, L_ = t();
@@ -881,7 +974,18 @@
         '<div class="rows">' + rows + '</div>' +
         '<p class="caveat">' + esc(L_.caveat) + '</p>' +
       '</div>';
-    $("out").querySelector(".pad").append(amlDocumentBox(p));
+
+    const pad=$("out").querySelector(".pad"),pills=lpEl("div","lp-pills");
+    if(p.situacao_pdm)pills.append(lpEl("span","lp-pill"+(amlNorm(p.situacao_pdm)==="vigente"?" good":""),titleCase(p.situacao_pdm)));
+    if(pd)pills.append(lpEl("span","lp-pill","PDM · "+fmtDate(pd)));
+    pad.append(pills);
+    const primary=lpEl("div","lp-docbuttons"),links=amlDocs[amlNorm(p.municipio)]||[];
+    links.filter(([label])=>/^PDM|^Revisão do PDM/i.test(label)).slice(0,2).forEach(([label,url])=>amlLink(primary,label,url));
+    if(primary.children.length)pad.append(primary);
+    const extra=lpDetail("Detalhes do PDM e restantes documentos","lp-more");
+    for(const node of [...pad.querySelectorAll(".rows,.caveat")])extra.append(node);
+    extra.append(amlDocumentBox(p));pad.append(extra);
+
   }
 
   function render_empty(){
@@ -1049,14 +1153,41 @@
  let timer;map.on("moveend",()=>{clearTimeout(timer);timer=setTimeout(()=>Object.values(state).forEach(refresh),250);});
  function ringContains(r,x,y){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
  function contains(g,x,y){if(!g)return false;const poly=p=>ringContains(p[0],x,y)&&!p.slice(1).some(r=>ringContains(r,x,y));return g.type==="Polygon"?poly(g.coordinates):g.type==="MultiPolygon"?g.coordinates.some(poly):false;}
- function hitRow(title,info,features,descriptor){const el=document.createElement("div");el.className="aml-hit";let b=document.createElement("strong");b.textContent=title;let p=document.createElement("small");p.textContent=info;el.append(b,p);(features||[]).slice(0,8).forEach(f=>{let dt=document.createElement("details"),sm=document.createElement("summary");const pr=f.properties||{};sm.textContent=String(Object.entries(pr).find(([k,v])=>/nome|designa|design|descri|name/i.test(k)&&v)?.[1]||pr.TI||pr.P||"Atributos da entidade");dt.append(sm);let dl=document.createElement("dl");Object.entries(pr).filter(([k,v])=>v!==null&&v!==""&&typeof v!=="object").forEach(([k,v])=>{let t=document.createElement("dt"),d=document.createElement("dd");t.textContent=k;d.textContent=String(v);dl.append(t,d);});dt.append(dl);el.append(dt);amlFeatureDocs(el,pr,descriptor);});return el;}
- async function inspect(p,municipality){if(municipality!==undefined)currentMunicipality=amlNorm(municipality);selected=p;let seq=++clickSeq;results.replaceChildren();let h=document.createElement("h3");h.textContent="Sobreposições no ponto";results.append(h);let coord=document.createElement("div");coord.className="aml-note";coord.textContent=p.lat.toFixed(6)+", "+p.lng.toFixed(6);results.append(coord);let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality&&["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group))||(currentMunicipality&&amlNorm(s.d.group)===currentMunicipality&&/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot/i.test(s.d.label)&&!["arcImage","wms"].includes(s.d.type))));const cov=document.createElement("p");cov.className="aml-coverage";cov.textContent=currentMunicipality?("Consulta automática dos instrumentos municipais integrados para "+currentMunicipality+". A cobertura não é exaustiva."):"Consulta das camadas ativas. A aguardar identificação do município pela CRUS.";results.append(cov);if(!active.length){results.append(hitRow("Sem camadas municipais vetoriais integradas ou ativas","Consultar os documentos oficiais do concelho acima; não significa que não existam UE, PU, PP ou outras regras."));return;}
-  await Promise.all(active.map(async s=>{let out=hitRow(s.d.label,"A consultar…");results.append(out);try{let data;
-  if(s.d.type==="arc"||s.d.type==="arcDiscover"){data=await arcFeatures(s,p.lng+","+p.lat,"esriGeometryPoint");}
-  else if(["ogc","local"].includes(s.d.type)){let e=0.00001;data=await ogcFeatures(s,[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(","));data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));}
-  else{if(seq===clickSeq)out.replaceWith(hitRow(s.d.label,"Camada de visualização; interseção não validada automaticamente."));return;}
-  if(seq!==clickSeq)return;out.replaceWith(hitRow(s.d.label,data.features.length?data.features.length+" entidade(s) intersectada(s)"+(data.limited?" · resultado parcial":""):"Sem entidades devolvidas pela fonte; não equivale a ausência legal.",data.features,s.d));
-  }catch(e){if(seq===clickSeq)out.replaceWith(hitRow(s.d.label,"Consulta indisponível — não verificado."));}}));}
+
+ function hitRow(title,info,features,descriptor){const fs=features||[],el=lpEl("div",fs.length?"lp-card":"aml-hit");el.append(lpEl("strong",fs.length?"lp-card-title":"",title));
+   if(info)el.append(lpEl("small",fs.length?"lp-card-sub":"",info));
+   fs.slice(0,8).forEach(f=>el.append(lpFeature(f.properties||{},descriptor)));
+   if(fs.length>8)el.append(lpEl("p","lp-note","Mostradas 8 de "+fs.length+" entidades devolvidas."));
+   return el;}
+
+ async function inspect(p,municipality){
+  if(municipality!==undefined)currentMunicipality=amlNorm(municipality);selected=p;let seq=++clickSeq;results.replaceChildren();
+  const planning=lpEl("section","lp-sec"),conditions=lpEl("section","lp-sec"),auditSection=lpEl("section","lp-sec");
+  function section(node,title){let h=lpEl("div","lp-sec-head");h.append(lpEl("h3","",title));let count=lpEl("span","","");h.append(count);node.append(h);return count;}
+  let pc=section(planning,"Instrumentos e operações urbanísticas"),cc=section(conditions,"Condicionantes e outras sobreposições");
+  let pList=lpEl("div"),cList=lpEl("div");planning.append(pList);conditions.append(cList);
+  let progress=lpEl("p","lp-note","A consultar fontes oficiais…"),audit=lpDetail("Fontes consultadas e cobertura","lp-audit"),auditList=lpEl("ul");audit.append(auditList);
+  auditSection.append(progress,audit,lpEl("p","lp-note","Consulta indicativa. A ausência de resultados não confirma ausência de condicionantes. "+p.lat.toFixed(6)+", "+p.lng.toFixed(6)));
+  results.append(planning,conditions,auditSection);
+  const isPlan=s=>/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar/i.test(s.d.label);
+  let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality&&["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group))||(currentMunicipality&&amlNorm(s.d.group)===currentMunicipality&&isPlan(s)&&!["arcImage","wms"].includes(s.d.type))));
+  active.sort((a,b)=>Number(isPlan(b))-Number(isPlan(a)));
+  let done=0,plans=0,conds=0,fail=0,partial=0;
+  let pEmpty=lpEl("p","lp-note","A verificar instrumentos…"),cEmpty=lpEl("p","lp-note","A verificar condicionantes…");pList.append(pEmpty);cList.append(cEmpty);
+  function update(){pc.textContent=plans?plans+" identificada(s)":"";cc.textContent=conds?conds+" identificada(s)":"";progress.textContent=done<active.length?"A consultar "+done+" / "+active.length+" fontes…":active.length?active.length+" camadas consultadas"+(fail?" · "+fail+" indisponível(is)":"")+(partial?" · "+partial+" parcial(is)":""):"Sem camadas adicionais consultadas.";progress.classList.toggle("lp-warn",fail>0||partial>0);
+    if(done===active.length){if(!plans)pEmpty.textContent="Nenhum instrumento devolvido pelas camadas consultadas. Cobertura municipal não exaustiva.";if(!conds)cEmpty.textContent="Nenhuma ocorrência devolvida pelas camadas consultadas.";}}
+  if(!active.length){update();return;}
+  let i=0;
+  async function one(s){let line=lpEl("li","",s.d.label+" — a consultar");auditList.append(line);try{let data;
+    if(s.d.type==="arc"||s.d.type==="arcDiscover")data=await arcFeatures(s,p.lng+","+p.lat,"esriGeometryPoint");
+    else if(["ogc","local"].includes(s.d.type)){let e=.00001;data=await ogcFeatures(s,[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(","));data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));}
+    else{if(seq===clickSeq){line.textContent=s.d.label+" — visualização apenas, incidência não verificada";partial++;}return;}
+    if(seq!==clickSeq)return;let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":"sem resultados")+(data.limited?" (parcial)":"");
+    if(n){let el=hitRow(s.d.label,data.limited?"Resultado parcial":n>1?n+" ocorrências":null,data.features,s.d);if(isPlan(s)){pEmpty.remove();pList.append(el);plans++;}else{cEmpty.remove();cList.append(el);conds++;}}
+  }catch(e){if(seq===clickSeq){line.textContent=s.d.label+" — indisponível, não verificado";fail++;}}
+  finally{if(seq===clickSeq){done++;update();}}}
+  await Promise.all(Array.from({length:Math.min(6,active.length)},async()=>{while(i<active.length&&seq===clickSeq)await one(active[i++]);}));
+ }
  document.getElementById("aml-search").onsubmit=e=>{e.preventDefault();let m=document.getElementById("aml-coord").value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);if(!m){msg.textContent="Use latitude, longitude (ex.: 38.7067, -8.9739).";return;}let lat=Number(m[1]),lng=Number(m[2]);if(lat<36.96||lat>42.11||lng< -9.79||lng> -6){msg.textContent="Coordenadas fora do âmbito continental.";return;}msg.textContent="";map.setView([lat,lng],17);query(lat,lng);inspect(L.latLng(lat,lng),"");};
  let drawing=false,pts=[],shape=null,marks=L.layerGroup().addTo(map);
 
@@ -1173,7 +1304,7 @@
    const h=document.createElement("h1");h.textContent="LAPLACE | Ficha urbanística";report.append(h);
    const p=document.createElement("p");p.textContent="Consulta indicativa · "+new Date().toLocaleString("pt-PT")+(hasArea?" · terreno selecionado":" · ponto "+selected.lat.toFixed(6)+", "+selected.lng.toFixed(6));report.append(p);
    const srcs=hasArea?[areaOut]:[document.getElementById("out"),results];if(vResult.children.length)srcs.push(vResult);
-   for(const node of srcs){const c=node.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("button,input,select").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>x.open=true);report.append(c);}
+   for(const node of srcs){const c=node.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("button,input,select").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>{x.open=!x.classList.contains("lp-technical");});report.append(c);}
    const foot=document.createElement("p");foot.textContent="Fonte: CRUS/DGT, SRUP/DGT, municípios e demais fontes identificadas. Informação indicativa; resultados parciais ou indisponíveis não confirmam ausência de condicionantes. Não constitui certidão, parecer municipal nem determinação de edificabilidade.";report.append(foot);
    window.print();
  };
