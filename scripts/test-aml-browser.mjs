@@ -388,6 +388,57 @@ async function verifyRen(harness) {
   return ren;
 }
 
+async function verifyMunicipalGap({page,select}) {
+  const palmela=fixtures.find(f=>f.municipio==='palmela');
+  const pattern='https://geoportal.cm-palmela.pt/arcgis/rest/services/**';
+  const unavailable=route=>route.abort('failed');
+  const notice=/Palmela · camadas municipais por confirmar \((\d+) de (\d+)\)/i;
+  const link='a[href*="alvaras-de-loteamento-consulte-no-menu-balcao-unico"]';
+  await page.route(pattern,unavailable);
+  try{
+    await select(palmela);
+    const quick=page.locator('#lp-point-quick');
+    const match=(await quick.innerText()).match(notice);
+    assert(match&&Number(match[1])>=2&&Number(match[1])<=Number(match[2]),await quick.innerText());
+    assert.equal(await quick.locator(link).count(),1);
+    assert.doesNotMatch(await quick.innerText(),/Cenário indicativo|Lote cartográfico/);
+    await quick.getByText('Ver camadas municipais por confirmar',{exact:true}).click();
+    assert.match(await quick.innerText(),/Lotes de alvará — parâmetros por lote/);
+    await preview(page);
+    const report=page.locator('#lp-preview-content');
+    assert.match(await report.innerText(),notice);
+    assert.equal(await report.locator(link).count(),1);
+    assert.doesNotMatch(await report.innerText(),/Cenário pelo índice global|Lote cartográfico/);
+    await closeDialogs(page);
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'falha-municipal.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(palmela))),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const status=page.locator('#aml-area-results .lp-decision');
+    assert.match(await status.innerText(),notice);
+    assert.doesNotMatch(await status.innerText(),/Simular parâmetros/);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    assert.match(await report.innerText(),notice);
+    assert.doesNotMatch(await report.innerText(),/Cenário base pelo índice global/);
+    await page.evaluate(()=>{window.print=()=>{};});
+    await page.locator('#lp-preview-print').click();
+    await page.emulateMedia({media:'print'});
+    const print=page.locator('#aml-print');
+    assert.match(await print.innerText(),notice);
+    assert.equal(await print.locator(link).count(),1);
+    console.log('Consulta municipal simulada indisponível. Aviso e ligação no ponto, no perímetro e na impressão.');
+  }finally{
+    await page.emulateMedia({media:'screen'});
+    await page.unroute(pattern,unavailable);
+    await page.reload({waitUntil:'domcontentloaded'});
+  }
+  await select(palmela);
+  assert.doesNotMatch(await page.locator('#lp-point-quick').innerText(),notice);
+  assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
+}
+
 async function verifyResidual({page, state}) {
   const palmela = fixtures.find(f => f.municipio === 'palmela');
   const parcel = feature(palmela);
@@ -460,6 +511,7 @@ async function run() {
         await closeDialogs(page);
       }
     }
+    await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);
     await verifyResidual(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};

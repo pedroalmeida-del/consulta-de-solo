@@ -171,6 +171,44 @@
       ],
       "bloqueio": null,
       "proximo_passo": "Confrontar a delimitação publicada do Barreiro com a folha de 1993. Verificar os serviços atuais no SNIG e na CCDR LVT e confirmar a versão das fontes municipais de Loures e Montijo."
+    },
+    {
+      "id": "PDM-009",
+      "titulo": "Identificar falhas das fontes municipais na aplicação pública",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-002"],
+      "criterios": [
+        { "id": "diagnostico", "descricao": "Separar resultados de fonte reproduzida de ligação direta do Chrome à aplicação pública." },
+        { "id": "avisos", "descricao": "Mostrar as camadas municipais incompletas no ponto, no perímetro e no relatório. Preservar a suspensão de estimativas e encaminhar para documentação municipal." },
+        { "id": "auditoria", "descricao": "Verificar o estado seguro da seleção na falha e após recuperação." }
+      ],
+      "evidencias": [
+        { "criterio": "diagnostico", "referencia": "docs/piloto-aml.md#ligação-direta-do-navegador", "resultado": "A página publicada na revisão e96494e obteve CRUS mas apresentou 15 fontes com limitações no ponto de Palmela.", "verificado": true },
+        { "criterio": "avisos", "referencia": "scripts/test-aml-browser.mjs", "resultado": "Em Chrome, a falha simulada manteve o cálculo suspenso na consulta pontual e por área. O aviso e a ligação à Câmara também aparecem na impressão.", "verificado": true },
+        { "criterio": "auditoria", "referencia": "docs/piloto-aml.md#ligação-direta-do-navegador", "resultado": "Revisão independente da lógica e controlo de recuperação com serviços simulados.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_lote", "referencia": "docs/piloto-aml.md#ligação-direta-do-navegador", "resultado": "aprovado" },
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-010",
+      "titulo": "Confirmar o acesso direto às camadas do SIG de Palmela",
+      "prioridade": "P1",
+      "estado": "bloqueada",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-009"],
+      "criterios": [
+        { "id": "acesso", "descricao": "Confirmar uma fonte autorizada pela entidade gestora e verificar a resposta no navegador público." },
+        { "id": "coincidencia", "descricao": "Comparar identificadores e perímetros com as fontes originais sob auditoria independente." }
+      ],
+      "evidencias": [],
+      "bloqueio": "O servidor municipal devolveu uma página de bloqueio no teste de acesso direto do Chrome. A incidência por lote não está confirmada nesse ambiente.",
+      "proximo_passo": "Verificar se a entidade gestora disponibiliza um serviço público alternativo para integração web. Não repetir a consulta bloqueada sem mudança das condições."
     }
   ]
 }
