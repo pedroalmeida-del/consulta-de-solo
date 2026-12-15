@@ -504,6 +504,12 @@
 #aml-results:empty{display:none}
 @media(max-width:600px){.lp-library-dialog .lp-library-controls{grid-template-columns:1fr}}
 @media print{.lp-library-dialog,.lp-context-check button{display:none!important}.lp-hit-detail{break-inside:avoid}}
+
+.lp-hit-detail[open] .lp-preview-docs{display:none}
+.lp-hit-detail .lp-preview-docs a{font-size:10.5px!important;padding:4px 7px}
+.lp-hit-detail .lp-context-empty{display:block;margin:3px 0 0;font-size:11px}
+.lp-nav button{font-size:10.5px}
+@media(max-width:350px){.lp-nav{flex-wrap:wrap}.lp-nav button{flex:1 1 28%}}
 </style>
 </head>
 <body>
@@ -538,7 +544,7 @@
       <div class="aml-inline aml-draw"><button type="button" id="aml-draw">Desenhar terreno</button><button type="button" id="aml-finish" hidden>Concluir</button><button type="button" id="aml-parcel">Selecionar cadastro</button><button type="button" id="aml-clear" hidden>Limpar</button></div><div class="aml-note" id="aml-message" aria-live="polite"></div><details class="lp-import"><summary>Importar ou medir</summary><p class="lp-tool-note">Importar um terreno em KML ou GeoJSON (WGS84), com um polígono ou multipolígono.</p><input type="file" id="lp-import-file" accept=".kml,.geojson,.json" aria-label="Importar limites do terreno"><div class="aml-inline"><button type="button" id="lp-measure">Medir distância</button><button type="button" id="lp-measure-stop" hidden>Terminar</button></div><div id="lp-measure-value" class="lp-tool-note"></div></details><div class="aml-inline"><button type="button" id="aml-export">Ficha urbanística (PDF)</button><button type="button" id="aml-share">Copiar localização</button><button type="button" id="aml-geojson">GeoJSON</button></div>
     </section></details>
     </div>
-    <nav class="lp-nav" id="lp-nav" aria-label="Navegação da ficha" hidden><button type="button" data-jump="out">Resumo</button><button type="button" data-jump="lp-planning">Instrumentos</button><button type="button" data-jump="lp-conditions">Condicionantes</button><button type="button" data-jump="lp-audit">Fontes</button></nav>
+    <nav class="lp-nav" id="lp-nav" aria-label="Navegação da ficha" hidden><button type="button" data-jump="out">Resumo</button><button type="button" data-jump="lp-planning">Instrumentos</button><button type="button" data-jump="lp-parameters">Parâmetros</button><button type="button" data-jump="lp-conditions">Condicionantes</button><button type="button" data-jump="lp-audit">Fontes</button></nav>
     <section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
     <div id="out"></div>
     <section id="aml-results" aria-live="polite"></section>
@@ -1097,10 +1103,10 @@
     return "Outros";
   }
   function lpDocName(t){return amlNorm(t).replace(/[\u2013\u2014\-_/.,:()]+/g," ").replace(/^(?:plano[s]? (?:de )?(?:pormenor|urbanizacao)|unidade[s]? de execucao|pp|pu|ue)\s+(?:(?:de|do|da|dos|das)\s+)?/,"").replace(/\s+/g," ").trim();}
+  function lpDocNameEligible(x){return x.length>=5||/^\d+ \d+(?: \d+)*$/.test(x);}
   function lpDocZoneMatches(record,names){
-    if(!record.zone)return false;
-    const candidate=[record.zone,record.zoneCode,...(record.relatedZones||[])].filter(Boolean).map(lpDocName).filter(x=>x.length>=5);
-    return names.some(x=>x.length>=5&&candidate.includes(x));
+    const candidate=[record.zone,record.zoneCode,...(Array.isArray(record.relatedZones)?record.relatedZones:[])].filter(Boolean).map(lpDocName).filter(lpDocNameEligible);
+    return names.some(x=>lpDocNameEligible(x)&&candidate.includes(x));
   }
   function lpDocEntry(r,showMunicipio){
     const card=lpEl("article","lp-plan-entry lp-library-entry");
@@ -1157,10 +1163,18 @@
     if(!amlDocs[key])return;
     const name=lpPick(pr,"nome|designacao|igt|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");
     const code=lpPick(pr,"codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|codsig|identifica");
-    const names=[name,code].filter(Boolean).map(lpDocName).filter(x=>x.length>=5);
+    const names=[name,code].filter(Boolean).map(lpDocName).filter(lpDocNameEligible);
     if(!names.length)return;
     const host=lpEl("div","lp-zone-docs");parent.append(host);
-    lpLoadLibrary().then(lib=>{if(!host.isConnected)return;const group=lpDocCategory(d?.label||"");const docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names)&&(group==="Outros"||lpDocCategory(r.topic)===group));if(!docs.length){host.remove();return;}const verified=docs.filter(lpDocVerified),pending=docs.filter(r=>!lpDocVerified(r));if(verified.length){const group=lpDetail("Publicações associadas pelo nome ("+verified.length+")","lp-more lp-zone-dossier");group.append(lpEl("p","lp-note","Correspondência nominal; confirmar limites, redação atual e vigência."));for(const rec of verified)group.append(lpDocEntry(rec,false));host.append(group);}if(pending.length){const other=lpDetail("Outras referências / histórico — não aplicar sem validação ("+pending.length+")","lp-more lp-zone-dossier");other.append(lpEl("p","lp-note","Não utilizar como título eficaz sem validação jurídica."));for(const rec of pending)other.append(lpDocEntry(rec,false));host.append(other);}}).catch(()=>{host.remove();});
+    lpLoadLibrary().then(lib=>{
+      if(!host.isConnected)return;
+      const group=lpDocCategory(d?.label||""),docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names)&&(group==="Outros"||lpDocCategory(r.topic)===group));
+      const seen=new Set([...parent.querySelectorAll("a[href]")].map(x=>x.href));
+      const unique=rows=>rows.filter(r=>{try{const u=new URL(r.url).href;if(seen.has(u))return false;seen.add(u);return true;}catch{return false;}});
+      const primary=unique(docs.filter(lpDocVerified));if(primary.length){const block=lpEl("div","lp-primary-docs");block.append(lpEl("p","lp-note","Publicações associadas pelo nome ou código; confirmar âmbito e vigência."));const links=lpEl("div","lp-docbuttons");primary.slice(0,3).forEach(r=>amlLink(links,r.title,r.url));block.append(links);if(primary.length>3){const more=lpDetail("Restantes publicações ("+(primary.length-3)+")","lp-more");primary.slice(3).forEach(r=>amlLink(more,r.title,r.url));block.append(more);}host.append(block);}
+      for(const [label,rows] of [["Referências por validar",docs.filter(r=>!r.legalStatus||r.legalStatus==="por_validar")],["Procedimentos e histórico — não aplicar",docs.filter(r=>["historico_procedimento","revogado","procedimento"].includes(r.legalStatus))]]){const entries=unique(rows);if(entries.length){const more=lpDetail(label+" ("+entries.length+")","lp-more");entries.forEach(r=>more.append(lpDocEntry(r,false)));host.append(more);}}
+      if(!host.children.length)host.remove();
+    }).catch(()=>{host.remove();});
   }
   amlDocs.setubal=amlDocs.setubal.filter(([label])=>!/^Geoportal de Setúbal/.test(label));amlDocs.setubal.push(["Geoportal de Setúbal — PMOT","https://setubal.city-platform.com/app/?a=pmots"]);
   for(const [key,records] of Object.entries(lpSouthDocs)){for(const [kind,name,url] of records){if(!amlDocs[key].some(x=>x[1]===url))amlDocs[key].push([kind+" — "+name,url]);}}
@@ -1433,13 +1447,13 @@
 
     const pad=$("out").querySelector(".pad"),pills=lpEl("div","lp-pills");
     $("lp-nav").hidden=false;
-    if(p.situacao_pdm)pills.append(lpEl("span","lp-pill"+(amlNorm(p.situacao_pdm)==="vigente"?" good":""),titleCase(p.situacao_pdm)));
-    if(pd)pills.append(lpEl("span","lp-pill","PDM · "+fmtDate(pd)));
+    if(p.situacao_pdm)pills.append(lpEl("span","lp-pill"+(amlNorm(p.situacao_pdm)==="vigente"?" good":""),"CRUS · "+titleCase(p.situacao_pdm)));
+    if(pd)pills.append(lpEl("span","lp-pill","Data da fonte · "+fmtDate(pd)));
     pad.append(pills);
     if(retainedCheck)pad.append(retainedCheck);if(retainedNotice)pad.append(retainedNotice);if(retainedPlanning)pad.append(retainedPlanning);
     const extra=lpDetail("Fontes e detalhes do PDM","lp-more");
     for(const node of [...pad.querySelectorAll(".rows,.caveat")])extra.append(node);
-    if(last.extra){const warning=lpEl("div","lp-point-warning");warning.append(lpEl("strong","","Limite ou sobreposição de classificações"),lpEl("p","","O ponto pertence a mais de uma classificação devolvida pela CRUS. Não é calculada edificabilidade automática para este ponto."));for(const q of last.alternatives||[])warning.append(lpEl("p","",[q.municipio,q.classe_2021,q.categoria_2021,q.designacao_no_plano].filter(Boolean).join(" · ")));pad.append(warning);}let legalBox=last.extra?null:lpRegulatoryBox(p,null);if(!legalBox&&!last.extra){legalBox=lpEl("section","lp-rule-card");legalBox.append(lpEl("h3","","Parâmetros urbanísticos"),lpEl("p","lp-context-empty","Parâmetros não apurados automaticamente nesta classificação. Consultar o regulamento e os instrumentos específicos."));const key=amlNorm(p.municipio),url=lpLegalLinks[key];if(url)amlLink(legalBox,"Consultar regulamento de referência",url);else{const entry=(amlDocs[key]||[]).find(([label])=>/^PDM|^Revisão do PDM/i.test(label));if(entry)amlLink(legalBox,entry[0],entry[1]);}}if(legalBox){const h=legalBox.querySelector("h3");if(h)h.textContent="Parâmetros do PDM · referência";if(legalBox.querySelector(".lp-metrics")){const notes=[...legalBox.children].filter(x=>x.classList.contains("lp-note"));if(notes.length>1){const conditions=lpDetail("Condições e exceções de aplicação","lp-more");notes.forEach(x=>conditions.append(x));legalBox.append(conditions);}}pad.append(legalBox);}
+    if(last.extra){const warning=lpEl("div","lp-point-warning");warning.append(lpEl("strong","","Limite ou sobreposição de classificações"),lpEl("p","","O ponto pertence a mais de uma classificação devolvida pela CRUS. Não é calculada edificabilidade automática para este ponto."));for(const q of last.alternatives||[])warning.append(lpEl("p","",[q.municipio,q.classe_2021,q.categoria_2021,q.designacao_no_plano].filter(Boolean).join(" · ")));pad.append(warning);}let legalBox=last.extra?null:lpRegulatoryBox(p,null);if(!legalBox&&!last.extra){legalBox=lpEl("section","lp-rule-card");legalBox.append(lpEl("h3","","Parâmetros urbanísticos"),lpEl("p","lp-context-empty","Parâmetros não apurados automaticamente nesta classificação. Consultar o regulamento e os instrumentos específicos."));const key=amlNorm(p.municipio),url=lpLegalLinks[key];if(url)amlLink(legalBox,"Consultar regulamento de referência",url);else{const entry=(amlDocs[key]||[]).find(([label])=>/^PDM|^Revisão do PDM/i.test(label));if(entry)amlLink(legalBox,entry[0],entry[1]);}}if(legalBox){legalBox.id="lp-parameters";const h=legalBox.querySelector("h3");if(h)h.textContent="Parâmetros do PDM · referência";if(legalBox.querySelector(".lp-metrics")){const notes=[...legalBox.children].filter(x=>x.classList.contains("lp-note"));if(notes.length>1){const conditions=lpDetail("Condições e exceções de aplicação","lp-more");notes.forEach(x=>conditions.append(x));legalBox.append(conditions);}}pad.append(legalBox);}
     extra.append(amlDocumentBox(p));if(age!=null&&age>=10)extra.append(lpEl("p","lp-note","Data do plano original: "+fmtDate(pd)+". Confirmar alterações em vigor."));pad.append(extra);
 
   }
@@ -1705,7 +1719,7 @@
    const norm=v=>amlNorm(v).replace(/\s+/g,"");const allowed=["numalvara","dataalvara","docalvara","plantasintesepdf","plantasintesedwf","alteracoes","sitproc"];
    return lots.map(f=>{const pr=f.properties||{},key=norm(lpPick(pr,"nprocesso"));if(!key)return f;const matches=parents.filter(p=>norm(lpPick(p.properties||{},"nprocesso"))===key);if(matches.length!==1)return f;const src=matches[0].properties||{},out={...pr};for(const k of allowed){const v=src[k];if(v!==null&&v!==undefined&&String(v).trim()&&!/(?:alvara_|ps_)\.(?:html?|pdf)(?:$|[?#])/i.test(String(v)))out[k]=v;}if(lpPick(out,"numalvara"))out.lpPermitMatched=true;return {...f,properties:out};});
  }
- function hitRow(title,info,features,descriptor){const fs=features||[];if(!fs.length){const el=lpEl("div","aml-hit");el.append(lpEl("strong","",title));if(info)el.append(lpEl("small","",info));return el;}const el=lpEl("details","lp-hit-detail"),summary=lpEl("summary"),text=lpEl("div");text.append(lpEl("strong","lp-hit-title",title));const pr=fs[0].properties||{},v=Object.fromEntries(lpFields(pr)),name=v["N.º do lote"]?"Lote "+v["N.º do lote"]:v["Alvará n.º"]?"Alvará n.º "+v["Alvará n.º"]:lpPick(pr,"nome|designacao|igt|augidesignacao|nomeplano|designacaoplano|designacaoue|name|titulo")||v["Código / referência"]||v["Tipo / classe"]||"";const short=[name&&name!==title?name:null,v["Ano do alvará"]?"Ano "+v["Ano do alvará"]:v["Data do alvará"],v["Situação"],v["Área do lote"]?"Lote: "+lpMetricDisplay("Área do lote",v["Área do lote"],descriptor):null,v["Área máxima de construção"]?"Construção: "+lpMetricDisplay("Área máxima de construção",v["Área máxima de construção"],descriptor):null,fs.length>1?fs.length+" ocorrências":null].filter(Boolean).join(" · ");if(short)text.append(lpEl("span","lp-hit-preview",short));if(info)text.append(lpEl("span","lp-context-empty",info));summary.append(text);el.append(summary);const body=lpEl("div","lp-hit-body");el.append(body);el.open=descriptor?.scope==="lot"&&fs.length===1;
+ function hitRow(title,info,features,descriptor){const fs=features||[];if(!fs.length){const el=lpEl("div","aml-hit");el.append(lpEl("strong","",title));if(info)el.append(lpEl("small","",info));return el;}const el=lpEl("details","lp-hit-detail"),summary=lpEl("summary"),text=lpEl("div");text.append(lpEl("strong","lp-hit-title",title));const pr=fs[0].properties||{},v=Object.fromEntries(lpFields(pr)),name=v["N.º do lote"]?"Lote "+v["N.º do lote"]:v["Alvará n.º"]?"Alvará n.º "+v["Alvará n.º"]:lpPick(pr,"nome|designacao|igt|augidesignacao|nomeplano|designacaoplano|designacaoue|name|titulo")||v["Código / referência"]||v["Tipo / classe"]||"";const short=[name&&name!==title?name:null,v["Ano do alvará"]?"Ano "+v["Ano do alvará"]:v["Data do alvará"],v["Situação"],v["Área do lote"]?"Lote: "+lpMetricDisplay("Área do lote",v["Área do lote"],descriptor):null,v["Área máxima de construção"]?"Construção: "+lpMetricDisplay("Área máxima de construção",v["Área máxima de construção"],descriptor):null,fs.length>1?fs.length+" ocorrências":null].filter(Boolean).join(" · ");if(short)text.append(lpEl("span","lp-hit-preview",short));if(info)text.append(lpEl("span","lp-context-empty",info));if(fs.length===1){const quick=lpEl("div","lp-docbuttons lp-preview-docs"),seen=new Set();for(const [k,url] of Object.entries(pr)){const label=descriptor?.docLabels?.[k]||lpDocLabel(k,pr);if(!label||!lpUrl(url)||seen.has(url)||quick.children.length>=2)continue;if(!/alvar|regul|planta|diploma/i.test(label))continue;amlLink(quick,label,url);seen.add(url);}if(quick.children.length)text.append(quick);}summary.append(text);el.append(summary);const body=lpEl("div","lp-hit-body");el.append(body);el.open=descriptor?.scope==="lot"&&fs.length===1;
    fs.slice(0,8).forEach(f=>{const card=lpFeature(f.properties||{},descriptor);if(f.geometry&&["Polygon","MultiPolygon"].includes(f.geometry.type)){const actions=lpEl("div","lp-docbuttons"),b=lpEl("button","","Ver limite no mapa");b.type="button";b.onclick=()=>{if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=L.geoJSON(f,{style:{color:"#a34f30",weight:4,fillOpacity:.10},interactive:false}).addTo(map);if(hitHighlight.getBounds().isValid())map.fitBounds(hitHighlight.getBounds(),{maxZoom:17,padding:[24,24]});};actions.append(b);if(["lot","proposedLot"].includes(descriptor?.scope)){const a=lpEl("button","","Analisar limite do lote");a.type="button";a.onclick=()=>{clear();const parcel={type:"Feature",properties:{},geometry:f.geometry};shape=L.geoJSON(parcel,{style:{color:"#b28b26",weight:3,fillOpacity:.13},interactive:false}).addTo(map);if(shape.getBounds().isValid())map.fitBounds(shape.getBounds(),{maxZoom:19});document.getElementById("aml-clear").hidden=false;analyseParcel(parcel);};actions.append(a);}card.append(actions);}body.append(card);});
    if(fs.length>8)body.append(lpEl("p","lp-note","Mostradas 8 de "+fs.length+" entidades devolvidas."));
    return el;}
