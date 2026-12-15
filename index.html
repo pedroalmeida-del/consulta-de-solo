@@ -523,7 +523,7 @@
 
 .lp-report-dialog{max-width:480px}.lp-report-form{display:grid;gap:12px;padding:16px}.lp-report-form label{display:grid;gap:4px;font-size:12px;font-weight:600}.lp-report-form input:not([type=checkbox]),.lp-report-form select{box-sizing:border-box;width:100%;padding:8px;border:1px solid #ded5ce;border-radius:6px;background:#fff;color:#292929;font:inherit}.lp-report-form .lp-more{padding:10px}.lp-report-form .lp-more label{margin:8px 0}.lp-report-form .lp-v-check{display:flex}.lp-report-form button[type=submit]{padding:10px;border:0;border-radius:6px;background:#a34f30;color:white;font-weight:700;cursor:pointer}
 .lp-park-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.lp-park-grid input,.lp-park-grid label{min-width:0}.lp-park-grid input{width:100%;box-sizing:border-box}.lp-report-form details[hidden]{display:none}
-.lp-r-parking strong{display:block;margin:7px 0 3px;break-after:avoid}.lp-r-parking th{background:#f6f3ef;color:#753e2c;font-weight:650;font-size:inherit;text-align:left;padding:4px;overflow-wrap:anywhere}
+.lp-r-parking strong{display:block;margin:7px 0 3px;break-after:avoid}.lp-r-parking th{background:#f6f3ef;color:#753e2c;font-weight:650;font-size:inherit;text-align:left;padding:4px;overflow-wrap:anywhere}.lp-r-parking th:first-child{width:37%}
 @media print{#aml-print .lp-r-parking{break-inside:avoid}#aml-print .lp-r-parking .lp-r-table td{padding:2px}#aml-print .lp-r-parking .lp-r-links{display:flex;flex-wrap:wrap;gap:0 12px}}
 @media print{ @page{size:A4;margin:13mm 15mm} body:has(#aml-print .lp-report-head) #aml-print{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;font:9.5pt Arial,sans-serif;line-height:1.35;color:#222} .lp-report-dialog{display:none!important} #aml-print .lp-report-head{padding-bottom:7px;margin-bottom:8px}#aml-print .lp-report-brand{font-size:20pt}#aml-print h1{font-size:17pt;margin:5px 0!important}#aml-print h2{font-size:11pt;color:#a34f30;margin:13px 0 5px;padding-bottom:3px;border-bottom:1px solid #e3ded8;break-after:avoid}#aml-print p{margin:4px 0}#aml-print .lp-r-verdict{background:#f7f5f2;border-left:3px solid #a34f30;padding:8px 10px;margin:6px 0 10px;break-inside:avoid}#aml-print .lp-r-verdict strong{font-size:11pt}#aml-print .lp-r-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:4px 0}#aml-print .lp-r-table td{border-bottom:1px solid #ece8e2;padding:4px 2px;font-size:9pt;vertical-align:top;overflow-wrap:anywhere}#aml-print .lp-r-table td:first-child{width:40%;color:#555}#aml-print .lp-r-item{padding:5px 0;border-bottom:1px solid #e3ded8;break-inside:avoid}#aml-print .lp-r-item strong{display:block}#aml-print .lp-r-small{font-size:8pt;color:#555}#aml-print .lp-r-links{font-size:8.5pt;line-height:1.4;margin:3px 0}#aml-print .lp-r-links a{display:inline;text-decoration:underline;color:#333}#aml-print .lp-r-note{font-size:8pt;color:#555;margin-top:8px}#aml-print .lp-r-row{break-inside:avoid}}
 
@@ -2834,6 +2834,86 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
    section.append(lpEl("h2","","Estacionamento · "+inputs.use));report.append(section);
    const general="Confirme o plano eficaz, a operação, o título e eventuais dispensas. Os rácios de estacionamento não autorizam usos nem fixam o número legal de fogos.";
+   if(m==="lisboa"){
+     const url="https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233";
+     const pu="https://diariodarepublica.pt/dr/detalhe/aviso/14614-2025-920849235";
+     note("Confirme primeiro os planos de urbanização e de pormenor. No Vale de Santo António, o art. 48.º, n.º 3, do PU afasta as dotações privadas e públicas do PDM.");
+     if(ctx.hits.some(h=>lpReportKind(h)==="instrument"&&/vale de santo antonio|\bpuvsa\b/.test(amlNorm([h.d.label,...(h.features||[]).flatMap(f=>Object.values(f.properties||{}))].join(" "))))){
+       note("Possível incidência deste plano. Consulte o regime específico antes de dimensionar estacionamento.");
+       cite("Vale de Santo António · PU, arts. 39.º e 48.º",pu);
+       return;
+     }
+     note("Lisboa · confirme a zona de estacionamento na Planta de Acessibilidades e Transportes. Se o terreno abranger várias, aplica-se a que ocupa a maior área da parcela ou lote. Um ponto não determina essa maioria.");
+     if(housing||commerce){
+       const table=lpEl("table","lp-r-table");
+       function row(values,tag="td"){
+         const tr=lpEl("tr","lp-r-row");
+         for(const v of values)tr.append(lpEl(tag,"",v));
+         table.append(tr);
+       }
+       row(["Zona de estacionamento","A","B","C","D"],"th");
+       if(housing){
+         row(["Coletiva · abaixo de T3","0,70","0,90","1","1"]);
+         row(["Coletiva · T3 ou superior ou S.p. > 150 m²","1","1,25","1,35","1,50"]);
+         row(["Público · por 100 m² de S.p.","0–0,10","0,25–0,40","0,40–0,60","0,40–0,60"]);
+         note("Mínimos privados por fogo. Acima de 150 m² de superfície de pavimento (S.p.) use a segunda linha mesmo abaixo de T3. O anexo não fixa máximo privado habitacional.");
+         note("Unifamiliar · 1 lugar privado por unidade até 150 m² de S.p. inclusive e 2 acima. Mais de 300 fogos em coletiva exigem estudo de impacte de tráfego e transportes.");
+       }else{
+         note("Mínimo e máximo por 100 m² de superfície de pavimento (S.p.). Distinguir serviços, comércio retalhista e conjuntos comerciais.");
+         row(["Serviços · privado","0,50–0,80","0,80–1,10","0,90–2","0,90–2,20"]);
+         row(["Retalho até 500 m² · privado","0,45–0,75","0,75–0,90","1–2","1–2"]);
+         row(["Retalho > 500 e < 2 500 m² · privado","0,75–1,25","1,25–1,50","1,50–2,50","1,50–2,50"]);
+         row(["Retalho ≥ 2 500 m² · privado","1–2,50","1,50–3","2,50–3,50","2,50–5"]);
+         row(["Serviços · público","0–0,20","0,25–0,40","0,40–0,60","0,40–0,60"]);
+         row(["Retalho · público","0,25–0,50","0,55–0,75","0,75–1","0,75–1"]);
+       }
+       section.append(table);
+       note("Privado em loteamento, construção ou ampliação. A componente pública adicional, com mínimo e máximo, aplica-se a loteamentos e edificações com impacte relevante ou semelhante a loteamento. Arredondar por uso ao inteiro superior antes de somar.");
+       note("A dispensa do art. 75.º, n.º 4, exige decisão municipal. Confirmar planos específicos, défices, estudos e mobilidade condicionada.");
+     }else note("Verifique o uso específico, o regime dos pesados e os estudos de impacte de tráfego e transportes. "+general);
+     cite("Lisboa · PDM, arts. 74.º a 79.º",url,"74");
+     cite("Exceção · PU do Vale de Santo António, art. 48.º",pu);
+     cite("Anexo X · privativo","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_X_Regulamento_PDM.pdf#page=2");
+     cite("Anexo XI · público","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XI_Regulamento_PDM.pdf#page=2");
+     cite("Anexo XII · pesados","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XII_Regulamento_PDM.pdf#page=2");
+     cite("Manual da CML · cálculo por uso","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Manual_tecnico_PDM.pdf#page=32");
+     return;
+   }
+   if(m==="palmela"&&(housing||commerce||industry||inputs.use==="Turismo")){
+     note("Palmela · mínimos de referência em solo urbano. A componente pública integra o total. Confirmar o uso regulamentar e a área de construção adaptada (Ac).");
+     if(housing){
+       lpReportTable(section,[["Ligeiros · total por fogo","2 lugares"],["Incluídos no total","0,5 lugares públicos por fogo"],["Bicicletas · habitação coletiva","0,4 lugares por 50 m² de Ac no interior da parcela ou lote"]]);
+     }else if(commerce){
+       note("Só para atividades centrais enquadradas no art. 4.º · 3 ligeiros por 100 m² de Ac, dos quais 2 públicos. Prever 0,4 lugares públicos para bicicletas por 100 m² de Ac. Verificar regras próprias e estudo para comércio acima de 500 m².");
+     }else if(industry){
+       lpReportTable(section,[["Indústria e logística · ligeiros por 100 m² de Ac","1,5 no total, incluindo 0,5 públicos"],["Pesados por 500 m² de Ac","1 no total, incluindo 0,5 públicos"]]);
+     }else note("Empreendimentos turísticos · 1 ligeiro por unidade de alojamento e 1 pesado por 20 unidades. Confirmar o enquadramento do empreendimento.");
+     note("Verificar mobilidade condicionada, estudos e exceções dos n.os 2 a 5. Confirmar risco de inundação e nível freático antes de prever caves. "+general);
+     cite("Palmela · PDM, art. 51.º","https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513","51");
+     return;
+   }
+   if(m==="barreiro"){
+     const url="https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934";
+     let article;
+     if(housing){
+       article="23";
+       lpReportTable(section,[["Habitação consolidada · construção ou reconstrução","Procurar garantir 1 lugar por fogo e 1 por 30 m² de atividade económica."],["Reconversão · art. 24.º","1 lugar por fogo no lote, além de prever estacionamento público. Verificar a componente económica."],["Expansão · art. 25.º","Consultar a ficha da unidade de planeamento."]]);
+       note("Confirmar acesso interno e condições da cave, incluindo o risco de inundação.");
+     }else if(commerce){
+       article="28";
+       note("Comércio retalhista, grossista e hipermercados · até 1 000 m², 1 lugar por 30 m². Acima de 1 000 até 2 500 m², 1 por 25 m². Acima de 2 500 até 4 000 m², 5 por 100 m² de venda e 1 pesado por 500 m² de armazenagem. Acima de 4 000 m², estudo próprio com o mínimo do escalão anterior. Confirmar separadamente serviços.");
+     }else if(industry){
+       article="29";
+       note("Indústria e armazéns · 1 lugar por 100 m² de área bruta de construção para pessoal e visitantes, pelo menos 30% fora do lote. Cargas, descargas e estacionamento de pesados no interior.");
+     }else if(inputs.use==="Turismo"){
+       article="26";note("Hotéis · reservar 2 lugares privativos por 5 quartos e prever espaço para pesados de passageiros. Em expansão, pelo menos 1 pesado por 70 quartos.");
+     }else{
+       article="27";note("Salas de espetáculos · divergência entre a epígrafe e o texto republicado. Confirmar a redação aplicável com o município antes de dimensionar.");
+     }
+     note(general);
+     cite("Barreiro · PDM, art. "+article+".º",url,article);
+     return;
+   }
    if(m==="moita"&&(housing||commerce||industry)){
      note(housing?"Moita · 1 lugar por fogo e/ou unidade de ocupação em habitação, incluindo comércio ou serviços no primeiro piso, fora dos núcleos antigos e do âmbito de loteamento ou impacte semelhante.":"Moita · para edifícios exclusivamente de comércio, serviços, armazenagem ou indústria, verificar os mínimos da Portaria 75/2024 na redação aplicável, sem acréscimos públicos do artigo 55.º, n.º 4.");
      note("Núcleos antigos exigem análise individual. Confirmar alternativas, dispensa e compensação com o município. "+general);

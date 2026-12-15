@@ -275,6 +275,17 @@ async function verifyIdentity(page, fixture) {
   const warning = 'REN · cobertura vetorial da DGT por confirmar';
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
+  const parking=normalize(await report.locator('.lp-r-parking').innerText());
+  if(fixture.municipio==='lisboa'){
+    assert.match(parking,/abaixo de t3 0,70 0,90 1 1/);
+    assert.match(parking,/150 m² 1 1,25 1,35 1,50/);
+    assert.match(parking,/0–0,10 0,25–0,40 0,40–0,60 0,40–0,60/);
+    assert.equal(await report.locator('.lp-r-parking a[href*="ANEXO_X"]').count(),3);
+  }else if(fixture.municipio==='palmela')assert.match(parking,/total por fogo 2 lugares.*0,5 lugares publicos por fogo/);
+  else if(fixture.municipio==='barreiro')assert.match(parking,/consolidada.*reconversao.*expansao/);
+  else if(fixture.municipio==='moita')assert.match(parking,/1 lugar por fogo.*nucleos antigos/);
+  else if(fixture.municipio==='sesimbra')assert.doesNotMatch(parking,/1,5 lugares/);
+  if(fixture.municipio!=='setubal')assert.doesNotMatch(parking,/t4 a t6|30 m² por lugar de ligeiro/);
   assert.equal(findings.includes(warning),gap);
   assert.equal(details.includes(warning),gap);
   const areasOnly=['lisboa','palmela','setubal','sintra','vila franca de xira'].includes(fixture.municipio);
@@ -451,6 +462,11 @@ async function verifyMunicipalGap({page,select}) {
 }
 
 async function verifyParking({page,select}) {
+  const H3={...fixtures.find(f=>f.municipio==='sesimbra'),designation:'Espaços H3'};
+  await select(H3);
+  await preview(page);
+  assert.match(normalize(await page.locator('#lp-preview-content .lp-r-parking').innerText()),/1,5 lugares.*0,5 lugares por fogo, incluidos no total/);
+  await closeDialogs(page);
   // Synthetic positive control, distinct from the original point and its cartographic date.
   const sample={...fixtures.find(f=>f.municipio==='setubal'),sourceDate:'2026-09-30'};
   const table=page.locator('#lp-preview-content .lp-r-parking');
