@@ -1,0 +1,42 @@
+name: Publish audited legal index
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-legal-index.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: legal-link-audit
+          run-id: 49620563746
+          github-token: ${{ github.token }}
+          path: /tmp/legal-index
+      - name: Validate artifact and publish
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('/tmp/legal-index')
+          a=json.loads((p/'legal-link-audit.json').read_text())
+          js=(p/'legal-article-index.js').read_text()
+          idx=json.loads(js.split(' = ',1)[1].rstrip(';\n'))
+          assert a['parsed']==28 and a['sources']==32
+          assert sum(map(len,idx.values()))==a['verified_fragments']==10307
+          assert all(isinstance(v,str) and len(v)>=18 for d in idx.values() for v in d.values())
+          for n in ('legal-article-index.js','legal-link-audit.json'):
+              pathlib.Path('data',n).write_bytes((p/n).read_bytes())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/legal-article-index.js data/legal-link-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publicar índice auditado de 28 diplomas oficiais"
+          git push origin HEAD:main
