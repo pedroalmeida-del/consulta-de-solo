@@ -1,7 +1,6 @@
 name: Validar mapa e catálogos
 on:
   push:
-    branches: [main]
     paths:
       - 'index.html'
       - 'data/**'
@@ -17,4 +16,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/validate-map.mjs
-      - run: node scripts/check-legal-coverage.mjs --no-write --require-complete
+      - run: node scripts/check-legal-coverage.mjs --require-complete
+      - run: git diff --exit-code -- data/legal-reference-coverage.json

@@ -3,11 +3,15 @@ name: Validar orquestração do PDM
 on:
   push:
     paths:
+      - 'AGENTS.md'
+      - '.codex/**'
       - 'docs/orquestracao/**'
       - 'scripts/validate-orchestration.mjs'
       - '.github/workflows/validate-orchestration.yml'
   pull_request:
     paths:
+      - 'AGENTS.md'
+      - '.codex/**'
       - 'docs/orquestracao/**'
       - 'scripts/validate-orchestration.mjs'
       - '.github/workflows/validate-orchestration.yml'
@@ -23,5 +27,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/validate-orchestration.mjs
-      - run: node scripts/validate-orchestration.mjs --proximas
+      - run: node scripts/validate-orchestration.mjs --sessao

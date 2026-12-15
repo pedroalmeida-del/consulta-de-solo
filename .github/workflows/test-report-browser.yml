@@ -1,9 +1,14 @@
 name: Validar ficha PDF no navegador
 on:
   push:
-    branches: [main]
     paths:
       - index.html
+      - legal.html
+      - scripts/build-legal-article-index.py
+      - scripts/check-legal-coverage.mjs
+      - .github/workflows/legal-links.yml
+      - data/legal-*
+      - data/legal-sections/**
       - scripts/test-report-browser.mjs
       - scripts/test-point-browser.mjs
       - scripts/test-aml-browser.mjs
@@ -18,11 +23,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - run: node scripts/test-report-browser.mjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2 @turf/turf@7.2.0
       - run: LP_VISUAL_TEST=1 node scripts/test-point-browser.mjs
       - run: node scripts/test-aml-browser.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ficha-pdf-exemplo-ficticio
           path: test-output/

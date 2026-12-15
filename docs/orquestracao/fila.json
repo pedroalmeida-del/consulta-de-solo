@@ -158,7 +158,7 @@
       "id": "PDM-008",
       "titulo": "Cruzar fontes municipais e cartas da REN nos seis casos de cobertura pendente",
       "prioridade": "P1",
-      "estado": "aberta",
+      "estado": "em_curso",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-006"],
@@ -209,6 +209,45 @@
       "evidencias": [],
       "bloqueio": "O servidor municipal devolveu uma página de bloqueio no teste de acesso direto do Chrome. A incidência por lote não está confirmada nesse ambiente.",
       "proximo_passo": "Verificar se a entidade gestora disponibiliza um serviço público alternativo para integração web. Não repetir a consulta bloqueada sem mudança das condições."
+    },
+    {
+      "id": "PDM-011",
+      "titulo": "Simplificar a retoma e retirar validações redundantes sem perder controlos",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-003"],
+      "criterios": [
+        { "id": "retoma", "descricao": "Integrar as orientações permanentes e recuperar tarefas executáveis, bloqueios e última evidência sem reler todo o histórico." },
+        { "id": "testes", "descricao": "Eliminar duplicação do teste de PDF, distinguir alterações de fontes de alterações visuais e impedir regressões na cobertura das referências." },
+        { "id": "revisao", "descricao": "Rever independentemente os controlos de qualidade, os casos de falha e a reversibilidade." }
+      ],
+      "evidencias": [
+        {"criterio":"retoma","referencia":"scripts/validate-orchestration.mjs","resultado":"--sessao distingue tarefas elegíveis, provas em falta, dependências e bloqueios. --proximas mantém a saída JSON.","verificado":true},
+        {"criterio":"testes","referencia":".github/workflows/test-report-browser.yml","resultado":"Uma chamada ao teste do PDF por revisão do código. A comparação de fontes distingue mudanças visuais e novas referências. O modo estrito rejeitou catálogo vazio e regra sem artigo.","verificado":true},
+        {"criterio":"revisao","referencia":"data/legal-reference-coverage.json","resultado":"Revisor independente reproduziu o relatório completo, os cenários de atualização e os testes negativos de prova, URL e aprovação.","verificado":true}
+      ],
+      "auditoria": {"agente":"auditoria","revisor":"auditoria_fluxos","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"aprovado"},
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-012",
+      "titulo": "Verificar o contacto com elementos lineares da REN da DGT",
+      "prioridade": "P1",
+      "estado": "em_curso",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-006"],
+      "criterios": [
+        { "id": "fonte", "descricao": "Verificar o inventário e geometrias reais da coleção linear e distingui-los dos polígonos." },
+        { "id": "incidencia", "descricao": "Testar pontos, atravessamentos, limites, buracos, falsa interseção por caixa envolvente e falhas no mapa e no relatório sem criar áreas de proteção presumidas." },
+        { "id": "revisao", "descricao": "Obter verificação cartográfica independente dos casos críticos." }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Conferir a coleção linear da DGT e a precisão disponível antes de definir os testes de contacto."
     }
   ]
 }
