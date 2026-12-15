@@ -80,15 +80,31 @@ def source_urls():
         u=r.get("source","")
         if RX_URL.fullmatch(u): urls.add(u)
     return sorted(urls)
+def browser_html(u):
+    # DR currently serves an application shell to a plain HTTP client.
+    # Render the official page, without relying on third-party mirrors.
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        browser=p.chromium.launch(channel="chrome",headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        try:
+            page=browser.new_page(locale="pt-PT")
+            page.goto(u,wait_until="domcontentloaded",timeout=35000)
+            page.wait_for_function(r"() => /(?:^|\n)\s*(?:Artigo|Art\.)\s+\d+/im.test(document.body.innerText)",timeout=25000)
+            if urlparse(page.url).hostname not in ("diariodarepublica.pt","www.diariodarepublica.pt"): raise ValueError("unexpected browser redirect")
+            return page.content()
+        finally: browser.close()
 def fetch(u):
     i=urlparse(u).path.rstrip("/").split("/")[-1]
     try:
         r=requests.get(u,headers={"User-Agent":"Mozilla/5.0 (compatible; ConsultaDeSoloLegalAudit/1.0)"},timeout=(12,45))
         r.raise_for_status()
         if urlparse(r.url).hostname not in ("diariodarepublica.pt","www.diariodarepublica.pt"): raise ValueError("unexpected redirect")
-        idx,report=index_document(r.text)
-        if not report["headings"]: raise ValueError("no article headings recognized")
-        return i,idx,{"source":u,"status":"parsed",**report,"verified_fragments":len(idx),"source_sha256":hashlib.sha256(r.content).hexdigest()}
+        html=r.text; mode="http"
+        idx,report=index_document(html)
+        if not report["headings"]:
+            html=browser_html(u); mode="browser"; idx,report=index_document(html)
+        if not report["headings"]: raise ValueError("no article headings recognized after browser rendering")
+        return i,idx,{"source":u,"status":"parsed","retrieval":mode,**report,"verified_fragments":len(idx),"source_sha256":hashlib.sha256(html.encode()).hexdigest()}
     except Exception as e:
         return i,{},{"source":u,"status":"failed","error":str(e)[:300],"verified_fragments":0}
 def selftest():
@@ -101,11 +117,11 @@ def main():
     if "--self-test" in sys.argv: return
     urls=source_urls()
     idx={}; audit=[]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         for i,entries,r in pool.map(fetch,urls):
             if entries: idx[i]=entries
             audit.append(r)
-            print(r["status"],i,r["verified_fragments"],flush=True)
+            print(r["status"],i,r["verified_fragments"],r.get("error",""),flush=True)
     (OUT/"legal-article-index.js").write_text("/* Generated only from unique passages in official DR documents. */\nconst LP_LEGAL_ARTICLE_INDEX = "+json.dumps(idx,ensure_ascii=False,sort_keys=True,separators=(",",":"))+";\n")
     (OUT/"legal-link-audit.json").write_text(json.dumps({"sources":len(urls),"parsed":sum(r["status"]=="parsed" for r in audit),"verified_fragments":sum(r["verified_fragments"] for r in audit),"documents":audit},ensure_ascii=False,indent=2)+"\n")
     if not idx: raise SystemExit("No documents indexed; do not publish an empty verification.")
