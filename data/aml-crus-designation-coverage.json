@@ -5536,5 +5536,21 @@
     }
   ],
   "ruleFile": "data/aml-pdm-parameter-rules.json",
-  "recalculated": "2026-12-15"
+  "recalculated": "2026-12-15",
+  "recovery": {
+    "generatedUtc": "2026-12-15T15:55:19.636346+00:00",
+    "attempts": [
+      {
+        "municipio": "cascais",
+        "dtcc": "1105",
+        "completePages": false,
+        "pages": 10,
+        "expectedFeatures": 2001,
+        "features": 1000,
+        "designations": 24,
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      }
+    ],
+    "policy": "Sequential requests; stop on HTTP 429; replace only completely paginated municipal snapshots."
+  }
 }
