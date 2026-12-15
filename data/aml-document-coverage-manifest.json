@@ -5,7 +5,10 @@
     "data/aml-document-library.json",
     "data/aml-document-library-supplement.json",
     "data/aml-supplemental-document-library.json",
-    "data/aml-legal-link-audit.json"
+    "data/aml-legal-link-audit.json",
+    "data/aml-candidate-access-enriched.json",
+    "data/aml-snit-reconciliation.json",
+    "data/aml-ue-verified-sources.json"
   ],
   "uniqueMunicipalityUrlReferences": 2458,
   "perMunicipality": [
@@ -750,7 +753,7 @@
     "Confrontar lista SNIT em vigor com todos os PDM, PP e PU; catálogo de serviços atual cobre 17 municípios, não prova exaustividade.",
     "Completar fontes municipais de alvarás e UE e documentação integral de cada processo; não equiparar identificador de mapa a documento.",
     "Validar versões e incidência territorial, bem como aditamentos e revogações.",
-    "Quatro bibliotecas base já ligadas à aplicação; concluir validação e integração espacial dos restantes inventários e candidatos.",
+    "Biblioteca documental integra candidatos e referências SNIT; sete inventários municipais consultáveis em separador próprio. Validar pertinência, títulos e integração espacial.",
     "Investigar os 755 erros técnicos da auditoria; validar pertinência e conteúdo integral de cada documento, bem como vigência e ligação espacial.",
     "Confirmar integralmente os artigos e alterações por designação, incluindo medidas preventivas e regras específicas. Inventário de atributos completo; parâmetros e vigência integral ainda por validar."
   ],
@@ -1283,5 +1286,12 @@
       "rowsExtracted": 0,
       "blocker": "Interface com filtros obrigatórios de região, município e instrumento; lista nominal não extraída. Contagem anterior de 183 não substitui reconciliação individual."
     }
+  },
+  "applicationIntegration": {
+    "inventoryFiles": 7,
+    "inventorySourceRows": 2916,
+    "documentCandidateFile": "data/aml-candidate-access-enriched.json",
+    "snitFile": "data/aml-snit-reconciliation.json",
+    "note": "Inventários carregados sob pedido; consulta por número de alvará/processo. Correspondência exata não confirma identidade ou incidência territorial. Registos de fonte, não contagem de alvarás únicos. Catálogo de camadas Montijo não incluído na contagem."
   }
 }
