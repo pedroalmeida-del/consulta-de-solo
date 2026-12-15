@@ -1,0 +1,18 @@
+name: Validar cálculos geométricos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'scripts/test-geometry.mjs'
+      - '.github/workflows/test-geometry.yml'
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock @turf/turf@7.2.0
+      - run: node scripts/test-geometry.mjs
