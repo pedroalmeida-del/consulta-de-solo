@@ -58,7 +58,13 @@ function visit(id, active) {
 }
 for (const id of tasks.keys()) visit(id, new Set());
 
-const events = read('historico.jsonl').trim().split(/\r?\n/).map((line) => JSON.parse(line));
+const readEvents = file => read(file).trim().split(/\r?\n/).map(line => JSON.parse(line));
+const productEvents = readEvents('aplicacao.jsonl');
+for (const event of productEvents) {
+  assert(event.tipo !== 'consumo' && !('janela' in event) && !('tokens' in event),
+    'Guardar métricas da conta apenas em privado');
+}
+const events = [...readEvents('historico.jsonl'), ...productEvents];
 let previousTime = 0;
 for (const [index, event] of events.entries()) {
   const time = Date.parse(event.data);

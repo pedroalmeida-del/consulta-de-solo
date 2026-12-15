@@ -73,6 +73,31 @@ assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — 
 // Cross-municipality regression: every extracted rule is exercised for two operations.
 const gateBase={...base,total:1000,zones:[{...base.zones[0],versionUnique:true}]};
 assert(env.interpretGate(gateBase,{area:1000}).ok);
+const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
+const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
+assert(matchedStart>=0&&matchedEnd>matchedStart&&ogcStart>=0&&ogcEnd>ogcStart,'OGC source missing');
+const sourceDGT='https://ogcapi.dgterritorio.gov.pt/collections/';
+const descriptor={d:{url:sourceDGT+'crus/items'}};
+const zoneFeatures=[{id:1},{id:2}];
+const next=[{rel:'next',href:'?offset=1'}];
+const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,matchedEnd)+html.slice(ogcStart,ogcEnd)+'return ogcFeatures;');
+const pages=async(responses)=>runOgc(async()=>{
+ assert(responses.length,'unexpected additional OGC page');
+ return responses.shift();
+},v=>new URLSearchParams(v),sourceDGT)(descriptor,'-9,38,-8,39');
+for(const features of [[],zoneFeatures.slice(0,1)]){
+ const response=await pages([{features,numberMatched:2}]);
+ assert(response.limited,'truncated OGC response must be partial without a next link');
+ assert(!env.interpretGate({...gateBase,complete:!response.limited},{area:1000}).ok,'even full geometric coverage must not override incomplete OGC pagination');
+}
+for(const lastCount of [undefined,2]){
+ const response=await pages([{features:[zoneFeatures[0]],numberMatched:2,links:next},{features:[zoneFeatures[1]],numberMatched:lastCount}]);
+ assert.equal(response.limited,false,'complete pagination must not be partial');
+ assert.deepEqual(response.features,zoneFeatures);
+}
+assert((await pages([{features:[zoneFeatures[0]],numberMatched:3,links:next},{features:[zoneFeatures[1]]}])).limited,'first page total must survive an omitted last page count');
+assert((await pages(Array.from({length:4},()=>({features:[zoneFeatures[0]],links:next})))).limited,'pagination still open at the safety limit must be partial');
+assert.equal((await pages([{features:zoneFeatures}])).limited,false,'absent count must preserve support for non-paginated responses');
 const oldMap={...gateBase,zones:[{...gateBase.zones[0],p:{municipio:"setubal",data_pub_origem:"2020-01-01",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Espaços habitacionais consolidados"}}]};
 assert(!env.interpretGate(oldMap,{area:1000}).ok,"old cartography must suspend estimation");
 assert.match(env.reportDecision(oldMap).status,/condicionado/,"summary must agree with the date gate");

@@ -28,7 +28,7 @@
       "id": "PDM-002",
       "titulo": "Preparar um piloto de pré-viabilidade com casos reais na AML",
       "prioridade": "P1",
-      "estado": "aberta",
+      "estado": "em_curso",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-001"],
@@ -37,9 +37,11 @@
         { "id": "ficha", "descricao": "Comparar a ficha e o PDF com a leitura manual das fontes e confirmar a suspensão de estimativas quando faltam pressupostos materiais." },
         { "id": "revisao", "descricao": "Obter revisão independente das conclusões e registar as diferenças e a sua resolução." }
       ],
-      "evidencias": [],
+      "evidencias": [
+        { "criterio": "casos", "referencia": "docs/piloto-aml.md#setúbal", "resultado": "Confirmados um ponto interior, a classe lida na nova C2.1 e um vértice partilhado por três objetos. A amostra de condicionante em Alcochete continua por confirmar.", "verificado": false }
+      ],
       "bloqueio": null,
-      "proximo_passo": "Selecionar amostras a partir da auditoria de interpretação e da matriz de lacunas da AML."
+      "proximo_passo": "Obter uma delimitação REN oficial com cobertura confirmada e comparar a ficha e o PDF dos casos reais com as fontes manuais."
     },
     {
       "id": "PDM-003",
@@ -63,6 +65,26 @@
         { "criterio": "retoma", "referencia": "docs/orquestracao/validacao.md#fila-retoma-e-medição-de-consumo", "resultado": "Um novo processo recuperou o bloqueio, a alternativa, os esforços, o próximo passo e a tarefa independente sem histórico de conversa.", "verificado": true },
         { "criterio": "piloto", "referencia": "docs/orquestracao/validacao.md#revisão-com-o-caso-real-de-setúbal", "resultado": "As verificações do documento, da geometria CRUS, do regulamento e da nova planta municipal estabeleceram limites reproduzíveis da conclusão.", "verificado": true }
       ],
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-004",
+      "titulo": "Suspender conclusões quando a resposta OGC é parcial",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-003"],
+      "criterios": [
+        { "id": "ponto", "descricao": "CRUS e CAOP por ponto mantêm classificação e localização por confirmar quando o total anunciado é superior ao devolvido." },
+        { "id": "poligono", "descricao": "A paginação completa mantém o comportamento. Uma resposta parcial em fonte relevante suspende estimativas no fluxo poligonal." }
+      ],
+      "evidencias": [
+        { "criterio": "ponto", "referencia": "scripts/test-point-browser.mjs", "resultado": "Chrome confirmou o aviso explícito, a falta de confirmação CRUS e CAOP e a suspensão da estimativa.", "verificado": true },
+        { "criterio": "poligono", "referencia": "scripts/validate-map.mjs", "resultado": "Passaram os testes de paginação e bloqueio. A auditoria reproduziu no fluxo poligonal cobertura integral, resposta vazia e condicionante parcial.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_revisao", "referencia": "docs/piloto-aml.md#regressão-de-respostas-incompletas", "resultado": "aprovado" },
       "bloqueio": null,
       "proximo_passo": null
     }
