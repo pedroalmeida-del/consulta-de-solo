@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'data/**'
       - 'scripts/validate-map.mjs'
+      - 'scripts/check-legal-coverage.mjs'
       - '.github/workflows/validate-map.yml'
   workflow_dispatch:
 permissions:
@@ -16,3 +17,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/validate-map.mjs
+      - run: node scripts/check-legal-coverage.mjs --no-write --require-complete
