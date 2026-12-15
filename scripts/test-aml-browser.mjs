@@ -294,7 +294,7 @@ async function verifyIdentity(page, fixture) {
     amadora:/t4 ou superior.*abaixo de 150 m²/,
     loures:/suspendeu o anexo iv.*t2 e t3 1,5 lugares.*20% publicos/,
     mafra:/150 m² ou em t4.*divergencia/,
-    montijo:/loteamento urbano.*edificacao isolada/,
+    montijo:/coletiva · ate t3 1 lugar por fogo.*t4 ou superior 2 lugares por fogo.*2023.*loteamento urbano.*edificacao isolada/,
     odivelas:/t3 e t4 2 t5 2,5 acima de t5 3.*20%/,
     sintra:/t2 2 t3 e t4 3 t5 ou superior 4.*500 m²/,
     'vila franca de xira':/quadro 8 do anexo i.*120.*300.*20%/,

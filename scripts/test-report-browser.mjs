@@ -96,6 +96,8 @@ const fixture=String.raw`
  check( parkingTest("lisboa","Comércio / serviços").includes("Retalho até 500"),"Uso e dimensão do comércio de Lisboa");
  check( parkingTest("palmela","Indústria / logística").includes("Pesados por 500"),"Atividades logísticas de Palmela");
  check( parkingTest("barreiro","Outro / a definir").includes("divergência"),"Divergência na republicação do Barreiro");
+ check( parkingTest("montijo","Comércio / serviços").includes("exatamente em 2 000 m²"),"Montijo · lacuna entre escalões comerciais");
+ check( parkingTest("montijo","Indústria / logística").includes("0,5 de pesado por 500 m²"),"Montijo · estacionamento de pesados");
  const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=";
  const map=await lpReportLocationMap(setCtx,async()=>png);
  check(map.querySelectorAll("svg image").length>0&&map.querySelector("svg path"),"mapa de localização com geometria e tiles");
