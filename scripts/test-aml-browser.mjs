@@ -595,6 +595,32 @@ async function verifyResidual({page, state}) {
   console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
+async function verifyPointNavigation({page,select}){
+  const original=page.viewportSize();
+  try{
+    for(const viewport of [original,{width:390,height:844},{width:320,height:680}]){
+      await page.setViewportSize(viewport);
+      await select(fixtures.find(f=>f.municipio==='setubal'));
+      const nav=page.locator('#lp-nav');
+      const area=await page.locator('#lp-pq-area').inputValue();
+      assert.match(await page.locator('#lp-pq-next').innerText(),/Próximo passo/);
+      for(const id of ['lp-conditions','lp-audit']){
+        await page.selectOption('#lp-section-choice',id);
+        assert(await page.locator('#'+id).evaluate(el=>document.activeElement===el && el.getBoundingClientRect().top<innerHeight));
+      }
+      assert(await page.locator('#lp-audit details').first().evaluate(e=>e.open));
+      await nav.locator('[data-jump="out"]').click();
+      const top=await page.locator('#lp-pq-status').boundingBox();
+      const bar=await nav.boundingBox();
+      assert(top.y>=bar.y+bar.height && top.y<viewport.height/2,'O resumo deve mostrar a conclusão');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Sem deslocação horizontal');
+      await nav.locator('[data-jump="map"]').click();
+      assert(await page.locator('#aml-address').evaluate(e=>e.getBoundingClientRect().top>=0));
+      assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+    }
+  }finally{await page.setViewportSize(original)}
+}
+
 async function run() {
   await fs.mkdir(output, {recursive: true});
   const harness = await openAmlBrowser();
@@ -625,6 +651,7 @@ async function run() {
         await closeDialogs(page);
       }
     }
+    await verifyPointNavigation(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);

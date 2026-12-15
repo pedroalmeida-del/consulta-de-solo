@@ -294,6 +294,40 @@
       ],
       "bloqueio": null,
       "proximo_passo": "Cruzamento por perímetro em Lisboa e em Sesimbra (plantas locais, exceções à suspensão e prevalência dos planos). Completar usos mistos. Validar com plantas e títulos reais os lugares implantáveis, acessos e restrições de caves."
+    },
+    {
+      "id": "PDM-015",
+      "titulo": "Apresentar a próxima ação e facilitar o regresso ao resumo e mapa",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": ["PDM-013"],
+      "criterios": [
+        {"id":"percurso","descricao":"Consultar pormenores e fontes e regressar à conclusão e ao mapa sem perder a área."}
+      ],
+      "evidencias": [
+        {"criterio":"percurso","referencia":"scripts/test-aml-browser.mjs","resultado":"Consulta simulada em 320, 390 e 1440 px, inspeção visual em 390 e 1220 px. Próxima ação reutilizada da ficha PDF. Sem alterações aos critérios de cálculo.","verificado":true}
+      ],
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-016",
+      "titulo": "Verificar o percurso completo de delimitação, análise e PDF da beta",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-015"],
+      "criterios": [
+        {"id":"fluxo","descricao":"Pesquisa, desenho e comparação de resultados em telemóvel e computador sem duplicar controlos ou ocultar incertezas."},
+        {"id":"real","descricao":"Distinguir por município os resultados de casos reais, simulados e lacunas de fontes."},
+        {"id":"auditoria","descricao":"Auditar as conclusões e confrontar o resumo com as fontes e o PDF."}
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Verificar o desenho do limite a partir da consulta pontual em telemóvel, incluindo cancelar, alterar e regressar ao mapa."
     }
   ]
 }
