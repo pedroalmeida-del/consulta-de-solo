@@ -1374,7 +1374,7 @@
   }
   
   // Reviewed article references; exact zone matching only, no automatic building capacity.
-  const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","odivelas","oeiras","sesimbra","sintra","vila franca de xira"]);
+  const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","moita","odivelas","oeiras","sesimbra","sintra","vila franca de xira"]);
   let lpAdditionalRulesPromise=null;
   function lpLoadAdditionalRules(){
     if(!lpAdditionalRulesPromise)lpAdditionalRulesPromise=fetch("./data/aml-pdm-parameter-rules.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(data=>{if(!Array.isArray(data.rules)||!data.municipalities)throw Error("Catálogo inválido");return data;}).catch(e=>{lpAdditionalRulesPromise=null;throw e;});
