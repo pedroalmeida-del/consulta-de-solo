@@ -1,0 +1,19 @@
+name: Auditar casos espaciais reais
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/audit-real-sites.mjs'
+      - '.github/workflows/audit-real-sites.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-real-sites.mjs
