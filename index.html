@@ -2913,7 +2913,20 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      return;
    }
    if(m==="montijo"){
-     note("Montijo · o art. 85.º do PDM de 1997 remete para a Portaria 1182/92 no licenciamento de loteamento urbano. Confirmar o enquadramento atual da remissão, o plano da unidade de gestão e a repartição pública e privada por uso. Verificar exceções em zonas a preservar. Esta remissão não determina a dotação de uma edificação isolada.");
+     note("Montijo · edificação segundo o art. 77.º do regulamento municipal de 2018, com alteração em 2023. Confirmar a operação, o plano, a versão aplicável e o título.");
+     if(housing){
+       section.append(lpEl("strong","","Edificação · lugares no interior do edifício ou da parcela"));
+       lpReportTable(section,[["Unifamiliar e bifamiliar","1 lugar por fogo"],["Coletiva · até T3","1 lugar por fogo"],["Coletiva · T4 ou superior","2 lugares por fogo"]]);
+       note("Confirmar exceções do n.º 7, incluindo a alteração de 2023 para promoção pública de habitação social ou arrendamento acessível. Uma exceção exige justificação técnica. Os lugares exigidos para habitação ficam integrados nas respetivas frações.");
+     }else if(commerce){
+       lpReportTable(section,[["Comércio · acima de 300 e abaixo de 2 000 m² de área bruta","1,5 lugares por 100 m²"],["Comércio · acima de 2 000 m²","4,5 ligeiros por 100 m² e previsão de pesados conforme a atividade"],["Serviços","1 lugar por 100 m² de área bruta de construção"]]);
+       note("No comércio, prever lugares no interior do prédio ou parcela e verificar legislação específica. Confirmar atividades até 300 m² ou exatamente em 2 000 m². Os escalões do n.º 3 não resolvem esses casos.");
+     }else if(industry)note("Indústria ou armazenagem · no interior do edifício ou parcela, 1 lugar de ligeiro por 150 m² de área bruta de construção e 0,5 de pesado por 500 m². Confirmar o enquadramento da logística.");
+     else note("Confirmar o enquadramento do uso antes de determinar a dotação ou a necessidade de estudo de tráfego.");
+     note("Art. 78.º · no interior do edifício, mínimo de 2,50 × 5 m por lugar ou 3 × 5 m por veículo em garagem individual. Antes de contar lugares em cave, verificar estrutura, manobra, circulação, acessos e acessibilidade.");
+     note("Loteamento urbano · o art. 85.º do PDM de 1997 remete para a Portaria 1182/92. Confirmar a remissão atual, o plano da unidade de gestão e a repartição pública e privada. Esta regra de loteamento não determina a dotação de uma edificação isolada.");
+     cite("Montijo · Edital 242/2018, arts. 77.º e 78.º","https://files.diariodarepublica.pt/2s/2018/03/043000000/0660006625.pdf#page=17");
+     cite("Alteração do art. 77.º, n.º 7, alínea d)","https://files.diariodarepublica.pt/2s/2023/11/214000000/0031800318.pdf#page=1");
      cite("Montijo · PDM original, art. 85.º","https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305","85");
      return;
    }
@@ -3048,17 +3061,46 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(m==="sesimbra"){
      const doc="https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982";
-     if(ctx.zones.length!==1||!/^(?:espacos? )?h[34]$/.test(amlNorm(ctx.zones[0].p.designacao_no_plano||""))||!(housing||commerce||inputs.use==="Turismo")){
-       note("Sesimbra · confirmar o espaço e a disposição específica do local. Os rácios dos espaços H3 e H4 não podem ser adotados apenas com uma classificação urbana genérica. Verificar remissões, regras especiais e eventuais suspensões.");
-       cite("Sesimbra · regulamento municipal do PDM",doc);
-       return;
+     const maps="https://www.sesimbra.pt/cmsesimbra/uploads/document/file/";
+     const pu="https://files.diariodarepublica.pt/2s/2008/07/126000000/2912029125.pdf";
+     const zone=ctx.zones.length===1?amlNorm(ctx.zones[0].p.designacao_no_plano):"";
+     const urban=zone==="urbano/urbanizavel",localPlan=ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>["instrument","procedure"].includes(lpReportKind(h)));
+     const ref=/^(?:espaco(?: residencial)? |espacos(?: residenciais)? )?h[34]$/.test(zone);
+     const showSubzone=ref&&!localPlan&&(housing||commerce||inputs.use==="Turismo");
+     const showLocal=urban||ref&&localPlan;
+     if(showSubzone){
+       note("Sesimbra · referência H3 e H4. Confirmar a qualificação atual e as regras locais que podem alterar a dotação.");
+       if(housing)lpReportTable(section,[["Total por fogo","1,5 lugares"],["Componente pública","0,5 lugares por fogo, incluídos no total"]]);
+       else note(commerce?"Comércio, serviços e similares de hotelaria · 1 lugar por 50 m² no total e a mesma dotação pública. Não somar as duas linhas.":"Unidades hoteleiras · 0,75 lugares por quarto no total. Confirmar o enquadramento do empreendimento.");
+     }else{
+       note("Sesimbra · dotação por confirmar. A classificação urbana genérica não identifica a subzona. Verificar a planta, os planos de urbanização e de pormenor e o título antes de usar os rácios do PDM.");
+       if(showLocal){
+         section.append(lpEl("strong","","Regras locais a verificar · sem atribuição ao terreno"));
+         note("Vila de Sesimbra (U01) · o art. 81.º distingue novas construções sem demolição prévia em H5 do programa de conjunto em H6. Não transpor os lugares do conjunto para cada lote.");
+         note("Quinta do Conde · verificar primeiro o PU. No Pinhal do General, o plano de pormenor prevalece na sua área. O art. 11.º do PU distingue loteamento de edificação.");
+         if(housing){
+           note("Edificação residencial no PU · no lote, pelo menos 1 lugar privado por fogo* ou 1 por 120 m² de superfície total de pavimentos (STP). *Acresce 1 lugar se a STP por fogo for igual ou superior a 150 m².");
+           note("Área central e HC1 a HC3 · verificar estacionamento privado em cave e acessos. HB2 · nos lotes com frente de 5 m, é proibida a garagem e o estacionamento faz-se no espaço público frontal.");
+         }
+         if(commerce)note("Nas edificações, conferir o quadro do PU para o terciário por superfície total de pavimentos ou unidade de comércio e serviços.");
+       }
      }
-     note("Sesimbra · referência H3 e H4. Confirmar a qualificação atual, eventuais suspensões e as regras locais que podem alterar a dotação.");
-     if(housing)lpReportTable(section,[["Total por fogo","1,5 lugares"],["Componente pública","0,5 lugares por fogo, incluídos no total"]]);
-     else note(commerce?"Comércio, serviços e similares de hotelaria · 1 lugar por 50 m² no total e a mesma dotação pública. Não somar as duas linhas.":"Unidades hoteleiras · 0,75 lugares por quarto no total. Confirmar o enquadramento do empreendimento.");
+     note("Nas áreas urbanizáveis, cruzar o limite com a planta 0.1 e os extratos 1 a 4 das exceções à suspensão e verificar atos posteriores.");
      note(general);
-     cite("Sesimbra · PDM, art. 103.º, n.º 4",doc,"103");
-     cite("H4 · remissão do art. 104.º, n.º 5",doc,"104");
+     if(showSubzone){
+       cite("Sesimbra · PDM, art. 103.º, n.º 4",doc,"103");
+       cite("H4 · remissão do art. 104.º, n.º 5",doc,"104");
+     }else cite("Sesimbra · PDM, art. 122.º, n.º 3",doc,"122");
+     if(showLocal){
+       cite("Vila · art. 81.º",doc,"81");
+       cite("Planta 1.1 · Sesimbra, Santana e Zambujal",maps+"11776/1_1_sesimbra_santana_zambujal.pdf");
+       cite("Planta 2.1 · Alfarim",maps+"11773/2_1_alfarim.pdf");
+       cite("Planta 3.1 · Quinta do Conde e Casal do Sapo",maps+"11777/3_1_quinta_conde_casal_sapo.pdf");
+       cite("PU · art. 4.º",pu+"#page=2");
+       cite("PU · art. 11.º",pu+"#page=3");
+       if(housing)cite("PU · arts. 15.º e 17.º",pu+"#page=4");
+     }
+     cite("Edital 35/2025 · exceções à suspensão",maps+"18882/edital_35_pdm.pdf");
      return;
    }
    if(m!=="setubal"){
