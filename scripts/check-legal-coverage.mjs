@@ -83,3 +83,22 @@ for(const r of rows)for(const ref of engine.present('art. '+r.article)){
 assert(presented<total.references,'No grouping occurred');
 assert.match(html,/\.lp-rule-card a\.lp-article-link,\.lp-rule-card a\.lp-legal-document\{display:inline;margin:0/,'Legal links must stay inline');
 console.log('Presentation: '+presented+' links, all located, 11 explicit regression cases.');
+
+ // The actual Setúbal central/housing cards now carry specific references on all displayed parameters.
+const setubalData=JSON.parse(html.match(/const lpSetubal2026References=(\[.*?\]);\n/)[1]);
+let setubalRows=0,setubalLinks=0;
+for(const r of setubalData.filter(r=>['120','123'].includes(r.article))){
+ for(const [key,value,label] of r.metrics){
+  const refs=engine.present(label||key,r.article);
+  assert(refs.length,'Missing row citation '+r.label+' '+key);
+  for(const ref of refs){
+   const t=engine.target(setubal,ref.article,ref.paragraph,ref.letter);
+   assert(['verified-text','verified-local'].includes(t?.level),'Unlocated Setúbal parameter '+r.label+' '+key+' '+[ref.article,ref.paragraph,ref.letter].filter(Boolean).join('/'));
+   setubalLinks++;
+  }
+  if(key==='Impermeabilização máxima')assert.equal(value,'70%','Citation must not change the calculation value');
+  setubalRows++;
+ }
+}
+assert(setubalRows>=66);
+console.log('Setúbal: '+setubalRows+' parameters, '+setubalLinks+' located citations.');
