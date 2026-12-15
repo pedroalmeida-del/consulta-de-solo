@@ -85,7 +85,9 @@ assert.match(html,/\.lp-rule-card a\.lp-article-link,\.lp-rule-card a\.lp-legal-
 console.log('Presentation: '+presented+' links, all located, 11 explicit regression cases.');
 
  // The actual Setúbal central/housing cards now carry specific references on all displayed parameters.
-const setubalData=JSON.parse(html.match(/const lpSetubal2026References=(\[.*?\]);\n/)[1]);
+const setubalMatch=html.match(/const lpSetubal2026References=(\[.*?\]);\r?\n/);
+assert(setubalMatch,'Catálogo de parâmetros de Setúbal não encontrado');
+const setubalData=JSON.parse(setubalMatch[1]);
 let setubalRows=0,setubalLinks=0;
 for(const r of setubalData.filter(r=>['120','123'].includes(r.article))){
  for(const [key,value,label] of r.metrics){

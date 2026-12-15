@@ -1,0 +1,110 @@
+// Optional integration test. Real CRUS and named municipal layers, simulated remaining services and imagery.
+// The browser stays offline. A restricted Node relay replays official responses for fixed public test points.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {openAmlBrowser,amlFixtures} from './test-aml-browser.mjs';
+
+const cases=[
+  {id:'setubal',city:'setubal',pt:[-8.8300833325992,38.53721645787658],fid:[202405],expect:/Cartografia anterior/i},
+  {id:'fronteira',city:'setubal',pt:[-8.829878715267022,38.538457411219746],fid:[201999,202132,202405],expect:/classificaç.*vers/i},
+  {id:'reservas',city:'seixal',pt:[-9.136,38.583],layers:[641,643,845],expect:/REN — delimitação municipal/},
+  {id:'seixal-4233',city:'seixal',pt:[-9.10121502073485,38.6154643370931],layers:[957],expect:/2.º aditamento ao alvará 4\/1981/},
+  {id:'seixal-4228',city:'seixal',pt:[-9.101771957077855,38.6209903061489],layers:[957],expect:/8\/88/},
+  {id:'palmela-247',city:'palmela',pt:[-8.91170768327842,38.64080921203],layers:[0],expect:/Plantas com aditamentos distintos \(3, 4\)/},
+];
+const remote=new Map([
+  ['https://ogcapi.dgterritorio.gov.pt/collections/crus/items','crus'],
+  ['https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/0/query',0],
+  ['https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer/957/query',957],
+  ...[641,643,845].map(n=>['https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/'+n+'/query',n]),
+]);
+await fs.mkdir('test-output',{recursive:true});
+const h=await openAmlBrowser(),{page,state,problems}=h;
+let current;
+const results=[];
+page.setDefaultTimeout(28000);
+await page.route('**/*',async route=>{
+  const url=new URL(route.request().url()),id=remote.get(url.origin+url.pathname);
+  const c=current;
+  if(!c||id===undefined||(id!=='crus'&&!c.layers?.includes(id)))return route.fallback();
+  const q=url.searchParams;
+  if(id==='crus'&&q.get('limit')!=='50'||id!=='crus'&&q.get('geometryType')!=='esriGeometryPoint')return route.fallback();
+  try{
+    const response=await fetch(url,{signal:AbortSignal.timeout(20000),redirect:'error'});
+    assert(response.ok,'HTTP '+response.status);
+    const json=await response.json();
+    assert(Array.isArray(json.features),JSON.stringify(json.error));
+    if(id==='crus')state.crusRequests++;
+    const rows=json.features.map(f=>f.properties?.fid??f.properties?.OBJECTID??f.properties?.objectid??f.id);
+    c.observed[id]=rows;
+    await route.fulfill({json,headers:{'access-control-allow-origin':'*'}});
+  }catch(e){
+    problems.push(c.id+' / '+id+' / '+e.message);
+    await route.fulfill({status:503,headers:{'access-control-allow-origin':'*'}}).catch(()=>{});
+  }
+});
+try{
+  for(const sample of cases){
+    current={...sample,observed:{}};
+    const c=current;
+    try{
+      await h.select({...amlFixtures.find(f=>f.municipio===c.city),pt:c.pt});
+      const quick=await page.locator('#lp-point-quick').innerText();
+      const cap=await page.locator('#lp-pq-capacity').innerText();
+      assert(!/Cenário indicativo|A interpretar|500\s*m²/.test(cap),cap);
+      assert(c.observed.crus?.length,'Sem amostra CRUS');
+      for(const id of c.fid||[])assert(c.observed.crus.includes(id),String(id));
+      for(const id of c.layers||[])assert(c.observed[id]?.length,'Sem registo municipal '+id);
+      if(c.id==='fronteira')assert.equal(await page.locator('#lp-pq-zone b').count(),3);
+      if(c.id==='reservas')for(const s of ['REN —','RAN —','Risco de incêndio'])assert(quick.includes(s),s);
+      if(c.id==='seixal-4233')await page.waitForSelector('#lp-planning .lp-zone-docs p',{state:'attached',timeout:3500});
+      const screen=quick+' '+await page.locator('#lp-planning').textContent();
+      assert.match(screen,c.expect);
+      await page.evaluate(async()=>{
+        Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async url=>{window.copiedPoint=url;}}});
+        await document.getElementById('aml-share').onclick();
+      });
+      const shared=new URL(await page.evaluate(()=>window.copiedPoint));
+      assert.deepEqual(['lon','lat'].map(k=>Number(shared.searchParams.get(k))),c.pt);
+      await h.preview();
+      const report=page.locator('#lp-preview-content');
+      const text=await report.innerText();
+      const reopened=await report.getByRole('link',{name:/Reabrir ponto/}).getAttribute('href');
+      assert.equal(reopened,shared.href);
+      assert.match(text,c.expect);
+      if(c.id==='reservas')for(const s of ['RAN —','Risco de incêndio'])assert(text.includes(s),s);
+      if(c.id==='seixal-4233'){
+        assert.equal(await report.locator('a[href*="aviso_aditamento_10_2024.pdf"]').count(),1);
+        assert(!text.includes('408 m²'),'O aviso não identifica o lote selecionado.');
+      }
+      if(c.id==='seixal-4228')assert(!text.includes('10/2024'));
+      assert.doesNotMatch(await report.locator('.lp-r-capacity').innerText(),/Cenário (base )?pelo índice global|500\s*m²/);
+      await page.evaluate(()=>{window.print=()=>{};});
+      await page.locator('#lp-preview-print').click();
+      await page.emulateMedia({media:'print'});
+      const print=page.locator('#aml-print');
+      assert(await print.isVisible());
+      assert.match(await print.innerText(),c.expect);
+      await print.evaluate(el=>{
+        const label=document.createElement('strong');
+        label.textContent='Ensaio com fontes parcialmente simuladas · sem validade para o prédio';
+        el.prepend(label);
+      });
+      const pdf=await page.pdf({path:'test-output/piloto-'+c.id+'.pdf',preferCSSPageSize:true,printBackground:true});
+      const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
+      assert(pages>0);
+      results.push({sample:c.id,pt:c.pt,observed:c.observed,pages});
+      console.log(c.id,JSON.stringify(c.observed),pages+' página(s)');
+    }catch(error){
+      problems.push(c.id+' '+JSON.stringify(c.observed)+' '+error.message.slice(0,440));
+    }finally{
+      await page.emulateMedia({media:'screen'});
+      if(await page.locator('#lp-report-preview').isVisible())await page.locator('#lp-preview-close').click();
+      if(await page.locator('#lp-report-dialog').isVisible())await page.locator('#lp-report-close').click();
+    }
+  }
+}finally{await h.close();}
+await fs.writeFile('test-output/piloto-aml.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
+assert.deepEqual(problems,[]);
+assert.equal(results.length,cases.length);
+console.log('Pontos com respostas CRUS e camadas indicadas reais. As restantes fontes e imagens são simuladas.');

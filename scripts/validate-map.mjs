@@ -20,6 +20,12 @@ assert(start>=0&&end>start,'missing rule section');
 class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};this.dataset={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
 const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
 vm.createContext(env);
+// Exercise the date code shipped to the browser, including Portuguese daylight saving time.
+vm.runInContext(html.slice(html.indexOf('function planYear('),html.indexOf('function fmtDate(')),env);
+for(const date of ['2026-08-10','2026-08-10T00:00:00','2026-08-10T00:00:00+01:00']){
+ assert.equal(env.planYear(date).toISOString().slice(0,10),'2026-08-10');
+}
+for(const date of [null,'','2026-02-29','2026-15-05','2026-09-31','2026-12-01T90:00'])assert.equal(env.planYear(date),null);
 vm.runInContext(html.slice(start,end)+'\nthis.testRule=lpRegulatoryBox;this.matchAdditional=lpAdditionalRuleMatches;this.additional=lpAdditionalMunicipalities;',env);
 const inventoryStart=html.indexOf('// LP_INVENTORY_START'),inventoryEnd=html.indexOf('// LP_INVENTORY_END');
 assert(inventoryStart>=0&&inventoryEnd>inventoryStart,'inventory source missing');
@@ -72,6 +78,11 @@ assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — 
 
 // Cross-municipality regression: every extracted rule is exercised for two operations.
 const gateBase={...base,total:1000,zones:[{...base.zones[0],versionUnique:true}]};
+const seixalOld={...gateBase,zones:[{versionUnique:true,p:{municipio:'Seixal',data_pub_origem:'2015-03-04'}}]};
+assert(!env.interpretGate(seixalOld,{area:1000}).ok);
+assert.match(env.reportDecision(seixalOld).reasons.join(' '),/Cartografia anterior/);
+assert.equal(env.lpFormatBareArticles('123, 124–125'),'123.º, 124.º–125.º');
+assert.equal(env.lpFormatBareArticles('123.º'),'123.º');
 assert(env.interpretGate(gateBase,{area:1000}).ok);
 const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
 const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
@@ -208,7 +219,22 @@ assert.equal(realSeixal.alvara,"4/81;10/24");
 const realSeixalRow=inventory.find(x=>x.municipio==="seixal"&&x.process==="95A73");
 assert(realSeixalRow);assert(!env.inventoryExact(inventory,"seixal","","4/81").some(x=>x.id===realSeixalRow.id));
 assert(env.inventoryExact(inventory,"seixal","95A73","").some(x=>x.id===realSeixalRow.id));
-assert(realSeixalRow.links.every(x=>/Ficha oficial do objeto SIG/.test(x.label)));
+assert(realSeixalRow.links.some(x=>/Ficha oficial do objeto SIG/.test(x.label)));
+assert(realSeixalRow.links.some(x=>x.url==='https://www.cm-seixal.pt/sites/default/files/documents/aviso_aditamento_10_2024.pdf#page=1'));
+assert.match(realSeixalRow.note,/2.º aditamento ao alvará 4\/1981/);
+const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
+vm.runInContext(fields,env);
+const current={OBJECTID:4233,id_lot:'95A73',alvara:'4/81;10/24'};
+const attachments=(changes={},id='slot')=>{
+ const pr={...current,...changes};
+ return env.lpInventoryForFeature(inventory,'seixal',pr,{id},Object.fromEntries(env.lpFields(pr))).filter(r=>r.documented);
+};
+assert.equal(attachments().length,1);
+for(const change of [{OBJECTID:0},{OBJECTID:null},{OBJECTID:4228},{id_lot:null},{id_lot:'30A82',nprocesso:'95A73'},
+ {nprocesso:'outro'},{alvara:'4/81'},{alvara:null},{alvara:'8/88',numalvara:current.alvara},{lpPermitConflict:true}]){
+ assert.equal(attachments(change).length,0,JSON.stringify(change));
+}
+assert.equal(attachments({},'sue').length,0);
 
 const out=[];let designationCases=0;
 const descendants=(node)=>node?[node,...(node.children||[]).flatMap(descendants)]:[];

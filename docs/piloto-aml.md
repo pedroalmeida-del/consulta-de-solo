@@ -19,3 +19,34 @@ Numa consulta real à API CRUS com `limit=1`, a DGT anunciou 40 resultados, devo
 Os testes `node scripts/validate-map.mjs` e `node scripts/test-point-browser.mjs` verificam a paginação completa, a perda de resultados mesmo com zero elementos devolvidos, a ausência de contagem, o limite de páginas e o comportamento visível na ficha. A auditoria independente executou as funções reais de análise poligonal e confirmou a suspensão mesmo quando o polígono devolvido cobre toda a área. Também verificou a suspensão quando uma camada relevante devolve zero elementos numa resposta parcial.
 
 A revisão `b5b34b6` passou os testes de referências e PDF e os cálculos geométricos no GitHub Actions. [Referências e PDF](https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49631643366) · [Geometria](https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49631643633)
+
+## Amostra territorial
+
+Em 15/12/2026, `node scripts/audit-real-sites.mjs` confirmou as 18 amostras CRUS pelos mesmos pontos, com uma resposta completa por município. A prova compara identificador, versão, classe, categoria e designação. A opção `--discover` procura novos candidatos em vez de revalidar os anteriores. [Amostras e fontes](../data/aml-interpretation-review.json).
+
+| Caso | Fonte e identificadores | Resultado na aplicação |
+| --- | --- | --- |
+| Interior de Setúbal | CRUS 202405 e planta C2.1, acima | A origem cartográfica de 2025 é anterior à republicação de 2026. A ficha remete para a planta eficaz e suspende o cálculo. |
+| Fronteira de Setúbal | CRUS 201999, 202132 e 202405 | Três classificações candidatas. A partilha e a ligação do PDF conservam o vértice sem arredondamento. |
+| Seixal, longitude −9,136 e latitude 38,583 | CRUS 112095. SIG municipal [REN 46](https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/641), [RAN 41](https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/643) e [incêndio 224](https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/845) | Três incidências no ponto. A data individual das geometrias está por confirmar. |
+| Seixal 4233 | CRUS 112141. [Aviso de 8 de abril de 2024](https://www.cm-seixal.pt/sites/default/files/documents/aviso_aditamento_10_2024.pdf#page=1) | O 10/2024 é o segundo aditamento ao alvará 4/1981. A ficha exige identificação coincidente do objeto, processo e alvará. Não atribui ao ponto a área do lote referido no aviso. |
+| Seixal 4228 | CRUS 112467. [Objeto 4228](https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer/957/query?objectIds=4228&outFields=OBJECTID,id_lot,alvara&returnGeometry=false&f=json) | Referência 8/88. A ficha não associa o aviso do outro loteamento. |
+| Palmela 1214 | CRUS 235855. [Perímetro](https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer/4/query?objectIds=1214&outFields=objectid,nprocesso,numalvara,alteracoes,plantasintesepdf,plantasintesedwf&returnGeometry=false&f=json) e [índice do alvará 247](https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_247.htm) | Os nomes das plantas apontam para as alterações 3 e 4. Confirmar a planta aprovada e o lote. O nome de ficheiro não determina a vigência. |
+
+### Reprodução
+
+Com Node 22, Chrome, `@turf/turf@7.2.0` e `playwright@1.58.2`, a partir da raiz do projeto, executar os seguintes comandos.
+
+- `node scripts/audit-seixal.mjs --live` verifica as legendas municipais e oito respostas espaciais. Nas camadas 641, 643 e 845 o serviço pode devolver outras categorias com o filtro geral. A seleção usa o valor exato de `TI` da legenda, valida a geometria e confirma a inclusão espacial. O controlo local cobre 51 casos, incluindo respostas incoerentes, pontos e envelopes.
+- `node scripts/test-aml-browser.mjs` exercita 18 combinações observadas e duas variantes adicionais de catálogo com geometrias, serviços e imagens simulados. Os números de artigos e diplomas coincidiram na ficha rápida e no relatório em 20 de 20 variantes. O ensaio de Palmela usa 1 000 m² declarados e compara a hipótese de 500 m² com o bloqueio por resposta HTTP 503 da REN. A hipótese serve apenas de controlo aritmético.
+- `node scripts/test-pilot-live.mjs` faz passar respostas reais da DGT e das camadas municipais indicadas pelo navegador, através de um intermediário local. As restantes fontes e imagens são simuladas. Regista as respostas por identificador em `test-output/piloto-aml.json` e gera seis PDF de ensaio. A operação testada é construção nova para habitação com 1 000 m² declarados. Os seis casos ficaram sem estimativa automática. O ensaio não mede acesso direto do navegador aos serviços externos.
+
+### Revisão independente
+
+O revisor `auditoria_aml` reproduziu as três incidências do Seixal com os anéis da geometria municipal, confrontou a documentação e verificou os seis PDF. Detetou que a ligação para a fronteira de Setúbal perdia duas classificações com seis ou sete casas decimais. A reabertura conserva agora as coordenadas completas. A revisão também exigiu rejeitar associações documentais com identificadores contraditórios ou ausentes.
+
+O confronto corrigiu a seleção do [artigo 20.º do Montijo](https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305) antes da regra genérica de espaço urbano. Em [Sintra](https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/7-b-2020-129479947), o artigo 89.º remete os espaços habitacionais 1 e 2 para os artigos 94.º e 114.º. O artigo 115.º é da baixa densidade. Em [Lisboa](https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233), o artigo 4.º contextualiza o cálculo de fachadas.
+
+A referência de [Almada](https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433) passou para a republicação de 2021 e manteve a ligação original de 1997 no registo. O [Seixal](https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805) assinala a relação entre os artigos 44.º e 80.º para loteamentos e operações de impacto semelhante nos espaços residenciais urbanizados e remete para a [adaptação de 2025](https://diariodarepublica.pt/dr/detalhe/declaracao/131-2025-934154126). Em [Sesimbra](https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982), o artigo 115.º complementa o enquadramento geral sem presumir a subcategoria.
+
+A confirmação de artigos e diplomas não valida todos os números, alíneas, alterações posteriores ou condições aplicáveis a cada prédio. A REN de Alcochete continua por confirmar.

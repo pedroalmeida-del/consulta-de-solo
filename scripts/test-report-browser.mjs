@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 const html=fs.readFileSync('index.html','utf8');
 const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j);};
 const styles=[...html.matchAll(/<style[^>]*>[\s\S]*?<\/style>/gi)].map(x=>x[0]).join('\n');
-const pure=slice('// LP_ARTICLE_LINKS_START','// LP_ARTICLE_LINKS_END')+slice('// LP_REPORT_START','// LP_REPORT_PURE_END');
+const pure=slice('function lpPointLink(','function planYear(')+slice('// LP_ARTICLE_LINKS_START','// LP_ARTICLE_LINKS_END')+slice('// LP_REPORT_START','// LP_REPORT_PURE_END');
 const renderer=slice('function lpReportTable','function lpQuickStart')+slice('function lpQuickBase','function lpQuickRefresh');
 for(const id of ['lp-report-dialog','lp-report-form','lp-report-close','lp-report-preview','lp-preview-close','lp-preview-edit','lp-preview-print','lp-pq-area','lp-pq-use','lp-pq-pdf','lp-pq-cad','lp-pq-draw']){const pos=html.indexOf('id="'+id+'"');assert(pos>=0&&pos<html.indexOf('<script src='),'DOM element must precede initialization: '+id);}
 const fields=slice('function lpKey(k)','function lpFeature(pr,d)')+slice('function lpInventoryNormId(','function lpInventoryRows(');
