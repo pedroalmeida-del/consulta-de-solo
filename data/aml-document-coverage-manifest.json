@@ -745,7 +745,7 @@
     "Completar fontes municipais de alvarás e UE e documentação integral de cada processo; não equiparar identificador de mapa a documento.",
     "Validar versões e incidência territorial, bem como aditamentos e revogações.",
     "Integrar ficheiros complementares na aplicação; não confundir armazenamento no GitHub com disponibilidade no mapa.",
-    "Continuar a auditoria técnica dos 2183 endereços não testados e validar relevância e conteúdo dos restantes. O primeiro lote de 741 candidatos tem resultados técnicos."
+    "Investigar os 755 erros técnicos da auditoria; validar pertinência e conteúdo integral de cada documento, bem como vigência e ligação espacial."
   ],
   "pcgt": {
     "path": "data/aml-pcgt-source-index.json",
@@ -851,14 +851,14 @@
     "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49567276420",
     "status": "completed",
     "total": 3266,
-    "attempted": 1083,
-    "pdfSignatureConfirmed": 760,
-    "htmlObtained": 109,
-    "zipSignatureConfirmed": 7,
-    "otherResponse": 12,
-    "networkErrors": 180,
-    "httpErrors": 15,
-    "notAttempted": 2183,
+    "attempted": 3266,
+    "pdfSignatureConfirmed": 2114,
+    "htmlObtained": 370,
+    "zipSignatureConfirmed": 9,
+    "otherResponse": 18,
+    "networkErrors": 209,
+    "httpErrors": 546,
+    "notAttempted": 0,
     "candidateFile": "data/aml-candidate-access-enriched.json",
     "candidateSummary": {
       "pdfSignatureConfirmed": 718,
@@ -866,14 +866,15 @@
       "excludedIrrelevant": 2,
       "remainingReview": "Confirmar pertinência, conteúdo integral e eficácia."
     },
-    "note": "Contagens por URL sem fragmentos, incluindo serviços WMS. Não representam vigência, download integral ou integração em mapa.",
+    "note": "Verificação técnica por URL, incluindo serviços WMS. Resposta HTTP/assinatura não prova conteúdo integral, aplicabilidade ou vigência. Todos os 165 endpoints WMS do lote devolveram erro de rede; não interpretar como ausência de planos.",
     "continuation": {
       "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49569132429",
       "branch": "aml-document-verification-20261215",
-      "status": "in_progress",
+      "status": "completed",
       "scope": "Endereços ainda não testados no primeiro lote; preserva resultados anteriores.",
       "resultLocation": "data/aml-document-access-verification.json (ramo isolado)",
-      "integration": "Por integrar após conclusão e verificação."
+      "integration": "Integrado no ramo main",
+      "commit": "7885525b8e7b230f32db8d2a31545b227c7ef53d"
     }
   }
 }
