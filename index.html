@@ -1408,7 +1408,7 @@
       host.replaceChildren();
       const v=lpLegalVersion(p);
       if(v.date&&v.date<(matches.length===1?(matches[0].sourceDate||meta.date):meta.date))host.append(lpEl("p","lp-rule-alert","Data cartográfica anterior ao diploma de referência. Confirmar a classificação na planta eficaz."));
-      if(matches.length===1){host.append(lpEl("p","lp-note","Referência documental extraída; vigência integral e aplicação ao prédio por confirmar."));lpRenderAdditionalRule(host,matches[0],meta);}
+      if(matches.length===1){host.append(lpEl("p",matches[0].coverageKind==="enquadramento_sem_indice"?"lp-rule-alert":"lp-note",matches[0].coverageKind==="enquadramento_sem_indice"?"Enquadramento apenas — a categoria não identifica um índice aplicável ao prédio.":"Referência documental extraída; vigência integral e aplicação ao prédio por confirmar."));lpRenderAdditionalRule(host,matches[0],meta);}
       else if(matches.length>1){host.append(lpEl("p","lp-rule-alert","Mais de uma correspondência regulamentar. Não aplicar parâmetros automaticamente; confirmar a subcategoria."));}
       else host.append(lpEl("p","lp-context-empty","Parâmetros ainda não extraídos para esta designação exata. Consultar o regulamento, sem presumir valores de outra categoria."));
       const more=lpDetail("Diploma, alterações e verificações necessárias","lp-more");more.append(lpEl("p","lp-note",meta.gap));amlLink(more,meta.diploma,meta.url);for(const [title,url] of meta.later||[])amlLink(more,title,url);host.append(more);
