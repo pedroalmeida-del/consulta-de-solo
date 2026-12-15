@@ -31,6 +31,13 @@ window.fetch=async (input,opts={})=>{
  const polygon=(x,y)=>({type:"Polygon",coordinates:[[[x-.0005,y-.0005],[x+.0005,y-.0005],[x+.0005,y+.0005],[x-.0005,y+.0005],[x-.0005,y-.0005]]]});
  const bbox=url.searchParams.get("bbox")?.split(",").map(Number),x=bbox?(bbox[0]+bbox[2])/2:-8.9,y=bbox?(bbox[1]+bbox[3])/2:38.57;
  if(url.pathname.endsWith("/collections/crus/items"))result.features=[{type:"Feature",geometry:polygon(x,y),properties:{municipio:"Palmela",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:x< -8.89?"Espaços habitacionais - tipo H1":"Espaços habitacionais - tipo H2",data_pub_origem:"2026-08-10",situacao_pdm:"Vigente"}}];
+ if(x> -8.93&&x< -8.91){
+  if(url.pathname.endsWith("/collections/crus/items"))result.numberMatched=2;
+  if(url.pathname.endsWith("/collections/municipios/items")){
+   result.features=[{type:"Feature",geometry:polygon(x,y),properties:{municipio:"Concelho incompleto"}}];
+   result.numberMatched=2;
+  }
+ }
  if(url.pathname.endsWith("/collections/srup_ren_areal/items")&&x> -8.89)result.features=[{type:"Feature",geometry:polygon(x,y),properties:{tipo:"REN fictícia"}}];
  return new Response(JSON.stringify(result),{status:200,headers:{"Content-Type":"application/json"}});
 };
@@ -56,6 +63,13 @@ const actions=String.raw`
  check($("lp-preview-content").textContent.includes("Área indicada (não delimitada)"),"point report");
  check($("lp-preview-content").textContent.includes("500 m²"),"scenario in report");
  $("lp-preview-close").click();
+ click(38.57,-8.92);
+ await wait(()=>$("out").textContent.includes("Limite administrativo CAOP não confirmado"),"truncated CRUS and CAOP responses");
+ check($("out").textContent.includes("A fonte CRUS devolveu uma resposta incompleta"),"partial response has a specific explanation");
+ check($("lp-pq-zone").textContent.includes("Classificação do solo não confirmada"),"truncated CRUS cannot identify the class");
+ check(!$("out").textContent.includes("Concelho incompleto"),"truncated CAOP cannot identify the municipality");
+ $("lp-pq-area").value="1000";$("lp-pq-area").dispatchEvent(new Event("input",{bubbles:true}));
+ check(!$("lp-pq-capacity").textContent.includes("500 m²"),"truncated CRUS suppresses automatic scenario");
  click(38.57,-8.88);
  await wait(()=>$("lp-pq-zone").textContent.includes("H2"),"new location");
  check($("lp-pq-area").value==="","new point resets area");
@@ -71,7 +85,7 @@ const fixture=html.replace(leafletStyle[0],'<link rel="stylesheet" href="leaflet
 const input=path.join(temp,'point.html');fs.writeFileSync(input,fixture);
 const output=execFileSync(process.env.CHROME_BIN||'google-chrome',['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--virtual-time-budget=10000','--dump-dom',pathToFileURL(input).href],{encoding:'utf8',timeout:60000,maxBuffer:12*1024*1024});
 assert(output.includes('data-point-test="passed"'),output.match(/<body[^>]*>/)?.[0]||'full page point test failed');
-console.log('Full application point test passed: startup, click, area, preview, new point and REN restriction (mock data).');
+console.log('Full application point test passed: startup, area, preview, truncated CRUS and CAOP, new point and REN restriction (mock data).');
 
 if(process.env.LP_VISUAL_TEST==="1"){
  const {chromium}=await import("playwright");
