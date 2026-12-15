@@ -1491,16 +1491,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    "24171-2026-1175177087":{
      "123":"Nos Espaços Habitacionais - Centro Histórico aplica-se o disposto",
      "123/15":"15 - É permitida a construção de caves, quando tecnicamente possível",
-     "123/3/b":"b) Em edificações isoladas, os afastamentos laterais aos limites dos lotes",
-     "143":"Dimensionamento do estacionamento",
-     "143/1":"1 - Os parâmetros de dimensionamento da dotação mínima de estacionamento",
-     "143/2":"2 - Para efeitos de cálculo da dotação do número de lugares de estacionamento",
-     "143/3":"3 - Os lugares de estacionamento, em número superior para além do exigido",
-     "143/4":"4 - As instalações destinadas a escolas de condução",
-     "143/5":"5 - Excecionalmente pode ser admitido o não cumprimento dos parâmetros de dotação de estacionamento",
-     "143/5/b":"b) A criação de estacionamento público prejudique o alinhamento",
-     "143/6":"6 - Em caso de serem admitidas as exceções previstas no número anterior",
-     "143-A":"Estudos complementares à dotação do estacionamento"
+     "143":"Dimensionamento do estacionamento"
    }
  };
  function lpArticleTarget(source,number,paragraph=null,letter=null){
@@ -1509,7 +1500,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const key=number.toUpperCase()+ (paragraph?"/"+paragraph:"")+(letter?"/"+letter.toLowerCase():"");
      const dre=/(^|\.)diariodarepublica\.pt$/i.test(u.hostname)&&/\/dr\/(?:detalhe|legislacao-consolidada)\//.test(u.pathname);
      if(!dre)return {url:u.href,level:"document"};
-     const registry=lpVerifiedArticleText[u.pathname.split("/").filter(Boolean).pop()]||{},exact=registry[key],article=registry[number.toUpperCase()];
+     const id=u.pathname.split("/").filter(Boolean).pop(),generated=typeof LP_LEGAL_ARTICLE_INDEX!=="undefined"?LP_LEGAL_ARTICLE_INDEX[id]||{}:{},registry={...(lpVerifiedArticleText[id]||{}),...generated},exact=registry[key],article=registry[number.toUpperCase()];
      const encode=x=>encodeURIComponent(x).replace(/-/g,"%2D");
      if(exact){u.hash=":~:text="+encode(exact);return {url:u.href,level:"verified-text"};}
      if(article){u.hash=":~:text="+encode(article);return {url:u.href,level:"article-fallback"};}
@@ -1561,7 +1552,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const next=new RegExp("^(\\s*(?:[,;–—-]|\\be\\b|\\ba\\b)\\s*)("+article+")(?=\\s|[,.;:()–—-]|$)","i");
      let tail=content.slice(pos),q;
      while((q=next.exec(tail))){if(!/[º°]/.test(q[2])&&!/[–—-]/.test(q[1]))break;const i=pos+q[1].length;add(i,pos+q[0].length,q[2]);a=q[2];pos+=q[0].length;tail=content.slice(pos);}
-     if(a!==m[1])continue;
+     // A comma immediately following a list attaches a subdivision to its final article.
+     if(a!==m[1]&&!/^\s*,\s*n[.º°]/i.test(tail))continue;
      const lead=/^\s*[,;]?\s*/.exec(tail)[0].length,nums=addNumbers(tail.slice(lead),pos+lead,a);
      if(nums?.count===1)addLetters(tail.slice(lead+nums.length),pos+lead+nums.length,a,nums.last);
    }
