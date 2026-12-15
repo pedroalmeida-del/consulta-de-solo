@@ -27,7 +27,7 @@ for(const mu of c.municipalities){
  for(const row of mu.rows){
   const p={municipio:mu.municipio,designacao_no_plano:row.designacao,categoria_2021:row.categoria,classe_2021:row.classe,data_pub_origem:row.dataPubOrigem};
   if(env.additional.has(mu.municipio)){const matches=env.matchAdditional(r,mu.municipio,[row.designacao,row.categoria],row.classe);assert.deepEqual(Array.from(matches,x=>x.id).sort(),[...(row.newRuleMatches||[])].sort(),mu.municipio+' '+row.designacao);if(matches.length===1){matched++;if(matches[0].coverageKind==='enquadramento_sem_indice')context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem});}
-  else {let n=env.testRule(p,undefined);let flat=n?JSON.stringify(n):'';if(flat.includes('lp-rule-ref'))matched++;else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem,reason:flat.includes('lp-rule-alert')?'alert only':'no rule'});}
+  else {let n=env.testRule(p,undefined);let flat=n?JSON.stringify(n):'';if(flat.includes('lp-rule-ref')){matched++;if(flat.includes('lp-rule-context'))context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem,reason:flat.includes('lp-rule-alert')?'alert only':'no rule'});}
  }
  out.push({municipio:mu.municipio,observed:mu.rows.length,matched,contextOnly:context,partial:!mu.completePages,unmatched});
 }
