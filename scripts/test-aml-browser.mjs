@@ -136,7 +136,7 @@ async function installRoutes(context, state, vendor) {
       const includesPoint = bounds?.length === 4 && x >= bounds[0] && y >= bounds[1]
         && x <= bounds[2] && y <= bounds[3];
       if (includesPoint) state.crusRequests++;
-      return payload(collection(includesPoint ? [feature(state.fixture)] : []));
+      return payload(collection(state.testZones??(includesPoint ? [feature(state.fixture)] : [])));
     }
     if (url.hostname === 'ogcapi.dgterritorio.gov.pt' && /^\/collections\/[\w-]+\/items$/.test(url.pathname)) {
       if (url.pathname === unavailablePath && state.failRen) {
@@ -564,6 +564,9 @@ async function verifyResidual({page, state}) {
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
     const results=page.locator('#aml-area-results');
     assert.equal(await results.locator('.lp-area-class').count(),1);
+    const coverage=results.locator('.lp-decision details').filter({hasText:'Cobertura das consultas'}).first();
+    if(mode==='invalid'||residual)assert(await coverage.evaluate(e=>e.open));
+    if(!await coverage.evaluate(e=>e.open))await coverage.locator('summary').first().click();
     const decision=await results.locator('.lp-decision').innerText();
     assert.match(decision,mode==='invalid'?/Fontes incompletas\s*1/i:/Fontes incompletas\s*0/i);
     if(mode==='linear'||mode==='invalid'){
@@ -593,6 +596,76 @@ async function verifyResidual({page, state}) {
     } else assert.match(text,/Cenário base pelo índice global/);
   }
   console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
+}
+
+async function verifyAreaSplit({page,state}){
+  const fixture=fixtures.find(f=>f.municipio==='seixal');
+  const parcel=feature(fixture),[x]=fixture.pt;
+  const west=feature(fixture),east=feature({...fixture,designation:'Outra zona de ensaio',fid:-2});
+  for(const a of west.geometry.coordinates[0])if(a[0]>x)a[0]=x;
+  try{
+    for(const delta of [0,-.00001,.00001,-.00000005,.00000005]){
+      for(const a of east.geometry.coordinates[0])if(a[0]<x+.00003)a[0]=x+delta;
+      state.testZones=[west,east];
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.locator('#lp-import-file').setInputFiles({
+        name:'limite.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(parcel)),
+      });
+      const box=page.locator('.lp-area-split');
+      await box.waitFor();
+      assert.equal(await box.locator('meter').count(),delta?0:2);
+      if(delta)assert.match(await box.innerText(),/lacunas e sobreposições/);
+      else assert.deepEqual(await box.locator('.lp-zone-row b').allTextContents(),['50%','50%']);
+      assert.doesNotMatch(await page.locator('.lp-decision').innerText(),/Simular parâmetros/);
+      await page.click('#lp-open-pdf');
+      await page.click('#lp-report-generate');
+      await page.locator('#lp-report-preview').waitFor();
+      const report=await page.locator('#lp-preview-content').innerText();
+      if(delta){
+        assert.match(report,delta>0?/Sem cobertura ·/:/Sobreposição entre classes ·/);
+        assert.doesNotMatch(report,/m² \([\d,]+%\)/);
+      }else assert.match(report,/m² \(50%\)/);
+      await closeDialogs(page);
+    }
+  }finally{delete state.testZones}
+}
+
+async function verifySearch({page,state}){
+  const fixture=fixtures.find(f=>f.municipio==='lisboa');
+  const [lon,lat]=fixture.pt;
+  const field=page.locator('#aml-address'),results=page.locator('#aml-address-results');
+  const search=async q=>{await field.fill(q);await field.press('Enter')};
+  let calls=0;
+  const route='https://nominatim.openstreetmap.org/**';
+  await page.route(route,async request=>{
+    calls++;
+    const q=new URL(request.request().url()).searchParams.get('q');
+    const match={lat,lon,display_name:'Local de ensaio, Lisboa'};
+    await request.fulfill({headers:{'access-control-allow-origin':'*'},json:q==='1000-001'?[match,{...match,lat:0}]:[]});
+  });
+  try{
+    await search('ab');
+    assert.match(await results.innerText(),/três caracteres/);
+    await search('-9.13, 38.71');
+    assert.match(await results.innerText(),/latitude/);
+    assert.equal(calls,0);
+    await search('Morada fictícia');
+    await results.getByText('Introduzir coordenadas').click();
+    assert(await page.locator('#aml-coord').isVisible());
+    await page.locator('#lp-tools summary').first().click();
+    state.fixture=fixture;
+    await search(lat.toString().replace('.',',')+'; '+lon.toString().replace('.',','));
+    await page.waitForFunction(pt=>document.querySelector('#lp-pq-coords').textContent===pt,lat.toFixed(6)+', '+lon.toFixed(6));
+    assert.equal(calls,1);
+    await page.waitForTimeout(1250);
+    await search('1000-001');
+    await results.getByText('Local de ensaio, Lisboa').waitFor();
+    assert.equal(await results.locator('button').count(),1);
+    await results.locator('button').click();
+    assert.equal(await field.inputValue(),'Local de ensaio, Lisboa');
+    assert.equal(await results.innerText(),'');
+    assert.equal(calls,2);
+  }finally{await page.unroute(route)}
 }
 
 async function verifyPointNavigation({page,select}){
@@ -686,11 +759,13 @@ async function run() {
         await closeDialogs(page);
       }
     }
+    await verifySearch(harness);
     await verifyPointNavigation(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);
     await verifyResidual(harness);
+    await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
   } finally {
     await harness.close();
