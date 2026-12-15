@@ -36,7 +36,7 @@ assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;',env);
 env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
@@ -54,7 +54,7 @@ assert.equal(env.reportArithmetic(1000,.6,101,'art. 1',true),false);
 assert.equal(env.reportArithmetic(null,null,null,'',false),null);
 assert.match(env.reportNextAction({...base,point:true}),/limites reais/);
 assert.match(env.reportNextAction({...base,hits:[{planning:true,d:{label:'Loteamento',scope:'lot'}}]}),/alvará/);
-assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}}]}),/condicionantes/);
+assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}}]}),/tipologia de REN/);
 assert.equal(env.reportCompare(700,600).difference,-100);
 assert.equal(env.reportCompare(500,600).fits,true);
 assert.equal(env.reportCompare(500,null),null);
@@ -63,6 +63,10 @@ assert.equal(env.reportKind({planning:true,d:{label:'ARU — delimitação munic
 assert.equal(env.reportKind({planning:true,d:{label:'PP em elaboração — não eficazes'}}),'procedure');
 assert.equal(env.reportKind({planning:true,d:{label:'PP — suspensão parcial e medidas preventivas'}}),'restriction');
 assert.equal(env.reportKind({planning:false,d:{id:'cad',label:'Cadastro predial'}}),'omit');
+assert.equal(env.reportRiskAdvice({d:{label:'REN — delimitação municipal'}})[0],'REN');
+assert.equal(env.reportRiskAdvice({d:{label:'Inundação fluvial — 100 anos'}})[0],'Inundação / risco costeiro');
+assert.equal(env.reportRiskAdvice({d:{label:'Camada desconhecida'}}),null);
+
 assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — delimitação municipal'}}]}).status,/Potencial a verificar/);
 
 
