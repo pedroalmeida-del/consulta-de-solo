@@ -1,0 +1,16 @@
+name: Auditar ortofotografia do PDF
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/audit-report-imagery.py
+      - .github/workflows/audit-report-imagery.yml
+permissions:
+  contents: read
+jobs:
+  imagery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/audit-report-imagery.py
