@@ -15,5 +15,32 @@ const geo=await json(url);if(geo.features?.length!==1)throw Error('Objeto não i
 const matches=(crus.features||[]).filter(f=>{const g=f.geometry;if(g?.type==='Polygon')return covers(pt,g.coordinates);if(g?.type==='MultiPolygon')return g.coordinates.some(x=>covers(pt,x));return false;});
 return {municipio:c.municipio,id:c.id,status:matches.length===1?'ponto_e_classe_verificados':matches.length?'sobreposicao_por_resolver':'sem_intersecao_confirmada',pt,attributes:f.attributes,crus:matches.map(f=>f.properties),limitations:'Apenas ponto no perímetro de loteamento. Não valida lote, título, condicionantes nem edificabilidade.'};
 }catch(e){return {municipio:c.municipio,id:c.id,status:'nao_verificado',step,error:String(e.message||e)};}}));
-console.log(JSON.stringify({checkedAt:new Date().toISOString(),results},null,2));
-if(results.some(r=>r.status!=='ponto_e_classe_verificados'))process.exitCode=1;
+
+// Independently sample one current public zoning polygon per municipality.
+// These are verified geographic samples, not cadastral parcels.
+const review=JSON.parse(await fs.readFile('data/aml-interpretation-review.json','utf8'));
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—-]/g,' ').replace(/\s+/g,' ').trim();
+const getRings=g=>g?.type==='Polygon'?[g.coordinates]:g?.type==='MultiPolygon'?g.coordinates:[];
+const contains=(g,p)=>getRings(g).some(r=>covers(p,r));
+async function getExample(entry){
+ const mu=catalog.municipalities.find(x=>x.municipio===entry.municipio);
+ const u=new URL(catalog.source);
+ u.searchParams.set('dtcc',mu.dtcc);u.searchParams.set('designacao_no_plano',entry.designation);u.searchParams.set('limit','10');u.searchParams.set('f','json');
+ let features=[];
+ try{const x=await json(u);features=(x.features||[]).filter(f=>String(f.properties?.dtcc)===mu.dtcc&&normalize(f.properties?.designacao_no_plano)===normalize(entry.designation));}catch{}
+ // Do not assume the API respects the attribute filters; always validate returned properties.
+ if(!features.length){const v=new URL(catalog.source);v.searchParams.set('dtcc',mu.dtcc);v.searchParams.set('limit','50');v.searchParams.set('f','json');const x=await json(v);features=(x.features||[]).filter(f=>String(f.properties?.dtcc)===mu.dtcc&&normalize(f.properties?.designacao_no_plano)===normalize(entry.designation));}
+ if(!features.length)throw Error('Designação de referência não devolvida pela pesquisa limitada');
+ for(const f of features){for(const rings of getRings(f.geometry)){let pt;try{pt=sample(rings);}catch{continue;}if(!contains(f.geometry,pt))continue;
+   const q=new URL(catalog.source),e=.00001;q.searchParams.set('bbox',[pt[0]-e,pt[1]-e,pt[0]+e,pt[1]+e].join(','));q.searchParams.set('limit','50');q.searchParams.set('f','json');const z=await json(q);
+   const hits=(z.features||[]).filter(g=>contains(g.geometry,pt));
+   if((z.links||[]).some(l=>l.rel==='next')||z.features?.length>=50)continue;
+   if(hits.length!==1||String(hits[0].properties?.dtcc)!==mu.dtcc||normalize(hits[0].properties?.designacao_no_plano)!==normalize(entry.designation))continue;
+   return {municipio:entry.municipio,status:'classe_verificada',pt,fid:hits[0].properties?.fid,designation:hits[0].properties?.designacao_no_plano,sourceDate:hits[0].properties?.data_pub_origem,article:entry.article,source:entry.source};
+ }}
+ throw Error('Sem ponto inequívoco na amostra');
+}
+const municipalityResults=[];
+for(let i=0;i<review.municipalities.length;i+=3){municipalityResults.push(...await Promise.all(review.municipalities.slice(i,i+3).map(async entry=>{try{return await getExample(entry);}catch(e){return {municipio:entry.municipio,status:'nao_verificado',error:String(e.message||e)};}})));}
+console.log(JSON.stringify({checkedAt:new Date().toISOString(),results,municipalityResults,verifiedMunicipalities:municipalityResults.filter(x=>x.status==='classe_verificada').length},null,2));
+if(results.some(r=>r.status!=='ponto_e_classe_verificados')||municipalityResults.some(r=>r.status!=='classe_verificada'))process.exitCode=1;
