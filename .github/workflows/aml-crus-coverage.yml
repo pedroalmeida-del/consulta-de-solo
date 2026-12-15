@@ -1,0 +1,23 @@
+name: AML CRUS designation coverage
+on:
+  push:
+    branches:
+      - aml-crus-coverage-20261215
+    paths:
+      - .github/workflows/aml-crus-coverage.yml
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/collect_crus_designations.py
+      - name: Save audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/aml-crus-designation-coverage.json
+          git commit -m "Inventário de designações CRUS e lacunas de parâmetros"
+          git push origin HEAD:aml-crus-coverage-20261215
