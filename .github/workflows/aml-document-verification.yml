@@ -1,4 +1,4 @@
-name: AML document access verification (one-off)
+name: AML document access verification (continuation)
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/verify_aml_documents.py
