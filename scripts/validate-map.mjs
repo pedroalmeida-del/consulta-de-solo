@@ -36,7 +36,7 @@ assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;',env);
 env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
@@ -71,7 +71,7 @@ assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — 
 
 
 // Cross-municipality regression: every extracted rule is exercised for two operations.
-const operationCases=["Construção nova","Loteamento"];
+const operationCases=["Construção nova","Loteamento","Edificação de impacte relevante / semelhante a loteamento","Ampliação / alteração"];
 let engineCases=0;
 for(const rule of r.rules)for(const operation of operationCases){
  const input={rows:rule.metrics||[],notes:[rule.title,rule.conditions],scope:rule.scope,area:2000,use:"Habitação",operation,source:rule.source,complete:true};
@@ -101,6 +101,24 @@ assert.equal(cs("palmela",{roadArea:800},true,1000,{index:.5,road:.75}).value,60
 assert.equal(cs("palmela",{roadArea:1100},true,1000,{index:.5,road:.75}),null);
 assert.equal(cs("lisboaD",{depth:15},true,140).value,140);
 assert.equal(cs("lisboaD",{depth:10},true,120),null);
+assert.equal(cs("lisboaMean",{heights:"5; 8; 10; 15; 30"}).value,11);
+assert.equal(cs("lisboaMean",{heights:"5; 8"}),null);
+assert.equal(cs("sintraModal",{heights:"5; 8; 8; 15; 30"}).value,8);
+assert.equal(cs("sintraModal",{heights:"5; 5; 8; 8"}),null);
+assert.equal(cs("mafraModal",{heights:"7; 8; 8; 8; 10"}).value,6.5);
+assert.equal(cs("cascaisHab",{dominance:"no"}).value,500);
+assert.equal(cs("cascaisHab",{dominance:"yes"}),null);
+assert.equal(cs("cascaisCentral",{dominance:"no"}).value,550);
+assert.equal(cs("sintraLow",{branch:"existing"},true,500).value,160);
+assert.equal(cs("sintraLow",{branch:"existing"},true,600),null);
+assert.equal(cs("sintraLow",{branch:"granja"},true,6000).value,300);
+assert.equal(cs("sintraLow",{branch:"general"}).value,250);
+assert(interpret("odivelas","eh1","Edificação de impacte relevante / semelhante a loteamento").scenarios.some(x=>x.value===1600));
+assert(!interpret("loures","colmatar-a","Edificação de impacte relevante / semelhante a loteamento").scenarios.some(x=>x.label.startsWith("Construção por ")));
+assert(interpret("almada","hab-urbanizavel","Loteamento",{target:1000}).scenarios.some(x=>x.label.startsWith("Cedência")&&x.value===300));
+assert(interpret("odivelas","verde","Ampliação / alteração",{existing:200}).scenarios.some(x=>x.label.startsWith("Ampliação")&&x.value===20));
+const buildings=env.surroundingBuildings({elements:[{type:"way",id:12,center:{lat:38.5,lon:-9},tags:{building:"yes",height:"12.5 m","building:levels":"4"}},{type:"way",id:13,center:{lat:38.5002,lon:-9},tags:{building:"yes","building:levels":"3"}},{type:"way",id:14,center:{lat:38.5003,lon:-9},tags:{building:"yes",height:"unknown"}}]},[-9,38.5]);
+assert.equal(buildings[0].height,12.5);assert.equal(buildings[1].height,null);assert.equal(buildings[1].levels,3);assert.equal(buildings[2].height,null);
 
 const out=[];
 for(const mu of c.municipalities){
