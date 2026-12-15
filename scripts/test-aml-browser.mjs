@@ -498,11 +498,40 @@ async function verifyParking({page,select}) {
     const form=page.locator('#lp-report-parking');
     await form.locator('summary').click();
     for (const [id,n] of Object.entries({t0:2,t1:4,t2:1,p0:6,p1:4,p3:2}))await form.locator('#lp-park-'+id).fill(String(n));
+    const live=form.locator('#lp-park-live'),read=async()=>normalize(await live.innerText());
+    assert.match(await read(),/lugares de base 10 acrescimo publico 2/);
+    if(failure){
+      assert.match(await read(),/comparacao de capacidade suspensa/);
+      assert.doesNotMatch(await read(),/fogos por grupo|defice de base|cobre a procura/);
+    }else{
+      const original=page.viewportSize();
+      await page.setViewportSize({width:320,height:680});
+      assert(await page.locator('#lp-report-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'A comparação excede a largura da ficha');
+      await live.locator('table').last().scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(output,'setubal-caves-mobile.png')});
+      await page.setViewportSize(original);
+      assert.match(await read(),/segunda cave cobre o defice de base/);
+      await form.locator('#lp-park-p3').fill('1');
+      assert.match(await read(),/publica continua em defice.*t2 e t3 3 3/);
+      await form.locator('#lp-park-p3').fill('');
+      assert.doesNotMatch(await read(),/fogos por grupo/);
+      await form.locator('#lp-park-p3').fill('2');
+      await page.getByText('Programa pretendido (opcional)',{exact:true}).click();
+      await page.locator('#lp-report-dwellings').fill('8');
+      assert.match(await read(),/soma das tipologias difere/);
+      assert.doesNotMatch(await read(),/fogos por grupo/);
+      await page.locator('#lp-report-dwellings').fill('');
+      await form.locator('#lp-park-p0').fill('');
+      assert.match(await read(),/primeira cave/);
+      await form.locator('#lp-park-p0').fill('6');
+    }
+    const before=await read();
     await page.locator('#lp-report-generate').click();
     await table.waitFor({state:'visible',timeout:6000});
     const text=normalize(await table.innerText());
     assert.match(text,/t2 e t3 1,5 lugares/);
     assert.match(text,/programa · 7 fogos/);
+    assert(text.includes(before),'A comparação mudou entre a edição e o relatório');
     assert.match(text,/lugares de base 10 acrescimo publico 2 total aritmetico 12/);
     assert(await table.locator('a[href*="15851-2025-922535813"]').count());
     if(failure){
