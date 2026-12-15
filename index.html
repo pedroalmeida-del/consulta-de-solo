@@ -461,6 +461,7 @@
 .lp-coverage-grid{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}.lp-coverage-cell{border-top:1px solid #eee8e2;padding:8px 0}.lp-coverage-cell strong{display:block;font-size:12px}.lp-coverage-cell small{display:block;font-size:11px;color:#746b65}.lp-coverage-cell .lp-more{margin-top:3px} .lp-layer-filter[type=search]{box-sizing:border-box;width:100%;margin:7px 0;padding:8px;border:1px solid #e1dbd5;border-radius:7px;font:inherit}.lp-more a[hidden]{display:none!important}
 .lp-plan-catalog{margin-top:8px}.lp-plan-filters{display:flex;gap:6px;align-items:center}.lp-plan-filters input{flex:1;min-width:0}.lp-plan-body select,.lp-plan-body button,.lp-plan-entry button{font:inherit;font-size:11px;border:1px solid #e1dbd5;background:#fff;color:#554b44;border-radius:6px;padding:7px;cursor:pointer}.lp-plan-body select{max-width:100%}.lp-plan-list{max-height:420px;overflow:auto}.lp-plan-entry{border-top:1px solid #e8e1da;padding:9px 0}.lp-plan-entry strong{display:block;color:#332c28;font-size:12px;line-height:1.35}.lp-plan-kind{font-size:10px;color:#94624d;font-weight:650;display:block;margin-bottom:3px}.lp-plan-entry button:disabled{opacity:.55}.lp-plan-entry button:hover{border-color:#c67a5e}.lp-plan-entry .lp-docbuttons{margin-bottom:4px}@media print{.lp-plan-catalog{display:none!important}}
 .lp-status-negative{color:#a43b3b!important;background:#f8e9e7!important;border-color:#e6c6c2!important}
+.lp-point-priority{margin:12px 0;padding:12px;border:1px solid #d5c6b8;border-radius:10px;background:#faf6f0}.lp-point-priority h3{margin:0 0 6px;font-size:14px}.lp-priority-row{border-top:1px solid #e8dfd5;padding:8px 0;display:grid;gap:3px}.lp-priority-row>span,.lp-priority-row>small{font-size:11px;color:#625850;line-height:1.45}.lp-priority-row>strong{font-size:14px;color:#292929}.lp-priority-row button{justify-self:start;padding:5px 9px;border:1px solid #dfc3b6;border-radius:6px;color:#934d34;background:#fff;font-size:11px;cursor:pointer}.lp-point-warning{margin:10px 0;padding:10px;border:1px solid #dcbba6;background:#fbf0e5;border-radius:8px;font-size:12px}.lp-point-warning p{margin:5px 0}.lp-docbuttons button{border:1px solid #dfc3b6;border-radius:6px;background:#fff;color:#934d34;padding:6px 9px;font-size:11.5px;font-weight:650;cursor:pointer}
 </style>
 </head>
 <body>
@@ -901,29 +902,34 @@
     return [(lon-d).toFixed(6),(lat-d).toFixed(6),(lon+d).toFixed(6),(lat+d).toFixed(6)].join(",");
   }
 
-  function fetchAt(lat, lon){
-    var tries = [0.000005, 0.00004, 0.00020];
-    var i = 0;
-    function attempt(){
-      var url = API + "?bbox=" + bbox(lat,lon,tries[i]) + "&limit=4&skipGeometry=true&f=json";
-      return fetch(url, { headers:{ "Accept":"application/geo+json,application/json" } })
-        .then(function(r){
-          if(!r.ok){ var e=new Error("HTTP " + r.status); e.http=true; throw e; }
-          return r.json();
-        })
-        .then(function(d){
-          var fs = (d && d.features) || [];
-          if(fs.length === 0 && ++i < tries.length) return attempt();
-          return fs;
-        });
-    }
-    return attempt();
+  // Geometry, not response order, determines point incidence.
+  function lpRingPosition(r,x,y){
+    if(!Array.isArray(r)||r.length<4)return 0;
+    let inside=false;
+    for(let i=0,j=r.length-1;i<r.length;j=i++){
+      const a=r[j],b=r[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+      if(len>0&&Math.abs((x-a[0])*dy-(y-a[1])*dx)<=1e-10*len&&x>=Math.min(a[0],b[0])-1e-10&&x<=Math.max(a[0],b[0])+1e-10&&y>=Math.min(a[1],b[1])-1e-10&&y<=Math.max(a[1],b[1])+1e-10)return 2;
+      if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+    }return inside?1:0;
+  }
+  function lpGeometryCovers(g,x,y){
+    if(!g)return false;
+    const poly=p=>lpRingPosition(p[0],x,y)!==0&&!p.slice(1).some(r=>lpRingPosition(r,x,y)===1);
+    return g.type==="Polygon"?poly(g.coordinates):g.type==="MultiPolygon"?g.coordinates.some(poly):false;
+  }
+  var amlQuerySeq=0,crusController=null;
+  async function fetchAt(lat,lon,signal){
+    const res=await fetch(API+"?bbox="+bbox(lat,lon,0.00001)+"&limit=50&f=json",{headers:{"Accept":"application/geo+json,application/json"},signal});
+    if(!res.ok){let e=new Error("HTTP "+res.status);e.http=true;throw e;}
+    const d=await res.json();
+    if(d.type!=="FeatureCollection"||!Array.isArray(d.features))throw Error("Resposta CRUS inválida");
+    if(d.features.length>=50||(d.links||[]).some(l=>l.rel==="next"))throw Error("Consulta CRUS parcial");
+    return d.features.filter(f=>lpGeometryCovers(f.geometry,lon,lat));
   }
 
-  var amlQuerySeq=0;
   function query(lat, lon){
     const panel=document.querySelector(".panel");if(panel&&window.innerWidth>860)panel.scrollTop=0;document.querySelectorAll("#lp-nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.jump==="out")));
-    var seq=++amlQuerySeq;
+    var seq=++amlQuerySeq;if(crusController)crusController.abort();crusController=new AbortController();last=null;
     var h = $("hint"); if(h) h.style.opacity = "0";   // never let it sit over a result
     if(lat < BOUNDS[0] || lat > BOUNDS[2] || lon < BOUNDS[1] || lon > BOUNDS[3]){
       render_error(t().outside); return;
@@ -937,12 +943,12 @@
       '<div class="spin">' + esc(t().loading) +
       '<div style="margin-top:10px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>';
 
-    fetchAt(lat, lon)
+    fetchAt(lat, lon,crusController.signal)
       .then(function(fs){
         if(seq!==amlQuerySeq)return;
         if(!fs.length){ render_error(t().none); return; }
-        last = { p: fs[0].properties || {}, lat:lat, lon:lon, extra: fs.length - 1 };
-        highlightZone(last.p);
+        const distinct=new Map();for(const f of fs){const p=f.properties||{},k=JSON.stringify([p.municipio,p.classe_2021,p.categoria_2021,p.designacao_no_plano,p.data_pub_origem]);if(!distinct.has(k))distinct.set(k,p);}const zones=[...distinct.values()];last = { p: zones[0], lat:lat, lon:lon, extra: zones.length-1,alternatives:zones.slice(1) };
+        if(last.extra===0)highlightZone(last.p);
         render();
         map.fire("aml:crus",{municipio:last.p.municipio,latlng:L.latLng(lat,lon)});
       })
@@ -1057,33 +1063,34 @@
    ["Área de cedências","areacedencias|areatotalcedencias","number"],
    ["Aprovação","dataaprovacao|dtaprovacao|dataaprov|datapublicacao","date"],
    ["Alteração","dataalteracao|dataactualizacao|dataatualizacao|dataultimaatualiz","date"],
-   ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo|auginumeracao|idlot|idlote|codsig|identifica"],
+   ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo|auginumeracao|idlot|idlote|codsig|identifica|legenda"],
    ["Tipo / classe","tipologia|tipo|classe|categoria|classificacao|nivel|perigosidade|risco"],
    ["Freguesia","freguesia"],["Programa da Orla Costeira","poc"],["Regime / legenda","legenda1"],["Área do perímetro (ha)","areaha","number"],["Regime florestal","regime|regflo"],["Entidade gestora","entges"],["Origem dos dados","origem"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao|diplomleg|publicacao"],["Publicações anteriores","publicantigas"],["Observações","observ|observacoes|observacoe|obs"],["Alterações ao alvará","alteracoes"]
   ];return spec.flatMap(([label,keys,kind])=>{let v=lpPick(pr,keys);return v===null?[]:[[label,lpValue(v,kind)]];});}
   function lpDocLabel(k,pr){let n=lpKey(k);if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/alterac/.test(n))return "Alterações ao instrumento";if(/desgrafico|elemgraficos/.test(n))return "Elementos gráficos";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
 
+  function lpMetricDisplay(label,v,d){const str=String(v),n=Number(str.replace(/[\u00a0\u202f ]/g,"").replace(",","."));if(!Number.isFinite(n))return str;if(/^Índice máximo de/.test(label))return n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:3});if(["Área do lote","Área máxima de construção","Área máxima impermeabilizada","Cedência para domínio público"].includes(label)||(["plot","plotes","pcanlotes"].includes(d?.id)&&/^Área /.test(label)))return str+" m²";if(["Altura máxima da edificação","Cota de soleira"].includes(label))return str+" m";return str;}
   function lpFeature(pr,d){let el=lpEl("div","lp-feature"),fields=lpFields(pr),values=Object.fromEntries(fields);
    let name=lpPick(pr,"nome|designacao|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");
    let permit=values["Alvará n.º"],proc=values["Processo"],ref=values["Código / referência"],kind=amlNorm(d?.label||"");
    let head=lpEl("div","lp-feature-head");let lot=values["N.º do lote"];let headline=lot?"Lote "+lot+(d?.scope==="proposedLot"?" (proposto)":""):permit?"Alvará n.º "+permit:name||ref||"";
    if(headline)head.append(lpEl("div","lp-feature-id",headline));
-   let meta=[permit&&name?name:null,proc?"Processo "+proc:null,permit&&values["Data do alvará"]?"Emitido em "+values["Data do alvará"]:null,permit&&values["Ano do alvará"]?"Ano "+values["Ano do alvará"]:null,values["Uso dominante"]?titleCase(values["Uso dominante"]):null].filter(Boolean).join(" · ");
+   let meta=[permit&&name?name:null,lot&&permit?"Alvará n.º "+permit:null,proc?"Processo "+proc:null,permit&&values["Data do alvará"]?"Emitido em "+values["Data do alvará"]:null,permit&&values["Ano do alvará"]?"Ano "+values["Ano do alvará"]:null,values["Uso dominante"]?titleCase(values["Uso dominante"]):null].filter(Boolean).join(" · ");
    if(meta)head.append(lpEl("div","lp-feature-meta",meta));
-   if(values["Situação"]){const st=lpEl("div","lp-feature-state",values["Situação"]);if(/revog|anulad|caduc|indefer|desfavor|arquiv|desist|substitu/i.test(values["Situação"]))st.classList.add("lp-status-negative");head.append(st);}if(d?.scope==="proposedLot")head.append(lpEl("p","lp-note","Lote previsto no plano, não comprova execução ou licenciamento."));
+   if(d?.scope==="lot"&&pr.lpPermitMatched)head.append(lpEl("div","lp-feature-meta","Alvará associado pelo número exato do processo de loteamento."));if(values["Situação"]){const st=lpEl("div","lp-feature-state",values["Situação"]);if(/revog|anulad|caduc|indefer|desfavor|arquiv|desist|substitu/i.test(values["Situação"]))st.classList.add("lp-status-negative");head.append(st);}if(d?.scope==="proposedLot")head.append(lpEl("p","lp-note","Lote previsto no plano, não comprova execução ou licenciamento."));
    if(head.children.length)el.append(head);
    const main=["Área do lote","Área máxima de construção","Área de construção","N.º máximo de fogos","N.º de fogos","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Cota de soleira","N.º de lotes","Área da planta de síntese","Área de implantação","Área total dos lotes","Área de implantação da propriedade","Área de intervenção","Índice de utilização","Índice de implantação","Área de cedências"];
-   let grid=lpEl("div","lp-metrics");for(let label of main){if(values[label]===undefined)continue;let cell=lpEl("div","lp-metric"+(["N.º de lotes","N.º de fogos"].includes(label)?" major":""));cell.append(lpEl("span","",label),lpEl("b","",values[label]));grid.append(cell);}if(grid.children.length)el.append(grid);
+   let grid=lpEl("div","lp-metrics");for(let label of main){if(values[label]===undefined)continue;let cell=lpEl("div","lp-metric"+(["N.º de lotes","N.º de fogos","Área do lote","Área máxima de construção","N.º máximo de fogos","N.º máximo de pisos"].includes(label)?" major":""));cell.append(lpEl("span","",label),lpEl("b","",lpMetricDisplay(label,values[label],d)));grid.append(cell);}if(grid.children.length)el.append(grid);
    // Documents are kept ahead of secondary metadata, rather than raw URLs.
    amlFeatureDocs(el,pr,d);
    let used=new Set([...main,"Situação","Uso dominante","N.º do lote"]);if(permit)used.add("Alvará n.º"),used.add("Data do alvará"),used.add("Ano do alvará");if(proc)used.add("Processo");if(!permit&&ref&&headline===ref)used.add("Código / referência");
    let rows=lpEl("div","lp-keyrows");for(let [label,value] of fields){if(used.has(label))continue;let row=lpEl("div","lp-keyrow");row.append(lpEl("span","",label),lpEl("b","",value));rows.append(row);}if(rows.children.length)el.append(rows);
    if(fields.some(([k])=>k.startsWith("Área")))el.append(lpEl("p","lp-note","Áreas e parâmetros da fonte; confirmar unidades, âmbito e vigência no documento oficial."));
-   let tech=lpDetail("Dados técnicos da fonte","lp-technical"),dl=lpEl("dl");for(const [k,v] of Object.entries(pr)){if(v===null||v===""||typeof v==="object"||/^(?:shape|objectid|globalid|starea|stperimeter|datacarreg|respcarreg|idtipo|perimetro)/i.test(lpKey(k))||/^(?:proprietario|requerente|titular|nif|email|telefone)/i.test(lpKey(k)))continue;dl.append(lpEl("dt","",k));let dd=lpEl("dd");if(lpUrl(v))amlLink(dd,"Abrir ligação",v);else dd.textContent=String(v);dl.append(dd);}tech.append(dl);if(dl.children.length)el.append(tech);return el;}
+   let tech=lpDetail("Dados técnicos da fonte","lp-technical"),dl=lpEl("dl");for(const [k,v] of Object.entries(pr)){if(v===null||v===""||typeof v==="object"||k==="lpPermitMatched"||/^(?:shape|objectid|globalid|starea|stperimeter|datacarreg|respcarreg|idtipo|perimetro)/i.test(lpKey(k))||/^(?:proprietario|requerente|titular|nif|email|telefone)/i.test(lpKey(k)))continue;dl.append(lpEl("dt","",k));let dd=lpEl("dd");if(lpUrl(v))amlLink(dd,"Abrir ligação",v);else dd.textContent=String(v);dl.append(dd);}tech.append(dl);if(dl.children.length)el.append(tech);return el;}
 
   function amlFeatureDocs(parent,pr,d){let seen=new Set(),direct=lpEl("div","lp-docbuttons"),more=lpDetail("Outras referências oficiais","lp-more"),key=amlNorm(d?.group||pr.municipio);
    function add(box,label,url){if(!seen.has(url)){seen.add(url);amlLink(box,label,url);}}
-   const labelFor=k=>d?.docLabels?.[k]||lpDocLabel(k,pr);const docFields=Object.entries(pr).filter(([k,v])=>lpUrl(v)&&labelFor(k)).sort((a,b)=>{const rank=k=>/alvara/.test(lpKey(k))?0:/regul/.test(lpKey(k))?1:/plantasintese.*pdf|planta.*pdf/.test(lpKey(k))?2:/memoria/.test(lpKey(k))?3:/planta/.test(lpKey(k))?4:5;return rank(a[0])-rank(b[0]);});for(const [k,v] of docFields){add(direct,labelFor(k),v.trim());}
+   const labelFor=k=>d?.docLabels?.[k]||lpDocLabel(k,pr);const docFields=Object.entries(pr).filter(([k,v])=>lpUrl(v)&&!/(?:alvara_|ps_)\.(?:html?|pdf)(?:$|[?#])/i.test(v)&&labelFor(k)).sort((a,b)=>{const rank=k=>/alvara/.test(lpKey(k))?0:/regul/.test(lpKey(k))?1:/plantasintese.*pdf|planta.*pdf/.test(lpKey(k))?2:/memoria/.test(lpKey(k))?3:/planta/.test(lpKey(k))?4:5;return rank(a[0])-rank(b[0]);});for(const [k,v] of docFields){add(direct,labelFor(k),v.trim());}
    let all=amlNorm(Object.values(pr).filter(v=>typeof v==="string"&&!lpUrl(v)).join(" "));
    if(key==="seixal"&&d&&["sue","suopg"].includes(d.id)){for(const [match,label,url] of amlSpecific){if(all.includes(match))add(direct,label,url);}}
    if(key==="cascais"&&d&&/execu|\bue\b/i.test(d.label)){for(const [match,label,url] of amlCascaisSpecific){if(new RegExp(match+"(?![a-z0-9])","i").test(all))add(direct,label,url);}}
@@ -1215,7 +1222,7 @@
     if(primary.children.length)pad.append(primary);
     const extra=lpDetail("Detalhes do PDM e restantes documentos","lp-more");
     for(const node of [...pad.querySelectorAll(".rows,.caveat")])extra.append(node);
-    const legalBox=lpRegulatoryBox(p,null);if(legalBox)pad.append(legalBox);
+    if(last.extra){const warning=lpEl("div","lp-point-warning");warning.append(lpEl("strong","","Limite ou sobreposição de classificações"),lpEl("p","","O ponto pertence a mais de uma classificação devolvida pela CRUS. Não é calculada edificabilidade automática para este ponto."));for(const q of last.alternatives||[])warning.append(lpEl("p","",[q.municipio,q.classe_2021,q.categoria_2021,q.designacao_no_plano].filter(Boolean).join(" · ")));pad.append(warning);}const legalBox=last.extra?null:lpRegulatoryBox(p,null);if(legalBox)pad.append(legalBox);
     extra.append(amlDocumentBox(p));if(age!=null&&age>=10)extra.append(lpEl("p","lp-note","Data do plano original: "+fmtDate(pd)+". Confirmar alterações em vigor."));pad.append(extra);
 
   }
@@ -1311,7 +1318,7 @@
  {"id":"saru","group":"Seixal","label":"ARU","source":"Câmara Municipal do Seixal · gestão municipal","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[943],"color":"#cc842b","min":12},
  {"id":"pphist","group":"Palmela","label":"Centro histórico de Palmela","source":"Câmara Municipal de Palmela · plantas de localização","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[2],"color":"#aa6130","min":14},
  {"id":"pppin","group":"Palmela","label":"PP Pinheiro Grande — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[7],"color":"#a76731","min":14},
- {"id":"ppcan","group":"Palmela","label":"PP Quinta da Canastra / Terrim — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[8],"color":"#a76731","min":14},
+ {"id":"ppcan","group":"Palmela","label":"PP Quinta do Canastra / Terrim — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[8],"color":"#a76731","min":14},
  {"id":"ppbac","group":"Palmela","label":"PP Bacelos — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[32],"color":"#a76731","min":14},
 
  {"id":"flood20","group":"Condicionantes APA","label":"Inundação — 20 anos (probabilidade elevada)","source":"APA · Diretiva Inundações, 2.º ciclo","type":"arc","url":"https://sniambgeoogc.apambiente.pt/getogc/rest/services/Visualizador/Diretiva60CE2007_2ciclo_v2/MapServer","ids":[230],"color":"#087ab6","min":14},
@@ -1375,11 +1382,11 @@
  {"id":"plot","group":"Palmela","label":"Processos de loteamento — alvarás e plantas","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer","ids":[0],"color":"#776043","min":14,"scope":"operation","outFields":"objectid,nprocesso,anoentrada,areaimplprop,usodominante,sitproc,numlotes,areatotallotes,numtotalfogos,numalvara,dataalvara,docalvara,plantasintesedwf,plantasintesepdf,cedencias,alteracoes,desgrafico,elemgraficos,obs,metadados"},
  {"id":"plotes","group":"Palmela","label":"Lotes de alvará — parâmetros por lote","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer","ids":[3],"color":"#b48c49","min":16,"scope":"lot","outFields":"objectid,n_processo,id_lote,n_lote,area_lote,uso,n_pisos_ac,n_pisos_ab,n_fogos,a_brt_cons,n_estacion,tipo,obs,metadados"},
  {"id":"pimplant","group":"Palmela","label":"Implantação de alvará — elementos cartográficos","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer","ids":[1],"color":"#a67d56","min":16,"scope":"implantation","manualOnly":true,"outFields":"objectid,n_processo,tipo,metadados"},
- {"id":"pcanlotes","group":"Palmela","label":"PP Quinta da Canastra / Terrim — parâmetros máximos dos lotes","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[37],"color":"#a76731","min":16,"scope":"lot","docLabels":{"hyperlink1":"Regulamento do PP"},"outFields":"objectid,tipo,leg,hyperlink1,n_lote,area_lote,ced_public,n_fogos_ma,n_pisos_ma,alt_edif_m,tipologia,ind_imperm,area_imper,ind_util_s,area_edif,cota_solei,estacion_i,observacoe,metadados"},
- {"id":"pcanue","group":"Palmela","label":"PP Quinta da Canastra / Terrim — unidades de execução","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[4],"color":"#a12d9d","min":13,"scope":"plan","where":"tipo = 'Delimitação das Unidades de Execução'","outFields":"objectid,tipo,identifica,metadados"},
+ {"id":"pcanlotes","group":"Palmela","label":"PP Quinta do Canastra / Terrim — parâmetros máximos dos lotes","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[37],"color":"#a76731","min":16,"scope":"lot","docLabels":{"hyperlink1":"Regulamento do PP"},"outFields":"objectid,tipo,leg,hyperlink1,n_lote,area_lote,ced_public,n_fogos_ma,n_pisos_ma,alt_edif_m,tipologia,ind_imperm,area_imper,ind_util_s,area_edif,cota_solei,estacion_i,observacoe,metadados"},
+ {"id":"pcanue","group":"Palmela","label":"PP Quinta do Canastra / Terrim — unidades de execução","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[4],"color":"#a12d9d","min":13,"scope":"plan","where":"tipo = 'Delimitação das Unidades de Execução'","outFields":"objectid,tipo,identifica,metadados"},
  {"id":"pbacue","group":"Palmela","label":"PP Bacelos — unidades de execução","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[24],"color":"#a12d9d","min":13,"scope":"plan","where":"tipo = 'Unidades de execução'","docLabels":{"hyperlink1":"Regulamento do PP","hyperlink2":"Quadro de parâmetros urbanísticos"},"outFields":"objectid,tipo,legenda,hyperlink1,hyperlink2,metadados"},
  {"id":"pbaclotes","group":"Palmela","label":"PP Bacelos — lotes propostos","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[24],"color":"#a76731","min":16,"scope":"proposedLot","where":"tipo = 'Lotes propostos'","docLabels":{"hyperlink1":"Regulamento do PP","hyperlink2":"Quadro de parâmetros urbanísticos"},"outFields":"objectid,tipo,legenda,n_lote,n_pisos,cota_solei,hyperlink1,hyperlink2,metadados"},
- {"id":"pcanced","group":"Palmela","label":"PP Quinta da Canastra / Terrim — áreas de cedência","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[4],"color":"#8c7139","min":14,"where":"tipo = 'Áreas de cedência para o domínio municipal'","outFields":"objectid,tipo,identifica,metadados"},
+ {"id":"pcanced","group":"Palmela","label":"PP Quinta do Canastra / Terrim — áreas de cedência","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[4],"color":"#8c7139","min":14,"where":"tipo = 'Áreas de cedência para o domínio municipal'","outFields":"objectid,tipo,identifica,metadados"},
  {"id":"pbacced","group":"Palmela","label":"PP Bacelos — áreas de cedência","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PMOT_vigor_vetorial/MapServer","ids":[24],"color":"#8c7139","min":14,"where":"tipo = 'Áreas de cedência para domínio municipal'","docLabels":{"hyperlink1":"Regulamento do PP","hyperlink2":"Quadro de parâmetros urbanísticos"},"outFields":"objectid,tipo,legenda,hyperlink1,hyperlink2,metadados"},
  {"id":"pzprot","group":"Palmela","label":"Zonas especiais de proteção","source":"Câmara Municipal de Palmela","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[81],"color":"#a43b3b","min":12},
  {id:"odpp",group:"Odivelas",label:"Planos de pormenor (PP)",source:"Câmara Municipal de Odivelas · acesso a confirmar",type:"arcDiscover",url:"https://geo.cm-odivelas.pt/arcgis/rest/services/Internet/UrbanismoINTERnet/MapServer",pattern:/^planos? de pormenor$/i,color:"#a76731",min:12},
@@ -1435,16 +1442,19 @@
    setStatus(s,"A consultar…");try{const data=["ogc","local"].includes(s.d.type)?await ogcFeatures(s,boundsString(),ctrl.signal):await arcFeatures(s,boundsString(),"esriGeometryEnvelope",ctrl.signal);if(!s.active||ctrl!==s.ctrl)return;let next=L.geoJSON(data.features,{style:style(s.d),interactive:false,pane:"amlOverlay",attribution:s.d.source});if(s.layer)map.removeLayer(s.layer);s.layer=next.addTo(map);setStatus(s,data.limited?"Parcial":data.features.length+" elementos");}catch(e){if(s.active&&ctrl===s.ctrl){if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Fonte indisponível");}}}
  let group="";layers.forEach(d=>{if(group!==d.group){group=d.group;groupTitle(group);}const row=document.createElement("label");row.className="aml-layer";const box=document.createElement("input");box.type="checkbox";const sw=document.createElement("span");sw.className="swatch";sw.style.color=d.color;const lab=document.createElement("span");lab.className="lab";lab.textContent=d.label;const small=document.createElement("small");small.textContent=d.source;lab.append(small);const status=document.createElement("span");status.className="aml-state";status.textContent="Desligada";row.append(box,sw,lab,status);currentGroup.append(row);const s=state[d.id]={d,active:false,status,layer:null};box.onchange=()=>{s.active=box.checked;if(s.active)activate(s);else{if(s.ctrl)s.ctrl.abort();if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Desligada");}if(selected)inspect(selected);if(selectedParcel)analyseParcel(selectedParcel);};});
  groupTitle("Cobertura municipal adicional");
- const note=document.createElement("p");note.className="aml-note";note.textContent="AML: os 18 concelhos têm seleção e CRUS. As camadas nacionais vetoriais permitem calcular interseções. As fontes municipais incluem Lisboa, Loures, Sintra, Seixal, Montijo, Palmela, Odivelas e Almada (estas duas últimas por validar), Cascais (AUGI, ficheiro oficial local), Mafra (Carta 1.A) e Oeiras (PP, PU, UE: fontes GeoJSON oficiais, acesso não validado). Inventário AUGI nacional DGT 2024 e serviço de ARU/ORU SNIT (acesso por validar). Os 18 municípios têm acesso documental no painel. Para os restantes concelhos e temas, a cobertura vetorial municipal ainda não está confirmada. Consulte os instrumentos eficazes e o regulamento oficial.";currentGroup.append(note);
- const coverage=lpDetail("Cobertura dos 18 municípios","lp-layer-group");const coverageTable=lpEl("div","lp-coverage-grid");const municipalNames=Object.keys(cities).sort((a,b)=>a.localeCompare(b,"pt"));for(const name of municipalNames){const cell=lpEl("div","lp-coverage-cell");const configured=layers.filter(d=>d.group===name);const confirmed=configured.filter(d=>!d.remote&&d.type!=="wms"&&!/acesso a confirmar|acesso por validar/i.test(d.source));cell.append(lpEl("strong","",name),lpEl("small","",confirmed.length?configured.length+" camadas configuradas · validação parcial":configured.length?configured.length+" fontes configuradas · acesso não validado":"Sem integração municipal vetorial confirmada"));const list=amlDocs[amlNorm(name)]||[];if(list.length){let more=lpDetail("Documentos oficiais","lp-more");list.forEach(([label,url])=>amlLink(more,label,url));cell.append(more);}coverageTable.append(cell);}coverage.append(lpEl("p","lp-note","Todos os concelhos têm CRUS e acesso às condicionantes nacionais. A contagem indica configuração, não cobertura exaustiva ou validação jurídica."),coverageTable);root.append(coverage);
+ const note=document.createElement("p");note.className="aml-note";note.textContent="AML: 18 concelhos com consulta CRUS e documentação municipal. A cobertura vetorial é desigual. Palmela, Seixal, Lisboa e Loures incluem serviços públicos com consultas testadas; alguns instrumentos de Lisboa e Loures exigem autenticação e permanecem apenas como referências documentais. Odivelas, Almada e Oeiras têm fontes a validar. Nenhuma lista é uma confirmação de cobertura urbanística integral.";currentGroup.append(note);
+ const coverage=lpDetail("Cobertura dos 18 municípios","lp-layer-group");const coverageTable=lpEl("div","lp-coverage-grid");const municipalNames=Object.keys(cities).sort((a,b)=>a.localeCompare(b,"pt"));for(const name of municipalNames){const cell=lpEl("div","lp-coverage-cell");const configured=layers.filter(d=>d.group===name);const testedIds=new Set(["plot","plotes","pcanlotes","pcanue","pbacue","pimplant","slot","saugi","lpp","lpu","laru","laugi","louopg","losuopg"]);const tested=configured.filter(d=>testedIds.has(d.id)).length;cell.append(lpEl("strong","",name),lpEl("small","",configured.length?configured.length+" camadas configuradas"+(tested?" · "+tested+" com consulta ou esquema testado":" · validação a completar"):"Documentação disponível · integração vetorial municipal por confirmar"));const list=amlDocs[amlNorm(name)]||[];if(list.length){let more=lpDetail("Documentos oficiais","lp-more");list.forEach(([label,url])=>amlLink(more,label,url));cell.append(more);}coverageTable.append(cell);}coverage.append(lpEl("p","lp-note","Todos os concelhos têm CRUS e acesso às condicionantes nacionais. A contagem indica configuração, não cobertura exaustiva ou validação jurídica."),coverageTable);root.append(coverage);
  const filter=document.getElementById("lp-layer-filter");filter.oninput=()=>{let q=amlNorm(filter.value);for(const [name,group] of layerGroups){let n=0;for(const row of group.querySelectorAll(".aml-layer")){row.hidden=!!q&&!amlNorm(name+" "+row.textContent).includes(q);if(!row.hidden)n++;}group.hidden=!!q&&!n&&!amlNorm(name).includes(q);if(q&&n)group.open=true;}};
  const toolsPanel=document.getElementById("lp-tools");document.getElementById("lp-open-layers").onclick=()=>{toolsPanel.open=true;document.getElementById("aml-layers").open=true;filter.focus({preventScroll:true});};document.getElementById("lp-open-draw").onclick=()=>{toolsPanel.open=true;document.getElementById("aml-draw").click();};document.getElementById("lp-open-pdf").onclick=()=>document.getElementById("aml-export").click();
  document.querySelectorAll("#lp-nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#lp-nav button").forEach(x=>x.setAttribute("aria-current",String(x===b)));const dest=document.getElementById(b.dataset.jump);if(dest){const panel=document.querySelector(".panel");if(window.innerWidth>860)panel.scrollTo({top:panel.scrollTop+dest.getBoundingClientRect().top-panel.getBoundingClientRect().top-50,behavior:"smooth"});else dest.scrollIntoView({behavior:"smooth",block:"start"});}});
  let timer;map.on("moveend",()=>{clearTimeout(timer);timer=setTimeout(()=>Object.values(state).forEach(refresh),250);});
- function ringContains(r,x,y){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
- function contains(g,x,y){if(!g)return false;const poly=p=>ringContains(p[0],x,y)&&!p.slice(1).some(r=>ringContains(r,x,y));return g.type==="Polygon"?poly(g.coordinates):g.type==="MultiPolygon"?g.coordinates.some(poly):false;}
+ function contains(g,x,y){return lpGeometryCovers(g,x,y);}
 
  let hitHighlight=null;
+ function lpJoinPalmelaLots(lots,parents){
+   const norm=v=>amlNorm(v).replace(/\s+/g,"");const allowed=["numalvara","dataalvara","docalvara","plantasintesepdf","plantasintesedwf","alteracoes","sitproc"];
+   return lots.map(f=>{const pr=f.properties||{},key=norm(lpPick(pr,"nprocesso"));if(!key)return f;const matches=parents.filter(p=>norm(lpPick(p.properties||{},"nprocesso"))===key);if(matches.length!==1)return f;const src=matches[0].properties||{},out={...pr};for(const k of allowed){const v=src[k];if(v!==null&&v!==undefined&&String(v).trim()&&!/(?:alvara_|ps_)\.(?:html?|pdf)(?:$|[?#])/i.test(String(v)))out[k]=v;}if(lpPick(out,"numalvara"))out.lpPermitMatched=true;return {...f,properties:out};});
+ }
  function hitRow(title,info,features,descriptor){const fs=features||[],el=lpEl("div",fs.length?"lp-card":"aml-hit");el.append(lpEl("strong",fs.length?"lp-card-title":"",title));
    if(info)el.append(lpEl("small",fs.length?"lp-card-sub":"",info));
    fs.slice(0,8).forEach(f=>{const card=lpFeature(f.properties||{},descriptor);if(f.geometry&&["Polygon","MultiPolygon"].includes(f.geometry.type)){const actions=lpEl("div","lp-docbuttons"),b=lpEl("button","","Ver limite no mapa");b.type="button";b.onclick=()=>{if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=L.geoJSON(f,{style:{color:"#a34f30",weight:4,fillOpacity:.10},interactive:false}).addTo(map);if(hitHighlight.getBounds().isValid())map.fitBounds(hitHighlight.getBounds(),{maxZoom:17,padding:[24,24]});};actions.append(b);card.append(actions);}el.append(card);});
@@ -1463,18 +1473,29 @@
   const isPlan=s=>!/^POC\b/i.test(s.d.label)&&/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar|ced.ncia/i.test(s.d.label);
   let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality&&(["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group)||["augiDgt","forestDgt"].includes(s.d.id)))||(currentMunicipality&&!s.d.manualOnly&&amlNorm(s.d.group)===currentMunicipality&&["arc","arcDiscover","ogc","local"].includes(s.d.type))));
   active.sort((a,b)=>Number(isPlan(b))-Number(isPlan(a)));
-  let done=0,plans=0,conds=0,fail=0,partial=0;
+  let done=0,plans=0,conds=0,fail=0,partial=0;const pointData=new Map(),pointCards=new Map();
   let pEmpty=lpEl("p","lp-note","A verificar instrumentos…"),cEmpty=lpEl("p","lp-note","A verificar condicionantes…");pList.append(pEmpty);cList.append(cEmpty);
   function update(){pc.textContent=plans?plans+" camada"+(plans===1?"":"s"):"";cc.textContent=conds?conds+" camada"+(conds===1?"":"s"):"";progress.textContent=done<active.length?"A consultar "+done+" / "+active.length+" fontes…":active.length?active.length+" camadas consultadas"+(fail?" · "+fail+" indisponível(is)":"")+(partial?" · "+partial+" parcial(is)":""):"Sem camadas adicionais consultadas.";progress.classList.toggle("lp-warn",fail>0||partial>0);
     if(done===active.length){if(!plans)pEmpty.textContent="Nenhum instrumento devolvido pelas camadas consultadas. Cobertura municipal não exaustiva.";if(!conds)cEmpty.textContent="Nenhuma ocorrência devolvida pelas camadas consultadas.";}}
   if(!active.length){update();return;}
+  function syncPointPriority(){
+    if(seq!==clickSeq)return;
+    const lotData=pointData.get("plotes"),parentData=pointData.get("plot");
+    if(lotData&&parentData&&!parentData.limited&&pointCards.has("plotes")){const prev=pointCards.get("plotes"),joined=lpJoinPalmelaLots(lotData.features,parentData.features);if(joined.some(f=>f.properties?.lpPermitMatched)&&!prev.dataset.permitJoined){const next=hitRow(state.plotes.d.label,lotData.limited?"Resultado parcial":null,joined,state.plotes.d);next.dataset.rank=prev.dataset.rank;next.dataset.permitJoined="1";prev.replaceWith(next);pointCards.set("plotes",next);}}
+    const ids=["pcanlotes","plotes","pbaclotes","plot","pbacue","pcanue","sue","lpp","lpu","slot","saugi"];const hits=ids.filter(id=>pointData.get(id)?.features?.length);if(!hits.length)return;
+    const pad=document.querySelector("#out .pad");if(!pad||!last||Math.abs(last.lat-p.lat)>1e-8||Math.abs(last.lon-p.lng)>1e-8)return;
+    let summary=pad.querySelector(".lp-point-priority");if(!summary){summary=lpEl("section","lp-point-priority");let law=pad.querySelector(".lp-rule-card");pad.insertBefore(summary,law||pad.querySelector(".lp-more")||null);}summary.replaceChildren(lpEl("h3","","Instrumentos com incidência"),lpEl("p","lp-note","Consultar os parâmetros e títulos específicos antes de aplicar os índices gerais do PDM."));
+    for(const id of hits.slice(0,3)){const data=pointData.get(id),d=state[id].d;let features=data.features;if(id==="plotes"&&parentData&&!parentData.limited)features=lpJoinPalmelaLots(features,parentData.features);let pr=features[0].properties||{},v=Object.fromEntries(lpFields(pr)),name=v["N.º do lote"]?"Lote "+v["N.º do lote"]:v["Alvará n.º"]?"Alvará n.º "+v["Alvará n.º"]:lpPick(pr,"nome|designacao|augidesignacao")||v["Código / referência"]||d.label;
+      const row=lpEl("div","lp-priority-row");row.append(lpEl("span","",d.label),lpEl("strong","",name+(features.length>1?" · +"+(features.length-1):"")));let brief=["Área do lote","Área máxima de construção","N.º máximo de pisos","N.º máximo de fogos","Alvará n.º","Situação"].filter(k=>v[k]&&!(k==="Alvará n.º"&&name.startsWith("Alvará"))).map(k=>k+": "+lpMetricDisplay(k,v[k],d)).join(" · ");if(brief)row.append(lpEl("small","",brief));let b=lpEl("button","","Ver ficha");b.type="button";b.onclick=()=>pointCards.get(id)?.scrollIntoView({behavior:"smooth",block:"start"});row.append(b);summary.append(row);}
+  }
   let i=0;
   async function one(s){let line=lpEl("li","",s.d.label+" — a consultar");auditList.append(line);try{let data;
     if(s.d.type==="arc"||s.d.type==="arcDiscover")data=await arcFeatures(s,p.lng+","+p.lat,"esriGeometryPoint",pointSignal);
     else if(["ogc","local"].includes(s.d.type)){let e=.00001;data=await ogcFeatures(s,[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(","),pointSignal);data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));}
     else{if(seq===clickSeq){line.textContent=s.d.label+" — visualização apenas, incidência não verificada";partial++;}return;}
-    if(seq!==clickSeq)return;let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":"sem resultados")+(data.limited?" (parcial)":"");
-    if(n){let el=hitRow(s.d.label,data.limited?"Resultado parcial":n>1?n+" ocorrências":null,data.features,s.d);let order=s.d.label;el.dataset.rank=String(/loteament|alvar/i.test(order)?0:/execu|\bue\b/i.test(order)?1:/pormenor|\bpp\b/i.test(order)?2:/urbaniza|\bpu\b/i.test(order)?3:/uopg/i.test(order)?4:/^REN|^RAN|inunda|natura|protegid/i.test(order)?5:6);let dest=isPlan(s)?pList:cList;if(isPlan(s)){pEmpty.remove();plans++;}else{cEmpty.remove();conds++;el.classList.add("lp-condition");}let after=[...dest.children].find(x=>Number(x.dataset.rank)>Number(el.dataset.rank));dest.insertBefore(el,after||null);}
+    if(seq!==clickSeq)return;pointData.set(s.d.id,data);let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":"sem resultados")+(data.limited?" (parcial)":"");
+    if(n){let el=hitRow(s.d.label,data.limited?"Resultado parcial":n>1?n+" ocorrências":null,data.features,s.d);let order=s.d.label;el.dataset.rank=String(["lot","proposedLot"].includes(s.d.scope)?-1:/loteament|alvar/i.test(order)?0:/execu|\bue\b/i.test(order)?1:/pormenor|\bpp\b/i.test(order)?2:/urbaniza|\bpu\b/i.test(order)?3:/uopg/i.test(order)?4:/^REN|^RAN|inunda|natura|protegid/i.test(order)?5:6);let dest=isPlan(s)?pList:cList;if(isPlan(s)){pEmpty.remove();plans++;}else{cEmpty.remove();conds++;el.classList.add("lp-condition");}let after=[...dest.children].find(x=>Number(x.dataset.rank)>Number(el.dataset.rank));dest.insertBefore(el,after||null);pointCards.set(s.d.id,el);}
+   syncPointPriority();
   }catch(e){if(seq===clickSeq){line.textContent=s.d.label+" — indisponível, não verificado";fail++;}}
   finally{if(seq===clickSeq){done++;update();}}}
   await Promise.all(Array.from({length:Math.min(6,active.length)},async()=>{while(i<active.length&&seq===clickSeq)await one(active[i++]);}));
