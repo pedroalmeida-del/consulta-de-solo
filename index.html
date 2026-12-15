@@ -889,7 +889,7 @@
 
   $("btPT").addEventListener("click", function(){ lang="pt"; paint(); });
   $("btEN").addEventListener("click", function(){ lang="en"; paint(); });
-  map.on("click", function(e){ query(e.latlng.lat, e.latlng.lng); });
+  // A consulta do ponto é coordenada com a ferramenta de desenho AML.
 
   buildZones();
   try { (function installAML(map,L,query){
@@ -912,6 +912,15 @@
  {id:"ap",group:"Condicionantes nacionais",label:"Áreas protegidas e Natura 2000",source:"ICNF · serviço oficial WMS",type:"wms",url:"https://si.icnf.pt/wms/bdg",pattern:/rede nacional de .reas protegidas|rede natura|zonas de prote..o especial|zonas especiais de conserva..o/i,color:"#396b36"},
  {id:"lplan",group:"Lisboa",label:"PU / PP — delimitações e estado",source:"Câmara Municipal de Lisboa",type:"arcDiscover",url:lisboa+"Planeamento/FeatureServer",pattern:/plano|planeamento/i,color:"#713dad",min:12},
  {id:"laru",group:"Lisboa",label:"AUGI / ARU (classificação da fonte)",source:"Câmara Municipal de Lisboa",type:"arcDiscover",url:lisboa+"Limites_AUGI_ARU/FeatureServer",pattern:/augi|aru|g.nese ilegal|reconvers|reabilita/i,color:"#da8d2b",min:12},
+ {"id":"lpu","group":"Lisboa","label":"PU eficazes","source":"Câmara Municipal de Lisboa · plantas de localização","type":"arc","url":"https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MuniSIG_Secure/LXI_PlantasLocalizacao/MapServer","ids":[5],"color":"#596dbe","min":12},
+ {"id":"lpp","group":"Lisboa","label":"PP eficazes","source":"Câmara Municipal de Lisboa · plantas de localização","type":"arc","url":"https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MuniSIG_Secure/LXI_PlantasLocalizacao/MapServer","ids":[4],"color":"#a76731","min":12},
+ {"id":"lue","group":"Lisboa","label":"Unidades de execução aprovadas","source":"Câmara Municipal de Lisboa · plantas de localização","type":"arc","url":"https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MuniSIG_Secure/LXI_PlantasLocalizacao/MapServer","ids":[6],"color":"#a12d9d","min":12},
+ {"id":"luopg","group":"Lisboa","label":"UOPG","source":"Câmara Municipal de Lisboa · plantas de localização","type":"arc","url":"https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MuniSIG_Secure/LXI_PlantasLocalizacao/MapServer","ids":[88],"color":"#3669bb","min":12},
+ {"id":"laruv","group":"Lisboa","label":"ARU com ORU simples/sistemática em vigor","source":"Câmara Municipal de Lisboa","type":"arc","url":"https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MuniSIG_Secure/LXI_PlantasLocalizacao/MapServer","ids":[11,137],"color":"#cc842b","min":12},
+ {"id":"snpu","group":"Sintra","label":"PU Serra da Carregueira","source":"Câmara Municipal de Sintra · PDM 2020","type":"arc","url":"https://sig.cm-sintra.pt/arcgis/rest/services/WMS_Inspire/WMS_PDM20_Ordenamento/MapServer","ids":[13],"color":"#596dbe","min":12},
+ {"id":"snpp","group":"Sintra","label":"PP — quatro planos da carta de ordenamento","source":"Câmara Municipal de Sintra · confirmar vigência","type":"arc","url":"https://sig.cm-sintra.pt/arcgis/rest/services/WMS_Inspire/WMS_PDM20_Ordenamento/MapServer","ids":[14,15,16,17],"color":"#a76731","min":12},
+ {"id":"snuopg","group":"Sintra","label":"UOPG","source":"Câmara Municipal de Sintra · PDM 2020","type":"arc","url":"https://sig.cm-sintra.pt/arcgis/rest/services/WMS_Inspire/WMS_PDM20_Ordenamento/MapServer","ids":[46],"color":"#3669bb","min":12},
+ {"id":"sncheia","group":"Sintra","label":"Zonas ameaçadas pelas cheias","source":"Câmara Municipal de Sintra · PDM 2020","type":"arc","url":"https://sig.cm-sintra.pt/arcgis/rest/services/WMS_Inspire/WMS_PDM20_Ordenamento/MapServer","ids":[52],"color":"#278fc5","min":12},
  {id:"suopg",group:"Seixal",label:"UOPG",source:"Câmara Municipal do Seixal · PO3",type:"arc",url:seixal,ids:[511],color:"#3669bb",min:12},
  {id:"sue",group:"Seixal",label:"Unidades de execução",source:"Câmara Municipal do Seixal · PO3",type:"arc",url:seixal,ids:[509],color:"#a12d9d",min:12},
  {id:"spp",group:"Seixal",label:"Planos de pormenor aprovados",source:"Câmara Municipal do Seixal · PO3",type:"arc",url:seixal,ids:[512],color:"#aa6130",min:12},
@@ -975,9 +984,9 @@
  document.getElementById("aml-draw").onclick=()=>{clear();drawing=true;document.getElementById("aml-finish").hidden=false;document.getElementById("aml-clear").hidden=false;msg.textContent="Clique nos vértices do terreno; depois Concluir.";};
  document.getElementById("aml-clear").onclick=clear;
  document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;document.getElementById("aml-finish").hidden=true;msg.textContent="Área desenhada (estimativa): "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m². Não é uma delimitação cadastral; sobreposição por área ainda não calculada.";};
- map.on("click",e=>{if(drawing){pts.push(e.latlng);L.circleMarker(e.latlng,{radius:4,color:"#9a691d",fillOpacity:1,interactive:false}).addTo(marks);if(shape)map.removeLayer(shape);shape=L.polygon(pts,{color:"#b28b26",weight:3,fillOpacity:.13,interactive:false}).addTo(map);msg.textContent=pts.length+" vértices"+(pts.length>=3?" · "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m²":"");}else inspect(e.latlng);});
+ map.on("click",e=>{if(drawing){pts.push(e.latlng);L.circleMarker(e.latlng,{radius:4,color:"#9a691d",fillOpacity:1,interactive:false}).addTo(marks);if(shape)map.removeLayer(shape);shape=L.polygon(pts,{color:"#b28b26",weight:3,fillOpacity:.13,interactive:false}).addTo(map);msg.textContent=pts.length+" vértices"+(pts.length>=3?" · "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m²":"");}else {query(e.latlng.lat,e.latlng.lng);inspect(e.latlng);}});
  map.on("locationfound",e=>inspect(e.latlng));
-})(map,L,query); } catch(e){ console.error("AML tools:",e); }
+})(map,L,query); } catch(e){ console.error("AML tools:",e); map.on("click",function(e){query(e.latlng.lat,e.latlng.lng);}); }
   map.on("zoomend", paintLegend);
   $("btZones").addEventListener("click", function(){
     zonesWanted = !zonesWanted;
