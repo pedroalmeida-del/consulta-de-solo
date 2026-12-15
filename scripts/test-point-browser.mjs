@@ -66,3 +66,30 @@ const input=path.join(temp,'point.html');fs.writeFileSync(input,fixture);
 const output=execFileSync(process.env.CHROME_BIN||'google-chrome',['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--virtual-time-budget=10000','--dump-dom',pathToFileURL(input).href],{encoding:'utf8',timeout:60000,maxBuffer:12*1024*1024});
 assert(output.includes('data-point-test="passed"'),output.match(/<body[^>]*>/)?.[0]||'full page point test failed');
 console.log('Full application point test passed: startup, click, area, preview, new point and REN restriction (mock data).');
+
+if(process.env.LP_VISUAL_TEST==="1"){
+ const {chromium}=await import("playwright");
+ const browser=await chromium.launch({channel:"chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+ try{
+  const dest=path.resolve("test-output");fs.mkdirSync(dest,{recursive:true});
+  for(const [name,viewport] of [["desktop",{width:1440,height:1000}],["mobile",{width:390,height:844}]]){
+   const page=await browser.newPage({viewport,deviceScaleFactor:1});
+   await page.goto(pathToFileURL(input).href,{waitUntil:"domcontentloaded"});
+   await page.waitForFunction(()=>["passed","failed"].includes(document.body.dataset.pointTest),{},{timeout:20000});
+   const state=await page.evaluate(()=>({test:document.body.dataset.pointTest,error:document.body.dataset.pointError||"",width:innerWidth,scrollWidth:document.documentElement.scrollWidth,quick:!!document.querySelector("#lp-point-quick:not([hidden])"),dialog:document.querySelector("#lp-report-preview")?.open,main:document.querySelector(".panel")?.getBoundingClientRect().width,zone:document.querySelector("#lp-pq-zone")?.textContent}));
+   assert.equal(state.test,"passed",name+" "+state.error);
+   assert(state.scrollWidth<=state.width+1,name+" horizontal overflow "+JSON.stringify(state));
+   assert(state.quick&&!state.dialog&&state.main>0,name+" missing functional panel");
+   // Scroll to the decision first: test the actual point summary, not an empty landing page.
+   await page.locator("#lp-point-quick").scrollIntoViewIfNeeded();
+   await page.screenshot({path:path.join(dest,"frontend-"+name+".png")});
+   await page.locator("#lp-pq-pdf").click();
+   await page.locator("#lp-report-form").evaluate(form=>form.requestSubmit());
+   await page.waitForFunction(()=>document.querySelector("#lp-report-preview")?.open,{},{timeout:20000});
+   const modal=await page.locator("#lp-report-preview").boundingBox();assert(modal&&modal.x>=-1&&modal.x+modal.width<=viewport.width+1,name+" PDF dialog exceeds viewport");
+   await page.screenshot({path:path.join(dest,"frontend-"+name+"-pdf.png")});
+   console.log("Visual test "+name+" "+JSON.stringify(state));
+   await page.close();
+  }
+ }finally{await browser.close();}
+}
