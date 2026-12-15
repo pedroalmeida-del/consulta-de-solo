@@ -275,6 +275,29 @@
     .sheet .note{margin-top:7mm;background:#FBF3EF;padding:5mm;font-size:9pt;line-height:1.5;color:#2A2A2A;}
     .sheet .ft{margin-top:9mm;border-top:1px solid #E4E4DE;padding-top:4mm;font-size:8pt;color:#767676;line-height:1.55;}
   }
+
+/* AML — independent tools; original CRUS untouched */
+.aml-tools{padding:14px 20px;border-bottom:1px solid var(--line);background:#faf9f7}
+.aml-tools summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px}
+.aml-tools select,.aml-tools input[type=text]{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:white;font:inherit;font-size:12px}
+.aml-tools button,.aml-action{border:1px solid var(--line);border-radius:7px;background:#fff;padding:7px 10px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink);font-size:12px}
+.aml-inline{display:flex;gap:6px;margin:9px 0}
+.aml-inline input{flex:1}
+.aml-group{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#777;margin:13px 0 5px}
+.aml-layer{display:flex;gap:7px;align-items:flex-start;font-size:12px;padding:5px 0;line-height:1.35}
+.aml-layer input{accent-color:var(--brand);margin:2px 0 0}
+.aml-layer .swatch{width:10px;height:10px;flex:0 0 10px;border:2px solid currentColor;border-radius:2px;margin-top:3px}
+.aml-layer .lab{flex:1}.aml-layer small{display:block;color:#777;font-size:10.5px}
+.aml-state{font-size:10px;color:#777;max-width:95px;text-align:right}
+.aml-note{font-size:11px;color:#777;line-height:1.45;margin:8px 0}
+#aml-results{padding:0 20px 16px;font-size:12px}
+#aml-results h3{margin:0 0 8px;font-size:14px}
+.aml-hit{border-top:1px solid var(--line);padding:8px 0}
+.aml-hit strong{color:var(--ink)}
+.aml-hit small{display:block;color:#777;overflow-wrap:anywhere}
+.aml-hit details{margin-top:5px}.aml-hit dl{margin:5px 0;overflow-wrap:anywhere}.aml-hit dt{color:#777;font-size:10px}.aml-hit dd{margin:0 0 5px}
+.aml-draw{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -298,7 +321,15 @@
   </div>
 
   <aside class="panel">
+
+    <section class="aml-tools">
+      <div class="aml-inline"><select id="aml-city" aria-label="Concelho da AML"><option value="">Área Metropolitana de Lisboa</option></select></div>
+      <form class="aml-inline" id="aml-search"><input type="text" id="aml-coord" placeholder="Latitude, longitude" aria-label="Coordenadas"><button>Localizar</button></form>
+      <details id="aml-layers"><summary>Camadas de informação</summary><div id="aml-layer-list"></div><p class="aml-note">Ative apenas as camadas necessárias. A ausência de informação não prova a ausência de condicionantes. Fontes indicadas por camada.</p></details>
+      <div class="aml-inline aml-draw"><button type="button" id="aml-draw">Desenhar terreno</button><button type="button" id="aml-finish" hidden>Concluir</button><button type="button" id="aml-clear" hidden>Limpar</button></div><div class="aml-note" id="aml-message" aria-live="polite"></div>
+    </section>
     <div id="out"></div>
+    <section id="aml-results" aria-live="polite"></section>
     <div class="src" id="src"></div>
   </aside>
 </div>
@@ -861,6 +892,92 @@
   map.on("click", function(e){ query(e.latlng.lat, e.latlng.lng); });
 
   buildZones();
+  try { (function installAML(map,L,query){
+ const root=document.getElementById("aml-layer-list"), msg=document.getElementById("aml-message"), results=document.getElementById("aml-results");
+ const cities={"Alcochete":[38.755,-8.96],"Almada":[38.68,-9.16],"Amadora":[38.75,-9.23],"Barreiro":[38.66,-9.07],"Cascais":[38.70,-9.42],"Lisboa":[38.73,-9.14],"Loures":[38.83,-9.17],"Mafra":[38.94,-9.33],"Moita":[38.65,-8.99],"Montijo":[38.71,-8.97],"Odivelas":[38.79,-9.18],"Oeiras":[38.70,-9.30],"Palmela":[38.57,-8.90],"Seixal":[38.62,-9.10],"Sesimbra":[38.48,-9.10],"Setúbal":[38.53,-8.89],"Sintra":[38.80,-9.39],"Vila Franca de Xira":[38.95,-8.99]};
+ const city=document.getElementById("aml-city");
+ Object.keys(cities).sort((a,b)=>a.localeCompare(b,"pt")).forEach(n=>city.add(new Option(n,n)));
+ city.onchange=()=>{if(city.value)map.setView(cities[city.value],13);else map.fitBounds([[38.40,-9.53],[39.05,-8.60]]);};
+ const sourceDGT="https://ogcapi.dgterritorio.gov.pt/collections/";
+ const seixal="https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer";
+ const montijo="https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM/MapServer";
+ const lisboa="https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/";
+ const palmela="https://geoportal.cm-palmela.pt/arcgis/rest/services/PDM2026_raster_internet/MapServer";
+ const srup="https://servicos.dgterritorio.pt/SDISNITWMSSRUP_";
+ const layers=[
+ {id:"cad",group:"Cadastro e cartografia",label:"Cadastro predial",source:"DGT · cobertura cadastral parcial",type:"ogc",url:sourceDGT+"cadastro/items",color:"#c5a035",min:16},
+ {id:"orto",group:"Cadastro e cartografia",label:"Ortofotografia 2025 (25 cm)",source:"DGT · Portugal continental",type:"wms",url:"https://geo.dgterritorio.gov.pt/wms/ortos2025",pattern:/ortos2025.*rgb/i,color:"#888",base:true},
+ {id:"ren",group:"Condicionantes nacionais",label:"REN",source:"DGT / SNIT · cobertura a confirmar",type:"wms",url:srup+"REN_PT1/WMService.aspx",pattern:/reserva ecol.gica nacional|ren/i,color:"#2c9780"},
+ {id:"ran",group:"Condicionantes nacionais",label:"RAN",source:"DGT / SNIT · cobertura a confirmar",type:"wms",url:srup+"RAN_PT1/WMService.aspx",pattern:/reserva agr.cola nacional|ran/i,color:"#a67b32"},
+ {id:"ap",group:"Condicionantes nacionais",label:"Áreas protegidas e Natura 2000",source:"ICNF · serviço oficial WMS",type:"wms",url:"https://si.icnf.pt/wms/bdg",pattern:/rede nacional de .reas protegidas|rede natura|zonas de prote..o especial|zonas especiais de conserva..o/i,color:"#396b36"},
+ {id:"lplan",group:"Lisboa",label:"PU / PP — delimitações e estado",source:"Câmara Municipal de Lisboa",type:"arcDiscover",url:lisboa+"Planeamento/FeatureServer",pattern:/plano|planeamento/i,color:"#713dad",min:12},
+ {id:"laru",group:"Lisboa",label:"AUGI / ARU (classificação da fonte)",source:"Câmara Municipal de Lisboa",type:"arcDiscover",url:lisboa+"Limites_AUGI_ARU/FeatureServer",pattern:/augi|aru|g.nese ilegal|reconvers|reabilita/i,color:"#da8d2b",min:12},
+ {id:"suopg",group:"Seixal",label:"UOPG",source:"Câmara Municipal do Seixal · PO3",type:"arc",url:seixal,ids:[511],color:"#3669bb",min:12},
+ {id:"sue",group:"Seixal",label:"Unidades de execução",source:"Câmara Municipal do Seixal · PO3",type:"arc",url:seixal,ids:[509],color:"#a12d9d",min:12},
+ {id:"spp",group:"Seixal",label:"Planos de pormenor aprovados",source:"Câmara Municipal do Seixal · PO3",type:"arc",url:seixal,ids:[512],color:"#aa6130",min:12},
+ {id:"sren",group:"Seixal",label:"REN — delimitação municipal",source:"Câmara Municipal do Seixal",type:"arc",url:seixal,ids:[641],color:"#159980",min:12},
+ {id:"sran",group:"Seixal",label:"RAN — delimitação municipal",source:"Câmara Municipal do Seixal",type:"arc",url:seixal,ids:[643],color:"#a67b32",min:12},
+ {id:"sflood",group:"Seixal",label:"Suscetibilidade de cheias/inundações",source:"Câmara Municipal do Seixal · PO4a",type:"arc",url:seixal,ids:[515],color:"#278fc5",min:12},
+ {id:"sfire",group:"Seixal",label:"Risco de incêndio alto/muito alto",source:"Câmara Municipal do Seixal",type:"arc",url:seixal,ids:[845],color:"#d24435",min:12},
+ {id:"mren",group:"Montijo",label:"REN — delimitação municipal",source:"Câmara Municipal do Montijo · PDM",type:"arc",url:montijo,ids:[67],color:"#159980",min:12},
+ {id:"mran",group:"Montijo",label:"RAN — delimitação municipal",source:"Câmara Municipal do Montijo · PDM",type:"arc",url:montijo,ids:[68],color:"#a67b32",min:12},
+ {id:"mflood",group:"Montijo",label:"Margem e zona inundável",source:"Câmara Municipal do Montijo · PDM",type:"arc",url:montijo,ids:[62],color:"#278fc5",min:12},
+ {id:"msobro",group:"Montijo",label:"Montado de sobro",source:"Câmara Municipal do Montijo · PDM",type:"arc",url:montijo,ids:[69],color:"#547d3b",min:12},
+ {id:"pigt",group:"Palmela",label:"Outros IGT — delimitação indicativa",source:"Câmara Municipal de Palmela · PDM 2026, não vinculativo",type:"arcImage",url:palmela,ids:[80],color:"#713dad"},
+ {id:"paugi",group:"Palmela",label:"AUGI",source:"Câmara Municipal de Palmela · PDM 2026",type:"arcImage",url:palmela,ids:[82],color:"#b87925"},
+ {id:"pzep",group:"Palmela",label:"Zonas especiais de proteção",source:"Câmara Municipal de Palmela · PDM 2026",type:"arcImage",url:palmela,ids:[81],color:"#a43b3b"},
+ {id:"pmp",group:"Palmela",label:"Medidas preventivas — novo aeroporto",source:"Câmara Municipal de Palmela · confirmar vigência",type:"arcImage",url:"https://geoportal.cm-palmela.pt/arcgis/rest/services/medidas_preventivas/MapServer",ids:[0],color:"#444"}
+ ];
+ const state={}; let clickSeq=0, selected=null;
+ const params=o=>new URLSearchParams(o).toString();
+ async function get(url,signal){const res=await fetch(url,{signal});if(!res.ok)throw Error("HTTP "+res.status);return res;}
+ async function json(url,signal){let j=await (await get(url,signal)).json();if(j.error)throw Error(j.error.message||"Erro da fonte");return j;}
+ function setStatus(s,t){s.status.textContent=t;}
+ function groupTitle(g){const x=document.createElement("div");x.className="aml-group";x.textContent=g;root.append(x);}
+ function boundsString(){const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(",");}
+ const pane=map.createPane("amlOverlay");pane.style.zIndex=450;pane.style.pointerEvents="none";
+ const basePane=map.createPane("amlOrto");basePane.style.zIndex=220; 
+ function style(d){return {pane:"amlOverlay",color:d.color,weight:2,fillColor:d.color,fillOpacity:d.id==="cad"?0.04:0.14,interactive:false};}
+ async function arcIds(s,signal){if(s.d.ids)return s.d.ids;if(s.ids)return s.ids;let j=await json(s.d.url+"?f=pjson",signal);s.ids=(j.layers||[]).filter(l=>s.d.pattern.test(l.name)&&(!l.subLayerIds||!l.subLayerIds.length)).map(l=>l.id);if(!s.ids.length)throw Error("Sem camadas compatíveis");return s.ids;}
+ async function arcFeatures(s,geom,type,signal){const ids=await arcIds(s,signal);let data=await Promise.all(ids.map(async id=>{let j=await json(s.d.url+"/"+id+"/query?"+params({where:"1=1",geometry:geom,geometryType:type,inSR:4326,outSR:4326,spatialRel:"esriSpatialRelIntersects",outFields:"*",returnGeometry:"true",f:"geojson",resultRecordCount:1000}),signal);if(!Array.isArray(j.features))throw Error("Resposta não vetorial");return {features:j.features,limited:j.exceededTransferLimit||j.features.length>=1000};}));return {features:data.flatMap(x=>x.features),limited:data.some(x=>x.limited)};}
+ async function ogcFeatures(s,bbox,signal){let features=[],url=s.d.url+"?"+params({bbox,limit:500,f:"json"}),n=0;while(url&&n++<4){const j=await json(url,signal);if(!Array.isArray(j.features))throw Error("Resposta inválida");features.push(...j.features);const next=(j.links||[]).find(l=>l.rel==="next");url=next?new URL(next.href,url).href:null;if(url&&!url.startsWith(sourceDGT))throw Error("Ligação externa inesperada");}return {features,limited:!!url};}
+ async function wmsMeta(s,signal){if(s.wms)return s.wms;let xml=await (await get(s.d.url+"?service=WMS&request=GetCapabilities&version=1.3.0",signal)).text();let doc=new DOMParser().parseFromString(xml,"application/xml");const direct=(n,key)=>Array.from(n.children).find(c=>c.localName===key);
+ let leaves=Array.from(doc.getElementsByTagNameNS("*","Layer")).filter(n=>direct(n,"Name")&&!Array.from(n.children).some(c=>c.localName==="Layer"));let matched=leaves.filter(n=>s.d.pattern.test((direct(n,"Title")?.textContent||"")+" "+direct(n,"Name").textContent));if(!matched.length&&s.d.id!=="ap"&&leaves.length===1)matched=leaves;if(!matched.length)throw Error("Nome da camada não confirmado");
+ let names=matched.map(n=>direct(n,"Name").textContent);s.wms={names:names.join(","),queryable:matched.filter(n=>n.getAttribute("queryable")==="1").map(n=>direct(n,"Name").textContent).join(",")};return s.wms;}
+ function tileWatch(s,l){let good=false;l.on("tileload",()=>{good=true;if(s.active)setStatus(s,"Mapa recebido");});l.on("tileerror",()=>{if(s.active)setStatus(s,good?"Tiles incompletos":"Falha na fonte");});}
+ const ArcTiles=L.TileLayer.extend({getTileUrl:function(c){const b=this._tileCoordsToBounds(c), crs=map.options.crs;const a=crs.project(b.getSouthWest()),z=crs.project(b.getNorthEast());return this.service+"/export?"+params({bbox:[a.x,a.y,z.x,z.y].join(","),bboxSR:3857,imageSR:3857,size:"256,256",format:"png32",transparent:"true",layers:"show:"+this.ids.join(","),f:"image"});}});
+ async function activate(s){if(!s.active)return;if(s.ctrl)s.ctrl.abort();s.ctrl=new AbortController();let ctrl=s.ctrl;
+   try{if(s.d.type==="wms"){setStatus(s,"A consultar…");const m=await wmsMeta(s,ctrl.signal);if(!s.active||ctrl!==s.ctrl)return;s.layer=L.tileLayer.wms(s.d.url,{layers:m.names,format:"image/png",transparent:!s.d.base,version:"1.3.0",opacity:s.d.base?1:0.55,pane:s.d.base?"amlOrto":"amlOverlay",maxZoom:19,attribution:s.d.source});tileWatch(s,s.layer);s.layer.addTo(map);return;}
+   if(s.d.type==="arcImage"){let l=new ArcTiles("",{pane:"amlOverlay",opacity:0.6,maxZoom:19,attribution:s.d.source});l.service=s.d.url;l.ids=s.d.ids;s.layer=l;tileWatch(s,l);setStatus(s,"A consultar…");l.addTo(map);return;}
+   await refresh(s);
+   }catch(e){if(s.active&&ctrl===s.ctrl&&e.name!=="AbortError")setStatus(s,"Fonte indisponível");}}
+ async function refresh(s){if(!s.active||!["ogc","arc","arcDiscover"].includes(s.d.type))return;if(s.ctrl)s.ctrl.abort();const ctrl=new AbortController();s.ctrl=ctrl;
+   if(map.getZoom()<s.d.min){if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Zoom ≥ "+s.d.min);return;}
+   setStatus(s,"A consultar…");try{const data=s.d.type==="ogc"?await ogcFeatures(s,boundsString(),ctrl.signal):await arcFeatures(s,boundsString(),"esriGeometryEnvelope",ctrl.signal);if(!s.active||ctrl!==s.ctrl)return;let next=L.geoJSON(data.features,{style:style(s.d),interactive:false,pane:"amlOverlay",attribution:s.d.source});if(s.layer)map.removeLayer(s.layer);s.layer=next.addTo(map);setStatus(s,data.limited?"Parcial":data.features.length+" elementos");}catch(e){if(s.active&&ctrl===s.ctrl&&e.name!=="AbortError"){if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Fonte indisponível");}}}
+ let group="";layers.forEach(d=>{if(group!==d.group){group=d.group;groupTitle(group);}const row=document.createElement("label");row.className="aml-layer";const box=document.createElement("input");box.type="checkbox";const sw=document.createElement("span");sw.className="swatch";sw.style.color=d.color;const lab=document.createElement("span");lab.className="lab";lab.textContent=d.label;const small=document.createElement("small");small.textContent=d.source;lab.append(small);const status=document.createElement("span");status.className="aml-state";status.textContent="Desligada";row.append(box,sw,lab,status);root.append(row);const s=state[d.id]={d,active:false,status,layer:null};box.onchange=()=>{s.active=box.checked;if(s.active)activate(s);else{if(s.ctrl)s.ctrl.abort();if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Desligada");}if(selected)inspect(selected);};});
+ groupTitle("Cobertura municipal adicional");
+ const note=document.createElement("p");note.className="aml-note";note.textContent="AML: os 18 concelhos têm seleção e CRUS. As camadas municipais acima estão integradas por fonte; para os restantes concelhos e temas (UE, UOPG, PU, PP, ARU, loteamentos e outras servidões) a cobertura adicional ainda não está confirmada. Consulte os instrumentos eficazes e o regulamento oficial.";root.append(note);
+ let timer;map.on("moveend",()=>{clearTimeout(timer);timer=setTimeout(()=>Object.values(state).forEach(refresh),250);});
+ function ringContains(r,x,y){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+ function contains(g,x,y){if(!g)return false;const poly=p=>ringContains(p[0],x,y)&&!p.slice(1).some(r=>ringContains(r,x,y));return g.type==="Polygon"?poly(g.coordinates):g.type==="MultiPolygon"?g.coordinates.some(poly):false;}
+ function hitRow(title,info,features){const el=document.createElement("div");el.className="aml-hit";let b=document.createElement("strong");b.textContent=title;let p=document.createElement("small");p.textContent=info;el.append(b,p);(features||[]).slice(0,8).forEach(f=>{let dt=document.createElement("details"),sm=document.createElement("summary");const pr=f.properties||{};sm.textContent=String(Object.entries(pr).find(([k,v])=>/nome|designa|design|descri|name/i.test(k)&&v)?.[1]||"Atributos da entidade");dt.append(sm);let dl=document.createElement("dl");Object.entries(pr).filter(([k,v])=>v!==null&&v!==""&&typeof v!=="object").forEach(([k,v])=>{let t=document.createElement("dt"),d=document.createElement("dd");t.textContent=k;d.textContent=String(v);dl.append(t,d);});dt.append(dl);el.append(dt);});return el;}
+ async function inspect(p){selected=p;let seq=++clickSeq;results.replaceChildren();let h=document.createElement("h3");h.textContent="Sobreposições no ponto";results.append(h);let coord=document.createElement("div");coord.className="aml-note";coord.textContent=p.lat.toFixed(6)+", "+p.lng.toFixed(6);results.append(coord);let active=Object.values(state).filter(s=>s.active&&!s.d.base);if(!active.length){results.append(hitRow("Sem camadas adicionais ativas","Ative camadas para consultar o ponto."));return;}
+  await Promise.all(active.map(async s=>{let out=hitRow(s.d.label,"A consultar…");results.append(out);try{let data;
+  if(s.d.type==="arc"||s.d.type==="arcDiscover"){data=await arcFeatures(s,p.lng+","+p.lat,"esriGeometryPoint");}
+  else if(s.d.type==="ogc"){let e=0.00001;data=await ogcFeatures(s,[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(","));data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));}
+  else{if(seq===clickSeq)out.replaceWith(hitRow(s.d.label,"Camada de visualização; interseção não validada automaticamente."));return;}
+  if(seq!==clickSeq)return;out.replaceWith(hitRow(s.d.label,data.features.length?data.features.length+" entidade(s) intersectada(s)"+(data.limited?" · resultado parcial":""):"Sem entidades devolvidas pela fonte; não equivale a ausência legal.",data.features));
+  }catch(e){if(seq===clickSeq)out.replaceWith(hitRow(s.d.label,"Consulta indisponível — não verificado."));}}));}
+ document.getElementById("aml-search").onsubmit=e=>{e.preventDefault();let m=document.getElementById("aml-coord").value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);if(!m){msg.textContent="Use latitude, longitude (ex.: 38.7067, -8.9739).";return;}let lat=Number(m[1]),lng=Number(m[2]);if(lat<36.96||lat>42.11||lng< -9.79||lng> -6){msg.textContent="Coordenadas fora do âmbito continental.";return;}msg.textContent="";map.setView([lat,lng],17);query(lat,lng);inspect(L.latLng(lat,lng));};
+ let drawing=false,pts=[],shape=null,marks=L.layerGroup().addTo(map);
+ function drawArea(p){const R=6371008.8,rad=Math.PI/180;let sum=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];sum+=(b.lng-a.lng)*rad*(2+Math.sin(a.lat*rad)+Math.sin(b.lat*rad));}return Math.abs(sum*R*R/2);}
+ function clear(){drawing=false;pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
+ document.getElementById("aml-draw").onclick=()=>{clear();drawing=true;document.getElementById("aml-finish").hidden=false;document.getElementById("aml-clear").hidden=false;msg.textContent="Clique nos vértices do terreno; depois Concluir.";};
+ document.getElementById("aml-clear").onclick=clear;
+ document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;document.getElementById("aml-finish").hidden=true;msg.textContent="Área desenhada (estimativa): "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m². Não é uma delimitação cadastral; sobreposição por área ainda não calculada.";};
+ map.on("click",e=>{if(drawing){pts.push(e.latlng);L.circleMarker(e.latlng,{radius:4,color:"#9a691d",fillOpacity:1,interactive:false}).addTo(marks);if(shape)map.removeLayer(shape);shape=L.polygon(pts,{color:"#b28b26",weight:3,fillOpacity:.13,interactive:false}).addTo(map);msg.textContent=pts.length+" vértices"+(pts.length>=3?" · "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m²":"");}else inspect(e.latlng);});
+ map.on("locationfound",e=>inspect(e.latlng));
+})(map,L,query); } catch(e){ console.error("AML tools:",e); }
   map.on("zoomend", paintLegend);
   $("btZones").addEventListener("click", function(){
     zonesWanted = !zonesWanted;
