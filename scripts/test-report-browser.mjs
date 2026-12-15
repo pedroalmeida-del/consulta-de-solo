@@ -109,6 +109,9 @@ const fixture=String.raw`
  const range=lpEl("div","","Artigos 142.º–143.º-A e 145.º");lpInlineArticle(range,source);check(range.querySelectorAll("a").length===3&&decodeURIComponent(range.querySelectorAll("a")[1].href).includes("Estudos complementares"),"intervalos e sufixos");
  const rev=lpEl("div","","alínea b) do n.º 3 do artigo 123.º");lpInlineArticle(rev,source);check(rev.querySelectorAll("a").length===3&&decodeURIComponent(rev.querySelector("a").href).includes("afastamentos laterais"),"alínea e ordem inversa");
  const fallbackArticle=lpEl("div","","art. 123.º, n.º 99");lpInlineArticle(fallbackArticle,source);check(fallbackArticle.querySelectorAll("a")[1].dataset.legalLevel==="article-fallback","não inventar localização de número");
+ const plurals=lpEl("div","","artigo 123.º, n.os 3 e 4");lpInlineArticle(plurals,source);check(plurals.querySelectorAll("a").length===3,"números múltiplos");
+ const abbrev=lpEl("div","","art. 123.º n.º 3 b)");lpInlineArticle(abbrev,source);check(abbrev.querySelectorAll("a").length===3&&abbrev.querySelectorAll("a")[2].dataset.legalLevel==="verified-text","alínea abreviada");
+ const reversedRange=lpEl("div","","n.os 2 a 9 do artigo 50.º");lpInlineArticle(reversedRange,source);check(reversedRange.querySelectorAll("a").length===3,"intervalo de números na ordem inversa");
  const noRef=lpEl("div","","Área 2.000 m²; n.º 15");lpInlineArticle(noRef,source);check(!noRef.querySelector("a"),"não confundir números sem contexto com artigos");
  const multi=lpEl("div");const sec1=lpEl("div"),sec2=lpEl("div");sec1.dataset.legalSource=source;sec2.dataset.legalSource="https://example.org/outra-fonte";multi.append(sec1,sec2);check(lpLegalSource(multi)===null,"não atribuir diploma único a fontes distintas");
  const table=lpEl("div");lpReportTable(table,[["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo"]],source);
