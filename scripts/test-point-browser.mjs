@@ -39,6 +39,7 @@ window.fetch=async (input,opts={})=>{
   }
  }
  if(url.pathname.endsWith("/collections/srup_ren_areal/items")&&x> -8.89)result.features=[{type:"Feature",geometry:polygon(x,y),properties:{tipo:"REN fictícia"}}];
+ result.numberMatched??=result.features.length;
  return new Response(JSON.stringify(result),{status:200,headers:{"Content-Type":"application/json"}});
 };
 `;
@@ -73,7 +74,7 @@ const actions=String.raw`
  click(38.57,-8.88);
  await wait(()=>$("lp-pq-zone").textContent.includes("H2"),"new location");
  check($("lp-pq-area").value==="","new point resets area");
- await wait(()=>$("lp-pq-findings").textContent.includes("REN"),"restriction in point summary");
+ await wait(()=>$("lp-pq-findings").textContent.includes("REN — área vetorial"),"restriction in point summary");
  $("lp-pq-area").value="1000";$("lp-pq-area").dispatchEvent(new Event("input",{bubbles:true}));
  check(!$("lp-pq-capacity").textContent.includes("650 m²"),"restriction suppresses automatic scenario");
  check(!window.__testErrors.length,window.__testErrors.join("; "));

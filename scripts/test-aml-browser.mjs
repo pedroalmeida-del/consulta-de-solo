@@ -144,6 +144,9 @@ async function installRoutes(context, state, vendor) {
         return payload({title: 'REN temporariamente indisponível (simulado)'}, 503);
       }
       if (url.pathname === unavailablePath && state.renFeature) return payload(collection([state.renFeature]));
+      if (url.pathname === '/collections/srup_ren_linear/items' && state.renLine) {
+        return payload(collection([state.renLine]));
+      }
       return payload(collection());
     }
     if (url.searchParams.get('f') === 'pjson' && /\/MapServer$/i.test(url.pathname)) {
@@ -272,9 +275,44 @@ async function verifyIdentity(page, fixture) {
   const warning = 'REN · cobertura vetorial da DGT por confirmar';
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
+  const parking=normalize(await report.locator('.lp-r-parking').innerText());
+  if(fixture.municipio==='lisboa'){
+    assert.match(parking,/abaixo de t3 0,70 0,90 1 1/);
+    assert.match(parking,/150 m² 1 1,25 1,35 1,50/);
+    assert.match(parking,/0–0,10 0,25–0,40 0,40–0,60 0,40–0,60/);
+    assert.equal(await report.locator('.lp-r-parking a[href*="ANEXO_X"]').count(),3);
+  }else if(fixture.municipio==='palmela')assert.match(parking,/total por fogo 2 lugares.*0,5 lugares publicos por fogo/);
+  else if(fixture.municipio==='barreiro')assert.match(parking,/consolidada.*reconversao.*expansao/);
+  else if(fixture.municipio==='moita')assert.match(parking,/1 lugar por fogo.*nucleos antigos/);
+  else if(fixture.municipio==='seixal')assert.match(parking,/ate 120 m² por fogo 1,5 lugares.*2,5 lugares.*30% do total/);
+  else if(fixture.municipio==='oeiras')assert.match(parking,/1,2 lugares por 80 m².*suplemento publico.*40% dos lugares/);
+  else if(fixture.municipio==='cascais')assert.match(parking,/t2 2 t3 e t4 3 t5 ou superior confirmar.*sobrepoem-se.*loteamento/);
+  else if(fixture.municipio==='sesimbra')assert.doesNotMatch(parking,/1,5 lugares/);
+  const checks={
+    alcochete:/1,25 lugares por 100 m².*1 novo lugar por unidade/,
+    almada:/t4 ou superior.*abaixo de 200 m²/,
+    amadora:/t4 ou superior.*abaixo de 150 m²/,
+    loures:/suspendeu o anexo iv.*t2 e t3 1,5 lugares.*20% publicos/,
+    mafra:/150 m² ou em t4.*divergencia/,
+    montijo:/loteamento urbano.*edificacao isolada/,
+    odivelas:/t3 e t4 2 t5 2,5 acima de t5 3.*20%/,
+    sintra:/t2 2 t3 e t4 3 t5 ou superior 4.*500 m²/,
+    'vila franca de xira':/quadro 8 do anexo i.*120.*300.*20%/,
+  };
+  if(checks[fixture.municipio])assert.match(parking,checks[fixture.municipio]);
+  assert(await report.locator('.lp-r-parking a[href]').count()>0,fixture.municipio+' · fonte de estacionamento em falta');
+  if(!['setubal','loures'].includes(fixture.municipio))assert.doesNotMatch(parking,/t4 a t6|30 m² por lugar de ligeiro/);
   assert.equal(findings.includes(warning),gap);
   assert.equal(details.includes(warning),gap);
+  const areasOnly=['lisboa','palmela','setubal','sintra','vila franca de xira'].includes(fixture.municipio);
+  assert.equal(findings.includes('não contém registos lineares'),areasOnly);
+  assert.equal(details.includes('não contém registos lineares'),areasOnly);
+  assert.equal(await report.locator('a[href*="pedido-extrato-carta-ren-2"]').count(),gap||areasOnly?1:0);
   if (gap) {
+    const ref={alcochete:'26638-2026',amadora:'0033200334.pdf',barreiro:'33903391.pdf',loures:'DisplayId=1939',montijo:'1091-2026',sesimbra:'8200-2020'};
+    for (const host of [page.locator('#lp-pq-findings'),report]){
+      assert.equal(await host.locator('a[href*="'+ref[fixture.municipio]+'"]').count(),1);
+    }
     assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
     assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
     assert.match(details,/Viabilidade não determinada/);
@@ -439,6 +477,56 @@ async function verifyMunicipalGap({page,select}) {
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
 }
 
+async function verifyParking({page,select}) {
+  const H3={...fixtures.find(f=>f.municipio==='sesimbra'),designation:'Espaços H3'};
+  await select(H3);
+  await preview(page);
+  assert.match(normalize(await page.locator('#lp-preview-content .lp-r-parking').innerText()),/1,5 lugares.*0,5 lugares por fogo, incluidos no total/);
+  await closeDialogs(page);
+  // Synthetic positive control, distinct from the original point and its cartographic date.
+  const sample={...fixtures.find(f=>f.municipio==='setubal'),sourceDate:'2026-09-30'};
+  const table=page.locator('#lp-preview-content .lp-r-parking');
+  for(const failure of [false,true]){
+    await select(sample,failure);
+    await page.locator('#lp-pq-pdf').click();
+    const form=page.locator('#lp-report-parking');
+    await form.locator('summary').click();
+    for (const [id,n] of Object.entries({t0:2,t1:4,t2:1,p0:6,p1:4,p3:2}))await form.locator('#lp-park-'+id).fill(String(n));
+    await page.locator('#lp-report-generate').click();
+    await table.waitFor({state:'visible',timeout:6000});
+    const text=normalize(await table.innerText());
+    assert.match(text,/t2 e t3 1,5 lugares/);
+    assert.match(text,/programa · 7 fogos/);
+    assert.match(text,/lugares de base 10 acrescimo publico 2 total aritmetico 12/);
+    assert(await table.locator('a[href*="15851-2025-922535813"]').count());
+    if(failure){
+      assert.match(text,/comparacao de capacidade suspensa/);
+      assert.doesNotMatch(text,/fogos por grupo|defice de base/);
+    }else{
+      assert.match(text,/uma cave duas caves.*area minima em cave 180 m² 300 m².*defice de base 4 lugares 0 lugares/);
+      assert.match(text,/fogos por grupo.*t2 e t3 4 6/);
+      await page.emulateMedia({media:'print'});
+      const printed=page.locator('#aml-print .lp-r-parking');
+      assert(await printed.isVisible());
+      assert.equal(normalize(await printed.innerText()),text);
+      await page.pdf({path:path.join(output,'aml-setubal-estacionamento-simulado.pdf'),preferCSSPageSize:true,printBackground:true});
+      await page.emulateMedia({media:'screen'});
+    }
+    await closeDialogs(page);
+  }
+  await select(sample);
+  await page.locator('#lp-pq-pdf').click();
+  await page.locator('#lp-report-use').selectOption({label:'Comércio / serviços'});
+  assert(await page.locator('#lp-report-parking').isHidden());
+  await page.locator('#lp-report-generate').click();
+  await table.waitFor({state:'visible',timeout:6000});
+  const business=normalize(await table.innerText());
+  assert.match(business,/1 lugar por 25 m²/);
+  assert.doesNotMatch(business,/t2 e t3|fogos por grupo/);
+  await closeDialogs(page);
+  console.log('Setúbal · programa misto de 7 fogos, duas caves, falha territorial, mudança de uso e impressão validados com dados simulados.');
+}
+
 async function verifyResidual({page, state}) {
   const palmela = fixtures.find(f => f.municipio === 'palmela');
   const parcel = feature(palmela);
@@ -451,7 +539,17 @@ async function verifyResidual({page, state}) {
   await page.emulateMedia({media:'screen'});
   state.fixture=palmela;
   state.failRen=false;
-  for (const residual of [false,true]) {
+  const line={type:'Feature',id:93,properties:{tipologia:'Linhas de Água',serv_lei:'DIPLOMA DE TESTE'},
+    geometry:{type:'MultiLineString',coordinates:[[[x-.0001,y],[x+.0001,y]]]}};
+  state.renLine=line;
+  await selectPoint(page,state,palmela);
+  assert.match(await page.locator('#lp-point-quick').innerText(),/Contacto cartográfico com um elemento linear da REN/);
+  await preview(page);
+  assert.match(await page.locator('#lp-preview-content').innerText(),/Contacto cartográfico com um elemento linear da REN/);
+  await closeDialogs(page);
+  for (const mode of ['control','residual','linear','invalid']) {
+    const residual=mode==='residual';
+    state.renLine=mode==='linear'?line:mode==='invalid'?{...line,geometry:null}:null;
     state.renFeature=residual ? small : null;
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#lp-import-file').setInputFiles({
@@ -461,8 +559,11 @@ async function verifyResidual({page, state}) {
     const results=page.locator('#aml-area-results');
     assert.equal(await results.locator('.lp-area-class').count(),1);
     const decision=await results.locator('.lp-decision').innerText();
-    assert.match(decision,/Fontes incompletas\s*0/i);
-    if (residual) {
+    assert.match(decision,mode==='invalid'?/Fontes incompletas\s*1/i:/Fontes incompletas\s*0/i);
+    if(mode==='linear'||mode==='invalid'){
+      assert.doesNotMatch(decision,/Simular parâmetros/);
+      if(mode==='linear')assert.match(decision,/Contacto cartográfico com um elemento linear da REN/);
+    }else if (residual) {
       assert.match(decision,/Interseção residual.*REN — área vetorial/);
       assert.doesNotMatch(decision,/Simular parâmetros/);
       assert.doesNotMatch(await results.locator('.lp-area-audit').textContent(),/REN — área vetorial/);
@@ -471,14 +572,21 @@ async function verifyResidual({page, state}) {
     await page.locator('#lp-report-generate').click();
     await page.locator('#lp-report-preview').waitFor();
     const text=await page.locator('#lp-preview-content').innerText();
-    if (residual) {
+    if(mode==='linear'||mode==='invalid'){
+      assert.match(text,/Viabilidade não determinada/);
+      assert.doesNotMatch(text,/Cenário base pelo índice global|REN — elementos lineares · [\d,.]+ m²/);
+      if(mode==='linear'){
+        assert.match(text,/Contacto cartográfico com um elemento linear da REN/);
+        assert.match(text,/DIPLOMA DE TESTE/);
+      }else assert.match(text,/fontes sem verificação completa/i);
+    }else if (residual) {
       assert.match(text,/Interseção residual.*REN — área vetorial/);
       assert.match(text,/Confirmar o limite da interseção residual/);
       assert.doesNotMatch(text,/Sem incidências identificadas|Cenário base pelo índice global/);
       assert.match(text,/Viabilidade não determinada/);
     } else assert.match(text,/Cenário base pelo índice global/);
   }
-  console.log('Palmela. Uma classe, mesmas fontes completas. Cenário suspenso só após a interseção residual simulada da REN.');
+  console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
 async function run() {
@@ -511,6 +619,7 @@ async function run() {
         await closeDialogs(page);
       }
     }
+    await verifyParking(harness);
     await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);
     await verifyResidual(harness);

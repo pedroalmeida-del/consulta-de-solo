@@ -35,10 +35,14 @@ for(const r of rows){
  }
  if(complete)total.completeRules++;
 }
-const report={scope:'232 additional structured rules; explicit references, not all PDM provisions or legal applicability',total,municipalities,missing};
+const report={scope:rows.length+' additional structured rules; explicit references, not all PDM provisions or legal applicability',total,municipalities,missing};
 if(!process.argv.includes('--no-write'))fs.writeFileSync('data/legal-reference-coverage.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({total,municipalities,missing},null,2));
-if(process.argv.includes('--require-complete'))assert.equal(total.unlocated,0,'Unlocated explicit catalog references');
+if(process.argv.includes('--require-complete')){
+ assert(rows.length>0,'Empty legal catalog');
+ assert.equal(total.unlocated,0,'Unlocated explicit catalog references');
+ assert.equal(total.completeRules,rows.length,'Rule without a readable article reference');
+}
 
  // Presentation regression: one combined link targets the most specific verified provision.
 const setubal='https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087';

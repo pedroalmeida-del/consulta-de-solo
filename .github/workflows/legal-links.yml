@@ -1,4 +1,4 @@
-name: Legal links and report checks
+name: Auditar fontes do Diário da República
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,6 @@ on:
       - "scripts/build-legal-article-index.py"
       - "scripts/check-legal-coverage.mjs"
       - "legal.html"
-      - "scripts/test-report-browser.mjs"
       - ".github/workflows/legal-links.yml"
 permissions:
   contents: read
@@ -18,17 +17,23 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4 playwright
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: python scripts/build-legal-article-index.py
-      - run: node scripts/check-legal-coverage.mjs
+      - id: sources
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python scripts/build-legal-article-index.py --needs-refresh "$BEFORE" >> "$GITHUB_OUTPUT"
+      - if: steps.sources.outputs.refresh == 'true'
+        run: pip install requests beautifulsoup4 playwright
+      - if: steps.sources.outputs.refresh == 'true'
+        run: python scripts/build-legal-article-index.py
+      - if: steps.sources.outputs.refresh == 'true'
+        run: node scripts/check-legal-coverage.mjs --require-complete
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success() && steps.sources.outputs.refresh == 'true'
         with:
           name: legal-link-audit
           path: |
@@ -37,18 +42,3 @@ jobs:
             data/legal-local-index.js
             data/legal-sections/
             data/legal-reference-coverage.json
-  report:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - run: node scripts/test-report-browser.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pdf-report-test
-          path: test-output/

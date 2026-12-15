@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const directory = new URL('../docs/orquestracao/', import.meta.url);
 const read = (file) => readFileSync(new URL(file, directory), 'utf8');
@@ -8,6 +8,17 @@ const queue = JSON.parse(read('fila.json'));
 const states = ['aberta', 'em_curso', 'bloqueada', 'em_revisao', 'concluida'];
 const eventTypes = ['decisao', 'tentativa', 'erro', 'bloqueio', 'evidencia', 'resultado', 'consumo'];
 const priorities = ['P0', 'P1', 'P2'];
+const root = new URL('../', import.meta.url);
+function checkReference(id, ref) {
+  if (/^https:\/\//.test(ref)) {
+    const url = new URL(ref);
+    assert(url.hostname && !url.username && !url.password, `${id}: URL pública inválida`);
+    return;
+  }
+  const file = new URL(ref, root);
+  assert(file.href.startsWith(root.href) && statSync(file, { throwIfNoEntry: false })?.isFile(),
+    `${id}: ficheiro de evidência inexistente ou fora do repositório, ${ref}`);
+}
 
 assert.equal(queue.versao, 1, 'Versão da fila desconhecida');
 assert(Array.isArray(queue.tarefas) && queue.tarefas.length, 'Fila vazia');
@@ -29,6 +40,7 @@ for (const [id, task] of tasks) {
   assert(Array.isArray(task.evidencias), `${id}: falta a lista de evidências`);
   for (const evidence of task.evidencias) {
     assert(criteria.has(evidence.criterio) && filled(evidence.referencia) && filled(evidence.resultado), `${id}: evidência incompleta ou sem critério válido`);
+    if (evidence.verificado === true) checkReference(id, evidence.referencia);
   }
   assert(task.estado === 'bloqueada' ? filled(task.bloqueio) : task.bloqueio === null, `${id}: estado e bloqueio não correspondem`);
   assert(task.estado === 'concluida' ? task.proximo_passo === null : filled(task.proximo_passo), `${id}: próximo passo inválido`);
@@ -43,6 +55,7 @@ for (const [id, task] of tasks) {
     if (task.critica) {
       const audit = task.auditoria;
       assert(audit?.agente === 'auditoria' && filled(audit.revisor) && audit.revisor !== task.responsavel && filled(audit.referencia) && audit.resultado === 'aprovado', `${id}: falta aprovação de auditoria independente`);
+      checkReference(id, audit.referencia);
     }
   }
 }
@@ -98,13 +111,29 @@ for (const task of tasks.values()) {
   if (task.estado === 'concluida') assert(events.some((event) => event.tarefa === task.id && event.tipo === 'resultado'), `${task.id}: resultado em falta no histórico`);
 }
 
-if (process.argv.includes('--proximas')) {
+if (process.argv.includes('--proximas') || process.argv.includes('--sessao')) {
   const actionable = queue.tarefas
     .filter((task) => ['aberta', 'em_curso', 'em_revisao'].includes(task.estado)
       && task.dependencias.every((dependency) => tasks.get(dependency).estado === 'concluida'))
     .sort((a, b) => priorities.indexOf(a.prioridade) - priorities.indexOf(b.prioridade))
     .map(({ id, titulo, prioridade, estado, responsavel, proximo_passo }) => ({ id, titulo, prioridade, estado, responsavel, proximo_passo }));
-  console.log(JSON.stringify(actionable, null, 2));
+  if (process.argv.includes('--sessao')) {
+    const pending = queue.tarefas.filter(t => t.estado !== 'concluida');
+    console.log(`${tasks.size - pending.length}/${tasks.size} tarefas concluídas. ${actionable.length} executáveis.`);
+    for (const { id, titulo, prioridade, proximo_passo } of actionable) {
+      const task = tasks.get(id);
+      const last = productEvents.findLast(e => e.tarefa === id);
+      const missing = task.criterios.filter(c => !task.evidencias.some(e => e.criterio === c.id && e.verificado === true));
+      console.log(`\n${prioridade} ${id} · ${titulo}${task.critica ? ' [auditoria]' : ''}`);
+      if (last) console.log(last.descricao, last.referencia || '');
+      if (missing.length) console.log('Por verificar:', missing.map(c => c.id).join(', '));
+      console.log('A seguir:', proximo_passo);
+    }
+    for (const task of pending.filter(t => !actionable.some(a => a.id === t.id))) {
+      const waiting = task.dependencias.filter(id => tasks.get(id).estado !== 'concluida');
+      console.log(`\n${task.id} · ${task.bloqueio || 'Aguarda ' + waiting.join(', ')}\n${task.proximo_passo}`);
+    }
+  } else console.log(JSON.stringify(actionable, null, 2));
 } else {
   console.log(`Orquestração válida: ${tasks.size} tarefas, ${events.length} eventos.`);
 }

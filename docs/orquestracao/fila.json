@@ -158,7 +158,7 @@
       "id": "PDM-008",
       "titulo": "Cruzar fontes municipais e cartas da REN nos seis casos de cobertura pendente",
       "prioridade": "P1",
-      "estado": "aberta",
+      "estado": "em_curso",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-006"],
@@ -170,7 +170,7 @@
         { "criterio": "versao", "referencia": "docs/piloto-aml.md#fontes-complementares-a-verificar", "resultado": "A planta II disponível do Barreiro é de 1993. Metadados de Loures e Montijo verificados, sem confirmação de cobertura integral ou de versão consolidada.", "verificado": false }
       ],
       "bloqueio": null,
-      "proximo_passo": "Confrontar a delimitação publicada do Barreiro com a folha de 1993. Verificar os serviços atuais no SNIG e na CCDR LVT e confirmar a versão das fontes municipais de Loures e Montijo."
+      "proximo_passo": "Confirmar cartas consolidadas e respetivos atos no SNIT e na CCDR. Para o Barreiro cotejar a planta anexa à RCM 116/97 com as alterações posteriores antes de testar incidência."
     },
     {
       "id": "PDM-009",
@@ -209,6 +209,91 @@
       "evidencias": [],
       "bloqueio": "O servidor municipal devolveu uma página de bloqueio no teste de acesso direto do Chrome. A incidência por lote não está confirmada nesse ambiente.",
       "proximo_passo": "Verificar se a entidade gestora disponibiliza um serviço público alternativo para integração web. Não repetir a consulta bloqueada sem mudança das condições."
+    },
+    {
+      "id": "PDM-011",
+      "titulo": "Simplificar a retoma e retirar validações redundantes sem perder controlos",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-003"],
+      "criterios": [
+        { "id": "retoma", "descricao": "Integrar as orientações permanentes e recuperar tarefas executáveis, bloqueios e última evidência sem reler todo o histórico." },
+        { "id": "testes", "descricao": "Eliminar duplicação do teste de PDF, distinguir alterações de fontes de alterações visuais e impedir regressões na cobertura das referências." },
+        { "id": "revisao", "descricao": "Rever independentemente os controlos de qualidade, os casos de falha e a reversibilidade." }
+      ],
+      "evidencias": [
+        {"criterio":"retoma","referencia":"scripts/validate-orchestration.mjs","resultado":"--sessao distingue tarefas elegíveis, provas em falta, dependências e bloqueios. --proximas mantém a saída JSON.","verificado":true},
+        {"criterio":"testes","referencia":".github/workflows/test-report-browser.yml","resultado":"Uma chamada ao teste do PDF por revisão do código. A comparação de fontes distingue mudanças visuais e novas referências. O modo estrito rejeitou catálogo vazio e regra sem artigo.","verificado":true},
+        {"criterio":"revisao","referencia":"data/legal-reference-coverage.json","resultado":"Revisor independente reproduziu o relatório completo, os cenários de atualização e os testes negativos de prova, URL e aprovação.","verificado":true}
+      ],
+      "auditoria": {"agente":"auditoria","revisor":"auditoria_fluxos","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"aprovado"},
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-012",
+      "titulo": "Verificar o contacto com elementos lineares da REN da DGT",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-006"],
+      "criterios": [
+        { "id": "fonte", "descricao": "Verificar o inventário e geometrias reais da coleção linear e distingui-los dos polígonos." },
+        { "id": "incidencia", "descricao": "Testar pontos, atravessamentos, limites, buracos, falsa interseção por caixa envolvente e falhas no mapa e no relatório sem criar áreas de proteção presumidas." },
+        { "id": "revisao", "descricao": "Obter verificação cartográfica independente dos casos críticos." }
+      ],
+      "evidencias": [
+        {"criterio":"fonte","referencia":"scripts/audit-ren-aml.mjs","resultado":"Inventário nacional de 416 objetos areais e 147 lineares. Registos para 12 e 7 municípios da AML respetivamente. Elemento 93 do Seixal verificado em seis controlos reais.","verificado":true},
+        {"criterio":"incidencia","referencia":"scripts/test-aml-browser.mjs","resultado":"Ponto e perímetro com contacto ou resposta inválida suspenderam a estimativa. Limites e buracos validados por scripts/validate-map.mjs.","verificado":true},
+        {"criterio":"revisao","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"O revisor confirmou o contacto, o controlo exterior e 14 520 segmentos sintéticos por recorte independente.","verificado":true}
+      ],
+      "auditoria": {"agente":"auditoria","revisor":"auditoria_linear","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"aprovado"},
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-013",
+      "titulo": "Mostrar estacionamento por uso no PDF e testar a limitação de fogos em Setúbal",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-006"],
+      "criterios": [
+        {"id":"fonte","descricao":"Ligar dotações por uso e tipologia à redação oficial e delimitar o âmbito do cenário."},
+        {"id":"cenarios","descricao":"Comparar uma e duas caves, lugares públicos e misturas de fogos com limites de aplicação explícitos."},
+        {"id":"revisao","descricao":"Auditar as regras e confirmar a apresentação no PDF sem extrapolar a outros municípios."}
+      ],
+      "evidencias": [
+        {"criterio":"fonte","referencia":"https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087","resultado":"Dotações base e públicas por tipologia e uso, estudos, exceções e prevalência dos instrumentos locais.","verificado":true},
+        {"criterio":"cenarios","referencia":"scripts/validate-map.mjs","resultado":"Casos de fogos mistos, limites por lugares públicos e por cave, frações sem arredondamento, ausência de lugares, incoerências e bloqueios.","verificado":true},
+        {"criterio":"revisao","referencia":"scripts/test-aml-browser.mjs","resultado":"Inspeção da impressão de duas páginas, testes da procura, suspensão e diferença entre usos. Revisão independente das regras e limites.","verificado":true}
+      ],
+      "auditoria": {"agente":"auditoria","revisor":"auditoria_parque","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"aprovado"},
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-014",
+      "titulo": "Completar estacionamento e critérios por uso nos 18 municípios",
+      "prioridade": "P1",
+      "estado": "em_curso",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-013"],
+      "criterios": [
+        {"id":"fontes","descricao":"Identificar diploma, artigo, quadro e âmbito aplicável por município. Distinguir remissões e regras especiais."},
+        {"id":"pdf","descricao":"Apresentar as dotações verificadas por uso na ficha e no PDF, com cenários só onde a evidência permitir."},
+        {"id":"revisao","descricao":"Auditar as conclusões e testar limites, exceções e casos com dados insuficientes."}
+      ],
+      "evidencias": [
+        {"criterio":"pdf","referencia":"scripts/test-aml-browser.mjs","resultado":"Ficha habitacional com fonte nos 18 municípios, em 20 variantes. Persistem remissões sem quantificação e usos por cobrir.","verificado":false}
+      ],
+      "bloqueio": null,
+      "proximo_passo": "Confirmar o diploma aplicável no Montijo e regras específicas de Sesimbra. Completar usos mistos e ligar a zona de estacionamento de Lisboa ao perímetro. Testar com plantas e títulos reais antes de estimar mais cenários."
     }
   ]
 }

@@ -2,8 +2,7 @@
 """Build a conservative DR text-fragment index; never infer a legal rule."""
 import collections, concurrent.futures, json, re, sys, pathlib, hashlib
 from urllib.parse import urlparse
-import requests
-from bs4 import BeautifulSoup
+import subprocess
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"
@@ -15,6 +14,7 @@ def clean(s): return re.sub(r'\s+',' ',s).strip()
 def norm(s): return clean(s).casefold()
 def key(m): return m[1]+("-"+m[2].upper() if m[2] else "")
 def blocks(html):
+    from bs4 import BeautifulSoup
     soup=BeautifulSoup(html,"html.parser")
     for e in soup(["script","style","noscript","svg","nav","footer","header"]): e.decompose()
     body=soup.body or soup
@@ -143,13 +143,27 @@ def index_document(html, document_id=None):
                 if k not in result: local[k]=True
     return result,{"headings":len(all_sections),"distinct_articles":len(grouped),"duplicate_article_numbers":sorted(duplicate),"ambiguous_articles":sorted(ambiguous),"scope":scope,"local_fragments":len(local)},local,excerpt
 def source_urls():
-    html=(ROOT/"index.html").read_text()
-    catalog=json.loads((OUT/"aml-pdm-parameter-rules.json").read_text())
+    html=(ROOT/"index.html").read_text(encoding="utf-8")
+    catalog=json.loads((OUT/"aml-pdm-parameter-rules.json").read_text(encoding="utf-8"))
     urls=set(RX_URL.findall(html))
     for r in catalog["rules"]:
         u=r.get("source","")
         if RX_URL.fullmatch(u): urls.add(u)
     return sorted(urls)
+def needs_refresh(before):
+    # Unknown bases (new branch, manual run, shallow history) require a full audit.
+    if not re.fullmatch(r'[0-9a-f]{40}',before) or not int(before,16): return True
+    try:
+        def git(*args):
+            return subprocess.check_output(['git',*args],cwd=ROOT,encoding='utf-8')
+        changed=git('diff','--name-only',before,'HEAD').splitlines()
+        if any(p in changed for p in ('legal.html','data/aml-pdm-parameter-rules.json',
+               'scripts/build-legal-article-index.py','scripts/check-legal-coverage.mjs',
+               '.github/workflows/legal-links.yml')): return True
+        old=git('show',before+':index.html')
+        return set(RX_URL.findall(old)) != set(RX_URL.findall((ROOT/'index.html').read_text(encoding='utf-8')))
+    except (OSError,subprocess.CalledProcessError,UnicodeError):
+        return True
 def browser_html(u):
     # DR currently serves an application shell to a plain HTTP client.
     # Render the official page, without relying on third-party mirrors.
@@ -164,6 +178,7 @@ def browser_html(u):
             return page.content()
         finally: browser.close()
 def fetch(u):
+    import requests
     i=urlparse(u).path.rstrip("/").split("/")[-1]
     try:
         r=requests.get(u,headers={"User-Agent":"Mozilla/5.0 (compatible; ConsultaDeSoloLegalAudit/1.0)"},timeout=(12,45))
@@ -188,6 +203,9 @@ def selftest():
     assert "10" in d and "10/1" in d and "10/1/a" in d and "11" not in d and "11" in a["ambiguous_articles"], (d,a)
     print("Legal index self-test OK")
 def main():
+    if sys.argv[1:2]==['--needs-refresh']:
+        print('refresh='+str(needs_refresh(sys.argv[2])).lower())
+        return
     selftest()
     if "--self-test" in sys.argv: return
     urls=source_urls()

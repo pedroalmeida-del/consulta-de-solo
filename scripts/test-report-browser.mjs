@@ -86,6 +86,16 @@ const fixture=String.raw`
   check(!legalItem.textContent.includes("Regulamento republicado — artigo 123"),"eliminar ligação de regulamento repetida");
   check([...legalItem.querySelectorAll("td a")].some(a=>a.textContent==="art. 123.º, n.º 15"&&decodeURIComponent(a.href).includes("construção de caves")),"citação agrupada preservada no PDF");
   check([...legalItem.querySelectorAll("td a")].some(a=>a.textContent==="n.º 15"&&decodeURIComponent(a.href).includes("construção de caves")),"número isolado resolve no âmbito do artigo no PDF");
+ const parkingTest=(municipio,use,hits=[])=>{
+   const host=lpEl("div");
+   lpReportParking(host,{municipalities:[municipio],zones:[{p:{municipio}}],hits},{use},lpReportLinkCollector());
+   return host.textContent;
+ };
+ const puParking=parkingTest("lisboa","Habitação",[{d:{label:"PU do Vale de Santo António"},planning:true}]);
+ check(puParking.includes("Possível incidência")&&!puParking.includes("abaixo de T3"),"Exceção de estacionamento do PU");
+ check( parkingTest("lisboa","Comércio / serviços").includes("Retalho até 500"),"Uso e dimensão do comércio de Lisboa");
+ check( parkingTest("palmela","Indústria / logística").includes("Pesados por 500"),"Atividades logísticas de Palmela");
+ check( parkingTest("barreiro","Outro / a definir").includes("divergência"),"Divergência na republicação do Barreiro");
  const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=";
  const map=await lpReportLocationMap(setCtx,async()=>png);
  check(map.querySelectorAll("svg image").length>0&&map.querySelector("svg path"),"mapa de localização com geometria e tiles");
