@@ -83,6 +83,14 @@ assert(env.interpretGate({...gateBase,point:true},{area:null},false).ok);
 assert(env.interpretGate({...gateBase,missing:["Ortofotografia"]},{area:1000}).ok);
 assert.equal(env.reportZoneLabel({classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"}),"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I");
 assert.match(env.reportDecision({...base,pending:1}).status,/condicionado/);
+assert.match(env.reportDecision({...base,zones:[{...base.zones[0],versionUnique:false}]}).status,/não determinada/);
+assert.match(env.reportNextAction({...base,zones:[{...base.zones[0],versionUnique:false}]}),/classificação/);
+assert(!env.interpretGate({...gateBase,totalSources:0},{area:1000}).ok);
+assert(!env.interpretGate({...gateBase,classificationPending:true},{area:1000}).ok);
+assert.equal(env.reportArithmetic(1e308,1e308,null,'Teste',true),false);
+assert.equal(env.interpretRule({rows:[["Construção nova","Regra de não edificação"],["Estacionamento total habitacional","2 lugares/fogo"]],operation:"Construção nova",use:"Habitação",dwellings:4,source:"Teste"}).scenarios.length,0);
+assert.equal(env.interpretRule({rows:[["Estacionamento total habitacional","2 lugares/fogo"]],operation:"Construção nova",use:"Habitação",dwellings:1.5,source:"Teste"}).scenarios.length,0);
+
 const operationCases=["Construção nova","Loteamento","Edificação de impacte relevante / semelhante a loteamento","Ampliação / alteração"];
 let engineCases=0;
 for(const rule of r.rules)for(const operation of operationCases){
