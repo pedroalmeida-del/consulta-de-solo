@@ -291,7 +291,7 @@ async function verifyIdentity(page, fixture) {
   const details = await report.innerText();
   const parking=normalize(await report.locator('.lp-r-parking').innerText());
   if(fixture.municipio==='lisboa'){
-    assert.match(parking,/abaixo de t3 0,70 0,90 1 1/);
+    assert.match(parking,/abaixo de t3 e s.p. ≤ 150 m² 0,70 0,90 1 1/);
     assert.match(parking,/150 m² 1 1,25 1,35 1,50/);
     assert.match(parking,/0–0,10 0,25–0,40 0,40–0,60 0,40–0,60/);
     assert.equal(await report.locator('.lp-r-parking a[href*="ANEXO_X"]').count(),3);
@@ -748,6 +748,56 @@ async function verifyStoreys({page,select}) {
   await closeDialogs(page);
 }
 
+async function verifyLisbonParking({page,select}) {
+  const sample=fixtures.find(f=>f.municipio==='lisboa'),form=page.locator('#lp-report-parking');
+  const live=form.locator('#lp-park-live'),operation=page.locator('#lp-report-operation');
+  const fill=async(id,value)=>form.locator('#lp-park-'+id).fill(String(value));
+  const open=async f=>{
+    await select(f);
+    await page.locator('#lp-pq-pdf').click();
+    await form.locator('summary').click();
+  };
+  await open(sample);
+  assert(await form.locator('#lp-park-set').isHidden());
+  assert(await form.locator('#lp-park-public').isHidden());
+  await fill('p0',3);
+  await fill('p1',2);
+  assert.match(await live.innerText(),/Sem tipologias indicadas/);
+  await fill('l0',3);
+  await fill('l2',1);
+  assert.match(await live.innerText(),/1.ª cave · 3 lugares \(75 m²\)/);
+  await operation.selectOption({label:'Loteamento'});
+  await fill('sp',400);
+  await fill('p3',1);
+  const values=async host=>host.locator('.lp-lx-compare').evaluateAll(tables=>tables.map(t=>[...t.rows].slice(1).map(r=>[...r.cells].map(c=>c.textContent).join('|'))));
+  const expected=[['A|4|1|0','B|4|1|0','C|5|2|0','D|5|2|0'],['A|0|1|No intervalo','B|1|2|No intervalo','C|2|3|Défice de 1','D|2|3|Défice de 1']];
+  assert.deepEqual(await values(live),expected);
+  const original=page.viewportSize();
+  await page.setViewportSize({width:320,height:740});
+  await live.scrollIntoViewIfNeeded();
+  assert(await page.locator('#lp-report-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await page.screenshot({path:path.join(output,'lisboa-caves-mobile.png')});
+  await page.setViewportSize(original);
+  await operation.selectOption({label:'Construção nova'});
+  assert(await form.locator('#lp-park-p3').isDisabled());
+  assert.deepEqual(await values(live),expected.slice(0,1));
+  await operation.selectOption({label:'Edificação de impacte relevante / semelhante a loteamento'});
+  await page.locator('#lp-report-generate').click();
+  const report=page.locator('#lp-preview-content .lp-r-parking');
+  await report.waitFor({state:'visible'});
+  assert.deepEqual(await values(report),expected);
+  await page.emulateMedia({media:'print'});
+  assert.deepEqual(await values(page.locator('#aml-print .lp-r-parking')),expected);
+  await page.pdf({path:path.join(output,'lisboa-caves-simulado.pdf'),preferCSSPageSize:true,printBackground:true});
+  await page.emulateMedia({media:'screen'});
+  await closeDialogs(page);
+  await open({...sample,designation:'Espaço Verde de Recreio e Produção',row:{...sample.row,categoria:'Espaço Verde'}});
+  await fill('p0',30);
+  assert.match(await live.innerText(),/Comparação de capacidade suspensa/);
+  assert.deepEqual(await values(live),[]);
+  await closeDialogs(page);
+}
+
 async function verifyParking({page,select}) {
   const H3={...fixtures.find(f=>f.municipio==='sesimbra'),designation:'Espaços H3'};
   await select(H3);
@@ -1077,6 +1127,7 @@ async function run() {
     await verifyHistoricalLibrary(harness);
     await verifyStreet(harness);
     await verifyStoreys(harness);
+    await verifyLisbonParking(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);
