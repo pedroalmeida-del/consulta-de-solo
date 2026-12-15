@@ -1,0 +1,70 @@
+{
+  "versao": 1,
+  "tarefas": [
+    {
+      "id": "PDM-001",
+      "titulo": "Configurar e validar a orquestração do projeto",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": [],
+      "criterios": [
+        { "id": "configuracao", "descricao": "O cliente Codex carrega a configuração de projeto e os oito perfis." },
+        { "id": "delegacao", "descricao": "O teste nativo demonstra delegação, comunicação, escalonamento e limite efetivo de três agentes." },
+        { "id": "continuidade", "descricao": "Uma sessão nova retoma o estado pelos ficheiros do repositório." },
+        { "id": "preservacao", "descricao": "A validação da fila passa e as alterações preservam os ficheiros da app." }
+      ],
+      "evidencias": [
+        { "criterio": "configuracao", "referencia": "docs/orquestracao/validacao.md#configuração", "resultado": "O cliente listou oito perfis personalizados e executou o perfil documentacao com as suas instruções.", "verificado": true },
+        { "criterio": "delegacao", "referencia": "docs/orquestracao/validacao.md#delegação", "resultado": "Três criações nativas, rejeição da quarta, resposta a três mensagens e escalonamento para auditoria independente.", "verificado": true },
+        { "criterio": "continuidade", "referencia": "docs/orquestracao/validacao.md#continuidade", "resultado": "Um agente sem histórico herdado e um processo CLI independente recuperaram a tarefa, o próximo passo e a dependência pelos ficheiros do projeto.", "verificado": true },
+        { "criterio": "preservacao", "referencia": "docs/orquestracao/validacao.md#integridade", "resultado": "Validação da fila, casos negativos e testes do mapa e dos catálogos passaram.", "verificado": true }
+      ],
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-002",
+      "titulo": "Preparar um piloto de pré-viabilidade com casos reais na AML",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-001"],
+      "criterios": [
+        { "id": "casos", "descricao": "Definir casos com ponto ou perímetro, classe, versão e fonte oficial reproduzível, incluindo uma condicionante e um conflito ou falha de dados." },
+        { "id": "ficha", "descricao": "Comparar a ficha e o PDF com a leitura manual das fontes e confirmar a suspensão de estimativas quando faltam pressupostos materiais." },
+        { "id": "revisao", "descricao": "Obter revisão independente das conclusões e registar as diferenças e a sua resolução." }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Selecionar amostras a partir da auditoria de interpretação e da matriz de lacunas da AML."
+    },
+    {
+      "id": "PDM-003",
+      "titulo": "Auditar a orquestração com casos reais e validar a integração",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": ["PDM-001"],
+      "criterios": [
+        { "id": "escalonamento", "descricao": "Executar Max e Persistent em trabalhos complementares, com escalonamento motivado e critério de paragem." },
+        { "id": "bloqueios", "descricao": "Mostrar que uma falha de dados não bloqueia uma tarefa independente e que a fila não volta a ordenar trabalho bloqueado ou dependente." },
+        { "id": "quota", "descricao": "Registar apenas as métricas nativas efetivamente observadas e respetivo âmbito." },
+        { "id": "retoma", "descricao": "Uma sessão nova recupera a evidência validada, as tentativas e o próximo passo verificável." },
+        { "id": "piloto", "descricao": "Aplicar métodos complementares a um caso documental, cartográfico e urbanístico real e verificar os limites da conclusão." }
+      ],
+      "evidencias": [
+        { "criterio": "escalonamento", "referencia": "docs/orquestracao/validacao.md#revisão-com-o-caso-real-de-setúbal", "resultado": "As tarefas complementares foram executadas com Luna/low, Astra/max, Astra/persistent e Astra/ultra.", "verificado": true },
+        { "criterio": "bloqueios", "referencia": "docs/orquestracao/validacao.md#fila-retoma-e-medição-de-consumo", "resultado": "Setúbal avançou perante o bloqueio documental de Alcochete. A auditoria reproduziu a ordenação e exclusão de pendências bloqueadas.", "verificado": true },
+        { "criterio": "quota", "referencia": "docs/orquestracao/historico.jsonl", "resultado": "A janela da conta e os contadores de dois turnos CLI foram registados separadamente. A atribuição por subagente não foi disponibilizada.", "verificado": true },
+        { "criterio": "retoma", "referencia": "docs/orquestracao/validacao.md#fila-retoma-e-medição-de-consumo", "resultado": "Um novo processo recuperou o bloqueio, a alternativa, os esforços, o próximo passo e a tarefa independente sem histórico de conversa.", "verificado": true },
+        { "criterio": "piloto", "referencia": "docs/orquestracao/validacao.md#revisão-com-o-caso-real-de-setúbal", "resultado": "As verificações do documento, da geometria CRUS, do regulamento e da nova planta municipal estabeleceram limites reproduzíveis da conclusão.", "verificado": true }
+      ],
+      "bloqueio": null,
+      "proximo_passo": null
+    }
+  ]
+}
