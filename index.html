@@ -1448,7 +1448,7 @@
     sec.append(lpEl("p","lp-note","Âmbito: "+r.scope));
     const grid=lpEl("div","lp-metrics");
     for(const [k,v] of r.metrics){const cell=lpEl("div","lp-metric");cell.append(lpEl("span","",k),lpEl("b","",v));grid.append(cell);}
-    sec.append(grid,lpEl("p","lp-note",r.conditions));amlLink(sec,"Diário da República — artigo "+r.article,r.source);lpLinkLegalBlock(sec,r.source);host.append(sec);
+    sec.append(grid,lpEl("p","lp-note",r.conditions));if(r.source.endsWith("/14820-2020-143886396")&&/^20\.º-A/.test(r.article)){amlLink(sec,"Diário da República — Anexo I / processo (2020)",r.source);amlLink(sec,"Diário da República — artigo 20.º-A (2018)",lpArticleUrl(r.source,"20-A"));}else amlLink(sec,"Diário da República — artigo "+r.article,r.source);lpLinkLegalBlock(sec,r.source);host.append(sec);
   }
   function lpAdditionalRegulatoryBox(p,box){
     const m=amlNorm(p.municipio),host=lpEl("div","lp-additional-rules"),note=lpEl("p","lp-note","A consultar referências regulamentares…");host.append(note);box.append(host);
@@ -1496,11 +1496,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      "123":"Nos Espaços Habitacionais - Centro Histórico aplica-se o disposto",
      "123/15":"15 - É permitida a construção de caves, quando tecnicamente possível",
      "143":"Dimensionamento do estacionamento"
-   }
+   },
+   // Manual locators checked in the official publications on 2026-12-15.
+   "17956-2018-117228431":{"20-A":"Regularização das atividades económicas"},
+   "9-2023-206417982":{"51":"1 - Área: 975,90 ha.","53":"1 - Área: 75,10 ha."},
+   "10087-2025-914926343":{"10":"1 - Nestes espaços são interditas construções, com exceção de","14":"Os espaços de infraestruturas destinam-se aos usos a que estão atualmente vinculados."}
  };
  function lpArticleTarget(source,number,paragraph=null,letter=null){
    try{
-     const u=new URL(source);if(!["http:","https:"].includes(u.protocol)||u.username||u.password||!/^\d{1,4}(?:-[A-Z])?$/i.test(number))return null;
+     let u=new URL(source);if(!["http:","https:"].includes(u.protocol)||u.username||u.password||!/^\d{1,4}(?:-[A-Z])?$/i.test(number))return null;
+     // Alcochete 2020 modifies Annex I; the operative Article 20-A is in the 2018 publication.
+     if(u.hostname==="diariodarepublica.pt"&&u.pathname.endsWith("/14820-2020-143886396")&&number.toUpperCase()==="20-A")u=new URL("https://diariodarepublica.pt/dr/detalhe/aviso/17956-2018-117228431");
      const key=number.toUpperCase()+ (paragraph?"/"+paragraph:"")+(letter?"/"+letter.toLowerCase():"");
      const dre=/(^|\.)diariodarepublica\.pt$/i.test(u.hostname)&&/\/dr\/(?:detalhe|legislacao-consolidada)\//.test(u.pathname);
      if(!dre)return {url:u.href,level:"document"};
