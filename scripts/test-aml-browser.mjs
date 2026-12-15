@@ -1,0 +1,484 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {chromium} from 'playwright';
+
+// Run with node scripts/test-aml-browser.mjs. LP_LEAFLET_CACHE may point
+// to an offline cache containing the Leaflet files pinned in index.html.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const origin = 'http://aml-browser.test';
+const temp = os.tmpdir();
+const output = path.join(root, 'test-output');
+const read = (file) => fs.readFile(path.join(root, file));
+const readJson = async (file) => JSON.parse(await read(file));
+const html = (await read('index.html')).toString('utf8');
+const {spatialSample} = await readJson('data/aml-interpretation-review.json');
+const coverage = await readJson('data/aml-crus-designation-coverage.json');
+const normalize = (value) => value.normalize('NFD')
+  .replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+assert.equal(spatialSample.verifiedMunicipalities, 18);
+assert.equal(spatialSample.results.length, 18);
+assert.equal(new Set(spatialSample.results.map((sample) => sample.municipio)).size, 18);
+assert.deepEqual(
+  spatialSample.results.map((sample) => sample.municipio).sort(),
+  coverage.municipalities.map((entry) => entry.municipio).sort(),
+);
+
+const fixtures = spatialSample.results.flatMap((sample) => {
+  assert.equal(sample.status, 'classe_verificada', sample.municipio);
+  assert(sample.pt.length === 2 && sample.pt.every(Number.isFinite), sample.municipio);
+  const {rows, dtcc} = coverage.municipalities.find((entry) => entry.municipio === sample.municipio);
+  const matches = rows.filter((row) => row.designacao === sample.designation
+    && row.dataPubOrigem?.slice(0, 10) === sample.sourceDate.slice(0, 10));
+  assert(matches.length, `${sample.municipio}: designação/data ausentes da cobertura CRUS`);
+  // Keep the 18 observed point attributes separate from two alternative catalogue combinations.
+  const observed=matches.filter(r=>r.classe===sample.classe&&r.categoria===sample.categoria);
+  assert.equal(observed.length,1,sample.municipio+' · classe e categoria do ponto');
+  return matches.map((row) => ({...sample, row, dtcc, observed:row===observed[0], variants: matches.length}));
+});
+
+const digest = (body) => createHash('sha512').update(body).digest('base64');
+async function loadVendor() {
+  const existingCaches = (await fs.readdir(temp, {withFileTypes: true}))
+    .filter((entry) => entry.isDirectory() && entry.name.startsWith('laplace-point-'))
+    .map((entry) => path.join(temp, entry.name));
+  const cache = path.join(temp, 'laplace-aml-leaflet');
+  const cachePaths = [process.env.LP_LEAFLET_CACHE, cache, ...existingCaches].filter(Boolean);
+  const vendor = new Map();
+  for (const filename of ['leaflet.min.js', 'leaflet.min.css']) {
+    const tag = [...html.matchAll(/<(?:script|link)\b[^>]*>/gi)].map(([value]) => value)
+      .find((value) => value.includes('/' + filename + '"'));
+    const url = tag?.match(/(?:src|href)="(https:[^"]+)"/)?.[1];
+    const integrity = tag?.match(/integrity="sha512-([^"]+)"/)?.[1];
+    assert(url && integrity, `${filename}: URL ou integridade SHA-512 em falta`);
+    let body;
+    for (const dir of cachePaths) {
+      const candidate = await fs.readFile(path.join(dir, filename)).catch(() => null);
+      if (candidate && digest(candidate) === integrity) {
+        body = candidate;
+        break;
+      }
+    }
+    if (!body) {
+      body = execFileSync('curl', ['--fail', '--silent', '--show-error', '--location',
+        '--max-time', '35', url], {maxBuffer: 2 * 1024 * 1024});
+      assert.equal(digest(body), integrity, filename);
+      await fs.mkdir(cache, {recursive: true});
+      await fs.writeFile(path.join(cache, filename), body);
+    }
+    vendor.set(url, {body, contentType: filename.endsWith('.js') ? 'text/javascript' : 'text/css'});
+  }
+  return vendor;
+}
+
+const collection = (features = []) => ({
+  type: 'FeatureCollection', features, numberMatched: features.length, links: [],
+});
+const unavailablePath = '/collections/srup_ren_areal/items';
+const cors = {'access-control-allow-origin': '*'};
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=', 'base64');
+const localTypes = {
+  '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.geojson': 'application/geo+json', '.html': 'text/html; charset=utf-8',
+  '.png': 'image/png', '.svg': 'image/svg+xml',
+};
+
+function feature(fixture) {
+  const [x, y] = fixture.pt;
+  const pad = 0.00005;
+  const corners = [
+    [x - pad, y - pad], [x + pad, y - pad], [x + pad, y + pad],
+    [x - pad, y + pad], [x - pad, y - pad],
+  ];
+  return {
+    type: 'Feature',
+    id: fixture.fid,
+    geometry: {type: 'Polygon', coordinates: [corners]},
+    properties: {
+      municipio: fixture.municipio === 'setubal' ? 'Setúbal' : fixture.municipio,
+      dtcc: fixture.dtcc,
+      classe_2021: fixture.row.classe,
+      categoria_2021: fixture.row.categoria,
+      designacao_no_plano: fixture.designation,
+      data_pub_origem: fixture.sourceDate,
+      situacao_pdm: fixture.row.situacaoPdm,
+    },
+  };
+}
+
+async function installRoutes(context, state, vendor) {
+  await context.route('**/*', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const payload = (json, status = 200) => route.fulfill({json, status, headers: cors});
+    if (vendor.has(url.href)) return route.fulfill({...vendor.get(url.href), headers: cors});
+    if (url.href === 'https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js') {
+      return route.fulfill({path:'node_modules/@turf/turf/turf.min.js', contentType:'text/javascript', headers:cors});
+    }
+    if (url.origin === origin) {
+      if (url.pathname === '/') return route.fulfill({body: html, contentType: 'text/html; charset=utf-8'});
+      const contentType = localTypes[path.extname(url.pathname)];
+      if ((url.pathname === '/legal.html' || /^\/data\/[\w./-]+$/.test(url.pathname)) && contentType) {
+        const body = await read(url.pathname.slice(1)).catch(() => null);
+        if (body) return route.fulfill({body, contentType});
+        state.missingLocal.add(url.pathname);
+      }
+      return route.fulfill({status: 404});
+    }
+    if (url.hostname === 'ogcapi.dgterritorio.gov.pt' && url.pathname === '/collections/crus/items') {
+      const bounds = url.searchParams.get('bbox')?.split(',').map(Number);
+      const [x, y] = state.fixture?.pt || [];
+      const includesPoint = bounds?.length === 4 && x >= bounds[0] && y >= bounds[1]
+        && x <= bounds[2] && y <= bounds[3];
+      if (includesPoint) state.crusRequests++;
+      return payload(collection(includesPoint ? [feature(state.fixture)] : []));
+    }
+    if (url.hostname === 'ogcapi.dgterritorio.gov.pt' && /^\/collections\/[\w-]+\/items$/.test(url.pathname)) {
+      if (url.pathname === unavailablePath && state.failRen) {
+        state.renFailures++;
+        return payload({title: 'REN temporariamente indisponível (simulado)'}, 503);
+      }
+      if (url.pathname === unavailablePath && state.renFeature) return payload(collection([state.renFeature]));
+      return payload(collection());
+    }
+    if (url.searchParams.get('f') === 'pjson' && /\/MapServer$/i.test(url.pathname)) {
+      return payload({layers: ['Planos de Pormenor', 'PMOTs', 'Alvarás', 'UOPG']
+        .map((name, id) => ({name, id}))});
+    }
+    if (/\/query\/?$/i.test(url.pathname) || url.searchParams.get('request') === 'GetFeature') {
+      return payload({...collection(), crs: {properties: {name: 'EPSG:3763'}}});
+    }
+    if (url.href === 'https://cdn.jsdelivr.net/npm/proj4@2.15.0/dist/proj4.js') {
+      // The WFS replies carry no geometry. Only the outgoing simulated bbox
+      // requires a transform, and its values are not used by the fixture.
+      return route.fulfill({body: 'window.proj4 = (_from, _to, point) => point;',
+        contentType: 'text/javascript'});
+    }
+    if (/\.(?:json|geojson)$/i.test(url.pathname) && request.resourceType() === 'fetch') {
+      // External local-format layers require nonempty polygons. Keep these
+      // simulated features outside all sample points.
+      const outside = feature({...state.fixture, pt: [-7, 40]});
+      return payload(collection([outside]));
+    }
+    if (request.resourceType() === 'image' || url.searchParams.get('REQUEST') === 'GetMap') {
+      return route.fulfill({body: png, contentType: 'image/png', headers: cors});
+    }
+    // Blocks external fonts, VectorGrid and any resources not used by this test.
+    // No browser request leaves Playwright, including mocked service requests.
+    return route.abort();
+  });
+}
+
+function articleNumbers(citation) {
+  const result = new Set();
+  for (const match of citation.matchAll(/\b(\d+)\.\s*º(?:\s*(?:[-–—]|\ba\b)\s*(\d+)\.\s*º)?/gu)) {
+    const first = Number(match[1]);
+    const last = Number(match[2] || first);
+    if (last >= first && last - first < 20) {
+      for (let n = first; n <= last; n++) result.add(n);
+    }
+  }
+  return [...result];
+}
+
+async function observeArticle(scope, fixture) {
+  const links = await scope.locator('a.lp-article-link').evaluateAll((anchors) => anchors.map((a) => ({
+    text: a.textContent.trim(), href: a.href, fallback: a.classList.contains('lp-article-fallback'),
+    line: (a.closest('td, p') || a).textContent.trim(),
+  })));
+  const content = normalize(await scope.innerText());
+  const source = new URL(fixture.source);
+  const documentId = source.pathname.split('/').at(-1);
+  const samePublication = links.filter((link) => {
+    const cited = new URL(link.href);
+    return (cited.origin === source.origin && cited.pathname === source.pathname)
+      || (cited.origin === origin && cited.pathname === '/legal.html' && cited.searchParams.get('doc') === documentId);
+  });
+  const numbers = new Set(samePublication.flatMap((link) => articleNumbers(link.text)));
+  // An article range in one citation is evidence for its intermediate numbers
+  // when both ends link to the expected publication.
+  for (const line of new Set(samePublication.map((link) => link.line))) {
+    const endpoints = new Set(samePublication.filter((link) => link.line === line)
+      .flatMap((link) => articleNumbers(link.text)));
+    for (const [rangeText] of line.matchAll(/\b\d+\.\s*º\s*(?:[-–—]|\ba\b)\s*\d+\.\s*º/gu)) {
+      const range = articleNumbers(rangeText);
+      if (endpoints.has(range[0]) && endpoints.has(range.at(-1))) {
+        for (const number of range) numbers.add(number);
+      }
+    }
+  }
+  const expected = articleNumbers(fixture.article);
+  assert(expected.length, fixture.article);
+  const missing = expected.filter((number) => !numbers.has(number));
+  const warnings = /correspondencia regulamentar insuficiente ou ambigua|artigo especifico (ainda )?nao identificado|artigo (regulamentar )?.{0,30}por confirmar|cartografia anterior|data cartografica anterior|versoes ou classificacoes sobrepostas|regra especifica nao extraida|confirmar na planta municipal a alteracao por adaptacao/;
+  const warning = content.match(warnings)?.[0];
+  return {result: !missing.length ? 'coincide' : warning ? 'divergência sinalizada' : 'divergência sem aviso',
+    missing, warning, links};
+}
+
+const area = '1000';
+async function selectPoint(page, state, fixture, failRen = false) {
+  Object.assign(state, {fixture, failRen, crusRequests: 0, renFailures: 0});
+  const [lon, lat] = fixture.pt;
+  await page.locator('#aml-search').evaluate((form, coords) => {
+    form.querySelector('#aml-coord').value = coords;
+    form.requestSubmit();
+  }, `${lat}, ${lon}`);
+  await page.waitForFunction(
+    (coords) => document.querySelector('#lp-pq-coords')?.textContent === coords
+      && /^(Consulta das fontes configuradas concluída|Consulta parcial)/.test(
+        document.querySelector('#out .lp-context-check')?.textContent || '',
+      ),
+    `${lat.toFixed(6)}, ${lon.toFixed(6)}`,
+  );
+  assert(state.crusRequests > 0, 'O ponto deve passar pela consulta CRUS da aplicação');
+  await page.locator('#lp-pq-area').fill(area);
+  await page.waitForFunction(() => {
+    const capacity = document.querySelector('#lp-pq-capacity');
+    return capacity?.textContent && !capacity.textContent.startsWith('A interpretar');
+  });
+}
+
+async function preview(page) {
+  await page.locator('#lp-pq-pdf').click();
+  assert.equal(await page.locator('#lp-report-area').inputValue(), area);
+  await page.locator('#lp-report-generate').click();
+  const dialog = page.locator('#lp-report-preview');
+  const error = page.locator('#lp-report-error:not([hidden])');
+  await dialog.or(error).waitFor({state: 'visible'});
+  if (!await dialog.isVisible()) throw Error(await error.innerText());
+}
+
+async function verifyIdentity(page, fixture) {
+  const zone = page.locator('#lp-pq-zone');
+  assert(await page.locator('#lp-point-quick').isVisible(), 'Ficha rápida deve estar visível');
+  const quickText = normalize(await zone.innerText());
+  assert(quickText.includes(fixture.municipio), `Concelho na ficha rápida: ${quickText}`);
+  assert(quickText.includes(normalize(fixture.designation)), `Designação na ficha rápida: ${quickText}`);
+  await preview(page);
+  const report = page.locator('#lp-preview-content');
+  const identity = report.locator(':scope > p').first();
+  assert(normalize(await identity.innerText()).startsWith(fixture.municipio + ' · ponto '),
+    `Localização do relatório: ${await identity.innerText()}`);
+  const item = report.locator('.lp-r-item').filter({hasText: fixture.designation}).first();
+  assert(await item.isVisible(), 'Designação CRUS no relatório');
+  assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
+  const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
+  const warning = 'REN · cobertura vetorial da DGT por confirmar';
+  const findings = await page.locator('#lp-pq-findings').innerText();
+  const details = await report.innerText();
+  assert.equal(findings.includes(warning),gap);
+  assert.equal(details.includes(warning),gap);
+  if (gap) {
+    assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
+    assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
+    assert.match(details,/Viabilidade não determinada/);
+  }
+  return item;
+}
+
+async function verifyPrint(page, fixture) {
+  await page.evaluate(() => { window.print = () => { window.__amlPrintCalled = true; }; });
+  await page.locator('#lp-preview-print').click();
+  assert(await page.evaluate(() => window.__amlPrintCalled === true), 'O botão da pré-visualização deve chamar a impressão');
+  await page.emulateMedia({media: 'print'});
+  const print = page.locator('#aml-print');
+  assert(await print.isVisible(), 'Conteúdo de impressão em CSS print');
+  const text = normalize(await print.innerText());
+  assert(text.includes(normalize(fixture.designation)), 'Designação no documento de impressão');
+  assert(text.includes('fontes nao verificadas ou parciais: ren — area vetorial')
+    && text.includes('capacidade maxima nao determinada'),
+    'Suspensão e fonte crítica no documento de impressão');
+  const pdf = await page.pdf({path: path.join(output, 'aml-palmela-ren-indisponivel.pdf'),
+    preferCSSPageSize: true, printBackground: true});
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.match(pdf.toString('latin1'), /\/Type\s*\/Page\b/, 'O PDF deve conter páginas');
+}
+
+export async function openAmlBrowser() {
+  const vendor = await loadVendor();
+  const browser = await chromium.launch({
+    ...(process.env.CHROME_BIN ? {executablePath: process.env.CHROME_BIN} : {channel: 'chrome'}),
+    args: ['--disable-background-networking', '--disable-dev-shm-usage', '--dns-prefetch-disable',
+      '--host-resolver-rules=MAP * ~NOTFOUND'],
+  });
+  const problems = [];
+  const state = {missingLocal: new Set()};
+  try {
+    const context = await browser.newContext({
+      serviceWorkers: 'block', timezoneId: 'Europe/Lisbon', viewport: {width: 1440, height: 1000},
+    });
+    await installRoutes(context, state, vendor);
+    const page = await context.newPage();
+    page.setDefaultTimeout(7500);
+    page.on('pageerror', (error) => problems.push(`JavaScript da aplicação: ${error.message}`));
+    page.on('console', (message) => {
+      if (message.type() === 'error' && message.text().startsWith('AML tools:')) problems.push(message.text());
+    });
+    await page.goto(origin, {waitUntil: 'domcontentloaded'});
+    return {page, state, problems, select: (fixture, failRen) => selectPoint(page, state, fixture, failRen),
+      preview: () => preview(page), close: () => browser.close()};
+  } catch (error) {
+    await browser.close();
+    throw error;
+  }
+}
+
+export {fixtures as amlFixtures};
+
+async function closeDialogs(page) {
+  for (const [dialog, close] of [
+    ['#lp-report-preview', '#lp-preview-close'], ['#lp-report-dialog', '#lp-report-close'],
+  ]) {
+    if (await page.locator(dialog).isVisible()) await page.locator(close).click();
+  }
+}
+
+async function verifyRen(harness) {
+  const {page, state, problems, select} = harness;
+  const palmela = fixtures.find((fixture) => fixture.municipio === 'palmela');
+  const quickCapacity = page.locator('#lp-pq-capacity');
+  const reportCapacity = page.locator('#lp-preview-content .lp-r-capacity');
+  const expectedCapacity = /(?<![\d.,])500\s*m²/u;
+  const ren = {municipality: palmela.municipio, areaM2: Number(area)};
+  try {
+    await select(palmela);
+    assert.equal(state.renFailures, 0);
+    assert.match(await quickCapacity.innerText(), /Cenário indicativo · índice global/u);
+    assert.match(await quickCapacity.locator('.lp-pq-big').innerText(), expectedCapacity);
+    await preview(page);
+    const reportScenario = reportCapacity.locator('tr').filter({hasText: 'Cenário pelo índice global'});
+    assert.match(await reportScenario.innerText(), expectedCapacity);
+    ren.control = {quickScenarioM2: 500, reportScenarioM2: 500};
+    console.log('Palmela: controlo positivo de 500 m² na ficha rápida e no relatório.');
+  } catch (error) {
+    problems.push(`Palmela, controlo positivo: ${error.message}`);
+  } finally {
+    await closeDialogs(page);
+  }
+
+  try {
+    await select(palmela, true);
+    assert(state.renFailures > 0, 'A aplicação deve tentar consultar a REN e receber HTTP 503');
+    await verifyIdentity(page, palmela);
+    assert.match(await page.locator('#lp-pq-findings').innerText(), /Fontes com limitações:\s*1\./u);
+    const auditRen = page.locator('#lp-audit li').filter({hasText: 'REN — área vetorial'});
+    assert.match(await auditRen.textContent(), /indisponível, não verificado \(HTTP 503\)/u);
+    assert.match(await quickCapacity.innerText(), /Capacidade construtiva por confirmar/u);
+    assert.doesNotMatch(await quickCapacity.innerText(), expectedCapacity);
+    assert.doesNotMatch(await quickCapacity.innerText(), /Cenário indicativo/u);
+    assert.equal(await quickCapacity.locator('.lp-pq-big').count(), 0);
+    assert.match(await page.locator('#lp-preview-content').innerText(),
+      /Fontes não verificadas ou parciais: REN — área vetorial/u);
+    assert.match(await reportCapacity.innerText(), /Capacidade máxima não determinada/u);
+    assert.doesNotMatch(await reportCapacity.innerText(), expectedCapacity);
+    assert.doesNotMatch(await reportCapacity.innerText(), /Cenário (?:base )?pelo índice global/u);
+    await verifyPrint(page, palmela);
+    ren.failure = {status: 503, requests: state.renFailures, quickBlocked: true, reportBlocked: true,
+      printVerified: true, pdf: 'test-output/aml-palmela-ren-indisponivel.pdf'};
+    console.log('Palmela: suspensão com HTTP 503 da REN na ficha, no relatório e na impressão.');
+  } catch (error) {
+    problems.push(`Palmela, falha da REN: ${error.message}`);
+  }
+  return ren;
+}
+
+async function verifyResidual({page, state}) {
+  const palmela = fixtures.find(f => f.municipio === 'palmela');
+  const parcel = feature(palmela);
+  const [x,y] = palmela.pt;
+  const left = x + .00005 - .00000072, bottom = y + .00005 - .00000072;
+  // This simulated REN crosses a corner of the parcel by approximately 0.005 m².
+  const small = {type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[[
+    [left,bottom], [x+.0001,bottom], [x+.0001,y+.0001], [left,y+.0001], [left,bottom],
+  ]]}};
+  await page.emulateMedia({media:'screen'});
+  state.fixture=palmela;
+  state.failRen=false;
+  for (const residual of [false,true]) {
+    state.renFeature=residual ? small : null;
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'terreno-simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(parcel)),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const results=page.locator('#aml-area-results');
+    assert.equal(await results.locator('.lp-area-class').count(),1);
+    const decision=await results.locator('.lp-decision').innerText();
+    assert.match(decision,/Fontes incompletas\s*0/i);
+    if (residual) {
+      assert.match(decision,/Interseção residual.*REN — área vetorial/);
+      assert.doesNotMatch(decision,/Simular parâmetros/);
+      assert.doesNotMatch(await results.locator('.lp-area-audit').textContent(),/REN — área vetorial/);
+    } else assert.match(decision,/Simular parâmetros/);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    const text=await page.locator('#lp-preview-content').innerText();
+    if (residual) {
+      assert.match(text,/Interseção residual.*REN — área vetorial/);
+      assert.match(text,/Confirmar o limite da interseção residual/);
+      assert.doesNotMatch(text,/Sem incidências identificadas|Cenário base pelo índice global/);
+      assert.match(text,/Viabilidade não determinada/);
+    } else assert.match(text,/Cenário base pelo índice global/);
+  }
+  console.log('Palmela. Uma classe, mesmas fontes completas. Cenário suspenso só após a interseção residual simulada da REN.');
+}
+
+async function run() {
+  await fs.mkdir(output, {recursive: true});
+  const harness = await openAmlBrowser();
+  const {page, state, problems} = harness;
+  const evidence = [];
+  let ren;
+  try {
+    for (const fixture of fixtures) {
+      const {municipio, fid, row, pt, article, source, variants} = fixture;
+      const label = `${municipio} / ${fid} / ${row.classe} / ${row.categoria}`;
+      try {
+        await harness.select(fixture);
+        const item = await verifyIdentity(page, fixture);
+        const quick = await observeArticle(page.locator('#lp-point-quick'), fixture);
+        const report = await observeArticle(item, fixture);
+        evidence.push({municipio, label, point: pt, observedAttributes:fixture.observed, expectedArticle: article, source,
+          coverageVariants: variants, quick, report});
+        console.log(`${label}: ficha e relatório OK · artigo ficha ${quick.result} · artigo relatório ${report.result}`);
+        for (const [surface, result] of [['ficha rápida', quick], ['relatório', report]]) {
+          if (result.missing.length) {
+            problems.push(`${label}: ${surface} sem o artigo esperado ${article} (em falta: ${result.missing.join(', ')})`);
+          }
+        }
+      } catch (error) {
+        problems.push(`${label}: ${error.message}`);
+        console.error(`${label}: ${error.message.split('\n')[0]}`);
+      } finally {
+        await closeDialogs(page);
+      }
+    }
+    ren = await verifyRen(harness);
+    await verifyResidual(harness);
+    ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
+  } finally {
+    await harness.close();
+  }
+
+  if (state.missingLocal.size) problems.push(`Recursos locais em falta: ${[...state.missingLocal].join(', ')}`);
+  const limits = 'Pontos, designações, datas e artigos esperados provêm da amostra CRUS registada. '
+    + 'A classe e a categoria de cada ponto são verificadas contra a cobertura agregada. As variantes adicionais não são atribuídas ao ponto. Geometria, serviços e imagem são simulados. '
+    + 'O teste compara números de artigos e diplomas, sem validar números de parágrafos. '
+    + 'Ficheiros de dados e lógica da aplicação são usados sem alterações. A rede externa do navegador é bloqueada.';
+  await fs.writeFile(path.join(output, 'aml-browser-result.json'), JSON.stringify({
+    limits, sampleSource: spatialSample.source, sampleWorkflow: spatialSample.workflow,
+    observations: evidence, ren, problems,
+  }, null, 2));
+  console.log(limits);
+  console.log(`${new Set(evidence.map(({municipio}) => municipio)).size}/18 municípios e ${evidence.length}/${fixtures.length} variantes chegaram à ficha e ao relatório.`);
+  assert.equal(problems.length, 0, problems.join('\n'));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();

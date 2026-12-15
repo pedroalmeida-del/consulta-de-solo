@@ -20,6 +20,12 @@ assert(start>=0&&end>start,'missing rule section');
 class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};this.dataset={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
 const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
 vm.createContext(env);
+// Exercise the date code shipped to the browser, including Portuguese daylight saving time.
+vm.runInContext(html.slice(html.indexOf('function planYear('),html.indexOf('function fmtDate(')),env);
+for(const date of ['2026-08-10','2026-08-10T00:00:00','2026-08-10T00:00:00+01:00']){
+ assert.equal(env.planYear(date).toISOString().slice(0,10),'2026-08-10');
+}
+for(const date of [null,'','2026-02-29','2026-15-05','2026-09-31','2026-12-01T90:00'])assert.equal(env.planYear(date),null);
 vm.runInContext(html.slice(start,end)+'\nthis.testRule=lpRegulatoryBox;this.matchAdditional=lpAdditionalRuleMatches;this.additional=lpAdditionalMunicipalities;',env);
 const inventoryStart=html.indexOf('// LP_INVENTORY_START'),inventoryEnd=html.indexOf('// LP_INVENTORY_END');
 assert(inventoryStart>=0&&inventoryEnd>inventoryStart,'inventory source missing');
@@ -72,7 +78,49 @@ assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — 
 
 // Cross-municipality regression: every extracted rule is exercised for two operations.
 const gateBase={...base,total:1000,zones:[{...base.zones[0],versionUnique:true}]};
+const seixalOld={...gateBase,zones:[{versionUnique:true,p:{municipio:'Seixal',data_pub_origem:'2015-03-04'}}]};
+assert(!env.interpretGate(seixalOld,{area:1000}).ok);
+assert.match(env.reportDecision(seixalOld).reasons.join(' '),/Cartografia anterior/);
+assert.equal(env.lpFormatBareArticles('123, 124–125'),'123.º, 124.º–125.º');
+assert.equal(env.lpFormatBareArticles('123.º'),'123.º');
 assert(env.interpretGate(gateBase,{area:1000}).ok);
+const residualOnly={...gateBase,residuals:['CRUS · outra classificação']};
+assert(!env.interpretGate(residualOnly,{area:1000}).ok);
+assert.match(env.reportDecision(residualOnly).status,/Viabilidade não determinada/);
+assert.match(env.reportDecision(residualOnly).reasons.join(' '),/Interseção residual/);
+for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra']){
+ const noRen={...gateBase,municipalities:['palmela',m]};
+ assert(!env.interpretGate(noRen,{area:1000}).ok);
+ assert(!env.interpretGate({...noRen,point:true},{area:1000}).ok);
+ assert.match(env.reportDecision(noRen).status,/Viabilidade não determinada/);
+ assert.match(env.reportNextAction(noRen),/regime da REN/);
+}
+assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,dtcc:'1502'}}]},{area:1000}).ok);
+const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
+const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
+assert(matchedStart>=0&&matchedEnd>matchedStart&&ogcStart>=0&&ogcEnd>ogcStart,'OGC source missing');
+const sourceDGT='https://ogcapi.dgterritorio.gov.pt/collections/';
+const descriptor={d:{url:sourceDGT+'crus/items'}};
+const zoneFeatures=[{id:1},{id:2}];
+const next=[{rel:'next',href:'?offset=1'}];
+const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,matchedEnd)+html.slice(ogcStart,ogcEnd)+'return ogcFeatures;');
+const pages=async(responses)=>runOgc(async()=>{
+ assert(responses.length,'unexpected additional OGC page');
+ return responses.shift();
+},v=>new URLSearchParams(v),sourceDGT)(descriptor,'-9,38,-8,39');
+for(const features of [[],zoneFeatures.slice(0,1)]){
+ const response=await pages([{features,numberMatched:2}]);
+ assert(response.limited,'truncated OGC response must be partial without a next link');
+ assert(!env.interpretGate({...gateBase,complete:!response.limited},{area:1000}).ok,'even full geometric coverage must not override incomplete OGC pagination');
+}
+for(const lastCount of [undefined,2]){
+ const response=await pages([{features:[zoneFeatures[0]],numberMatched:2,links:next},{features:[zoneFeatures[1]],numberMatched:lastCount}]);
+ assert.equal(response.limited,false,'complete pagination must not be partial');
+ assert.deepEqual(response.features,zoneFeatures);
+}
+assert((await pages([{features:[zoneFeatures[0]],numberMatched:3,links:next},{features:[zoneFeatures[1]]}])).limited,'first page total must survive an omitted last page count');
+assert((await pages(Array.from({length:4},()=>({features:[zoneFeatures[0]],links:next})))).limited,'pagination still open at the safety limit must be partial');
+assert.equal((await pages([{features:zoneFeatures}])).limited,false,'absent count must preserve support for non-paginated responses');
 const oldMap={...gateBase,zones:[{...gateBase.zones[0],p:{municipio:"setubal",data_pub_origem:"2020-01-01",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Espaços habitacionais consolidados"}}]};
 assert(!env.interpretGate(oldMap,{area:1000}).ok,"old cartography must suspend estimation");
 assert.match(env.reportDecision(oldMap).status,/condicionado/,"summary must agree with the date gate");
@@ -183,7 +231,53 @@ assert.equal(realSeixal.alvara,"4/81;10/24");
 const realSeixalRow=inventory.find(x=>x.municipio==="seixal"&&x.process==="95A73");
 assert(realSeixalRow);assert(!env.inventoryExact(inventory,"seixal","","4/81").some(x=>x.id===realSeixalRow.id));
 assert(env.inventoryExact(inventory,"seixal","95A73","").some(x=>x.id===realSeixalRow.id));
-assert(realSeixalRow.links.every(x=>/Ficha oficial do objeto SIG/.test(x.label)));
+assert(realSeixalRow.links.some(x=>/Ficha oficial do objeto SIG/.test(x.label)));
+assert(realSeixalRow.links.some(x=>x.url==='https://www.cm-seixal.pt/sites/default/files/documents/aviso_aditamento_10_2024.pdf#page=1'));
+assert.match(realSeixalRow.note,/2.º aditamento ao alvará 4\/1981/);
+const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
+vm.runInContext(fields,env);
+const joinStart=html.indexOf('function lpJoinPalmelaLots(');
+const joinEnd=html.indexOf('function hitRow(',joinStart);
+assert(joinStart>0&&joinEnd>joinStart);
+vm.runInContext(html.slice(joinStart,joinEnd),env);
+vm.runInContext(html.slice(html.indexOf('function lpRingPosition('),html.indexOf('function lpOgcMatchedCount(')),env);
+const palmelaLot={objectid:2954,n_processo:'L-030/01',n_lote:'58',id_lote:'L-030/01_58',area_lote:0,a_brt_cons:0,n_pisos_ac:0};
+const palmelaPermit={objectid:1214,nprocesso:'L-30/01',numalvara:'247',alteracoes:'4'};
+const lotNote=(diff={},parent={},duplicate=false)=>{
+ const first={properties:{...palmelaPermit,...parent}};
+ const [lot]=env.lpJoinPalmelaLots([{properties:{...palmelaLot,...diff}}],duplicate?[first,first]:[first]);
+ return env.lp247Evidence({...lot,d:{id:'plotes'}});
+};
+assert.match(lotNote().text,/27,45 m²/);
+for(const change of [{objectid:7226},{n_processo:'L-0030/01'},{n_lote:'69'},{id_lote:'L-030/01_69'},{numalvara:'248'},{lpPermitConflict:true}]){
+ assert.equal(lotNote(change),null);
+}
+for(const change of [{objectid:1213},{nprocesso:'L-31/01'},{numalvara:'248'},{alteracoes:'5'}]){
+ assert.equal(lotNote({},change),null);
+}
+assert.equal(lotNote({},{},true),null);
+const outline={type:'Polygon',coordinates:[[[0,0],[4,0],[4,4],[0,4],[0,0]],[[1,1],[1,2],[2,2],[2,1],[1,1]]]};
+function verifyPoint(lng,lat){
+ const [joined]=env.lpJoinPalmelaLots([{properties:palmelaLot,geometry:outline}],[{properties:palmelaPermit,geometry:outline}],{lng,lat});
+ return env.lp247Evidence({...joined,d:{id:'plotes'}});
+}
+assert(verifyPoint(3,3));
+for(const [x,y] of [[0,0],[4,1],[1,1.5],[1.5,1.5],[5,4]])assert.equal(verifyPoint(x,y),null);
+assert(env.lpGeometryCovers(outline,4,1),'Boundary must remain visible as a candidate');
+assert(!env.lpFields(palmelaLot).some(([k])=>/Área do lote|Área de construção|pisos/.test(k)));
+assert(env.lpFields({...palmelaLot,area_lote:712}).some(([k])=>k==='Área do lote'));
+assert(env.lpFields({area_lote:741,n_pisos_ab:0}).some(([k])=>k==='N.º de pisos abaixo da cota'));
+const current={OBJECTID:4233,id_lot:'95A73',alvara:'4/81;10/24'};
+const attachments=(changes={},id='slot')=>{
+ const pr={...current,...changes};
+ return env.lpInventoryForFeature(inventory,'seixal',pr,{id},Object.fromEntries(env.lpFields(pr))).filter(r=>r.documented);
+};
+assert.equal(attachments().length,1);
+for(const change of [{OBJECTID:0},{OBJECTID:null},{OBJECTID:4228},{id_lot:null},{id_lot:'30A82',nprocesso:'95A73'},
+ {nprocesso:'outro'},{alvara:'4/81'},{alvara:null},{alvara:'8/88',numalvara:current.alvara},{lpPermitConflict:true}]){
+ assert.equal(attachments(change).length,0,JSON.stringify(change));
+}
+assert.equal(attachments({},'sue').length,0);
 
 const out=[];let designationCases=0;
 const descendants=(node)=>node?[node,...(node.children||[]).flatMap(descendants)]:[];

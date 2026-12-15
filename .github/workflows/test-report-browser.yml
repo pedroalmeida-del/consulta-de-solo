@@ -6,6 +6,9 @@ on:
       - index.html
       - scripts/test-report-browser.mjs
       - scripts/test-point-browser.mjs
+      - scripts/test-aml-browser.mjs
+      - data/aml-interpretation-review.json
+      - data/aml-pdm-parameter-rules.json
       - .github/workflows/test-report-browser.yml
 permissions:
   contents: read
@@ -16,8 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/test-report-browser.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npm install --no-save --no-package-lock playwright@1.58.2 @turf/turf@7.2.0
       - run: LP_VISUAL_TEST=1 node scripts/test-point-browser.mjs
+      - run: node scripts/test-aml-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: ficha-pdf-exemplo-ficticio

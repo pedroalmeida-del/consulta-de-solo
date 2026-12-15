@@ -28,7 +28,7 @@
       "id": "PDM-002",
       "titulo": "Preparar um piloto de pré-viabilidade com casos reais na AML",
       "prioridade": "P1",
-      "estado": "aberta",
+      "estado": "concluida",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-001"],
@@ -37,9 +37,14 @@
         { "id": "ficha", "descricao": "Comparar a ficha e o PDF com a leitura manual das fontes e confirmar a suspensão de estimativas quando faltam pressupostos materiais." },
         { "id": "revisao", "descricao": "Obter revisão independente das conclusões e registar as diferenças e a sua resolução." }
       ],
-      "evidencias": [],
+      "evidencias": [
+        { "criterio": "casos", "referencia": "docs/piloto-aml.md#amostra-territorial", "resultado": "Seis pontos com geometrias CRUS, incluindo fronteira em Setúbal, condicionantes no Seixal e divergência de versões em Palmela. A lacuna REN de Alcochete permanece explícita.", "verificado": true },
+        { "criterio": "ficha", "referencia": "scripts/test-pilot-live.mjs", "resultado": "Seis fichas e seis PDF confrontados com os casos municipais. Nenhum cálculo de capacidade automática nos casos bloqueados. As ligações preservam as coordenadas exatas.", "verificado": true },
+        { "criterio": "revisao", "referencia": "docs/piloto-aml.md#revisão-independente", "resultado": "Auditoria das geometrias e das fontes, identificação de erro por arredondamento no PDF e verificação da correção. A revisão não certifica vigência integral nem cadastro.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_aml", "referencia": "docs/piloto-aml.md#revisão-independente", "resultado": "aprovado" },
       "bloqueio": null,
-      "proximo_passo": "Selecionar amostras a partir da auditoria de interpretação e da matriz de lacunas da AML."
+      "proximo_passo": null
     },
     {
       "id": "PDM-003",
@@ -65,6 +70,107 @@
       ],
       "bloqueio": null,
       "proximo_passo": null
+    },
+    {
+      "id": "PDM-004",
+      "titulo": "Suspender conclusões quando a resposta OGC é parcial",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-003"],
+      "criterios": [
+        { "id": "ponto", "descricao": "CRUS e CAOP por ponto mantêm classificação e localização por confirmar quando o total anunciado é superior ao devolvido." },
+        { "id": "poligono", "descricao": "A paginação completa mantém o comportamento. Uma resposta parcial em fonte relevante suspende estimativas no fluxo poligonal." }
+      ],
+      "evidencias": [
+        { "criterio": "ponto", "referencia": "scripts/test-point-browser.mjs", "resultado": "Chrome confirmou o aviso explícito, a falta de confirmação CRUS e CAOP e a suspensão da estimativa.", "verificado": true },
+        { "criterio": "poligono", "referencia": "scripts/validate-map.mjs", "resultado": "Passaram os testes de paginação e bloqueio. A auditoria reproduziu no fluxo poligonal cobertura integral, resposta vazia e condicionante parcial.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_revisao", "referencia": "docs/piloto-aml.md#regressão-de-respostas-incompletas", "resultado": "aprovado" },
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-005",
+      "titulo": "Verificar o perímetro municipal de Palmela 1214 e a cobertura CRUS",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-002"],
+      "criterios": [
+        { "id": "geometria", "descricao": "Obter o perímetro municipal completo, registar identificadores, projeção, classificação e cobertura por interseção." },
+        { "id": "decisao", "descricao": "Demonstrar que a aplicação mantém suspenso o cálculo quando o perímetro abrange várias classes ou o título individual está por identificar." },
+        { "id": "auditoria", "descricao": "Reproduzir a interseção de forma independente e justificar diferenças de área." }
+      ],
+      "evidencias": [
+        { "criterio": "geometria", "referencia": "docs/piloto-aml.md#perímetro-de-palmela", "resultado": "O perímetro 1214 abrange dois tipos habitacionais e um resíduo agrícola a confirmar.", "verificado": true },
+        { "criterio": "decisao", "referencia": "scripts/test-palmela-area.mjs", "resultado": "Importação da geometria municipal, ficha, impressão e PDF indicam a incerteza e suspendem o cálculo.", "verificado": true },
+        { "criterio": "auditoria", "referencia": "docs/piloto-aml.md#perímetro-de-palmela", "resultado": "Verificação independente com JSTS em duas projeções e teste de regressão para uma única classe com REN residual.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_perimetro", "referencia": "docs/piloto-aml.md#perímetro-de-palmela", "resultado": "aprovado" },
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-006",
+      "titulo": "Verificar a cobertura vetorial da REN nos 18 municípios da AML",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-002"],
+      "criterios": [
+        { "id": "fonte", "descricao": "Confrontar os três casos de metadados em falta com dados oficiais independentes do WMS." },
+        { "id": "ficha", "descricao": "Distinguir fonte sem cobertura demonstrada de uma consulta local sem correspondências. Testar ficha e relatório." },
+        { "id": "auditoria", "descricao": "Verificar as conclusões e os limites das fontes por método independente." }
+      ],
+      "evidencias": [
+        { "criterio": "fonte", "referencia": "scripts/audit-ren-aml.mjs", "resultado": "416 identificadores distintos em cinco páginas. Seis municípios sem registo pelo nome ou pelo código da camada.", "verificado": true },
+        { "criterio": "ficha", "referencia": "scripts/test-aml-browser.mjs", "resultado": "Chrome confirmou os avisos nos seis concelhos e a sua ausência nos restantes. O teste do mapa cobre polígonos e fronteiras municipais.", "verificado": true },
+        { "criterio": "auditoria", "referencia": "docs/piloto-aml.md#cobertura-vetorial-da-ren", "resultado": "Confronto documental independente. A lacuna de cobertura automática não permite concluir ausência de REN.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_ren", "referencia": "docs/piloto-aml.md#cobertura-vetorial-da-ren", "resultado": "aprovado" },
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-007",
+      "titulo": "Identificar um lote individual e a planta aprovada do alvará 247 de Palmela",
+      "prioridade": "P1",
+      "estado": "bloqueada",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-005"],
+      "criterios": [
+        { "id": "titulo", "descricao": "Confrontar planta, aditamentos e lote com identificadores do processo L-30/01." },
+        { "id": "geometria", "descricao": "Confirmar os limites do lote independentemente do perímetro de 198 lotes e rever o resultado em auditoria." }
+      ],
+      "evidencias": [
+        { "criterio": "titulo", "referencia": "docs/piloto-aml.md#lotes-do-alvará-247", "resultado": "Os atos e plantas divergem nos usos do lote 198. Os avisos dos lotes 58 e 198 estão verificados. Falta a versão consolidada aprovada.", "verificado": false },
+        { "criterio": "geometria", "referencia": "scripts/test-palmela-area.mjs", "resultado": "Auditoria independente dos polígonos e ensaios em Chrome sobre os lotes 58, 69, 198, o limite exterior e o perímetro integral.", "verificado": true }
+      ],
+      "bloqueio": "As plantas municipais disponíveis não refletem a última distribuição documental de usos do lote 198. Os metadados não certificam a versão por geometria.",
+      "proximo_passo": "Confrontar a planta aprovada e o quadro sinóptico consolidado quando disponíveis. Um pedido externo à Câmara carece de autorização."
+    },
+    {
+      "id": "PDM-008",
+      "titulo": "Cruzar fontes municipais e cartas da REN nos seis casos de cobertura pendente",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-006"],
+      "criterios": [
+        { "id": "versao", "descricao": "Identificar carta, versão e referência oficial por município, distinguindo delimitação e alterações parciais." },
+        { "id": "incidencia", "descricao": "Testar casos de interior, exterior e limite por fonte utilizável e verificar as conclusões com auditoria independente." }
+      ],
+      "evidencias": [
+        { "criterio": "versao", "referencia": "docs/piloto-aml.md#fontes-complementares-a-verificar", "resultado": "A planta II disponível do Barreiro é de 1993. Metadados de Loures e Montijo verificados, sem confirmação de cobertura integral ou de versão consolidada.", "verificado": false }
+      ],
+      "bloqueio": null,
+      "proximo_passo": "Confrontar a delimitação publicada do Barreiro com a folha de 1993. Verificar os serviços atuais no SNIG e na CCDR LVT e confirmar a versão das fontes municipais de Loures e Montijo."
     }
   ]
 }

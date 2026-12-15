@@ -2,11 +2,13 @@
 
 ## Estado e continuidade
 
+Lê o [histórico inicial](historico.jsonl) e, a seguir, os [eventos da aplicação](aplicacao.jsonl). Acrescenta novos eventos apenas ao segundo ficheiro. Os dados de consumo da conta ficam fora do repositório. A decisão de âmbito e os resultados do piloto constam dos eventos da aplicação.
+
 O orquestrador gere os pedidos a partir da conversa principal. No início de uma sessão, lê a fila e os eventos recentes e confirma o estado do Git. O estado que deve passar à sessão seguinte fica no repositório, com ligações a commits, execuções de CI, fontes ou relatórios. Usa identificadores estáveis e regista datas, nunca credenciais ou dados pessoais dispensáveis.
 
 A [fila](fila.json) é o estado atual. As prioridades são `P0` para um bloqueio crítico ou resultado materialmente incorreto, `P1` para trabalho necessário ao próximo marco, e `P2` para melhoria planeada. Os estados são `aberta`, `em_curso`, `bloqueada`, `em_revisao` e `concluida`. Uma tarefa aberta está elegível quando todas as suas dependências constam como concluídas. Entre tarefas elegíveis, usa prioridade, impacto no próximo marco e ordem da fila. Mantém critérios verificáveis, evidências e próximo passo. Para um bloqueio, identifica exatamente a dependência, recurso ou decisão em falta.
 
-O [histórico](historico.jsonl) acrescenta uma linha JSON por evento material. Os tipos são `decisao`, `tentativa`, `erro`, `bloqueio`, `evidencia`, `resultado` e `consumo`. Usa a data UTC, o ID da tarefa, o agente e, em chamadas relevantes a subagentes, modelo e esforço. Regista tentativas falhadas com o método e a mudança da tentativa seguinte. Corrige um registo anterior com um novo evento e preserva a sequência. Mantém os dois ficheiros no mesmo commit quando o evento altera o estado da tarefa.
+Acrescenta aos [eventos da aplicação](aplicacao.jsonl) uma linha JSON por evento material. Os tipos são `decisao`, `tentativa`, `erro`, `bloqueio`, `evidencia` e `resultado`. Usa a data UTC, o ID da tarefa, o agente e, em chamadas relevantes a subagentes, modelo e esforço. Regista tentativas falhadas com o método e a mudança da tentativa seguinte. Corrige um registo anterior com um novo evento e preserva a sequência. Mantém os dois ficheiros no mesmo commit quando o evento altera o estado da tarefa.
 
 Executa `node scripts/validate-orchestration.mjs --proximas` para listar trabalho acionável por prioridade e ordem da fila. Perante um bloqueio, regista o que falta e seleciona imediatamente outro item dentro do pedido ativo, sem esperar por um item dependente. Quando a evidência que desbloqueia a tarefa chegar, confirma-a e volta a pôr o item na fila. Se não houver itens autorizados elegíveis, reporta o bloqueio concreto.
 
@@ -44,7 +46,7 @@ Quando houver um erro ou evidência insuficiente, usa um método diferente. Exem
 
 ## Consumo e quota
 
-Consulta a quota nativa antes e depois de usos excecionais. Usa o consumo medido do turno quando o cliente o expuser. O evento `consumo` admite `janela` com `minutos` e `usado_percentual` ou `tokens` com `entrada`, `entrada_cache`, `entrada_escrita_cache`, `saida` e `raciocinio`, conforme os campos efetivamente recebidos. Indica o âmbito e a fonte no evento. Uma leitura percentual diz respeito à conta e pode refletir arredondamento ou outras sessões. Uma leitura com a mesma percentagem não demonstra consumo zero. Omite métricas indisponíveis e mantém credenciais, saldos e identificadores de conta fora do Git.
+Consulta a quota nativa antes e depois de usos excecionais. Regista em privado os valores efetivamente disponíveis e o seu âmbito. A percentagem da conta pode refletir arredondamento e outras sessões. Não atribuas essa diferença a uma tarefa. Os eventos de consumo do histórico inicial continuam a ser lidos para manter a compatibilidade. Não publiques novas métricas, credenciais, saldos ou identificadores de conta no GitHub.
 
 Usa código local e contexto mínimo antes de recorrer a mais agentes. Quando a margem de quota limitar o trabalho, mantém as verificações de código e os itens independentes de menor custo e reavalia as tarefas de esforço elevado. O modo Persistent mantém o seu próprio esforço e pode usar mais quota. Termina quando atingir a condição acordada e escolhe Max para uma única verificação difícil e delimitada.
 
