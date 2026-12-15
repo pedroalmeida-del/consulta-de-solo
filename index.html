@@ -1035,8 +1035,10 @@
    ["Processo","nprocesso|numprocesso|numeroprocesso|processo|referenciaprocesso|codprocesso"],
    ["Alvará n.º","numalvara|numeroalvara|nalvara|alvara"],
    ["Data do alvará","dataalvara|datalvara","date"],
+   ["Ano do alvará","anoalvara"],
    ["Ano de entrada","anoentrada|anoprocesso|ano"],
-   ["Situação","sitproc|situacao|estado|status|situacaoplano|situacaopdm|estadoigt|estadoexecucao|fase"],
+   ["Situação","situacaoprocesso|sitproc|situacao|estado|status|situacaoplano|situacaopdm|estadoigt|estadoexecucao|fase"],
+   ["Estado do processo","estadoprocesso"],["Estado das infraestruturas","estadoinfraestruturas"],["Tipo de procedimento","tipoprocedimento"],["Aditamentos ao alvará","numaditamalvara|aditamalvara"],["Área da planta de síntese","areaplantasintesem2","number"],
    ["Uso dominante","usodominante|uso|usoprincipal|utilizacao"],
    ["N.º de lotes","numlotes|numerolotes|nlotes|totallotes","number"],
    ["N.º de fogos","numtotalfogos|numfogos|numerofogos|nfogos|totalfogos","number"],
@@ -1052,27 +1054,27 @@
    ["Estacionamento","numestacionamentos|lugaresestacionamento|numlugares","number"],
    ["Área de cedências","areacedencias|areatotalcedencias","number"],
    ["Aprovação","dataaprovacao|dtaprovacao|dataaprov|datapublicacao","date"],
-   ["Alteração","dataalteracao|dataactualizacao|dataatualizacao","date"],
-   ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo"],
+   ["Alteração","dataalteracao|dataactualizacao|dataatualizacao|dataultimaatualiz","date"],
+   ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo|auginumeracao|idlot"],
    ["Tipo / classe","tipologia|tipo|classe|categoria|classificacao|nivel|perigosidade|risco"],
-   ["Freguesia","freguesia"],["Programa da Orla Costeira","poc"],["Regime / legenda","legenda1"],["Área do perímetro (ha)","areaha","number"],["Regime florestal","regime|regflo"],["Entidade gestora","entges"],["Origem dos dados","origem"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao|diplomleg"],["Observações","observ|obs"],["Alterações ao alvará","alteracoes"]
+   ["Freguesia","freguesia"],["Programa da Orla Costeira","poc"],["Regime / legenda","legenda1"],["Área do perímetro (ha)","areaha","number"],["Regime florestal","regime|regflo"],["Entidade gestora","entges"],["Origem dos dados","origem"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao|diplomleg"],["Observações","observ|observacoes|obs"],["Alterações ao alvará","alteracoes"]
   ];return spec.flatMap(([label,keys,kind])=>{let v=lpPick(pr,keys);return v===null?[]:[[label,lpValue(v,kind)]];});}
   function lpDocLabel(k,pr){let n=lpKey(k);if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/alterac/.test(n))return "Alterações ao instrumento";if(/desgrafico|elemgraficos/.test(n))return "Elementos gráficos";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
 
   function lpFeature(pr,d){let el=lpEl("div","lp-feature"),fields=lpFields(pr),values=Object.fromEntries(fields);
-   let name=lpPick(pr,"nome|designacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");
+   let name=lpPick(pr,"nome|designacao|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");
    let permit=values["Alvará n.º"],proc=values["Processo"],ref=values["Código / referência"],kind=amlNorm(d?.label||"");
    let head=lpEl("div","lp-feature-head");let headline=permit?"Alvará n.º "+permit:name||ref||"";
    if(headline)head.append(lpEl("div","lp-feature-id",headline));
-   let meta=[permit&&name?name:null,proc?"Processo "+proc:null,permit&&values["Data do alvará"]?"Emitido em "+values["Data do alvará"]:null,values["Uso dominante"]?titleCase(values["Uso dominante"]):null].filter(Boolean).join(" · ");
+   let meta=[permit&&name?name:null,proc?"Processo "+proc:null,permit&&values["Data do alvará"]?"Emitido em "+values["Data do alvará"]:null,permit&&values["Ano do alvará"]?"Ano "+values["Ano do alvará"]:null,values["Uso dominante"]?titleCase(values["Uso dominante"]):null].filter(Boolean).join(" · ");
    if(meta)head.append(lpEl("div","lp-feature-meta",meta));
    if(values["Situação"])head.append(lpEl("div","lp-feature-state",values["Situação"]));
    if(head.children.length)el.append(head);
-   const main=["N.º de lotes","N.º de fogos","Área de construção","Área de implantação","Área total dos lotes","Área de implantação da propriedade","Área de intervenção","Índice de utilização","Índice de implantação","N.º de pisos","Cércea","Estacionamento","Área de cedências"];
+   const main=["N.º de lotes","N.º de fogos","Área da planta de síntese","Área de construção","Área de implantação","Área total dos lotes","Área de implantação da propriedade","Área de intervenção","Índice de utilização","Índice de implantação","N.º de pisos","Cércea","Estacionamento","Área de cedências"];
    let grid=lpEl("div","lp-metrics");for(let label of main){if(values[label]===undefined)continue;let cell=lpEl("div","lp-metric"+(["N.º de lotes","N.º de fogos"].includes(label)?" major":""));cell.append(lpEl("span","",label),lpEl("b","",values[label]));grid.append(cell);}if(grid.children.length)el.append(grid);
    // Documents are kept ahead of secondary metadata, rather than raw URLs.
    amlFeatureDocs(el,pr,d);
-   let used=new Set([...main,"Situação","Uso dominante"]);if(permit)used.add("Alvará n.º"),used.add("Data do alvará");if(proc)used.add("Processo");if(!permit&&ref&&headline===ref)used.add("Código / referência");
+   let used=new Set([...main,"Situação","Uso dominante"]);if(permit)used.add("Alvará n.º"),used.add("Data do alvará"),used.add("Ano do alvará");if(proc)used.add("Processo");if(!permit&&ref&&headline===ref)used.add("Código / referência");
    let rows=lpEl("div","lp-keyrows");for(let [label,value] of fields){if(used.has(label))continue;let row=lpEl("div","lp-keyrow");row.append(lpEl("span","",label),lpEl("b","",value));rows.append(row);}if(rows.children.length)el.append(rows);
    if(fields.some(([k])=>k.startsWith("Área")))el.append(lpEl("p","lp-note","Áreas e parâmetros da fonte; confirmar unidades, âmbito e vigência no documento oficial."));
    let tech=lpDetail("Dados técnicos da fonte","lp-technical"),dl=lpEl("dl");for(const [k,v] of Object.entries(pr)){if(v===null||v===""||typeof v==="object")continue;dl.append(lpEl("dt","",k));let dd=lpEl("dd");if(lpUrl(v))amlLink(dd,"Abrir ligação",v);else dd.textContent=String(v);dl.append(dd);}tech.append(dl);if(dl.children.length)el.append(tech);return el;}
@@ -1086,6 +1088,7 @@
    if(key==="mafra"&&/paco d[’' ]*ilhas/.test(all))add(direct,"UE Paço d’Ilhas — documentos municipais","https://www.cm-mafra.pt/p/unidadeexecucao");
    if((key==="vila franca de xira"||amlNorm(pr.municipio)==="vila franca de xira")&&/augi|loteament|alvar/i.test(d?.label||"")){for(const [kind,name,url] of lpVfxDocs){if(kind==="Alvará AUGI"&&all.includes(amlNorm(name)))add(direct,"Alvará e planta — "+name,url);}}
    if(key==="sesimbra"&&/pormenor|\bpp\b/i.test(d?.label||"")){for(const [kind,name,url] of lpZoneDocs(key)){if(kind==="PP"&&((name.includes("Zona Norte")&&/mata de sesimbra|mata.*sesimbra/.test(all)&&/zona norte/.test(all))||(name.includes("Zona Sul")&&/mata de sesimbra|mata.*sesimbra/.test(all)&&/zona sul/.test(all))))add(direct,"Regulamento — "+name,url);}}
+   if(["slot","saugi"].includes(d?.id)){const id=d.id==="slot"?957:966;add(more,"Ficha da camada municipal — "+d.label,d.url+"/"+id);parent.append(lpEl("p","lp-note","A identificação do alvará não substitui a consulta do título, planta e aditamentos. Não interpretar a área total do loteamento como edificabilidade de um lote individual."));}
    if(d?.id==="augiDgt")parent.append(lpEl("p","lp-note","Levantamento municipal de 2024: apenas AUGI reportadas à DGT. Confirmar a delimitação, a reconversão e os documentos atuais no município."));if(direct.children.length)parent.append(lpEl("div","lp-doclabel","Documentos da zona"),direct);else if(d&&/loteament|alvar|execu|uopg|pormenor|urbaniza|\bpu\b|\bpp\b/i.test(d.label))parent.append(lpEl("p","lp-note","Documento específico não identificado. Consultar referências oficiais abaixo."));
    let list=amlDocs[key]||[],topic=amlNorm(d?.label||"");let filtered=list.filter(([label])=>/unidade|^ue|\bue\b/.test(topic)?/\bUE\b/.test(label):/pormenor|\bpp\b/.test(topic)?/\bPP\b|Planos em vigor/.test(label):/urbanizacao|\bpu\b/.test(topic)?/\bPU\b|Planos em vigor/.test(label):/PDM/.test(label));
    for(const [label,url] of filtered.length?filtered:list)add(more,label,url);
@@ -1301,6 +1304,8 @@
  {"id":"mcap","group":"Montijo","label":"Perímetros de proteção de captações","source":"Câmara Municipal do Montijo · servidões","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/SERVIDOES/MapServer","ids":[23],"color":"#337ca4","min":12},
  {"id":"mnal","group":"Montijo","label":"Medidas preventivas — novo aeroporto","source":"Câmara Municipal do Montijo · confirmar eficácia temporal","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/NAL/MapServer","ids":[0],"color":"#775694","min":12},
  {"id":"mdph","group":"Montijo","label":"Domínio público hídrico","source":"Câmara Municipal do Montijo · PDM","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM/MapServer","ids":[66],"color":"#278fc5","min":12},
+ {"id":"slot","group":"Seixal","label":"Loteamentos — alvarás e aditamentos","source":"Câmara Municipal do Seixal · consulta REST confirmada","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[957],"color":"#776043","min":14},
+ {"id":"saugi","group":"Seixal","label":"AUGI — reconversão e alvarás","source":"Câmara Municipal do Seixal · consulta REST confirmada","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[966],"color":"#a84b5f","min":13},
  {"id":"saru","group":"Seixal","label":"ARU","source":"Câmara Municipal do Seixal · gestão municipal","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[943],"color":"#cc842b","min":12},
  {"id":"pphist","group":"Palmela","label":"Centro histórico de Palmela","source":"Câmara Municipal de Palmela · plantas de localização","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[2],"color":"#aa6130","min":14},
  {"id":"pppin","group":"Palmela","label":"PP Pinheiro Grande — limite cartográfico","source":"Câmara Municipal de Palmela · confirmar vigência","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[7],"color":"#a76731","min":14},
@@ -1416,14 +1421,15 @@
  function ringContains(r,x,y){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
  function contains(g,x,y){if(!g)return false;const poly=p=>ringContains(p[0],x,y)&&!p.slice(1).some(r=>ringContains(r,x,y));return g.type==="Polygon"?poly(g.coordinates):g.type==="MultiPolygon"?g.coordinates.some(poly):false;}
 
+ let hitHighlight=null;
  function hitRow(title,info,features,descriptor){const fs=features||[],el=lpEl("div",fs.length?"lp-card":"aml-hit");el.append(lpEl("strong",fs.length?"lp-card-title":"",title));
    if(info)el.append(lpEl("small",fs.length?"lp-card-sub":"",info));
-   fs.slice(0,8).forEach(f=>el.append(lpFeature(f.properties||{},descriptor)));
+   fs.slice(0,8).forEach(f=>{const card=lpFeature(f.properties||{},descriptor);if(f.geometry&&["Polygon","MultiPolygon"].includes(f.geometry.type)){const actions=lpEl("div","lp-docbuttons"),b=lpEl("button","","Ver limite no mapa");b.type="button";b.onclick=()=>{if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=L.geoJSON(f,{style:{color:"#a34f30",weight:4,fillOpacity:.10},interactive:false}).addTo(map);if(hitHighlight.getBounds().isValid())map.fitBounds(hitHighlight.getBounds(),{maxZoom:17,padding:[24,24]});};actions.append(b);card.append(actions);}el.append(card);});
    if(fs.length>8)el.append(lpEl("p","lp-note","Mostradas 8 de "+fs.length+" entidades devolvidas."));
    return el;}
 
  async function inspect(p,municipality){
-  if(municipality!==undefined)currentMunicipality=amlNorm(municipality);selected=p;let seq=++clickSeq;if(clickController)clickController.abort();clickController=new AbortController();const pointSignal=clickController.signal;results.replaceChildren();
+  if(municipality!==undefined)currentMunicipality=amlNorm(municipality);if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;selected=p;let seq=++clickSeq;if(clickController)clickController.abort();clickController=new AbortController();const pointSignal=clickController.signal;results.replaceChildren();
   const planning=lpEl("section","lp-sec"),conditions=lpEl("section","lp-sec"),auditSection=lpEl("section","lp-sec");planning.id="lp-planning";conditions.id="lp-conditions";auditSection.id="lp-audit";
   function section(node,title){let h=lpEl("div","lp-sec-head");h.append(lpEl("h3","",title));let count=lpEl("span","","");h.append(count);node.append(h);return count;}
   let pc=section(planning,"Instrumentos e operações urbanísticas"),cc=section(conditions,"Condicionantes e outras sobreposições");
@@ -1508,7 +1514,7 @@
  document.getElementById("aml-parcel").onclick=()=>{clear();pickParcel=true;msg.textContent="Clique no interior de uma parcela cadastral."};
 
  function drawArea(p){const R=6371008.8,rad=Math.PI/180;let sum=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];sum+=(b.lng-a.lng)*rad*(2+Math.sin(a.lat*rad)+Math.sin(b.lat*rad));}return Math.abs(sum*R*R/2);}
- function clear(){stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
+ function clear(){if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
  document.getElementById("aml-draw").onclick=()=>{clear();drawing=true;mapStatus.textContent="Desenhar · clique nos vértices";mapStatus.hidden=false;document.getElementById("aml-finish").hidden=false;document.getElementById("aml-clear").hidden=false;msg.textContent="Clique nos vértices do terreno; depois Concluir.";};
  document.getElementById("aml-clear").onclick=clear;
  document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;mapStatus.hidden=true;document.getElementById("aml-finish").hidden=true;msg.textContent="Terreno desenhado. A analisar interseções…";analyseParcel(drawParcel());};
