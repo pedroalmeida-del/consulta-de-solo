@@ -273,6 +273,11 @@ async function verifyIdentity(page, fixture) {
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
   const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
   const warning = 'REN · cobertura vetorial da DGT por confirmar';
+  const sheets=({amadora:2,loures:1,sesimbra:1})[fixture.municipio]??0;
+  for(const scope of [page.locator('#lp-pq-findings'),report]){
+    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
+    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap?1:0);
+  }
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
   const parking=normalize(await report.locator('.lp-r-parking').innerText());
@@ -482,6 +487,55 @@ async function verifyMunicipalGap({page,select}) {
   await select(palmela);
   assert.doesNotMatch(await page.locator('#lp-point-quick').innerText(),notice);
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
+}
+
+async function verifyStoreys({page,select}) {
+  await select(fixtures.find(f=>f.municipio==='setubal'),true);
+  await page.locator('#lp-pq-pdf').click();
+  await page.locator('#lp-storeys summary').click();
+  const fill=(id,v)=>page.locator('#lp-'+id).fill(String(v));
+  const live=page.locator('#lp-floor-live'),read=async()=>normalize(await live.innerText());
+  await fill('report-area',500);
+  await fill('height-budget',12);
+  await fill('footprint-test',40);
+  assert.match(await read(),/4 pisos · 800 m²/);
+  await fill('floor-step',3.2);
+  assert.match(await read(),/3 pisos · 600 m²/);
+  await fill('floor-step',3);
+  await fill('ground-step',3.5);
+  assert.match(await read(),/3 pisos · 600 m²/);
+  await fill('floor-cap',2);
+  assert.match(await read(),/2 pisos · 400 m²/);
+  await fill('height-budget',3);
+  assert.match(await read(),/nao cabe/);
+  await fill('height-budget','');
+  assert.doesNotMatch(await read(),/400 m²/);
+  await fill('ground-step','');
+  assert.match(await read(),/2 pisos · 400 m²/);
+  await fill('floor-cap','');
+  await fill('height-budget',11.999);
+  assert.match(await read(),/3 pisos · 600 m²/);
+  await page.getByText('Simulação aritmética (opcional)',{exact:true}).click();
+  await fill('report-ius',0.9);
+  await fill('report-imp',40);
+  await fill('report-ref','Hipótese de ensaio');
+  await page.locator('#lp-report-confirm').check();
+  const expected=await read();
+  assert.match(expected,/superior em 150 m² ao calculo por indice/);
+  await page.locator('#lp-report-generate').click();
+  const preview=page.locator('#lp-preview-content');
+  await preview.waitFor({state:'visible',timeout:6000});
+  const text=normalize(await preview.innerText());
+  assert(text.includes(expected));
+  assert.match(text,/construcao por indice 450 m² implantacao por percentagem 200 m² referencia indicada hipotese de ensaio/);
+  await page.emulateMedia({media:'print'});
+  assert(normalize(await page.locator('#aml-print').innerText()).includes(expected));
+  await page.pdf({path:path.join(output,'pisos-simulado.pdf'),preferCSSPageSize:true,printBackground:true});
+  await page.emulateMedia({media:'screen'});
+  await closeDialogs(page);
+  await page.locator('#lp-pq-pdf').click();
+  assert.equal(await live.textContent(),'');
+  await closeDialogs(page);
 }
 
 async function verifyParking({page,select}) {
@@ -808,6 +862,7 @@ async function run() {
     }
     await verifySearch(harness);
     await verifyPointNavigation(harness);
+    await verifyStoreys(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
     ren = await verifyRen(harness);
