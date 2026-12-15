@@ -2834,6 +2834,89 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
    section.append(lpEl("h2","","Estacionamento · "+inputs.use));report.append(section);
    const general="Confirme o plano eficaz, a operação, o título e eventuais dispensas. Os rácios de estacionamento não autorizam usos nem fixam o número legal de fogos.";
+   if(m==="almada"||m==="amadora"){
+     const almada=m==="almada",town=almada?"Almada":"Amadora";
+     const url=almada?"https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433":"https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/44-1994-305455";
+     const art=almada?126:43;
+     if(housing){
+       note(town+" · mínimos no interior do lote, sujeitos a regras especiais.");
+       lpReportTable(section,[["Coletiva · até T3 e área bruta até 150 m²","1 lugar por fogo"],["Coletiva · T4 ou superior ou área bruta acima de 150 m²","2 lugares por fogo"],["Moradia unifamiliar","2 lugares. Admite-se 1 abaixo de "+(almada?"200":"150")+" m² de área bruta edificada."]]);
+       note(almada?"Loteamentos · conferir habitação social ou de custos controlados, silo e exceções dos arts. 135.º e 136.º. Verificar também as bicicletas no regulamento municipal.":"Em loteamento urbano, verificar ainda a componente exterior pública do art. 52.º por fogo e/ou por 120 m² de construção, os regimes especiais e o art. 53.º.");
+     }else note("Verificar a disposição específica do uso e as condições de loteamento. As regras para comércio retalhista, serviços, indústria e hotelaria são distintas.");
+     note(general);
+     const ref=housing?art:commerce?art+1:industry?art+4:inputs.use==="Turismo"?art+6:art-1;
+     cite(town+" · PDM, art. "+ref+".º",url,String(ref));
+     return;
+   }
+   if(m==="alcochete"){
+     note("Alcochete · confirmar plano, eventual suspensão e âmbito territorial. Em espaços urbanos consolidados, exceto o núcleo antigo UCA, e nos espaços urbanizáveis de expansão, verificar os rácios por área bruta de construção.");
+     if(housing){
+       note("Habitação · 1,25 lugares por 100 m². Em áreas não exclusivamente residenciais, verificar afetação pública de 33% da área de estacionamento habitacional. Confirmar exceções e redução em tecido consolidado.");
+       note("Construção, ampliação ou alteração com aumento de unidades habitacionais · o RMUE prevê 1 novo lugar por unidade acrescida, salvaguardando norma de plano mais exigente. Eventual dispensa municipal com compensação. Não somar automaticamente os critérios.");
+       cite("Alcochete · RMUE, art. 42.º","https://diariodarepublica.pt/dr/detalhe/aviso/10603-2026-1114075686");
+     }else if(commerce)note("Comércio e serviços · 2,5 lugares por 100 m² no âmbito do n.º 2. Para estabelecimentos individualizados ou em espaços industriais, verificar os escalões próprios do n.º 3.");
+     else note("Verificar o enquadramento do uso e do estabelecimento no art. 63.º e no regulamento municipal.");
+     cite("Alcochete · PDM, art. 63.º","https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/141-1997-195831","63");
+     return;
+   }
+   if(m==="loures"){
+     note("Loures · o art. 83.º do RMEU de 2025 suspendeu o anexo IV do PDM até à compatibilização prevista. Confirmar a data do procedimento, o regime transitório e se foi publicado novo regulamento compatível.");
+     if(housing){
+       section.append(lpEl("strong","","Habitação coletiva comum · lugares privados por fogo"));
+       lpReportTable(section,lpParkGroups.map(([label,half])=>[label,fmt(half/2)+(half===2?" lugar":" lugares")]));
+       note("Acrescem 20% públicos. Sem tipologia, aplicar os escalões da área média do fogo do art. 37.º. Habitação pública, custos controlados ou arrendamento acessível · 1 lugar por fogo e mais 10% públicos. Moradias têm critérios de área próprios.");
+     }else if(commerce)note("Serviços · por 100 m² de superfície de pavimento, 3 lugares em estabelecimentos até 500 m² e 5 acima, mais 30% públicos. Confirmar as linhas próprias de comércio e pesados.");
+     else note("Confirmar o uso específico no quadro do art. 37.º, n.º 3, incluindo cargas e descargas quando aplicável.");
+     note("Verificar casos especiais e condições técnicas dos arts. 38.º a 40.º. "+general);
+     cite("Loures · RMEU, arts. 37.º e 83.º","https://diariodarepublica.pt/dr/detalhe/aviso/9890-2025-914769116");
+     return;
+   }
+   if(m==="mafra"){
+     note("Mafra · confirme o regime de áreas consolidadas, ampliações e planos de salvaguarda ou reabilitação.");
+     if(housing){
+       note("Moradia · 1 lugar privado por fogo abaixo de 150 m² de construção habitacional e 2 a partir de 150 m².");
+       note("Coletiva · o quadro publicado indica 1 lugar abaixo de 150 m² e 2 a partir de 150 m² ou em T4. Há divergência com a versão de trabalho municipal. Confirmar o critério antes de dimensionar.");
+     }else if(commerce)note("Serviços · 2 lugares por 100 m² até 500 m² de construção de serviços e 2,5 acima. Consultar a linha própria para retalho, comércio grossista ou hipermercado.");
+     else note("Verificar no quadro os lugares privativos do uso específico e eventual estudo de tráfego.");
+     note("Em loteamento ou operação de impacte relevante ou semelhante, acrescem lugares públicos de 20% para habitação, indústria, armazéns e logística e 30% para serviços.");
+     cite("Mafra · art. 111.º, quadro publicado no DR","https://www.cm-mafra.pt/cmmafra/uploads/writer_file/document/5802/0033900490.pdf#page=114");
+     return;
+   }
+   if(m==="odivelas"){
+     note("Odivelas · confirmar a classe de espaço, o uso específico e eventuais reduções municipais, designadamente em reabilitação ou AUGI.");
+     if(housing){
+       section.append(lpEl("strong","","Solo urbano · multifamiliar · lugares privados por fogo"));
+       lpReportTable(section,[["T0 e T1","1"],["T2","1,5"],["T3 e T4","2"],["T5","2,5"],["Acima de T5","3"]]);
+       note("O quadro também prevê intervalos de área média do fogo. Confirmar divergências entre critérios e os limites de 100 e 120 m². Em unifamiliar, 1 lugar abaixo de 100 m², 2 de 100 a 250 m² e 3 acima de 250 m². Taxa pública complementar de referência de 20% para estes usos.");
+     }else note("Consultar as linhas específicas de usos mistos, comércio, serviços e equipamentos. Distinguir estacionamento privado e taxa pública complementar.");
+     cite("Odivelas · PDM, art. 51.º e anexo VII","https://diariodarepublica.pt/dr/detalhe/aviso/19978-2024-887067893","51");
+     return;
+   }
+   if(m==="sintra"){
+     note("Sintra · confirmar a operação, a data do título e a dotação do loteamento. O regulamento distingue estacionamento privado, de livre acesso e público.");
+     if(housing){
+       section.append(lpEl("strong","","Habitação coletiva com tipologia · lugares privados por fogo"));
+       lpReportTable(section,[["Até T1","1"],["T2","2"],["T3 e T4","3"],["T5 ou superior","4"]]);
+       note("Sem tipologia, 1 por 75 m² de construção com mínimo de 1 por fogo. Componente pública de 1 por 500 m² nos casos previstos de loteamento, impacte relevante ou semelhante e respetivas alterações. Excluir a área afeta a estacionamento.");
+       note("Confirmar as linhas próprias de moradias, ampliações, loteamentos e habitação a custos controlados ou para arrendamento acessível.");
+     }else note("Verificar no anexo III o uso, os escalões de área e os veículos abrangidos. Confirmar estudo de mobilidade e exceções.");
+     cite("Sintra · regulamento municipal, arts. 36.º e 39.º e anexo III","https://diariodarepublica.pt/dr/detalhe/aviso/15347-2025-921941998");
+     return;
+   }
+   if(m==="vila franca de xira"){
+     note("Vila Franca de Xira · consultar o quadro 8 do anexo I. Excluir áreas delimitadas como AUGI e verificar os casos especiais e requisitos de acessibilidade.");
+     if(housing){
+       note("Coletiva · lugares interiores por área bruta de construção de cada fogo. Até 120 m², 2 lugares. Entre 120 e 300 m², 2,5. Acima de 300 m², 3. Confirmar o limite comum de 120 m².");
+       note("Na coletiva, acrescem 20% públicos em loteamento, reparcelamento ou obras com impacte semelhante a loteamento. As moradias uni e bifamiliares têm linha autónoma.");
+     }else note("Distinguir as linhas de retalho, hipermercados, serviços, indústria e multiusos e as respetivas condições complementares.");
+     cite("Vila Franca de Xira · PDM, art. 106.º, n.º 3 e anexo I","https://diariodarepublica.pt/dr/detalhe/declaracao/106-2024-898203689","106");
+     return;
+   }
+   if(m==="montijo"){
+     note("Montijo · o art. 85.º do PDM de 1997 remete para a Portaria 1182/92 no licenciamento de loteamento urbano. Confirmar o enquadramento atual da remissão, o plano da unidade de gestão e a repartição pública e privada por uso. Verificar exceções em zonas a preservar. Esta remissão não determina a dotação de uma edificação isolada.");
+     cite("Montijo · PDM original, art. 85.º","https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305","85");
+     return;
+   }
    if(m==="lisboa"){
      const url="https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233";
      const pu="https://diariodarepublica.pt/dr/detalhe/aviso/14614-2025-920849235";
@@ -2963,12 +3046,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      cite("Moita · PDM, art. 55.º","https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343","55");
      return;
    }
-   if(m==="sesimbra"&&ctx.zones.length===1&&/^(?:espacos? )?h[34]$/.test(amlNorm(ctx.zones[0].p.designacao_no_plano||""))&&(housing||commerce||inputs.use==="Turismo")){
+   if(m==="sesimbra"){
+     const doc="https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982";
+     if(ctx.zones.length!==1||!/^(?:espacos? )?h[34]$/.test(amlNorm(ctx.zones[0].p.designacao_no_plano||""))||!(housing||commerce||inputs.use==="Turismo")){
+       note("Sesimbra · confirmar o espaço e a disposição específica do local. Os rácios dos espaços H3 e H4 não podem ser adotados apenas com uma classificação urbana genérica. Verificar remissões, regras especiais e eventuais suspensões.");
+       cite("Sesimbra · regulamento municipal do PDM",doc);
+       return;
+     }
      note("Sesimbra · referência H3 e H4. Confirmar a qualificação atual, eventuais suspensões e as regras locais que podem alterar a dotação.");
      if(housing)lpReportTable(section,[["Total por fogo","1,5 lugares"],["Componente pública","0,5 lugares por fogo, incluídos no total"]]);
      else note(commerce?"Comércio, serviços e similares de hotelaria · 1 lugar por 50 m² no total e a mesma dotação pública. Não somar as duas linhas.":"Unidades hoteleiras · 0,75 lugares por quarto no total. Confirmar o enquadramento do empreendimento.");
      note(general);
-     const doc="https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982";
      cite("Sesimbra · PDM, art. 103.º, n.º 4",doc,"103");
      cite("H4 · remissão do art. 104.º, n.º 5",doc,"104");
      return;

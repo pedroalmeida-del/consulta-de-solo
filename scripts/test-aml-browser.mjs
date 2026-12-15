@@ -288,7 +288,20 @@ async function verifyIdentity(page, fixture) {
   else if(fixture.municipio==='oeiras')assert.match(parking,/1,2 lugares por 80 m².*suplemento publico.*40% dos lugares/);
   else if(fixture.municipio==='cascais')assert.match(parking,/t2 2 t3 e t4 3 t5 ou superior confirmar.*sobrepoem-se.*loteamento/);
   else if(fixture.municipio==='sesimbra')assert.doesNotMatch(parking,/1,5 lugares/);
-  if(fixture.municipio!=='setubal')assert.doesNotMatch(parking,/t4 a t6|30 m² por lugar de ligeiro/);
+  const checks={
+    alcochete:/1,25 lugares por 100 m².*1 novo lugar por unidade/,
+    almada:/t4 ou superior.*abaixo de 200 m²/,
+    amadora:/t4 ou superior.*abaixo de 150 m²/,
+    loures:/suspendeu o anexo iv.*t2 e t3 1,5 lugares.*20% publicos/,
+    mafra:/150 m² ou em t4.*divergencia/,
+    montijo:/loteamento urbano.*edificacao isolada/,
+    odivelas:/t3 e t4 2 t5 2,5 acima de t5 3.*20%/,
+    sintra:/t2 2 t3 e t4 3 t5 ou superior 4.*500 m²/,
+    'vila franca de xira':/quadro 8 do anexo i.*120.*300.*20%/,
+  };
+  if(checks[fixture.municipio])assert.match(parking,checks[fixture.municipio]);
+  assert(await report.locator('.lp-r-parking a[href]').count()>0,fixture.municipio+' · fonte de estacionamento em falta');
+  if(!['setubal','loures'].includes(fixture.municipio))assert.doesNotMatch(parking,/t4 a t6|30 m² por lugar de ligeiro/);
   assert.equal(findings.includes(warning),gap);
   assert.equal(details.includes(warning),gap);
   const areasOnly=['lisboa','palmela','setubal','sintra','vila franca de xira'].includes(fixture.municipio);
