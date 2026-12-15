@@ -1412,7 +1412,7 @@
   let pList=lpEl("div"),cList=lpEl("div");planning.append(pList);conditions.append(cList);
   let progress=lpEl("p","lp-note","A consultar fontes oficiais…"),audit=lpDetail("Fontes consultadas e cobertura","lp-audit"),auditList=lpEl("ul");audit.append(auditList);
   auditSection.append(progress,audit,lpEl("p","lp-note","Consulta indicativa. A ausência de resultados não confirma ausência de condicionantes. "+p.lat.toFixed(6)+", "+p.lng.toFixed(6)));
-  results.append(planning,conditions,auditSection);if(currentMunicipality){const catalog=lpDetail("PU / PP — catálogo oficial do concelho","lp-audit lp-plan-catalog");planning.append(catalog);mountPlanCatalogue(catalog,currentMunicipality); }
+  results.append(planning,conditions,auditSection);if(currentMunicipality){const catalog=lpDetail("PU / PP — catálogo oficial do concelho","lp-audit lp-plan-catalog");planning.append(catalog);mountPlanCatalogue(catalog,currentMunicipality,p,pointSignal); }
   const isPlan=s=>!/^POC\b/i.test(s.d.label)&&/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar|ced.ncia/i.test(s.d.label);
   let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality&&(["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group)||["augiDgt","forestDgt"].includes(s.d.id)))||(currentMunicipality&&amlNorm(s.d.group)===currentMunicipality&&["arc","arcDiscover","ogc","local"].includes(s.d.type))));
   active.sort((a,b)=>Number(isPlan(b))-Number(isPlan(a)));
@@ -1511,9 +1511,23 @@
    }catch(e){status.textContent="Não foi possível aceder ao WMS; abra a ficha oficial.";}
  }
 
+ const planExtentCache=new Map();
+ async function planExtent(rec,signal){
+   if(planExtentCache.has(rec.endpoint))return planExtentCache.get(rec.endpoint);
+   const u=officialService(rec.endpoint);if(!u)throw Error("Fonte não autorizada");
+   u.search="";u.searchParams.set("service","WMS");u.searchParams.set("request","GetCapabilities");u.searchParams.set("version","1.3.0");
+   const xml=await (await get(u.href,signal)).text(),doc=new DOMParser().parseFromString(xml,"application/xml");
+   const layers=Array.from(doc.getElementsByTagNameNS("*","Layer")).filter(n=>n.parentElement?.localName==="Capability");
+   const boxes=layers.map(n=>{const x=Array.from(n.children).find(c=>c.localName==="EX_GeographicBoundingBox");if(!x)return null;
+     return ["westBoundLongitude","southBoundLatitude","eastBoundLongitude","northBoundLatitude"].map(k=>{const v=Array.from(x.children).find(c=>c.localName===k)?.textContent?.trim();return v?Number(v):NaN;});
+   }).filter(b=>b&&b.every(Number.isFinite)&&b[0]>=-180&&b[2]<=180&&b[1]>=-90&&b[3]<=90&&b[0]<b[2]&&b[1]<b[3]);
+   if(!boxes.length)throw Error("Extensão não publicada");
+   const b=[Math.min(...boxes.map(x=>x[0])),Math.min(...boxes.map(x=>x[1])),Math.max(...boxes.map(x=>x[2])),Math.max(...boxes.map(x=>x[3]))];
+   planExtentCache.set(rec.endpoint,b);return b;
+ }
  let planCatalogPromise=null;
  function loadPlanCatalogue(){if(!planCatalogPromise)planCatalogPromise=json("data/aml-plan-catalog.json").then(d=>{if(!Array.isArray(d.records)||!d.records.length)throw Error("Catálogo inválido");return d;}).catch(e=>{planCatalogPromise=null;throw e;});return planCatalogPromise;}
- async function mountPlanCatalogue(host,municipality){const summary=host.tagName==="DETAILS"?host.querySelector("summary"):null;
+ async function mountPlanCatalogue(host,municipality,point,pointSignal){const summary=host.tagName==="DETAILS"?host.querySelector("summary"):null;
    const body=lpEl("div","lp-plan-body");host.append(body);let status=lpEl("p","lp-note","A carregar catálogo local…");body.append(status);
    try{const data=await loadPlanCatalogue();if(!host.isConnected)return;let records=data.records.filter(r=>!municipality||amlNorm(r.municipio)===municipality);
      if(summary)summary.textContent="PU / PP — catálogo municipal ("+records.length+" serviços)";
@@ -1522,9 +1536,23 @@
      const row=lpEl("div","lp-plan-filters"),queryInput=lpEl("input","lp-layer-filter"),type=lpEl("select");queryInput.type="search";queryInput.placeholder="Procurar plano ou localidade";queryInput.setAttribute("aria-label","Pesquisar plano");
      for(const [v,label] of [["","PU e PP"],["PP","PP"],["PU","PU"]])type.add(new Option(label,v));type.setAttribute("aria-label","Tipo de plano");row.append(queryInput,type);body.append(row);
      let citySelect=null;if(!municipality){citySelect=lpEl("select");citySelect.add(new Option("Todos os municípios",""));for(const name of Object.keys(cities).sort((a,b)=>a.localeCompare(b,"pt")))citySelect.add(new Option(name,name));citySelect.setAttribute("aria-label","Município do plano");body.append(citySelect);}
-     const list=lpEl("div","lp-plan-list"),count=lpEl("p","lp-note");body.append(count,list);
-     function drawList(){const q=amlNorm(queryInput.value);const found=records.filter(r=>(!type.value||r.type===type.value)&&(!citySelect?.value||r.municipio===citySelect.value)&&(!q||amlNorm(r.title+" "+r.municipio+" "+r.code).includes(q)));list.replaceChildren();count.textContent=found.length+" serviço(s) na seleção";
-       for(const rec of found){const box=lpEl("article","lp-plan-entry");box.append(lpEl("span","lp-plan-kind",rec.type+" · "+rec.municipio),lpEl("strong","",rec.title));let btns=lpEl("div","lp-docbuttons");amlLink(btns,"Ficha SNIG",rec.metadata);amlLink(btns,"Serviço WMS",rec.endpoint+"?service=WMS&request=GetCapabilities");let show=lpEl("button","","Ver plantas");show.type="button";show.onclick=()=>{show.disabled=true;showPlan({properties:{title:rec.title}},rec.endpoint,box);};btns.append(show);box.append(btns);list.append(box);}
+     const list=lpEl("div","lp-plan-list"),count=lpEl("p","lp-note"),screenState=new Map();let onlyCandidates=false;
+     if(point&&municipality){
+       const screen=lpEl("div","lp-plan-entry"),check=lpEl("button","","Verificar localização nos serviços"),toggle=lpEl("button","","Só possíveis correspondências"),report=lpEl("p","lp-note");
+       check.type=toggle.type="button";toggle.hidden=true;
+       screen.append(lpEl("strong","","Triagem geográfica de PU / PP"),lpEl("p","lp-note","A extensão WMS é retangular e não confirma incidência jurídica nem vigência."),check,toggle,report);body.append(screen);
+       const classify=b=>point.lng>=b[0]&&point.lng<=b[2]&&point.lat>=b[1]&&point.lat<=b[3]?"candidate":"outside";
+       const update=()=>{const v=[...screenState.values()],yes=v.filter(x=>x==="candidate").length;report.textContent=yes+" possíveis · "+v.filter(x=>x==="outside").length+" fora da extensão · "+v.filter(x=>x==="unknown").length+" não verificáveis · "+(records.length-v.length)+" por consultar";toggle.hidden=!yes&&!onlyCandidates;};
+       for(const rec of records)if(planExtentCache.has(rec.endpoint))screenState.set(rec.id,classify(planExtentCache.get(rec.endpoint)));update();
+       toggle.onclick=()=>{onlyCandidates=!onlyCandidates;toggle.textContent=onlyCandidates?"Mostrar todos":"Só possíveis correspondências";drawList();};
+       check.onclick=async()=>{check.disabled=true;const pending=records.filter(r=>!screenState.has(r.id)||screenState.get(r.id)==="unknown");let i=0;
+         await Promise.all(Array.from({length:Math.min(4,pending.length)},async()=>{while(i<pending.length&&host.isConnected&&!pointSignal?.aborted){const rec=pending[i++];try{screenState.set(rec.id,classify(await planExtent(rec,pointSignal)));}catch(e){if(!pointSignal?.aborted)screenState.set(rec.id,"unknown");}if(host.isConnected&&!pointSignal?.aborted)update();}}));
+         if(host.isConnected&&!pointSignal?.aborted){check.disabled=false;check.textContent="Repetir fontes não verificáveis";drawList();update();}
+       };
+     }
+     body.append(count,list);
+     function drawList(){const q=amlNorm(queryInput.value);const found=records.filter(r=>(!onlyCandidates||screenState.get(r.id)==="candidate")&&(!type.value||r.type===type.value)&&(!citySelect?.value||r.municipio===citySelect.value)&&(!q||amlNorm(r.title+" "+r.municipio+" "+r.code).includes(q))).sort((a,b)=>Number(screenState.get(b.id)==="candidate")-Number(screenState.get(a.id)==="candidate"));list.replaceChildren();count.textContent=found.length+" serviço(s) na seleção";
+       for(const rec of found){const box=lpEl("article","lp-plan-entry");box.append(lpEl("span","lp-plan-kind",rec.type+" · "+rec.municipio),lpEl("strong","",rec.title));const ref=[rec.code?"Código SNIT "+rec.code:"",rec.version?"Versão do serviço "+rec.version:""].filter(Boolean).join(" · ");if(ref)box.append(lpEl("p","lp-note",ref));const status=screenState.get(rec.id);if(status)box.append(lpEl("p","lp-note",{candidate:"Possível correspondência — confirmar limite",outside:"Fora da extensão WMS publicada",unknown:"Extensão não verificada"}[status]));let btns=lpEl("div","lp-docbuttons");amlLink(btns,"Ficha SNIG",rec.metadata);amlLink(btns,"Serviço WMS",rec.endpoint+"?service=WMS&request=GetCapabilities");let show=lpEl("button","","Ver plantas");show.type="button";show.onclick=()=>{show.disabled=true;showPlan({properties:{title:rec.title}},rec.endpoint,box);};btns.append(show);const bounds=planExtentCache.get(rec.endpoint);if(bounds){const zoom=lpEl("button","","Enquadrar extensão");zoom.type="button";zoom.onclick=()=>map.fitBounds([[bounds[1],bounds[0]],[bounds[3],bounds[2]]],{maxZoom:17,padding:[20,20]});btns.append(zoom);}box.append(btns);list.append(box);}
        if(!found.length)list.append(lpEl("p","lp-note","Sem registos no catálogo para este filtro. Consultar SNIT."));}
      queryInput.oninput=drawList;type.onchange=drawList;if(citySelect)citySelect.onchange=drawList;drawList();amlLink(body,"Consultar vigência e diplomas no SNIT",amlSnit);
    }catch(e){status.textContent="Catálogo indisponível. Consulte o SNIT.";amlLink(body,"Consultar SNIT",amlSnit);}
