@@ -36,7 +36,7 @@ assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;',env);
 env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
@@ -70,6 +70,38 @@ assert.equal(env.reportRiskAdvice({d:{label:'Camada desconhecida'}}),null);
 assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — delimitação municipal'}}]}).status,/Potencial a verificar/);
 
 
+// Cross-municipality regression: every extracted rule is exercised for two operations.
+const operationCases=["Construção nova","Loteamento"];
+let engineCases=0;
+for(const rule of r.rules)for(const operation of operationCases){
+ const input={rows:rule.metrics||[],notes:[rule.title,rule.conditions],scope:rule.scope,area:2000,use:"Habitação",operation,source:rule.source,complete:true};
+ const result=env.interpretRule(input);assert(result.modes.length,rule.id);assert(result.scenarios.every(x=>Number.isFinite(x.value)&&x.value>=0&&x.condition),rule.id);
+ assert.equal(env.interpretRule({...input,blocked:true}).scenarios.length,0,rule.id);
+ assert.equal(env.interpretRule({...input,complete:false}).scenarios.length,0,rule.id);
+ if(operation==="Construção nova")assert(!result.scenarios.some(x=>x.label.startsWith("Construção por ")),rule.id);
+ engineCases++;
+}
+const interpret=(municipio,id,operation,extra={})=>{const rr=r.rules.find(x=>x.municipio===municipio&&x.id===id);assert(rr,municipio+"/"+id);return env.interpretRule({rows:rr.metrics,notes:[rr.title,rr.conditions],scope:rr.scope,area:2000,use:"Habitação",operation,source:rr.source,...extra});};
+assert(interpret("alcochete","uc1","Construção nova").modes.includes("Dependente da envolvente"));
+assert(interpret("alcochete","uc1","Construção nova").scenarios.length===0);
+assert(interpret("loures","colmatar-a","Loteamento").scenarios.some(x=>x.value===1400&&x.unit==="m²"));
+assert(interpret("loures","colmatar-a","Construção nova").needs.some(x=>/avulsa/.test(x)));
+assert(interpret("sintra","habitacional-2","Construção nova").modes.includes("Dependente da envolvente"));
+assert(interpret("oeiras","solo-urbano","Construção nova").modes.includes("Dependente de título"));
+assert(interpret("mafra","consolidado","Construção nova").modes.includes("Dependente da subzona"));
+assert(interpret("sesimbra","h3","Construção nova",{dwellings:4}).scenarios.some(x=>x.value===6&&x.unit==="lugares"));
+assert(env.interpretRule({rows:[["Habitação","Interdita"]],area:1000,use:"Habitação",operation:"Construção nova",source:"teste"}).modes.includes("Interdição expressa na referência"));
+const cs=(kind,values,verified=true,area=1000,rule=null)=>env.contextScenario({profile:{kind},values,area,rule,verified});
+assert.equal(cs("setubal1",{meanHeight:8,maxHeight:11}).value,8);
+assert.equal(cs("setubal1",{meanHeight:13,maxHeight:14}).value,12.5);
+assert.equal(cs("setubal1",{meanHeight:10,maxHeight:9}),null);
+assert.equal(cs("setubal2",{maxHeight:30}).value,28);
+assert.equal(cs("setubal2",{maxHeight:20},false),null);
+assert.equal(cs("palmela",{roadArea:800},true,1000,{index:.5,road:.75}).value,600);
+assert.equal(cs("palmela",{roadArea:1100},true,1000,{index:.5,road:.75}),null);
+assert.equal(cs("lisboaD",{depth:15},true,140).value,140);
+assert.equal(cs("lisboaD",{depth:10},true,120),null);
+
 const out=[];
 for(const mu of c.municipalities){
  let matched=0,unmatched=[],context=0;
@@ -80,4 +112,4 @@ for(const mu of c.municipalities){
  }
  out.push({municipio:mu.municipio,observed:mu.rows.length,matched,contextOnly:context,partial:!mu.completePages,unmatched});
 }
-console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,inventoryRecords:inventory.length,coverage:out},null,2));
+console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,inventoryRecords:inventory.length,coverage:out},null,2));
