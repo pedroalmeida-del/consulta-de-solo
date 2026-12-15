@@ -1,0 +1,57 @@
+name: Auditar CRUS integral GPKG
+on:
+  push:
+    branches: [aml-crus-gpkg-20261215]
+    paths: ['.github/workflows/crus-gpkg-audit.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar snapshot oficial DGT
+        run: |
+          curl --fail --location --retry 1 --max-time 540 --output /tmp/crus.gpkg 'https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg'
+          ls -lh /tmp/crus.gpkg
+      - name: Extrair atributos sem geometrias
+        run: |
+          python - <<'PY'
+          import sqlite3, json, pathlib, re, unicodedata
+          from datetime import datetime, timezone
+          source='https://www.dgterritorio.gov.pt/download/agt/Regime%20de%20uso%20do%20solo/2026_11_CRUS.gpkg'
+          db=sqlite3.connect('file:/tmp/crus.gpkg?mode=ro', uri=True)
+          def q(n): return '"' + n.replace('"','""') + '"'
+          def norm(s): return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode())
+          tables=[r[0] for r in db.execute("SELECT table_name FROM gpkg_contents WHERE data_type='features'")]
+          print('layers',tables)
+          wanted={'1105':'cascais','1107':'loures','1109':'mafra','1508':'palmela','1111':'sintra'}
+          result={'source':source,'snapshot':'2026-11','generatedUtc':datetime.now(timezone.utc).isoformat(),'municipalities':[]}
+          for t in tables:
+            cols=[r[1] for r in db.execute('PRAGMA table_info('+q(t)+')')]
+            print(t,cols)
+            nmap={norm(c):c for c in cols}
+            def get(*names): return next((nmap[norm(n)] for n in names if norm(n) in nmap),None)
+            dt=get('DTCC','DICOFRE','DICO'); label=get('designacao_no_plano','designacao','designacao_plano'); cat=get('categoria_2021','categoria'); cl=get('classe_2021','classe'); date=get('data_pub_origem','data_publicacao_origem','data_pub'); status=get('situacao_pdm','situacao')
+            if not all([dt,label,cat,cl,date,status]): continue
+            fields=[label,cat,cl,date,status]
+            for code,m in wanted.items():
+              where='CAST('+q(dt)+' AS TEXT)=?'
+              n=db.execute('SELECT COUNT(*) FROM '+q(t)+' WHERE '+where,(code,)).fetchone()[0]
+              if not n: continue
+              sql='SELECT '+','.join(map(q,fields))+',COUNT(*) FROM '+q(t)+' WHERE '+where+' GROUP BY '+','.join(map(q,fields))
+              rows=[dict(zip(['designacao','categoria','classe','dataPubOrigem','situacaoPdm','polygons'],r)) for r in db.execute(sql,(code,))]
+              assert sum(r['polygons'] for r in rows)==n
+              result['municipalities'].append({'municipio':m,'dtcc':code,'features':n,'designations':len(rows),'rows':rows})
+          assert len(result['municipalities'])==len(wanted), 'Campos ou municipios em falta; verificar schema, nao substituir dados'
+          pathlib.Path('data/aml-crus-gpkg-2026-11-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print([(x['municipio'],x['features'],x['designations']) for x in result['municipalities']])
+          PY
+      - name: Guardar resultado no ramo isolado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/aml-crus-gpkg-2026-11-audit.json
+          git commit -m "Extrair inventario completo do GPKG DGT novembro 2026"
+          git push
