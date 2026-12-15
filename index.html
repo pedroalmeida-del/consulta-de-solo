@@ -543,6 +543,7 @@
 #lp-park-live td,#lp-park-live th{text-align:right;padding:5px 3px;border-bottom:1px solid #e6ddd6}
 #lp-park-live tr>:first-child{text-align:left;width:44%}
 #lp-park-live p{margin:6px 0;color:#61544b}
+#lp-floor-live:not(:empty){border-left:3px solid #a34f30;padding:10px;background:#faf6f2;font:13px/1.45 Arial,sans-serif;overflow-wrap:anywhere}#lp-floor-live p{margin:5px 0 0;font-size:12px}
 .lp-report-form,.lp-report-form .lp-more,.lp-report-form label,.lp-report-form select,.lp-report-form input{min-width:0}
 .lp-r-parking strong{display:block;margin:7px 0 3px;break-after:avoid}.lp-r-parking th{background:#f6f3ef;color:#753e2c;font-weight:650;font-size:inherit;text-align:left;padding:4px;overflow-wrap:anywhere}.lp-r-parking th:first-child{width:37%}
 @media print{#aml-print .lp-r-parking{break-inside:avoid;line-height:1.24}#aml-print .lp-r-parking .lp-r-table td{padding:1.5px 2px}#aml-print .lp-r-parking .lp-r-links{display:flex;flex-wrap:wrap;gap:0 12px}#aml-print .lp-r-parking p.lp-r-small{margin:2px 0}}
@@ -662,6 +663,19 @@
 </div>
 <p class="lp-note">Outros lugares de base começam em zero. Confirme acessos, circulação e admissibilidade das caves em planta. PDM de Setúbal, art. 143.º e REUMS, arts. 37.º a 40.º.</p>
 <div id="lp-park-live" class="lp-r-parking" aria-live="polite" aria-atomic="true"></div>
+</details>
+<details class="lp-more" id="lp-storeys">
+<summary>Estimar pisos e área acima do solo</summary>
+<p class="lp-note">Ensaio físico opcional. Use a altura disponível para os pisos depois de reservar espaço para a cobertura e desníveis. A altura da fachada pode ter outra base de medição.</p>
+<div class="lp-park-grid">
+<label>Altura disponível (m)<input id="lp-height-budget" type="number" step="0.001" min="0.001" placeholder="Ex. 12"></label>
+<label>Entre pavimentos (m)<input id="lp-floor-step" type="number" step="0.001" min="0.001" value="3"></label>
+<label>Rés do chão (m)<input id="lp-ground-step" type="number" step="0.001" min="0.001" placeholder="Igual aos outros"></label>
+<label>Implantação a testar (%)<input id="lp-footprint-test" type="number" step="any" min="0" max="100" placeholder="Opcional"></label>
+<label>Limite de pisos acima do solo<input id="lp-floor-cap" type="number" min="1" step="1" placeholder="Opcional"></label>
+</div>
+<p class="lp-note">Os 3 m são uma hipótese editável, incluindo laje. Conte o rés do chão como um piso. Se conhecer apenas o limite de pisos, deixe a altura disponível em branco.</p>
+<div id="lp-floor-live" aria-live="polite"></div>
 </details>
 <details class="lp-more"><summary>Simulação aritmética (opcional)</summary><p class="lp-note">Só introduza índices confirmados para o uso, operação e base de área selecionados. Não equivale a licença.</p><label>Índice de construção<input id="lp-report-ius" type="number" min="0" step="any"></label><label>Implantação máxima (%)<input id="lp-report-imp" type="number" min="0" max="100" step="any"></label><label>Referência legal / artigo e base de área<input id="lp-report-ref" type="text" maxlength="250"></label><label class="lp-v-check"><input id="lp-report-confirm" type="checkbox">Confirmo a base e aplicabilidade dos índices para esta simulação.</label></details><p id="lp-report-error" class="lp-rule-alert" hidden></p><button type="submit" id="lp-report-generate">Pré-visualizar ficha</button></form></dialog><dialog id="lp-report-preview" class="lp-library-dialog lp-report-preview" aria-labelledby="lp-preview-title"><div class="lp-dialog-header"><h2 id="lp-preview-title">Pré-visualização</h2><button type="button" id="lp-preview-close">Fechar</button></div><div class="lp-preview-actions"><button type="button" id="lp-preview-edit">Editar dados</button><button type="button" id="lp-preview-print">Imprimir / guardar PDF</button></div><div id="lp-preview-content"></div></dialog><div id="aml-print" class="sheet"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
@@ -2775,7 +2789,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return "REN · o inventário da DGT de 15/12/2026 contém áreas, mas não contém registos lineares em "+names.join(", ")+". Confirme a carta antes de usar uma estimativa.";
  }
  function lpRenLinks(ctx){
-   const sources=lpRenMunicipalities(ctx,lpRenReview).map(m=>lpRenSources[m]);
+   const sheets={"amadora":[["Amadora","REN1115_2012","ren1115_2012_leg"],["Amadora · pormenor","REN1115_2012_porm","ren1115_2012_porm_leg"]],"loures":[["Loures","REN1107_642025","ren1107_642025_leg"]],"sesimbra":[["Sesimbra","REN1511_262020_A1","ren1511_262020_a1_leg"]]};
+   const sources=[];
+   const root="https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/";
+   for(const m of lpRenMunicipalities(ctx,lpRenReview)){
+     for(const [name,map,legend] of sheets[m]||[]){
+       sources.push([name+" · carta da REN (SNIT)",root+"AcessoSimples_SNIT/"+map+".jpg"],
+         [name+" · legenda (SNIT)",root+"REN/"+legend+".jpg"]);
+     }
+     sources.push(lpRenSources[m]);
+   }
+   if(sources.length)sources.push(["SNIT · consultar registo e alterações da REN","https://snit-sgt.dgterritorio.gov.pt/ren"]);
    if(sources.length||lpRenLineNote(ctx)||ctx.hits?.some(h=>h.d.linear))sources.push(lpRenExtract);
    return sources;
  }
@@ -2815,6 +2839,28 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    let status=!complete||renGap||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
    if(operation==="Reabilitação de edifício existente"||operation==="Ampliação / alteração")reasons.push("Confirmar legalidade do existente e regime da intervenção");
    return {status,reasons:[...new Set(reasons)],specific,restrictions};
+ }
+ function lpStoreyEstimate({area,budget,step,ground,coverage,cap}){
+   if([budget,ground,coverage,cap].every(n=>n===null))return null;
+   const positive=n=>Number.isFinite(n)&&n>0;
+   if(cap!==null&&(!Number.isSafeInteger(cap)||cap<1))throw Error("Indique um número inteiro positivo de pisos.");
+   if(budget===null&&(ground!==null||cap===null))throw Error("Indique a altura disponível para testar a altura dos pisos, ou apenas o limite de pisos.");
+   let physical=null;
+   if(budget!==null){
+     const mm=n=>{
+       const v=Math.round(n*1000);
+       if(!positive(n)||!Number.isSafeInteger(v)||v<1||Math.abs(n*1000-v)>1e-6)throw Error("Indique alturas positivas com até três casas decimais.");
+       return v;
+     };
+     const h=mm(budget),s=mm(step),g=mm(ground??step);
+     physical=h<g?0:1+Math.floor((h-g)/s);
+   }
+   const floors=physical===null?cap:cap===null?physical:Math.min(physical,cap);
+   if(coverage!==null&&(!positive(coverage)||coverage>100||!positive(area)))throw Error("Para calcular a área indique o terreno em m² e uma implantação superior a 0 e até 100%.");
+   const footprint=coverage===null?null:area*coverage/100;
+   const above=footprint===null?null:footprint*floors;
+   if(above!==null&&!Number.isFinite(above))throw Error("Verifique as dimensões do cenário.");
+   return {area,budget,step,ground:ground??step,cap,coverage,physical,floors,footprint,above};
  }
  function lpReportArithmetic(area,ius,imp,ref,confirmed){if(ius===null&&imp===null)return null;if(!Number.isFinite(area)||area<=0||!confirmed||!String(ref||"").trim()||ius!==null&&(!Number.isFinite(ius)||ius<0)||imp!==null&&(!Number.isFinite(imp)||imp<0||imp>100))return false;const construction=ius===null?null:area*ius,footprint=imp===null?null:area*(imp/100);if(construction!==null&&!Number.isFinite(construction)||footprint!==null&&!Number.isFinite(footprint))return false;return {construction,footprint};}
 
@@ -3040,6 +3086,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpReportHitInfo(pr,d){const v=Object.fromEntries(lpFields(pr));const name=lpPick(pr,"nome|designacao|igt|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");const keys=["N.º do lote","Alvará n.º","Data do alvará","Ano do alvará","Licença n.º","Data de emissão da licença","Processo","Código / referência","Tipo de procedimento","Tipo de pedido","Situação","Estado do processo","Estado da publicação","Estado das infraestruturas","Estado da reconversão","Tipo de cedência","Destino da cedência","Diploma","Aprovação","Termo indicado na fonte","Regime / legenda","Regime florestal","Entidade gestora","Uso dominante","Tipo / classe","Diploma indicado pela DGT","Data indicada pela DGT","Área do lote","Área máxima de construção","Área de construção","Área de implantação","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","N.º máximo de fogos","Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Aditamentos ao alvará","Alterações ao alvará","Alteração","Cota de soleira","Observações"];
    const params=keys.filter(k=>v[k]!==undefined&&v[k]!==null&&String(v[k]).trim()!=="").filter(k=>d.scope==="lot"||d.scope==="proposedLot"||!/^(Área máxima de construção|Área de construção|Área de implantação|Área do lote|N.º.*pisos|Altura máxima|Cércea|N.º máximo de fogos|Índice máximo|Área máxima impermeabilizada|Estacionamento|Cedência)/.test(k)).map(k=>[k,lpMetricDisplay(k,v[k],d)]);
    if(pr.lpPermitConflict)params.push(["Título urbanístico","Referências divergentes entre lote e perímetro; confirmar alvará e não agregar documentos."]);return {name:name||v["Código / referência"]||"",v,params};
+ }
+ function lpShowStoreys(host,r,calc){
+   if(!r)return;
+   const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:3});
+   const result=r.floors===0?"O rés do chão não cabe na altura indicada.":r.floors+(r.floors===1?" piso":" pisos")+(r.above===null?"":" · "+fmt(r.above)+" m² brutos acima do solo");
+   host.append(lpEl("strong","","Estimativa física · "+result));
+   const parts=[];
+   if(r.physical!==null)parts.push(fmt(r.budget)+" m disponíveis, rés do chão de "+fmt(r.ground)+" m e restantes pisos de "+fmt(r.step)+" m");
+   if(r.cap!==null)parts.push("limite indicado de "+r.cap+" pisos");
+   if(r.footprint!==null)parts.push(fmt(r.area)+" m² × "+fmt(r.coverage)+"% = "+fmt(r.footprint)+" m² de implantação assumida, repetida em cada piso");
+   host.append(lpEl("p","lp-r-small",parts.join(" · ")+"."));
+   const differences=[];
+   if(calc?.construction!=null&&r.above!=null&&r.above-calc.construction>=.005)differences.push("área bruta acima do solo superior em "+fmt(r.above-calc.construction)+" m² ao cálculo por índice");
+   if(calc?.footprint!=null&&r.footprint!=null&&r.footprint-calc.footprint>=.005)differences.push("implantação superior em "+fmt(r.footprint-calc.footprint)+" m² à indicada na simulação aritmética");
+   if(differences.length)host.append(lpEl("p","lp-rule-alert","Rever pressupostos · "+differences.join(" · ")+". Confirme se as áreas e os critérios de medição são comparáveis."));
+   host.append(lpEl("p","lp-r-small","Hipótese de pisos iguais em planta, sem caves. Não verifica alvará, regras de medição, índices, afastamentos ou estacionamento. Não determina a área autorizada."));
  }
  function lpParkingComparison(section,ctx,inputs){
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
@@ -3449,7 +3511,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const id=lotInfo.v,identity=[id["N.º do lote"]?"Lote "+id["N.º do lote"]:"",id["Alvará n.º"]?"Alvará n.º "+id["Alvará n.º"]:"",id["Data do alvará"]||id["Ano do alvará"]||"",id["Processo"]?"Processo "+id["Processo"]:""].filter(Boolean).join(" · ");if(identity)capacity.append(lpEl("strong","",identity));}
    else if(permitHits.length)capacity.append(lpEl("p","lp-r-small","Loteamento incidente: não foi identificado um lote individual inequívoco. Não atribuir os parâmetros do perímetro ao prédio."));
    if(lotParams.length){capacity.append(lpEl("p","lp-r-small",ctx.point?"Parâmetros do lote individual que contém o ponto — confirmar se corresponde ao prédio.":"Parâmetros do lote individual — correspondência geométrica quase integral (≥ 99,9% nos dois sentidos)."));lpReportTable(capacity,lotParams.sort((a,b)=>lpReportMetricRank(a[0])-lpReportMetricRank(b[0])));capacity.append(lpEl("p","lp-r-small","Valores do SIG; vigência e aplicabilidade do título por confirmar."));const n=lpPick(lot.properties,"areaedif");if(!ctx.point&&n!==null&&/^(?:\d+(?:[.,]\d+)?)$/.test(String(n).trim()))lotMax=Number(String(n).replace(",","."));}
-   if(inputs.calc){lpReportTable(capacity,[["Base de cálculo declarada",m2(inputs.area)],[...(inputs.calc.construction!==null?[["Construção por índice",m2(inputs.calc.construction)]]:[]),...(inputs.calc.footprint!==null?[["Implantação por percentagem",m2(inputs.calc.footprint)]]:[]),["Referência indicada",inputs.ref]]]);capacity.append(lpEl("p","lp-r-small","Simulação aritmética manual, não validada automaticamente. Os valores podem ser alterados por instrumentos específicos e condicionantes."));}
+   lpShowStoreys(capacity,inputs.storeys,inputs.calc);
+   if(inputs.calc){lpReportTable(capacity,[["Base de cálculo declarada",m2(inputs.area)],...(inputs.calc.construction!==null?[["Construção por índice",m2(inputs.calc.construction)]]:[]),...(inputs.calc.footprint!==null?[["Implantação por percentagem",m2(inputs.calc.footprint)]]:[]),["Referência indicada",inputs.ref]]);capacity.append(lpEl("p","lp-r-small","Simulação aritmética manual, não validada automaticamente. Os valores podem ser alterados por instrumentos específicos e condicionantes."));}
    else if(!lotParams.length&&gate.ok&&ctx.point&&lpQuickBase(ctx,inputs.area,inputs.use)&&inputs.operation==="Construção nova"){const r=lpQuickBase(ctx,inputs.area,inputs.use);lpReportTable(capacity,[["Cenário pelo índice global",m2(r.construction)],["Índice global",fmt(r.index)]]);capacity.append(lpEl("p","lp-r-small","Hipótese: a área declarada tem integralmente a classificação do ponto e o regime de referência é aplicável. Confirmar limites, faixa marginal e demais condições. Não é capacidade máxima."));}
    else if(!lotParams.length&&gate.ok&&!ctx.point&&inputs.use==="Habitação"&&inputs.operation==="Construção nova"&&lpRuleMatch(ctx.zones[0].p)&&Math.abs(inputs.area-ctx.total)<.01){const r=lpRuleMatch(ctx.zones[0].p);lpReportTable(capacity,[["Cenário base pelo índice global",m2(ctx.total*r.index)]]);capacity.append(lpEl("p","lp-r-small","Cenário condicional: falta confirmar a área de referência e o cálculo da faixa marginal até 30 m da via infraestruturada. Não representa a capacidade máxima nem direito de construir."));}
    else if(operationScenario){lpReportTable(capacity,[[operationScenario.label,m2(operationScenario.value)],...operationScenario.extra.map(([k,v])=>[k,m2(v)])]);capacity.append(lpEl("p","lp-r-small",operationScenario.condition));}
@@ -3537,6 +3600,33 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpReportContextFields(ctx){lpContextSurvey=null;const host=document.getElementById("lp-report-context-inputs");host.replaceChildren();const profile=ctx?.zones?.length===1&&lpInterpretGate(ctx,{},false).ok?lpContextInputs(ctx.zones[0].p):null;host.hidden=!profile;if(!profile)return;host.append(lpEl("p","lp-note","Dados opcionais para interpretar a regra específica (valores confirmados por si, não medidos pelo mapa)."));for(const field of profile.fields){const label=lpEl("label","",field.label),input=lpEl(field.type==="select"?"select":"input");if(field.type==="select"){for(const [v,t] of field.options)input.add(new Option(t,v));}else{input.type=field.type||"number";if(input.type==="number"){input.min=["roadArea","concrete"].includes(field.id)?"0":"0.01";input.step="any";}else if(field.placeholder)input.placeholder=field.placeholder;}input.id="lp-context-"+field.id;label.append(input);host.append(label);}const label=lpEl("label","lp-v-check"),check=lpEl("input");check.type="checkbox";check.id="lp-context-verified";label.append(check,document.createTextNode("Confirmo os dados e os pressupostos regulamentares deste cenário."));host.append(label);lpSurveyControls(ctx,profile,host);host.addEventListener("input",lpInvalidateContext,{once:false});lpToggleContextFields();}
  function lpInvalidateContext(e){if(e.target.id!=="lp-context-verified"){const verified=document.getElementById("lp-context-verified");if(verified)verified.checked=false;}}
+ function lpReadStoreys(c){
+   const read=id=>{
+     const x=document.getElementById(id);
+     if(!x.validity.valid)throw Error("Confirme os valores da estimativa de pisos.");
+     return x.value===""?null:x.valueAsNumber;
+   };
+   const r=lpStoreyEstimate({area:read("lp-report-area"),budget:read("lp-height-budget"),step:read("lp-floor-step"),ground:read("lp-ground-step"),coverage:read("lp-footprint-test"),cap:read("lp-floor-cap")});
+   if(r&&(!c||c.token!==reportContext?.token))throw Error("A seleção mudou. Volte a abrir a ficha.");
+   if(r?.coverage!=null&&!c.point&&(!Number.isFinite(c.total)||Math.abs(c.total-r.area)>Math.max(.01,c.total*1e-8)))throw Error("A área indicada difere dos limites desenhados. Confirme a área antes de estimar os pisos.");
+   return r;
+ }
+ function lpRefreshStoreys(){
+   const out=document.getElementById("lp-floor-live");
+   out.replaceChildren();
+   try{
+     const r=lpReadStoreys(lpReportCurrent());
+     if(!r)return;
+     const field=id=>document.getElementById("lp-report-"+id);
+     const num=id=>field(id).value===""?null:field(id).valueAsNumber;
+     lpShowStoreys(out,r,lpReportArithmetic(r.area,num("ius"),num("imp"),field("ref").value,field("confirm").checked));
+   }
+   catch(e){out.textContent=e.message;}
+ }
+ reportForm.addEventListener("input",e=>{
+   if(e.target.matches("#lp-storeys input,#lp-report-area,#lp-report-ius,#lp-report-imp,#lp-report-ref,#lp-report-confirm"))lpRefreshStoreys();
+ });
+ reportForm.addEventListener("reset",()=>document.getElementById("lp-floor-live").replaceChildren());
  function lpReadParking(){
    if(document.getElementById("lp-report-parking").hidden)return null;
    function read(id){
@@ -3573,13 +3663,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  document.getElementById("lp-report-close").onclick=()=>reportDialog.close();
  document.getElementById("aml-export").onclick=()=>{
    const c=lpReportCurrent();if(!c){document.getElementById("lp-tools").open=true;msg.textContent="Consulte um ponto ou conclua a análise do terreno antes de gerar a ficha.";msg.scrollIntoView({block:"nearest"});return;}
-   reportContext=c;reportForm.reset();document.getElementById("lp-report-parking").open=false;document.getElementById("lp-report-geometry").hidden=!!c.point;document.getElementById("lp-report-geometry").open=false;lpReportContextFields(c);reportArea.value=c.point?document.getElementById("lp-pq-area").value:String(Math.round(c.total*100)/100);if(c.point)document.getElementById("lp-report-use").value=document.getElementById("lp-pq-use").value;lpToggleContextFields();document.getElementById("lp-report-selection").textContent=(c.point?"Ponto selecionado — ":"Terreno delimitado — ")+c.municipalities.map(titleCase).join(" / ")+(c.pending?" · consulta parcial em curso ("+c.pending+" fontes pendentes)":"");reportError.hidden=true;reportDialog.showModal();
+   reportContext=c;reportForm.reset();document.getElementById("lp-storeys").open=false;document.getElementById("lp-report-parking").open=false;document.getElementById("lp-report-geometry").hidden=!!c.point;document.getElementById("lp-report-geometry").open=false;lpReportContextFields(c);reportArea.value=c.point?document.getElementById("lp-pq-area").value:String(Math.round(c.total*100)/100);if(c.point)document.getElementById("lp-report-use").value=document.getElementById("lp-pq-use").value;lpToggleContextFields();document.getElementById("lp-report-selection").textContent=(c.point?"Ponto selecionado — ":"Terreno delimitado — ")+c.municipalities.map(titleCase).join(" / ")+(c.pending?" · consulta parcial em curso ("+c.pending+" fontes pendentes)":"");reportError.hidden=true;reportDialog.showModal();
  };
  reportForm.onsubmit=async e=>{e.preventDefault();const c=lpReportCurrent(),button=document.getElementById("lp-report-generate");if(!c||!reportContext||c.token!==reportContext.token){reportError.hidden=false;reportError.textContent="A seleção mudou. Feche e volte a abrir a ficha.";return;}const num=id=>{const v=document.getElementById(id).value;return v===""?null:Number(v);};const area=num("lp-report-area"),existing=num("lp-report-existing"),target=num("lp-report-target"),dwellings=num("lp-report-dwellings"),ius=num("lp-report-ius"),imp=num("lp-report-imp"),ref=document.getElementById("lp-report-ref").value.trim(),calc=lpReportArithmetic(area,ius,imp,ref,document.getElementById("lp-report-confirm").checked);if(area!==null&&(!Number.isFinite(area)||area<=0)||calc===false){reportError.hidden=false;reportError.textContent="Introduza uma área válida. A simulação exige referência legal e confirmação da aplicabilidade dos índices.";return;}button.disabled=true;reportError.hidden=true;try{const setback=num("lp-geo-setback"),geometryInput=!c.point&&!document.getElementById("lp-report-geometry").hidden&&setback!==null?{setback,coverage:num("lp-geo-coverage"),floors:num("lp-geo-floors"),reference:document.getElementById("lp-geo-ref").value.trim(),confirmed:document.getElementById("lp-geo-confirm").checked}:null;let geometric=null;if(geometryInput){if(Math.abs((area??c.total)-c.total)>Math.max(.01,Math.abs(c.total)*1e-8))throw Error("A área indicada difere dos limites desenhados; confirme a geometria antes de simular.");geometric=lpGeometryScenario(await turfLoad(),c.geometry,geometryInput);if(!geometric)throw Error("Confirme os afastamentos, a referência e a geometria para a simulação.");}
  const parking=lpReadParking();
 
  if(parking&&lpParkingMunicipality(c)!=="setubal")throw Error("A identificação do município mudou. Volte a abrir a ficha.");
- await lpBuildReport(c,{area,existing,target,dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));preview.showModal();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
+ await lpBuildReport(c,{area,existing,target,storeys:lpReadStoreys(c),dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));preview.showModal();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
  const previewDialog=document.getElementById("lp-report-preview");document.getElementById("lp-preview-close").onclick=()=>previewDialog.close();document.getElementById("lp-preview-edit").onclick=()=>{previewDialog.close();if(lpReportCurrent()?.token===reportContext?.token){lpRefreshParking();reportDialog.showModal();}else document.getElementById("aml-export").click();};document.getElementById("lp-preview-print").onclick=()=>{if(lpReportCurrent()?.token!==reportContext?.token){previewDialog.close();document.getElementById("aml-export").click();return;}previewDialog.close();window.print();};
  // LP_REPORT_END
 
