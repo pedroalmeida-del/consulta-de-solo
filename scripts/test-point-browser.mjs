@@ -12,6 +12,12 @@ assert(leafletTag,'Pinned Leaflet script missing');
 const leaflet=execFileSync('curl',['--fail','--silent','--show-error','--location','--max-time','35',leafletTag[1]],{maxBuffer:2*1024*1024});
 assert.equal(createHash('sha512').update(leaflet).digest('base64'),leafletTag[2],'Leaflet integrity');
 fs.writeFileSync(path.join(temp,'leaflet.min.js'),leaflet);
+const leafletStyle=html.match(/<link\b[^>]*href="(https:[^"]+leaflet\.min\.css)"[^>]*integrity="sha512-([^"]+)"[^>]*>/);
+assert(leafletStyle,"Pinned Leaflet stylesheet missing");
+const css=execFileSync("curl",["--fail","--silent","--show-error","--location","--max-time","35",leafletStyle[1]],{maxBuffer:2*1024*1024});
+assert.equal(createHash("sha512").update(css).digest("base64"),leafletStyle[2],"Leaflet CSS integrity");
+fs.writeFileSync(path.join(temp,"leaflet.min.css"),css);
+
 const stub=String.raw`
 window.__testErrors=[];
 window.addEventListener("error",e=>{if(e.error)window.__testErrors.push(String(e.error.stack||e.error));});
@@ -61,7 +67,7 @@ const actions=String.raw`
  }catch(e){document.body.dataset.pointTest="failed";document.body.dataset.pointError=String(e.stack||e);document.body.dataset.pointState=JSON.stringify({status:$("lp-pq-status")?.textContent,zone:$("lp-pq-zone")?.textContent,capacity:$("lp-pq-capacity")?.textContent,errors:window.__testErrors});}
 })();
 `;
-const fixture=html.replace(/<link[^>]*https?:\/\/[^>]*>/gi,'').replace(leafletTag[0],'<script src="leaflet.min.js"></script><script>'+stub+'</script>').replace(/<script src="https:[^"]+leaflet\.vectorgrid[^>]*><\/script>/,'').replace('</body>','<script>'+actions+'</script></body>');
+const fixture=html.replace(leafletStyle[0],'<link rel="stylesheet" href="leaflet.min.css">').replace(/<link[^>]*https?:\/\/[^>]*>/gi,'').replace(leafletTag[0],'<script src="leaflet.min.js"></script><script>'+stub+'</script>').replace(/<script src="https:[^"]+leaflet\.vectorgrid[^>]*><\/script>/,'').replace('</body>','<script>'+actions+'</script></body>');
 const input=path.join(temp,'point.html');fs.writeFileSync(input,fixture);
 const output=execFileSync(process.env.CHROME_BIN||'google-chrome',['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--virtual-time-budget=10000','--dump-dom',pathToFileURL(input).href],{encoding:'utf8',timeout:60000,maxBuffer:12*1024*1024});
 assert(output.includes('data-point-test="passed"'),output.match(/<body[^>]*>/)?.[0]||'full page point test failed');
@@ -76,7 +82,7 @@ if(process.env.LP_VISUAL_TEST==="1"){
    const page=await browser.newPage({viewport,deviceScaleFactor:1});
    await page.goto(pathToFileURL(input).href,{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>["passed","failed"].includes(document.body.dataset.pointTest),{},{timeout:20000});
-   const state=await page.evaluate(()=>({test:document.body.dataset.pointTest,error:document.body.dataset.pointError||"",width:innerWidth,scrollWidth:document.documentElement.scrollWidth,quick:!!document.querySelector("#lp-point-quick:not([hidden])"),dialog:document.querySelector("#lp-report-preview")?.open,main:document.querySelector(".panel")?.getBoundingClientRect().width,zone:document.querySelector("#lp-pq-zone")?.textContent}));
+   const state=await page.evaluate(()=>({test:document.body.dataset.pointTest,error:document.body.dataset.pointError||"",width:innerWidth,scrollWidth:document.documentElement.scrollWidth,quick:!!document.querySelector("#lp-point-quick:not([hidden])"),dialog:document.querySelector("#lp-report-preview")?.open,main:document.querySelector(".panel")?.getBoundingClientRect().width,zone:document.querySelector("#lp-pq-zone")?.textContent,overflow:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&!e.closest("#map");}).slice(0,8).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,120),right:e.getBoundingClientRect().right}))}));
    assert.equal(state.test,"passed",name+" "+state.error);
    assert(state.scrollWidth<=state.width+1,name+" horizontal overflow "+JSON.stringify(state));
    assert(state.quick&&!state.dialog&&state.main>0,name+" missing functional panel");
