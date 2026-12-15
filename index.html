@@ -1393,7 +1393,7 @@
   }
   function lpRenderAdditionalRule(host,r,meta){
     const sec=lpEl("div","lp-additional-rule");
-    sec.append(lpEl("p","lp-rule-ref",r.title+" · art. "+r.article+" · "+meta.diploma));
+    sec.append(lpEl("p","lp-rule-ref",r.title+" · art. "+r.article+" · "+(r.diploma||meta.diploma)));
     sec.append(lpEl("p","lp-note","Âmbito: "+r.scope));
     const grid=lpEl("div","lp-metrics");
     for(const [k,v] of r.metrics){const cell=lpEl("div","lp-metric");cell.append(lpEl("span","",k),lpEl("b","",v));grid.append(cell);}
@@ -1407,7 +1407,7 @@
       const matches=lpAdditionalRuleMatches(data,m,[p.designacao_no_plano,p.categoria_2021],p.classe_2021);
       host.replaceChildren();
       const v=lpLegalVersion(p);
-      if(v.date&&v.date<meta.date)host.append(lpEl("p","lp-rule-alert","Data cartográfica anterior ao diploma de referência. Confirmar a classificação na planta eficaz."));
+      if(v.date&&v.date<(matches.length===1?(matches[0].sourceDate||meta.date):meta.date))host.append(lpEl("p","lp-rule-alert","Data cartográfica anterior ao diploma de referência. Confirmar a classificação na planta eficaz."));
       if(matches.length===1){host.append(lpEl("p","lp-note","Referência documental extraída; vigência integral e aplicação ao prédio por confirmar."));lpRenderAdditionalRule(host,matches[0],meta);}
       else if(matches.length>1){host.append(lpEl("p","lp-rule-alert","Mais de uma correspondência regulamentar. Não aplicar parâmetros automaticamente; confirmar a subcategoria."));}
       else host.append(lpEl("p","lp-context-empty","Parâmetros ainda não extraídos para esta designação exata. Consultar o regulamento, sem presumir valores de outra categoria."));
