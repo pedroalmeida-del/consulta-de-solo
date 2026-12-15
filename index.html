@@ -1239,7 +1239,7 @@
    const main=["Área do lote","Área máxima de construção","Área de construção","N.º máximo de fogos","N.º de fogos","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Cota de soleira","N.º de lotes","Área da planta de síntese","Área de implantação","Área total dos lotes","Área de implantação da propriedade","Área de intervenção","Índice de utilização","Índice de implantação","Área de cedências","Área indicada no alvará (cedência)"];
    let grid=lpEl("div","lp-metrics"),secondary=lpEl("div","lp-metrics");let shown=0;for(let label of main){if(values[label]===undefined)continue;let cell=lpEl("div","lp-metric"+(["N.º de lotes","N.º de fogos","Área do lote","Área máxima de construção","N.º máximo de fogos","N.º máximo de pisos"].includes(label)?" major":""));cell.append(lpEl("span","",label),lpEl("b","",lpMetricDisplay(label,values[label],d)));(shown++<6?grid:secondary).append(cell);}if(grid.children.length)el.append(grid);if(secondary.children.length){const extra=lpDetail("Restantes parâmetros","lp-more lp-secondary-metrics");extra.append(secondary);el.append(extra);}
    // Documents are kept ahead of secondary metadata, rather than raw URLs.
-   amlFeatureDocs(el,pr,d);
+   amlFeatureDocs(el,pr,d);lpAttachInstrumentRules(el,pr,d);
    let used=new Set([...main,"Situação","Uso dominante","N.º do lote"]);if(permit)used.add("Alvará n.º"),used.add("Data do alvará"),used.add("Ano do alvará");if(proc)used.add("Processo");if(!permit&&ref&&headline===ref)used.add("Código / referência");
    let rows=lpEl("div","lp-keyrows");for(let [label,value] of fields){if(used.has(label))continue;let row=lpEl("div","lp-keyrow");row.append(lpEl("span","",label),lpEl("b","",value));rows.append(row);}if(rows.children.length){const extra=lpDetail("Outras informações do instrumento","lp-more lp-secondary-fields");extra.append(rows);el.append(extra);}
    if(fields.some(([k])=>k.startsWith("Área")))el.append(lpEl("p","lp-note","Áreas e parâmetros da fonte; confirmar unidades, âmbito e vigência no documento oficial."));
@@ -1372,7 +1372,62 @@
     if(/\b(?:ir|ix)\b|industria(?:l|is).*?(?:reconversao|expansao)/.test(d))return {code:"Industrial — reconversão/expansão",article:"13.º",items:[["Área total dos lotes","Até 50% da área total"],["Implantação por lote","60% até 2.000 m²; 50% acima"],["Impermeabilização por lote","85% até 2.000 m²; 80% acima"],["Pisos / cércea","2 / 9 m"],["Afastamento de referência","5 m"]],note:"Aplicar às operações e lotes abrangidos pelo art. 13.º, conjugado com a ficha UOPG, exceções e regras de inundação."};
     return null;
   }
+  
+  // Reviewed article references; exact zone matching only, no automatic building capacity.
+  const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","odivelas","oeiras","sesimbra","vila franca de xira"]);
+  let lpAdditionalRulesPromise=null;
+  function lpLoadAdditionalRules(){
+    if(!lpAdditionalRulesPromise)lpAdditionalRulesPromise=fetch("./data/aml-pdm-parameter-rules.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(data=>{if(!Array.isArray(data.rules)||!data.municipalities)throw Error("Catálogo inválido");return data;}).catch(e=>{lpAdditionalRulesPromise=null;throw e;});
+    return lpAdditionalRulesPromise;
+  }
+  function lpRuleAlias(v){return amlNorm(v).replace(/[\u2010-\u2015_.,:;()\/\-]+/g," ").replace(/\s+/g," ").trim();}
+  function lpAdditionalRuleMatches(data,m,labels,classe,target="zone"){
+    const keys=new Set(labels.filter(Boolean).map(lpRuleAlias).filter(Boolean));
+    const pool=data.rules.filter(r=>r.municipio===m&&(r.target||"zone")===target);
+    const matches=pool.filter(r=>r.aliases.some(a=>keys.has(lpRuleAlias(a))));
+    if(matches.length)return matches;
+    return target==="zone"?pool.filter(r=>r.matchClass&&lpRuleAlias(r.matchClass)===lpRuleAlias(classe)):[];
+  }
+  function lpRenderAdditionalRule(host,r,meta){
+    const sec=lpEl("div","lp-additional-rule");
+    sec.append(lpEl("p","lp-rule-ref",r.title+" · art. "+r.article+" · "+meta.diploma));
+    sec.append(lpEl("p","lp-note","Âmbito: "+r.scope));
+    const grid=lpEl("div","lp-metrics");
+    for(const [k,v] of r.metrics){const cell=lpEl("div","lp-metric");cell.append(lpEl("span","",k),lpEl("b","",v));grid.append(cell);}
+    sec.append(grid,lpEl("p","lp-note",r.conditions));amlLink(sec,"Diário da República — artigo "+r.article,r.source);host.append(sec);
+  }
+  function lpAdditionalRegulatoryBox(p,box){
+    const m=amlNorm(p.municipio),host=lpEl("div","lp-additional-rules"),note=lpEl("p","lp-note","A consultar referências regulamentares…");host.append(note);box.append(host);
+    lpLoadAdditionalRules().then(data=>{
+      if(!host.isConnected)return;
+      const meta=data.municipalities[m];if(!meta)return;
+      const matches=lpAdditionalRuleMatches(data,m,[p.designacao_no_plano,p.categoria_2021],p.classe_2021);
+      host.replaceChildren();
+      const v=lpLegalVersion(p);
+      if(v.date&&v.date<meta.date)host.append(lpEl("p","lp-rule-alert","Data cartográfica anterior ao diploma de referência. Confirmar a classificação na planta eficaz."));
+      if(matches.length===1){host.append(lpEl("p","lp-note","Referência documental extraída; vigência integral e aplicação ao prédio por confirmar."));lpRenderAdditionalRule(host,matches[0],meta);}
+      else if(matches.length>1){host.append(lpEl("p","lp-rule-alert","Mais de uma correspondência regulamentar. Não aplicar parâmetros automaticamente; confirmar a subcategoria."));}
+      else host.append(lpEl("p","lp-context-empty","Parâmetros ainda não extraídos para esta designação exata. Consultar o regulamento, sem presumir valores de outra categoria."));
+      const more=lpDetail("Diploma, alterações e verificações necessárias","lp-more");more.append(lpEl("p","lp-note",meta.gap));amlLink(more,meta.diploma,meta.url);for(const [title,url] of meta.later||[])amlLink(more,title,url);host.append(more);
+      if(!matches.length||matches.length>1)amlLink(host,"Consultar regulamento de referência",meta.url);
+    }).catch(()=>{if(host.isConnected)host.replaceChildren(lpEl("p","lp-rule-alert","Catálogo de parâmetros indisponível. Consultar as fontes oficiais."));});
+    return box;
+  }
+  function lpAttachInstrumentRules(parent,pr,d){
+    const m=amlNorm(d?.group||pr.municipio);
+    if(m!=="oeiras"||!/uopg|unidade operativa/i.test(d?.label||""))return;
+    const name=lpPick(pr,"nome|designacao|igt|designacaooficial|nomeplano|designacaoplano|name|titulo|descricao");
+    const host=lpEl("div","lp-additional-rules");parent.append(host);
+    lpLoadAdditionalRules().then(data=>{
+      if(!host.isConnected)return;
+      const matches=lpAdditionalRuleMatches(data,m,[name],"","instrument");
+      if(matches.length!==1){host.remove();return;}
+      lpRenderAdditionalRule(host,matches[0],data.municipalities[m]);
+    }).catch(()=>host.remove());
+  }
+
   function lpRegulatoryBox(p,area){const v=lpLegalVersion(p),rule=lpRuleMatch(p),box=lpEl("section","lp-rule-card"),fmt=n=>Number(n).toLocaleString("pt-PT",{maximumFractionDigits:2});box.append(lpEl("h3","","Regime de edificabilidade"));
+   if(lpAdditionalMunicipalities.has(v.m))return lpAdditionalRegulatoryBox(p,box);
    if(v.m==="sintra")return lpSintraBox(p,area,box);
    if(v.m==="lisboa")return lpLisboaBox(p,area,box);
    if(v.m==="cascais"){const r=lpCascaisRule(p);if(r){lpReviewedRule(box,r,"Cascais · Aviso 20120/2023","https://diariodarepublica.pt/dr/detalhe/aviso/20120-2023-223078678");amlLink(box,"Compilação municipal em vigor","https://www.cascais.pt/pdm-compilacao-dos-elementos-constituintes-em-vigor");if(v.date!=="2023-10-20")box.append(lpEl("p","lp-rule-alert","Data CRUS diferente da alteração de 2023: confirmar a planta eficaz e os instrumentos mais específicos."));return box;}}
