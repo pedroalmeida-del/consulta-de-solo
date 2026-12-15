@@ -768,7 +768,8 @@
     "PCGT: HTTP 503 durante recolha em lote; zero novos dossiers PCGT extraídos nesta execução.",
     "Lisboa e Mafra: zero páginas HTML obtidas na recolha em lote; Oeiras: uma página HTML, sem novos candidatos.",
     "Mafra: pesquisa manual recuperou dossiers de PP e UE; falta descarregar e verificar as peças individuais.",
-    "CRUS: HTTP 429 em Cascais, Loures, Mafra, Palmela e Sintra; 13 municípios com paginação integral."
+    "CRUS: HTTP 429 em Cascais, Loures, Mafra, Palmela e Sintra; 13 municípios com paginação integral.",
+    "Nova recolha CRUS sequencial (Actions 49582113371): Cascais novamente HTTP 429 após 1.000 polígonos; interrompida sem substituir o snapshot anterior."
   ],
   "candidateFiles": [
     "data/aml-bulk-document-discovery.json",
@@ -1024,12 +1025,25 @@
     ],
     "observedFeatures": 10213,
     "observedDesignationVersionCombinations": 439,
-    "note": "CRUS harmonizada não substitui planta regulamentar; cinco municípios retornaram 429 após 1000 polígonos, sem presumir exaustividade."
+    "note": "CRUS harmonizada não substitui planta regulamentar; cinco municípios retornaram 429 após 1000 polígonos, sem presumir exaustividade.",
+    "recoveryRun": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49582113371"
   },
   "snitReconciliation": {
     "path": "data/aml-snit-reconciliation.json",
     "searchCount": 183,
     "catalogCount": 183,
-    "individualReconciliationComplete": false
+    "individualReconciliationComplete": false,
+    "documentCrosswalk": {
+      "checkedAt": "2026-12-15",
+      "method": "Ligação conservadora por município e tema para PDM; por município, tipo e nome normalizado exato para PU/PP. Todos os estados legais de origem são mantidos. Ausência de ligação não prova ausência de documento. Nenhuma ligação confere vigência.",
+      "plansWithCandidates": {
+        "PDM": 18,
+        "PU": 8,
+        "PP": 41
+      },
+      "totalWithCandidates": 67,
+      "distinctMunicipalityUrlReferences": 921,
+      "remaining": 116
+    }
   }
 }
