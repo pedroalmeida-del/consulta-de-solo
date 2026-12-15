@@ -281,6 +281,7 @@ async function verifyIdentity(page, fixture) {
     assert.match(parking,/150 m² 1 1,25 1,35 1,50/);
     assert.match(parking,/0–0,10 0,25–0,40 0,40–0,60 0,40–0,60/);
     assert.equal(await report.locator('.lp-r-parking a[href*="ANEXO_X"]').count(),3);
+    assert.equal(await report.locator('.lp-r-parking a[href*="Planta_Acessibilidades_Transportes.pdf"]').count(),1);
   }else if(fixture.municipio==='palmela')assert.match(parking,/total por fogo 2 lugares.*0,5 lugares publicos por fogo/);
   else if(fixture.municipio==='barreiro')assert.match(parking,/consolidada.*reconversao.*expansao/);
   else if(fixture.municipio==='moita')assert.match(parking,/1 lugar por fogo.*nucleos antigos/);
@@ -668,9 +669,19 @@ async function verifySearch({page,state}){
   const route='https://nominatim.openstreetmap.org/**';
   await page.route(route,async request=>{
     calls++;
-    const q=new URL(request.request().url()).searchParams.get('q');
-    const match={lat,lon,display_name:'Local de ensaio, Lisboa'};
-    await request.fulfill({headers:{'access-control-allow-origin':'*'},json:q==='1000-001'?[match,{...match,lat:0}]:[]});
+    const params=new URL(request.request().url()).searchParams;
+    assert.equal(params.get('format'),'geocodejson');
+    assert.equal(params.get('addressdetails'),'1');
+    const feature=(label,level7,x,y)=>({type:'Feature',geometry:{type:'Point',coordinates:[x,y]},properties:{geocoding:{label,admin:{level7}}}});
+    const name='Praça de ensaio, Lisboa';
+    const match=feature(name,'Lisboa',lon,lat);
+    const features=params.get('q')==='1000-001'?[
+      feature('Ensaio, Torres Vedras, Lisboa','Torres Vedras',-9.26,39.09),
+      feature('Sem concelho',undefined,lon+0.002,lat),
+      feature('Ensaio, Almada','Almada',-9.156,38.678),
+      match,match,feature(name,'Lisboa',lon+0.001,lat),feature('Inválido','Lisboa',0,0)
+    ]:[];
+    await request.fulfill({headers:{'access-control-allow-origin':'*'},json:{type:'FeatureCollection',features}});
   });
   try{
     await search('ab');
@@ -687,11 +698,18 @@ async function verifySearch({page,state}){
     await page.waitForFunction(pt=>document.querySelector('#lp-pq-coords').textContent===pt,lat.toFixed(6)+', '+lon.toFixed(6));
     assert.equal(calls,1);
     await page.waitForTimeout(1250);
+    await page.locator('#aml-city').selectOption({label:'Lisboa'});
     await search('1000-001');
-    await results.getByText('Local de ensaio, Lisboa').waitFor();
-    assert.equal(await results.locator('button').count(),1);
-    await results.locator('button').click();
-    assert.equal(await field.inputValue(),'Local de ensaio, Lisboa');
+    const buttons=results.locator('button');
+    await buttons.filter({hasText:'Praça de ensaio'}).first().waitFor();
+    assert.equal(await buttons.count(),5);
+    assert.equal(await buttons.nth(0).locator('small').innerText(),lat+', '+lon);
+    assert.equal(await buttons.nth(1).locator('small').innerText(),lat+', '+(lon+0.001));
+    assert.match(await buttons.nth(2).innerText(),/Almada/);
+    assert.equal(await buttons.nth(3).innerText(),'Sem concelho');
+    assert.match(await buttons.nth(4).innerText(),/Fora da AML/);
+    await buttons.nth(0).click();
+    assert.equal(await field.inputValue(),'Praça de ensaio, Lisboa');
     assert.equal(await results.innerText(),'');
     assert.equal(calls,2);
   }finally{await page.unroute(route)}

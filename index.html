@@ -302,6 +302,7 @@
 #aml-address-results button{display:block;width:100%;text-align:left;margin:4px 0;white-space:normal;overflow-wrap:anywhere;line-height:1.45;min-height:44px}
 #aml-address-results:not(:empty){font-size:13px;line-height:1.5;margin:10px 0;color:#51453c}
 #aml-address-results button:hover{border-color:#a34f30;background:#fff8f4}
+#aml-address-results button small{display:block;color:#734331;font-size:12px;font-variant-numeric:tabular-nums}
 .aml-inline.aml-draw{flex-wrap:wrap}
 @media print{#aml-print{display:block!important;font:10pt Figtree,Arial,sans-serif;color:#222}#aml-print h1{font-size:20pt;margin:0 0 8px}#aml-print h2{font-size:14pt;margin:14px 0 6px}#aml-print .aml-hit{break-inside:avoid}#aml-print .pad{padding:0}#aml-print a{color:#444;text-decoration:underline}#aml-print .aml-docs{break-inside:avoid}#aml-print .row{padding:4px 0}#aml-print details{display:block}#aml-print .aml-note{font-size:9pt}#aml-print .src{display:block!important;padding:8px 0}#aml-print .aml-docs a{font-size:9pt}}
 #aml-plan-results .aml-hit button{margin:5px 5px 0 0}.aml-tools input[type=number]{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px}#aml-v-result{font-size:12px}#aml-v-result .aml-note{color:#555}
@@ -2672,17 +2673,33 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const request=new AbortController();addressRequest=request;lastAddressSearch=Date.now();
    addressResults.textContent="A procurar no OpenStreetMap…";
    try{
-    const j=await json("https://nominatim.openstreetmap.org/search?"+params({q,format:"jsonv2",countrycodes:"pt",limit:5,viewbox:"-9.60,39.10,-8.40,38.35",bounded:1,"accept-language":"pt"}),request.signal);
+    const j=await json("https://nominatim.openstreetmap.org/search?"+params({q,format:"geocodejson",addressdetails:1,countrycodes:"pt",limit:8,viewbox:"-9.60,39.10,-8.40,38.35",bounded:1,"accept-language":"pt"}),request.signal);
     if(request!==addressRequest)return;
-    if(!Array.isArray(j))throw Error("Resposta inesperada");
-    const matches=j.filter(p=>typeof p?.display_name==="string"&&p.display_name.trim()&&/^\d+(?:\.\d+)?$/.test(String(p.lat))&&/^-\d+(?:\.\d+)?$/.test(String(p.lon))&&p.lat>=38.35&&p.lat<=39.10&&p.lon>=-9.6&&p.lon<=-8.4);
+    if(!Array.isArray(j?.features))throw Error("Resposta inesperada");
+    // O nível 7 do OSM serve apenas para ordenar sugestões. A consulta do solo usa o ponto escolhido.
+    const municipalities=new Set(Object.keys(cities).map(amlNorm)),seen=new Set(),matches=[];
+    for(const f of j.features){
+      const g=f?.properties?.geocoding;
+      if(f?.geometry?.type!=="Point"||!Array.isArray(f.geometry.coordinates)||typeof g?.label!=="string"||!g.label.trim())continue;
+      const [lng,lat]=f.geometry.coordinates;
+      if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat<38.35||lat>39.10||lng< -9.60||lng> -8.40)continue;
+      const key=lat+","+lng;
+      if(seen.has(key))continue;
+      seen.add(key);
+      const municipality=amlNorm(g.admin?.level7);
+      const priority=!municipality?2:!municipalities.has(municipality)?3:municipality===amlNorm(city.value)?0:1;
+      matches.push({lat,lng,name:g.label.trim(),priority});
+    }
     if(!matches.length){addressFallback("Sem resultados. Acrescente a localidade ou escolha um ponto no mapa.");return;}
     addressResults.textContent="Escolha uma localização do OpenStreetMap";
-    for(const p of matches){
-      const b=lpEl("button","",p.display_name);b.type="button";
+    for(const {lat,lng,name,priority} of matches.sort((a,b)=>a.priority-b.priority)){
+      const b=lpEl("button","",name);b.type="button";
+      const hints=[];
+      if(priority===3)hints.push("Fora da AML segundo o OpenStreetMap");
+      if(matches.filter(m=>amlNorm(m.name)===amlNorm(name)).length>1)hints.push(lat+", "+lng);
+      if(hints.length)b.append(lpEl("small","",hints.join(" · ")));
       b.onclick=()=>{
-        const lat=Number(p.lat),lng=Number(p.lon);
-        addressInput.value=p.display_name;resetAddress();clear();
+        addressInput.value=name;resetAddress();clear();
         map.setView([lat,lng],17);query(lat,lng);inspect(L.latLng(lat,lng),"");
       };
       addressResults.append(b);
@@ -3211,6 +3228,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        note("A dispensa do art. 75.º, n.º 4, exige decisão municipal. Confirmar planos específicos, défices, estudos e mobilidade condicionada.");
      }else note("Verifique o uso específico, o regime dos pesados e os estudos de impacte de tráfego e transportes. "+general);
      cite("Lisboa · PDM, arts. 74.º a 79.º",url,"74");
+     cite("Planta de Acessibilidades e Transportes · zonas A a D","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Planta_Acessibilidades_Transportes.pdf");
      cite("Exceção · PU do Vale de Santo António, art. 48.º",pu);
      cite("Anexo X · privativo","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_X_Regulamento_PDM.pdf#page=2");
      cite("Anexo XI · público","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XI_Regulamento_PDM.pdf#page=2");
