@@ -1,0 +1,25 @@
+name: AML document collection (one-off)
+on:
+  push:
+    branches:
+      - aml-document-collection-20261215
+    paths:
+      - .github/workflows/aml-document-collection.yml
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect public official document references
+        run: python3 scripts/collect_aml_documents.py
+      - name: Save candidates in isolated collection branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/aml-bulk-document-discovery.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Recolha AML em lote: candidatos e auditoria de acessos"
+          git push origin HEAD:aml-document-collection-20261215
