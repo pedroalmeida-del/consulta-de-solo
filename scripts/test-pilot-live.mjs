@@ -10,11 +10,15 @@ const cases=[
   {id:'reservas',city:'seixal',pt:[-9.136,38.583],layers:[641,643,845],expect:/REN — delimitação municipal/},
   {id:'seixal-4233',city:'seixal',pt:[-9.10121502073485,38.6154643370931],layers:[957],expect:/2.º aditamento ao alvará 4\/1981/},
   {id:'seixal-4228',city:'seixal',pt:[-9.101771957077855,38.6209903061489],layers:[957],expect:/8\/88/},
-  {id:'palmela-247',city:'palmela',pt:[-8.91170768327842,38.64080921203],layers:[0],expect:/Plantas com aditamentos distintos \(3, 4\)/},
+  {id:'palmela-247',city:'palmela',pt:[-8.91170768327842,38.64080921203],layers:[0,3],lot:69,oid:2986,amendments:[],expect:/Plantas com aditamentos distintos \(3, 4\)/},
+  {id:'palmela-58',city:'palmela',pt:[-8.91232068674789,38.63988629469855],layers:[0,3],lot:58,oid:2954,amendments:[3],expect:/27,45 m² de construção em cave/},
+  {id:'palmela-198',city:'palmela',pt:[-8.910280272260923,38.63886318811724],layers:[0,3],lot:198,oid:7226,amendments:[2,4],expect:/fração O, loja 14/},
+  {id:'limite-lote',city:'palmela',pt:[-8.911575505771543,38.638908850204125],layers:[0,3],expect:/Plantas com aditamentos distintos \(3, 4\)/},
 ];
 const remote=new Map([
   ['https://ogcapi.dgterritorio.gov.pt/collections/crus/items','crus'],
   ['https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/0/query',0],
+  ['https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/3/query',3],
   ['https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer/957/query',957],
   ...[641,643,845].map(n=>['https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/'+n+'/query',n]),
 ]);
@@ -59,6 +63,17 @@ try{
       if(c.id==='reservas')for(const s of ['REN —','RAN —','Risco de incêndio'])assert(quick.includes(s),s);
       if(c.id==='seixal-4233')await page.waitForSelector('#lp-planning .lp-zone-docs p',{state:'attached',timeout:3500});
       const screen=quick+' '+await page.locator('#lp-planning').textContent();
+      if(c.id==='limite-lote'){
+        assert.deepEqual(c.observed[3],[7226]);
+        assert.match(quick,/Lote por confirmar/);
+        assert.doesNotMatch(quick,/Lote cartográfico 198|fração O, loja 14/);
+      }
+      if(c.lot){
+        assert.deepEqual(c.observed[0],[1214]);
+        assert.deepEqual(c.observed[3],[c.oid]);
+        assert(quick.includes('Lote cartográfico '+c.lot+' · alvará 247'),quick.slice(-800));
+        assert(!quick.includes('Usar área do lote indicada: 0'));
+      }
       assert.match(screen,c.expect);
       await page.evaluate(async()=>{
         Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async url=>{window.copiedPoint=url;}}});
@@ -72,6 +87,23 @@ try{
       const reopened=await report.getByRole('link',{name:/Reabrir ponto/}).getAttribute('href');
       assert.equal(reopened,shared.href);
       assert.match(text,c.expect);
+      if(c.id==='limite-lote'){
+        assert.match(text,/não foi identificado um lote individual/);
+        assert.doesNotMatch(text,/Lote cartográfico 198|fração O, loja 14/);
+        assert.equal(await report.locator('a[href*="alvara_247_alt4.pdf"]').count(),0);
+      }
+      if(c.lot){
+        assert(text.includes('Lote cartográfico '+c.lot+' · alvará 247'));
+        assert.match(text,/Áreas e parâmetros a zero no SIG/);
+        assert.doesNotMatch(text,/Área (?:do lote|de construção)\s+0 m²/);
+        for(const n of [2,3,4]){
+          const selector='a[href*="alvara_247_alt'+n+'.pdf"]';
+          for(const node of [page.locator('#lp-point-quick'),report])
+            assert.equal(await node.locator(selector).count(),Number(c.amendments.includes(n)),c.id+' alteração '+n);
+        }
+        if(c.lot===198)assert.match(text,/distribuição de usos nas duas plantas diverge/);
+        if(c.lot===69)assert.doesNotMatch(text,/27,45 m²|fração O, loja 14/);
+      }
       if(c.id==='reservas')for(const s of ['RAN —','Risco de incêndio'])assert(text.includes(s),s);
       if(c.id==='seixal-4233'){
         assert.equal(await report.locator('a[href*="aviso_aditamento_10_2024.pdf"]').count(),1);

@@ -92,6 +92,38 @@ try{
   });
   const pdf=await page.pdf({path:'test-output/palmela-perimetro.pdf',preferCSSPageSize:true,printBackground:true});
   assert(pdf.toString('latin1',0,5)==='%PDF-');
+  await page.emulateMedia({media:'screen'});
+  const lots=await get('https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/3/query?objectIds=2954,7226,2986&outFields=objectid,n_processo,id_lote,n_lote,area_lote,a_brt_cons&returnGeometry=true&outSR=4326&f=geojson');
+  assert.equal(lots.features.length,3);
+  await page.route('https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/3/query?**',
+    r=>r.fulfill({json:lots,headers:hdr}));
+  for(const selection of [parcel,...lots.features]){
+    const n=selection.properties.n_lote?.trim();
+    if(n){
+      assert.equal(selection.properties.n_processo,'L-030/01');
+      assert(turf.booleanValid(selection)&&!turf.kinks(selection).features.length);
+      const outside=turf.difference(turf.featureCollection([selection,parcel]));
+      assert(!outside||turf.area(outside)<.01,'Lote fora da operação');
+    }
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'seleção.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(selection)),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const card=await page.locator('#aml-area-results .lp-decision').innerText();
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    const note=await page.locator('#lp-preview-content .lp-r-capacity').innerText();
+    for (const view of [card,note]){
+      if(n)assert(view.includes('Lote cartográfico '+n+' · alvará 247'),view.slice(0,400));
+      else assert.doesNotMatch(view,/Lote cartográfico/);
+      assert.equal(view.includes('27,45 m² de construção em cave'),n==='58');
+      assert.equal(view.includes('fração O, loja 14'),n==='198');
+      assert.doesNotMatch(view,/Cenário base pelo índice global|Simular parâmetros/);
+    }
+    console.log('Perímetro importado com três lotes de controlo. Seleção validada',n||'operação completa');
+  }
   assert.deepEqual(problems,[]);
   console.log('Importação do perímetro, relatório e suspensão conferidos. A camada de loteamento usa a cópia da camada municipal 4. Restantes serviços simulados.');
 } catch(e){

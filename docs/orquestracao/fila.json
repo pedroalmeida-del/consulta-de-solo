@@ -139,7 +139,7 @@
       "id": "PDM-007",
       "titulo": "Identificar um lote individual e a planta aprovada do alvará 247 de Palmela",
       "prioridade": "P1",
-      "estado": "em_curso",
+      "estado": "bloqueada",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-005"],
@@ -147,9 +147,28 @@
         { "id": "titulo", "descricao": "Confrontar planta, aditamentos e lote com identificadores do processo L-30/01." },
         { "id": "geometria", "descricao": "Confirmar os limites do lote independentemente do perímetro de 198 lotes e rever o resultado em auditoria." }
       ],
+      "evidencias": [
+        { "criterio": "titulo", "referencia": "docs/piloto-aml.md#lotes-do-alvará-247", "resultado": "Os atos e plantas divergem nos usos do lote 198. Os avisos dos lotes 58 e 198 estão verificados. Falta a versão consolidada aprovada.", "verificado": false },
+        { "criterio": "geometria", "referencia": "scripts/test-palmela-area.mjs", "resultado": "Auditoria independente dos polígonos e ensaios em Chrome sobre os lotes 58, 69, 198, o limite exterior e o perímetro integral.", "verificado": true }
+      ],
+      "bloqueio": "As plantas municipais disponíveis não refletem a última distribuição documental de usos do lote 198. Os metadados não certificam a versão por geometria.",
+      "proximo_passo": "Confrontar a planta aprovada e o quadro sinóptico consolidado quando disponíveis. Um pedido externo à Câmara carece de autorização."
+    },
+    {
+      "id": "PDM-008",
+      "titulo": "Cruzar fontes municipais e cartas da REN nos seis casos de cobertura pendente",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-006"],
+      "criterios": [
+        { "id": "versao", "descricao": "Identificar carta, versão e referência oficial por município, distinguindo delimitação e alterações parciais." },
+        { "id": "incidencia", "descricao": "Testar casos de interior, exterior e limite por fonte utilizável e verificar as conclusões com auditoria independente." }
+      ],
       "evidencias": [],
       "bloqueio": null,
-      "proximo_passo": "Confrontar os documentos oficiais das alterações 3 e 4 e procurar a delimitação de um lote individual."
+      "proximo_passo": "Começar pela carta publicada do Barreiro e pelas fontes municipais complementares identificadas em Loures e no Montijo."
     }
   ]
 }

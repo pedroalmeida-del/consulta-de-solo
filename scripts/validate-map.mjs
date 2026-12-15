@@ -236,6 +236,37 @@ assert(realSeixalRow.links.some(x=>x.url==='https://www.cm-seixal.pt/sites/defau
 assert.match(realSeixalRow.note,/2.º aditamento ao alvará 4\/1981/);
 const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
 vm.runInContext(fields,env);
+const joinStart=html.indexOf('function lpJoinPalmelaLots(');
+const joinEnd=html.indexOf('function hitRow(',joinStart);
+assert(joinStart>0&&joinEnd>joinStart);
+vm.runInContext(html.slice(joinStart,joinEnd),env);
+vm.runInContext(html.slice(html.indexOf('function lpRingPosition('),html.indexOf('function lpOgcMatchedCount(')),env);
+const palmelaLot={objectid:2954,n_processo:'L-030/01',n_lote:'58',id_lote:'L-030/01_58',area_lote:0,a_brt_cons:0,n_pisos_ac:0};
+const palmelaPermit={objectid:1214,nprocesso:'L-30/01',numalvara:'247',alteracoes:'4'};
+const lotNote=(diff={},parent={},duplicate=false)=>{
+ const first={properties:{...palmelaPermit,...parent}};
+ const [lot]=env.lpJoinPalmelaLots([{properties:{...palmelaLot,...diff}}],duplicate?[first,first]:[first]);
+ return env.lp247Evidence({...lot,d:{id:'plotes'}});
+};
+assert.match(lotNote().text,/27,45 m²/);
+for(const change of [{objectid:7226},{n_processo:'L-0030/01'},{n_lote:'69'},{id_lote:'L-030/01_69'},{numalvara:'248'},{lpPermitConflict:true}]){
+ assert.equal(lotNote(change),null);
+}
+for(const change of [{objectid:1213},{nprocesso:'L-31/01'},{numalvara:'248'},{alteracoes:'5'}]){
+ assert.equal(lotNote({},change),null);
+}
+assert.equal(lotNote({},{},true),null);
+const outline={type:'Polygon',coordinates:[[[0,0],[4,0],[4,4],[0,4],[0,0]],[[1,1],[1,2],[2,2],[2,1],[1,1]]]};
+function verifyPoint(lng,lat){
+ const [joined]=env.lpJoinPalmelaLots([{properties:palmelaLot,geometry:outline}],[{properties:palmelaPermit,geometry:outline}],{lng,lat});
+ return env.lp247Evidence({...joined,d:{id:'plotes'}});
+}
+assert(verifyPoint(3,3));
+for(const [x,y] of [[0,0],[4,1],[1,1.5],[1.5,1.5],[5,4]])assert.equal(verifyPoint(x,y),null);
+assert(env.lpGeometryCovers(outline,4,1),'Boundary must remain visible as a candidate');
+assert(!env.lpFields(palmelaLot).some(([k])=>/Área do lote|Área de construção|pisos/.test(k)));
+assert(env.lpFields({...palmelaLot,area_lote:712}).some(([k])=>k==='Área do lote'));
+assert(env.lpFields({area_lote:741,n_pisos_ab:0}).some(([k])=>k==='N.º de pisos abaixo da cota'));
 const current={OBJECTID:4233,id_lot:'95A73',alvara:'4/81;10/24'};
 const attachments=(changes={},id='slot')=>{
  const pr={...current,...changes};
