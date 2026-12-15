@@ -2144,6 +2144,46 @@ function lpRegulatoryBox(p,area){const v=lpLegalVersion(p),rule=lpRuleMatch(p),b
  function lpReportMetricRank(label){const k=amlNorm(label);if(/uso|construcao nova|edificacao interdita|admissibilidade|regime/.test(k))return 0;if(/construcao|edificabilidade|superficie de pavimento|\bius\b|\bie\b|indice global|indice de utilizacao/.test(k))return 1;if(/implantacao|ocupacao/.test(k))return 2;if(/pisos|cercea|altura|fachada/.test(k))return 3;if(/afastamento|recuo|profundidade|frente/.test(k))return 4;if(/impermeabil|permeabil|estacionamento|fogos|densidade|cedencia|area minima/.test(k))return 5;return 6;}
  function lpReportIsPermit(d){return d.scope!=="proposedLot"&&!/propost|em elaboracao|revogad/i.test(amlNorm(d.label))&&(d.scope==="lot"||/loteament|alvara/.test(amlNorm(d.label)));}
  function lpReportSetubalContext(p,area){const m=amlNorm(p?.municipio),d=amlNorm(p?.designacao_no_plano).replace(/[–—-]/g," ").replace(/\s+/g," ").trim();if(m!=="setubal"||!/espacos habitacionais consolidados tipo i{1,2}$/.test(d)||!Number.isFinite(area)||area<=0)return null;const type=/tipo ii$/.test(d)?2:1;return {type,index:type===1?.5:1.5,construction:area*(type===1?.5:1.5),impermeable:area*.7,height:type===1?12.5:28};}
+
+ // LP_INTERPRET_START
+ function lpInterpretRule({rows=[],notes=[],scope="",area=null,use="",operation="",blocked=false,complete=true,source="",existing=null,dwellings=null}={}){
+   const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(),A=Number(area),hasArea=area!==null&&Number.isFinite(A)&&A>0,op=norm(operation),u=norm(use),text=norm([scope,...notes,...rows.map(r=>r.join(" "))].join(" · ")),isLot=op==="loteamento",isNew=op==="construcao nova",isExisting=/ampliacao|reabilitacao/.test(op),out={modes:[],needs:[],scenarios:[],source};
+   const add=(arr,x)=>{if(!arr.includes(x))arr.push(x);},mode=x=>add(out.modes,x),need=x=>add(out.needs,x),scenario=(label,value,unit,condition)=>{if(Number.isFinite(value)&&value>=0&&!out.scenarios.some(x=>x.label===label&&x.value===value&&x.condition===condition))out.scenarios.push({label,value,unit,condition});};
+   const number=v=>{const s=String(v).trim();return /^\d+(?:[.,]\d+)?$/.test(s)?Number(s.replace(",",".")):null;},ratio=v=>{const s=String(v).trim();if(/^\d+(?:[.,]\d+)?\s*%$/.test(s)){const p=number(s.replace("%","").trim())/100;return p<=1?p:null;}const n=number(s);return n!==null&&n<=1?n:null;};
+   if(!rows.length){mode("Regra específica não extraída");need("Obter artigo e quadro aplicáveis à designação exata.");return out;}
+   const categories=[
+     [/envolvente|morfotip|morfolog|valor modal|moda da frente|frente edificada|edificios confinantes|empenas confinantes|edificio demolido/,"Dependente da envolvente","Levantar alturas, pisos, alinhamentos e tipologia da frente edificada de referência."],
+     [/faixa marginal|faixa (ate|≤)|faixa junto/,"Dependente da faixa marginal","Medir a área elegível junto da via e confirmar os requisitos de infraestrutura."],
+     [/nucleo (i|urbano)|perimetros i|\buth\b|\bunop\b|por densidade|polaridade|marcacao a/,"Dependente da subzona","Confirmar núcleo, subzona ou perímetro e escolher exclusivamente o regime correspondente."],
+     [/saldo uopg|titulo eficaz|titulos validos|titulo valid|alvara eficaz|licenca individual|operacao aprovada/,"Dependente de título","Obter título eficaz, alterações, saldo e parâmetros específicos."],
+     [/plano de pormenor|estudo urbanistico|preferindo ue|instrumento integrado|ate ue|pp em vigor|uopg especifica|quadro por uop/,"Instrumento ou estudo","Confirmar se o plano, unidade de execução ou estudo é exigido ou alternativo."],
+     [/afastamento|recuo|profundidade|poligono|alinhamento/,"Geometria condicionante","Medir frente, profundidade, afastamentos e polígono disponível."],
+     [/cedencia|compensac/,"Cedências / compensações","Confirmar a operação, a base de cálculo e a localização das cedências ou compensações."],
+     [/area minima|parcela minima|fracionamento|minimo de lote|area dos lotes/,"Dimensão mínima","Confirmar a área de referência e exceções para parcelas existentes ou resultantes."]
+   ];for(const [re,label,q] of categories)if(re.test(text)){mode(label);need(q);}
+   if(/estacionamento|lugares\/fogo/.test(text)){mode("Estacionamento");if(dwellings===null)need("Indicar número e tipologias dos fogos para determinar estacionamento.");}
+   if(/majoracao|acrescimo|excecao|alternativ|salvo/.test(text))mode("Alternativas e exceções");
+   if(isExisting&&existing===null)need("Indicar construção existente legal para calcular uma eventual ampliação.");
+   let incompatible=false;
+   for(const [key,value] of rows){const k=norm(key),v=norm(value);if((u==="habitacao"&&/^habitacao(?:\s*[:—-]|$)/.test(k)&&/^(interdita|nao admitida)(?:[.; ]|$)/.test(v))||isNew&&/^(construcao nova|novas obras e legalizacao)$/.test(k)&&/^(interdit|nao admit)/.test(v)){incompatible=true;mode("Interdição expressa na referência");need("Verificar exceções, âmbito e vigência da interdição para a operação concreta.");}}
+   if(!complete||blocked){mode("Cálculo suspenso");need("Confirmar classificação, instrumentos específicos e condicionantes antes de estimar capacidade.");return out;}
+   if(incompatible)return out;
+   if(!source){need("Identificar a fonte regulamentar antes de calcular.");return out;}
+   const lotOnly=/loteamento/.test(norm(scope))||/obras avulsas seguem|edificacao avulsa segue/.test(text),hab=u==="habitacao"&&/habitacion|residencia|moradia/.test(text),lotScope=/loteamento/.test(norm(scope)),conditional="Cenário de loteamento habitacional: área integral elegível, índice e base aplicáveis; confirmar cedências e exceções.";
+   for(const [key,value] of rows){const k=norm(key),v=String(value).trim(),num=number(v),pct=ratio(v);
+     if(/^(iu|ius|iusl|ibu|iub|ie|ic bruto|indice (maximo )?de (construcao|utilizacao|edificabilidade)|loteamento: indice de edificabilidade|loteamento: edificabilidade|edificabilidade maxima)(?:\s+maximo)?(?:\s*\(loteamento\)|\s+loteamento sem plano)?$/.test(k)&&num!==null){
+       mode("Índice numérico com âmbito próprio");if((lotOnly||/loteamento|iub|ibu|bruto/.test(k))&&!isLot){need("Índice de loteamento/bruto: não aplicar automaticamente à construção avulsa.");continue;}
+       if(!hasArea){need("Indicar a área elegível para calcular pelo índice.");continue;}
+       if(hab&&isLot&&(lotScope||/loteamento/.test(k))&&!/regimes alternativos|por utilizacao/.test(norm(scope)))scenario("Construção por "+key,A*num,"m²",conditional);else need("Confirmar que o índice se aplica ao uso, operação e base de área; não multiplicar automaticamente pelo prédio.");
+     }
+     if(hasArea&&isLot&&lotScope&&hab&&/^densidade maxima$/.test(k)){const m=v.match(/^(\d+(?:[.,]\d+)?)\s*fogos\/ha$/i);if(m)scenario("Densidade — limite aritmético",Math.floor(A/10000*Number(m[1].replace(",","."))),"fogos",conditional);}
+     if(/^(impermeabilizacao maxima|permeabilidade minima)$/.test(k)&&pct!==null){mode("Limite de superfície");if(hasArea&&isLot&&lotScope&&hab)scenario(key,A*pct,"m²","Referência aritmética de loteamento; confirmar o limite e a base de área.");}
+     if(u==="habitacao"&&dwellings!==null&&Number.isFinite(dwellings)&&/^estacionamento (total|publico) habitacional$/.test(k)){const m=v.match(/^(\d+(?:[.,]\d+)?)\s*lugares\/fogo$/i);if(m)scenario(key,dwellings*Number(m[1].replace(",",".")),"lugares","Dotação aritmética; confirmar arredondamento, tipologias, âmbito e exceções.");}
+   }
+   if(!out.modes.length)mode("Parâmetros de referência");
+   return out;
+ }
+ // LP_INTERPRET_END
  // LP_REPORT_PURE_END
  const reportDialog=document.getElementById("lp-report-dialog"),reportForm=document.getElementById("lp-report-form"),reportArea=document.getElementById("lp-report-area"),reportError=document.getElementById("lp-report-error");
  let reportContext=null;
