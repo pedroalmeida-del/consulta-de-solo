@@ -170,7 +170,7 @@
         { "criterio": "versao", "referencia": "docs/piloto-aml.md#fontes-complementares-a-verificar", "resultado": "A planta II disponível do Barreiro é de 1993. Metadados de Loures e Montijo verificados, sem confirmação de cobertura integral ou de versão consolidada.", "verificado": false }
       ],
       "bloqueio": null,
-      "proximo_passo": "Confrontar a delimitação publicada do Barreiro com a folha de 1993. Verificar os serviços atuais no SNIG e na CCDR LVT e confirmar a versão das fontes municipais de Loures e Montijo."
+      "proximo_passo": "Confirmar cartas consolidadas e respetivos atos no SNIT e na CCDR. Para o Barreiro cotejar a planta anexa à RCM 116/97 com as alterações posteriores antes de testar incidência."
     },
     {
       "id": "PDM-009",
@@ -236,7 +236,7 @@
       "id": "PDM-012",
       "titulo": "Verificar o contacto com elementos lineares da REN da DGT",
       "prioridade": "P1",
-      "estado": "em_curso",
+      "estado": "concluida",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-006"],
@@ -245,9 +245,31 @@
         { "id": "incidencia", "descricao": "Testar pontos, atravessamentos, limites, buracos, falsa interseção por caixa envolvente e falhas no mapa e no relatório sem criar áreas de proteção presumidas." },
         { "id": "revisao", "descricao": "Obter verificação cartográfica independente dos casos críticos." }
       ],
+      "evidencias": [
+        {"criterio":"fonte","referencia":"scripts/audit-ren-aml.mjs","resultado":"Inventário nacional de 416 objetos areais e 147 lineares. Registos para 12 e 7 municípios da AML respetivamente. Elemento 93 do Seixal verificado em seis controlos reais.","verificado":true},
+        {"criterio":"incidencia","referencia":"scripts/test-aml-browser.mjs","resultado":"Ponto e perímetro com contacto ou resposta inválida suspenderam a estimativa. Limites e buracos validados por scripts/validate-map.mjs.","verificado":true},
+        {"criterio":"revisao","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"O revisor confirmou o contacto, o controlo exterior e 14 520 segmentos sintéticos por recorte independente.","verificado":true}
+      ],
+      "auditoria": {"agente":"auditoria","revisor":"auditoria_linear","referencia":"docs/orquestracao/aplicacao.jsonl","resultado":"aprovado"},
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-013",
+      "titulo": "Mostrar estacionamento por uso no PDF e testar a limitação de fogos em Setúbal",
+      "prioridade": "P1",
+      "estado": "em_curso",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-006"],
+      "criterios": [
+        {"id":"fonte","descricao":"Ligar dotações por uso e tipologia à redação oficial e delimitar o âmbito do cenário."},
+        {"id":"cenarios","descricao":"Comparar uma e duas caves, lugares públicos e misturas de fogos com limites de aplicação explícitos."},
+        {"id":"revisao","descricao":"Auditar as regras e confirmar a apresentação no PDF sem extrapolar a outros municípios."}
+      ],
       "evidencias": [],
       "bloqueio": null,
-      "proximo_passo": "Conferir a coleção linear da DGT e a precisão disponível antes de definir os testes de contacto."
+      "proximo_passo": "Cruzar os artigos 143.º e 143.º-A com os restantes requisitos municipais e testar o cenário na impressão."
     }
   ]
 }

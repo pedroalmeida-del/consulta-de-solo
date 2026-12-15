@@ -50,7 +50,8 @@ assert.match(env.reportDecision({...base,zones:[],complete:false}).status,/não 
 assert.match(env.reportDecision({...base,zones:[...base.zones,...base.zones]}).status,/não determinada/);
 assert.match(env.reportDecision({...base,zones:[{p:{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'}}]}).status,/restritivo/);
 assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'Unidade de execução'}}]}).status,/condicionado/);
-assert.match(env.reportDecision({...base,missing:['REN']}).status,/condicionado/);
+assert.match(env.reportDecision({...base,missing:['REN']}).status,/Viabilidade não determinada/);
+assert.match(env.reportDecision({...base,hits:[{d:{linear:true,label:'REN — elementos lineares'}}]}).status,/Viabilidade não determinada/);
 assert(env.reportDecision({...base,point:true}).reasons.some(x=>x.includes('Consulta pontual')));
 assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).construction,600);
 assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).footprint,400);
@@ -136,7 +137,7 @@ assert(!env.interpretGate({...gateBase,point:true},{area:null}).ok);
 assert(env.interpretGate({...gateBase,point:true},{area:null},false).ok);
 assert(env.interpretGate({...gateBase,missing:["Ortofotografia"]},{area:1000}).ok);
 assert.equal(env.reportZoneLabel({classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"}),"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I");
-assert.match(env.reportDecision({...base,pending:1}).status,/condicionado/);
+assert.match(env.reportDecision({...base,pending:1}).status,/Viabilidade não determinada/);
 assert.match(env.reportDecision({...base,zones:[{...base.zones[0],versionUnique:false}]}).status,/não determinada/);
 assert.match(env.reportNextAction({...base,zones:[{...base.zones[0],versionUnique:false}]}),/classificação/);
 assert(!env.interpretGate({...gateBase,totalSources:0},{area:1000}).ok);
@@ -241,6 +242,31 @@ const joinEnd=html.indexOf('function hitRow(',joinStart);
 assert(joinStart>0&&joinEnd>joinStart);
 vm.runInContext(html.slice(joinStart,joinEnd),env);
 vm.runInContext(html.slice(html.indexOf('function lpRingPosition('),html.indexOf('function lpOgcMatchedCount(')),env);
+{
+ const shell=[[0,0],[6,0],[6,6],[0,6],[0,0]],hole=[[2,2],[4,2],[4,4],[2,4],[2,2]];
+ const parcel={type:'Polygon',coordinates:[shell,hole]};
+ const test=(coordinates,hit,limited=false,geometry=parcel,type='LineString')=>{
+   const res=env.lpLineContacts({features:[{geometry:{type,coordinates}}]},geometry,[0,0,6,6]);
+   assert.equal(res.features.length,hit?1:0,JSON.stringify(coordinates));
+   assert.equal(res.limited,limited);
+ };
+ test([[-1,3],[7,3]],true);
+ test([[-1,1],[1,-1]],true);
+ test([[-1,0],[7,0]],true);
+ test([[-1,1,2],[0,1,2]],true);
+ test([[1,1],[1,5]],true);
+ test([[2.5,3],[3.5,3]],false);
+ test([[2.5,3],[4,3]],true);
+ test([[-1,0.5],[0.5,-1]],false);
+ test([[[7,7],[8,8]],[[1,1],[3,1]]],true,false,{type:'MultiPolygon',coordinates:[parcel.coordinates]},'MultiLineString');
+ test([[1,1],[1,1]],false,true);
+ test([[[1,1],[3,1]],[]],true,true,parcel,'MultiLineString');
+ test([[1,1],[null,1]],false,true);
+ test(shell,false,true,parcel,'Polygon');
+ const point={type:'Point',coordinates:[3,3]};
+ test([[2,2],[4,4]],true,false,point);
+ test([[2,2.000001],[4,4.000001]],false,false,point);
+}
 const palmelaLot={objectid:2954,n_processo:'L-030/01',n_lote:'58',id_lote:'L-030/01_58',area_lote:0,a_brt_cons:0,n_pisos_ac:0};
 const palmelaPermit={objectid:1214,nprocesso:'L-30/01',numalvara:'247',alteracoes:'4'};
 const lotNote=(diff={},parent={},duplicate=false)=>{

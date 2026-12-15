@@ -144,6 +144,9 @@ async function installRoutes(context, state, vendor) {
         return payload({title: 'REN temporariamente indisponível (simulado)'}, 503);
       }
       if (url.pathname === unavailablePath && state.renFeature) return payload(collection([state.renFeature]));
+      if (url.pathname === '/collections/srup_ren_linear/items' && state.renLine) {
+        return payload(collection([state.renLine]));
+      }
       return payload(collection());
     }
     if (url.searchParams.get('f') === 'pjson' && /\/MapServer$/i.test(url.pathname)) {
@@ -274,7 +277,15 @@ async function verifyIdentity(page, fixture) {
   const details = await report.innerText();
   assert.equal(findings.includes(warning),gap);
   assert.equal(details.includes(warning),gap);
+  const areasOnly=['lisboa','palmela','setubal','sintra','vila franca de xira'].includes(fixture.municipio);
+  assert.equal(findings.includes('não contém registos lineares'),areasOnly);
+  assert.equal(details.includes('não contém registos lineares'),areasOnly);
+  assert.equal(await report.locator('a[href*="pedido-extrato-carta-ren-2"]').count(),gap||areasOnly?1:0);
   if (gap) {
+    const ref={alcochete:'26638-2026',amadora:'0033200334.pdf',barreiro:'33903391.pdf',loures:'DisplayId=1939',montijo:'1091-2026',sesimbra:'8200-2020'};
+    for (const host of [page.locator('#lp-pq-findings'),report]){
+      assert.equal(await host.locator('a[href*="'+ref[fixture.municipio]+'"]').count(),1);
+    }
     assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
     assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
     assert.match(details,/Viabilidade não determinada/);
@@ -451,7 +462,17 @@ async function verifyResidual({page, state}) {
   await page.emulateMedia({media:'screen'});
   state.fixture=palmela;
   state.failRen=false;
-  for (const residual of [false,true]) {
+  const line={type:'Feature',id:93,properties:{tipologia:'Linhas de Água',serv_lei:'DIPLOMA DE TESTE'},
+    geometry:{type:'MultiLineString',coordinates:[[[x-.0001,y],[x+.0001,y]]]}};
+  state.renLine=line;
+  await selectPoint(page,state,palmela);
+  assert.match(await page.locator('#lp-point-quick').innerText(),/Contacto cartográfico com um elemento linear da REN/);
+  await preview(page);
+  assert.match(await page.locator('#lp-preview-content').innerText(),/Contacto cartográfico com um elemento linear da REN/);
+  await closeDialogs(page);
+  for (const mode of ['control','residual','linear','invalid']) {
+    const residual=mode==='residual';
+    state.renLine=mode==='linear'?line:mode==='invalid'?{...line,geometry:null}:null;
     state.renFeature=residual ? small : null;
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#lp-import-file').setInputFiles({
@@ -461,8 +482,11 @@ async function verifyResidual({page, state}) {
     const results=page.locator('#aml-area-results');
     assert.equal(await results.locator('.lp-area-class').count(),1);
     const decision=await results.locator('.lp-decision').innerText();
-    assert.match(decision,/Fontes incompletas\s*0/i);
-    if (residual) {
+    assert.match(decision,mode==='invalid'?/Fontes incompletas\s*1/i:/Fontes incompletas\s*0/i);
+    if(mode==='linear'||mode==='invalid'){
+      assert.doesNotMatch(decision,/Simular parâmetros/);
+      if(mode==='linear')assert.match(decision,/Contacto cartográfico com um elemento linear da REN/);
+    }else if (residual) {
       assert.match(decision,/Interseção residual.*REN — área vetorial/);
       assert.doesNotMatch(decision,/Simular parâmetros/);
       assert.doesNotMatch(await results.locator('.lp-area-audit').textContent(),/REN — área vetorial/);
@@ -471,14 +495,21 @@ async function verifyResidual({page, state}) {
     await page.locator('#lp-report-generate').click();
     await page.locator('#lp-report-preview').waitFor();
     const text=await page.locator('#lp-preview-content').innerText();
-    if (residual) {
+    if(mode==='linear'||mode==='invalid'){
+      assert.match(text,/Viabilidade não determinada/);
+      assert.doesNotMatch(text,/Cenário base pelo índice global|REN — elementos lineares · [\d,.]+ m²/);
+      if(mode==='linear'){
+        assert.match(text,/Contacto cartográfico com um elemento linear da REN/);
+        assert.match(text,/DIPLOMA DE TESTE/);
+      }else assert.match(text,/fontes sem verificação completa/i);
+    }else if (residual) {
       assert.match(text,/Interseção residual.*REN — área vetorial/);
       assert.match(text,/Confirmar o limite da interseção residual/);
       assert.doesNotMatch(text,/Sem incidências identificadas|Cenário base pelo índice global/);
       assert.match(text,/Viabilidade não determinada/);
     } else assert.match(text,/Cenário base pelo índice global/);
   }
-  console.log('Palmela. Uma classe, mesmas fontes completas. Cenário suspenso só após a interseção residual simulada da REN.');
+  console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
 async function run() {
