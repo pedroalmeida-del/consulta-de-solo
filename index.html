@@ -1119,6 +1119,8 @@
   // Reviewed rules only, associated by municipality, publication and explicit category.
   // Never infer a building right from soil classification or use a universal index.
   const lpRulesVersion="2026-12-15";
+  const lpSintraRules={"EH1":{"ic":0.6,"io":0.4,"ii":0.5,"pisos":2,"altura":7,"min":3500},"EH2":{"ic":0.6,"io":0.2,"ii":0.3,"pisos":4,"altura":14,"min":2500},"EH3":{"ic":1,"io":0.3,"ii":0.5,"pisos":4,"altura":14},"BD1":{"ic":0.1,"io":0.1,"ii":0.11,"pisos":2,"altura":7,"min":5000,"cap":650,"afast":"1,5 × altura da fachada"},"BD2":{"ic":0.25,"io":0.25,"ii":0.3,"pisos":2,"altura":7,"min":2000,"cap":600,"afast":"1 × altura da fachada"},"BD3":{"ic":0.35,"io":0.35,"ii":0.4,"pisos":2,"altura":7,"min":1000,"cap":550,"afast":"1 × altura da fachada"},"BD4":{"ic":0.5,"io":0.35,"ii":0.5,"pisos":2,"altura":7,"min":500,"cap":500,"afast":"5 m"},"BD5":{"ic":0.7,"io":0.4,"ii":0.6,"pisos":2,"altura":7,"min":"300 m² em banda; 400 m² geminadas","cap":500,"afast":"3 m sem compartimentos de habitação; 5 m com compartimentos de habitação"},"BD6":{"ic":1,"io":0.5,"ii":0.8,"pisos":2,"altura":7,"min":250,"cap":400,"afast":"5 m","ue":true}};
+  const lpSintraLegal="https://diariodarepublica.pt/dr/detalhe/declaracao/31-2026-1122041848";
   const lpRulePalmela={H1:{index:0.5,road:0.75,height:6.5,floors:2},H2:{index:0.65,road:1,height:9.5,floors:3},H3:{index:1,road:1.5,height:13,floors:4}};
   const lpLegalLinks={moita:"https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343",seixal:"https://www.cm-seixal.pt/regulamento-do-plano-diretor-municipal-do-seixal",palmela:"https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513",montijo:"https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305",setubal:"https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",barreiro:"https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934"};
   const lpLatest={palmela:"2026-08-10",setubal:"2026-09-30",barreiro:"2024-12-23",moita:"2025-04-14"};
@@ -1154,7 +1156,35 @@
   }
   function lpReviewedRule(box,rule,municipio,url){box.append(lpEl("p","lp-rule-ref",municipio+" · "+rule.code+" · art. "+rule.article));const grid=lpEl("div","lp-metrics");for(const [k,v] of rule.items){let e=lpEl("div","lp-metric");e.append(lpEl("span","",k),lpEl("b","",v));grid.append(e);}box.append(grid,lpEl("p","lp-note",rule.note));amlLink(box,"Regulamento oficial — confirmar artigo e versão",url);return box;}
 
+  function lpSintraMatch(p){
+    if(amlNorm(p.municipio)!=="sintra"||amlNorm(p.classe_2021)!=="solo urbano")return null;
+    const d=amlNorm(p.designacao_no_plano),m=d.match(/\b(eh\s*[123]|bd\s*[1-6])\b/);
+    const code=m?.[1].replace(/\s/g,"").toUpperCase();
+    return code&&lpSintraRules[code]?{code,...lpSintraRules[code]}:null;
+  }
+  function lpSintraScenario(area,r){
+    if(!Number.isFinite(area)||area<=0||!r)return null;
+    return {construcao:Math.min(area*r.ic,r.cap??Infinity),implantacao:area*r.io,impermeabilizacao:area*r.ii};
+  }
+  function lpSintraBox(p,area,box){
+    const r=lpSintraMatch(p),v=lpLegalVersion(p);
+    if(!r){box.append(lpEl("p","lp-note","Regulamento republicado em 14/05/2026. Não foi identificada uma subcategoria EH/BD com correspondência exata neste ponto."));amlLink(box,"Regulamento republicado",lpSintraLegal);return box;}
+    const valid=v.date==="2026-05-14",fmt=n=>Number(n).toLocaleString("pt-PT",{maximumFractionDigits:2});
+    const items=[["Índice de construção",fmt(r.ic)],["Índice de ocupação",fmt(r.io)],["Índice de impermeabilização",fmt(r.ii)],["Pisos máximos",r.pisos],["Altura máxima",r.altura+" m"]];
+    if(r.cap!==undefined)items.push(["Limite de construção",fmt(r.cap)+" m²"]);
+    if(r.min!==undefined)items.push(["Área mínima de fracionamento",typeof r.min==="number"?fmt(r.min)+" m²":r.min]);
+    if(r.afast)items.push(["Afastamento de referência",r.afast]);
+    lpReviewedRule(box,{code:r.code,article:r.code.startsWith("EH")?"43.º–44.º":"47.º–48.º",items,note:"Parâmetros da subcategoria no regulamento republicado. A área mínima respeita ao fracionamento e não determina, por si só, a viabilidade de uma parcela existente. Confirmar estrutura ecológica, morfologia, execução, estacionamento e regimes específicos."},"Sintra · Declaração 31/2026/2",lpSintraLegal);
+    if(r.ue)box.append(lpEl("p","lp-rule-alert","BD6: confirmar projeto e unidade de execução aplicável, incluindo a tipologia admitida."));
+    if(!valid)box.append(lpEl("p","lp-rule-alert","A data da classificação CRUS não coincide com a republicação de maio de 2026. Parâmetros apresentados como referência; não se calcula capacidade automaticamente."));
+    if(valid&&Number.isFinite(area)&&area>0){
+      const calc=lpSintraScenario(area,r),grid=lpEl("div","lp-metrics");for(const [k,n] of [["Construção por índice e teto",calc.construcao],["Ocupação por índice",calc.implantacao],["Impermeabilização por índice",calc.impermeabilizacao]]){const c=lpEl("div","lp-metric");c.append(lpEl("span","",k),lpEl("b","",fmt(n)+" m²"));grid.append(c);}
+      const result=lpEl("div","lp-rule-result");result.append(lpEl("p","","Cenário aritmético sobre a área de referência indicada"),grid);box.append(result);
+    }
+    return box;
+  }
   function lpRegulatoryBox(p,area){const v=lpLegalVersion(p),rule=lpRuleMatch(p),box=lpEl("section","lp-rule-card"),fmt=n=>Number(n).toLocaleString("pt-PT",{maximumFractionDigits:2});box.append(lpEl("h3","","Regime de edificabilidade"));
+   if(v.m==="sintra")return lpSintraBox(p,area,box);
    if(v.latest&&(!v.date||v.date<v.latest)){box.append(lpEl("p","lp-rule-alert","A cartografia CRUS pode ser anterior ao diploma de "+v.latest.split("-").reverse().join("/")+". Confirmar a planta eficaz; não calcular índices a partir desta classificação."));amlLink(box,"Diploma publicado",lpLegalLinks[v.m]);return box;}
    if(rule){box.append(lpEl("p","lp-rule-ref","Palmela · "+rule.code+" · artigos 49.º, 60.º–62.º e 145.º · Aviso 19743/2026/2"));
     const grid=lpEl("div","lp-metrics");for(const [k,val] of [["Índice global",fmt(rule.index)],["Índice faixa ≤ 30 m",fmt(rule.road)],["Altura máxima da fachada",fmt(rule.height)+" m"],["N.º máximo de pisos",rule.floors]]){let e=lpEl("div","lp-metric");e.append(lpEl("span","",k),lpEl("b","",val));grid.append(e);}box.append(grid);
@@ -1560,6 +1590,36 @@
  function clipUnion(t,parcel,features){const cuts=[];for(const f of polyFeatures(features)){if(!t.booleanIntersects(parcel,f))continue;const i=t.intersect(t.featureCollection([parcel,f]));if(i)cuts.push(i);}
    if(!cuts.length)return null;return cuts.length===1?cuts[0]:t.union(t.featureCollection(cuts));}
  function metric(t,geom,total){const n=geom?t.area(geom):0;return fmtArea(n)+" · "+(100*n/total).toLocaleString("pt-PT",{maximumFractionDigits:2})+"%";}
+ function lpRegimeSensitive(d){return d.scope==="lot"||d.scope==="proposedLot"||d.scope==="operation"||d.scope==="commitment"||d.scope==="cession"||/loteament|alvar|suspens|medidas preventivas|execu|\bue\b|uopg|pormenor|\bpp\b|urbaniza|\bpu\b|augi|pmot|ced.ncia/i.test(d.label);}
+ function lpAreaDecision(t,parcel,total,box,zones,complete,covered,overlap,data,chosen,unavailable){
+   box.replaceChildren(lpEl("h3","","Síntese de viabilidade"));
+   const hits=[...data.values()].filter(x=>x.g&&t.area(x.g)>.01);
+   const regimes=hits.filter(x=>lpRegimeSensitive(x.d));
+   const restrictions=hits.filter(x=>!lpRegimeSensitive(x.d)&&/condicionantes|servid|florestal|poc|inunda|inc.ndio|sobreir|ran\b|ren\b|natura/i.test(x.d.group+" "+x.d.label));
+   const incomplete=chosen.filter(x=>!data.has(x.d.id)||data.get(x.d.id).limited);
+   const grid=lpEl("div","lp-metrics");
+   const add=(k,v)=>{const c=lpEl("div","lp-metric");c.append(lpEl("span","",k),lpEl("b","",v));grid.append(c);};
+   add("Área analisada",fmtArea(total));add("Cobertura CRUS",fmtArea(covered));add("Instrumentos específicos",regimes.length+" camadas");add("Fontes incompletas",String(incomplete.length));box.append(grid);
+   if(restrictions.length){
+     try{const union=restrictions.length===1?restrictions[0].g:t.union(t.featureCollection(restrictions.map(x=>x.g)));
+       box.append(hitRow("Área com sobreposições cartográficas",metric(t,union,total)),hitRow("Área sem estas sobreposições devolvidas",fmtArea(Math.max(0,total-t.area(union)))));
+     }catch(e){box.append(lpEl("p","lp-note","União das condicionantes não calculável."));}
+   }
+   box.append(lpEl("p","lp-note","As áreas de sobreposição são calculadas por união geométrica, sem duplicação. A área restante não é uma área edificável; cada servidão exige interpretação própria."));
+   if(regimes.length){
+     box.append(lpEl("p","lp-rule-alert","Há instrumentos específicos com incidência. Não se aplica automaticamente um índice geral do PDM ao terreno."));
+     for(const x of regimes){box.append(hitRow(x.d.label,metric(t,x.g,total)+(x.limited?" · resultado parcial":"")));}
+     const lots=regimes.filter(x=>x.d.scope==="lot"&&!x.limited);
+     for(const x of lots){for(const f of x.features){if(!f.geometry||!["Polygon","MultiPolygon"].includes(f.geometry.type))continue;const cut=clipUnion(t,parcel,[f]);if(!cut)continue;const a=t.area(f),b=t.area(cut);if(!(a>0)||b/a<.999||b/total<.999)continue;const vals=Object.fromEntries(lpFields(f.properties||{}));if(!vals["Área máxima de construção"]&&!vals["Área de construção"])continue;box.append(lpEl("p","lp-rule-ref","Correspondência geométrica quase integral com lote individual; parâmetros publicados na fonte, sujeitos a título e vigência."),lpFeature(f.properties||{},x.d));}}
+   }
+   if(!complete||zones.length!==1||!zones[0]?.versionUnique||incomplete.length||unavailable||restrictions.length||regimes.length){
+      box.append(lpEl("p","lp-rule-alert","Cálculo agregado não disponibilizado: verificar a cobertura, os limites, as versões e os regimes específicos. Consultar parâmetros de referência nas fichas abaixo."));
+   }else{
+      const z=zones[0],details=lpDetail("Simular parâmetros do PDM (após confirmação da área de referência)","lp-more");
+      details.append(lpEl("p","lp-note","Nenhum instrumento específico foi devolvido pelas fontes consultadas. Isto não garante a sua inexistência. Confirme a área de referência e os títulos antes de simular."));
+      const label=lpEl("label","lp-note"),check=lpEl("input");check.type="checkbox";label.append(check,document.createTextNode(" Confirmo, para este cenário, a área de referência e a ausência de regime específico identificado documentalmente."));details.append(label);const result=lpEl("div");details.append(result);check.onchange=()=>{result.replaceChildren();if(check.checked){const law=lpRegulatoryBox(z.p,z.area);if(law)result.append(law);else result.append(lpEl("p","lp-note","Sem regra automática para esta subcategoria."));}};box.append(details);
+   }
+ }
  async function analyseParcel(parcel){
    const seq=++areaSeq;if(areaController)areaController.abort();areaController=new AbortController();const signal=areaController.signal;
    selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);const panel=document.querySelector(".panel");panel.classList.add("lp-parcel-mode");document.getElementById("lp-tools").open=false;if(window.innerWidth>860)panel.scrollTop=0;
@@ -1570,24 +1630,24 @@
     if(total>50000000){areaLine("Terreno demasiado extenso","Limite de 50 km² por análise, para proteger os serviços públicos.");return;}
     const hero=lpEl("div","lp-area-hero");hero.append(lpEl("small","","Área total do terreno · indicativa"),lpEl("b","",fmtArea(total)));areaOut.append(hero);
     let note=document.createElement("p");note.className="aml-note";note.textContent="Interseções geométricas sobre dados oficiais. A mesma área pode integrar várias condicionantes. Não somar percentagens de camadas diferentes; confirmar vigência e regulamentos.";areaOut.append(note);
-    let crusRow=areaLine("PDM / CRUS","A consultar classificação e qualificação…");
+    let crusRow=areaLine("PDM / CRUS","A consultar classificação e qualificação…");const decision=lpEl("section","lp-rule-card lp-decision");decision.append(lpEl("h3","","Síntese de viabilidade"),lpEl("p","lp-note","A aguardar classificação, instrumentos e condicionantes. Não interpretar os índices isoladamente."));areaOut.insertBefore(decision,crusRow);const areaData=new Map(),zoneRules=[];let crusComplete=false,zoneCoverage=0,zoneOverlap=0;
     const required=["renv","ranv","apv","zpe","zec","firev","agua","albuf","arvores","aero","militar","flood20","flood100f","flood100c","flood1000","augiDgt","forestDgt","pocArea","pocInund","pocEros","pocArriba","pocCrit","pocTerra","pocReserva"];
     let crusData=null;try{crusData=await ogcFeatures({d:{url:sourceDGT+"crus/items"}},bb,signal);}catch(e){}if(seq!==areaSeq)return;const munis=new Set((crusData?.features||[]).filter(f=>f.geometry&&t.booleanIntersects(parcel,f)).map(f=>amlNorm(f.properties?.municipio)).filter(Boolean));if(!munis.size||crusData?.limited){try{const adm=await ogcFeatures({d:{url:sourceDGT+"municipios/items"}},bb,signal);for(const f of adm.features){if(f.geometry&&t.booleanIntersects(parcel,f)&&f.properties?.municipio)munis.add(amlNorm(f.properties.municipio));}if(adm.limited)areaOut.append(lpEl("p","lp-note","Cobertura administrativa CAOP parcial."));}catch(e){if(seq===areaSeq)areaOut.append(lpEl("p","lp-note","Limites municipais CAOP não confirmados."));}}if(seq!==areaSeq)return;for(const m of munis){const cat=lpDetail("PU / PP — catálogo de "+titleCase(m),"lp-audit lp-plan-catalog");areaOut.append(cat);mountPlanCatalogue(cat,m);}const chosen=Object.values(state).filter(x=>!x.d.visualOnly&&(required.includes(x.d.id)||(x.active&&!x.d.base&&!["cad","caop"].includes(x.d.id))||(munis.has(amlNorm(x.d.group))&&!x.d.base&&!x.d.manualOnly&&["arc","arcDiscover","ogc","local","wfs"].includes(x.d.type))));
     let work=[async()=>{try{
        let data=crusData||await ogcFeatures({d:{url:sourceDGT+"crus/items"}},bb,signal);
-       const groups=new Map();for(const f of polyFeatures(data.features)){const p=f.properties||{};let k=[p.municipio||"",p.classe_2021||"Classe não indicada",p.categoria_2021||"Categoria não indicada",p.designacao_no_plano||""].filter(Boolean).join(" · ");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}
+       const groups=new Map();for(const f of polyFeatures(data.features)){const p=f.properties||{};let k=[p.municipio||"",p.classe_2021||"Classe não indicada",p.categoria_2021||"Categoria não indicada",p.designacao_no_plano||""].filter(Boolean).join(" · ");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}let sumArea=0;
        if(seq!==areaSeq)return;const box=hitRow("PDM / CRUS",data.limited?"Resultado parcial — limite de paginação":"Classificação, qualificação e designação no plano");
-       for(const [k,fs] of groups){const g=clipUnion(t,parcel,fs);if(g&&t.area(g)>0.01){let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");const pr=fs[0].properties||{};docs.append(amlDocumentBox(pr));box.append(docs);const versions=new Set(fs.map(f=>String(f.properties?.data_pub_origem||"")));if(versions.size===1){const law=lpRegulatoryBox(pr,data.limited?null:t.area(g));if(law)box.append(law);}}}
-       const cov=clipUnion(t,parcel,data.features);box.append(hitRow("Área com dados CRUS",metric(t,cov,total)));if(!data.limited&&(!cov||t.area(cov)<total*0.999))box.append(hitRow("Área sem cobertura CRUS devolvida",fmtArea(Math.max(0,total-(cov?t.area(cov):0)))));
+       for(const [k,fs] of groups){const g=clipUnion(t,parcel,fs);if(g&&t.area(g)>0.01){let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");const pr=fs[0].properties||{};docs.append(amlDocumentBox(pr));box.append(docs);const versions=new Set(fs.map(f=>String(f.properties?.data_pub_origem||"")));sumArea+=t.area(g);zoneRules.push({p:pr,area:t.area(g),versionUnique:versions.size===1});if(versions.size===1){const law=lpRegulatoryBox(pr,null);if(law)box.append(law);}else box.append(lpEl("p","lp-note","Versões cartográficas distintas; não calcular índices."));}}
+       const cov=clipUnion(t,parcel,data.features);zoneCoverage=cov?t.area(cov):0;zoneOverlap=Math.max(0,sumArea-zoneCoverage);crusComplete=!data.limited&&zoneCoverage>=total*.999&&zoneOverlap<=Math.max(.05,total*.001);box.append(hitRow("Área com dados CRUS",metric(t,cov,total)));if(zoneOverlap>Math.max(.05,total*.001))box.append(hitRow("Sobreposição de classificações","Há "+fmtArea(zoneOverlap)+" de duplicação geométrica entre classes; não somar capacidades."));if(!data.limited&&(!cov||t.area(cov)<total*0.999))box.append(hitRow("Área sem cobertura CRUS devolvida",fmtArea(Math.max(0,total-(cov?t.area(cov):0)))));
        crusRow.replaceWith(box);
       }catch(e){if(seq===areaSeq)crusRow.replaceWith(hitRow("PDM / CRUS","Não verificado — "+(e.message||"fonte indisponível")));}}];
     const areaAudit=lpDetail("Camadas sem interseção ou não verificadas","lp-audit lp-area-audit");areaOut.append(areaAudit);const areaPending=lpEl("p","lp-note","A consultar "+chosen.length+" camadas adicionais…");areaOut.insertBefore(areaPending,areaAudit);let areaDone=0,areaUnavailable=0;for(const s of chosen){const row=hitRow(s.d.label,"A consultar…");areaAudit.append(row);work.push(async()=>{try{
       let data;if(s.d.type==="wfs")data=await wfsFeatures(s,bb,signal);else if(["ogc","local"].includes(s.d.type))data=await ogcFeatures(s,bb,signal);else if(s.d.type==="arc"||s.d.type==="arcDiscover")data=await arcFeatures(s,bb,"esriGeometryEnvelope",signal);else{if(seq===areaSeq)row.replaceWith(hitRow(s.d.label,"Visualização apenas — sem geometria vetorial para calcular área."));return;}
       if(seq!==areaSeq)return;if(data.features.length&&!polyFeatures(data.features).length){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Sem geometria de área calculável."));return;}
-      const g=clipUnion(t,parcel,data.features);if(data.limited)areaUnavailable++;const next=hitRow(s.d.label,metric(t,g,total)+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos"),g?data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f)):[],s.d);if(g&&t.area(g)>0.01){row.remove();areaOut.insertBefore(next,areaPending);}else row.replaceWith(next);
+      const g=clipUnion(t,parcel,data.features);areaData.set(s.d.id,{d:s.d,g,limited:!!data.limited,features:data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f))});if(data.limited)areaUnavailable++;const next=hitRow(s.d.label,metric(t,g,total)+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos"),g?data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f)):[],s.d);if(g&&t.area(g)>0.01){row.remove();areaOut.insertBefore(next,areaPending);}else row.replaceWith(next);
     }catch(e){if(seq===areaSeq){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
     let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
-    if(seq===areaSeq){msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
+    if(seq===areaSeq){lpAreaDecision(t,parcel,total,decision,zoneRules,crusComplete,zoneCoverage,zoneOverlap,areaData,chosen,areaUnavailable);msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
    }catch(e){if(seq===areaSeq)areaLine("Cálculo indisponível",e.message||"Erro de geometria ou ligação.");}
  }
 
