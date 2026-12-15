@@ -21,6 +21,20 @@ class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(
 const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
 vm.createContext(env);
 vm.runInContext(html.slice(start,end)+'\nthis.testRule=lpRegulatoryBox;this.matchAdditional=lpAdditionalRuleMatches;this.additional=lpAdditionalMunicipalities;',env);
+const inventoryStart=html.indexOf('// LP_INVENTORY_START'),inventoryEnd=html.indexOf('// LP_INVENTORY_END');
+assert(inventoryStart>=0&&inventoryEnd>inventoryStart,'inventory source missing');
+vm.runInContext(html.slice(inventoryStart,inventoryEnd)+'\nthis.inventoryRows=lpInventoryRows;this.inventoryFiles=lpInventoryFiles;this.inventoryExact=lpInventoryExact;',env);
+const inventory=env.inventoryFiles.flatMap(p=>Array.from(env.inventoryRows(read('data/'+p),p)));
+assert.equal(inventory.length,m.applicationIntegration.inventorySourceRows);
+assert.equal(new Set(inventory.map(p=>p.id)).size,inventory.length);
+for(const row of inventory){assert(row.municipio&&row.name&&row.type&&row.category);for(const l of row.links)assert.match(l.url,/^https?:\/\//);}
+const example=inventory.find(p=>p.municipio==='seixal'&&p.permits.includes('8/88'));
+assert(example,'known Seixal permit missing');
+assert(env.inventoryExact(inventory,'seixal','30A82','8/88').some(x=>x.id===example.id));
+assert(env.inventoryExact(inventory,'seixal','30A82','8/88').every(x=>x.municipio==='seixal'));
+assert(!env.inventoryExact(inventory,'seixal','','').length);
+assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
+assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const out=[];
 for(const mu of c.municipalities){
  let matched=0,unmatched=[],context=0;
@@ -31,4 +45,4 @@ for(const mu of c.municipalities){
  }
  out.push({municipio:mu.municipio,observed:mu.rows.length,matched,contextOnly:context,partial:!mu.completePages,unmatched});
 }
-console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,coverage:out},null,2));
+console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,inventoryRecords:inventory.length,coverage:out},null,2));
