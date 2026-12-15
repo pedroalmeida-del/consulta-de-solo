@@ -40,6 +40,31 @@
       "evidencias": [],
       "bloqueio": null,
       "proximo_passo": "Selecionar amostras a partir da auditoria de interpretação e da matriz de lacunas da AML."
+    },
+    {
+      "id": "PDM-003",
+      "titulo": "Auditar a orquestração com casos reais e validar a integração",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": ["PDM-001"],
+      "criterios": [
+        { "id": "escalonamento", "descricao": "Executar Max e Persistent em trabalhos complementares, com escalonamento motivado e critério de paragem." },
+        { "id": "bloqueios", "descricao": "Mostrar que uma falha de dados não bloqueia uma tarefa independente e que a fila não volta a ordenar trabalho bloqueado ou dependente." },
+        { "id": "quota", "descricao": "Registar apenas as métricas nativas efetivamente observadas e respetivo âmbito." },
+        { "id": "retoma", "descricao": "Uma sessão nova recupera a evidência validada, as tentativas e o próximo passo verificável." },
+        { "id": "piloto", "descricao": "Aplicar métodos complementares a um caso documental, cartográfico e urbanístico real e verificar os limites da conclusão." }
+      ],
+      "evidencias": [
+        { "criterio": "escalonamento", "referencia": "docs/orquestracao/validacao.md#revisão-com-o-caso-real-de-setúbal", "resultado": "As tarefas complementares foram executadas com Luna/low, Astra/max, Astra/persistent e Astra/ultra.", "verificado": true },
+        { "criterio": "bloqueios", "referencia": "docs/orquestracao/validacao.md#fila-retoma-e-medição-de-consumo", "resultado": "Setúbal avançou perante o bloqueio documental de Alcochete. A auditoria reproduziu a ordenação e exclusão de pendências bloqueadas.", "verificado": true },
+        { "criterio": "quota", "referencia": "docs/orquestracao/historico.jsonl", "resultado": "A janela da conta e os contadores de dois turnos CLI foram registados separadamente. A atribuição por subagente não foi disponibilizada.", "verificado": true },
+        { "criterio": "retoma", "referencia": "docs/orquestracao/validacao.md#fila-retoma-e-medição-de-consumo", "resultado": "Um novo processo recuperou o bloqueio, a alternativa, os esforços, o próximo passo e a tarefa independente sem histórico de conversa.", "verificado": true },
+        { "criterio": "piloto", "referencia": "docs/orquestracao/validacao.md#revisão-com-o-caso-real-de-setúbal", "resultado": "As verificações do documento, da geometria CRUS, do regulamento e da nova planta municipal estabeleceram limites reproduzíveis da conclusão.", "verificado": true }
+      ],
+      "bloqueio": null,
+      "proximo_passo": null
     }
   ]
 }

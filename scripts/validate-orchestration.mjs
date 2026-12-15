@@ -6,7 +6,8 @@ const read = (file) => readFileSync(new URL(file, directory), 'utf8');
 const filled = (value) => typeof value === 'string' && value.trim().length > 0;
 const queue = JSON.parse(read('fila.json'));
 const states = ['aberta', 'em_curso', 'bloqueada', 'em_revisao', 'concluida'];
-const eventTypes = ['decisao', 'tentativa', 'erro', 'bloqueio', 'evidencia', 'resultado'];
+const eventTypes = ['decisao', 'tentativa', 'erro', 'bloqueio', 'evidencia', 'resultado', 'consumo'];
+const priorities = ['P0', 'P1', 'P2'];
 
 assert.equal(queue.versao, 1, 'Versão da fila desconhecida');
 assert(Array.isArray(queue.tarefas) && queue.tarefas.length, 'Fila vazia');
@@ -15,7 +16,7 @@ assert.equal(tasks.size, queue.tarefas.length, 'IDs de tarefa duplicados');
 
 for (const [id, task] of tasks) {
   assert(/^PDM-\d{3,}$/.test(id) && filled(task.titulo) && filled(task.responsavel), `${id}: identificação inválida`);
-  assert(['P0', 'P1', 'P2'].includes(task.prioridade) && states.includes(task.estado), `${id}: prioridade ou estado inválido`);
+  assert(priorities.includes(task.prioridade) && states.includes(task.estado), `${id}: prioridade ou estado inválido`);
   assert.equal(typeof task.critica, 'boolean', `${id}: falta indicar se é crítica`);
   assert(Array.isArray(task.dependencias) && new Set(task.dependencias).size === task.dependencias.length, `${id}: dependências inválidas`);
   for (const dependency of task.dependencias) assert(tasks.has(dependency), `${id}: dependência desconhecida ${dependency}`);
@@ -66,6 +67,23 @@ for (const [index, event] of events.entries()) {
   assert(tasks.has(event.tarefa) && eventTypes.includes(event.tipo) && filled(event.agente) && filled(event.descricao), `Histórico, linha ${index + 1}: evento inválido`);
   if (['evidencia', 'resultado'].includes(event.tipo)) assert(filled(event.referencia), `Histórico, linha ${index + 1}: referência em falta`);
   if (event.modelo !== undefined || event.esforco !== undefined) assert(filled(event.modelo) && filled(event.esforco), `Histórico, linha ${index + 1}: regista modelo e esforço em conjunto`);
+  if (event.tipo === 'consumo') {
+    const label = `Histórico, linha ${index + 1}: consumo inválido`;
+    assert(filled(event.referencia) && (event.janela !== undefined || event.tokens !== undefined), label);
+    if (event.janela !== undefined) {
+      assert(event.janela && typeof event.janela === 'object' && Object.keys(event.janela).length === 2, label);
+      const { minutos, usado_percentual: used } = event.janela;
+      assert(Number.isInteger(minutos) && minutos > 0 && Number.isFinite(used) && used >= 0 && used <= 100, label);
+    }
+    if (event.tokens !== undefined) {
+      assert(event.tokens && typeof event.tokens === 'object', label);
+      const { entrada, entrada_cache, saida, raciocinio } = event.tokens;
+      const counters = ['entrada', 'entrada_cache', 'entrada_escrita_cache', 'saida', 'raciocinio'];
+      assert(Object.keys(event.tokens).length > 0 && Object.keys(event.tokens).every((key) => counters.includes(key)), label);
+      assert(Object.values(event.tokens).every((value) => Number.isSafeInteger(value) && value >= 0), label);
+      assert(!(entrada_cache > entrada) && !(raciocinio > saida), label);
+    }
+  }
   previousTime = time;
 }
 
@@ -73,4 +91,13 @@ for (const task of tasks.values()) {
   if (task.estado === 'concluida') assert(events.some((event) => event.tarefa === task.id && event.tipo === 'resultado'), `${task.id}: resultado em falta no histórico`);
 }
 
-console.log(`Orquestração válida: ${tasks.size} tarefas, ${events.length} eventos.`);
+if (process.argv.includes('--proximas')) {
+  const actionable = queue.tarefas
+    .filter((task) => ['aberta', 'em_curso', 'em_revisao'].includes(task.estado)
+      && task.dependencias.every((dependency) => tasks.get(dependency).estado === 'concluida'))
+    .sort((a, b) => priorities.indexOf(a.prioridade) - priorities.indexOf(b.prioridade))
+    .map(({ id, titulo, prioridade, estado, responsavel, proximo_passo }) => ({ id, titulo, prioridade, estado, responsavel, proximo_passo }));
+  console.log(JSON.stringify(actionable, null, 2));
+} else {
+  console.log(`Orquestração válida: ${tasks.size} tarefas, ${events.length} eventos.`);
+}
