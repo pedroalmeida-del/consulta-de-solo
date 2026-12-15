@@ -4,7 +4,8 @@ const html=fs.readFileSync('index.html','utf8');
 const readIndex=p=>JSON.parse(fs.readFileSync(p,'utf8').split(' = ')[1].replace(/;\s*$/,''));
 const direct=readIndex('data/legal-article-index.js'),local=readIndex('data/legal-local-index.js');
 const src=html.slice(html.indexOf('// LP_ARTICLE_LINKS_START'),html.indexOf('// LP_ARTICLE_LINKS_END'));
-const engine=new Function('LP_LEGAL_ARTICLE_INDEX','LP_LEGAL_LOCAL_INDEX','document',src+'\nreturn {refs:lpArticleRefs,target:lpArticleTarget};')(direct,local,{baseURI:'https://example.invalid/consulta-de-solo/'});
+const doc={baseURI:'https://example.invalid/consulta-de-solo/',createTextNode:textContent=>({nodeType:3,textContent}),createElement:()=>({dataset:{},textContent:''})};
+const engine=new Function('LP_LEGAL_ARTICLE_INDEX','LP_LEGAL_LOCAL_INDEX','document',src+'\nreturn {refs:lpArticleRefs,present:lpPresentationRefs,target:lpArticleTarget,single:lpSingleArticle,inline:lpInlineArticle,promote:lpPromoteLegalSource};')(direct,local,doc);
 for(const [id,refs] of Object.entries(local)){
  const d=JSON.parse(fs.readFileSync('data/legal-sections/'+id+'.json','utf8'));
  assert(d.source.endsWith('/'+id));
@@ -38,3 +39,47 @@ const report={scope:'232 additional structured rules; explicit references, not a
 if(!process.argv.includes('--no-write'))fs.writeFileSync('data/legal-reference-coverage.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({total,municipalities,missing},null,2));
 if(process.argv.includes('--require-complete'))assert.equal(total.unlocated,0,'Unlocated explicit catalog references');
+
+ // Presentation regression: one combined link targets the most specific verified provision.
+const setubal='https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087';
+const key=r=>[r.article,r.paragraph,r.letter].filter(Boolean).join('/');
+for(const [content,scope,expected] of [
+ ['art. 123.º, n.º 4',null,['123/4']],
+ ['art. 123.º, n.º 15',null,['123/15']],
+ ['art. 123.º, n.º 6–7',null,['123/6','123/7']],
+ ['Alinhamento frontal (n.º 3)','123',['123/3']],
+ ['Sem índice geral; ver condição do n.º 9','123',['123/9']],
+ ['alínea b) do n.º 4 do artigo 123.º',null,['123/4/b']],
+ ['art. 123.º, n.º 4, alínea b)',null,['123/4/b']],
+ ['artigos 120.º e 123.º',null,['120','123']],
+ ['art. 123.º; art. 143.º',null,['123','143']],
+ ['n.º 3',null,[]],
+ ['N.º máximo de pisos','123',[]]
+]){
+ const refs=engine.present(content,scope);
+ assert.deepEqual(refs.map(key),expected,content);
+ const node={textContent:content,querySelector:()=>null,replaceChildren(...children){this.children=children;}};
+ engine.inline(node,{source:setubal,article:scope});
+ const anchors=(node.children||[]).filter(n=>n.href);
+ assert.equal(anchors.length,expected.length,content+' — number of clickable destinations');
+ for(let i=0;i<anchors.length;i++){
+  const r=refs[i],t=engine.target(setubal,r.article,r.paragraph,r.letter);
+  assert( ['verified-text','verified-local'].includes(t.level),content);
+  assert.equal(anchors[i].href,t.url,content);
+  assert.equal(anchors[i].textContent,content.slice(r.start,r.end),content);
+ }
+ if(node.children)assert.equal(node.children.map(n=>n.textContent).join(''),content,'Text changed');
+}
+assert.equal(engine.single('123'), '123');
+assert.equal(engine.single('110–111'),null);
+assert.equal(engine.single('95.º e 115.º'),null);
+// Distinct articles stay distinct across the additional catalogue. No grouped citation may regress to a fallback.
+let presented=0;
+for(const r of rows)for(const ref of engine.present('art. '+r.article)){
+ const target=engine.target(r.source,ref.article,ref.paragraph,ref.letter);
+ assert(['verified-text','verified-local'].includes(target?.level),'Unlocated presented reference '+r.id+' '+key(ref));
+ presented++;
+}
+assert(presented<total.references,'No grouping occurred');
+assert.match(html,/\.lp-rule-card a\.lp-article-link,\.lp-rule-card a\.lp-legal-document\{display:inline;margin:0/,'Legal links must stay inline');
+console.log('Presentation: '+presented+' links, all located, 11 explicit regression cases.');
