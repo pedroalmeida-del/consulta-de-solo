@@ -41,6 +41,7 @@ env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.te
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
 assert.match(env.reportDecision({...base,zones:[],complete:false}).status,/não determinada/);
+assert.match(env.reportDecision({...base,zones:[...base.zones,...base.zones]}).status,/não determinada/);
 assert.match(env.reportDecision({...base,zones:[{p:{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'}}]}).status,/restritivo/);
 assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'Unidade de execução'}}]}).status,/condicionado/);
 assert.match(env.reportDecision({...base,missing:['REN']}).status,/condicionado/);
