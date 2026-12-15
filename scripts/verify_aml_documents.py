@@ -39,7 +39,7 @@ class Redirect(ur.HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 opener=ur.build_opener(Redirect())
 locks=collections.defaultdict(lambda:threading.BoundedSemaphore(3))
-deadline=time.monotonic()+390
+deadline=time.monotonic()+900
 def check(j):
     u=j["url"]; out=dict(j)
     try:
@@ -72,7 +72,13 @@ for p in range(4):
     while keys:
         for k in keys:ordered.append(groups[k].popleft())
         keys=[k for k in keys if groups[k]]
-with cf.ThreadPoolExecutor(max_workers=24) as ex:results=list(ex.map(check,ordered))
+previous=load("aml-document-access-verification.json")
+prior={x["url"]:x for x in previous["results"]}
+pending=[j for j in ordered if prior.get(j["url"],{}).get("result") in (None,"not_attempted_time_budget")]
+with cf.ThreadPoolExecutor(max_workers=24) as ex:additional=list(ex.map(check,pending))
+prior.update({x["url"]:x for x in additional})
+results=[prior[j["url"]] for j in ordered if j["url"] in prior]
+print("New checks:",len(additional))
 summary=dict(collections.Counter(x["result"] for x in results))
 candidate=[x for x in results if "aml-bulk-document-candidates-screened.json" in x["sources"]]
 pub=[x for x in results if x["priority"]==0]
