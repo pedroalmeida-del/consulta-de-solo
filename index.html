@@ -1444,7 +1444,7 @@
     sec.append(lpEl("p","lp-note","Âmbito: "+r.scope));
     const grid=lpEl("div","lp-metrics");
     for(const [k,v] of r.metrics){const cell=lpEl("div","lp-metric");cell.append(lpEl("span","",k),lpEl("b","",v));grid.append(cell);}
-    sec.append(grid,lpEl("p","lp-note",r.conditions));amlLink(sec,"Diário da República — artigo "+r.article,r.source);lpLinkLegalBlock(sec,r.source);host.append(sec);const card=host.closest(".lp-rule-card");if(card)card.dataset.legalSource=r.source;
+    sec.append(grid,lpEl("p","lp-note",r.conditions));amlLink(sec,"Diário da República — artigo "+r.article,r.source);lpLinkLegalBlock(sec,r.source);host.append(sec);const card=host.closest?.(".lp-rule-card");if(card)card.dataset.legalSource=r.source;
   }
   function lpAdditionalRegulatoryBox(p,box){
     const m=amlNorm(p.municipio),host=lpEl("div","lp-additional-rules"),note=lpEl("p","lp-note","A consultar referências regulamentares…");host.append(note);box.append(host);
@@ -2276,14 +2276,14 @@ function lpRegulatoryBox(p,area){const box=lpRegulatoryBoxRaw(p,area);return box
 
  // Legal references are inline, pointing to their own diploma, never to an unrelated legal source.
  function lpArticleUrl(source,number){try{const u=new URL(source);if(!["http:","https:"].includes(u.protocol)||u.username||u.password||!/^(?:\d{1,4})(?:-[A-Z])?$/i.test(number))return null;if(!/(^|\.)diariodarepublica\.pt$/i.test(u.hostname)||!/\/dr\/(?:detalhe|legislacao-consolidada)\//.test(u.pathname))return u.href;const n=number.match(/^(\d+)(.*)$/),heading="Artigo "+n[1]+".º"+n[2].toUpperCase(),verified=u.pathname.endsWith("/24171-2026-1175177087")&&number==="143"?"Dimensionamento do estacionamento":null;const encode=x=>encodeURIComponent(x).replace(/-/g,"%2D");u.hash=":~:text="+encode(verified||heading)+(verified?"":"&text="+encode("Art. "+n[1]+".º"+n[2].toUpperCase()));return u.href;}catch{return null;}}
- function lpLegalSource(box){if(box?.dataset?.legalSource)return box.dataset.legalSource;const candidates=[...new Set([...box.querySelectorAll("a[href]")].filter(a=>/regulamento oficial|regulamento republicado|di.rio da rep.blica — artigo|pd[m] — regulamento original/i.test(a.textContent)&&!/RJIGT|medidas preventivas/i.test(a.textContent)).map(a=>a.href.split("#")[0]))];return candidates.length===1?candidates[0]:null;}
+ function lpLegalSource(box){if(!box?.querySelectorAll)return null;if(box?.dataset?.legalSource)return box.dataset.legalSource;const candidates=[...new Set([...box.querySelectorAll("a[href]")].filter(a=>/regulamento oficial|regulamento republicado|di.rio da rep.blica — artigo|pd[m] — regulamento original/i.test(a.textContent)&&!/RJIGT|medidas preventivas/i.test(a.textContent)).map(a=>a.href.split("#")[0]))];return candidates.length===1?candidates[0]:null;}
  function lpInlineArticle(node,source){
-   if(!source||!node||node.querySelector("a"))return;
+   if(!source||!node||!node.querySelector||node.querySelector("a"))return;
    const content=node.textContent,rx=/\b(art(?:igo)?s?\.?\s+)(\d{1,4})(?:\s*\.?\s*[º°])?(?:\s*[-–]\s*([A-Z])\b)?(?=\s|[,.;:()–—-]|$)/gi;let m,last=0,changed=false;const parts=[];
    while((m=rx.exec(content))){const number=m[2]+(m[3]?"-"+m[3].toUpperCase():""),url=lpArticleUrl(source,number);if(!url)continue;parts.push(document.createTextNode(content.slice(last,m.index)));const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.className="lp-article-link";a.textContent=m[0];a.title=url.includes("#:~:text=")?"Localizar o artigo no diploma oficial (quando suportado pelo leitor)":"Consultar o diploma oficial; ligação direta ao artigo indisponível";parts.push(a);last=rx.lastIndex;changed=true;}
    if(changed){parts.push(document.createTextNode(content.slice(last)));node.replaceChildren(...parts);}
  }
- function lpLinkLegalBlock(box,source){if(!source)return box;box.dataset.legalSource=source;for(const e of box.querySelectorAll(".lp-rule-ref,.lp-metric > span,.lp-metric > b,.lp-note,.lp-rule-alert,dl dt,dl dd")){if(e.textContent.includes("RJIGT")||e.textContent.includes("Novo aeroporto"))continue;lpInlineArticle(e,source);}return box;}
+ function lpLinkLegalBlock(box,source){if(!source||!box?.dataset||!box.querySelectorAll)return box;box.dataset.legalSource=source;for(const e of box.querySelectorAll(".lp-rule-ref,.lp-metric > span,.lp-metric > b,.lp-note,.lp-rule-alert,dl dt,dl dd")){if(e.textContent.includes("RJIGT")||e.textContent.includes("Novo aeroporto"))continue;lpInlineArticle(e,source);}return box;}
  // LP_REPORT_PURE_END
  const reportDialog=document.getElementById("lp-report-dialog"),reportForm=document.getElementById("lp-report-form"),reportArea=document.getElementById("lp-report-area"),reportError=document.getElementById("lp-report-error");
  let reportContext=null;
