@@ -446,6 +446,11 @@
 @media(max-width:860px){.lp-nav{position:static}.lp-toolbar .lp-quick button{min-height:43px}}
 @media print{.lp-map-status{display:none!important}}
 
+
+.panel.lp-parcel-mode #out,.panel.lp-parcel-mode #aml-results,.panel.lp-parcel-mode #lp-nav{display:none!important}
+.lp-area-audit{margin:8px 0}
+#aml-area-results .lp-area-audit .aml-hit{border:0;padding:4px 0}
+#aml-area-results .lp-area-audit .aml-hit strong{font-size:11px}
 </style>
 </head>
 <body>
@@ -481,8 +486,9 @@
     </section></details>
     </div>
     <nav class="lp-nav" id="lp-nav" aria-label="Navegação da ficha" hidden><button type="button" data-jump="out">Resumo</button><button type="button" data-jump="lp-planning">Instrumentos</button><button type="button" data-jump="lp-conditions">Condicionantes</button><button type="button" data-jump="lp-audit">Fontes</button></nav>
+    <section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
     <div id="out"></div>
-    <section id="aml-results" aria-live="polite"></section><section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
+    <section id="aml-results" aria-live="polite"></section>
     <details class="aml-tools" id="aml-viability"><summary>Simulação de capacidade construtiva</summary><p class="aml-note">Introduzir valores confirmados no regulamento. O cálculo é um cenário, não um direito de construção.</p><div class="aml-inline"><input id="aml-v-area" type="number" min="0" step="any" placeholder="Área de referência m²" aria-label="Área de referência m²"><button type="button" id="aml-v-use">Área desenhada</button></div><div class="aml-inline"><input id="aml-v-ius" type="number" min="0" step="any" placeholder="Índice de utilização" aria-label="Índice de utilização"><input id="aml-v-iimp" type="number" min="0" max="100" step="any" placeholder="Implantação %" aria-label="Implantação %"></div><div class="aml-inline"><input id="aml-v-pisos" type="number" min="1" step="1" placeholder="Pisos" aria-label="Pisos"><input id="aml-v-ced" type="number" min="0" max="100" step="any" placeholder="Cedências %" aria-label="Cedências %"></div><input id="aml-v-ref" type="text" placeholder="Diploma, artigo e base de cálculo" aria-label="Referência legal"><div class="aml-inline"><button type="button" id="aml-v-calc">Calcular cenário</button></div><div id="aml-v-result" aria-live="polite"></div></details>
     <div class="src" id="src"></div>
   </aside>
@@ -971,6 +977,7 @@
   amlDocs.cascais.push(["UE — Bairro Marechal Carmona",amlCascaisSpecific[0][2]],["UE — Entrada Nascente de Cascais II",amlCascaisSpecific[1][2]],["UE — Quinta de Rana (página indicada pelo município)",amlCascaisSpecific[2][2]],["UE — Entrada Nascente de Cascais III (página indicada pelo município)",amlCascaisSpecific[3][2]],["UE — Alcabideche Poente (proposta)",amlCascaisSpecific[4][2]],["Dados abertos municipais — cartografia","https://dadosabertos.cascais.pt/dataset/"]);
   amlDocs.mafra.push(["UE — Paço d’Ilhas","https://www.cm-mafra.pt/p/unidadeexecucao"],["GeoMafra — acesso ao SIG municipal","https://www.cm-mafra.pt/pages/812"]);
   amlDocs.almada.push(["PDM em vigor — alterações e medidas preventivas","https://www.cm-almada.pt/planeamento-urbanistico/plano-diretor-municipal-almada/pdm-em-vigor"],["Catálogo de dados geográficos municipais","https://www.cm-almada.pt/informacao-territorial"]);
+  amlDocs.amadora.push(["PDM — regulamento e plantas","https://cm-amadora.pt/pt/territorio/urbanismo/plano-diretor-municipal/647-plano-diretor-municipal.html"]);amlDocs.almada.push(["Informação territorial municipal","https://www.cm-almada.pt/informacaoterritorial"]);amlDocs.setubal.push(["Planeamento e instrumentos territoriais — município","https://www.mun-setubal.pt/atividade-municipal/urbanismo/"]); 
   amlDocs.cascais.push(["AUGI — dados oficiais (14/12/2026)","https://dadosabertos.cascais.pt/dataset/geocascais-augi"],["PDM — catálogo UOPG (fonte histórica, sem recurso atual confirmado)","https://dados.gov.pt/pt/datasets/pdm-ordenamento-uopg/"],["Planos de ordenamento — catálogo","https://dados.gov.pt/pt/datasets/pdm-planos-de-ordenamento/"]);
   amlDocs.oeiras.push(["Monitorização IUS UOPG 2017–2024","https://dados.gov.pt/datasets/dashboard-de-monitorizacao-e-execucao-ius-do-pdm-de-oeiras-2017-2024"]);
   amlDocs.sintra.push(["UE — serviço de cartografia municipal (acesso direto requer autenticação)","https://sig.cm-sintra.pt/MuniSIG/REST/sites/INTER_PlanosOnline/map/mapservices/104"]);
@@ -1303,7 +1310,7 @@
   finally{if(seq===clickSeq){done++;update();}}}
   await Promise.all(Array.from({length:Math.min(6,active.length)},async()=>{while(i<active.length&&seq===clickSeq)await one(active[i++]);}));
  }
- document.getElementById("aml-search").onsubmit=e=>{e.preventDefault();let m=document.getElementById("aml-coord").value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);if(!m){msg.textContent="Use latitude, longitude (ex.: 38.7067, -8.9739).";return;}let lat=Number(m[1]),lng=Number(m[2]);if(lat<36.96||lat>42.11||lng< -9.79||lng> -6){msg.textContent="Coordenadas fora do âmbito continental.";return;}msg.textContent="";map.setView([lat,lng],17);query(lat,lng);inspect(L.latLng(lat,lng),"");};
+ document.getElementById("aml-search").onsubmit=e=>{e.preventDefault();let m=document.getElementById("aml-coord").value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);if(!m){msg.textContent="Use latitude, longitude (ex.: 38.7067, -8.9739).";return;}let lat=Number(m[1]),lng=Number(m[2]);if(lat<36.96||lat>42.11||lng< -9.79||lng> -6){msg.textContent="Coordenadas fora do âmbito continental.";return;}msg.textContent="";map.setView([lat,lng],17);if(selectedParcel)clear();query(lat,lng);inspect(L.latLng(lat,lng),"");};
  let drawing=false,pts=[],shape=null,marks=L.layerGroup().addTo(map);let measuring=false,measurePts=[],measureLine=null;const measureMarks=L.layerGroup().addTo(map);
 
  const areaOut=document.getElementById("aml-area-results");
@@ -1321,7 +1328,7 @@
  function metric(t,geom,total){const n=geom?t.area(geom):0;return fmtArea(n)+" · "+(100*n/total).toLocaleString("pt-PT",{maximumFractionDigits:2})+"%";}
  async function analyseParcel(parcel){
    const seq=++areaSeq;if(areaController)areaController.abort();areaController=new AbortController();const signal=areaController.signal;
-   selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);
+   selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);const panel=document.querySelector(".panel");panel.classList.add("lp-parcel-mode");document.getElementById("lp-tools").open=false;if(window.innerWidth>860)panel.scrollTop=0;
    try{
     const t=await turfLoad();if(seq!==areaSeq)return;
     const total=t.area(parcel), bb=t.bbox(parcel).join(",");
@@ -1340,11 +1347,11 @@
        const cov=clipUnion(t,parcel,data.features);box.append(hitRow("Área com dados CRUS",metric(t,cov,total)));if(!data.limited&&(!cov||t.area(cov)<total*0.999))box.append(hitRow("Área sem cobertura CRUS devolvida",fmtArea(Math.max(0,total-(cov?t.area(cov):0)))));
        crusRow.replaceWith(box);
       }catch(e){if(seq===areaSeq)crusRow.replaceWith(hitRow("PDM / CRUS","Não verificado — "+(e.message||"fonte indisponível")));}}];
-    for(const s of chosen){const row=areaLine(s.d.label,"A consultar…");work.push(async()=>{try{
+    const areaAudit=lpDetail("Camadas sem interseção ou não verificadas","lp-audit lp-area-audit");areaOut.append(areaAudit);const areaPending=lpEl("p","lp-note","A consultar "+chosen.length+" camadas adicionais…");areaOut.insertBefore(areaPending,areaAudit);let areaDone=0,areaUnavailable=0;for(const s of chosen){const row=hitRow(s.d.label,"A consultar…");areaAudit.append(row);work.push(async()=>{try{
       let data;if(["ogc","local"].includes(s.d.type))data=await ogcFeatures(s,bb,signal);else if(s.d.type==="arc"||s.d.type==="arcDiscover")data=await arcFeatures(s,bb,"esriGeometryEnvelope",signal);else{if(seq===areaSeq)row.replaceWith(hitRow(s.d.label,"Visualização apenas — sem geometria vetorial para calcular área."));return;}
-      if(seq!==areaSeq)return;if(data.features.length&&!polyFeatures(data.features).length){row.replaceWith(hitRow(s.d.label,"Sem geometria de área calculável."));return;}
-      const g=clipUnion(t,parcel,data.features);row.replaceWith(hitRow(s.d.label,metric(t,g,total)+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos; cobertura legal não confirmada."),data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f)),s.d));
-    }catch(e){if(seq===areaSeq)row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}});}
+      if(seq!==areaSeq)return;if(data.features.length&&!polyFeatures(data.features).length){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Sem geometria de área calculável."));return;}
+      const g=clipUnion(t,parcel,data.features);if(data.limited)areaUnavailable++;const next=hitRow(s.d.label,metric(t,g,total)+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos"),g?data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f)):[],s.d);if(g&&t.area(g)>0.01){row.remove();areaOut.insertBefore(next,areaPending);}else row.replaceWith(next);
+    }catch(e){if(seq===areaSeq){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
     let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
     if(seq===areaSeq){msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
    }catch(e){if(seq===areaSeq)areaLine("Cálculo indisponível",e.message||"Erro de geometria ou ligação.");}
@@ -1361,11 +1368,11 @@
  document.getElementById("aml-parcel").onclick=()=>{clear();pickParcel=true;msg.textContent="Clique no interior de uma parcela cadastral."};
 
  function drawArea(p){const R=6371008.8,rad=Math.PI/180;let sum=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];sum+=(b.lng-a.lng)*rad*(2+Math.sin(a.lat*rad)+Math.sin(b.lat*rad));}return Math.abs(sum*R*R/2);}
- function clear(){stopMeasure(true);drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
+ function clear(){stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;msg.textContent="";}
  document.getElementById("aml-draw").onclick=()=>{clear();drawing=true;mapStatus.textContent="Desenhar · clique nos vértices";mapStatus.hidden=false;document.getElementById("aml-finish").hidden=false;document.getElementById("aml-clear").hidden=false;msg.textContent="Clique nos vértices do terreno; depois Concluir.";};
  document.getElementById("aml-clear").onclick=clear;
  document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;mapStatus.hidden=true;document.getElementById("aml-finish").hidden=true;msg.textContent="Terreno desenhado. A analisar interseções…";analyseParcel(drawParcel());};
- map.on("click",e=>{if(measuring){measurePts.push(e.latlng);L.circleMarker(e.latlng,{radius:3,color:"#292929",fillOpacity:1,interactive:false}).addTo(measureMarks);if(measureLine)map.removeLayer(measureLine);measureLine=L.polyline(measurePts,{color:"#292929",weight:3,dashArray:"5 5",interactive:false}).addTo(map);let meters=measurePts.slice(1).reduce((a,p,i)=>a+map.distance(measurePts[i],p),0);let label=meters>=1000?(meters/1000).toLocaleString("pt-PT",{maximumFractionDigits:3})+" km":meters.toLocaleString("pt-PT",{maximumFractionDigits:1})+" m";document.getElementById("lp-measure-value").textContent=label;mapStatus.textContent="Distância · "+label;return;}if(pickParcel){chooseParcel(e.latlng);return;}if(drawing){pts.push(e.latlng);L.circleMarker(e.latlng,{radius:4,color:"#9a691d",fillOpacity:1,interactive:false}).addTo(marks);if(shape)map.removeLayer(shape);shape=L.polygon(pts,{color:"#b28b26",weight:3,fillOpacity:.13,interactive:false}).addTo(map);msg.textContent=pts.length+" vértices"+(pts.length>=3?" · "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m²":"");}else {currentMunicipality="";query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");}});
+ map.on("click",e=>{if(measuring){measurePts.push(e.latlng);L.circleMarker(e.latlng,{radius:3,color:"#292929",fillOpacity:1,interactive:false}).addTo(measureMarks);if(measureLine)map.removeLayer(measureLine);measureLine=L.polyline(measurePts,{color:"#292929",weight:3,dashArray:"5 5",interactive:false}).addTo(map);let meters=measurePts.slice(1).reduce((a,p,i)=>a+map.distance(measurePts[i],p),0);let label=meters>=1000?(meters/1000).toLocaleString("pt-PT",{maximumFractionDigits:3})+" km":meters.toLocaleString("pt-PT",{maximumFractionDigits:1})+" m";document.getElementById("lp-measure-value").textContent=label;mapStatus.textContent="Distância · "+label;return;}if(pickParcel){chooseParcel(e.latlng);return;}if(drawing){pts.push(e.latlng);L.circleMarker(e.latlng,{radius:4,color:"#9a691d",fillOpacity:1,interactive:false}).addTo(marks);if(shape)map.removeLayer(shape);shape=L.polygon(pts,{color:"#b28b26",weight:3,fillOpacity:.13,interactive:false}).addTo(map);msg.textContent=pts.length+" vértices"+(pts.length>=3?" · "+Math.round(drawArea(pts)).toLocaleString("pt-PT")+" m²":"");}else {if(selectedParcel)clear();currentMunicipality="";query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");}});
 
 
  // National catalogue: discover metadata only; never use its rectangle as a plan polygon.
