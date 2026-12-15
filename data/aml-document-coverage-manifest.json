@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15",
+  "version": "2026-12-15-parameter-crus",
   "purpose": "Inventário de cobertura e lacunas, não certificação de vigência. Inventários temáticos sobrepõem-se entre si e com referências documentais; não somar como documentos únicos.",
   "documentFiles": [
     "data/aml-document-library.json",
@@ -7,7 +7,7 @@
     "data/aml-supplemental-document-library.json",
     "data/aml-legal-link-audit.json"
   ],
-  "uniqueMunicipalityUrlReferences": 2434,
+  "uniqueMunicipalityUrlReferences": 2448,
   "perMunicipality": [
     {
       "municipio": "alcochete",
@@ -176,19 +176,20 @@
     },
     {
       "municipio": "lisboa",
-      "documentReferences": 511,
+      "documentReferences": 525,
       "byTopic": {
         "PDM": 22,
-        "PP": 480,
-        "PU": 1,
+        "PP": 490,
+        "PU": 4,
         "UE": 4,
         "RMUE": 1,
         "Condicionantes": 1,
-        "Loteamentos": 2
+        "Loteamentos": 2,
+        "PU/PP": 1
       },
       "legalStatuses": {
         "por_validar": 392,
-        "publicacao_confirmada": 4,
+        "publicacao_confirmada": 18,
         "revogado": 1,
         "historico_procedimento": 110,
         "procedimento": 4
@@ -744,8 +745,9 @@
     "Confrontar lista SNIT em vigor com todos os PDM, PP e PU; catálogo de serviços atual cobre 17 municípios, não prova exaustividade.",
     "Completar fontes municipais de alvarás e UE e documentação integral de cada processo; não equiparar identificador de mapa a documento.",
     "Validar versões e incidência territorial, bem como aditamentos e revogações.",
-    "Integrar ficheiros complementares na aplicação; não confundir armazenamento no GitHub com disponibilidade no mapa.",
-    "Investigar os 755 erros técnicos da auditoria; validar pertinência e conteúdo integral de cada documento, bem como vigência e ligação espacial."
+    "Quatro bibliotecas base já ligadas à aplicação; concluir validação e integração espacial dos restantes inventários e candidatos.",
+    "Investigar os 755 erros técnicos da auditoria; validar pertinência e conteúdo integral de cada documento, bem como vigência e ligação espacial.",
+    "Completar a extração dos artigos por designação CRUS, incluindo categorias rurais, verificando alterações, medidas preventivas e regras específicas. Obter as páginas em falta de Cascais, Loures, Mafra, Palmela e Sintra através de fonte oficial ou nova consulta respeitando limites."
   ],
   "pcgt": {
     "path": "data/aml-pcgt-source-index.json",
@@ -760,7 +762,8 @@
     "A consulta SNIT em browser terminou antes de executar a pesquisa; lista oficial de IGT em vigor ainda não obtida integralmente.",
     "PCGT: HTTP 503 durante recolha em lote; zero novos dossiers PCGT extraídos nesta execução.",
     "Lisboa e Mafra: zero páginas HTML obtidas na recolha em lote; Oeiras: uma página HTML, sem novos candidatos.",
-    "Mafra: pesquisa manual recuperou dossiers de PP e UE; falta descarregar e verificar as peças individuais."
+    "Mafra: pesquisa manual recuperou dossiers de PP e UE; falta descarregar e verificar as peças individuais.",
+    "CRUS: HTTP 429 em Cascais, Loures, Mafra, Palmela e Sintra; 13 municípios com paginação integral."
   ],
   "candidateFiles": [
     "data/aml-bulk-document-discovery.json",
@@ -875,6 +878,114 @@
       "resultLocation": "data/aml-document-access-verification.json (ramo isolado)",
       "integration": "Integrado no ramo main",
       "commit": "7885525b8e7b230f32db8d2a31545b227c7ef53d"
+    },
+    "failureBreakdown": {
+      "lisboa403": 501,
+      "dgtWmsTimeout": 165,
+      "oeirasInteractive517": 25,
+      "ssaigtTLSHostnameMismatch": 18,
+      "mafraTimeout": 15,
+      "other": 31,
+      "note": "Grupos observados no lote anterior. Não contornar restrições, não classificar como inexistência."
     }
+  },
+  "parameterCoverage": {
+    "path": "data/aml-pdm-parameter-rules.json",
+    "additionalRules": 48,
+    "municipalitiesWithReferenceLogic": 18,
+    "municipalitiesFullyValidated": null,
+    "originalNineNotReaudited": true,
+    "originalHistoricalTables": 2,
+    "byMunicipality": [
+      {
+        "municipio": "alcochete",
+        "observedDesignations": 30,
+        "matchedReferences": 4,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 4
+      },
+      {
+        "municipio": "almada",
+        "observedDesignations": 34,
+        "matchedReferences": 4,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 1
+      },
+      {
+        "municipio": "amadora",
+        "observedDesignations": 7,
+        "matchedReferences": 4,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 3
+      },
+      {
+        "municipio": "loures",
+        "observedDesignations": 42,
+        "matchedReferences": 12,
+        "ambiguous": 0,
+        "completePages": false,
+        "rules": 12
+      },
+      {
+        "municipio": "mafra",
+        "observedDesignations": 16,
+        "matchedReferences": 2,
+        "ambiguous": 0,
+        "completePages": false,
+        "rules": 2
+      },
+      {
+        "municipio": "odivelas",
+        "observedDesignations": 16,
+        "matchedReferences": 8,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 8
+      },
+      {
+        "municipio": "oeiras",
+        "observedDesignations": 24,
+        "matchedReferences": 21,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 6
+      },
+      {
+        "municipio": "sesimbra",
+        "observedDesignations": 14,
+        "matchedReferences": 0,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 8
+      },
+      {
+        "municipio": "vila franca de xira",
+        "observedDesignations": 33,
+        "matchedReferences": 4,
+        "ambiguous": 0,
+        "completePages": true,
+        "rules": 4
+      }
+    ],
+    "notes": "Referências estruturadas para nove municípios adicionais. O código original cobre outros nove parcialmente. Correspondência não equivale a norma eficaz, cobertura numérica integral ou capacidade edificatória."
+  },
+  "crusDesignationAudit": {
+    "path": "data/aml-crus-designation-coverage.json",
+    "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49574504924",
+    "municipalities": 18,
+    "completePages": 13,
+    "partialMunicipalities": [
+      "cascais",
+      "loures",
+      "mafra",
+      "palmela",
+      "sintra"
+    ],
+    "observedFeatures": 10213,
+    "observedDesignationVersionCombinations": 439,
+    "note": "CRUS harmonizada não substitui planta regulamentar; cinco municípios retornaram 429 após 1000 polígonos, sem presumir exaustividade."
   }
 }
