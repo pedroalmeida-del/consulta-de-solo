@@ -94,6 +94,14 @@ const fixture=String.raw`
  await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
  check(!root.textContent.includes("Construção por IUS máximo (loteamento)"),"não aplicar índice loteamento à obra avulsa no PDF");
  check(root.textContent.includes("Dependente")==false||root.textContent.includes("Levantar alturas"),"interpretação morfológica");
+ await lpBuildReport({...setCtx,pending:1},{area:1699.03,existing:null,target:null,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
+ check(!root.textContent.includes("849,52"),"não mostrar cenário se fontes ainda pendentes");
+ check(root.textContent.includes("Ficha gerada antes do fim da consulta"),"estado da consulta explícito");
+ await lpBuildReport(setCtx,{area:2000,existing:null,target:null,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
+ check(!root.textContent.includes("849,52"),"não calcular se áreas divergentes");
+ check(root.textContent.includes("Área indicada e área medida não coincidem"),"explicar divergência");
+ check(root.textContent.includes("Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"),"designação exata");
+ check(!root.textContent.includes("Solo Urbano · Espaço Habitacional · Solo Urbano"),"sem duplicação da classe");
  root.innerHTML=saved;
 
  document.body.dataset.test="passed";
