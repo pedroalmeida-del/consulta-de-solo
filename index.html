@@ -1032,7 +1032,7 @@
     if(!lpLibraryPromise)lpLibraryPromise=fetch("./data/aml-document-library.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(d=>{if(!Array.isArray(d.records)||!Array.isArray(d.sources))throw Error("Inventário inválido");return d;}).catch(e=>{lpLibraryPromise=null;throw e;});
     return lpLibraryPromise;
   }
-  const lpLegalStatusLabels={publicacao_confirmada:"Publicação aprovada confirmada",procedimento:"Procedimento anunciado — não eficaz por si só",historico_procedimento:"Histórico / procedimento — triagem",por_validar:"Vigência por validar"};
+  const lpLegalStatusLabels={publicacao_confirmada:"Publicação aprovada confirmada",procedimento:"Procedimento anunciado — não eficaz por si só",historico_procedimento:"Histórico / procedimento — triagem",revogado:"Revogação confirmada",por_validar:"Vigência por validar"};
   function lpDocVerified(r){return r.legalStatus==="publicacao_confirmada"&&!!r.legalChecked&&!!r.legalSource;}
   const lpDocTopics=["PDM","PP / PU","UOPG / SUOPG","UE","Loteamentos / alvarás","AUGI","ARU / ORU","PIP","RMUE","Condicionantes"];
   function lpDocCategory(t){
@@ -1085,7 +1085,7 @@
       const render=()=>{
         const base=data.records.filter(r=>!sel.value||r.municipio===sel.value);
         const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);
-        const found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.relatedZones||[])].join(" ")).includes(t)));
+        const found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.relatedZones||[])].join(" ")).includes(t)));
         found.sort((a,b)=>Number(!!b.zone)-Number(!!a.zone)||a.municipio.localeCompare(b.municipio,"pt")||a.title.localeCompare(b.title,"pt"));
         const size=30,pages=Math.max(1,Math.ceil(found.length/size));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();
         status.textContent=found.length+" referências na seleção · "+base.filter(lpDocVerified).length+" atos aprovados verificados no âmbito municipal selecionado · "+data.records.length+" no inventário auxiliar";
@@ -1840,12 +1840,13 @@
    planExtentCache.set(rec.endpoint,b);return b;
  }
  let planCatalogPromise=null;
+ function lpRevokedPlan(m,title){const key=amlNorm(m),name=amlNorm(title);return key==="lisboa"&&/parque oriente/.test(name)||key==="seixal"&&/vale de chicharos/.test(name);}
  function loadPlanCatalogue(){if(!planCatalogPromise)planCatalogPromise=json("data/aml-plan-catalog.json").then(d=>{if(!Array.isArray(d.records)||!d.records.length)throw Error("Catálogo inválido");return d;}).catch(e=>{planCatalogPromise=null;throw e;});return planCatalogPromise;}
  async function mountPlanCatalogue(host,municipality,point,pointSignal){const summary=host.tagName==="DETAILS"?host.querySelector("summary"):null;
    const body=lpEl("div","lp-plan-body");host.append(body);let status=lpEl("p","lp-note","A carregar catálogo local…");body.append(status);
-   try{const data=await loadPlanCatalogue();if(!host.isConnected)return;let records=data.records.filter(r=>!municipality||amlNorm(r.municipio)===municipality);
+   try{const data=await loadPlanCatalogue();if(!host.isConnected)return;let records=data.records.filter(r=>!municipality||amlNorm(r.municipio)===municipality);const before=records.length;records=records.filter(r=>!lpRevokedPlan(r.municipio,r.title));const removed=before-records.length;
      if(summary)summary.textContent="PU / PP — catálogo municipal ("+records.length+" serviços)";
-     status.textContent=records.length+" serviços catalogados · metadados de "+data.date.split("-").reverse().join("/")+". Não comprova incidência, vigência nem cobertura integral.";
+     status.textContent=records.length+" serviços catalogados · metadados de "+data.date.split("-").reverse().join("/")+(removed?" · "+removed+" serviços revogados excluídos":"")+". Catálogo auxiliar: não comprova incidência, vigência nem cobertura integral.";
      if(!records.length){amlLink(body,"Pesquisar instrumentos eficazes no SNIT",amlSnit);return;}
      const row=lpEl("div","lp-plan-filters"),queryInput=lpEl("input","lp-layer-filter"),type=lpEl("select");queryInput.type="search";queryInput.placeholder="Procurar plano ou localidade";queryInput.setAttribute("aria-label","Pesquisar plano");
      for(const [v,label] of [["","PU e PP"],["PP","PP"],["PU","PU"]])type.add(new Option(label,v));type.setAttribute("aria-label","Tipo de plano");row.append(queryInput,type);body.append(row);
