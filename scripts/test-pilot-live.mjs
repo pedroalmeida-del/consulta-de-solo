@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {openAmlBrowser,amlFixtures} from './test-aml-browser.mjs';
 
-const cases=[
+const samples=[
   {id:'setubal',city:'setubal',pt:[-8.8300833325992,38.53721645787658],fid:[202405],expect:/Cartografia anterior/i},
   {id:'fronteira',city:'setubal',pt:[-8.829878715267022,38.538457411219746],fid:[201999,202132,202405],expect:/classificaç.*vers/i},
   {id:'reservas',city:'seixal',pt:[-9.136,38.583],layers:[641,643,845],expect:/REN — delimitação municipal/},
@@ -15,6 +15,7 @@ const cases=[
   {id:'palmela-198',city:'palmela',pt:[-8.910280272260923,38.63886318811724],layers:[0,3],lot:198,oid:7226,amendments:[2,4],expect:/fração O, loja 14/},
   {id:'limite-lote',city:'palmela',pt:[-8.911575505771543,38.638908850204125],layers:[0,3],expect:/Plantas com aditamentos distintos \(3, 4\)/},
 ];
+const cases=process.argv.includes('--seixal-lotes')?samples.filter(c=>c.id.startsWith('seixal-')):samples;
 const remote=new Map([
   ['https://ogcapi.dgterritorio.gov.pt/collections/crus/items','crus'],
   ['https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/0/query',0],
@@ -61,7 +62,17 @@ try{
       for(const id of c.layers||[])assert(c.observed[id]?.length,'Sem registo municipal '+id);
       if(c.id==='fronteira')assert.equal(await page.locator('#lp-pq-zone b').count(),3);
       if(c.id==='reservas')for(const s of ['REN —','RAN —','Risco de incêndio'])assert(quick.includes(s),s);
-      if(c.id==='seixal-4233')await page.waitForSelector('#lp-planning .lp-zone-docs p',{state:'attached',timeout:3500});
+      if(c.id==='seixal-4233'){
+        await page.waitForSelector('#lp-planning .lp-zone-docs p',{state:'attached',timeout:3500});
+        await page.locator('#lp-lot-number').fill('27');
+        await page.locator('#lp-lot-docs a[href*="aviso_aditamento_10_2024.pdf"]').waitFor({timeout:3500});
+        assert.match(await page.locator('#lp-lot-note').innerText(),/uniu os lotes 26 e 27/);
+      }
+      if(c.id==='seixal-4228'){
+        assert.equal(await page.locator('#lp-lot-number').inputValue(),'');
+        await page.locator('#lp-lot-number').fill('27');
+        assert.match(await page.locator('#lp-lot-note').innerText(),/por localizar/);
+      }
       const screen=quick+' '+await page.locator('#lp-planning').textContent();
       if(c.id==='limite-lote'){
         assert.deepEqual(c.observed[3],[7226]);
@@ -106,6 +117,7 @@ try{
       }
       if(c.id==='reservas')for(const s of ['RAN —','Risco de incêndio'])assert(text.includes(s),s);
       if(c.id==='seixal-4233'){
+        assert.match(await report.locator('.lp-r-capacity').innerText(),/Lote 27 declarado.*uniu os lotes 26 e 27/);
         assert.equal(await report.locator('a[href*="aviso_aditamento_10_2024.pdf"]').count(),1);
         assert(!text.includes('408 m²'),'O aviso não identifica o lote selecionado.');
       }
@@ -136,7 +148,7 @@ try{
     }
   }
 }finally{await h.close();}
-await fs.writeFile('test-output/piloto-aml.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
+await fs.writeFile(cases===samples?'test-output/piloto-aml.json':'test-output/piloto-seixal-lotes.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
 assert.deepEqual(problems,[]);
 assert.equal(results.length,cases.length);
 console.log('Pontos com respostas CRUS e camadas indicadas reais. As restantes fontes e imagens são simuladas.');

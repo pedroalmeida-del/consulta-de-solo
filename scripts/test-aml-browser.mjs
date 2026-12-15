@@ -160,6 +160,8 @@ async function installRoutes(context, state, vendor) {
       return payload({layers: ['Planos de Pormenor', 'PMOTs', 'Alvarás', 'UOPG']
         .map((name, id) => ({name, id}))});
     }
+    const lotKey=url.pathname.match(/\/(GestaoUrbanistica|SERV_GEST_MUNI_INTER)\/MapServer\/(0|3|957)\/query\/?$/i)?.[2];
+    if(lotKey&&state.lotLayers?.[lotKey])return payload(collection(state.lotLayers[lotKey]));
     if (/\/query\/?$/i.test(url.pathname) || url.searchParams.get('request') === 'GetFeature') {
       return payload({...collection(), crs: {properties: {name: 'EPSG:3763'}}});
     }
@@ -504,7 +506,17 @@ async function verifyLocalLayers({page,state,select}){
     await select(sample);
     const here=panel.locator('[data-layer="here-renv"]');
     assert.equal(state.localTest.calls,0);
-    assert.equal(await panel.locator('[data-layer="here-crus"]').count(),1);
+    const base=panel.locator('[data-layer="here-crus"]'),zones=page.locator('#btZones');
+    const coords=await page.locator('#lp-pq-coords').textContent();
+    assert.equal(await base.getAttribute('aria-pressed'),'true');
+    await base.click();
+    assert.equal(await zones.getAttribute('aria-pressed'),'false');
+    assert(await page.locator('#legend').isHidden());
+    await zones.click();
+    assert.equal(await base.getAttribute('aria-pressed'),'true');
+    assert(await page.locator('#legend').isVisible());
+    await base.click();
+    assert.equal(await page.locator('#lp-pq-coords').textContent(),coords);
     assert(await panel.locator('#lp-local-radius').isHidden());
     await here.click();
     assert.equal(await here.getAttribute('aria-pressed'),'true');
@@ -536,7 +548,90 @@ async function verifyLocalLayers({page,state,select}){
     assert(await radius.isHidden());
     assert.equal(await output.innerText(),'');
     assert.equal(await panel.locator('[aria-pressed="true"].lp-map-item').count(),0);
+    await base.click();
+    assert.equal(await zones.getAttribute('aria-pressed'),'true');
   }finally{state.localTest=null;}
+}
+
+async function verifyLotNumber({page,state,select,preview}){
+  const palm=fixtures.find(f=>f.municipio==='palmela'),seixal=fixtures.find(f=>f.municipio==='seixal');
+  const panel=page.locator('#lp-lot-check'),number=panel.locator('input');
+  const capacity=page.locator('#lp-pq-capacity'),report=page.locator('#lp-report-preview .lp-r-capacity');
+  const lot={...feature(palm),properties:{n_lote:'012-A',n_processo:'SIM-1',area_lote:452,
+    n_pisos_ac:3,n_pisos_ab:1,n_fogos:6,n_estacion:9,a_brt_cons:789,cercea:9.5,cota_solei:12}};
+  const parent={...feature(palm),properties:{nprocesso:'SIM-1',numalvara:'SIM-33',numtotalfogos:224,
+    plantasintesepdf:'https://example.org/planta.pdf'}};
+  try{
+    state.lotLayers={0:[parent],3:[lot]};
+    await select(palm);
+    assert.match(await panel.innerText(),/Lote 012-A no mapa · Alvará SIM-33/);
+    await number.fill('012-a');
+    assert.match(await panel.innerText(),/Número coincidente/);
+    assert.equal(await panel.locator('a[href="https://example.org/planta.pdf"]').count(),1);
+    const metrics=[/N.º de pisos acima da cota\s*3/,/N.º de pisos abaixo da cota\s*1/,/Estacionamento\s*9/,/N.º de fogos\s*6/,/Cércea\s*9,5 m/];
+    await preview();
+    for(const node of [capacity,report]){
+      const body=await node.textContent();
+      for(const field of metrics)assert.match(body,field);
+      assert.doesNotMatch(body,/224|N.º máximo de fogos/);
+    }
+    await closeDialogs(page);
+    const areaField=page.locator('#lp-pq-area');
+    await areaField.fill('');
+    await capacity.locator('.lp-pq-area-suggest').click();
+    assert.equal(await areaField.inputValue(),'452');
+    await number.fill('12-A');
+    assert.equal(await areaField.inputValue(),'');
+    await areaField.fill(area);
+    await number.fill('12-B');
+    assert.equal(await areaField.inputValue(),area);
+    await number.fill('12-A');
+    assert.match(await panel.innerText(),/Indicou o lote 12-A/);
+    assert.doesNotMatch(await capacity.innerText(),/789/);
+    await preview();
+    assert.match(await report.innerText(),/Indicou o lote 12-A/);
+    assert.doesNotMatch(await page.locator('#lp-report-preview').innerText(),/789 m²|Cota de soleira\s*12 m|N.º de fogos\s*6/);
+    await closeDialogs(page);
+    state.lotLayers[0]=[];
+    await select(palm);
+    await number.fill('012-A');
+    assert.match(await panel.innerText(),/correspondência é incerta/);
+    assert.doesNotMatch(await capacity.innerText(),/789/);
+    state.lotLayers[0]=[parent];
+    const edge=structuredClone(lot);
+    for(const p of edge.geometry.coordinates[0])if(p[0]<palm.pt[0])p[0]=palm.pt[0];
+    state.lotLayers[3]=[edge];
+    await select(palm);
+    assert.match(await panel.innerText(),/correspondência é incerta/);
+    assert.doesNotMatch(await capacity.innerText(),/789/);
+    state.lotLayers={957:[{...feature(seixal),properties:{OBJECTID:4228,id_lot:'30A82',alvara:'8/88',numtotalfogos:224}}]};
+    await select(seixal);
+    assert.equal(await number.inputValue(),'');
+    assert.match(await panel.innerText(),/Sabe o número do lote/);
+    await number.fill('7-B');
+    await preview();
+    for(const node of [panel,report]){
+      assert.match(await node.textContent(),/Lote 7-B declarado, por localizar.*8\/88/);
+      assert.doesNotMatch(await node.textContent(),/224/);
+    }
+    await closeDialogs(page);
+    state.lotLayers[957][0].properties={OBJECTID:4233,id_lot:'95A73',alvara:'4/81;10/24'};
+    await select(seixal);
+    await number.fill('27');
+    await panel.locator('a[href*="aviso_aditamento_10_2024.pdf"]').waitFor();
+    await page.locator('#lp-pq-area').fill(area);
+    await preview();
+    for(const node of [panel,report]){
+      assert.match(await node.textContent(),/uniu os lotes 26 e 27 num único lote com o número 26/);
+      assert.doesNotMatch(await node.textContent(),/408 m²/);
+    }
+    await closeDialogs(page);
+    await number.fill('27-A');
+    assert.doesNotMatch(await panel.innerText(),/uniu os lotes/);
+    await select(fixtures.find(f=>f.municipio==='lisboa'));
+    assert.equal(await panel.isVisible(),false);
+    assert.equal(await number.inputValue(),'');
+  }finally{state.lotLayers=null;await closeDialogs(page);}
 }
 
 async function verifyHistoricalLibrary({page}){
@@ -978,6 +1073,7 @@ async function run() {
     await verifySearch(harness);
     await verifyPointNavigation(harness);
     await verifyLocalLayers(harness);
+    await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
     await verifyStreet(harness);
     await verifyStoreys(harness);
