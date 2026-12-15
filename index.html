@@ -1382,10 +1382,13 @@
   }
   function lpRuleAlias(v){return amlNorm(v).replace(/[\u2010-\u2015_.,:;()\/\-]+/g," ").replace(/\s+/g," ").trim();}
   function lpAdditionalRuleMatches(data,m,labels,classe,target="zone"){
-    const keys=new Set(labels.filter(Boolean).map(lpRuleAlias).filter(Boolean));
+    const keys=labels.filter(Boolean).map(lpRuleAlias).filter(Boolean);
     const pool=data.rules.filter(r=>r.municipio===m&&(r.target||"zone")===target);
-    const matches=pool.filter(r=>r.aliases.some(a=>keys.has(lpRuleAlias(a))));
-    if(matches.length)return matches;
+    // Prioridade à designação oficial específica; só recorrer à categoria genérica na ausência de correspondência.
+    for(const key of keys){
+      const matches=pool.filter(r=>r.aliases.some(a=>lpRuleAlias(a)===key));
+      if(matches.length)return matches;
+    }
     return target==="zone"?pool.filter(r=>r.matchClass&&lpRuleAlias(r.matchClass)===lpRuleAlias(classe)):[];
   }
   function lpRenderAdditionalRule(host,r,meta){
