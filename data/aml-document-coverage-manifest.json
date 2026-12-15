@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15-parameter-crus",
+  "version": "2026-12-15-odivelas-legal",
   "purpose": "Inventário de cobertura e lacunas, não certificação de vigência. Inventários temáticos sobrepõem-se entre si e com referências documentais; não somar como documentos únicos.",
   "documentFiles": [
     "data/aml-document-library.json",
@@ -7,7 +7,7 @@
     "data/aml-supplemental-document-library.json",
     "data/aml-legal-link-audit.json"
   ],
-  "uniqueMunicipalityUrlReferences": 2448,
+  "uniqueMunicipalityUrlReferences": 2458,
   "perMunicipality": [
     {
       "municipio": "alcochete",
@@ -142,12 +142,12 @@
     },
     {
       "municipio": "cascais",
-      "documentReferences": 300,
+      "documentReferences": 303,
       "byTopic": {
         "PDM": 10,
         "PP / PU": 162,
         "UE": 6,
-        "PP": 111,
+        "PP": 114,
         "Outros": 2,
         "AUGI": 3,
         "UOPG / SUOPG": 1,
@@ -157,8 +157,9 @@
       },
       "legalStatuses": {
         "por_validar": 283,
-        "historico_procedimento": 14,
-        "publicacao_confirmada": 3
+        "historico_procedimento": 15,
+        "publicacao_confirmada": 4,
+        "procedimento": 1
       },
       "planServiceRecords": 18,
       "sourceCount": 21,
@@ -210,19 +211,20 @@
     },
     {
       "municipio": "loures",
-      "documentReferences": 122,
+      "documentReferences": 123,
       "byTopic": {
         "UE": 106,
         "PDM": 7,
         "Outros": 1,
         "Condicionantes": 3,
         "RMUE": 3,
-        "AUGI": 2
+        "AUGI": 2,
+        "PP": 1
       },
       "legalStatuses": {
         "por_validar": 113,
         "historico_procedimento": 1,
-        "publicacao_confirmada": 6,
+        "publicacao_confirmada": 7,
         "procedimento": 2
       },
       "planServiceRecords": 4,
@@ -345,18 +347,19 @@
     },
     {
       "municipio": "odivelas",
-      "documentReferences": 210,
+      "documentReferences": 212,
       "byTopic": {
-        "PDM": 8,
+        "PDM": 9,
         "RMUE": 2,
         "Loteamentos": 1,
         "PP": 2,
         "UE": 195,
-        "AUGI": 2
+        "AUGI": 2,
+        "Condicionantes": 1
       },
       "legalStatuses": {
-        "publicacao_confirmada": 6,
-        "por_validar": 201,
+        "publicacao_confirmada": 7,
+        "por_validar": 202,
         "procedimento": 1,
         "historico_procedimento": 2
       },
@@ -478,19 +481,21 @@
     },
     {
       "municipio": "sesimbra",
-      "documentReferences": 132,
+      "documentReferences": 133,
       "byTopic": {
         "PP / PU": 101,
         "PDM": 24,
         "Outros": 3,
         "Loteamentos": 1,
         "PU": 2,
-        "RMUE": 1
+        "RMUE": 1,
+        "PP": 1
       },
       "legalStatuses": {
         "por_validar": 129,
         "publicacao_confirmada": 2,
-        "historico_procedimento": 1
+        "historico_procedimento": 1,
+        "procedimento": 1
       },
       "planServiceRecords": 10,
       "sourceCount": 2,
@@ -539,11 +544,11 @@
     },
     {
       "municipio": "sintra",
-      "documentReferences": 44,
+      "documentReferences": 45,
       "byTopic": {
         "PP / PU": 10,
         "UE": 7,
-        "RMUE": 2,
+        "RMUE": 3,
         "PDM": 5,
         "PU": 5,
         "AUGI": 2,
@@ -552,7 +557,7 @@
       },
       "legalStatuses": {
         "por_validar": 23,
-        "publicacao_confirmada": 19,
+        "publicacao_confirmada": 20,
         "procedimento": 2
       },
       "planServiceRecords": 5,
@@ -571,7 +576,7 @@
     },
     {
       "municipio": "vila franca de xira",
-      "documentReferences": 68,
+      "documentReferences": 70,
       "byTopic": {
         "PDM": 8,
         "RMUE": 1,
@@ -579,7 +584,7 @@
         "UE": 33,
         "ARU / ORU": 8,
         "Outros": 1,
-        "PP": 2,
+        "PP": 4,
         "UOPG": 3,
         "Alvará AUGI": 9,
         "Condicionantes": 1
@@ -587,7 +592,7 @@
       "legalStatuses": {
         "por_validar": 63,
         "publicacao_confirmada": 4,
-        "procedimento": 1
+        "procedimento": 3
       },
       "planServiceRecords": 2,
       "sourceCount": 11,
@@ -830,6 +835,12 @@
       "municipio": "mafra",
       "source": "https://assembleia.cm-mafra.pt/sessoes/89",
       "note": "Casal do Muxarro: votação agendada 16-12-2026, não concluída à data de auditoria."
+    },
+    {
+      "municipio": "odivelas",
+      "source": "https://diariodarepublica.pt/dr/detalhe/aviso/3273-2026-1049506933",
+      "effectiveDate": "2026-02-16",
+      "note": "Art. 44.º-A e Anexo XI: restrições de edificação ARPSI; consultar planta 17 e aplicar regime mais restritivo face ao art. 44.º. A ligação à geometria específica ainda não foi validada."
     }
   ],
   "legalPlanBaselines": [
@@ -869,7 +880,7 @@
       "excludedIrrelevant": 2,
       "remainingReview": "Confirmar pertinência, conteúdo integral e eficácia."
     },
-    "note": "Verificação técnica por URL, incluindo serviços WMS. Resposta HTTP/assinatura não prova conteúdo integral, aplicabilidade ou vigência. Todos os 165 endpoints WMS do lote devolveram erro de rede; não interpretar como ausência de planos.",
+    "note": "Verificação técnica por URL, incluindo serviços WMS. Resposta HTTP/assinatura não prova conteúdo integral, aplicabilidade ou vigência. Todos os 165 endpoints WMS do lote devolveram erro de rede; não interpretar como ausência de planos. A auditoria refere-se ao lote original de 3.266 endereços, não abrange novas referências desta revisão.",
     "continuation": {
       "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49569132429",
       "branch": "aml-document-verification-20261215",
@@ -891,7 +902,7 @@
   },
   "parameterCoverage": {
     "path": "data/aml-pdm-parameter-rules.json",
-    "additionalRules": 48,
+    "additionalRules": 55,
     "municipalitiesWithReferenceLogic": 18,
     "municipalitiesFullyValidated": null,
     "originalNineNotReaudited": true,
@@ -940,10 +951,10 @@
       {
         "municipio": "odivelas",
         "observedDesignations": 16,
-        "matchedReferences": 8,
+        "matchedReferences": 16,
         "ambiguous": 0,
         "completePages": true,
-        "rules": 8
+        "rules": 15
       },
       {
         "municipio": "oeiras",
@@ -970,7 +981,7 @@
         "rules": 4
       }
     ],
-    "notes": "Referências estruturadas para nove municípios adicionais. O código original cobre outros nove parcialmente. Correspondência não equivale a norma eficaz, cobertura numérica integral ou capacidade edificatória."
+    "notes": "Referências estruturadas para nove municípios adicionais. O código original cobre outros nove parcialmente. Correspondência não equivale a norma eficaz, cobertura numérica integral ou capacidade edificatória. Odivelas: 16/16 designações observadas com referência, sem certificar vigência ou sobreposições."
   },
   "crusDesignationAudit": {
     "path": "data/aml-crus-designation-coverage.json",
