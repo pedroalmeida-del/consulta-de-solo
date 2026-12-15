@@ -106,7 +106,9 @@ assert(env.interpretRule({rows:[["Habitação","Interdita"]],area:1000,use:"Habi
 const cs=(kind,values,verified=true,area=1000,rule=null)=>env.contextScenario({profile:{kind},values,area,rule,verified});
 assert.equal(cs("setubal1",{meanHeight:8,maxHeight:11}).value,8);
 assert.equal(cs("setubal1",{meanHeight:13,maxHeight:14}).value,12.5);
-assert.equal(cs("setubal1",{meanHeight:10,maxHeight:9}),null);
+// The mean and the maximum refer to potentially distinct legally relevant contexts.
+assert.equal(cs("setubal1",{meanHeight:10,maxHeight:9}).value,9);
+assert.equal(cs("setubal1",{meanHeight:0,maxHeight:9}),null);
 assert.equal(cs("setubal2",{maxHeight:30}).value,28);
 assert.equal(cs("setubal2",{maxHeight:20},false),null);
 assert.equal(cs("palmela",{roadArea:800},true,1000,{index:.5,road:.75}).value,600);
