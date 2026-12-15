@@ -84,9 +84,9 @@ const fixture=String.raw`
  const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=";
  const map=await lpReportLocationMap(setCtx,async()=>png);
  check(map.querySelectorAll("svg image").length>0&&map.querySelector("svg path"),"mapa de localização com geometria e tiles");
- check(map.textContent.includes("OpenStreetMap contributors"),"atribuição cartográfica");
+ check(map.textContent.includes("Ortofotografia DGT 2025"),"atribuição cartográfica");
  const fallback=await lpReportLocationMap(setCtx,async()=>{throw Error("tile indisponível");});
- check(fallback.textContent.includes("Cartografia de fundo indisponível"),"falha de cartografia explícita");
+ check(fallback.textContent.includes("Fotografia aérea DGT indisponível"),"falha de fotografia aérea explícita");
  const loures={...ctx,total:2000,municipalities:["loures"],exactLot:null,hits:[],zones:[{p:{municipio:"loures",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Habitacional de teste"},area:2000,versionUnique:true}],covered:2000};
  await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Loteamento"});
  check(root.textContent.includes("Construção por IUS máximo (loteamento)"),"motor incluído no PDF");
@@ -102,6 +102,13 @@ const fixture=String.raw`
  check(root.textContent.includes("Área indicada e área medida não coincidem"),"explicar divergência");
  check(root.textContent.includes("Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"),"designação exata");
  check(!root.textContent.includes("Solo Urbano · Espaço Habitacional · Solo Urbano"),"sem duplicação da classe");
+ const source="https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087";
+ const reference=lpEl("div","","Estacionamento (art. 143.º)");lpInlineArticle(reference,source);
+ const a143=reference.querySelector("a");check(a143&&a143.textContent==="art. 143.º"&&decodeURIComponent(a143.href).includes("Dimensionamento do estacionamento"),"link direto do art. 143.º para a epígrafe oficial");
+ const other=lpEl("div","","Caves (art. 123.º, n.º 15)");lpInlineArticle(other,source);check(other.querySelectorAll("a").length===1&&decodeURIComponent(other.querySelector("a").href).includes("Artigo 123.º"),"número do artigo, não do n.º");
+ const table=lpEl("div");lpReportTable(table,[["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo"]],source);
+ check(table.querySelector("td a")?.href===a143.href,"artigo clicável dentro do quadro PDF");
+ const untrusted=lpEl("div","","Art. 143.º");lpInlineArticle(untrusted,"javascript:alert(1)");check(!untrusted.querySelector("a"),"não criar ligação insegura");
  root.innerHTML=saved;
 
  document.body.dataset.test="passed";
