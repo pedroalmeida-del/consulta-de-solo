@@ -68,3 +68,18 @@ O revisor independente `auditoria_perimetro` reproduziu os cortes em JSTS 2.7.1,
 `node scripts/test-palmela-area.mjs` importa o GeoJSON no navegador e verifica as duas classes, o aviso residual, o conflito de plantas e a suspensão do cálculo no relatório e na impressão. Usa a resposta real da camada 4 de PlantasLocalizacao no lugar da camada 0 de GestaoUrbanistica e simula as outras fontes, exceto a CRUS. Produz `test-output/palmela-area.json` e `test-output/palmela-perimetro.pdf`. Falta a planta de síntese vigente com identificação de um lote individual para uma avaliação por lote.
 
 O teste separado `node scripts/test-aml-browser.mjs` compara um polígono simulado com uma única classe antes e depois de uma interseção REN de cerca de 0,005 m². Com todas as fontes disponíveis, só o primeiro caso permite estimativa. No segundo, a camada fica visível, o relatório pede confirmação do limite e não afirma ausência de incidências.
+
+## Cobertura vetorial da REN
+
+Em 15/12/2026, `node scripts/audit-ren-aml.mjs` percorreu cinco páginas e conferiu os 416 identificadores da [camada SRUP da DGT](https://ogcapi.dgterritorio.gov.pt/collections/srup_ren_areal/items?f=json&limit=100&skipGeometry=true). O cruzamento por nome e código municipal deu o mesmo resultado. Há registos em 12 municípios da AML. A existência de um registo não demonstra que o território esteja todo coberto. A falta de um registo municipal impede excluir a incidência por uma consulta vazia.
+
+| Sem registo municipal nessa camada | Verificação independente e seguimento |
+| --- | --- |
+| Alcochete | A [CCDR LVT em 2024](https://www.ccdr-lvt.pt/wp-content/uploads/2024/11/PCA_praia-moinhos_EIA1631_2023.pdf#page=22) referiu a delimitação em curso. Confirmar se houve publicação posterior. |
+| Barreiro | O [guia da CCDR LVT](https://cnt.dgterritorio.gov.pt/sites/default/files/Manual-REN_Guia-Metodologico.pdf#page=172) identifica a RCM 116/97. Pedir a carta aplicável e alterações. |
+| Montijo | A [avaliação de um projeto em 2026](https://www.ccdr-lvt.pt/wp-content/uploads/2026/03/DIA-quinta-taipadas-sul-en10-1768-2025.pdf#page=19) refere falta de publicação à data. Verificar os atos posteriores e a delimitação oficial. |
+| Amadora, Loures, Sesimbra | O [catálogo de metadados](../data/aml-pdm-ren-source-catalog.json) referencia cartas. O catálogo e a camada automática têm âmbitos diferentes. Conferir a versão cartográfica e a incidência por terreno. |
+
+O revisor `auditoria_ren` confirmou a necessidade de suspender os cálculos dependentes e de preservar as fontes municipais complementares. Se a área continuar sem delimitação, verificar os pressupostos do [artigo 42.º do RJREN](https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34501775-47948175) com a [CCDR LVT](https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/reserva-ecologica-nacional-ren-faq/). As decisões para projetos concretos não se estendem automaticamente a outros prédios.
+
+A ficha rápida e o relatório identificam os seis casos e mantêm os indicadores municipais. Os testes cobrem seleção por ponto e por área, incluindo terreno entre concelhos. O auditor automático falha se mudar a lista de municípios sem registo ou se a paginação perder elementos. Reavaliar as fontes antes de retirar avisos.

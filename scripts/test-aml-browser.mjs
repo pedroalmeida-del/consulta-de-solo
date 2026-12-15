@@ -268,6 +268,17 @@ async function verifyIdentity(page, fixture) {
   const item = report.locator('.lp-r-item').filter({hasText: fixture.designation}).first();
   assert(await item.isVisible(), 'Designação CRUS no relatório');
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
+  const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
+  const warning = 'REN · cobertura vetorial da DGT por confirmar';
+  const findings = await page.locator('#lp-pq-findings').innerText();
+  const details = await report.innerText();
+  assert.equal(findings.includes(warning),gap);
+  assert.equal(details.includes(warning),gap);
+  if (gap) {
+    assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
+    assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
+    assert.match(details,/Viabilidade não determinada/);
+  }
   return item;
 }
 

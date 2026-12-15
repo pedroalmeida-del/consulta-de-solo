@@ -115,9 +115,9 @@
     },
     {
       "id": "PDM-006",
-      "titulo": "Verificar a cobertura vetorial da REN em Alcochete, Barreiro e Montijo",
+      "titulo": "Verificar a cobertura vetorial da REN nos 18 municípios da AML",
       "prioridade": "P1",
-      "estado": "em_curso",
+      "estado": "concluida",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-002"],
@@ -126,15 +126,20 @@
         { "id": "ficha", "descricao": "Distinguir fonte sem cobertura demonstrada de uma consulta local sem correspondências. Testar ficha e relatório." },
         { "id": "auditoria", "descricao": "Verificar as conclusões e os limites das fontes por método independente." }
       ],
-      "evidencias": [],
+      "evidencias": [
+        { "criterio": "fonte", "referencia": "scripts/audit-ren-aml.mjs", "resultado": "416 identificadores distintos em cinco páginas. Seis municípios sem registo pelo nome ou pelo código da camada.", "verificado": true },
+        { "criterio": "ficha", "referencia": "scripts/test-aml-browser.mjs", "resultado": "Chrome confirmou os avisos nos seis concelhos e a sua ausência nos restantes. O teste do mapa cobre polígonos e fronteiras municipais.", "verificado": true },
+        { "criterio": "auditoria", "referencia": "docs/piloto-aml.md#cobertura-vetorial-da-ren", "resultado": "Confronto documental independente. A lacuna de cobertura automática não permite concluir ausência de REN.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_ren", "referencia": "docs/piloto-aml.md#cobertura-vetorial-da-ren", "resultado": "aprovado" },
       "bloqueio": null,
-      "proximo_passo": "Verificar as consultas vetoriais SRUP e os instrumentos de delimitação disponíveis para os três municípios."
+      "proximo_passo": null
     },
     {
       "id": "PDM-007",
       "titulo": "Identificar um lote individual e a planta aprovada do alvará 247 de Palmela",
       "prioridade": "P1",
-      "estado": "aberta",
+      "estado": "em_curso",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-005"],

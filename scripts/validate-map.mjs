@@ -88,6 +88,14 @@ const residualOnly={...gateBase,residuals:['CRUS · outra classificação']};
 assert(!env.interpretGate(residualOnly,{area:1000}).ok);
 assert.match(env.reportDecision(residualOnly).status,/Viabilidade não determinada/);
 assert.match(env.reportDecision(residualOnly).reasons.join(' '),/Interseção residual/);
+for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra']){
+ const noRen={...gateBase,municipalities:['palmela',m]};
+ assert(!env.interpretGate(noRen,{area:1000}).ok);
+ assert(!env.interpretGate({...noRen,point:true},{area:1000}).ok);
+ assert.match(env.reportDecision(noRen).status,/Viabilidade não determinada/);
+ assert.match(env.reportNextAction(noRen),/regime da REN/);
+}
+assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,dtcc:'1502'}}]},{area:1000}).ok);
 const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
 const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
 assert(matchedStart>=0&&matchedEnd>matchedStart&&ogcStart>=0&&ogcEnd>ogcStart,'OGC source missing');
