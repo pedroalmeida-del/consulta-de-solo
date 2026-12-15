@@ -84,6 +84,15 @@ O revisor `auditoria_ren` confirmou a necessidade de suspender os cálculos depe
 
 A ficha rápida e o relatório identificam os seis casos e mantêm os indicadores municipais. Os testes cobrem seleção por ponto e por área, incluindo terreno entre concelhos. O auditor automático falha se mudar a lista de municípios sem registo ou se a paginação perder elementos. Reavaliar as fontes antes de retirar avisos.
 
+### Fontes complementares a verificar
+
+Triagem de 15/12/2026, sem levantamento das reservas de cobertura.
+
+- **Barreiro.** O [portal municipal](https://www.cm-barreiro.pt/viver/ambiente-planeamento-gestao-territorial-e-equipamentos/planeamento-mobilidade-informacao-geografica-gestao-e-regeneracao-urbana/urbanismo/informacao-geografica/) disponibiliza três plantas. A [Planta de Condicionantes II, folha 1](https://www.cm-barreiro.pt/wp-content/uploads/2025/03/04_Condicionantes2.pdf#page=1) contém legendas da REN e da RAN. O cartucho indica maio de 1993, escala 1/25 000. O diretório de publicação de 2025 não identifica a edição cartográfica. A folha antecede a RCM de 1997 e não basta para confirmar a incidência atual.
+- **Montijo.** A [camada municipal 67](https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM/MapServer/67) expõe a referência à planta e ao regulamento do PDM. Confirmar a versão e o estatuto dessa representação antes de a usar como carta de delimitação em vigor.
+- **Loures.** O [serviço municipal de condicionantes de 2025](https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_wfs/MapServer) identifica exclusões, inclusões e reintegrações nas camadas 504, 515 e 516. Isoladamente, esses movimentos não permitem reconstruir a situação completa.
+- **Amadora, Loures e Sesimbra.** Os três pedidos `GetCapabilities` dos serviços WMS do catálogo excederam o tempo de espera de 12 segundos por pedido. Verificar os endereços atuais por consulta direta aos registos SNIG e à CCDR LVT. O tempo de resposta não informa sobre a existência de condicionantes.
+
 ## Lotes do alvará 247
 
 Em 15/12/2026, a equipa confrontou os [polígonos individuais de Palmela](https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/3/query?objectIds=2954,2986,7226&outFields=objectid,n_processo,id_lote,n_lote,area_lote,a_brt_cons&returnGeometry=true&outSR=4326&f=geojson) com o [processo L-30/01](https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/0/query?objectIds=1214&outFields=objectid,nprocesso,numalvara,alteracoes&returnGeometry=true&outSR=4326&f=geojson). A camada 3 usa L-030/01. Há 198 números de lote e dois registos sem número. A associação especial exige coincidência de processo, objeto, código e número de lote, alvará, alterações e perímetro único. Não generalizar a equivalência entre processos com zeros diferentes.
