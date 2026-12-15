@@ -170,8 +170,13 @@ def fetch(u):
         r.raise_for_status()
         if urlparse(r.url).hostname not in ("diariodarepublica.pt","www.diariodarepublica.pt"): raise ValueError("unexpected redirect")
         html=r.text; mode="http"
-        idx,report,local,excerpt=index_document(html,i)
-        if not report["headings"]:
+        try:
+            idx,report,local,excerpt=index_document(html,i)
+            needs_browser=not report["headings"]
+        except ValueError:
+            # The unrendered shell may not yet contain the republication.
+            needs_browser=True
+        if needs_browser:
             html=browser_html(u); mode="browser"; idx,report,local,excerpt=index_document(html,i)
         if not report["headings"]: raise ValueError("no article headings recognized after browser rendering")
         return i,idx,{"source":u,"status":"parsed","retrieval":mode,**report,"verified_fragments":len(idx),"source_sha256":hashlib.sha256(html.encode()).hexdigest()},local,excerpt
