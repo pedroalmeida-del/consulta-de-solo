@@ -50,3 +50,21 @@ O confronto corrigiu a seleção do [artigo 20.º do Montijo](https://diariodare
 A referência de [Almada](https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433) passou para a republicação de 2021 e manteve a ligação original de 1997 no registo. O [Seixal](https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805) assinala a relação entre os artigos 44.º e 80.º para loteamentos e operações de impacto semelhante nos espaços residenciais urbanizados e remete para a [adaptação de 2025](https://diariodarepublica.pt/dr/detalhe/declaracao/131-2025-934154126). Em [Sesimbra](https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982), o artigo 115.º complementa o enquadramento geral sem presumir a subcategoria.
 
 A confirmação de artigos e diplomas não valida todos os números, alíneas, alterações posteriores ou condições aplicáveis a cada prédio. A REN de Alcochete continua por confirmar.
+
+## Perímetro de Palmela
+
+O [objeto municipal 1214](https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer/4/query?objectIds=1214&outFields=objectid,nprocesso,numalvara,numlotes,areatotallotes&returnGeometry=true&outSR=4326&f=geojson) corresponde à operação L-30/01, alvará 247, com 198 lotes declarados. O ponto do piloto pertence à classe habitacional do tipo 1. O perímetro completo abrange também a do tipo 3. A [consulta à DGT](https://ogcapi.dgterritorio.gov.pt/collections/crus/items?f=json&limit=500&bbox=-8.914703822641442,38.63860978290327,-8.907213474233886,38.64092497145772) devolveu quatro candidatos da CRUS, com data de origem de 10/08/2026 e depósito 03.15.08/PDM/03/2026/110.
+
+| Interseção em 15/12/2026 | Esfera sobre WGS84, m² | PT-TM06, m² |
+| --- | ---: | ---: |
+| Perímetro completo | 111 575,31 | 111 672,05 |
+| 235855 · Habitacional tipo 1 | 91 320,75 | 91 400,23 |
+| 236240 · Habitacional tipo 3 | 20 254,56 | 20 271,80 |
+| 235521 · Agrícola de produção | 0,00000146 | 0,01469 |
+| 236305 · Equipamentos propostos | 0 | 0 |
+
+O revisor independente `auditoria_perimetro` reproduziu os cortes em JSTS 2.7.1, incluindo a projeção EPSG 3763. A diferença de área decorre do método de medição. As classes habitacionais ocupam aproximadamente 81,85% e 18,15% em ambos os cálculos. A união cobre o perímetro sem sobreposição de área relevante. O resíduo agrícola passa de um para quatro fragmentos. À escala 1/25 000, é preciso confirmar esse limite na planta municipal. O limiar de apresentação de 0,01 m² é técnico e não representa tolerância legal.
+
+`node scripts/test-palmela-area.mjs` importa o GeoJSON no navegador e verifica as duas classes, o aviso residual, o conflito de plantas e a suspensão do cálculo no relatório e na impressão. Usa a resposta real da camada 4 de PlantasLocalizacao no lugar da camada 0 de GestaoUrbanistica e simula as outras fontes, exceto a CRUS. Produz `test-output/palmela-area.json` e `test-output/palmela-perimetro.pdf`. Falta a planta de síntese vigente com identificação de um lote individual para uma avaliação por lote.
+
+O teste separado `node scripts/test-aml-browser.mjs` compara um polígono simulado com uma única classe antes e depois de uma interseção REN de cerca de 0,005 m². Com todas as fontes disponíveis, só o primeiro caso permite estimativa. No segundo, a camada fica visível, o relatório pede confirmação do limite e não afirma ausência de incidências.

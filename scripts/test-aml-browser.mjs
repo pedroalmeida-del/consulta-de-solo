@@ -117,6 +117,9 @@ async function installRoutes(context, state, vendor) {
     const url = new URL(request.url());
     const payload = (json, status = 200) => route.fulfill({json, status, headers: cors});
     if (vendor.has(url.href)) return route.fulfill({...vendor.get(url.href), headers: cors});
+    if (url.href === 'https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js') {
+      return route.fulfill({path:'node_modules/@turf/turf/turf.min.js', contentType:'text/javascript', headers:cors});
+    }
     if (url.origin === origin) {
       if (url.pathname === '/') return route.fulfill({body: html, contentType: 'text/html; charset=utf-8'});
       const contentType = localTypes[path.extname(url.pathname)];
@@ -140,6 +143,7 @@ async function installRoutes(context, state, vendor) {
         state.renFailures++;
         return payload({title: 'REN temporariamente indisponível (simulado)'}, 503);
       }
+      if (url.pathname === unavailablePath && state.renFeature) return payload(collection([state.renFeature]));
       return payload(collection());
     }
     if (url.searchParams.get('f') === 'pjson' && /\/MapServer$/i.test(url.pathname)) {
@@ -373,6 +377,48 @@ async function verifyRen(harness) {
   return ren;
 }
 
+async function verifyResidual({page, state}) {
+  const palmela = fixtures.find(f => f.municipio === 'palmela');
+  const parcel = feature(palmela);
+  const [x,y] = palmela.pt;
+  const left = x + .00005 - .00000072, bottom = y + .00005 - .00000072;
+  // This simulated REN crosses a corner of the parcel by approximately 0.005 m².
+  const small = {type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[[
+    [left,bottom], [x+.0001,bottom], [x+.0001,y+.0001], [left,y+.0001], [left,bottom],
+  ]]}};
+  await page.emulateMedia({media:'screen'});
+  state.fixture=palmela;
+  state.failRen=false;
+  for (const residual of [false,true]) {
+    state.renFeature=residual ? small : null;
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'terreno-simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(parcel)),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const results=page.locator('#aml-area-results');
+    assert.equal(await results.locator('.lp-area-class').count(),1);
+    const decision=await results.locator('.lp-decision').innerText();
+    assert.match(decision,/Fontes incompletas\s*0/i);
+    if (residual) {
+      assert.match(decision,/Interseção residual.*REN — área vetorial/);
+      assert.doesNotMatch(decision,/Simular parâmetros/);
+      assert.doesNotMatch(await results.locator('.lp-area-audit').textContent(),/REN — área vetorial/);
+    } else assert.match(decision,/Simular parâmetros/);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    const text=await page.locator('#lp-preview-content').innerText();
+    if (residual) {
+      assert.match(text,/Interseção residual.*REN — área vetorial/);
+      assert.match(text,/Confirmar o limite da interseção residual/);
+      assert.doesNotMatch(text,/Sem incidências identificadas|Cenário base pelo índice global/);
+      assert.match(text,/Viabilidade não determinada/);
+    } else assert.match(text,/Cenário base pelo índice global/);
+  }
+  console.log('Palmela. Uma classe, mesmas fontes completas. Cenário suspenso só após a interseção residual simulada da REN.');
+}
+
 async function run() {
   await fs.mkdir(output, {recursive: true});
   const harness = await openAmlBrowser();
@@ -404,6 +450,8 @@ async function run() {
       }
     }
     ren = await verifyRen(harness);
+    await verifyResidual(harness);
+    ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
   } finally {
     await harness.close();
   }

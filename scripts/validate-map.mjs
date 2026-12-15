@@ -84,6 +84,10 @@ assert.match(env.reportDecision(seixalOld).reasons.join(' '),/Cartografia anteri
 assert.equal(env.lpFormatBareArticles('123, 124–125'),'123.º, 124.º–125.º');
 assert.equal(env.lpFormatBareArticles('123.º'),'123.º');
 assert(env.interpretGate(gateBase,{area:1000}).ok);
+const residualOnly={...gateBase,residuals:['CRUS · outra classificação']};
+assert(!env.interpretGate(residualOnly,{area:1000}).ok);
+assert.match(env.reportDecision(residualOnly).status,/Viabilidade não determinada/);
+assert.match(env.reportDecision(residualOnly).reasons.join(' '),/Interseção residual/);
 const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
 const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
 assert(matchedStart>=0&&matchedEnd>matchedStart&&ogcStart>=0&&ogcEnd>ogcStart,'OGC source missing');

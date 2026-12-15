@@ -95,7 +95,7 @@
       "id": "PDM-005",
       "titulo": "Verificar o perímetro municipal de Palmela 1214 e a cobertura CRUS",
       "prioridade": "P1",
-      "estado": "em_curso",
+      "estado": "concluida",
       "responsavel": "orquestrador",
       "critica": true,
       "dependencias": ["PDM-002"],
@@ -104,9 +104,47 @@
         { "id": "decisao", "descricao": "Demonstrar que a aplicação mantém suspenso o cálculo quando o perímetro abrange várias classes ou o título individual está por identificar." },
         { "id": "auditoria", "descricao": "Reproduzir a interseção de forma independente e justificar diferenças de área." }
       ],
+      "evidencias": [
+        { "criterio": "geometria", "referencia": "docs/piloto-aml.md#perímetro-de-palmela", "resultado": "O perímetro 1214 abrange dois tipos habitacionais e um resíduo agrícola a confirmar.", "verificado": true },
+        { "criterio": "decisao", "referencia": "scripts/test-palmela-area.mjs", "resultado": "Importação da geometria municipal, ficha, impressão e PDF indicam a incerteza e suspendem o cálculo.", "verificado": true },
+        { "criterio": "auditoria", "referencia": "docs/piloto-aml.md#perímetro-de-palmela", "resultado": "Verificação independente com JSTS em duas projeções e teste de regressão para uma única classe com REN residual.", "verificado": true }
+      ],
+      "auditoria": { "agente": "auditoria", "revisor": "auditoria_perimetro", "referencia": "docs/piloto-aml.md#perímetro-de-palmela", "resultado": "aprovado" },
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-006",
+      "titulo": "Verificar a cobertura vetorial da REN em Alcochete, Barreiro e Montijo",
+      "prioridade": "P1",
+      "estado": "em_curso",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-002"],
+      "criterios": [
+        { "id": "fonte", "descricao": "Confrontar os três casos de metadados em falta com dados oficiais independentes do WMS." },
+        { "id": "ficha", "descricao": "Distinguir fonte sem cobertura demonstrada de uma consulta local sem correspondências. Testar ficha e relatório." },
+        { "id": "auditoria", "descricao": "Verificar as conclusões e os limites das fontes por método independente." }
+      ],
       "evidencias": [],
       "bloqueio": null,
-      "proximo_passo": "Cruzar o perímetro do alvará 247 com as geometrias oficiais. Distinguir a área de operação dos lotes individuais."
+      "proximo_passo": "Verificar as consultas vetoriais SRUP e os instrumentos de delimitação disponíveis para os três municípios."
+    },
+    {
+      "id": "PDM-007",
+      "titulo": "Identificar um lote individual e a planta aprovada do alvará 247 de Palmela",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-005"],
+      "criterios": [
+        { "id": "titulo", "descricao": "Confrontar planta, aditamentos e lote com identificadores do processo L-30/01." },
+        { "id": "geometria", "descricao": "Confirmar os limites do lote independentemente do perímetro de 198 lotes e rever o resultado em auditoria." }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Confrontar os documentos oficiais das alterações 3 e 4 e procurar a delimitação de um lote individual."
     }
   ]
 }
