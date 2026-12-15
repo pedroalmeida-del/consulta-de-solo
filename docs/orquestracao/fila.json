@@ -1,0 +1,45 @@
+{
+  "versao": 1,
+  "tarefas": [
+    {
+      "id": "PDM-001",
+      "titulo": "Configurar e validar a orquestração do projeto",
+      "prioridade": "P1",
+      "estado": "concluida",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": [],
+      "criterios": [
+        { "id": "configuracao", "descricao": "O cliente Codex carrega a configuração de projeto e os oito perfis." },
+        { "id": "delegacao", "descricao": "O teste nativo demonstra delegação, comunicação, escalonamento e limite efetivo de três agentes." },
+        { "id": "continuidade", "descricao": "Uma sessão nova retoma o estado pelos ficheiros do repositório." },
+        { "id": "preservacao", "descricao": "A validação da fila passa e as alterações preservam os ficheiros da app." }
+      ],
+      "evidencias": [
+        { "criterio": "configuracao", "referencia": "docs/orquestracao/validacao.md#configuração", "resultado": "O cliente listou oito perfis personalizados e executou o perfil documentacao com as suas instruções.", "verificado": true },
+        { "criterio": "delegacao", "referencia": "docs/orquestracao/validacao.md#delegação", "resultado": "Três criações nativas, rejeição da quarta, resposta a três mensagens e escalonamento para auditoria independente.", "verificado": true },
+        { "criterio": "continuidade", "referencia": "docs/orquestracao/validacao.md#continuidade", "resultado": "Um agente sem histórico herdado e um processo CLI independente recuperaram a tarefa, o próximo passo e a dependência pelos ficheiros do projeto.", "verificado": true },
+        { "criterio": "preservacao", "referencia": "docs/orquestracao/validacao.md#integridade", "resultado": "Validação da fila, casos negativos e testes do mapa e dos catálogos passaram.", "verificado": true }
+      ],
+      "bloqueio": null,
+      "proximo_passo": null
+    },
+    {
+      "id": "PDM-002",
+      "titulo": "Preparar um piloto de pré-viabilidade com casos reais na AML",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-001"],
+      "criterios": [
+        { "id": "casos", "descricao": "Definir casos com ponto ou perímetro, classe, versão e fonte oficial reproduzível, incluindo uma condicionante e um conflito ou falha de dados." },
+        { "id": "ficha", "descricao": "Comparar a ficha e o PDF com a leitura manual das fontes e confirmar a suspensão de estimativas quando faltam pressupostos materiais." },
+        { "id": "revisao", "descricao": "Obter revisão independente das conclusões e registar as diferenças e a sua resolução." }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Selecionar amostras a partir da auditoria de interpretação e da matriz de lacunas da AML."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+name: Validar orquestração do PDM
+
+on:
+  push:
+    paths:
+      - 'docs/orquestracao/**'
+      - 'scripts/validate-orchestration.mjs'
+      - '.github/workflows/validate-orchestration.yml'
+  pull_request:
+    paths:
+      - 'docs/orquestracao/**'
+      - 'scripts/validate-orchestration.mjs'
+      - '.github/workflows/validate-orchestration.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate-orchestration.mjs
