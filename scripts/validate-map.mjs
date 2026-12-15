@@ -73,6 +73,12 @@ assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — 
 // Cross-municipality regression: every extracted rule is exercised for two operations.
 const gateBase={...base,total:1000,zones:[{...base.zones[0],versionUnique:true}]};
 assert(env.interpretGate(gateBase,{area:1000}).ok);
+const oldMap={...gateBase,zones:[{...gateBase.zones[0],p:{municipio:"setubal",data_pub_origem:"2020-01-01",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Espaços habitacionais consolidados"}}]};
+assert(!env.interpretGate(oldMap,{area:1000}).ok,"old cartography must suspend estimation");
+assert.match(env.reportDecision(oldMap).status,/condicionado/,"summary must agree with the date gate");
+const recentMap={...oldMap,zones:[{...oldMap.zones[0],p:{...oldMap.zones[0].p,data_pub_origem:"2026-09-30"}}]};
+assert(env.interpretGate(recentMap,{area:1000}).ok,"matching reference date must not suspend estimation by itself");
+
 assert(!env.interpretGate({...gateBase,pending:1},{area:1000}).ok);
 assert(!env.interpretGate({...gateBase,missing:["REN"]},{area:1000}).ok);
 assert(!env.interpretGate({...gateBase,hits:[{d:{label:"REN"},limited:true}]},{area:1000}).ok);
