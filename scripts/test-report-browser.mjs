@@ -105,7 +105,12 @@ const fixture=String.raw`
  const source="https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087";
  const reference=lpEl("div","","Estacionamento (art. 143.º)");lpInlineArticle(reference,source);
  const a143=reference.querySelector("a");check(a143&&a143.textContent==="art. 143.º"&&decodeURIComponent(a143.href).includes("Dimensionamento do estacionamento"),"link direto do art. 143.º para a epígrafe oficial");
- const other=lpEl("div","","Caves (art. 123.º, n.º 15)");lpInlineArticle(other,source);check(other.querySelectorAll("a").length===1&&decodeURIComponent(other.querySelector("a").href).includes("Artigo 123.º"),"número do artigo, não do n.º");
+ const other=lpEl("div","","Caves (art. 123.º, n.º 15)");lpInlineArticle(other,source);const oa=[...other.querySelectorAll("a")];check(oa.length===2&&oa[0].textContent==="art. 123.º"&&oa[1].textContent==="n.º 15"&&decodeURIComponent(oa[1].href).includes("construção de caves"),"artigo e número têm destinos independentes");
+ const range=lpEl("div","","Artigos 142.º–143.º-A e 145.º");lpInlineArticle(range,source);check(range.querySelectorAll("a").length===3&&decodeURIComponent(range.querySelectorAll("a")[1].href).includes("Estudos complementares"),"intervalos e sufixos");
+ const rev=lpEl("div","","alínea b) do n.º 3 do artigo 123.º");lpInlineArticle(rev,source);check(rev.querySelectorAll("a").length===3&&decodeURIComponent(rev.querySelector("a").href).includes("afastamentos laterais"),"alínea e ordem inversa");
+ const fallbackArticle=lpEl("div","","art. 123.º, n.º 99");lpInlineArticle(fallbackArticle,source);check(fallbackArticle.querySelectorAll("a")[1].dataset.legalLevel==="article-fallback","não inventar localização de número");
+ const noRef=lpEl("div","","Área 2.000 m²; n.º 15");lpInlineArticle(noRef,source);check(!noRef.querySelector("a"),"não confundir números sem contexto com artigos");
+ const multi=lpEl("div");const sec1=lpEl("div"),sec2=lpEl("div");sec1.dataset.legalSource=source;sec2.dataset.legalSource="https://example.org/outra-fonte";multi.append(sec1,sec2);check(lpLegalSource(multi)===null,"não atribuir diploma único a fontes distintas");
  const table=lpEl("div");lpReportTable(table,[["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo"]],source);
  check(table.querySelector("td a")?.href===a143.href,"artigo clicável dentro do quadro PDF");
  const untrusted=lpEl("div","","Art. 143.º");lpInlineArticle(untrusted,"javascript:alert(1)");check(!untrusted.querySelector("a"),"não criar ligação insegura");
