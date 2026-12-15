@@ -7,7 +7,7 @@
     "data/aml-supplemental-document-library.json",
     "data/aml-legal-link-audit.json"
   ],
-  "uniqueMunicipalityUrlReferences": 2389,
+  "uniqueMunicipalityUrlReferences": 2424,
   "perMunicipality": [
     {
       "municipio": "alcochete",
@@ -176,21 +176,22 @@
     },
     {
       "municipio": "lisboa",
-      "documentReferences": 507,
+      "documentReferences": 511,
       "byTopic": {
         "PDM": 22,
         "PP": 480,
         "PU": 1,
-        "UE": 1,
+        "UE": 4,
         "RMUE": 1,
         "Condicionantes": 1,
-        "Loteamentos": 1
+        "Loteamentos": 2
       },
       "legalStatuses": {
         "por_validar": 392,
         "publicacao_confirmada": 4,
         "revogado": 1,
-        "historico_procedimento": 110
+        "historico_procedimento": 110,
+        "procedimento": 4
       },
       "planServiceRecords": 35,
       "sourceCount": 14,
@@ -374,24 +375,24 @@
     },
     {
       "municipio": "oeiras",
-      "documentReferences": 44,
+      "documentReferences": 59,
       "byTopic": {
         "PDM": 5,
         "Outros": 1,
         "UOPG / SUOPG": 1,
-        "PP": 18,
+        "PP": 27,
         "PU": 5,
-        "UE": 7,
+        "UE": 13,
         "ARU / ORU": 1,
         "RMUE": 3,
         "Loteamentos": 1,
         "UE / UOPG": 2
       },
       "legalStatuses": {
-        "por_validar": 37,
-        "publicacao_confirmada": 5,
-        "historico_procedimento": 1,
-        "procedimento": 1
+        "por_validar": 40,
+        "publicacao_confirmada": 13,
+        "historico_procedimento": 4,
+        "procedimento": 2
       },
       "planServiceRecords": 20,
       "sourceCount": 5,
@@ -536,20 +537,21 @@
     },
     {
       "municipio": "sintra",
-      "documentReferences": 28,
+      "documentReferences": 44,
       "byTopic": {
         "PP / PU": 10,
         "UE": 7,
         "RMUE": 2,
         "PDM": 5,
-        "PU": 1,
+        "PU": 5,
         "AUGI": 2,
+        "PP": 12,
         "Outros": 1
       },
       "legalStatuses": {
-        "por_validar": 18,
-        "publicacao_confirmada": 9,
-        "procedimento": 1
+        "por_validar": 23,
+        "publicacao_confirmada": 19,
+        "procedimento": 2
       },
       "planServiceRecords": 5,
       "sourceCount": 2,
@@ -797,6 +799,30 @@
       "municipio": "almada",
       "source": "https://www.cm-almada.pt/urbanismo/planeamento-urbanistico/plano-diretor-municipal-almada",
       "note": "Aviso 30327/2026/2 de 10/12/2026: alteração simplificada publicada. Verificar plantas novas e vigência das medidas preventivas de 2024."
+    },
+    {
+      "municipio": "seixal",
+      "source": "https://diariodarepublica.pt/dr/detalhe/declaracao/131-2025-934154126",
+      "note": "PP Vale de Chícharos revogado em 2023; PDM adaptado em 2025, incluindo PO3 e PO4e."
+    },
+    {
+      "municipio": "oeiras",
+      "source": "https://diariodarepublica.pt/dr/detalhe/acordao/212-2024-878766875",
+      "note": "TCAS revogou a suspensão cautelar do PP Jamor em 2024; trânsito e decisões supervenientes por confirmar."
     }
-  ]
+  ],
+  "legalPlanBaselines": [
+    {
+      "municipio": "oeiras",
+      "path": "data/oeiras-legal-plan-baseline.json",
+      "plans": 20,
+      "date": "2022-10-13",
+      "note": "Reconciliação atual pendente; lista legal histórica, não adicionar ao total de URLs."
+    }
+  ],
+  "technicalAudit": {
+    "workflow": "https://github.com/pedroalmeida-del/consulta-de-solo/actions/runs/49567276420",
+    "status": "in_progress",
+    "scope": "Ligações documentais e candidatos; acesso não comprova vigência."
+  }
 }
