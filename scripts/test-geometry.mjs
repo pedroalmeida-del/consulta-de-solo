@@ -30,4 +30,23 @@ r=restriction(turf,{...ctx,hits:[h(g1),h(g2,'context')]});almost(r.area,400);
 const p={municipio:'palmela',designacao_no_plano:'H1'};
 for(const [e,n] of [[0,0],[500,0],[999,0],[1000,1],[1499,1],[1500,2],[2500,4]])assert.equal(economic(p,1000,e,true).controlled,n);
 assert.equal(economic(p,1000,1500,false),null);assert.equal(economic({municipio:'seixal'},1000,1500,true),null);
-console.log('PASS: geometria rectangular/irregular/inválida, limites, incidências sobrepostas e fogos a preço controlado.');
+
+// Rare geometries: an interior exclusion, two disconnected pieces, and a narrow neck.
+const outer=rectangle(0,0,40,40),hole=rectangle(15,15,25,25);
+const donut=turf.polygon([outer.geometry.coordinates[0],hole.geometry.coordinates[0].slice().reverse()]);
+almost(calc(donut,{setback:0}).envelope,1500,2);
+const donutIn=calc(donut,{setback:2});assert(donutIn&&donutIn.envelope>0&&donutIn.envelope<1500);
+const multi=turf.multiPolygon([rectangle(0,0,10,10).geometry.coordinates,rectangle(20,0,30,10).geometry.coordinates]);
+almost(calc(multi,{setback:2}).envelope,72,1);
+const neck=polygon([[0,0],[10,0],[10,4],[20,4],[20,0],[30,0],[30,10],[20,10],[20,6],[10,6],[10,10],[0,10],[0,0]]);
+const narrow=calc(neck,{setback:2});assert(narrow&&narrow.envelope>0&&narrow.envelope<turf.area(neck));
+r=restriction(turf,{...ctx,hits:[h(g1),h(g1),h(g1)]});almost(r.area,400);
+r=restriction(turf,{...ctx,hits:[h(parcel),h(g1)]});almost(r.remaining,0,.001);
+assert.equal(calc(parcel,{coverage:0,floors:2}).aboveGround,0);
+const covers=new Function(slice('function lpRingPosition','var amlQuerySeq')+';return lpGeometryCovers')();
+assert.equal(covers(donut.geometry,...xy(20,20)),false);
+assert.equal(covers(donut.geometry,...xy(5,5)),true);
+assert.equal(covers(multi.geometry,...xy(15,5)),false);
+assert.equal(covers(multi.geometry,...xy(25,5)),true);
+assert.equal(covers(outer.geometry,...xy(0,20)),true);
+console.log('PASS: geometria, buracos, multipolígonos, estrangulamentos, limites partilhados e incidências repetidas.');
