@@ -16,9 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/test-report-browser.mjs
-      - run: node scripts/test-point-browser.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: LP_VISUAL_TEST=1 node scripts/test-point-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: ficha-pdf-exemplo-ficticio
-          path: test-output/ficha-exemplo-ficticio.pdf
+          path: test-output/
           retention-days: 7
