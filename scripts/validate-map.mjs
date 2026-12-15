@@ -36,7 +36,7 @@ assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;',env);
 env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
@@ -71,6 +71,18 @@ assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'ARU — 
 
 
 // Cross-municipality regression: every extracted rule is exercised for two operations.
+const gateBase={...base,total:1000,zones:[{...base.zones[0],versionUnique:true}]};
+assert(env.interpretGate(gateBase,{area:1000}).ok);
+assert(!env.interpretGate({...gateBase,pending:1},{area:1000}).ok);
+assert(!env.interpretGate({...gateBase,missing:["REN"]},{area:1000}).ok);
+assert(!env.interpretGate({...gateBase,hits:[{d:{label:"REN"},limited:true}]},{area:1000}).ok);
+assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],versionUnique:false}]},{area:1000}).ok);
+assert(!env.interpretGate(gateBase,{area:1200}).ok);
+assert(!env.interpretGate({...gateBase,point:true},{area:null}).ok);
+assert(env.interpretGate({...gateBase,point:true},{area:null},false).ok);
+assert(env.interpretGate({...gateBase,missing:["Ortofotografia"]},{area:1000}).ok);
+assert.equal(env.reportZoneLabel({classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I"}),"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I");
+assert.match(env.reportDecision({...base,pending:1}).status,/condicionado/);
 const operationCases=["Construção nova","Loteamento","Edificação de impacte relevante / semelhante a loteamento","Ampliação / alteração"];
 let engineCases=0;
 for(const rule of r.rules)for(const operation of operationCases){
