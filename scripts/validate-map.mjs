@@ -17,7 +17,7 @@ for(const p of b.candidates){assert.equal(p.documentReferenceCount,p.documentCan
 for(const mu of c.municipalities)for(const row of mu.rows)for(const id of row.newRuleMatches||[])assert(ruleIds.has(mu.municipio+'|'+id),'orphan rule '+mu.municipio+'|'+id);
 const start=html.indexOf('const lpRulePalmela='),end=html.indexOf('\n  function render(){',start);
 assert(start>=0&&end>start,'missing rule section');
-class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
+class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};this.dataset={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
 const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
 vm.createContext(env);
 vm.runInContext(html.slice(start,end)+'\nthis.testRule=lpRegulatoryBox;this.matchAdditional=lpAdditionalRuleMatches;this.additional=lpAdditionalMunicipalities;',env);
