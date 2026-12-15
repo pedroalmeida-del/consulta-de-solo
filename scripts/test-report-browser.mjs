@@ -10,7 +10,7 @@ const styles=[...html.matchAll(/<style[^>]*>[\s\S]*?<\/style>/gi)].map(x=>x[0]).
 const pure=slice('// LP_REPORT_START','// LP_REPORT_PURE_END');
 const renderer=slice('function lpReportTable','function lpQuickStart')+slice('function lpQuickBase','function lpQuickRefresh');
 for(const id of ['lp-report-dialog','lp-report-form','lp-report-close','lp-report-preview','lp-preview-close','lp-preview-edit','lp-preview-print','lp-pq-area','lp-pq-use','lp-pq-pdf','lp-pq-cad','lp-pq-draw']){const pos=html.indexOf('id="'+id+'"');assert(pos>=0&&pos<html.indexOf('<script src='),'DOM element must precede initialization: '+id);}
-const fields=slice('function lpKey(k)','function lpFeature(pr,d)');
+const fields=slice('function lpKey(k)','function lpFeature(pr,d)')+slice('function lpInventoryNormId(','function lpInventoryRows(');
 const mock=String.raw`
 const amlNorm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const titleCase=s=>String(s||"").replace(/\b\w/g,x=>x.toUpperCase());
@@ -23,6 +23,7 @@ const lpLegalVersion=p=>({m:p.municipio,date:"2026-01-01"});
 const lpRuleMatch=()=>null;
 const lpLoadLibrary=async()=>({records:[],sources:[]});
 const loadSnitRecon=async()=>new Map();
+const lpLoadInventory=async()=>({rows:[{municipio:"palmela",category:"Loteamentos / alvarás",process:"",permits:["5/2026"],links:[{label:"Planta de síntese (PDF)",url:"https://example.org/planta"},{label:"Aditamento",url:"https://example.org/aditamento"}]},{municipio:"palmela",category:"Loteamentos / alvarás",process:"",permits:["6/2026"],links:[{label:"Alvará",url:"https://example.org/errado"}]}],unavailable:[]});
 const lpDocCategory=t=>t;
 const lpDocName=amlNorm;
 const lpDocNameEligible=n=>n.length>=5;
@@ -30,7 +31,7 @@ const lpDocZoneMatches=()=>false;
 const amlDocs={palmela:[["Urbanismo — município","https://example.org/municipio"]]};
 const lpMunicipalAudit={palmela:"Dados fictícios — teste de impressão."};
 const amlSnit="https://example.org/snit";
-function lpRegulatoryBox(){const root=lpEl("div");root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste","https://example.org/pdm");return root;}
+function lpRegulatoryBox(){const root=lpEl("div");root.append(lpEl("p","lp-rule-ref","Artigo fictício para teste"));const g=lpEl("div","lp-metrics"),m=lpEl("div","lp-metric");m.append(lpEl("span","","Índice de construção"),lpEl("b","","0,60"));g.append(m);root.append(g,lpEl("p","lp-note","Regra de teste; não é legislação real."));amlLink(root,"Regulamento de teste — artigo 1.º","https://example.org/pdm");return root;}
 `;
 const fixture=String.raw`
 (async()=>{
@@ -50,6 +51,14 @@ const fixture=String.raw`
  check(root.querySelector("svg path"),"geometria");
  check(root.querySelectorAll('a[href="https://example.org/alvara"]').length===1,"duplicação ligação");
  check(root.querySelector(".lp-r-capacity").textContent.includes("600"),"capacidade lote");
+ check(root.querySelector(".lp-r-capacity").textContent.includes("Alvará n.º 5/2026"),"identidade do título junto da capacidade");
+ check(txt.includes("Alvarás e loteamentos incidentes"),"secção própria do alvará");
+ check(root.querySelector('a[href="https://example.org/pdm"]').closest(".lp-r-item"),"fonte PDM na classificação");
+ check(root.querySelector('a[href="https://example.org/alvara"]').closest(".lp-r-item"),"título na secção do instrumento");
+ check(root.querySelector('a[href="https://example.org/planta"]'),"planta do inventário coincidente");
+ check(root.querySelector('a[href="https://example.org/aditamento"]'),"aditamento do inventário coincidente");
+ check(!root.querySelector('a[href="https://example.org/errado"]'),"excluir referência não coincidente");
+ check(!txt.includes("Documentação a obter junto do município:"),"não assinalar como ausente um documento referenciado");
  const saved=root.innerHTML;
  const point={...ctx,point:true,total:null,geometry:undefined,exactLot:null,pointLot:{d,properties:pr},zones:ctx.zones.map(z=>({...z,area:null})),pending:2,missing:["Fonte de teste pendente"],hits:ctx.hits.map(h=>({...h,area:undefined}))};
  await lpBuildReport(point,{area:1000,existing:null,target:700,dwellings:2,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
@@ -59,6 +68,11 @@ const fixture=String.raw`
  check(root.textContent.includes("Programa por testar"),"não equiparar lote ao prédio");
  check(!root.textContent.includes("99,9%"),"não inferir coincidência geométrica");
  check((root.textContent.match(/Área máxima de construção/g)||[]).length===1,"sem redundância no ponto");
+ const permitOnly={...ctx,exactLot:null,hits:[{d:{id:"testperimeter",label:"Perímetro de loteamento",group:"Palmela"},features:[{properties:{numalvara:"8/2026"}}],planning:true,limited:false}]};
+ await lpBuildReport(permitOnly,{area:1000,existing:null,target:700,dwellings:2,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
+ check(root.textContent.includes("não foi identificado um lote individual inequívoco"),"perímetro não comprova parâmetros do lote");
+ check(root.textContent.includes("Documentação a obter junto do município: alvará; planta de síntese / quadro do lote; aditamentos"),"documentos ausentes explícitos");
+ check(!root.querySelector('a[href="https://example.org/alvara"]'),"não reutilizar o título de outra seleção");
  root.innerHTML=saved;
 
  document.body.dataset.test="passed";
