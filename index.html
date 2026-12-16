@@ -556,8 +556,19 @@
 .lp-local-bar button[aria-pressed=true],.lp-local-control button{color:white;background:#382e27}
 .lp-local .lp-map-item{display:flex;width:100%;margin:4px 0;align-items:center;gap:9px;text-align:left}
 .lp-map-item:before{content:"";flex:none;width:12px;height:12px;border:2px solid var(--ink);border-radius:4px}
-.lp-local .lp-map-item[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:#faf7f4}
+.lp-local .lp-map-item[aria-pressed=true]{color:#262320;border-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,white)}
 .lp-map-item[aria-pressed=true]:before{background:var(--ink);box-shadow:inset 0 0 0 2px white}
+.aml-layer .lp-key-line{margin:2px 0 0}
+.lp-key-line,.lp-key-zones{width:32px;height:12px;flex:none;margin-left:auto}
+.lp-key-zones{border-radius:3px;background:linear-gradient(to right,#c67a5e 48%,white 48% 52%,#7e9b7e 52%)}
+#legend{max-width:min(310px,46%);max-height:42%;overflow:auto;overscroll-behavior:contain}
+#legend summary{cursor:pointer;font-size:12px;font-weight:700;color:#342e28}
+#legend[open] summary{margin-bottom:6px}
+#legend .li{line-height:1.35;overflow-wrap:anywhere}
+#legend .lp-key-line{margin:0}
+#lp-local-legend:not(:empty)+#zone-key:not(:empty){border-top:1px solid var(--line);margin-top:8px;padding-top:7px}
+#legend[hidden]{display:none}
+@media(max-width:860px){#legend{max-width:min(290px,82%);max-height:45%}#legend summary{line-height:24px}}
 .lp-local-here .lp-more{margin-top:5px;font-size:12px}
 .lp-local-control label{flex:1;display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
 .lp-local-control input{width:75px;flex:1;min-width:0;border:1px solid #bcae9e;border-radius:7px;padding:8px;font:inherit}
@@ -629,7 +640,7 @@
   <div id="map" style="position:relative">
     <div class="hint" id="hint"></div>
     <button class="ztoggle" id="btZones" aria-pressed="true"></button>
-    <div class="legend" id="legend"></div>
+    <details class="legend" id="legend" open><summary>Legenda</summary><div id="lp-local-legend"></div><div id="zone-key"></div></details>
   </div>
 
   <aside class="panel">
@@ -1099,9 +1110,10 @@
     $("btZones").setAttribute("aria-pressed", zonesWanted);
     $("lp-zone-toggle")?.setAttribute("aria-pressed",String(zonesWanted));
     updateZoneFallback();
-    var lg = $("legend");
-    if(!zonesWanted){ lg.style.display = "none"; return; }
-    lg.style.display = "block";
+    var lg = $("zone-key");
+    $("legend").querySelector("summary").textContent=lang==="en"?"Legend":"Legenda";
+    $("legend").hidden = !zonesWanted && !$("lp-local-legend").childElementCount;
+    if(!zonesWanted){ lg.replaceChildren(); return; }
     lg.innerHTML =
       '<div class="lt">' + esc(L_.legend) + '</div>' +
       '<div class="li"><span class="sw" style="background:#C67A5E"></span>' + esc(L_.urbano) + '</div>' +
@@ -2228,7 +2240,39 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function boundsString(){const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(",");}
  const pane=map.createPane("amlOverlay");pane.style.zIndex=450;pane.style.pointerEvents="none";const opacityInput=document.getElementById("lp-opacity");const opacityLabel=document.getElementById("lp-opacity-label");function setOverlayOpacity(){const n=Number(opacityInput.value);pane.style.opacity=String(1-n/100);opacityLabel.textContent=n+"%";}opacityInput.value="0";setOverlayOpacity();opacityInput.oninput=setOverlayOpacity;
  const basePane=map.createPane("amlOrto");basePane.style.zIndex=220; 
- function style(d){return {pane:"amlOverlay",color:d.color,weight:2,fillColor:d.color,fillOpacity:d.id==="cad"?0.04:0.14,interactive:false};}
+ // A cor identifica o tema. O traço permite distingui-lo mesmo sem cor.
+ const layerKeys=new Map([
+   ["agua",["#0062be",null]],["firev",["#c20d40","10 7"]],["mcap",["#58109c","0.1 13"]],
+   ["renv",["#00705a",null]],["renl",["#005774","8 5 1 5"]],["ranv",["#965500","12 5 3 5"]]
+ ]);
+ const strokes=[null,"10 7","1 6","9 5 1 5","16 6","4 6"],colorCounts=new Map();
+ for(const d of layers){
+   if(layerKeys.has(d.id))continue;
+   const count=colorCounts.get(d.color)||0;
+   layerKeys.set(d.id,[d.color,strokes[count%strokes.length]]);
+   colorCounts.set(d.color,count+1);
+ }
+ function layerInk(id){
+   const [color,dashArray]=layerKeys.get(id)||["#156c66",null];
+   return {color,dashArray,weight:id==="mcap"?5:3,fillColor:color,fillOpacity:id==="cad" ? .04 : .065,interactive:false};
+ }
+ function layerSample({color,dashArray,weight}){
+   const sw=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   sw.setAttribute("class","lp-key-line");sw.setAttribute("aria-hidden","true");sw.setAttribute("viewBox","0 0 32 12");
+   const line=document.createElementNS(sw.namespaceURI,"path");
+   line.setAttribute("d","M3 6 H30");line.setAttribute("stroke",color);
+   line.setAttribute("stroke-width",weight);line.setAttribute("stroke-linecap","round");
+   if(dashArray)line.setAttribute("stroke-dasharray",dashArray);
+   sw.append(line);return sw;
+ }
+ function vectorLayer(features,ink,options={}){
+   const draw=style=>L.geoJSON(features,{...options,style,interactive:false,
+     pointToLayer:(_,p)=>L.circleMarker(p,{...options,...style,radius:6})});
+   // No Montijo os dois perímetros podem coincidir. A orla não desloca a geometria.
+   if(ink.dashArray!=="0.1 13")return draw(ink);
+   const halo=draw({...ink,color:"#fff",weight:8,fill:false});
+   return halo.getLayers().length?L.featureGroup([halo,draw(ink)]):halo;
+ }
  async function arcIds(s,signal){if(s.d.ids)return s.d.ids;if(s.ids)return s.ids;let j=await json(s.d.url+"?f=pjson",signal);s.ids=(j.layers||[]).filter(l=>s.d.pattern.test(l.name)&&(!l.subLayerIds||!l.subLayerIds.length)).map(l=>l.id);if(!s.ids.length)throw Error("Sem camadas compatíveis");return s.ids;}
  async function arcFeatures(s,geom,type,signal){
    const ids=await arcIds(s,signal);
@@ -2313,9 +2357,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    await refresh(s);
    }catch(e){if(s.active&&ctrl===s.ctrl&&e.name!=="AbortError")setStatus(s,"Fonte indisponível");}}
  async function refresh(s){if(!s.active||!["ogc","arc","arcDiscover","local","wfs"].includes(s.d.type))return;if(s.ctrl)s.ctrl.abort();const ctrl=new AbortController();s.ctrl=ctrl;
-   if(map.getZoom()<s.d.min){if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Zoom ≥ "+s.d.min);return;}
-   setStatus(s,"A consultar…");try{const data=s.d.type==="wfs"?await wfsFeatures(s,boundsString(),ctrl.signal):["ogc","local"].includes(s.d.type)?await ogcFeatures(s,boundsString(),ctrl.signal):await arcFeatures(s,boundsString(),"esriGeometryEnvelope",ctrl.signal);if(!s.active||ctrl!==s.ctrl)return;let next=L.geoJSON(data.features,{style:style(s.d),interactive:false,pane:"amlOverlay",attribution:s.d.source});if(s.layer)map.removeLayer(s.layer);s.layer=next.addTo(map);setStatus(s,data.limited?"Parcial":data.features.length+" elementos");}catch(e){if(s.active&&ctrl===s.ctrl){if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Fonte indisponível");}}}
- let group="";layers.forEach(d=>{if(group!==d.group){group=d.group;groupTitle(group);}const row=document.createElement("label");row.className="aml-layer";const box=document.createElement("input");box.type="checkbox";const sw=document.createElement("span");sw.className="swatch";sw.style.color=d.color;const lab=document.createElement("span");lab.className="lab";lab.textContent=d.label;const small=document.createElement("small");small.textContent=d.source;lab.append(small);const status=document.createElement("span");status.className="aml-state";status.textContent="Desligada";row.append(box,sw,lab,status);currentGroup.append(row);const s=state[d.id]={d,active:false,status,layer:null};box.onchange=()=>{s.active=box.checked;if(s.active)activate(s);else{if(s.ctrl)s.ctrl.abort();if(s.layer)map.removeLayer(s.layer);s.layer=null;setStatus(s,"Desligada");}if(selected)inspect(selected);if(selectedParcel)analyseParcel(selectedParcel);};});
+   if(map.getZoom()<s.d.min){if(s.layer)map.removeLayer(s.layer);s.layer=null;lpUpdateKey();setStatus(s,"Zoom ≥ "+s.d.min);return;}
+   setStatus(s,"A consultar…");try{const data=s.d.type==="wfs"?await wfsFeatures(s,boundsString(),ctrl.signal):["ogc","local"].includes(s.d.type)?await ogcFeatures(s,boundsString(),ctrl.signal):await arcFeatures(s,boundsString(),"esriGeometryEnvelope",ctrl.signal);if(!s.active||ctrl!==s.ctrl)return;let next=vectorLayer(data.features,layerInk(s.d.id),{pane:"amlOverlay",attribution:s.d.source});if(s.layer)map.removeLayer(s.layer);s.layer=next.addTo(map);lpUpdateKey();setStatus(s,data.limited?"Parcial":data.features.length+" elementos");}catch(e){if(s.active&&ctrl===s.ctrl){if(s.layer)map.removeLayer(s.layer);s.layer=null;lpUpdateKey();setStatus(s,"Fonte indisponível");}}}
+ let group="";layers.forEach(d=>{if(group!==d.group){group=d.group;groupTitle(group);}const row=document.createElement("label");row.className="aml-layer";const box=document.createElement("input");box.type="checkbox";const sw=["arcImage","wms"].includes(d.type)?lpEl("span","swatch"):layerSample(layerInk(d.id));sw.style.color=d.color;const lab=document.createElement("span");lab.className="lab";lab.textContent=d.label;const small=document.createElement("small");small.textContent=d.source;lab.append(small);const status=document.createElement("span");status.className="aml-state";status.textContent="Desligada";row.append(box,sw,lab,status);currentGroup.append(row);const s=state[d.id]={d,active:false,status,layer:null};box.onchange=()=>{s.active=box.checked;if(s.active)activate(s);else{if(s.ctrl)s.ctrl.abort();if(s.layer)map.removeLayer(s.layer);s.layer=null;lpUpdateKey();setStatus(s,"Desligada");}if(selected)inspect(selected);if(selectedParcel)analyseParcel(selectedParcel);};});
  groupTitle("Cobertura municipal adicional");
  const note=document.createElement("p");note.className="aml-note";note.textContent="AML: 18 concelhos com consulta CRUS e documentação municipal. A cobertura vetorial é desigual. Palmela, Seixal, Lisboa e Loures incluem serviços públicos com consultas testadas; alguns instrumentos de Lisboa e Loures exigem autenticação e permanecem apenas como referências documentais. Almada tem WFS vetorial testado em EPSG:3763 e Sintra limites atualizados de PP/PU. Odivelas e Oeiras têm fontes a validar. Nenhuma lista é uma confirmação de cobertura urbanística integral.";currentGroup.append(note);
  const lpMunicipalAudit={"alcochete":"Instrumentos municipais identificados; REST exige autenticação. Incidência automática por confirmar.","almada":"ARU e zona de pressão urbanística testadas no navegador; AUGI/loteamentos confirmados na fonte, validação visual a concluir.","amadora":"Catálogo e documentação identificados; serviço vetorial municipal não confirmado.","barreiro":"Documentação municipal e SNIG; serviço municipal sem resposta na verificação.","cascais":"AUGI em dados abertos; outros instrumentos têm lacunas de cobertura vetorial.","lisboa":"Camadas municipais de planos e operações urbanísticas; confirmar cobertura e vigência por instrumento.","loures":"Camadas municipais de planeamento identificadas; cobertura não exaustiva.","mafra":"Serviço municipal com PDM e POC identificado; unidades de execução por confirmar geometricamente.","moita":"Metadados SNIG de PDM, REN e CRUS; não identificámos PU/PP no catálogo consultado.","montijo":"ARU e cedências: consulta de atributos confirmada, incluindo processos e referências documentais; validação visual a concluir.","odivelas":"Documentação identificada; serviço municipal sem resposta na verificação.","oeiras":"Fontes GeoJSON indisponíveis (HTTP 517 na verificação); consulta manual disponível.","palmela":"Loteamentos e lotes testados; PIP e licenças de construção em consulta opcional, validade a confirmar.","seixal":"UE e UOPG com designação e código confirmados; camadas de loteamentos e AUGI configuradas.","sesimbra":"Documentação identificada; serviço vetorial municipal não confirmado.","setubal":"Documentação e catálogo identificados; geoportal sem resposta utilizável na verificação.","sintra":"Fontes públicas de PP/PU e suspensão parcial configuradas; serviço UE exige autenticação.","vila franca de xira":"Catálogo documental municipal; serviço vetorial específico ainda não confirmado."};
@@ -2353,12 +2397,39 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  let hitHighlight=null;
  // Camadas locais: as proximidades nunca entram nos dados da ficha, do PDF ou dos cálculos.
  let localView=null,localRadius=150;
+ const legend=document.getElementById("legend"),localKey=document.getElementById("lp-local-legend");
+ const compactKey=window.matchMedia("(max-width:860px)");
+ legend.open=!compactKey.matches;
+ compactKey.addEventListener("change",e=>{legend.open=!e.matches;});
+ function strokeOrder(layer){return !layer.ink.dashArray?0:layer.ink.weight>3?2:1;}
+ function lpUpdateKey(){
+   const active=[...(localView?.layers.values()||[])];
+   localKey.replaceChildren();
+   const shown=new Set(active.map(layer=>layer.topic)),manual=[];
+   for(const {active:on,layer,d} of Object.values(state)){
+     if(!on||!layer?.getLayers?.().length)continue;
+     const entry={ink:layerInk(d.id),caption:d.label,layer};
+     manual.push(entry);
+     if(!shown.has(d.id))active.push(entry);
+   }
+   for(const layer of active){
+     const row=lpEl("div","li");
+     row.append(layerSample(layer.ink),lpEl("span","",layer.caption));localKey.append(row);
+   }
+   // Limites coincidentes: manter a linha contínua por baixo e os pontos por cima.
+   for(const {layer} of manual.sort((a,b)=>strokeOrder(a)-strokeOrder(b)))layer.bringToFront();
+   for(const layer of active.filter(a=>!a.layer).sort((a,b)=>strokeOrder(a)-strokeOrder(b)))layer.bringToFront();
+   marker?.bringToFront();
+   legend.hidden=!zonesWanted&&!active.length;
+
+ }
  function lpClearLocal(){
    const v=localView;
    if(!v)return;
    localView=null;
    v.request?.abort();
    v.layers.forEach(layer=>map.removeLayer(layer));
+   lpUpdateKey();
    if(v.ring)map.removeLayer(v.ring);
    v.root.remove();
  }
@@ -2373,25 +2444,27 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpLocalFeature(v,host,id,label,features,near=false){
    const key=(near?"near-":"here-")+id;
-   const color=near?"#814ca0":id==="crus"?"#156c66":"#a4451e";
+   const ink=layerInk(near?id.replace(/-\d+$/,""):id);
    const b=lpLocalButton(label,()=>{
      if(v!==localView)return;
      const current=v.layers.get(key);
      if(current){map.removeLayer(current);v.layers.delete(key);}
      else{
        try{
-         const layer=L.geoJSON(features,{interactive:false,style:{color,weight:3,fillOpacity:.15,dashArray:near?"6 4":null,interactive:false},
-           pointToLayer:(_,p)=>L.circleMarker(p,{color,radius:5,interactive:false})});
+         const layer=vectorLayer(features,ink);
          if(!layer.getLayers().length)throw Error();
+         layer.ink=ink;layer.topic=near?null:id;layer.caption=(near?"Perto · ":"")+label;
          v.layers.set(key,layer.addTo(map));
          if(near&&v.ring)map.fitBounds(v.ring.getBounds(),{padding:[20,20],maxZoom:19});
-         else map.setView(v.p,Math.max(16,map.getZoom()));
+         else if(!map.getBounds().contains(v.p))map.panTo(v.p);
          if(window.innerWidth<=860)goToPointSection("map");
        }catch{b.disabled=true;b.textContent=label+" · geometria indisponível";return;}
      }
+     lpUpdateKey();
      b.setAttribute("aria-pressed",String(v.layers.has(key)));
    });
-   b.className="lp-map-item";b.dataset.layer=key;b.style.setProperty("--ink",color);
+   b.className="lp-map-item";b.dataset.layer=key;b.style.setProperty("--ink",ink.color);
+   b.append(layerSample(ink));
    b.setAttribute("aria-pressed",String(v.layers.has(key)));
    host.append(b);
  }
@@ -2425,6 +2498,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(v.ring)map.removeLayer(v.ring);
    v.ring=null;
    for(const [key,layer] of v.layers)if(key.startsWith("near-")){map.removeLayer(layer);v.layers.delete(key);}
+   lpUpdateKey();
    v.output.replaceChildren();
    v.search.disabled=!!v.pending;
  }
@@ -2518,6 +2592,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    base.id="lp-zone-toggle";base.className="lp-map-item";base.dataset.layer="here-crus";
    base.style.setProperty("--ink","#156c66");base.setAttribute("aria-pressed",String(zonesWanted));
    base.title="Mostrar ou ocultar as cores da classificação do solo no mapa";
+   base.append(lpEl("span","lp-key-zones"));
    v.here.append(base);
    const names=["Loteamentos","Planos e operações","Condicionantes","Outras referências"];
    const groupOf=h=>lpReportIsPermit(h.d)?0:lpReportKind(h)==="instrument"?1:lpReportKind(h)==="restriction"?2:3;
@@ -4184,6 +4259,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     paintLegend();
   }
   L.DomEvent.disableClickPropagation($("btZones"));
+  L.DomEvent.disableClickPropagation($("legend"));
+  L.DomEvent.disableScrollPropagation($("legend"));
   $("btZones").addEventListener("click",toggleZones);
 
   paint();

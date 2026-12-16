@@ -277,6 +277,38 @@
       "proximo_passo": null
     },
     {
+      "id": "PDM-017",
+      "titulo": "Cartografia e condicionantes da AML além da REN",
+      "prioridade": "P1",
+      "estado": "em_curso",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-012"],
+      "criterios": [
+        {"id":"fontes","descricao":"Verificar por concelho a cobertura, data, eficácia e acesso às plantas e camadas RAN, servidões e planos específicos. Identificar no resultado o que falta confirmar."},
+        {"id":"cruzamento","descricao":"Ensaiar pontos, limites e áreas reais, incluindo sobreposições e respostas parciais. Rever de forma independente a incidência apresentada na ficha e no PDF."}
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Automatizar a conferência DGT e DGADR da RAN e indicar a lacuna na Amadora e em Lisboa. Cruzar as plantas municipais."
+    },
+    {
+      "id": "PDM-018",
+      "titulo": "Loteamentos, plantas e aditamentos por lote na AML",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-009"],
+      "criterios": [
+        {"id":"ligacao","descricao":"Distinguir por município áreas de operação, lotes, títulos consolidados, arquivos históricos e lacunas de consulta."},
+        {"id":"parametros","descricao":"Confrontar amostras reais com os documentos aplicáveis e auditar pisos, áreas, usos, fogos e estacionamento da ficha e do PDF, incluindo divergências e alterações."}
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Aprofundar os títulos do Seixal, Odivelas e Setúbal sem depender dos bloqueios de Palmela. Validar o número do lote e a geometria contra as versões das plantas."
+    },
+    {
       "id": "PDM-014",
       "titulo": "Completar estacionamento e critérios por uso nos 18 municípios",
       "prioridade": "P1",
@@ -286,7 +318,7 @@
       "dependencias": ["PDM-013"],
       "criterios": [
         {"id":"fontes","descricao":"Identificar diploma, artigo, quadro e âmbito aplicável por município. Distinguir remissões e regras especiais."},
-        {"id":"pdf","descricao":"Apresentar as dotações verificadas por uso na ficha e no PDF, com cenários só onde a evidência permitir. Em Lisboa, comparar as hipóteses A a D sem escolher uma zona a partir do ponto. Separar fogos por tipologia e superfície de pavimento, oferta privativa, componente pública eventual e planos específicos. Verificar a paridade da comparação interativa de caves com o PDF e a suspensão por dados insuficientes."},
+        {"id":"pdf","descricao":"Apresentar as dotações verificadas por uso na ficha e no PDF, com cenários só onde a evidência permitir. Em Lisboa, comparar as hipóteses A a D sem escolher uma zona a partir do ponto. Separar fogos por tipologia e superfície de pavimento, oferta privativa, componente pública eventual e planos específicos. Testar habitação com comércio e serviços, arredondamento por uso, intervalos mínimo e máximo, estudos e pesados. Verificar a paridade da comparação interativa de caves com o PDF e a suspensão por dados insuficientes."},
         {"id":"revisao","descricao":"Auditar as conclusões e testar limites, exceções e casos com dados insuficientes."}
       ],
       "evidencias": [
@@ -311,6 +343,22 @@
       ],
       "bloqueio": null,
       "proximo_passo": null
+    },
+    {
+      "id": "PDM-019",
+      "titulo": "Cruzar capacidade construtiva, utilização e limites físicos",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-013"],
+      "criterios": [
+        {"id":"cenarios","descricao":"Explicar por cenário o fator limitativo demonstrado e o que impede concluir, articulando títulos, área, envolvente, implantação, altura, fogos e estacionamento."},
+        {"id":"parecer","descricao":"Auditar limites, pressupostos e conflitos nos resultados e em casos reais antes de admitir automatismos."}
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Confrontar a simulação de volumetria com os limites independentes e distinguir entre hipóteses e normas aplicáveis."
     },
     {
       "id": "PDM-016",

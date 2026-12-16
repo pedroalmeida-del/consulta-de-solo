@@ -2,6 +2,17 @@
 
 ## Estado e continuidade
 
+Ordem de trabalho da beta da AML, revista em 16/12/2026
+
+1. Cartografia e condicionantes (PDM-008, PDM-017).
+2. Loteamentos e títulos (PDM-018 e, se desbloqueadas, PDM-007 e PDM-010).
+3. Estacionamento e fogos (PDM-014).
+4. Capacidade construtiva e comparação de cenários (PDM-019).
+5. Interface, utilização em telemóvel e PDF (PDM-016).
+6. Auditoria final e entrega nos 18 municípios (PDM-016).
+
+Esta ordem orienta a escolha de trabalho elegível. Mantém a validação de cada alteração, incluindo auditoria independente nas conclusões críticas. Se uma fonte estiver bloqueada, avança primeiro noutra tarefa da mesma fase e depois na seguinte.
+
 A conversa principal coordena o desenvolvimento da aplicação nos 18 municípios da AML. Confirma `git status --short --branch` e executa `node scripts/validate-orchestration.mjs --sessao`. O resumo mostra trabalho elegível, bloqueios, última observação e próximo passo. Para consumir apenas a lista ordenada usa `--proximas`. Consulta eventos pelo ID quando for preciso esclarecer uma decisão.
 
 A [fila](fila.json) conserva o estado e os critérios de aceitação. P0 é uma falha crítica, P1 é necessário para o próximo marco e P2 é melhoria planeada. Ordena por prioridade e depois por impacto, usando a posição na fila como desempate. Uma tarefa em `aberta`, `em_curso` ou `em_revisao` só é elegível com dependências concluídas. Uma tarefa `bloqueada` identifica o impedimento e a alternativa. Procura outro método ou fonte e passa ao próximo item independente. Só retoma a tentativa inicial perante informação nova.

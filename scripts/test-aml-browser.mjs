@@ -498,6 +498,56 @@ async function verifyMunicipalGap({page,select}) {
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
 }
 
+async function verifyLayerContrast({page,select}){
+  // Reprodução visual do Montijo com limites coincidentes simulados.
+  const sample={...fixtures.find(f=>f.municipio==='montijo'),pt:[-8.964329,38.706115]};
+  const paths=['**/collections/srup_aquiferos/items?*','**/collections/srup_perigosidade_inc_rural/items?*',
+    '**/INFOEXTRA/SERVIDOES/MapServer/23/query?*'];
+  const reply=route=>route.fulfill({headers:cors,json:collection([feature(sample)])});
+  const legend=page.locator('#lp-local-legend'),base=page.locator('#lp-zone-toggle');
+  const size=page.viewportSize();
+  try{
+    for(const path of paths)await page.route(path,reply);
+    await select(sample);
+    const colors=new Set(),strokes=new Set();
+    for(const id of ['mcap','firev','agua']){
+      const button=page.locator('[data-layer="here-'+id+'"]');
+      await button.click();
+      const line=button.locator('svg path'),color=await line.getAttribute('stroke');
+      const dash=await line.getAttribute('stroke-dasharray');
+      const row=legend.locator('.li').filter({hasText:await button.innerText()});
+      const key=row.locator('path'),path=page.locator('.leaflet-overlay-pane path[stroke="'+color+'"]').first();
+      assert.equal(await key.getAttribute('stroke'),color);
+      assert.equal(await key.getAttribute('stroke-dasharray'),dash);
+      assert.equal(await path.getAttribute('stroke-dasharray'),dash);
+      assert(Number(await path.getAttribute('fill-opacity'))<.1);
+      colors.add(color);strokes.add(dash);
+    }
+    assert.equal(colors.size,3);assert.equal(strokes.size,3);
+    const stack=await page.locator('.leaflet-overlay-pane path[stroke]').evaluateAll(paths=>
+      paths.map(p=>p.getAttribute('stroke')));
+    const [dots,dashes,solid]=colors;
+    assert(stack.indexOf(solid)<stack.indexOf(dashes));
+    assert(stack.indexOf(dashes)<stack.lastIndexOf('#fff'));
+    assert(stack.lastIndexOf('#fff')<stack.indexOf(dots),'Os pontos têm de ficar acima da orla branca');
+    await base.click();
+    assert(await legend.isVisible());assert(await page.locator('#zone-key').isHidden());
+    await base.click();
+    await page.locator('[data-layer="here-firev"]').click();
+    assert.equal(await legend.locator('.li').count(),2);
+    assert.doesNotMatch(await legend.innerText(),/incêndio/);
+    await page.setViewportSize({width:320,height:740});
+    await page.getByRole('button',{name:'Mapa',exact:true}).first().click();
+    await legend.waitFor({state:'hidden'});
+    await page.locator('#legend summary').click();
+    assert(await legend.isVisible());
+    assert.equal(await legend.locator('.li').count(),2);
+  }finally{
+    await page.setViewportSize(size);
+    for(const path of paths)await page.unroute(path,reply);
+  }
+}
+
 async function verifyLocalLayers({page,state,select}){
   const sample=fixtures.find(f=>f.municipio==='lisboa');
   state.localTest={calls:0};
@@ -505,6 +555,7 @@ async function verifyLocalLayers({page,state,select}){
   try{
     await select(sample);
     const here=panel.locator('[data-layer="here-renv"]');
+    assert.equal(await page.locator('#lp-local-legend .li').count(),0);
     assert.equal(state.localTest.calls,0);
     const base=panel.locator('[data-layer="here-crus"]'),zones=page.locator('#btZones');
     const coords=await page.locator('#lp-pq-coords').textContent();
@@ -537,11 +588,13 @@ async function verifyLocalLayers({page,state,select}){
     await nearby.waitFor();
     assert.match(await nearby.innerText(),/ · 10\d m/);
     await nearby.click();
+    assert.match(await page.locator('#lp-local-legend').textContent(),/Perto · .*10\d m/);
     assert.equal(await nearby.getAttribute('aria-pressed'),'true');
     await preview(page);
     assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),/distância aproximada ao elemento| · 10\d m\b/);
     await closeDialogs(page);
     await radius.fill('75');
+    assert.equal(await page.locator('#lp-local-legend .li').count(),0);
     assert.equal(await output.innerText(),'');
     assert.equal(state.localTest.calls,2);
     await select(fixtures.find(f=>f.municipio==='moita'));
@@ -1122,6 +1175,7 @@ async function run() {
     }
     await verifySearch(harness);
     await verifyPointNavigation(harness);
+    await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
     await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
