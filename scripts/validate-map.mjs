@@ -20,6 +20,21 @@ assert(start>=0&&end>start,'missing rule section');
 class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};this.dataset={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
 const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
 vm.createContext(env);
+vm.runInContext(html.match(/function lpRevokedPlan\(m,title\)\{[^\n]+/)[0],env);
+for(const label of ["Espargal","Moinho das Antas"]){
+ assert(env.lpRevokedPlan("Oeiras","Plano de Pormenor do "+label));
+ assert(!env.lpRevokedPlan("Oeiras","Unidade de Execução do "+label));
+ assert(!env.lpRevokedPlan("Oeiras","UE "+label));
+}
+const oeiras=read('data/aml-document-library.json').records.filter(x=>x.municipio==='oeiras'&&x.alternativeUrl);
+assert.equal(oeiras.length,25);
+for(const row of oeiras){
+ const url=new URL(row.alternativeUrl);
+ assert.equal(url.protocol,'https:');
+ assert(['snit-mais.dgterritorio.gov.pt','snit-sgt.dgterritorio.gov.pt','diariodarepublica.pt','files.diariodarepublica.pt'].includes(url.hostname));
+ if(row.url.includes('aviso11092_2013'))assert.equal(row.zone,'Quinta da Fonte, Carnaxide');
+}
+assert(!b.candidates.find(x=>x.municipio==='Oeiras'&&x.code==='824').documentCandidates.some(x=>x.url.includes('11092')));
 // Exercise the date code shipped to the browser, including Portuguese daylight saving time.
 vm.runInContext(html.slice(html.indexOf('function planYear('),html.indexOf('function fmtDate(')),env);
 for(const date of ['2026-08-10','2026-08-10T00:00:00','2026-08-10T00:00:00+01:00']){

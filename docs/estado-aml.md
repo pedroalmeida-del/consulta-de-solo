@@ -9,20 +9,20 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Amadora | 180 | 3 | 176 | 1 | 7/7 | 0 | REN, RAN |
 | Barreiro | 43 | 1 | 41 | 1 | 12/13 | 4 | REN |
 | Cascais | 337 | 17 | 304 | 16 | 24/25 | 12 | — |
-| Lisboa | 551 | 18 | 418 | 115 | 18/19 | 4 | REN linear, RAN |
+| Lisboa | 553 | 20 | 418 | 115 | 18/19 | 4 | REN linear, RAN |
 | Loures | 280 | 9 | 267 | 4 | 52/52 | 4 | REN |
 | Mafra | 33 | 6 | 13 | 14 | 17/17 | 0 | — |
 | Moita | 86 | 5 | 78 | 3 | 24/25 | 0 | — |
 | Montijo | 97 | 4 | 89 | 4 | 19/21 | 9 | REN |
 | Odivelas | 222 | 7 | 212 | 3 | 16/16 | 0 | — |
-| Oeiras | 67 | 16 | 44 | 7 | 24/24 | 0 | — |
+| Oeiras | 68 | 16 | 42 | 10 | 24/24 | 0 | — |
 | Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
 | Seixal | 263 | 19 | 241 | 3 | 15/15 | 14 | — |
 | Sesimbra | 147 | 3 | 142 | 2 | 13/14 | 13 | REN |
 | Setúbal | 300 | 8 | 290 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 4 | 115 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3292 | 179 | 2901 | 212 | 444/453 | 102 |  |
+| **AML** | 3295 | 181 | 2899 | 215 | 444/453 | 102 |  |
 
 ## Como ler o balanço
 
