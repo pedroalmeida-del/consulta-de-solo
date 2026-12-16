@@ -53,13 +53,24 @@ assert(!env.lpRevokedPlan('Moita','PP Quinta da Fonte da Prata Norte'));
   assert.equal(acts.length,21);
   const match=vm.runInContext('('+html.slice(html.indexOf('function lpDocZoneMatches('),html.indexOf('function lpPlanDocsForHit('))+')',env);
   const linked=plans.filter(r=>r.mapMatch?.act);
-  assert.equal(linked.length,2);
+  assert.deepEqual(linked.map(p=>p.mapMatch.code).sort(),['143','148','163','180','187','190']);
   for(const r of linked){
     const {layer,code,name,act}=r.mapMatch;
     const pr={COD_SIG:code,NOME:name,ESTADO:'Eficaz',PUBLICACAO:'Aviso n.º '+act};
     assert(match(r,[],{id:layer},pr));
     for(const change of [{PUBLICACAO:''},{PUBLICACAO:'9'+act},{NOME:'Outro'},{COD_SIG:'000'},{ESTADO:'Em elaboração'}])
       assert(!match(r,[],{id:layer},{...pr,...change}));
+    if(r.municipalReference){
+      assert.match(r.alternativeSha256,/^[a-f0-9]{64}$/);
+      assert(r.alternativeUrl.includes('#page='));
+      if(r.noticeUrl)assert(plans.some(x=>x.url===r.noticeUrl&&x.mapMatch?.code===code&&x.legalStatus==='publicacao_confirmada'));
+    }
+    if(code==='143'){
+      const reported={...pr,PUBLICACAO:'Aviso nº 126327/2021',DATAPUBLICACAO:'07-07-2021'};
+      assert(match(r,[],{id:layer},reported));
+      for(const change of [{DATAPUBLICACAO:''},{PUBLICACAO:'126328/2021'},{NOME:'Aterro da Boavista Poente'},{COD_SIG:'014'}])
+        assert(!match(r,[],{id:layer},{...reported,...change}));
+    }
   }
   for(let n=46;n<=66;n++){
     const r=index.get(n);

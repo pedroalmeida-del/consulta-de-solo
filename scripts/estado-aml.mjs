@@ -7,6 +7,10 @@ import {createHash} from 'node:crypto';
 
 const read=f=>fs.readFileSync(f,'utf8');
 const html=read('index.html');
+const writeIndex=process.argv.includes('--write');
+const writeReportOnly=process.argv.includes('--write-report');
+const writeReport=writeIndex||writeReportOnly;
+assert(!(writeIndex&&writeReportOnly),'Escolher --write ou --write-report');
 const sample=JSON.parse(read('data/aml-interpretation-review.json')).spatialSample;
 const {coverage}=JSON.parse(execFileSync(process.execPath,['scripts/validate-map.mjs'],{encoding:'utf8'}));
 const start=html.indexOf('let lpLibraryPromise='),end=html.indexOf('function lpDocName(t)',start);
@@ -15,7 +19,8 @@ const env=vm.createContext({fetch:async file=>{
   assert(/^\.\/data\/aml-[a-z0-9-]+\.json$/.test(file));
   return {ok:true,json:async()=>JSON.parse(read(file))};
 }});
-const load=html.match(/function amlNorm\(v\)\{[^\n]+/)[0]+'\n'+(process.argv.includes('--write')?html.slice(start,end).replace(/const lpDocIndex=.+;/,'const lpDocIndex={};'):html.slice(start,end));
+const library=html.slice(start,end);
+const load=html.match(/function amlNorm\(v\)\{[^\n]+/)[0]+'\n'+(writeReport?library.replace(/const lpDocIndex=.+;/,'const lpDocIndex={};'):library);
 const {records,unavailable}=await vm.runInContext(load+'\nlpLoadLibrary()',env);
 assert.equal(unavailable.length,0,'Ficheiros em falta na biblioteca');
 // A falha de uma fonte de outro concelho ou de outro tema não é uma lacuna da seleção.
@@ -42,8 +47,8 @@ const ruleMarker=/const lpRuleIndex=.+;/;
 assert(ruleMarker.test(html));
 const generated=html.replace(marker,'const lpDocIndex='+JSON.stringify(scope)+';')
   .replace(ruleMarker,'const lpRuleIndex='+JSON.stringify(hashes)+';');
-if(process.argv.includes('--write')&&generated!==html)fs.writeFileSync('index.html',generated);
-else assert(generated===html,'Atualizar o âmbito dos índices documentais com node scripts/estado-aml.mjs --write');
+if(writeIndex&&generated!==html)fs.writeFileSync('index.html',generated);
+else if(!writeReportOnly)assert(generated===html,'Atualizar o âmbito dos índices documentais com node scripts/estado-aml.mjs --write');
 const manifest=JSON.parse(read('data/aml-supplemental-document-library.json'));
 for(const [city,url,kind] of manifest.recheckedLinks){
   assert(records.some(r=>r.municipio===city&&r.url===url&&r.technicalAccess===kind&&r.technicalChecked===manifest.recheckedOn),url);
@@ -76,13 +81,45 @@ const names={'setubal':'Setúbal','vila franca de xira':'Vila Franca de Xira'};
 const name=m=>names[m]||m[0].toUpperCase()+m.slice(1);
 const gaps=key=>Object.values(JSON.parse(html.match(new RegExp('const '+key+' = (\\{[^\\n]+\\});'))[1]));
 const ren=gaps('lpRenReview'),lines=gaps('lpRenOnlyAreas'),ran=gaps('lpRanReview');
+const audit=JSON.parse(read('data/aml-document-access-verification.json'));
+const requestUrl=url=>url.split('#')[0];
+const results=new Map(audit.results.map(result=>[requestUrl(result.url),result.result]));
+const accessCategories=new Map([
+  ['pdf_signature_confirmed','pdf'],['html_obtained','html'],
+  ['zip_signature_confirmed','other'],['tiff_signature_confirmed','other'],
+  ['dwf_signature_confirmed','other'],['ole_signature_confirmed','other'],['other_response_obtained','other'],
+  ['http_error','failed'],['network_error','failed']
+]);
+const accessCounts=()=>({pdf:0,html:0,other:0,failed:0,unchecked:0});
+function accessCategory(record){
+  const hash=manifest.matchingPdfSha256[record.url];
+  if(hash&&hash===record.sha256)return 'pdf';
+  const status=record.technicalAccess||results.get(requestUrl(record.url));
+  if(!status)return 'unchecked';
+  assert(accessCategories.has(status),'Estado técnico desconhecido: '+status);
+  return accessCategories.get(status);
+}
+const technical=accessCounts();
+const technicalByMunicipality={};
+const technicalRows=[];
 const rows=[],missing=[];
 let seen=0,matches=0,context=0,total=0;
 for(const m of coverage){
   const city=m.municipio;
   assert.equal(sample.results.filter(r=>r.municipio===city&&r.status==='classe_verificada').length,1);
   assert(!m.partial&&m.contextOnly<=m.matched&&m.matched+m.unmatched.length===m.observed);
-  const counts=env.lpDocBreakdown(records.filter(r=>r.municipio===city));
+  const cityRecords=records.filter(r=>r.municipio===city);
+  const counts=env.lpDocBreakdown(cityRecords);
+  const access=accessCounts();
+  for(const record of cityRecords){
+    if(record.legalStatus!=='por_validar')continue;
+    access[accessCategory(record)]++;
+  }
+  const cityAccess=Object.values(access);
+  assert.equal(cityAccess.reduce((sum,n)=>sum+n,0),counts.pending,city+' · ligações por validar');
+  for(const key of Object.keys(technical))technical[key]+=access[key];
+  technicalByMunicipality[city]=access;
+  technicalRows.push('| '+[name(city),counts.pending,...cityAccess].join(' | ')+' |');
   const gaps=[ren.includes(city)?'REN':lines.includes(city)?'REN linear':'',ran.includes(city)?'RAN':''].filter(Boolean);
   rows.push('| '+[name(city),counts.total,counts.published,counts.pending,counts.archive,
     m.matched+'/'+m.observed,m.contextOnly,gaps.join(', ')||'—'].join(' | ')+' |');
@@ -91,12 +128,22 @@ for(const m of coverage){
 }
 assert.equal(total,records.length);
 const all=env.lpDocBreakdown(records);
+const technicalTotals=Object.values(technical);
+assert.equal(technicalRows.length,18);
+assert.equal(technicalTotals.reduce((sum,n)=>sum+n,0),all.pending,'AML · ligações por validar');
 const doc=[
   '# Evidência disponível nos 18 municípios da AML','',
   'Nenhum concelho tem validação integral demonstrada. Não existe uma lista exaustiva de documentos, alterações, condicionantes e títulos aplicáveis a todos os prédios. As contagens abaixo medem tarefas distintas e não se somam numa percentagem de confiança.','',
   '| Município | Ligações | Publicação identificada | Por validar | Arquivo e procedimentos | CRUS com referência | Só enquadramento | Lacunas DGT |',
   '|---|---:|---:|---:|---:|---:|---:|---|',...rows,
   '| **AML** | '+[total,all.published,all.pending,all.archive,matches+'/'+seen,context,''].join(' | ')+' |','',
+  '## Acesso técnico das ligações por validar','',
+  '| Município | Por validar | PDF identificado | Página HTML obtida | Outra resposta | Falha registada | Sem verificação |',
+  '|---|---:|---:|---:|---:|---:|---:|',...technicalRows,
+  '| **AML** | '+[all.pending,...technicalTotals].join(' | ')+' |','',
+  'A tabela cruza os endereços da biblioteca com a [verificação técnica de '+audit.generatedUtc.slice(0,10)+'](../data/aml-document-access-verification.json) e com as provas de acesso da própria biblioteca. O endereço é comparado sem o fragmento que indica uma página ou secção. Para cada ligação conta a prova direta de acesso registada na biblioteca, quando disponível, ou o resultado da verificação em lote.','',
+  '- **PDF identificado** indica uma assinatura de ficheiro reconhecida ou um PDF comparado integralmente por SHA-256. **Página HTML obtida** indica que o servidor devolveu HTML. **Outra resposta** inclui formatos como ZIP, TIFF ou DWF e respostas cujo formato continua por confirmar. A resposta técnica deixa por verificar o conteúdo, a versão e a vigência.','',
+  '- **Falha registada** significa que a tentativa devolveu um erro HTTP ou de rede. **Sem verificação** significa que não há resultado técnico registado para aquela ligação. A falha de uma ligação deixa em aberto o acesso por outras fontes oficiais.','',
   '## Como ler o balanço','',
   '- A biblioteca conta cada URL uma vez por concelho. Em Loures e na Amadora, '+copies.length+' pares de PDF com e sem www foram agrupados após comparação integral por SHA-256. Ligações distintas podem remeter para o mesmo documento. Uma publicação identificada pode ter alterações posteriores ou abranger apenas parte de uma norma. O arquivo inclui procedimentos, referências históricas e revogações.',
   '- A fração CRUS indica as combinações de classificação, categoria, designação e versão observadas com referência no motor da aplicação. Os casos de mero enquadramento já estão incluídos no numerador. A fração não mede percentagem do território, precisão jurídica ou edificabilidade.',
@@ -105,9 +152,16 @@ const doc=[
   '## Combinações sem referência específica','',...missing,'',
   'A designação pode ser indeterminada na própria fonte. Confirmar a carta e o regime aplicável antes de introduzir qualquer parâmetro.','',
   '## Reprodução','',
-  'Na raiz do projeto, executar `node scripts/estado-aml.mjs` para conferir este ficheiro ou usar `--write` para o atualizar após rever os dados. As verificações externas são separadas em [RAN](../scripts/audit-ran-aml.mjs) e [REN](../scripts/audit-ren-aml.mjs).',''
+  'Na raiz do projeto, executar `node scripts/estado-aml.mjs` para conferir este ficheiro. A opção `--write-report` atualiza só este balanço. A opção `--write` atualiza também os índices da aplicação. As verificações externas são separadas em [RAN](../scripts/audit-ran-aml.mjs) e [REN](../scripts/audit-ren-aml.mjs).',''
 ].join('\n');
 const output='docs/estado-aml.md';
-if(process.argv.includes('--write'))fs.writeFileSync(output,doc);
-else assert.equal(read(output).replaceAll('\r\n','\n'),doc,'Rever alterações e atualizar o balanço');
-console.log({all,matches,seen,context,missing:missing.length});
+const accessSummaryPath='data/aml-access-summary.json';
+const accessSummary=JSON.stringify(technicalByMunicipality,null,2)+'\n';
+if(writeReport){
+  if(read(output).replaceAll('\r\n','\n')!==doc)fs.writeFileSync(output,doc);
+  fs.writeFileSync(accessSummaryPath,accessSummary);
+}else{
+  assert.equal(read(output).replaceAll('\r\n','\n'),doc,'Rever alterações e atualizar o balanço');
+  assert.equal(read(accessSummaryPath).replaceAll('\r\n','\n'),accessSummary,'Atualizar o resumo com node scripts/estado-aml.mjs --write-report');
+}
+console.log({all,technical,matches,seen,context,missing:missing.length});

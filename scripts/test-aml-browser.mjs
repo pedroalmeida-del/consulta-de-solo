@@ -307,7 +307,9 @@ async function verifyIdentity(page, fixture, renFailed=false) {
       assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='lisboa'),sheet);
     for(const sheet of ['PDM1512_1292026_Or_C2.1.jpg','pdm1512_1292026_or_c2.1_leg.jpg'])
       assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='setubal'),sheet);
-    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(['lisboa','setubal'].includes(fixture.municipio)?2:0));
+    for(const sheet of ['PDM1506_992025_Or_1.jpg','pdm1506_992025_or_1_leg.jpg'])
+      assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='moita'),sheet);
+    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(['lisboa','setubal','moita'].includes(fixture.municipio)?2:0));
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
     if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
@@ -935,6 +937,28 @@ async function verifyLisbonPlans({page,select,state}){
       assert.equal(await page.locator('#lp-preview-content '+link).count(),1);
       assert.equal(await page.locator('#lp-preview-content a[href$="14521-2021-168786374"]').count(),0);
       assert.equal(await page.locator('#lp-preview-content .lp-gap '+link).innerText().then(s=>s.replace(/\s*↗$/,'')),'Aviso '+act);
+      await closeDialogs(page);
+    }
+    // Atributos da camada municipal. Geometria simulada, com divergências de publicação reproduzidas.
+    for(const [code,name,notice,date,document,correction,change] of [
+      ['148','Calçada das Lajes','DR N.º 53, 2.ª série, Aviso nº 18849/2021','06-10-2021','0022600244.pdf#page=1','n.º 194'],
+      ['143','Aterro da Boavista Nascente','DR nº130, 2ª série H, Aviso nº 126327/2021','07-07-2021','0035300394.pdf#page=20','12632/2021'],
+      ['163','Reabilitação Urbana da Madragoa','Aviso nº8302/2016','01-07-2016','2044620461.pdf#page=2','47/2022','0035400356.pdf'],
+      ['190','Campus de Campolide','Aviso 9664/2014','26-08-2014','9664_2014.pdf#page=2','73/2022','0041500419.pdf']
+    ]){
+      await page.reload({waitUntil:'domcontentloaded'});
+      const plan=hit(code,name);Object.assign(plan.properties,{PUBLICACAO:notice,DATAPUBLICACAO:date});
+      state.lisbonPlans={0:[plan],1:[]};
+      await select(lisboa);
+      const link='a[href$="'+document+'"]';
+      assert((await page.locator('#lp-point-quick .lp-gap').filter({has:page.locator(link)}).innerText()).includes(correction));
+      await preview(page);
+      const report=page.locator('#lp-preview-content');
+      assert.equal(await report.locator(link).count(),1,name);
+      if(change)assert.equal(await report.locator('a[href$="'+change+'"]').count(),1,name);
+      assert((await report.innerText()).includes(correction));
+      assert.equal(await report.locator('a[href*="lisboa.pt/fileadmin/portal/temas/urbanismo/planos_pormenor/"]').count(),0);
+      if(code==='143')assert.match(await report.innerText(),/Confirme as plantas e anexos/);
       await closeDialogs(page);
     }
   }finally{state.lisbonPlans=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
@@ -2245,6 +2269,68 @@ async function verifyRuralHousing({page,select}){
   await page.reload({waitUntil:'domcontentloaded'});
 }
 
+async function verifyMoitaLots({page,select,state}){
+  // Identificadores e pontos da consulta CRUS de 16-12-2026. Contorno e restantes respostas simulados.
+  const source=fixtures.find(x=>x.municipio==='moita'),deposit='03.15.06/PDM/02/2025/99';
+  const form=page.locator('#lp-operation-live'),op=page.locator('#lp-report-operation'),pdf=page.locator('#lp-preview-content');
+  const offer=page.locator('#lp-pq-capacity .lp-try-lot');
+  const data=[[1,208105,[-9.0098453,38.6441518],6000,'35 a 45'],[2,208090,[-9.0111770,38.6558922],7000,'50 a 65']];
+  try{
+    for(const [type,fid,pt,atc,range] of data){
+      const f={...source,pt,fid,dtcc:'1506',designation:'Solo Urbano - Espaços Habitacionais - Tipo '+type,
+        sourceDate:'2025-04-14T00:00:00',row:{...source.row,classe:'Solo Urbano',categoria:'Espaço Habitacional',situacaoPdm:'Vigente'}};
+      const zone=feature(f);zone.properties.registo_ou_deposito=deposit;
+      state.testZones=[zone];
+      await select(f);
+      const link='a[href*="moita.city-platform.com/v2/app?a=epl&z=17&c="]';
+      assert.equal(await page.locator('#lp-pq-findings '+link).getAttribute('href'),
+        'https://moita.city-platform.com/v2/app?a=epl&z=17&c='+pt[1].toFixed(7)+','+pt[0].toFixed(7));
+      await offer.click();
+      assert.equal(await op.inputValue(),'Loteamento');
+      if(type===1)assert.match(await form.innerText(),/4 fogos · 35 a 45 fogos/);
+      await page.locator('#lp-report-area').fill('100');
+      assert.match(await form.innerText(),/Nenhum número inteiro/);
+      await page.locator('#lp-report-area').fill('10000');
+      assert((await form.innerText()).includes(atc+' m² de construção total'));
+      assert((await form.innerText()).includes(range+' fogos em 1 ha'));
+      await op.selectOption({label:'Construção nova'});
+      assert(await form.isHidden());
+      await op.selectOption({label:'Loteamento'});
+      await page.locator('#lp-report-use').selectOption({label:'Indústria / logística'});
+      assert(await form.isHidden());
+      await page.locator('#lp-report-use').selectOption({label:'Habitação'});
+      await page.getByText('Programa pretendido (opcional)',{exact:true}).click();
+      await page.locator('#lp-report-dwellings').fill('46');
+      assert((await form.innerText()).includes(type===1?'acima do intervalo':'abaixo do intervalo'));
+      await page.locator('#lp-report-generate').click();await pdf.waitFor();
+      const text=await pdf.innerText();
+      assert(text.includes(range+' fogos em 1 ha')&&text.includes(atc+' m² de construção total'));
+      assert.doesNotMatch(text,/Moita · 1 lugar por fogo|Construção por IUS/);
+      assert.equal(await pdf.locator(link).count(),1);
+      await closeDialogs(page);
+      if(type===1){
+        await page.locator('#lp-import-file').setInputFiles({name:'moita-teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(f)))});
+        await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+        const land=page.locator('#aml-area-results');
+        await land.locator('.lp-try-lot').click();
+        assert.match(await form.innerText(),/do perímetro/);
+        await page.locator('#lp-report-area').fill('10000');assert.match(await form.innerText(),/Cálculo suspenso/);
+        await closeDialogs(page);
+        await page.reload({waitUntil:'domcontentloaded'});
+      }else{
+        const conflict={...zone,id:fid+1,properties:{...zone.properties,registo_ou_deposito:'outro'}};
+        for(const [zones,fail] of [[[zone,conflict],false],[[feature(f)],false],[[zone],true]]){
+          state.testZones=zones;await select(f,fail);
+          assert.equal(await offer.count(),0);
+          await page.locator('#lp-pq-pdf').click();await op.selectOption({label:'Loteamento'});
+          assert(!await form.locator('.lp-moita-lot').count());
+          await closeDialogs(page);
+        }
+      }
+    }
+  }finally{state.testZones=null;await closeDialogs(page);}
+}
+
 async function verifyUse({page,select,state}){
   const scenario=(city,designation,sourceDate,categoria='Espaço de Atividades Económicas')=>{
     const f=fixtures.find(x=>x.municipio===city);
@@ -2299,16 +2385,25 @@ async function verifyUse({page,select,state}){
         assert.match(await example.innerText(),/1000 m² × 50% = 500 m².*1 piso = 500 m²/);
         assert.match(await example.innerText(),/250 m² para outros pavimentos.*250 m².*100 m²/);
         assert.match(await example.innerText(),/REN por verificar/);
+        assert.match(await example.innerText(),/8000 m³.*16 m.*20 m.*400 m²/);
         assert.equal(await pct.inputValue(),'');
         assert.equal(await live.innerText(),'');
         await page.locator('#lp-report-generate').click();
         await pdf.waitFor();
         assert.match(await pdf.innerText(),/ABC com 1 piso = 500 m²/);
+        assert.match(await pdf.innerText(),/8000 m³.*20 m.*400 m²/);
         await closeDialogs(page);
         await page.locator('#lp-pq-use').selectOption({label:home});
       }
       await page.locator('#lp-cad-offer').getByText('Analisar terreno').click();
       await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+      const landUse=page.locator('#lp-area-use');
+      await landUse.selectOption({label:ind});
+      if(sample===uae)assert.match(await page.locator('#aml-area-results .lp-uae-area').innerText(),/20 m de altura uniforme/);
+      await page.locator('.lp-land-actions button').click();
+      assert.equal(await use.inputValue(),ind);
+      await closeDialogs(page);
+      await landUse.selectOption({label:home});
       await page.locator('#aml-export').evaluate(b=>b.click());
       if(sample===uae){
         assert.match(await notice.innerText(),/proíbe novos edifícios/);
@@ -2328,6 +2423,8 @@ async function verifyUse({page,select,state}){
         await pct.fill('40');
         assert(await page.locator('#lp-uae-example').isHidden());
         assert.match(await live.innerText(),/ABC potencial/);
+        await pct.fill('51');
+        assert.match(await live.innerText(),/implantação acima dos 50%/);
         await closeDialogs(page);
         continue;
       }
@@ -2537,12 +2634,17 @@ async function verifyHistoricalLibrary({page}){
   await city.selectOption({label:'Montijo'});
   await audit.locator('summary').first().click();
   const values=()=>audit.locator('.lp-doc-breakdown b').allTextContents();
+  const access=async expected=>{
+    await audit.locator('.lp-access-summary b').first().waitFor();
+    assert.deepEqual(await audit.locator('.lp-access-summary b').allTextContents(),expected);
+  };
   assert.deepEqual(await values(),['4','89','4']);
   assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
   await city.selectOption({label:'Lisboa'});
-  assert.deepEqual(await values(),['40','413','118']);
+  await access(['392','21']);
+  assert.deepEqual(await values(),['43','413','118']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
-  assert.deepEqual(await values(),['40','413','118']);
+  assert.deepEqual(await values(),['43','413','118']);
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['19','241','3']);
   await city.selectOption({label:'Setúbal'});
@@ -2550,10 +2652,12 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['208','2764','221']);
+  assert.deepEqual(await values(),['211','2764','221']);
+  await access(['1941','277','27','448','71']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['5','99','1']);
+  await access(['88','10','1']);
   await query.fill('Alto da Mira');
   const plan=library.locator('article').filter({hasText:'Alto da Mira'});
   const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
@@ -2716,10 +2820,14 @@ async function verifyStoreys({page,select}) {
   await fill('footprint-area',600);
   assert.match(await read(),/abc potencial · 4 pisos · 2400 m²/);
   assert.match(await read(),/600 m² × 4 = 2400 m²/);
+  const save=page.locator('#lp-compare-save'),compare=page.locator('#lp-compare-live');
+  await save.click();
   await fill('top-area',400);
   assert.match(await read(),/600 m² × 3 \+ 400 m² = 2200 m²/);
+  assert.match(await compare.innerText(),/−200 m² de ABC/);
   await fill('floor-cap',1);
   assert.match(await read(),/pelo menos dois pisos/);
+  assert.equal(await compare.innerText(),'');
   await fill('floor-cap',4);
   await fill('top-area',601);
   assert.doesNotMatch(await read(),/abc potencial/);
@@ -2728,6 +2836,7 @@ async function verifyStoreys({page,select}) {
   assert.match(await read(),/caber na area do terreno/);
   await fill('report-area',1200);
   assert.equal(await page.locator('#lp-footprint-test').inputValue(),'50');
+  assert.equal(await compare.innerText(),'');
   await fill('floor-cap','');
   await fill('footprint-area','');
   assert.equal(await page.locator('#lp-footprint-test').inputValue(),'');
@@ -2737,12 +2846,18 @@ async function verifyStoreys({page,select}) {
   assert.match(await read(),/4 pisos · 800 m²/);
   assert.equal(await page.locator('#lp-footprint-area').inputValue(),'200');
   assert.match(await read(),/4 × 3 m ≈ 12 m/);
+  await page.locator('#lp-caves summary').click();
+  await fill('cave-percent',60);
+  await save.click();
+  await fill('cave-percent',70);
   await fill('floor-cap',2);
   assert.match(await read(),/2 pisos · 400 m²/);
   await fill('floor-cap','');
   assert.match(await read(),/numero inteiro positivo/);
   await fill('floor-cap',3);
   assert.match(await read(),/3 pisos · 600 m²/);
+  assert.match(await compare.innerText(),/−200 m² de ABC/);
+  assert.match(await compare.innerText(),/300 m² → 10 \/ 8 \/ 7[\s\S]*350 m² → 11 \/ 10 \/ 8/);
   await page.getByText('Simulação aritmética (opcional)',{exact:true}).click();
   await fill('report-ius',0.9);
   await fill('report-imp',40);
@@ -2755,6 +2870,8 @@ async function verifyStoreys({page,select}) {
   await preview.waitFor({state:'visible',timeout:6000});
   const text=normalize(await preview.innerText());
   assert(text.includes(expected));
+  assert.match(await preview.locator('.lp-abc-comparison').innerText(),/−200 m² de ABC/);
+  assert.match(await preview.locator('.lp-abc-comparison').innerText(),/Lugares por cave · 30 \/ 35 \/ 40/);
   assert.match(text,/construcao por indice 450 m² implantacao por percentagem 200 m² referencia indicada hipotese de ensaio/);
   await page.emulateMedia({media:'print'});
   assert(normalize(await page.locator('#aml-print').innerText()).includes(expected));
@@ -2763,6 +2880,7 @@ async function verifyStoreys({page,select}) {
   await closeDialogs(page);
   await page.locator('#lp-pq-pdf').click();
   assert.equal(await live.textContent(),'');
+  assert.equal(await compare.innerText(),'');
   await closeDialogs(page);
 }
 
@@ -3272,6 +3390,7 @@ async function run() {
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
     await verifyUse(harness);
+    await verifyMoitaLots(harness);
     await verifyRuralHousing(harness);
     await verifyPreviewUpdate(harness);
     await verifyPreviewUpdate(harness,true);
