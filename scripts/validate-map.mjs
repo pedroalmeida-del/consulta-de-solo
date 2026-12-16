@@ -115,7 +115,25 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
   const ops=read("data/palmela-loteamentos-sig.json").records;
   const gapsFor=(properties,other={})=>env.lpSelectionGaps({...base,municipalities:["palmela"],hits:[{d:{id:"plot"},features:[{properties}]}],...other});
   const docs=ops.filter(p=>gapsFor(p).length);
-  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["079","088","125","173","218","252","268"]);
+  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["079","125","173","218","252"]);
+  for(const [id,n,first,last] of [["088",3,"088.pdf#page=1","88_adt1.PDF#page=1"],["218",5,"218.pdf#page=1","218_alt3.pdf#page=1"],["268",2,"268_alt1.pdf#page=1","268_alt2.pdf#page=2"]]){
+    const p=ops.find(p=>p.numalvara===id),files=env.lpPalmelaFiles(p);
+    assert.equal(files.length,n);
+    assert(files[0][1].endsWith("alvara_"+first));
+    assert(files.at(-1)[1].endsWith("alvara_"+last));
+    if(id==="268")assert.match(files.at(-1)[0],/mesma alteração/);
+    if(id==="268")for(const delta of [{objectid:0},{nprocesso:"L-1/00"},{alteracoes:"2"}]){
+      const [issue]=gapsFor({...p,...delta});
+      assert.match(issue.message,/confirme a correspondência/);
+    }
+    if(id==="218"){
+      const [issue]=gapsFor(p);
+      assert.match(issue.message,/mapas de quantidades e orçamentos/);
+      assert(issue.link[1].endsWith("alvara_218_protocolo.pdf#page=2"));
+    }
+    for(const delta of [{objectid:0},{nprocesso:"L-1/00"},{lpPermitConflict:true},{alteracoes:"99"},{sitproc:"Indeferido"},{docalvara:""},{numalvara:"000"}])
+      assert.equal(env.lpPalmelaFiles({...p,...delta}).length,0);
+  }
   for(const p of docs){
     const warnings=gapsFor(p,{pending:3});
     assert.equal(warnings.length,1);
@@ -473,7 +491,7 @@ assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.valu
   }
   const contours=vm.runInContext("lpLotContours",env);
   for(const [id,n,process,permit] of [[17,"6","L-19/84","125"],[23,"7","L-19/84","125"],[22,"1","L-19/84","125"],
-     [6235,"11","L-49/82","176"],[11835,"11A","L-49/82","176"],[6838,"6","L-009/94","204"]]){
+     [3966,"32","L-23/97","252"],[6175,"35","L-23/97","252"],[6235,"11","L-49/82","176"],[11835,"11A","L-49/82","176"],[6838,"6","L-009/94","204"]]){
     const p={objectid:id,n_lote:n,n_processo:process,id_lote:process+"_"+n};
     const a=rows.find(p=>p.numalvara===permit);
     const lot={properties:p,geometry:{type:"Polygon",coordinates:[[...contours[id],contours[id][0]]]}};
@@ -481,6 +499,27 @@ assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.valu
     const operations={d:{id:"plot",scope:"operation"},features:[{properties:a}],covering:[a.objectid]};
     const sample={...base,municipalities:["palmela"],hits:[lots,operations],exactLot:{properties:p,d:lots.d}};
     assert.match(env.lpLotQuestion(sample).message,new RegExp("Alvará "+permit+" · lote "+n+" ·"));
+    if(permit==="252"){
+      const issue=env.lpLotQuestion(sample);
+      assert(issue.link[1].endsWith(n==="32"?"252_alt3.pdf":"252_alt1.pdf"));
+      assert.equal(issue.message.includes("235,72"),n==="35");
+      assert.equal(env.lpSelectionGaps(sample).filter(x=>x.message.includes("falta confirmar a 2.ª")).length,1);
+      const badLot=props=>({...sample,hits:[{...lots,features:[{...lot,properties:{...p,...props}}]},operations]});
+      for(const props of [{n_lote:n==="32"?"35":"32"},{lpPermitConflict:true},{a_brt_cons:200}])assert.equal(env.lpLotQuestion(badLot(props)),null);
+      assert.equal(env.lpLotQuestion({...sample,hits:[lots,{...operations,features:[...operations.features,{properties:{}}]}]}),null);
+      const overlap={properties:{objectid:378,nprocesso:"L-16/95",sitproc:"Informação não disponível"}};
+      const mixed={...sample,hits:[lots,{...operations,features:[...operations.features,overlap]}],lotCheck:{blocked:true}};
+      const gaps=env.lpSelectionGaps(mixed);
+      assert(gaps.find(x=>x.related)?.related[1].endsWith(n==="32"?"252_alt3.pdf":"252_alt1.pdf"));
+      assert(!JSON.stringify(gaps).includes("235,72"));
+      assert(gaps.some(g=>g.message.includes("L-16/95")));
+      assert(gaps.some(g=>g.message.includes("falta confirmar a 2.ª")));
+      overlap.properties.docalvara=a.docalvara;
+      assert.equal(env.lpLotQuestion(mixed),null);
+      delete overlap.properties.docalvara;
+      overlap.properties.sitproc="Emissão de Alvará";
+      assert.equal(env.lpLotQuestion(mixed),null);
+    }
     if(permit==="125"){
       const issue=env.lpLotQuestion(sample);
       assert(issue.check125);

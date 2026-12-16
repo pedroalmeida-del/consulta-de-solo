@@ -17,9 +17,15 @@ const samples=[
   {id:'079-7',city:'palmela',pt:[-8.882815273056611,38.57395828662785],oid079:2017,fid:[236005],layers:[0,3],expect:/180 m² de área bruta/},
   {id:'079-11',city:'palmela',pt:[-8.882767735056092,38.57359561790163],oid079:2921,fid:[236005],layers:[0,3],expect:/150 m² de construção/},
   {id:'079-15',city:'palmela',pt:[-8.881329742260602,38.573604725238525],oid079:2938,fid:[236005],layers:[0,3],expect:/356 m² de construção/},
+  {id:'252-32',city:'palmela',pt:[-9.01076479814419,38.59743309653834],layers:[0,3],expect:/Comparar lote 32/},
+  {id:'252-35',city:'palmela',pt:[-9.011657074884392,38.597554553051225],layers:[0,3],expect:/Comparar lote 35/},
+  {id:'218',city:'palmela',pt:[-8.914522923361552,38.57130018350287],layers:[0],expect:/mapas de quantidades e orçamentos/},
+  {id:'088',city:'palmela',pt:[-8.832439620521484,38.56906529703077],layers:[0],expect:/título de 1985/},
+  {id:'268',city:'palmela',pt:[-8.882179382581265,38.5674163687083],layers:[0],expect:/Aditamento à mesma alteração/},
 ];
-const filter=process.argv.includes('--seixal-lotes')?'seixal-':process.argv.includes('--palmela-079')?'079-':'';
-const cases=samples.filter(c=>c.id.startsWith(filter));
+const sets={'--seixal-lotes':['seixal-lotes',/^seixal-/],'--palmela-079':['palmela-079',/^079-/],'--palmela-atos':['palmela-atos',/^(252-|088$|218$|268$)/]};
+const [output,match]=sets[process.argv[2]]||['aml',/.*/];
+const cases=samples.filter(c=>match.test(c.id));
 const remote=new Map([
   ['https://ogcapi.dgterritorio.gov.pt/collections/crus/items','crus'],
   ['https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/0/query',0],
@@ -112,6 +118,16 @@ try{
       const reopened=await report.getByRole('link',{name:/Reabrir ponto/}).getAttribute('href');
       assert.equal(reopened,shared.href);
       assert.match(text,c.expect);
+      if(c.id.startsWith("252-")){
+        assert.doesNotMatch(text+screen,/235,72 m²/);
+        assert.match(text,/Lote cartográfico (32|35) · processo L-23\/97 · alvará 252 por confirmar/);
+        assert.equal((text.match(/L-16\/95/g)||[]).length,1);
+        for(const node of [page.locator('#lp-pq-findings'),report]){
+          assert.equal(await node.locator('a[href$="alvara_252_alt'+(c.id==='252-32'?3:1)+'.pdf"]').count(),1);
+          assert.equal(await node.locator('a[href$="alvara_252_alt'+(c.id==='252-32'?1:3)+'.pdf"]').count(),0);
+          assert.match(await node.innerText(),/L-16\/95/);
+        }
+      }
       if(c.id==='limite-lote'){
         assert.match(text,/não foi identificado um lote individual/);
         assert.doesNotMatch(text,/Lote cartográfico 198|fração O, loja 14/);
@@ -162,7 +178,7 @@ try{
     }
   }
 }finally{await h.close();}
-await fs.writeFile('test-output/piloto-'+(filter==='079-'?'palmela-079':filter?'seixal-lotes':'aml')+'.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
+await fs.writeFile('test-output/piloto-'+output+'.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
 assert.deepEqual(problems,[]);
 assert.equal(results.length,cases.length);
 console.log('Pontos com respostas CRUS e camadas indicadas reais. As restantes fontes e imagens são simuladas.');
