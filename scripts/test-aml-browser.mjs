@@ -465,15 +465,24 @@ async function verifyInvalidRen({page,state,select}){
     await verify(pdf);
     await closeDialogs(page);
     const calls=state.crusRequests;
+    await page.selectOption('#lp-area-use',{label:'Indústria / logística'});
     delete state.renFeature;
     await button(areaResult).click();
     await page.locator('.lp-area-split').waitFor();
     assert.equal(state.crusRequests,calls);
+    assert.equal(await page.inputValue('#lp-area-use'),'Indústria / logística');
     assert.doesNotMatch(await areaResult.innerText(),issue);
     await page.locator('#lp-open-pdf').click();
+    assert.equal(await page.inputValue('#lp-report-use'),'Indústria / logística');
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.doesNotMatch(await pdf.innerText(),issue);
+    assert.match(await pdf.innerText(),/Indústria \/ logística/);
+    await closeDialogs(page);
+    const other=feature({...sample,pt:[sample.pt[0]+0.0002,sample.pt[1]]});
+    await page.locator('#lp-import-file').setInputFiles({name:'outro.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(other))});
+    await page.locator('.lp-area-split').waitFor();
+    assert.equal(await page.inputValue('#lp-area-use'),'Habitação');
   }finally{delete state.renFeature;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
@@ -780,6 +789,20 @@ async function verifyPlanSheets({page,select}){
       await closeDialogs(page);
     }finally{await page.unroute(sheet,fail);}
     assert.equal(calls.length,2,'Abertura de imagens só a pedido');
+    const terrain=feature(fixtures.find(f=>f.municipio==='setubal'));
+    await page.locator('#lp-import-file').setInputFiles({name:'terreno.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(terrain))});
+    await area.locator('.lp-area-split').waitFor();
+    const use=page.locator('#lp-area-use');
+    await use.selectOption({label:'Indústria / logística'});
+    assert.equal(await area.locator(industry).count(),1);
+    await page.locator('#lp-open-pdf').click();
+    await page.locator('#lp-report-generate').click();
+    await report.waitFor();
+    assert.equal(await report.locator(industry).count(),1);
+    await closeDialogs(page);
+    await use.selectOption({label:'Habitação'});
+    assert.equal(await area.locator(industry).count(),0);
+    assert.equal(await area.locator(soil).count(),1);
   }finally{await page.unroute(pattern,image);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
