@@ -29,6 +29,7 @@
     font-size:15px; line-height:1.5;
   }
   button{font-family:inherit;}
+.lp-library-page[hidden]{display:none}.lp-library-alternatives button{background:#f5eee9;border:1px solid #debfae;color:#78351c;border-radius:8px;min-height:44px;padding:8px 12px;cursor:pointer;font:inherit}
 
   /* ---------- header ---------- */
   .hdr{
@@ -509,6 +510,11 @@
 .lp-library-dialog .lp-library-body{padding:12px 18px 18px}
 .lp-library-dialog .lp-library-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lp-library-dialog .lp-library-controls input{grid-column:1/-1}
+.lp-library-extra{grid-column:1/-1;font-size:13px}
+.lp-library-extra summary{padding:9px 0;color:#6b4638;cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.lp-library-extra select+select{margin-top:6px}
+.lp-library-controls .lp-layer-filter{margin:0}
+.lp-library-dialog .lp-library-controls input[type=search]{font-size:16px}
 .lp-library-dialog .lp-library-controls select,.lp-library-dialog .lp-library-controls input{font:inherit;font-size:13px;border:1px solid #ded7cf;border-radius:7px;padding:9px;background:#fff}
 .lp-context-check{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px;padding:8px 10px;background:#f6f3ef;border:1px solid #e9e2db;border-radius:7px;font-size:11px;color:#665d56}
 .lp-context-check button{border:0;background:transparent;color:#934d34;font-size:11px;font-weight:650;cursor:pointer;flex-shrink:0;padding:3px}
@@ -1479,6 +1485,12 @@
             }
           }
         }
+        const failures=parts[paths.indexOf("aml-document-library.json")]?.value?.failureIndex;
+        if(failures?.byUrl)for(const r of records.values()){
+          if(r.legalStatus!=="por_validar"||r.alternativeUrl||r.municipalUrl||r.technicalAccess&&!["http_error","network_error"].includes(r.technicalAccess))continue;
+          const why=failures.byUrl[r.url];
+          if(why)r.accessIssue=({denied:"Acesso recusado ao teste automático",missing:"Ficheiro não encontrado",timeout:"Tempo de resposta excedido"}[why]||"Falha de acesso")+" · "+failures.checked.split("-").reverse().join("/");
+        }
         // O texto do aviso não autentica o ficheiro municipal que falhou.
         for(const act of records.values()){
           if(!act.municipalReference||!act.alternativeUrl||!lpDocVerified(act))continue;
@@ -1550,13 +1562,14 @@
     const zone=r.displayZone||r.zone;
     if(zone&&!amlNorm(r.title).includes(amlNorm(zone)))card.append(lpEl("p","lp-note","Instrumento: "+zone));
     if(r.note)card.append(lpEl("p","lp-note",r.note));
+    if(r.accessIssue)card.append(lpEl("p","lp-note",r.accessIssue));
     const format={pdf_signature_confirmed:"PDF",zip_signature_confirmed:"ZIP",tiff_signature_confirmed:"TIFF",dwf_signature_confirmed:"DWF",ole_signature_confirmed:"Office (formato antigo)"}[r.technicalAccess];
     if(format&&!r.sha256)card.append(lpEl("p","lp-note",format+" · apenas o formato foi verificado."));
     card.append(lpEl("small","lp-library-status",(lpLegalStatusLabels[r.legalStatus]||"Vigência por validar")+(r.published?" · publicado "+r.published:"")+(r.legalChecked?" · verificado "+r.legalChecked:"")+(r.zone?" · associação nominal; confirmar limites":"")));
     const buttons=lpEl("div","lp-docbuttons");
     if(r.alternativeUrl)amlLink(buttons,r.alternativeLabel,r.alternativeUrl);
     if(r.proposalIndex)amlLink(buttons,"Índice da proposta",r.proposalIndex);
-    else amlLink(buttons,r.alternativeUrl?(r.legalStatus==="revogado"||r.url.startsWith("https://diariodarepublica.pt/")?"Abrir diploma":"Fonte municipal"):r.municipalUrl?"Abrir planta municipal":r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.municipalUrl||r.url);
+    else amlLink(buttons,r.accessIssue?"Tentar abrir na fonte":r.alternativeUrl?(r.legalStatus==="revogado"||r.url.startsWith("https://diariodarepublica.pt/")?"Abrir diploma":"Fonte municipal"):r.municipalUrl?"Abrir planta municipal":r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.municipalUrl||r.url);
     if(r.legalSource&&r.legalSource!==r.url&&r.legalSource!==r.source&&/^https:\/\/diariodarepublica\.pt\/dr\//.test(r.legalSource))amlLink(buttons,r.legalStatus==="revogado"?"Ver revogação":"Diário da República",r.legalSource);
     if(r.relatedLegalSource)amlLink(buttons,"Retificação",r.relatedLegalSource);
     if(r.noticeUrl)amlLink(buttons,r.noticeLabel,r.noticeUrl);
@@ -1656,31 +1669,37 @@
       host.replaceChildren();
       const names=[...new Set(data.records.map(r=>r.municipio))].sort((a,b)=>a.localeCompare(b,"pt"));
       const legal=lpEl("select","lp-library-select"),sel=lpEl("select","lp-library-select"),topic=lpEl("select","lp-library-select"),kind=lpEl("select","lp-library-select"),q=lpEl("input","lp-layer-filter"),status=lpEl("p","lp-note"),list=lpEl("div","lp-plan-list"),pagebar=lpEl("div","lp-library-page");
+      status.setAttribute("role","status");
       q.type="search";q.placeholder="Zona, alvará, diploma, nome do documento…";q.setAttribute("aria-label","Pesquisar documentos");
       sel.setAttribute("aria-label","Concelho");topic.setAttribute("aria-label","Instrumento");kind.setAttribute("aria-label","Tipo de documento");
       sel.add(new Option("Todos os concelhos",""));for(const m of names)sel.add(new Option(titleCase(m),m));sel.value=municipality;
       topic.add(new Option("Todos os instrumentos",""));for(const t of [...lpDocTopics,"Outros"])topic.add(new Option(t,t));
-      legal.setAttribute("aria-label","Estado documental");legal.add(new Option("Publicações identificadas no inventário","publicacao_confirmada"));legal.add(new Option("Por validar — não presumir vigência","por_validar"));legal.add(new Option("Procedimentos e histórico","archive"));legal.add(new Option("Inventário completo — consulta auxiliar","all"));kind.add(new Option("Todos os tipos de documento",""));for(const k of [...new Set(data.records.map(r=>r.kind))].sort())kind.add(new Option(k,k));
-      const info=lpEl("p","lp-note","Identificar uma publicação não confirma a sua vigência nem a aplicação ao terreno.");
+      legal.setAttribute("aria-label","Estado documental");legal.add(new Option("Publicações identificadas","publicacao_confirmada"));legal.add(new Option("Por validar — não presumir vigência","por_validar"));legal.add(new Option("Procedimentos e histórico","archive"));legal.add(new Option("Todos os estados","all"));kind.add(new Option("Todos os tipos de documento",""));for(const k of [...new Set(data.records.map(r=>r.kind))].sort())kind.add(new Option(k,k));
+      const info=lpEl("p","lp-note","Confirme a vigência e a aplicação ao terreno.");
       const audit=lpDetail("Cobertura documental e lacunas","lp-more lp-library-audit"),auditBody=lpEl("div");audit.append(auditBody);
-      const controls=lpEl("div","lp-library-controls");controls.append(sel,legal,topic,kind,q);host.append(info,controls,status,audit,list,pagebar);
+      const controls=lpEl("div","lp-library-controls"),extra=lpDetail("Mais filtros","lp-library-extra");
+      extra.append(topic,kind);controls.append(q,sel,legal,extra);host.append(controls,status,audit,list,pagebar,info);
       if(data.unavailable?.length){
         const note=lpEl("div","lp-rule-alert","Falha ao carregar parte da biblioteca. ");
         note.append(lpDocRetry());host.prepend(note);
         note.setAttribute("data-docs-pending","");
         note.refreshDocs=async()=>{
-          const values=[sel,legal,topic,kind,q].map(field=>field.value);
+          const values=[q,sel,legal,topic,kind].map(field=>field.value);
           await lpMountLibrary(host,sel.value);
           const controls=host.querySelectorAll(".lp-library-controls select,.lp-library-controls input");
           controls.forEach((field,i)=>{if(field.tagName==="INPUT"||[...field.options].some(o=>o.value===values[i]))field.value=values[i];});
-          controls[4]?.dispatchEvent(new Event("input"));
+          controls[0]?.dispatchEvent(new Event("input"));
         };
       }
       let page=0;
+        const chosen=[topic,kind].filter(el=>el.value).map(el=>el.selectedOptions[0].textContent);
+        extra.querySelector("summary").textContent=chosen.length?"Filtros · "+chosen.join(" · "):"Mais filtros";
       const render=()=>{
         const base=data.records.filter(r=>!sel.value||r.municipio===sel.value);
         const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);
-        let found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.displayZone,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.searchAliases||[]),...(r.lotTable||r.archiveLots||[]).map(row=>'lote '+row.lot),...(r.relatedZones||[])].join(" ")).includes(t)));
+        const scope=(r,key)=>key==="all"||key==="publicacao_confirmada"&&lpDocVerified(r)||key==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||key==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar");
+        const matches=base.filter(r=>(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.displayZone,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.searchAliases||[]),...(r.lotTable||r.archiveLots||[]).map(row=>'lote '+row.lot),...(r.relatedZones||[])].join(" ")).includes(t)));
+        let found=matches.filter(r=>scope(r,legal.value));
         if(legal.value==="all"){
           const copies=new Set(found.map(r=>r.municipalUrl).filter(Boolean));
           const sheets=new Set(found.filter(lpDocVerified).flatMap(r=>(r.sheets||[]).map(([,url])=>url)));
@@ -1714,9 +1733,25 @@
         const failed=data.sources.filter(x=>(!sel.value||x.municipio===sel.value)&&x.status!=="página consultada");
         if(failed.length){const unavailable=lpDetail(failed.length+(failed.length===1?" página":" páginas")+" sem acesso confirmado","lp-more");for(const f of failed){const row=lpEl("div","lp-plan-entry");row.append(lpEl("strong","",titleCase(f.municipio)+" · "+f.title),lpEl("p","lp-note",f.error||"Acesso não confirmado"));amlLink(row,"Tentar fonte original",f.url);unavailable.append(row);}auditBody.append(unavailable);}
         for(const rec of found.slice(page*size,(page+1)*size))list.append(lpDocEntry(rec,!sel.value));
-        if(!found.length)list.append(lpEl("p","lp-note","Sem referências neste filtro. Selecione «Por validar» para consultar os documentos ainda não auditados. A ausência de atos verificados não significa ausência de instrumentos."));
+        if(!found.length){
+          const options=lpEl("div","lp-docbuttons lp-library-alternatives");
+          if(terms.length&&legal.value!=="all"){
+            for(const [key,label] of [["publicacao_confirmada","publicações"],["por_validar","por validar"],["archive","no histórico"]]){
+              if(key===legal.value)continue;
+              const n=matches.filter(r=>scope(r,key)).length;
+              if(!n)continue;
+              const button=lpEl("button","","Ver "+n+" "+(n===1&&key==="publicacao_confirmada"?"publicação":label));
+              button.type="button";
+              button.onclick=()=>{legal.value=key;page=0;render();legal.focus({preventScroll:true});};
+              options.append(button);
+            }
+          }
+          list.append(lpEl("p","lp-note",options.childElementCount?"Há resultados noutros estados documentais.":"Sem resultados com estes filtros. Experimente menos termos ou outro instrumento."));
+          if(options.childElementCount)list.append(options);
+        }
         pagebar.replaceChildren();
         const prev=lpEl("button","","Anterior"),next=lpEl("button","","Seguinte");prev.type=next.type="button";prev.disabled=page===0;next.disabled=page>=pages-1;prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};pagebar.append(prev,lpEl("span","","Página "+(page+1)+" / "+pages),next);
+        pagebar.hidden=pages<=1;
       };
       for(const field of [sel,legal,topic,kind,q])field.addEventListener(field===q?"input":"change",()=>{page=0;render();});render();
     }catch(e){if(host.isConnected){host.replaceChildren(lpEl("p","lp-rule-alert","Biblioteca indisponível. Consulte as referências municipais abaixo."));if(municipality)for(const [label,url] of amlDocs[municipality]||[])amlLink(host,label,url);else amlLink(host,"SNIT",amlSnit);}}
@@ -1864,6 +1899,14 @@
       const seen=new Set([...parent.querySelectorAll("a[href]")].map(x=>x.href));
       const unique=rows=>rows.filter(r=>{try{const u=new URL(r.alternativeUrl||r.municipalUrl||r.url).href;if(seen.has(u))return false;seen.add(u);return true;}catch{return false;}});
       const primary=unique(docs.filter(lpDocVerified));if(primary.length){const block=lpEl("div","lp-primary-docs");block.append(lpEl("p","lp-note","Publicações associadas pelo nome ou código; confirmar âmbito e vigência."));const links=lpEl("div","lp-docbuttons");primary.slice(0,3).forEach(r=>amlLink(links,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.alternativeUrl||r.municipalUrl||r.url));block.append(links);if(primary.length>3){const more=lpDetail("Restantes publicações ("+(primary.length-3)+")","lp-more");primary.slice(3).forEach(r=>amlLink(more,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.alternativeUrl||r.municipalUrl||r.url));block.append(more);}host.append(block);}
+      if(docs.some(r=>r.boundaryPending))host.append(lpEl("p","lp-note","O aviso não inclui a planta. Confirme a delimitação da unidade com o município."));
+      if(!primary.length){
+        const issues=[...new Set(docs.map(r=>r.accessIssue).filter(Boolean))];
+        if(issues.length){
+          const first=docs.find(r=>r.accessIssue),line=lpEl("p","lp-note",issues.join(" · ")+" ");
+          amlLink(line,"Consultar fonte",first.source||first.url);host.append(line);
+        }
+      }
       const sheets=primary.flatMap(r=>r.sheets||[]);
       if(sheets.length){
         const extra=lpDetail("Plantas e quadros do plano","lp-more");
@@ -6941,15 +6984,34 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          const matches=lpPlanDocsForHit(library.records,m,topic,names,h.d,pr);
          const referenced=matches.some(r=>r.municipalReference&&r.mapMatch&&lpDocVerified(r));
          let annexes=false;
+         const proposalIndexes=new Set();
+         const failedDocs=new Map();
          for(const r of matches){
            if(["revogado","historico_procedimento","procedimento"].includes(r.legalStatus))continue;
-           if(referenced&&!r.proposalIndex&&r.legalStatus==="por_validar"&&r.url.startsWith("https://www.lisboa.pt/fileadmin/")){
+           if(r.proposalIndex){
+             linkedPublications.add(r.url);
+             if(referenced&&!proposalIndexes.has(r.proposalIndex)){
+               proposalIndexes.add(r.proposalIndex);
+               links.add("Proposta à Assembleia Municipal · consultar anexos e confirmar a versão aprovada",r.proposalIndex,group);
+             }
+             continue;
+           }
+           if(referenced&&r.legalStatus==="por_validar"&&r.url.startsWith("https://www.lisboa.pt/fileadmin/")){
              linkedPublications.add(r.url);annexes=true;continue;
            }
+           if(r.accessIssue){
+             linkedPublications.add(r.url);
+             const target=r.source||r.url;
+             if(!failedDocs.has(target))failedDocs.set(target,new Set());
+             failedDocs.get(target).add(r.accessIssue);
+             continue;
+           }
            linkedPublications.add(r.url);
-           links.add(r.title+(r.proposalIndex?" — peça da proposta, versão aprovada por confirmar":r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.alternativeUrl||r.municipalUrl||r.url,group);
+           links.add(r.title+(r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.alternativeUrl||r.municipalUrl||r.url,group);
            for(const [label,url] of r.sheets||[])links.add(label,url,group);
          }
+         if(matches.some(r=>r.boundaryPending))group.append(lpEl("p","lp-r-small","O aviso não inclui a planta. Confirme a delimitação da unidade com o município."));
+         for(const [url,reasons] of failedDocs)links.add("Documentos por consultar · "+[...reasons].join(" · ")+" · Consultar fonte",url,group);
          if(annexes)group.append(lpEl("p","lp-r-small","Confirme as plantas e anexos no dossiê municipal indicado em «Por confirmar». A Biblioteca inclui as referências por verificar."));
        }
        if(planDocs&&info.name&&["PP / PU"].includes(topic)){const candidates=[...planDocs.values()].filter(r=>amlNorm(r.municipio)===m&&lpDocName(r.title)===lpDocName(info.name));if(candidates.length===1)for(const r of candidates[0].documentCandidates||[])if(!linkedPublications.has(r.url)&&(!r.mapMatch||lpDocZoneMatches(r,names,h.d,pr))&&!["revogado","historico_procedimento","procedimento"].includes(r.status)&&/regul|planta|diploma|publica/i.test(r.kind))links.add(r.title+" — confirmar eficácia",r.url,group);}
