@@ -3919,6 +3919,31 @@ async function verifySetubal123({page,state,select}){
     }finally{delete state.testZones;await closeDialogs(page);}
   }
 }
+async function verifySetubalSplit({page,state}){
+  const sample=fixtures.find(f=>f.municipio==="setubal"),[x]=sample.pt;
+  const urban=feature(sample),rural=feature(sample);
+  Object.assign(urban.properties,{classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Solo Urbano - Espaços Habitacionais a Consolidar -Tipo I"});
+  Object.assign(rural.properties,{fid:-9,classe_2021:"Solo Rústico",categoria_2021:"Espaço Agrícola",designacao_no_plano:"Solo Rústico - Espaços Agrícolas de Produção"});
+  for(const a of urban.geometry.coordinates[0])if(a[0]>x)a[0]=x;
+  for(const a of rural.geometry.coordinates[0])if(a[0]<x)a[0]=x;
+  try{
+    state.testZones=[rural,urban];
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({name:'misto.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+    await page.locator('.lp-zone-row').first().waitFor();
+    await page.click('#lp-open-pdf');
+    const check=page.locator('#lp-st123-check');
+    assert.equal(await check.isVisible(),false);
+    await page.selectOption('#lp-report-operation',{label:'Loteamento'});
+    await check.check({timeout:3000});
+    const value=(await page.locator('#lp-st123-live strong').innerText()).match(/([\d,]+) m²/)[1];
+    assert.ok(Math.abs(Number(value.replace(',','.'))-Number(await page.inputValue('#lp-report-area'))/4)<.01);
+    await page.click('#lp-report-generate');
+    await page.locator('#lp-report-preview').waitFor();
+    const text=await page.innerText('#lp-preview-content');
+    assert.ok(text.includes(value+' m²')&&text.includes('Solo rústico excluído'));
+  }finally{delete state.testZones;await closeDialogs(page);}
+}
 async function verifyAlcLot({page,state,select}){
   for(const [name,sp,density] of [["Alcochete","3050","30"],["Samouco","2440","24"],["São Francisco","1830","21"]]){
     const sample={...fixtures.find(f=>f.municipio==="alcochete"),designation:"Espaço urbano consolidado - "+name};
@@ -4403,6 +4428,7 @@ async function run() {
     await verifyResidual(harness);
     await verifyPalmelaMixed(harness);
     await verifySetubal123(harness);
+    await verifySetubalSplit(harness);
     await verifyAlcLot(harness);
     await verifyVillages(harness);
     await verifyUrbanMix(harness);
