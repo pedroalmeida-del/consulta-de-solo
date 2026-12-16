@@ -47,10 +47,40 @@ function hrefValue(tag) {
   return '';
 }
 
+function auditNumbering(links, numerosAlteracao, numerosAditamento) {
+  const isOrdinal = n => Number.isSafeInteger(n) && n > 0;
+  const alteracoes = numerosAlteracao.filter(isOrdinal);
+  const aditamentos = numerosAditamento.filter(isOrdinal);
+  const observados = new Set(aditamentos);
+  const lacunasAlteracoes = [];
+  let anterior = 0;
+  for (const numero of alteracoes) {
+    if (numero > anterior + 1) lacunasAlteracoes.push({ inicio: anterior + 1, fim: numero - 1 });
+    anterior = numero;
+  }
+
+  // Descreve a adjacência entre os números dos ficheiros reconhecidos.
+  const aditamentosConsecutivosAposAlteracoes = [];
+  if (anterior > 0 && lacunasAlteracoes.length === 0) {
+    for (let numero = anterior + 1; observados.has(numero); numero++) {
+      aditamentosConsecutivosAposAlteracoes.push(numero);
+    }
+  }
+
+  return {
+    lacunasAlteracoes,
+    documentosSemNumero: links.filter(link =>
+      (link.tipo === 'alteracao' || link.tipo === 'aditamento') && !isOrdinal(link.numero)),
+    aditamentosConsecutivosAposAlteracoes,
+    numerosSobrepostos: alteracoes.filter(numero => observados.has(numero)),
+  };
+}
+
 export function auditIndex(html, index, alvara, declared) {
   const markup = html.replace(/<!--[\s\S]*?-->|<(script|style|template|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
   const relevant = new Map();
   const outrasReferencias = new Set();
+  const remissoes = new Map();
   let outrosLinksPdf = 0;
   for (const [tag] of markup.matchAll(/<a(?=[\s>])(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)) {
     const url = documentUrl(hrefValue(tag), index);
@@ -63,6 +93,7 @@ export function auditIndex(html, index, alvara, declared) {
     }
     if (Number(parts[1]) !== Number(alvara)) {
       outrasReferencias.add(parts[1]);
+      remissoes.set(url.href, { alvara: parts[1], url: url.href });
       continue;
     }
     const suffix = parts[2];
@@ -87,6 +118,8 @@ export function auditIndex(html, index, alvara, declared) {
     estado: links.length ? 'indice_lido' : 'sem_links_reconhecidos',
     links, outrosLinksPdf, referenciasOutrosAlvaras: [...outrasReferencias],
     numerosAlteracao, numerosAditamento,
+    remissoesOutrosAlvaras: [...remissoes.values()],
+    numeracao: auditNumbering(links, numerosAlteracao, numerosAditamento),
     contagemDivergente: links.length && declared !== null ? numerosAlteracao.length !== declared : null,
     lacunas,
   };
