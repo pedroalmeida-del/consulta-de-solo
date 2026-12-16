@@ -612,6 +612,63 @@ async function verifyCaves({page,select,state}){
   }finally{delete state.testZones;delete state.renFeature;await page.setViewportSize(original);await page.unroute(pattern,reply);}
 }
 
+async function verifyOfferPosition({page,state}){
+  const sample=fixtures.find(f=>f.municipio==='seixal');
+  const parcel={...feature(sample),properties:{},id:'test-offer'};
+  const pattern='**/collections/cadastro/items?*',crus='**/collections/crus/items?*';
+  const original=page.viewportSize(),offer=page.locator('#lp-cad-offer');
+  const run=async (viewport,holdCad,found)=>{
+    await page.setViewportSize(viewport);
+    await page.reload({waitUntil:'domcontentloaded'});
+    state.fixture=sample;
+    let release;
+    const pending=new Promise(resolve=>{release=resolve;});
+    const cadReply=async route=>{
+      if(holdCad)await pending;
+      await route.fulfill({headers:cors,json:collection(found?[parcel]:[])});
+    };
+    const crusReply=async route=>{if(!holdCad)await pending;await route.fallback();};
+    await page.route(pattern,cadReply);
+    await page.route(crus,crusReply);
+    try{
+      await page.locator('#aml-address').fill(sample.pt.slice().reverse().join(', '));
+      await page.locator('#aml-address-search button').click();
+      if(holdCad)await page.locator('#lp-nav').waitFor({timeout:4000});
+      else await offer.waitFor({timeout:4000});
+      release();
+      await page.locator('#out .lp-context-check').filter({hasText:/Consulta das fontes configuradas concluída|Consulta parcial/}).waitFor({timeout:6000});
+      await page.waitForFunction(()=>!document.querySelector('#lp-cad-offer').hasAttribute('aria-busy'));
+      assert.equal(await offer.isVisible(),found);
+      if(!found){
+        assert((await page.locator('#lp-pq-status').boundingBox()).y<viewport.height/2);
+        return;
+      }
+      assert.equal(await offer.count(),1);
+      assert(await offer.evaluate(el=>{
+        const title=el.nextElementSibling,box=el.getBoundingClientRect();
+        return title?.textContent==='Localização e análise'&&box.bottom<=title.getBoundingClientRect().top&&
+          box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth&&el.scrollWidth<=el.clientWidth;
+      }),'A confirmação deve estar visível acima da localização');
+      await offer.getByText('Só o ponto').click();
+      assert(await offer.isHidden());
+      assert((await page.locator('#lp-pq-status').boundingBox()).y<viewport.height/2);
+      await page.locator('#lp-pq-cad').click();
+      await offer.waitFor({timeout:4000});
+      assert((await offer.boundingBox()).y>=0,'A pesquisa manual deve voltar a mostrar o cartão no topo');
+    }finally{
+      release();
+      await page.unroute(pattern,cadReply);
+      await page.unroute(crus,crusReply);
+    }
+  };
+  try{
+    await run(original,false,true);
+    await run({width:390,height:844},true,true);
+    await run({width:320,height:680},false,true);
+    await run({width:390,height:844},true,false);
+  }finally{await page.setViewportSize(original);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyCadastre({page,select}){
   const sample=fixtures.find(f=>f.municipio==='seixal'),[x,y]=sample.pt;
   const offer=page.locator('#lp-cad-offer'),notice=page.locator('#lp-pq-parcel-message');
@@ -1407,6 +1464,7 @@ async function run() {
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
     await verifyCadastre(harness);
+    await verifyOfferPosition(harness);
     await verifyCaves(harness);
     await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
