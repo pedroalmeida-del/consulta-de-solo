@@ -724,6 +724,19 @@ async function verifyLotNumber({page,state,select,preview}){
 
 async function verifyHistoricalLibrary({page}){
   await page.locator('#lp-open-library').click();
+  const library=page.locator('#lp-library-main'),audit=library.locator('.lp-library-audit');
+  const city=library.getByRole('combobox',{name:'Concelho',exact:true});
+  await city.selectOption({label:'Montijo'});
+  await audit.locator('summary').first().click();
+  const values=()=>audit.locator('.lp-doc-breakdown b').allTextContents();
+  assert.deepEqual(await values(),['4','89','4']);
+  assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
+  await city.selectOption({label:'Lisboa'});
+  assert.deepEqual(await values(),['18','418','115']);
+  await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
+  assert.deepEqual(await values(),['18','418','115']);
+  await city.selectOption({value:''});
+  assert.deepEqual(await values(),['168','2914','212']);
   await page.locator('#lp-library-inv-tab').click();
   const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
   const result=page.locator('#lp-library-main .lp-library-entry');
