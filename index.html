@@ -3279,7 +3279,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const documented=lpLotDocument(ctx);
    const change=lpRenChanges(ctx),action=change&&!ctx.lotOrigin&&!lpCadMismatch(ctx)&&!ctx.residuals?.length&&ctx.complete&&ctx.zones.length===1&&!ctx.hits.some(h=>lpReportKind(h)==="instrument"||lpReportKind(h)==="restriction"&&!h.d.renChange)?change:lpReportNextAction(ctx);
    const checkMap=!ctx.lotOrigin&&outdated&&single&&split&&!lpCadMismatch(ctx)&&!ctx.missing.length&&!gap&&!ran&&!ctx.hits.some(h=>["instrument","procedure","restriction"].includes(lpReportKind(h)));
-   const todo=checkMap?"Mapa possivelmente desatualizado. Verifique o PDM"+(line?" e a carta da REN":"")+".":action;
+   const todo=checkMap?"Mapa por atualizar ou sem data. Confira o PDM"+(line?" e a carta da REN":"")+".":action;
    const title=checkMap&&status.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":status.status;
    next.append(lpEl("strong","",title),document.createTextNode(todo));
    const alerts=[];
@@ -4499,14 +4499,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(!gaps.length)return;
    if(!links&&gaps.some(g=>g.link===lpSetubalMap||g.setubalSheets)&&gaps.every(g=>g.link===lpSetubalMap||g.setubalSheets||g.general&&g.link[1]===lpMapPortals.setubal)){
-     const row=lpEl("div","lp-note lp-gap lp-manual","Consulta manual · ");
+     const row=lpEl("div","lp-note lp-gap lp-manual","Conferir · ");
      const maps=gaps.find(g=>g.setubalSheets);
      if(maps)for(const link of [maps.link,maps.related].filter(Boolean)){
-       amlLink(row,...link);row.append(" · ");
+       amlLink(row,link[0].startsWith("C2.1")?"Solo (57 MB)":"Indústrias (47 MB)",link[1]);row.lastElementChild.title=link[0];row.append(" · ");
      }
      amlLink(row,"Planos",lpMapPortals.setubal);
      if(gaps.some(g=>g.link===lpSetubalMap)){
-       row.append(" · ");amlLink(row,"Planta A7",lpSetubalMap[1]);
+       row.append(" · ");amlLink(row,"A7",lpSetubalMap[1]);
        lpPermitAccess(row,"setubal",null);
      }
      host.append(row);lpLinkPlanSheets(row,ctx);
