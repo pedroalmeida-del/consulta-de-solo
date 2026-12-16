@@ -285,6 +285,12 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
   const local={d:{id:"maPdm",label:"PDM municipal",group:"Mafra"}};
   const getGaps=(map,municipio="Mafra")=>env.lpSourceGaps([municipio],[local],map);
   assert.match(getGaps(new Map())[0].message,/Não foi possível consultar agora/);
+  const sources=[local,{d:{...local.d,id:"other",label:"Outro plano"}}];
+  const issues=new Map([["maPdm","auth"],["other","timeout"]]);
+  const mixed=env.lpSourceGaps(["Mafra"],sources,new Map(),issues);
+  assert.match(mixed[0].message,/autenticação · PDM municipal.*Tempo de resposta excedido · Outro plano/);
+  const retry=env.lpSourceGaps(["Mafra"],sources,new Map([["other",{features:[]}]]),issues);
+  assert.doesNotMatch(retry[0].message,/Tempo de resposta/);
   assert.equal(getGaps(new Map(),"Sintra").length,0);
   assert.match(getGaps(new Map([["maPdm",{limited:true}]]))[0].message,/Resposta parcial/);
   assert.equal(getGaps(new Map([["maPdm",{features:[]}]] )).length,0);
