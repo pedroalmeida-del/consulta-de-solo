@@ -10,7 +10,7 @@ import {chromium} from 'playwright';
 // Run with node scripts/test-aml-browser.mjs. LP_LEAFLET_CACHE may point
 // to an offline cache containing the Leaflet files pinned in index.html.
 const root = fileURLToPath(new URL('../', import.meta.url));
-const origin = 'http://aml-browser.test';
+const origin = 'https://aml-browser.test';
 const temp = os.tmpdir();
 const output = path.join(root, 'test-output');
 const read = (file) => fs.readFile(path.join(root, file));
@@ -630,6 +630,70 @@ async function verifyPlanSheets({page,select}){
     await closeDialogs(page);
     assert.equal(calls.length,2,'Abertura de imagens só a pedido');
   }finally{await page.unroute(pattern,image);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
+async function verifyRuleFailure({page,state,select}){
+  const f=fixtures.find(x=>x.municipio==='alcochete');
+  const uae={...f,designation:'Espaço Urbano de Atividades Económicas - UAE1',sourceDate:'2024-07-30',
+    row:{...f.row,classe:'Solo Urbano',categoria:'Espaço de Atividades Económicas',situacaoPdm:'Vigente'}};
+  const source='**/data/aml-pdm-parameter-rules.json';
+  const point=page.locator('#lp-point-quick'),report=page.locator('#lp-preview-content'),land=page.locator('#aml-area-results');
+  let requests=0;
+  const fail=async route=>{
+    requests++;
+    if(requests===1||requests===6)return route.fulfill({status:503,body:'temporário'});
+    if(requests>=3&&requests!==4)return route.fallback();
+    const data=JSON.parse(await fs.readFile(path.join(root,'data/aml-pdm-parameter-rules.json'),'utf8'));
+    data.rules.find(r=>r.municipio==='alcochete'&&r.id==='uae').metrics[0][1]='999%';
+    return route.fulfill({json:data});
+  };
+  const retry=host=>host.getByRole('button',{name:'Repetir consulta das regras'});
+  const notice=host=>host.locator('.lp-gap').filter({hasText:'Consultar PDM de Alcochete'});
+  await page.route(source,fail);
+  try{
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(uae);
+    await page.locator('#lp-pq-use').selectOption({label:'Indústria / logística'});
+    await retry(point).waitFor();
+    assert.match(await notice(point).innerText(),/Não foi possível carregar as regras/);
+    const count=state.crusRequests;
+    await preview(page);
+    assert.equal(await notice(report).locator('a[href*="cm-alcochete.pt"]').count(),1);
+    assert.doesNotMatch(await report.innerText(),/Ocupação até 50%|ABC com 1 piso = 500/);
+    assert.equal(requests,1);
+    await closeDialogs(page);
+    await retry(point).click();
+    await notice(point).getByText(/incompleto ou é de outra versão/).waitFor();
+    await preview(page);
+    assert.doesNotMatch(await report.innerText(),/999%|ABC com 1 piso = 500/);
+    await closeDialogs(page);
+    await retry(point).click();await notice(point).waitFor({state:'detached'});
+    assert.equal(state.crusRequests,count);
+    await preview(page);
+    assert.match(await report.innerText(),/ABC com 1 piso = 500/);
+    assert.equal(await notice(report).count(),0);
+    await closeDialogs(page);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(fixtures.find(x=>x.municipio==='amadora'));
+    assert.equal(await retry(point).count(),0);
+    await select(uae);
+    await page.locator('#lp-import-file').setInputFiles({name:'simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(uae)))});
+    await retry(land).waitFor();
+    await page.locator('#aml-export').evaluate(b=>b.click());await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    assert.match(await notice(report).innerText(),/ficheiro das regras/);
+    await closeDialogs(page);await retry(land).click();await notice(land).waitFor({state:'detached'});
+    assert.equal(requests,5);
+    const sample=fixtures.find(x=>x.municipio==='mafra');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(sample);
+    await page.locator('#lp-import-file').setInputFiles({name:'simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+    await retry(land).waitFor();
+    assert.equal(await land.getByText(/Simular parâmetros do PDM/).count(),0);
+    await retry(land).click();
+    await land.getByText(/Simular parâmetros do PDM/).waitFor();
+    assert.doesNotMatch(await land.textContent(),/Regras do PDM por confirmar/);
+  }finally{await page.unroute(source,fail);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
 async function verifyMissingDocuments({page,select}){
@@ -2279,7 +2343,7 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['208','2770','221']);
+  assert.deepEqual(await values(),['208','2771','221']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['5','106','1']);
@@ -2987,6 +3051,7 @@ async function run() {
     await verifyUnreadableClassification(harness);
     await verifyLisbonPlans(harness);
     await verifyMissingDocuments(harness);
+    await verifyRuleFailure(harness);
     await verifyPlanSheets(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);

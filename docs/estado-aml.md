@@ -8,7 +8,7 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Almada | 314 | 7 | 305 | 2 | 33/34 | 1 | — |
 | Amadora | 112 | 5 | 106 | 1 | 7/7 | 0 | REN, RAN |
 | Barreiro | 43 | 1 | 41 | 1 | 12/13 | 4 | REN |
-| Cascais | 337 | 21 | 300 | 16 | 24/25 | 12 | — |
+| Cascais | 338 | 21 | 301 | 16 | 24/25 | 12 | — |
 | Lisboa | 571 | 40 | 413 | 118 | 18/19 | 4 | REN linear, RAN |
 | Loures | 236 | 9 | 223 | 4 | 52/52 | 4 | REN |
 | Mafra | 34 | 7 | 13 | 14 | 17/17 | 0 | — |
@@ -22,7 +22,7 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Setúbal | 300 | 8 | 290 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 4 | 115 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3199 | 208 | 2770 | 221 | 444/453 | 102 |  |
+| **AML** | 3200 | 208 | 2771 | 221 | 444/453 | 102 |  |
 
 ## Como ler o balanço
 
