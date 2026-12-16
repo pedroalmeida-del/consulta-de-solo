@@ -2804,6 +2804,24 @@ async function verifyOeirasParking({page,select}){
  assert.match(await page.locator("#lp-pq-findings").innerText(),/Interface de transporte próximo/);
  await preview(page);
  assert.match(await page.locator("#lp-preview-content").innerText(),/Interface de transporte próximo/);
+ assert.equal(await page.locator('#lp-preview-content a[href$="1110_PO_Alteracoes_z3u2q92k.zip"]').count(),1);
+ await closeDialogs(page);
+}
+
+async function verifyTalaide({page,select}){
+ const sample=fixtures.find(f=>f.municipio==="cascais");
+ await select({...sample,pt:[-9.311968,38.742991]});
+ const block=page.locator("#lp-pq-findings .lp-nearby-sheets");
+ await block.locator(":scope > summary").click();
+ const plan=block.locator(".lp-plan-entry").filter({hasText:"os limites do GeoCascais"}).first();
+ await plan.getByText("Documentos deste plano",{exact:true}).click();
+ await plan.getByText("Consultar parcelas de Talaíde",{exact:true}).click();
+ await plan.getByLabel("Parcela no plano de Talaíde").selectOption("P02");
+ assert.match(await plan.innerText(),/232 a assegurar na P03/);
+ await preview(page);
+ const pdf=page.locator("#lp-preview-content");
+ assert.equal(await pdf.locator('a[href$="0029200316.pdf#page=23"]').count(),1);
+ assert.doesNotMatch(await pdf.innerText(),/232 a assegurar na P03/);
  await closeDialogs(page);
 }
 
@@ -2969,6 +2987,21 @@ async function verifyHistoricalLibrary({page}){
   assert.equal(await library.locator('a[href$="7341-2025-911479270"]').count(),0);
   await publicationSearch.fill('improvável-314159');
   assert.deepEqual(await values(),['58','396','120']);
+  await city.selectOption({label:'Cascais'});
+  await publicationSearch.fill('Talaíde P03');
+  await library.getByText('Consultar parcelas de Talaíde').click();
+  const parcel=library.getByLabel('Parcela no plano de Talaíde');
+  const summary=library.locator('article').filter({has:page.locator('select[aria-label="Parcela no plano de Talaíde"]')});
+  await parcel.selectOption('P03');
+  assert.match(await summary.innerText(),/25 próprios \+ 232 da P02 = 257/);
+  await parcel.selectOption('P02');
+  assert.match(await summary.innerText(),/232 a assegurar na P03/);
+  assert.doesNotMatch(await summary.innerText(),/camas|257 previstos/);
+  await parcel.selectOption('P01');
+  assert.match(await summary.innerText(),/120 unidades de alojamento e 260 camas/);
+  assert.match(await summary.innerText(),/excede a impermeabilização/);
+  assert.equal(await summary.locator('a[href$="0029200316.pdf#page=23"]').count(),1);
+  await publicationSearch.fill('');
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['24','238','3']);
   await publicationSearch.fill('Arrentela lote 4');
@@ -3793,6 +3826,7 @@ async function run() {
     await verifyLisbonParking(harness);
     await verifyProgramParking(harness);
     await verifyOeirasParking(harness);
+    await verifyTalaide(harness);
     await verifyCascaisParking(harness);
     await verifyParking(harness);
     await verifyCaveDemand(harness);
