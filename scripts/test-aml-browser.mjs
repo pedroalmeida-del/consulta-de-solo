@@ -3688,6 +3688,7 @@ async function verifyGeometricCross({page,state}){
 }
 async function verifyUrbanMix({page,state,select}){
   for(const [city,size,expected] of [
+    ["vila franca de xira",4,/privados 9,5–10 se houver impacte semelhante · \+20% publicos 1,9–2/],
     ["almada",3,/interior do lote 4–5/],
     ["amadora",3,/interior do lote 7–8/],
     ["odivelas",5,/privados 10 adicionais publicos · 20% 2/],
@@ -3695,12 +3696,13 @@ async function verifyUrbanMix({page,state,select}){
     ["montijo",2,/no edificio ou parcela 3/],
     ["sintra",4,/privados 10/]
   ]){
-    const sample={...fixtures.find(f=>f.municipio===city),designation:"Espaço Habitacional"};
+    const sample={...fixtures.find(f=>f.municipio===city),designation:city==="vila franca de xira"?"Espaço urbanizado":"Espaço Habitacional"};
     sample.row={...sample.row,classe:"Solo Urbano",categoria:"Espaço Habitacional",situacaoPdm:"Vigente"};
     try{
       state.testZones=[feature(sample)];
       await select(sample);await page.click("#lp-pq-pdf");
       const panel=page.locator("#lp-report-parking");
+      if(city==="vila franca de xira")assert.equal(await page.locator('#lp-report-use-notice a[href*="7067_iii_02_po_ar.pdf"]').count(),1);
       await panel.locator("summary").first().click({timeout:4000});
       const fields=panel.locator("#lp-park-urban input:enabled"),live=page.locator("#lp-park-live");
       assert.equal(await fields.count(),size,city);
@@ -3721,9 +3723,26 @@ async function verifyUrbanMix({page,state,select}){
       await page.click("#lp-report-generate");
       const pdf=page.locator("#lp-preview-content .lp-urban-mix");await pdf.waitFor({timeout:4000});
       if(city==="amadora")assert.equal(await page.locator('#lp-preview-content a[href*="0345903461.pdf"]').count(),1);
+      if(city==="vila franca de xira")assert.match(await page.innerText("#lp-preview-content"),/Se este espaço urbanizado estiver na U15/);
       assert.equal(normalize(await pdf.innerText()),same);
     }finally{delete state.testZones;await closeDialogs(page);}
   }
+  const sample={...fixtures.find(f=>f.municipio==="barreiro"),designation:"Espaços Urbanos - Habitação em Área Consolidada"};
+  sample.row={...sample.row,classe:"Solo Urbano",categoria:"Espaço Habitacional",situacaoPdm:"Vigente"};
+  try{
+    state.testZones=[feature(sample)];
+    await select(sample);await page.click("#lp-pq-pdf");
+    await page.getByText("Programa pretendido (opcional)",{exact:true}).click();
+    await page.fill("#lp-report-dwellings","7");
+    const ref=page.locator("#lp-palm-live .lp-barreiro-ref");
+    await ref.waitFor({timeout:3000});
+    const message=await ref.innerText();assert.match(message,/Objetivo indicativo · 7 lugares para 7 fogos/);
+    await page.selectOption("#lp-report-operation",{label:"Loteamento"});
+    assert.equal(await ref.count(),0);
+    await page.selectOption("#lp-report-operation",{label:"Construção nova"});
+    await page.click("#lp-report-generate");
+    assert.equal(await page.locator("#lp-preview-content .lp-barreiro-ref").innerText({timeout:4000}),message);
+  }finally{delete state.testZones;await closeDialogs(page);}
 }
 async function verifyVillages({page,state,select}){
   for(const [city,designation,sourceDate,area,pattern] of [
