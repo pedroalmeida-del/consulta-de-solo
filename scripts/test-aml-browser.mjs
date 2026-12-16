@@ -864,7 +864,7 @@ async function verifyCadastre({page,select}){
   const parcel={...feature(sample),properties:{areavalue:125},id:'test-1'};
   const pattern='**/collections/cadastro/items?*';
   let data=collection([parcel]),calls=0;
-  const reply=route=>{calls++;return route.fulfill({headers:cors,json:data});};
+  const reply=route=>{calls++;return data===null?route.fulfill({status:503,headers:cors,body:"unavailable"}):route.fulfill({headers:cors,json:data});};
   await page.route(pattern,reply);
   const reload=async value=>{
     data=value;
@@ -900,6 +900,18 @@ async function verifyCadastre({page,select}){
     await page.locator('#lp-report-preview').waitFor();
     assert.match(await page.locator('#lp-preview-content').innerText(),/Cadastro DGT · contorno escolhido pelo utilizador.*125 m²/);
     await closeDialogs(page);
+    const dgt='a[href="https://snic.dgterritorio.gov.pt/visualizadorCadastro/"]';
+    const previewGap=page.locator('#lp-preview-content .lp-gap '+dgt);
+    await reload(null);
+    await notice.filter({hasText:'consultar o cadastro agora'}).waitFor();
+    assert.equal(await notice.locator(dgt).count(),1);
+    await preview(page);
+    assert.equal(await previewGap.count(),1);
+    await closeDialogs(page);
+    data=collection([parcel]);
+    await page.locator('#lp-pq-cad').click();await offer.waitFor();
+    assert.equal(await notice.innerText(),'');
+    await preview(page);assert.equal(await previewGap.count(),0);await closeDialogs(page);
     const edge=feature({...sample,pt:[x+.00005,y]});
     for(const [response,expected] of [
       [collection([edge]),/Limite ou sobreposição/],
@@ -913,6 +925,7 @@ async function verifyCadastre({page,select}){
     ]){
       await reload(response);
       await notice.waitFor();assert.match(await notice.innerText(),expected);
+      assert.equal(await notice.locator(dgt).count(),1);
       assert(await offer.isHidden());
     }
     await reload(collection([parcel]));
@@ -920,9 +933,14 @@ async function verifyCadastre({page,select}){
     data=collection();
     await select(fixtures.find(f=>f.municipio==='moita'));
     assert(await offer.isHidden());
+    assert.equal(await notice.locator(dgt).count(),0,'Sem pedido explícito uma consulta vazia não é uma falha');
     await page.locator('#lp-pq-cad').click();
     await notice.filter({hasText:'não devolveu'}).waitFor();
     assert(await offer.isHidden());
+    await preview(page);
+    assert.equal(await previewGap.count(),1);
+    assert.match(await page.locator('#lp-preview-content').innerText(),/não devolveu uma parcela/);
+    await closeDialogs(page);
   }finally{
     await page.unroute(pattern,reply);
     await page.reload({waitUntil:'domcontentloaded'});
@@ -1646,11 +1664,21 @@ async function verifyLotNumber({page,state,select,preview}){
     assert.match(await panel.innerText(),/Sabe o número do lote/);
     await number.fill('7-B');
     await preview();
+    const channel='.lp-gap a[href*="servicosonline.cm-seixal.pt/"]';
+    for(const node of [page.locator('#lp-pq-findings'),page.locator('#lp-preview-content')]){
+      assert.equal(await node.locator(channel).count(),1);
+      assert.match(await node.innerText(),/30A82 · alvará 8\/88.*Sem ligação no mapa/);
+    }
+    assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),/Documentação a obter junto do município: alvará/);
     for(const node of [panel,report]){
       assert.match(await node.textContent(),/Lote 7-B declarado, por localizar.*8\/88/);
       assert.doesNotMatch(await node.textContent(),/224/);
     }
     await closeDialogs(page);
+    state.lotLayers[957][0].properties={OBJECTID:14001,id_lot:'TESTE',alvara:'DUVIDA',ADITAM_ALVARA:'<Null>'};
+    await select(seixal);
+    assert.doesNotMatch(await panel.innerText(),/Alvará DUVIDA/i);
+    assert.match(await page.locator('#lp-pq-findings').innerText(),/TESTE.*não identifica um alvará/);
     state.lotLayers[957][0].properties={OBJECTID:4233,id_lot:'95A73',alvara:'4/81;10/24'};
     await select(seixal);
     await number.fill('27');
@@ -1666,6 +1694,7 @@ async function verifyLotNumber({page,state,select,preview}){
     assert.doesNotMatch(await panel.innerText(),/uniu os lotes/);
     await select(fixtures.find(f=>f.municipio==='lisboa'));
     assert.equal(await panel.isVisible(),false);
+    assert.equal(await page.locator('#lp-pq-findings '+channel).count(),0);
     assert.equal(await number.inputValue(),'');
   }finally{state.lotLayers=null;await closeDialogs(page);}
 }
@@ -2133,12 +2162,28 @@ async function verifyNic({page,state}){
     await search('https://snic.dgterritorio.gov.pt/visualizadorCadastro/?nic='+nic);
     await results.getByText(/não confirmou um prédio atual/).waitFor();
     assert(await offer.isHidden());
+    const retry=page.locator('#lp-pq-cad'),source='a[href$="?nic='+nic+'"]';
+    assert.equal(await results.locator(source).count(),1);
+    await page.locator('#map').click({position:{x:183,y:142}});
+    await results.locator(source).waitFor({state:'detached'});
     reply=parcel;
     byPoint=[{...parcel,properties:{...parcel.properties,nationalcadastralreference:'ABC000123455'}}];
     await search(nic);
     await results.getByText(/não confirmou o mesmo NIC/).waitFor();
     assert(await offer.isHidden());
+    await retry.click();
+    await results.getByText(/não confirmou o mesmo NIC/).waitFor();
+    assert(await offer.isHidden(),'Uma repetição tem de preservar o NIC original');
+    await page.locator('#lp-pq-area').fill(area);
+    await preview(page);
+    assert.equal(await page.locator('#lp-preview-content .lp-gap '+source).count(),1);
+    await closeDialogs(page);
     byPoint=[parcel];
+    await retry.click();await offer.waitFor();
+    assert.equal(await results.locator(source).count(),0);
+    await preview(page);
+    assert.equal(await page.locator('#lp-preview-content .lp-gap '+source).count(),0);
+    await closeDialogs(page);
     await search('abc 000 123 456');
     await offer.waitFor();
     assert.match(await offer.innerText(),/ABC000123456/);

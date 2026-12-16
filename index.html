@@ -1584,6 +1584,9 @@
   function lpDetail(label,cls){let d=lpEl("details",cls||"lp-technical");d.append(lpEl("summary","",label));return d;}
   function lpKey(k){return amlNorm(k).replace(/[^a-z0-9]/g,"");}
   function lpUrl(v){return typeof v==="string"&&/^https?:\/\/[^\s]+$/i.test(v.trim());}
+  function lpUnclearSeixal(value){
+    return /^(?:duvida|s\/alvara|certidao)$/.test(amlNorm(value||""));
+  }
   function lpPick(pr,keys){for(let k of keys.split("|")){let pair=Object.entries(pr).find(([key,v])=>lpKey(key)===k&&v!==null&&v!==undefined&&v!==""&&!(typeof v==="string"&&(!v.trim()||/^(?:<null>|null)$/i.test(v.trim())))&&!lpUrl(v)&&typeof v!=="object");if(pair)return pair[1];}return null;}
   function lpValue(v,kind){if(kind==="date"){let d;if(typeof v==="number"||/^\d{11,14}$/.test(String(v)))d=new Date(Number(v));else if(/^\d{4}-\d{2}-\d{2}/.test(String(v)))d=new Date(v);else return String(v);return isNaN(d.getTime())?String(v):d.toLocaleDateString("pt-PT",{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"});}
    if(kind==="number"){let raw=typeof v==="string"?v.trim():v;let n=typeof raw==="string"&&/^-?\d+,\d+$/.test(raw)?Number(raw.replace(",",".")):Number(raw);if(Number.isFinite(n))return n.toLocaleString("pt-PT",{maximumFractionDigits:2});}return String(v);}
@@ -1632,7 +1635,7 @@
    ["Tipo / classe","tipologia|tipo|classe|categoria|classificacao|nivel|perigosidade|risco"],
    ["Diploma indicado pela DGT","servlei"],["Data indicada pela DGT","servdata","date"],
    ["Freguesia","freguesia"],["Programa da Orla Costeira","poc"],["Regime / legenda","legenda1"],["Área do perímetro (ha)","areaha","number"],["Regime florestal","regime|regflo"],["Entidade gestora","entges|entidadegestora"],["Origem dos dados","origem"],["Local","local|localidade"],["Diploma","diploma|aviso|legislacao|diplomleg|diplomalegal|publicacao"],["Publicações anteriores","publicantigas"],["Observações","observ|observacoes|observacoe|obs"],["Alterações ao alvará","alteracoes"]
-   ];if(lpPick(pr,"estadopublicacao")&&lpPick(pr,"augi"))spec.push(["Estado da reconversão","estado"]);return spec.flatMap(([label,keys,kind])=>{let v=lpPick(pr,keys);if(kind==="number"&&v===0&&lpEmptyLotValues(pr))return [];return v===null?[]:[[label,lpValue(v,kind)]];});}
+   ];if(lpPick(pr,"estadopublicacao")&&lpPick(pr,"augi"))spec.push(["Estado da reconversão","estado"]);return spec.flatMap(([label,keys,kind])=>{let v=lpPick(pr,keys);if(pr.id_lot&&label==="Alvará n.º"&&lpUnclearSeixal(v))return [];if(kind==="number"&&v===0&&lpEmptyLotValues(pr))return [];return v===null?[]:[[label,lpValue(v,kind)]];});}
  const lpPlans209=[
    ["Planta de síntese · quadro de ocupação","https://geoportal.cm-palmela.pt/docs/loteamento_alvara_planta/ps_L-4_84_alt4.pdf"],
    ["Planta de síntese · proposta de outubro de 2023","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/pdf/ps_L-4_84_alt4.pdf"]
@@ -3205,9 +3208,29 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    document.getElementById("aml-clear").hidden=false;
    analyseParcel(parcel,restore);
  }
- let cadLookup=null;
+ let cadLookup=null,cadAddressWarning=null;
+ const lpCadViewer="https://snic.dgterritorio.gov.pt/visualizadorCadastro/";
+ function lpCadMessage(host,message,nic){
+   const line=lpEl("span","",message+" ");
+   amlLink(line,"Consultar na DGT",lpCadViewer+(nic?"?nic="+encodeURIComponent(nic):""));
+   host.replaceChildren(line);
+   if(host===addressResults)cadAddressWarning=line;
+   return line;
+ }
+ function lpRenderCadWarning(c){
+   if(!c.warning||!cadCurrent(c))return;
+   if(c.nic){
+     cadNotice.replaceChildren();
+     if(c.alert?.isConnected)return;
+     if(!c.alert&&lpCleanNic(addressInput.value)===c.nic)c.alert=lpCadMessage(addressResults,c.warning,c.nic);
+   }
+   if(!c.alert?.isConnected)lpCadMessage(cadNotice,c.warning,c.nic);
+   cadButton.textContent="Repetir cadastro";
+ }
  function resetCad(){
    cadLookup?.controller.abort();
+   cadAddressWarning?.remove();cadAddressWarning=null;
+   cadButton.textContent="Ver parcela";
    if(cadLookup?.outline)map.removeLayer(cadLookup.outline);
    cadLookup=null;cadBox.hidden=true;cadBox.replaceChildren();
    cadBox.removeAttribute("aria-busy");
@@ -3273,23 +3296,28 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!p||drawing||selectedParcel||pickParcel)return;
    const key=p.lat+","+p.lng;
    if(cadLookup?.key===key&&!explicit){
-     if(cadLookup.explicit||cadLookup.ambiguous)cadNotice.textContent=cadLookup.warning||"";
+     lpRenderCadWarning(cadLookup);
      return;
    }
    if(cadLookup?.key===key&&cadLookup.pending){cadLookup.explicit=true;return;}
+   if(explicit&&cadLookup?.key===key&&cadLookup.nic)nic=cadLookup.nic;
    resetCad();
    const c=cadLookup={key,p,nic,controller:new AbortController(),pending:true,explicit};
    cadBox.setAttribute("aria-busy","true");
-   const warn=text=>{if(cadCurrent(c)){c.warning=text;if(c.nic)addressResults.textContent=text;if(c.explicit||c.ambiguous)cadNotice.textContent=text;}};
+   const warn=(text,empty=false)=>{
+     if(!cadCurrent(c)||empty&&!c.explicit&&!c.nic)return;
+     c.warning=text;
+     lpRenderCadWarning(c);
+   };
    if(explicit)cadNotice.textContent="A procurar parcela cadastral…";
    try{
      const e=.00001,box=[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(",");
      const d=await ogcFeatures(state.cad,box,c.controller.signal);
      if(!cadCurrent(c))return;
      if(d.limited||d.features.some(f=>!["Polygon","MultiPolygon"].includes(f?.geometry?.type))){
-       c.ambiguous=true;return warn("Cadastro incompleto. Confirme os limites ou desenhe o terreno.");
+       return warn("Cadastro incompleto. Confirme os limites ou desenhe o terreno.");
      }
-     if(!d.features.length)return warn("A DGT não devolveu uma parcela neste ponto. Pode indicar a área ou desenhar os limites.");
+     if(!d.features.length)return warn("A DGT não devolveu uma parcela neste ponto. Pode indicar a área ou desenhar os limites.",true);
      const t=await turfLoad();
      if(!cadCurrent(c))return;
      for(const feature of d.features){
@@ -3297,24 +3325,24 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        if(!Array.isArray(parts)||!parts.length||parts.some(part=>!Array.isArray(part)||!part.length||part.some(r=>!Array.isArray(r)||r.length<4||
           r.some(pt=>!Array.isArray(pt)||!Number.isFinite(pt[0])||!Number.isFinite(pt[1])||Math.abs(pt[0])>180||Math.abs(pt[1])>90)))||
           !t.booleanValid(feature)||!(t.area(feature)>0)||t.kinks(feature).features.length){
-         c.ambiguous=true;return warn("Cadastro incompleto. Confirme os limites ou desenhe o terreno.");
+         return warn("Cadastro incompleto. Confirme os limites ou desenhe o terreno.");
        }
      }
      const hits=d.features.filter(f=>contains(f.geometry,p.lng,p.lat));
-     if(!hits.length)return warn("A DGT não devolveu uma parcela neste ponto. Pode indicar a área ou desenhar os limites.");
+     if(!hits.length)return warn("A DGT não devolveu uma parcela neste ponto. Pode indicar a área ou desenhar os limites.",true);
      if(hits.length!==1||!lpGeometryCovers(hits[0].geometry,p.lng,p.lat,true)){
-       c.ambiguous=true;return warn("Limite ou sobreposição de parcelas. Toque mais para o interior ou desenhe os limites.");
+       return warn("Limite ou sobreposição de parcelas. Toque mais para o interior ou desenhe os limites.");
      }
      const f=hits[0],pr=f.properties||{};
      if(c.nic&&(lpCleanNic(pr.nationalcadastralreference)!==c.nic||!lpCadConcelhos[String(pr.administrativeunit).slice(0,4)])){
-       c.ambiguous=true;return warn("O mapa não confirmou o mesmo NIC. Confira a referência na DGT.");
+       return warn("O mapa não confirmou o mesmo NIC. Confira a referência na DGT.");
      }
      const area=t.area(f);
      if(!lpCadCurrent(pr)||!Number.isFinite(area)||area<1||area>50000000){
-       c.ambiguous=true;return warn("Não foi possível validar a parcela da DGT. Desenhe os limites a analisar.");
+       return warn("Não foi possível validar a parcela da DGT. Desenhe os limites a analisar.");
      }
      showCad(c,f,area);
-   }catch{warn("Cadastro indisponível. Pode continuar com o ponto ou desenhar o terreno.");}
+   }catch{warn("Não foi possível consultar o cadastro agora. Pode desenhar os limites.");}
    finally{
      c.pending=false;
      if(cadLookup===c){
@@ -3490,7 +3518,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const pr=f?.properties,code=String(pr?.administrativeunit??"").slice(0,4);
      if(f?.type!=="Feature"||lpCleanNic(f.id)!==nic||lpCleanNic(pr?.nationalcadastralreference)!==nic||
        !["Polygon","MultiPolygon"].includes(f.geometry?.type)||!lpCadCurrent(pr)){
-       addressResults.textContent="A DGT não confirmou um prédio atual com este NIC.";return;
+       lpCadMessage(addressResults,"A DGT não confirmou um prédio atual com este NIC.",nic);return;
      }
      const town=lpCadConcelhos[code];
      if(!town){addressResults.textContent="Sem correspondência confirmada nos 18 concelhos da AML.";return;}
@@ -3498,13 +3526,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const t=await turfLoad();if(!current())return;
      const size=t.area(f),p=Number.isFinite(size)&&size>=1&&size<=50000000&&t.booleanValid(f)&&!t.kinks(f).features.length&&lpCadInterior(t,f);
      if(!p||p.lng< -9.65||p.lng> -8.35||p.lat<38.3||p.lat>39.15){
-       addressResults.textContent="Não foi possível confirmar o contorno na AML. Consulte a DGT.";return;
+       lpCadMessage(addressResults,"Não foi possível confirmar o contorno na AML.",nic);return;
      }
      addressInput.value=nic;addressInput.blur();resetAddress();clear();document.getElementById("lp-cad-help").open=false;
      map.fitBounds(L.geoJSON(f).getBounds(),{padding:[26,26],maxZoom:19,animate:false});
      query(p.lat,p.lng);inspect(p,"",nic);
    }catch(e){
-     if(current())addressResults.textContent=e.message==="HTTP 404"?"NIC não encontrado na DGT. Confira as letras e os nove algarismos.":"Cadastro indisponível. Tente de novo ou escolha um ponto no mapa.";
+     if(current())lpCadMessage(addressResults,e.message==="HTTP 404"?"NIC não encontrado na DGT. Confira as letras e os nove algarismos.":"Cadastro indisponível. Tente de novo ou escolha um ponto no mapa.",nic);
    }finally{
      if(request===addressRequest){if(!current())addressResults.replaceChildren();addressRequest=null;}
    }
@@ -3685,6 +3713,25 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpSesimbraPlan(ctx,name){
    return ctx.hits.some(h=>lpReportKind(h)==="instrument"&&[h.d.label,...(h.features||[]).map(f=>f.properties?.NOME)].some(n=>name.test(amlNorm(n||""))));
  }
+ const lpSeixalOffice=["Seixal · Urbanismo → Consulta de processo","https://servicosonline.cm-seixal.pt/srv.seixalNovos/cli.page.home.asp"];
+ function lpSeixalMissing(h){
+   const groups=new Map();
+   for(const {properties:p={}} of h.features||[]){
+     const process=String(lpPick(p,"idlot")||"").trim(),permit=String(lpPick(p,"alvara")||"").trim();
+     if(!process)continue;
+     // O SIG inclui certidões, referências compostas e até «DUVIDA» no campo alvara.
+     const reference=/^\d+[A-Z]?\/\d{2,4}$/i.test(permit)?" · alvará "+permit:"";
+     const has=keys=>Object.entries(p).some(([key,value])=>keys.test(lpKey(key))&&lpUrl(value));
+     const title=has(/^(?:docalvara|titulo|alvara|alvarapdf|urlalvara)$/),plan=has(/planta|sintese/);
+     if(title&&plan)continue;
+     const missing=!title&&(!permit||lpUnclearSeixal(permit))?"O mapa não identifica um alvará inequívoco. Confirme o título"+(plan?"":" e a planta de síntese")+", incluindo alterações.":
+       "Sem ligação no mapa "+(title?"à planta de síntese":plan?"ao título":"ao título e à planta de síntese")+". Confirme as alterações.";
+     if(!groups.has(missing))groups.set(missing,new Set());
+     groups.get(missing).add(process+reference);
+   }
+   const rows=[...groups].map(([reason,processes])=>"Seixal · "+[...processes].join(", ")+". "+reason);
+   return rows.length?{message:rows.join(" "),link:lpSeixalOffice}:null;
+ }
  function lpSelectionGaps(ctx){
    const gaps=[...(ctx.sourceGaps||[])];
    // Limitações verificadas do conjunto de camadas. Nunca sugerir incidência de um plano.
@@ -3727,6 +3774,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(h.d.id==="lpp"&&h.features.some(({properties:p})=>p?.COD_SIG==="189"&&amlNorm(p.NOME)==="zona do recinto da expo 98 (pp 2)"&&amlNorm(p.ESTADO)==="eficaz")){
        gaps.push({message:"PP2 · a cópia municipal não abriu. Consulte os textos de 1999 e 2022 e confirme a consolidação.",link:["Dossiê municipal","https://www.lisboa.pt/temas/urbanismo/planeamento-urbano/planos-de-pormenor/detalhe/pp2-zona-do-recinto-da-expo-98"]});
      }
+     if(h.d.id==="slot"){
+       const gap=lpSeixalMissing(h);
+       if(gap)gaps.push(gap);
+       continue;
+     }
      if(h.d.id!=="plot")continue;
      for(const f of h.features){
        const p=f.properties||{},url=p.docalvara,id=lpPalmelaIndex(url);
@@ -3748,6 +3800,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpShowGaps(host,ctx,links=null){
    const gaps=lpSelectionGaps(ctx).filter(g=>!links||!g.split176); // Na ficha, a divergência acompanha o quadro do lote.
+   if(links&&ctx.point&&ctx.cadGap)gaps.push(ctx.cadGap);
    if(!links&&lpParkingMunicipality(ctx)==="lisboa"&&ctx.zones.some(z=>amlNorm(z.p?.classe_2021)==="solo urbano"&&/habitacional|atividades economicas|espaco central/.test(amlNorm(z.p?.categoria_2021)))
       &&!ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id)||lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d))){
      gaps.push({message:"Estacionamento · confirme a zona na carta.",link:lpParkingSheet});
@@ -4544,8 +4597,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const known=v=>String(v??"").trim().normalize("NFC").toUpperCase();
    const lotId=known(lpPick(pr,"nlote")),entered=known(raw);
    const mapped=/^(?:0+|-|S\/N|N\/A|SEM NÚMERO)$/.test(lotId)?"":lotId;
-   const permit=p=>known(lpPick(p,"numalvara|numeroalvara|alvaranumero|nalvara|alvara"));
-   const process=p=>known(lpPick(p,"nprocesso"));
+   const permit=p=>source?.d.id==="slot"&&lpUnclearSeixal(p.alvara)?"":known(lpPick(p,"numalvara|numeroalvara|alvaranumero|nalvara|alvara"));
+   const process=p=>known(lpPick(p,source?.d.id==="slot"?"idlot":"nprocesso"));
    const unrelated=lot?.d.id==="plotes"&&(!source||source.d.id!=="plot"||!pr.lpPermitMatched||
      (process(pr)!==process(op)&&!lp247Evidence(lot))||!permit(op)||permit(pr)!==permit(op));
    const ambiguous=!!(lots.length&&!lot||pr.lpPermitConflict||unrelated||parents.length&&(!parent||
@@ -4600,6 +4653,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const lotHits=x.hits.filter(h=>h.d.scope==="lot"),candidate=lotHits.length===1&&!lotHits[0].limited&&lotHits[0].features.length===1&&lpGeometryCovers(lotHits[0].features[0].geometry,x.p.lng,x.p.lat,true)?{d:lotHits[0].d,geometry:lotHits[0].features[0].geometry,properties:lotHits[0].features[0].properties||{}}:null;
    const lotCheck=lpPointLotCheck(x,candidate,document.getElementById("lp-lot-number").value);
    const ctx={...x,crusFailed:!good&&lpCrusStatus==="failed",crusPartial:!good&&lpCrusStatus==="partial",lotCheck,pointLot:lotCheck?.blocked?null:candidate,point:true,zones:ps.map(p=>({p,area:null,versionUnique:!last.extra})),complete:!!good&&!last.extra,center:[x.p.lng,x.p.lat],total:null,totalSources:x.total,token:"point:"+clickSeq};
+   if(cadLookup&&cadCurrent(cadLookup)&&cadLookup.key===x.p.lat+","+x.p.lng){
+     const {warning,pending,explicit,nic}=cadLookup;
+     const message=warning||(pending&&(explicit||nic)?"Cadastro · a consulta da DGT ainda não terminou.":"");
+     if(message)ctx.cadGap={message,link:["Consultar na DGT",lpCadViewer+(nic?"?nic="+encodeURIComponent(nic):"")]};
+   }
    // O título conferido distingue a operação emitida de um processo indeferido sobreposto.
    if(candidate?.d.id==="plotes"&&lotCheck?.mapped&&lotCheck.ambiguous&&!x.hits.some(h=>["slot","odlot"].includes(h.d.id))){
      const doc=lpLotDocument({...ctx,pointLot:candidate});
@@ -5198,7 +5256,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
            if(lpIndexGap(lpPalmelaIndex(doc.url))&&[...report.querySelectorAll(".lp-gaps a[href]")].some(link=>link.href===doc.url))continue;
            if(links.add(doc.label+(doc.origin==="Inventário"?" · referência coincidente":""),doc.url,group))linkedPermits.add(doc.url);
          }
-         if(!inherited){
+         if(!inherited&&!(h.d.id==="slot"&&lpSeixalMissing({features:[f]}))){
            if(!indexed&&!docs.some(x=>x.type==="permit"))permitMissing.add("alvará");
            if(!docs.some(x=>x.type==="plan"))permitMissing.add("planta de síntese / quadro do lote");
            if(!docs.some(x=>x.type==="amendment")){
