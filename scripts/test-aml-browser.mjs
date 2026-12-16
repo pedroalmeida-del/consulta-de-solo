@@ -922,8 +922,69 @@ async function verifyAdjacentLots({page,state}){
     state.lotLayers[3]=[overlap,parcel];
     await analyse();
     assert.equal(await card.locator('.lp-lot-document').count(),0);
+    assert.match(await card.innerText(),/O limite cruza vários lotes no mapa/);
     assert.doesNotMatch(await hits.locator('.lp-hit-preview').allTextContents().then(x=>x.join(' ')),/Lote 64|Lote 65/);
   }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
+async function verifyLouresRen({page,select,state}){
+  const sample=fixtures.find(f=>f.municipio==='loures');
+  const zone=feature(sample),find=page.locator('#lp-pq-findings');
+  const services='**/PDM_Condicionantes_2025_wfs/MapServer/*/query?*';
+  const mock={
+    504:{OBJECTID:509,Exclusao:'C59a',Publ_DR:'Portaria 49/2016; Aviso 30872/2025/2'},
+    515:{OBJECTID:1,Inclusa:' I01',Publ_DR:'Aviso 18051/2024/2'},
+    516:{OBJECTID:6,Reintegrac:'R06',Publ_DR:'Aviso 30872/2025/2'}
+  };
+  let mode='all';
+  const reply=async r=>{
+    const id=Number(new URL(r.request().url()).pathname.split('/').at(-2));
+    if(!mock[id])return r.fallback();
+    if(mode==='failed'&&id===515)return r.fulfill({status:503,headers:cors,body:''});
+    const rows=mode==='all'||id===504?[{...zone,properties:mock[id]}]:[];
+    return r.fulfill({headers:cors,json:collection(rows)});
+  };
+  const upload=async()=>{
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({...zone,properties:{note:'NAO_EXPORTAR'}}))});
+    await page.locator('.lp-area-split').waitFor();
+  };
+  try{
+    await page.route(services,reply);
+    await select(sample);
+    const changes=await find.innerText();
+    for(const pattern of [/Exclusão C59a/,/Inclusão I01/,/Reintegração R06/])assert.match(changes,pattern);
+    assert.equal(await page.locator('#lp-conditions').getByText(/exclusão municipal/).count(),0);
+    assert.match(await page.locator('#lp-context-ren').innerText(),/C59a/);
+    assert.equal(await find.locator('a[href*="49-2016-73934159"]').count(),1);
+    assert.equal(await find.locator('a[href*="18051-2024-884941462"]').count(),1);
+    assert.equal(await find.locator('a[href*="30872-2025-989596130"]').count(),1);
+    assert.equal(await find.getByText('Guardar limite para o SNIT').count(),0);
+    await page.click('#lp-pq-pdf');
+    await page.click('#lp-report-generate');
+    const pdf=page.locator('#lp-preview-content');
+    await pdf.waitFor();
+    assert.match(await pdf.innerText(),/REN · inclusão municipal[\s\S]*I01/);
+    assert.match(await pdf.innerText(),/REN · reintegração municipal[\s\S]*R06/);
+    assert.match(await pdf.innerText(),/Enquadramento e procedimentos a acompanhar[\s\S]*REN · exclusão municipal[\s\S]*C59a/);
+    assert.doesNotMatch(await pdf.innerText(),/Cenário base pelo índice global/);
+    await closeDialogs(page);
+    state.testZones=[zone];
+    mode='exclusion';await upload();
+    const card=page.locator('.lp-decision');
+    assert.match(await card.innerText(),/Exclusão C59a/);
+    assert.doesNotMatch(await card.textContent(),/Área com sobreposições cartográficas/);
+    await card.locator('.lp-coverage>summary').click();
+    await card.getByText('Confirmar a carta da REN',{exact:true}).click();
+    const [download]=await Promise.all([page.waitForEvent('download'),card.getByText('Guardar limite para o SNIT').click()]);
+    const file=JSON.parse((await import('node:fs')).readFileSync(await download.path(),'utf8'));
+    assert.equal(file.features.length,1);
+    assert.deepEqual(file.features[0].properties,{});
+    assert.deepEqual(file.features[0].geometry,zone.geometry);
+    mode='failed';await upload();
+    assert.match(await card.innerText(),/camadas municipais por confirmar/);
+    assert.doesNotMatch(await card.innerText(),/Simular parâmetros/);
+  }finally{delete state.testZones;await page.unroute(services,reply);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
 async function verifyPermit209({page,select,state}){
@@ -956,7 +1017,33 @@ async function verifyPermit209({page,select,state}){
     assert.doesNotMatch(await pdf.innerText(),/2 caves|m² por cave/);
     await closeDialogs(page);
     await number.fill('66');
-    assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    assert.match(await capacity.innerText(),/4 fogos.*terciário.*6 fogos/);
+    assert.doesNotMatch(await capacity.innerText(),/3 pisos · 6 fogos/);
+    await page.locator('#lp-pq-pdf').click();
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    assert.match(await pdf.innerText(),/4 fogos.*terciário.*6 fogos/);
+    assert.match(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
+    const lotSources=pdf.locator('.lp-lot-document');
+    assert.equal(await lotSources.locator('a[href*="loteamento_alvara_planta/ps_L-4_84_alt4.pdf"]').count(),1);
+    assert.equal(await lotSources.locator('a[href*="loteamentos/pdf/ps_L-4_84_alt4.pdf"]').count(),1);
+    assert.match(await pdf.innerText(),/Confirme o programa aprovado do lote antes de calcular o estacionamento/);
+    assert.doesNotMatch(await pdf.innerText(),/mais de null|mais de 6 fogos|3 pisos · 6 fogos/);
+    await closeDialogs(page);
+    await number.fill('64');
+    assert.match(await capacity.innerText(),/Alvará 209 · lote 64/);
+    assert.match(await capacity.innerText(),/3 pisos · 6 fogos/);
+    for(const n of [54,55,56,57,58,59,60,61,62,63,67,68,69]){
+      await number.fill(String(n));
+      assert.match(await capacity.innerText(),new RegExp("Alvará 209 · lote "+n+" · Habitação coletiva"));
+      assert.match(await capacity.innerText(),/3 pisos · 6 fogos/);
+      const pageNo=n<=55?7:n<=65?8:9;
+      assert.equal(await capacity.locator('a[href$="alvara_209.pdf#page='+pageNo+'"]').count(),1);
+    }
+    for(const outside of ['53','59A','69-A','70']){
+      await number.fill(outside);
+      assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    }
     state.lotLayers={0:[{...op,properties:{...op.properties,alteracoes:'5'}}],3:[]};
     await select(sample);
     await number.fill('65');
@@ -1833,6 +1920,7 @@ async function run() {
     await verifyLocalLayers(harness);
     await verifyUse(harness);
     await verifyRuralHousing(harness);
+    await verifyLouresRen(harness);
     await verifyPermit209(harness);
     await verifyAdjacentLots(harness);
     await verifyCadastre(harness);
