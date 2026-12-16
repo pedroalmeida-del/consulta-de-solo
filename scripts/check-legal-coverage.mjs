@@ -1,7 +1,14 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8');
-const readIndex=p=>JSON.parse(fs.readFileSync(p,'utf8').split(' = ')[1].replace(/;\s*$/,''));
+// Official provisions can themselves contain formulas with " = ".
+function parseIndex(source){
+ const match=source.match(/^(?:\/\*[^]*?\*\/\s*)?const LP_LEGAL_(?:ARTICLE|LOCAL)_INDEX\s*=\s*(\{[^]*\});\s*$/);
+ assert(match,'Invalid legal index declaration');
+ return JSON.parse(match[1]);
+}
+assert.equal(parseIndex('const LP_LEGAL_ARTICLE_INDEX = {"1":"I = A / B"};')['1'],'I = A / B');
+const readIndex=p=>parseIndex(fs.readFileSync(p,'utf8'));
 const direct=readIndex('data/legal-article-index.js'),local=readIndex('data/legal-local-index.js');
 const src=html.slice(html.indexOf('// LP_ARTICLE_LINKS_START'),html.indexOf('// LP_ARTICLE_LINKS_END'));
 const doc={baseURI:'https://example.invalid/consulta-de-solo/',createTextNode:textContent=>({nodeType:3,textContent}),createElement:()=>({dataset:{},textContent:''})};

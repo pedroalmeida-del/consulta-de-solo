@@ -6784,7 +6784,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(p.city==="lisboa"){
      p.zones.forEach((zone,i)=>add("Privados · "+zone.zone,a.zones[i].required,zone.required));
    }else if(lpUrbanRates[p.city]){
-     add(p.city==="montijo"?"Interior":"Privados",a.demand.base,p.demand.base);
+     if(p.unknown||a.unknown){
+       add("Interior · mín.",a.demand.base,p.demand.base);
+       add("Interior · máx.",a.demand.base+(a.unknown||0),p.demand.base+(p.unknown||0));
+     }else add(p.city==="montijo"||lpUrbanRates[p.city].byArea?"Interior":"Privados",a.demand.base,p.demand.base);
      if(p.demand.public!==null)add("Adic. públicos",a.demand.public,p.demand.public);
    }else if(p.city==="cascais"){
      add("Interior",a.inside,p.inside);
@@ -6797,7 +6800,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    host.append(box);
  }
  // Lugares por fogo em meios lugares. A componente pública, quando definida, é adicional.
+ const lpAreaBands=base=>[["Até T3 e até 150 m²",base],["T4+ ou mais de 150 m²",base+2],["Até T3 sem área conhecida",base]];
  const lpUrbanRates={
+   almada:{groups:lpAreaBands(2),byArea:true,note:"Art. 126.º. Use a área bruta de cada fogo, sem médias. Confirme se existe plano próprio, alvará ou exceção."},
+   amadora:{groups:lpAreaBands(4),byArea:true,note:"Art. 43.º alterado em 2003. Área bruta de cada fogo. Confirme o plano. No PU da Zona Nascente, os 150 m² exatos já entram no escalão superior."},
    odivelas:{groups:[["T0 e T1",2],["T2",3],["T3 e T4",4],["T5",5],["Acima de T5",6]],public20:true,
      note:"Art. 51.º e anexo VII. Simulação pela tipologia. Confirme se prevalece a área média do fogo e se há reduções por transporte público ou reconversão."},
    loures:{groups:lpParkGroups,public20:true,
@@ -6811,6 +6817,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const city=ctx&&lpParkingMunicipality(ctx),rate=lpUrbanRates[city];
    if(!rate||op!=="Construção nova"||!lpSingleUrbanProgram(ctx,city,"Habitação",op))return null;
    const p=ctx.zones[0].p;
+   if(rate.byArea){
+     const d=amlNorm(p.designacao_no_plano||"");
+     if(/discrepancia/.test(amlNorm(p.categoria_2021||""))||/suspens|encosta do sol|zona nascente|puazn/.test(d))return null;
+     if(city==="amadora"&&d==="espaco urbano"||city==="almada"&&/espaco urbano - area consolidada$/.test(d))return rate;
+   }
    if(!/habitacion|residencia|espaco central|espacos centrais/.test(amlNorm((p.categoria_2021||"")+" "+(p.designacao_no_plano||""))))return null;
    return rate;
  }
@@ -6820,7 +6831,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!count||count>1e6)throw Error("Indique de 1 a 1 000 000 fogos ou deixe as tipologias em branco.");
    if(dwellings!==null&&count!==dwellings)throw Error("A soma das tipologias difere do número de fogos pretendidos.");
    const half=mix.reduce((s,n,i)=>s+(n??0)*rate.groups[i][1],0);
-   return {city,count,mix,demand:{base:half/2,public:rate.public20?half/10:null}};
+   return {city,count,mix,unknown:rate.byArea?mix[2]||0:0,demand:{base:half/2,public:rate.public20?half/10:null}};
  }
  function lpShowUrbanMix(host,ctx,inputs){
    const p=inputs.parking,rate=lpUrbanRate(ctx,inputs.operation);
@@ -6828,10 +6839,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const fmt=v=>v.toLocaleString("pt-PT",{maximumFractionDigits:2});
    const box=lpEl("div","lp-urban-mix");
    box.append(lpEl("strong","","Simulação · "+fmt(p.count)+(p.count===1?" fogo":" fogos")+" em habitação coletiva comum"));
-   const rows=rate.groups.flatMap(([label,k],i)=>p.mix[i]?[[label+" · "+fmt(p.mix[i])+" × "+fmt(k/2),fmt(p.mix[i]*k/2)]]:[]);
-   rows.push([p.city==="montijo"?"No edifício ou parcela":"Privados",fmt(p.demand.base)]);
+   const rows=rate.groups.flatMap(([label,k],i)=>!p.mix[i]?[]:i===2&&p.unknown?[[label+" · "+fmt(p.unknown),fmt(p.unknown*k/2)+"–"+fmt(p.unknown*(k/2+1))]]:[[label+" · "+fmt(p.mix[i])+" × "+fmt(k/2),fmt(p.mix[i]*k/2)]]);
+   rows.push([rate.byArea?"Interior do lote":p.city==="montijo"?"No edifício ou parcela":"Privados",fmt(p.demand.base)+(p.unknown?"–"+fmt(p.demand.base+p.unknown):"")]);
    if(rate.public20)rows.push(["Adicionais públicos · 20%",fmt(p.demand.public)]);
    lpReportTable(box,rows);
+   if(p.unknown)box.append(lpEl("p","lp-r-small","Intervalo até confirmar quantos dos fogos até T3 ultrapassam 150 m² de área bruta individual."));
+   if(p.city==="amadora"&&p.demand.base+p.unknown>250)box.append(lpEl("p","lp-rule-alert","Acima de 250 lugares obrigatórios, verifique o estudo técnico de tráfego do art. 41.º do RMUE."));
    if(p.city==="sintra"&&p.count>=5)box.append(lpEl("p","lp-rule-alert",p.count>=15?"Verifique o impacte relevante, a dotação pública e o estudo de mobilidade antes de fechar o programa.":"Verifique as ligações e partes comuns do art. 12.º antes de excluir a componente pública."));
    box.append(lpEl("p","lp-r-small","Valores sem arredondamento. Confirme o título, a operação e os lugares que cabem no terreno."));
    host.append(box);
@@ -7059,16 +7072,21 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const general="Confirme o plano eficaz, a operação, o título e eventuais dispensas. Os rácios de estacionamento não autorizam usos nem fixam o número legal de fogos.";
    if(m==="almada"||m==="amadora"){
      const almada=m==="almada",town=almada?"Almada":"Amadora";
-     const url=almada?"https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433":"https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/44-1994-305455";
+     const url=almada?"https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433":"https://files.diariodarepublica.pt/2s/2003/03/052000000/0345903461.pdf#page=2";
      const art=almada?126:43;
      if(housing){
        note(town+" · mínimos no interior do lote, sujeitos a regras especiais.");
-       lpReportTable(section,[["Coletiva · até T3 e área bruta até 150 m²","1 lugar por fogo"],["Coletiva · T4 ou superior ou área bruta acima de 150 m²","2 lugares por fogo"],["Moradia unifamiliar","2 lugares. Admite-se 1 abaixo de "+(almada?"200":"150")+" m² de área bruta edificada."]]);
+       lpReportTable(section,[["Coletiva · até T3 e área bruta até 150 m²",almada?"1 lugar por fogo":"2 lugares por fogo"],["Coletiva · T4 ou superior ou área bruta acima de 150 m²",almada?"2 lugares por fogo":"3 lugares por fogo"],["Moradia unifamiliar",(almada?"2 lugares. Admite-se 1 abaixo de 200":"3 lugares. Admitem-se 2 abaixo de 150")+" m² de área bruta edificada."]]);
        note(almada?"Loteamentos · conferir habitação social ou de custos controlados, silo e exceções dos arts. 135.º e 136.º. Verificar também as bicicletas no regulamento municipal.":"Em loteamento urbano, verificar ainda a componente exterior pública do art. 52.º por fogo e/ou por 120 m² de construção, os regimes especiais e o art. 53.º.");
+       if(!almada){
+         note("No PU da Zona Nascente, o escalão superior começa nos 150 m² inclusive. Verifique o plano e os regimes especiais de habitação.");
+         cite("PU da Zona Nascente · art. 11.º","https://www.cm-amadora.pt/images/TERRITORIO/URBANISMO/PDF/PU/puazn_aviso_16764_2012.pdf#page=5");
+         if(inputs.parking?.demand)cite("Amadora · RMUE, arts. 12.º, 13.º e 41.º","https://diariodarepublica.pt/dr/detalhe/aviso/25570-2025-939532557","41");
+       }
      }else note("Verificar a disposição específica do uso e as condições de loteamento. As regras para comércio retalhista, serviços, indústria e hotelaria são distintas.");
      note(general);
      const ref=housing?art:commerce?art+1:industry?art+4:inputs.use==="Turismo"?art+6:art-1;
-     cite(town+" · PDM, art. "+ref+".º",url,String(ref));
+     if(!almada)cite("Amadora · Declaração 85/2003, arts. 43.º a 53.º",url);else cite(town+" · PDM, art. "+ref+".º",url,String(ref));
      return;
    }
    if(m==="alcochete"){
@@ -8099,7 +8117,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(rate&&urban.dataset.city!==city){
      urban.replaceChildren();urban.dataset.city=city;
      rate.groups.forEach(([label,k],i)=>{
-       const item=lpEl("label","",label+" · × "+(k/2).toLocaleString("pt-PT"));
+       const item=lpEl("label","",label+(rate.byArea&&i===2?"":" · × "+(k/2).toLocaleString("pt-PT")));
        const input=document.getElementById("lp-park-t0").cloneNode(false);
        input.id="lp-park-u"+i;input.value="";item.append(input);urban.append(item);
      });
