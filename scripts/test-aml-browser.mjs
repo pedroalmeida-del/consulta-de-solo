@@ -643,13 +643,13 @@ async function verifyOfferPosition({page,state}){
       await page.waitForFunction(()=>!document.querySelector('#lp-cad-offer').hasAttribute('aria-busy'));
       assert.equal(await offer.isVisible(),found);
       if(!found){
-        assert((await page.locator('#lp-pq-status').boundingBox()).y<viewport.height/2);
+        assert(await page.locator('#lp-local').evaluate(e=>e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().top<innerHeight));
         return;
       }
       assert.equal(await offer.count(),1);
       assert(await offer.evaluate(el=>{
-        const title=el.nextElementSibling,box=el.getBoundingClientRect();
-        return title?.textContent==='Localização e análise'&&box.bottom<=title.getBoundingClientRect().top&&
+        const local=el.nextElementSibling,title=local?.nextElementSibling,box=el.getBoundingClientRect();
+        return local?.id==='lp-local'&&title?.textContent==='Localização e análise'&&box.bottom<=local.getBoundingClientRect().top&&
           box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth&&el.scrollWidth<=el.clientWidth;
       }),'A confirmação deve estar visível acima da localização');
       await offer.getByText('Só o ponto').click();
@@ -744,7 +744,7 @@ async function verifyParcelLayers({page,select,state}){
     await page.locator('#lp-zone-toggle').click();
     await page.setViewportSize({width:390,height:844});
     await page.locator('#lp-open-layers').click();
-    assert(await layers.evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('#aml-area-results').getBoundingClientRect().top+1));
+    assert(await layers.evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('.lp-toolbar .lp-mini-label').getBoundingClientRect().top+1));
     await layers.locator('[data-layer="area-firev"]').click();
     assert.equal(await layers.locator('[data-layer="area-firev"]').getAttribute('aria-pressed'),'false');
     await page.locator('#aml-clear').evaluate(el=>el.click());
@@ -1119,6 +1119,45 @@ async function verifyLotContour({page,state,select}){
   }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyPermit220({page,state,select}){
+  // Contorno de Palmela (4194) arredondado a sete decimais. Operação e restantes serviços simulados.
+  const ring=[[-8.9165828,38.5897973],[-8.9164929,38.5895692],[-8.9162784,38.5896221],[-8.9162673,38.5896257],[-8.9162572,38.5896307],[-8.9162483,38.5896371],[-8.916241,38.5896445],[-8.9162355,38.5896528],[-8.9162318,38.5896618],[-8.9162302,38.5896711],[-8.9162307,38.5896805],[-8.9162332,38.5896897],[-8.9163035,38.5898662]];
+  const sample={...fixtures.find(f=>f.municipio==='palmela'),pt:[-8.916399897,38.589718545]};
+  const op={...feature(sample),properties:{objectid:79,nprocesso:'L-16/97',numalvara:'220',alteracoes:'8',sitproc:'Emissão de Alvará',docalvara:'https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_220.htm'}};
+  op.geometry={type:'Polygon',coordinates:[[[-8.917,38.589],[-8.916,38.589],[-8.916,38.590],[-8.917,38.590],[-8.917,38.589]]]};
+  const lot={type:'Feature',geometry:{type:'Polygon',coordinates:[[...ring,ring[0]]]},properties:{objectid:4194,n_processo:' ',id_lote:' ',n_lote:'41',n_pisos_ac:0,n_pisos_ab:0,n_fogos:0}};
+  const capacity=page.locator('#lp-pq-capacity'),number=page.locator('#lp-lot-number');
+  try{
+    state.lotLayers={0:[op],3:[]};
+    await select(sample);
+    await number.fill('41');
+    assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    await number.fill('42');
+    await page.locator('#lp-lot-note').getByText(/42 consta como suprimido/).waitFor();
+    for(const bad of [{...lot,geometry:op.geometry},{...lot,properties:{...lot.properties,n_processo:'L-19/80'}}]){
+      state.lotLayers[3]=[bad];await select(sample);
+      assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    }
+    state.lotLayers[3]=[lot];state.testZones=[{...feature(sample),geometry:op.geometry}];
+    await select(sample);
+    assert.match(await capacity.innerText(),/250 m² de habitação/);
+    await page.locator('#lp-analyse-lot').click();
+    await page.locator('.lp-area-split').waitFor();
+    assert.match(await page.locator('.lp-decision').innerText(),/60 para 161 m²/);
+    await page.click('#lp-open-pdf');
+    assert(await page.locator('#lp-caves').isHidden());
+    await page.click('#lp-report-generate');
+    const pdf=page.locator('#lp-preview-content');
+    await pdf.waitFor();
+    const text=await pdf.innerText();
+    assert.match(text,/Habitação unifamiliar/);
+    assert.match(text,/inferior a 2,40 m/);
+    assert.match(text,/dois lugares à superfície/);
+    assert.doesNotMatch(text,/Sem cave indicada|411 m²|m² por cave/);
+    assert(await pdf.locator('a[href$="alvara_220_adt8.pdf"]').count()>0);
+  }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyRuralHousing({page,select}){
   const base=fixtures.find(f=>f.municipio==='alcochete');
   const sample={...base,designation:'Espaço rural agrícola',sourceDate:'2024-07-30',
@@ -1449,8 +1488,12 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['18','418','115']);
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['19','241','3']);
+  await city.selectOption({label:'Setúbal'});
+  assert.deepEqual(await values(),['8','290','2']);
+  await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
+  await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['175','2907','212']);
+  assert.deepEqual(await values(),['179','2903','212']);
   await page.locator('#lp-library-inv-tab').click();
   const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
   const result=page.locator('#lp-library-main .lp-library-entry');
@@ -1828,6 +1871,43 @@ async function verifyAreaSplit({page,state}){
   }finally{delete state.testZones}
 }
 
+async function verifyNic({page,state}){
+  const sample=fixtures.find(f=>f.municipio==='palmela');
+  const field=page.locator('#aml-address'),results=page.locator('#aml-address-results'),offer=page.locator('#lp-cad-offer');
+  const nic='ABC000123456',key='**/collections/cadastro/items/*?*',bbox='**/collections/cadastro/items?*';
+  const base=feature(sample),hole=base.geometry.coordinates[0].map(pt=>pt.map((v,i)=>sample.pt[i]+(v-sample.pt[i])/2));
+  const parcel={type:'Feature',id:nic,properties:{nationalcadastralreference:nic,administrativeunit:'150804'},geometry:{type:'MultiPolygon',coordinates:[[base.geometry.coordinates[0],hole.reverse()]]}};
+  let reply=parcel,byPoint=[parcel];
+  const lookup=r=>r.fulfill({headers:cors,json:reply}),local=r=>r.fulfill({headers:cors,json:collection(byPoint)});
+  await page.route(key,lookup);await page.route(bbox,local);
+  const search=async q=>{await field.fill(q);await field.press('Enter');};
+  try{
+    await page.reload({waitUntil:'domcontentloaded'});
+    state.fixture=sample;
+    await search('https://example.org/visualizadorCadastro/?nic='+nic);
+    await results.getByText(/ligação da DGT/).waitFor();
+    await search('ABC123456');
+    await results.getByText(/três letras/).waitFor();
+    reply={...parcel,properties:{...parcel.properties,validto:'2020-01-01'}};
+    await search('https://snic.dgterritorio.gov.pt/visualizadorCadastro/?nic='+nic);
+    await results.getByText(/não confirmou um prédio atual/).waitFor();
+    assert(await offer.isHidden());
+    reply=parcel;
+    byPoint=[{...parcel,properties:{...parcel.properties,nationalcadastralreference:'ABC000123455'}}];
+    await search(nic);
+    await results.getByText(/não confirmou o mesmo NIC/).waitFor();
+    assert(await offer.isHidden());
+    byPoint=[parcel];
+    await search('abc 000 123 456');
+    await offer.waitFor();
+    assert.match(await offer.innerText(),/ABC000123456/);
+    assert.equal(await offer.locator('a').getAttribute('href'),'https://snic.dgterritorio.gov.pt/visualizadorCadastro/?nic='+nic);
+    await offer.getByText('Analisar terreno').click();
+    await page.locator('.lp-area-split').waitFor();
+    assert.match(await page.locator('#aml-area-results').textContent(),/Cadastro DGT/);
+  }finally{await page.unroute(key,lookup);await page.unroute(bbox,local);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifySearch({page,state}){
   const fixture=fixtures.find(f=>f.municipio==='lisboa');
   const [lon,lat]=fixture.pt;
@@ -1894,11 +1974,11 @@ async function verifyPointNavigation({page,select}){
       assert.equal(await local.count(),1);
       assert(await local.evaluate(el=>{
         const box=el.getBoundingClientRect();
-        return document.querySelector('.lp-toolbar').getBoundingClientRect().bottom<=box.top
+        return box.bottom<=document.querySelector('.lp-toolbar .lp-mini-label').getBoundingClientRect().top
           && box.bottom<=document.querySelector('#lp-point-quick').getBoundingClientRect().top;
-      }),'As camadas ficam entre a localização e a pré-análise');
+      }),'As camadas devem ficar antes da localização');
       await page.locator('#lp-open-layers').click();
-      assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=document.querySelector('#lp-nav').getBoundingClientRect().bottom-1));
+      assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
       assert(await local.locator('#lp-zone-toggle').isVisible());
       const area=await page.locator('#lp-pq-area').inputValue();
       assert.match(await page.locator('#lp-pq-next').innerText(),/Próximo passo/);
@@ -1987,6 +2067,7 @@ async function run() {
       }
     }
     await verifySearch(harness);
+    await verifyNic(harness);
     await verifyPointNavigation(harness);
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
@@ -1995,6 +2076,7 @@ async function run() {
     await verifyLouresRen(harness);
     await verifyPermit209(harness);
     await verifyLotContour(harness);
+    await verifyPermit220(harness);
     await verifyAdjacentLots(harness);
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);

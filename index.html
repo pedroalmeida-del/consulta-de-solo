@@ -148,38 +148,8 @@
   .gate input,.gate select{width:100%;border:1px solid var(--line);border-radius:9px;
         padding:11px 12px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;}
   .gate input:focus,.gate select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
-  /**
- * ▶▶ A VERTICAL SWIPE BELONGS TO THE PAGE. THE BROWSER ENFORCES IT.
- *
- * Leaflet sets `touch-action:none` on its container, which claims every
- * gesture including the one a thumb makes to scroll past the map. `pan-y`
- * hands vertical panning back to the browser and keeps the rest: a horizontal
- * drag still moves the map, pinch still zooms, a tap still looks up.
- *
- * 🔴 TWO EARLIER ATTEMPTS, BOTH MEASURED WRONG BEFORE THIS ONE.
- *   1. Disable dragging until the map is tapped. Fixed the first swipe only:
- *      measured 486px before the tap and 0px after, for the rest of the visit,
- *      and the tap is the one thing every visitor must do.
- *   2. Enable dragging only while two fingers are down. The page scrolled
- *      correctly, but the map never moved: `matrix(1,0,0,1,0,0)` after a full
- *      two-finger drag, because enabling Leaflet's handler mid-gesture leaves
- *      it with no start point. It would have advertised a gesture that does
- *      nothing, which is worse than the bug.
- *
- * 🔴 AND A THIRD ATTEMPT, `touch-action:pan-y` ALONE, ALSO MEASURED WRONG.
- *      With Leaflet dragging enabled the map panned horizontally as intended
- *      but the page still moved 0px vertically, because Leaflet's drag handler
- *      calls `preventDefault` on touchmove and a `preventDefault`ed gesture
- *      never reaches the browser's scroller whatever `touch-action` says.
- *
- * 🔑 SO DRAGGING IS OFF ON TOUCH, FULL STOP, and this declaration is the belt
- * to that braces: with no handler claiming the gesture, the vertical swipe is
- * the page's by default. What it costs is one-finger panning of the map, which
- * is the right trade for a tool whose gesture is a TAP: pinch still zooms, the
- * zoom buttons still work, and the page can always be scrolled past. Trapping
- * every scroll to preserve a pan nobody asked for is the worse bargain.
- */
-#map, #map .leaflet-container{touch-action:pan-y;}
+  /* O mapa ocupa apenas parte do ecrã. O painel abaixo conserva a deslocação da página. */
+  #map{touch-action:none}
 
 .maphint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;
     background:rgba(42,42,42,.86);color:#fff;font-size:12.5px;font-weight:600;
@@ -432,6 +402,11 @@
 #out .klass{font-size:25px}
 #out .lp-pills{margin-top:9px}
 .lp-mini-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#80746c;margin:0 0 6px}
+#lp-cad-help{font-size:13px;margin:0 0 6px}
+#lp-cad-help>summary{color:#185269;cursor:pointer;padding:9px 0;font-weight:650;font-size:12px}
+#lp-cad-help[open]{background:#f2f7fa;padding:0 10px 10px;border-radius:8px;line-height:1.45}
+#lp-cad-help a{color:#174c65;font-weight:650;display:inline-block;padding:10px 0;margin-right:12px}
+#lp-cad-help p{margin:0}
 .lp-tool-note{font-size:11px;color:#736a62;line-height:1.4;margin:8px 0}
 .lp-area-hero{display:flex;justify-content:space-between;align-items:start;gap:12px}
 .lp-area-hero small{display:block;color:#716259;font-size:12px;line-height:1.45}
@@ -569,7 +544,7 @@
 .lp-r-parking table.lp-lx-compare tr>:first-child,#lp-park-live table.lp-lx-compare tr>:first-child{width:16%}
 .lp-r-parking table.lp-lx-compare tr>:not(:first-child){text-align:center;overflow-wrap:anywhere;width:auto}
 .lp-local{margin:10px 0;color:#332822;font:13px/1.35 Arial,sans-serif}
-#lp-local{margin:12px 12px 0;flex-shrink:0}
+#lp-local{margin:0 0 14px;flex-shrink:0}
 #lp-local .lp-map-item:first-child{margin-top:0}
 #lp-local .lp-map-item:last-child{margin-bottom:0}
 .lp-local-presets,.lp-local-control{display:flex;gap:6px;align-items:center;margin-bottom:8px}
@@ -697,7 +672,12 @@
     <div class="lp-toolbar">
       <div id="lp-cad-offer" hidden aria-live="polite"></div>
       <div class="lp-mini-label">Localização e análise</div><div class="aml-inline"><select id="aml-city" aria-label="Concelho da AML"><option value="">Área Metropolitana de Lisboa</option></select></div>
-      <form class="aml-inline" id="aml-address-search"><input type="search" id="aml-address" placeholder="Morada ou coordenadas" aria-label="Morada, localidade ou coordenadas" maxlength="160" required><button>Pesquisar</button></form><div id="aml-address-results" aria-live="polite"></div>
+      <form class="aml-inline" id="aml-address-search"><input type="search" id="aml-address" placeholder="Morada, coordenadas ou NIC" aria-label="Morada, localidade, coordenadas ou NIC" maxlength="160" required><button>Pesquisar</button></form><div id="aml-address-results" aria-live="polite"></div>
+      <details id="lp-cad-help"><summary>Cadastro DGT · secção e artigo</summary>
+        <p>Na DGT, escolha «Matriz Predial». Indique concelho, freguesia, secção, natureza e artigo. Cole aqui o NIC do prédio ou a ligação da DGT com o NIC.</p>
+        <a href="https://snic.dgterritorio.gov.pt/visualizadorCadastro/" target="_blank" rel="noopener noreferrer">Procurar prédio na DGT ↗</a>
+        <a href="https://www.dgterritorio.gov.pt/atividades/cadastro/pesquisa-de-seccoes-cadastrais" target="_blank" rel="noopener noreferrer">Folhas históricas de secção ↗</a>
+      </details>
       <div class="lp-quick"><button type="button" id="lp-open-layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Camadas</button><button type="button" id="lp-open-draw" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M2 3h4v4H2zM18 3h4v4h-4zM2 17h4v4H2zM18 17h4v4h-4z" fill="#f8f6f3"/></svg><span id="lp-draw-label">Desenhar</span></button><button type="button" id="lp-open-library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v15H4zM14 5h6v15h-6zM10 8h4v12h-4z"/></svg>Biblioteca</button><button type="button" id="lp-open-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Ficha PDF</button></div><details id="lp-tools"><summary>Mais ferramentas</summary><section class="aml-tools">
       <form class="aml-inline" id="aml-search"><input type="text" id="aml-coord" placeholder="Latitude, longitude" aria-label="Coordenadas"><button>Localizar</button></form>
       <details id="aml-plan-search"><summary>Catálogo de PU e PP (DGT / SNIG)</summary><div class="aml-inline"><button type="button" id="aml-find-plans">Abrir catálogo</button><button type="button" id="aml-remove-plan">Retirar plano</button></div><div id="aml-plan-status" class="aml-note">Catálogo de serviços oficiais; não comprova incidência ou vigência.</div><div id="aml-plan-results"></div></details>
@@ -840,7 +820,7 @@
       gOwnP:"Deixe o contacto e a equipa da Laplace analisa o que o plano permite nesta parcela. Já sabemos de que concelho e de que classe se trata.",
       gOwnSubmit:"Pedir a análise",
       gRoleOwner:"Proprietário",
-      tapHint:"Toque no mapa para consultar",
+      tapHint:"Arraste ou toque para consultar",
       okOwnH:"Recebido.",
       okOwnP:"A equipa da Laplace vai analisar esta parcela e entra em contacto.",
       okOwnMore:"Quer dar mais detalhe agora?",
@@ -904,7 +884,7 @@
       gOwnP:"Leave your details and the Laplace team will look at what the plan allows on this parcel. We already know the municipality and the class.",
       gOwnSubmit:"Request the analysis",
       gRoleOwner:"Owner",
-      tapHint:"Tap the map to look up",
+      tapHint:"Drag to pan or tap to explore",
       okOwnH:"Received.",
       okOwnP:"The Laplace team will look at this parcel and be in touch.",
       okOwnMore:"Want to add more detail now?",
@@ -993,29 +973,6 @@
 
   /* ============ map ============ */
   /**
-   * 🔴 ON TOUCH, ONE-FINGER DRAG IS OFF UNTIL THE MAP IS TAPPED.
-   *
-   * Measured on production, iPhone 14, a real touch drag upward with the thumb
-   * on the map: THE PAGE MOVED 0px and the map panned instead. The map sits
-   * roughly 1000px down a page whose whole job is capturing a lead, so a
-   * visitor scrolling with their thumb where their thumb naturally lands was
-   * simply stopped, with no indication why.
-   *
-   * ⚠️ A WHEEL TEST DOES NOT FIND THIS. `mouse.wheel` over the same spot
-   * scrolled the page 400px quite happily, because a wheel event is not a
-   * touch drag and Leaflet only claims the latter. The first measurement said
-   * the page was fine. It was the wrong instrument, not a wrong reading.
-   *
-   * The remedy is the pattern every embedded map uses: the map is inert to a
-   * one-finger drag until the visitor taps it, so a scroll passes straight
-   * over it, and once tapped it behaves normally. Two-finger drag keeps
-   * working throughout, as does the zoom control, so nothing is taken away
-   * from somebody who means to use the map.
-   *
-   * 🔑 TOUCH ONLY. With a mouse there is no ambiguity about intent, so
-   * desktop keeps plain dragging and loses nothing.
-   */
-  /**
    * ▶▶ EMBEDDED, THE HOST OWNS THE LANGUAGE. STANDALONE, THIS DOES.
    *
    * 🔴 👤 John, 2026-12-11: *"there is already a core language selected on the
@@ -1058,7 +1015,7 @@
   var isTouch = (("ontouchstart" in window) || navigator.maxTouchPoints > 0);
   var map = L.map("map", {
                zoomControl:true, attributionControl:true,
-               dragging: !isTouch,
+               dragging: true,
                tap: false
              })
              .setView([38.7067, -8.9739], 13);
@@ -1067,35 +1024,6 @@
   }).addTo(map);
   map.setMaxBounds([[33.5,-13.5],[44.5,-3.0]]);
 
-  /**
-   * ▶▶ ONE FINGER SCROLLS THE PAGE. ALWAYS. TWO FINGERS MOVE THE MAP.
-   *
-   * 🔴 THE EARLIER FIX ONLY COVERED THE FIRST GESTURE. One tap called
-   * `map.dragging.enable()` and left it on for the rest of the visit, so the
-   * trap came back the moment the visitor did the one thing the tool exists
-   * for. 👤 John, 2026-12-11: *"on mobile it can be hard to scroll past the
-   * map, sometimes it keeps scrolling within the map and not the page."*
-   * "Sometimes" was exact: before the tap, never after it.
-   *
-   * MEASURED on production, iPhone 14, the same swipe twice:
-   *   before any tap   page moved 486px
-   *   after one tap    page moved   0px   (and 0px again on a retry)
-   *
-   * That is the worst possible timing. The visitor taps to get their answer,
-   * then wants to scroll down to read it and reach the call to action, and
-   * that is the exact moment the map starts eating the gesture.
-   *
-   * 🔑 SCOPED TO THE GESTURE, NOT TO THE SESSION. Dragging is enabled while a
-   * second finger is down and disabled the moment the gesture ends, so there
-   * is no state left behind to surprise the next swipe. One finger therefore
-   * always means the page, which is the only rule a thumb can rely on, and
-   * tapping still performs the lookup because a tap is not a drag.
-   *
-   * ⚠️ THE OLD HINT SAID "TAP TO ACTIVATE", WHICH IS NO LONGER TRUE and would
-   * now teach the wrong gesture. It names two fingers instead, and it stays:
-   * removing it after the first touch, as before, left the rule undiscoverable
-   * for the rest of the visit.
-   */
   if(isTouch){
     var mapEl = document.getElementById("map");
     var hint = document.createElement("div");
@@ -1103,6 +1031,7 @@
     hint.setAttribute("aria-hidden", "true");
     hint.textContent = t().tapHint;
     mapEl.appendChild(hint);
+    map.once("dragstart zoomstart click",()=>hint.remove());
   }
 
   // the container is sized by flexbox after init, so Leaflet needs telling
@@ -1329,6 +1258,8 @@
   /* ============ helpers ============ */
   function titleCase(s){
     if(!s) return "";
+    if(/^setubal$/i.test(s))return "Setúbal";
+    if(/^vila franca de xira$/i.test(s))return "Vila Franca de Xira";
     return String(s).toLowerCase().replace(/(^|[\s\-\/()])([a-zà-ÿ])/g, function(m,a,b){
       return a + b.toUpperCase();
     });
@@ -1434,10 +1365,12 @@
     const card=lpEl("article","lp-plan-entry lp-library-entry");
     card.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.topic+" · "+r.kind),lpEl("strong","",r.title));
     if(r.zone)card.append(lpEl("p","lp-note","Instrumento: "+r.zone));
-    if(r.note)card.append(lpEl("p","lp-note",r.note));if(r.technicalAccess)card.append(lpEl("p","lp-note",r.technicalAccess==="pdf_signature_confirmed"?"Acesso técnico: assinatura PDF confirmada (não valida conteúdo).":r.technicalAccess==="zip_signature_confirmed"?"Acesso técnico: assinatura ZIP confirmada.":"Acesso técnico: "+r.technicalAccess));
+    if(r.note)card.append(lpEl("p","lp-note",r.note));if(r.technicalAccess&&!r.sha256)card.append(lpEl("p","lp-note",r.technicalAccess==="pdf_signature_confirmed"?"Acesso técnico: assinatura PDF confirmada (não valida conteúdo).":r.technicalAccess==="zip_signature_confirmed"?"Acesso técnico: assinatura ZIP confirmada.":"Acesso técnico: "+r.technicalAccess));
     card.append(lpEl("small","lp-library-status",(lpLegalStatusLabels[r.legalStatus]||"Vigência por validar")+(r.published?" · publicado "+r.published:"")+(r.legalChecked?" · verificado "+r.legalChecked:"")+(r.zone?" · associação nominal; confirmar limites":"")));
     const buttons=lpEl("div","lp-docbuttons");
     amlLink(buttons,r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.url);
+    if(r.legalSource&&r.legalSource!==r.url&&r.legalSource!==r.source&&/^https:\/\/diariodarepublica\.pt\/dr\//.test(r.legalSource))amlLink(buttons,"Diário da República",r.legalSource);
+    if(r.relatedLegalSource)amlLink(buttons,"Retificação",r.relatedLegalSource);
     if(r.source&&r.source!==r.url)amlLink(buttons,"Página de origem",r.source);
     card.append(buttons);return card;
   }
@@ -1671,6 +1604,10 @@
       "022":"O índice 022 inclui também o título 013. Confirme a relação entre os dois processos.",
       "088":"O título ligado no índice 088 aponta para o ficheiro do 066. Peça o título correto ao município.",
       "218":"A ligação ao protocolo no índice 218 aponta para o ficheiro do 198. Confirme o protocolo aplicável.",
+      "125":"O índice usa o n.º 1 para uma alteração e um aditamento. Confira os dois documentos.",
+      "204":"O índice inclui a 1.ª alteração e os aditamentos 1 e 2. Confirme a sequência dos atos.",
+      "220":"O índice chama 8.ª alteração ao documento intitulado 8.º aditamento. O ato respeita ao lote 41.",
+      "223":"O índice distingue 27 alterações e sete aditamentos, numerados de 28 a 34.",
       "252":"O índice 252 liga à 1.ª e à 3.ª alterações. Peça a 2.ª alteração e o quadro em vigor.",
       "268":"O índice 268 liga a duas alterações e o registo cartográfico consultado indica uma. Confirme a versão em vigor."
     })[id]||"";
@@ -2100,8 +2037,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     const nav=$("lp-nav"),offer=$("lp-cad-offer");
     if(!offer.hidden||offer.hasAttribute("aria-busy")||nav.hidden||$("lp-point-quick").hidden||
       $("map").classList.contains("lp-drawing")||$("lp-tools").open||document.activeElement?.matches("input,select,textarea,dialog *"))return;
-    if(window.innerWidth<=860)nav.scrollIntoView({block:"start"});
-    else nav.closest(".panel").scrollTop=nav.offsetTop-nav.closest(".panel").offsetTop;
+    nav.closest(".panel").scrollTop=0;
+    if(window.innerWidth<=860)window.scrollTo(0,0);
   }
 
   function render(){
@@ -2503,6 +2440,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      document.getElementById("map").focus({preventScroll:true});
      return;
    }
+   if(id==="lp-local"){
+     panel.scrollTop=0;
+     if(mobile)window.scrollTo(0,0);
+     dest.focus({preventScroll:true});
+     return;
+   }
    if(id==="lp-audit")dest.querySelector("details")?.setAttribute("open","");
    dest.tabIndex=-1;
    dest.focus({preventScroll:true});
@@ -2711,7 +2654,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      output.setAttribute("aria-live","polite");
      near.append(control,presets,lpEl("p","lp-note","Até 1 000 m. Cobertura parcial. Fontes municipais apenas dos concelhos do ponto. Não altera a ficha."),output);
      root.append(here);
-     document.getElementById("lp-point-quick").before(root);
+     document.getElementById("lp-cad-offer").after(root);
      nearTools.append(near);
      nearTools.hidden=false;
    }
@@ -2739,7 +2682,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    ]).addTo(map);
    const root=lpEl("section","lp-local"),here=lpEl("div","lp-local-here");
    root.id="lp-local";root.tabIndex=-1;root.setAttribute("aria-label","Camadas do terreno");
-   root.append(here);areaOut.before(root);
+   root.append(here);document.getElementById("lp-cad-offer").after(root);
    const v=localView={root,here,area:true,seq,p:shape.getBounds().getCenter(),layers:new Map()};
    lpRenderLocalButtons(v,[]);
    lpUpdateKey();
@@ -2808,9 +2751,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(fs.length>8)body.append(lpEl("p","lp-note","Mostradas 8 de "+fs.length+" entidades devolvidas."));
    return el;}
 
- async function inspect(p,municipality){
+ async function inspect(p,municipality,nic=null){
   lpClearLocal();pointReady=false;lpPointSnapshot=null;lpInvalidateScenario();lpQuickStart(p);if(municipality!==undefined)currentMunicipality=[...new Set((Array.isArray(municipality)?municipality:[municipality]).map(amlNorm).filter(Boolean))];if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;selected=p;let seq=++clickSeq;if(clickController)clickController.abort();clickController=new AbortController();const pointSignal=clickController.signal;document.querySelector("#out #lp-planning")?.remove();document.querySelector("#out .lp-context-check")?.remove();document.querySelector("#out .lp-context-notice")?.remove();results.replaceChildren();
-  chooseParcel(p);
+  chooseParcel(p,false,nic);
   const planning=lpEl("section","lp-sec"),conditions=lpEl("section","lp-sec"),auditSection=lpEl("section","lp-sec");planning.id="lp-planning";conditions.id="lp-conditions";auditSection.id="lp-audit";
   function section(node,title){let h=lpEl("div","lp-sec-head");h.append(lpEl("h3","",title));let count=lpEl("span","","");h.append(count);node.append(h);return count;}
   let pc=section(planning,"Instrumentos com incidência"),cc=section(conditions,"Condicionantes com incidência");
@@ -3169,6 +3112,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    map.fitBounds(layer.getBounds(),{padding:[26,26],maxZoom:19});
    if(window.innerWidth<=860)goToPointSection("map");
  }
+ function lpCadCurrent(pr){
+   const invalid=v=>v!=null&&(!Number.isFinite(Date.parse(v))||Date.parse(v)>Date.now());
+   return !pr.validto&&!pr.endlifespanversion&&!invalid(pr.validfrom)&&!invalid(pr.beginlifespanversion);
+ }
  function showCad(c,feature,area){
    if(!cadCurrent(c))return;
    const sourceArea=feature.properties?.areavalue;
@@ -3189,10 +3136,19 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(!cadCurrent(c))return;
      map.removeLayer(c.outline);c.outline=null;
      cadBox.hidden=true;cadButton.hidden=false;cadNotice.textContent="";
-     if(!pointNav.hidden)goToPointSection(localView?"lp-local":"out");
-     document.getElementById("lp-pq-area").focus({preventScroll:true});
+     if(!pointNav.hidden)goToPointSection("out");
+     if(window.innerWidth>860)document.getElementById("lp-pq-area").focus({preventScroll:true});
    });
    actions.append(yes,no);cadBox.replaceChildren(title,label,frame);
+   const nic=lpCleanNic(feature.properties?.nationalcadastralreference);
+   if(/^[A-Z]{3}\d{9}$/.test(nic)){
+     const ref=lpEl("small","");
+     const link=lpEl("a","","NIC "+nic+" ↗");
+     link.href="https://snic.dgterritorio.gov.pt/visualizadorCadastro/?nic="+nic;
+     link.target="_blank";link.rel="noopener noreferrer";
+     const town=lpCadConcelhos[String(feature.properties.administrativeunit).slice(0,4)];
+     ref.append(link,town?" · "+town:"");cadBox.append(ref);
+   }
    if(feature.geometry.type==="MultiPolygon"&&feature.geometry.coordinates.length>1)
      cadBox.append(lpEl("small","","Inclui todas as "+feature.geometry.coordinates.length+" partes do prédio."));
    if(lpCadMismatch({cad:{area:stated},total:area}))
@@ -3205,7 +3161,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(window.innerWidth<=860)window.scrollTo(0,0);
    }
  }
- async function chooseParcel(p,explicit=false){
+ async function chooseParcel(p,explicit=false,nic=null){
    if(!p||drawing||selectedParcel||pickParcel)return;
    const key=p.lat+","+p.lng;
    if(cadLookup?.key===key&&!explicit){
@@ -3214,9 +3170,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(cadLookup?.key===key&&cadLookup.pending){cadLookup.explicit=true;return;}
    resetCad();
-   const c=cadLookup={key,p,controller:new AbortController(),pending:true,explicit};
+   const c=cadLookup={key,p,nic,controller:new AbortController(),pending:true,explicit};
    cadBox.setAttribute("aria-busy","true");
-   const warn=text=>{if(cadCurrent(c)){c.warning=text;if(c.explicit||c.ambiguous)cadNotice.textContent=text;}};
+   const warn=text=>{if(cadCurrent(c)){c.warning=text;if(c.nic)addressResults.textContent=text;if(c.explicit||c.ambiguous)cadNotice.textContent=text;}};
    if(explicit)cadNotice.textContent="A procurar parcela cadastral…";
    try{
      const e=.00001,box=[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(",");
@@ -3242,10 +3198,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        c.ambiguous=true;return warn("Limite ou sobreposição de parcelas. Toque mais para o interior ou desenhe os limites.");
      }
      const f=hits[0],pr=f.properties||{};
-     const invalidDate=v=>v!=null&&(!Number.isFinite(Date.parse(v))||Date.parse(v)>Date.now());
+     if(c.nic&&(lpCleanNic(pr.nationalcadastralreference)!==c.nic||!lpCadConcelhos[String(pr.administrativeunit).slice(0,4)])){
+       c.ambiguous=true;return warn("O mapa não confirmou o mesmo NIC. Confira a referência na DGT.");
+     }
      const area=t.area(f);
-     if(pr.validto||pr.endlifespanversion||invalidDate(pr.validfrom)||invalidDate(pr.beginlifespanversion)||
-       !Number.isFinite(area)||area<1||area>50000000){
+     if(!lpCadCurrent(pr)||!Number.isFinite(area)||area<1||area>50000000){
        c.ambiguous=true;return warn("Não foi possível validar a parcela da DGT. Desenhe os limites a analisar.");
      }
      showCad(c,f,area);
@@ -3391,10 +3348,75 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    };
    addressResults.append(b);
  }
+ const lpCadConcelhos={"1105":"Cascais","1106":"Lisboa","1107":"Loures","1109":"Mafra","1110":"Oeiras","1111":"Sintra","1114":"Vila Franca de Xira","1115":"Amadora","1116":"Odivelas","1502":"Alcochete","1503":"Almada","1504":"Barreiro","1506":"Moita","1507":"Montijo","1508":"Palmela","1510":"Seixal","1511":"Sesimbra","1512":"Setúbal"};
+ const lpCleanNic=value=>String(value??"").replace(/[\s-]/g,"").toUpperCase();
+ function lpCadInterior(t,f){
+   // A média dos vértices pode cair fora de um prédio côncavo ou dentro de um buraco.
+   const polygon=t.flatten(f).features.sort((a,b)=>t.area(b)-t.area(a))[0];
+   const [west,south,east,north]=t.bbox(polygon);
+   let best=null,width=0;
+   for(const part of [.5,.25,.75,.375,.625]){
+     const y=south+(north-south)*part,xs=[];
+     for(const ring of polygon.geometry.coordinates){
+       for(let i=1;i<ring.length;i++){
+         const [x0,y0]=ring[i-1],[x1,y1]=ring[i];
+         if((y0>y)!==(y1>y))xs.push(x0+(y-y0)*(x1-x0)/(y1-y0));
+       }
+     }
+     xs.sort((a,b)=>a-b);
+     for(let i=1;i<xs.length;i+=2){
+       const w=xs[i]-xs[i-1],x=xs[i]-w/2;
+       if(w>width&&x>west&&x<east&&lpGeometryCovers(f.geometry,x,y,true)){width=w;best=L.latLng(y,x);}
+     }
+   }
+   return best;
+ }
+ async function lpFindNic(nic){
+   const request=new AbortController(),seq=clickSeq,area=areaSeq;
+   addressRequest=request;
+   const current=()=>request===addressRequest&&seq===clickSeq&&area===areaSeq;
+   addressResults.textContent="A procurar o prédio na DGT…";
+   try{
+     const f=await json(sourceDGT+"cadastro/items/"+nic+"?f=json",request.signal);
+     if(!current())return;
+     const pr=f?.properties,code=String(pr?.administrativeunit??"").slice(0,4);
+     if(f?.type!=="Feature"||lpCleanNic(f.id)!==nic||lpCleanNic(pr?.nationalcadastralreference)!==nic||
+       !["Polygon","MultiPolygon"].includes(f.geometry?.type)||!lpCadCurrent(pr)){
+       addressResults.textContent="A DGT não confirmou um prédio atual com este NIC.";return;
+     }
+     const town=lpCadConcelhos[code];
+     if(!town){addressResults.textContent="Sem correspondência confirmada nos 18 concelhos da AML.";return;}
+     if(city.value&&city.value!==town){addressResults.textContent="O NIC pertence a "+town+". Altere o concelho para pesquisar.";return;}
+     const t=await turfLoad();if(!current())return;
+     const size=t.area(f),p=Number.isFinite(size)&&size>=1&&size<=50000000&&t.booleanValid(f)&&!t.kinks(f).features.length&&lpCadInterior(t,f);
+     if(!p||p.lng< -9.65||p.lng> -8.35||p.lat<38.3||p.lat>39.15){
+       addressResults.textContent="Não foi possível confirmar o contorno na AML. Consulte a DGT.";return;
+     }
+     addressInput.value=nic;addressInput.blur();resetAddress();clear();document.getElementById("lp-cad-help").open=false;
+     map.fitBounds(L.geoJSON(f).getBounds(),{padding:[26,26],maxZoom:19,animate:false});
+     query(p.lat,p.lng);inspect(p,"",nic);
+   }catch(e){
+     if(current())addressResults.textContent=e.message==="HTTP 404"?"NIC não encontrado na DGT. Confira as letras e os nove algarismos.":"Cadastro indisponível. Tente de novo ou escolha um ponto no mapa.";
+   }finally{
+     if(request===addressRequest){if(!current())addressResults.replaceChildren();addressRequest=null;}
+   }
+ }
  document.getElementById("aml-address-search").onsubmit=async e=>{
    e.preventDefault();
    if(addressRequest)return;
    const q=addressInput.value.trim();
+   let nic=lpCleanNic(q);
+   if(/^https?:/i.test(q)){
+     nic="";
+     try{
+       const u=new URL(q);
+       if(u.origin==="https://snic.dgterritorio.gov.pt"&&/^\/visualizadorcadastro\/?$/i.test(u.pathname)&&u.searchParams.getAll("nic").length===1)nic=lpCleanNic(u.searchParams.get("nic"));
+       if(u.origin==="https://ogcapi.dgterritorio.gov.pt")nic=lpCleanNic(u.pathname.match(/^\/collections\/cadastro\/items\/([A-Z]{3}\d{9})\/?$/i)?.[1]);
+     }catch{}
+     if(!/^[A-Z]{3}\d{9}$/.test(nic)){addressResults.textContent="Cole uma ligação da DGT que inclua o NIC ou introduza o NIC do prédio.";return;}
+   }
+   if(/^[A-Z]{3}\d{9}$/.test(nic)){await lpFindNic(nic);return;}
+   if(/^[A-Z]{3}\d{5,}$/.test(nic)){addressResults.textContent="Confira o NIC. Use três letras e nove algarismos.";return;}
    if(q.length<3){addressResults.textContent="Escreva pelo menos três caracteres.";return;}
    if(/^[\d\s.,;+\-]+$/.test(q)&&!/^\d{4}(?:-\d{3})?$/.test(q)){
      const pair=q.match(/^([+-]?\d+(?:[.,]\d+)?)\s*[,;\s]\s*([+-]?\d+(?:[.,]\d+)?)$/);
@@ -3654,6 +3676,24 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      ["Alvará e quatro alterações","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209.htm"]
    ]
  }));
+ const lpPlan220="https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/pdf/ps_L-16_97_adt8.pdf";
+ function lpParent220(p){
+   return Number(p.objectid)===79&&p.nprocesso==="L-16/97"&&String(p.numalvara)==="220"&&
+     String(p.alteracoes)==="8"&&amlNorm(p.sitproc||"")==="emissao de alvara"&&lpPalmelaIndex(p.docalvara)==="220";
+ }
+ function lpReference220(f){
+   // O processo está vazio na camada 3. Exigir o contorno conferido na planta do 8.º aditamento.
+   const p=f?.properties,g=f?.geometry,ref=[[-8.9165828,38.5897973],[-8.9164929,38.5895692],[-8.9162784,38.5896221],[-8.9162673,38.5896257],[-8.9162572,38.5896307],[-8.9162483,38.5896371],[-8.916241,38.5896445],[-8.9162355,38.5896528],[-8.9162318,38.5896618],[-8.9162302,38.5896711],[-8.9162307,38.5896805],[-8.9162332,38.5896897],[-8.9163035,38.5898662]];
+   if(!p||Number(p.objectid)!==4194||String(p.n_lote)!=="41"||p.lpPermitConflict||
+      !["","L-16/97"].includes(String(p.n_processo??"").trim())||!["","L-16/97_41"].includes(String(p.id_lote??"").trim())||
+      p.numalvara!=null&&String(p.numalvara)!=="220"||p.alteracoes!=null&&String(p.alteracoes)!=="8"||
+      g?.type!=="Polygon"||g.coordinates.length!==1)return false;
+   const ring=g.coordinates[0];
+   if(ring.length!==ref.length+1||ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])return false;
+   const same=(a,b)=>Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;
+   const start=ref.findIndex(v=>same(v,ring[0]));
+   return start>=0&&[1,-1].some(step=>ref.every((_,i)=>same(ring[i],ref[(start+step*i+ref.length)%ref.length])));
+ }
  function lpMissingLots(c){return c.missing?.some(label=>/lotes de alvar|processos de loteamento|parâmetros máximos dos lotes/i.test(label));}
  function lpLotDocument(c){
    if(!c||c.pending||c.lotCheck?.mismatch||c.lotOrigin&&!c.lotOrigin.matched||lpMissingLots(c))return null;
@@ -3670,6 +3710,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const id=c.lotCheck?.entered||c.lotCheck?.mapped||String(lot?.properties?.n_lote||"");
    const ref=mapped[0]?.properties;
    if(mapped.length>1||ref?.lpPermitConflict||c.point&&ref&&!lpGeometryCovers(mapped[0].geometry,c.p.lng,c.p.lat,true))return null;
+   if(id==="41"&&lpParent220(p)&&layers[0].features.length===1&&lpParkingMunicipality(c)==="palmela"&&
+      lpReference220(mapped[0])&&!c.residuals?.length){
+     return {permit:"220",number:"41",use:"Habitação unifamiliar",area:669.5,construction:250,floors:2,
+       parking:"A nota geral prevê dois lugares à superfície por lote. No desenho do 41 vê-se a pérgula, sem indicação clara do telheiro. Confirme os lugares à superfície e em cave separadamente.",
+       links:[["8.º aditamento · lote 41","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_220_adt8.pdf"],["Planta de síntese · quadro B2 e notas",lpPlan220],["Título e alterações",p.docalvara]]};
+   }
    const process=v=>String(v||"").replace(/^L-0+/,"L-");
    return lpLotDocuments.find(r=>r.city===lpParkingMunicipality(c)&&r.number===id&&r.parent===Number(p.objectid)&&
      r.process===p.nprocesso&&String(p.numalvara)===r.permit&&String(p.alteracoes)===r.amendments&&
@@ -3694,14 +3740,19 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!r)return;
    const box=lpEl("div","lp-example lp-lot-document");
    box.append(lpEl("strong","","Alvará "+r.permit+" · lote "+r.number+" · "+r.use));
-   box.append(lpEl("p","lp-r-small",r.area+" m² de lote · "+r.construction+" m² de construção · "+r.floors+" pisos"+(r.dwellings!=null?" · "+r.dwellings+" fogos":"")+"."));
+   if(r.parking){
+     box.append(lpEl("p","lp-r-small","Lote de 669,50 m² · 250 m² de habitação · 2 pisos acima da soleira."));
+     box.append(lpEl("p","lp-r-small","8.º aditamento · a cave de estacionamento passa de 60 para 161 m². Pé-direito inferior a 2,40 m. A implantação da pérgula mudou."));
+     box.append(lpEl("p","lp-r-small","Referência pela planta e pelo contorno. O SIG não indica o processo na ficha do lote. Confirme a correspondência e a versão em vigor."));
+     if(!links)box.append(lpEl("p","lp-r-small",r.parking));
+   }else box.append(lpEl("p","lp-r-small",r.area+" m² de lote · "+r.construction+" m² de construção · "+r.floors+" pisos"+(r.dwellings!=null?" · "+r.dwellings+" fogos":"")+"."));
    if(r.conflict)box.append(lpEl("p","lp-rule-alert",r.conflict));
-   box.append(lpEl("p","lp-r-small","Sem cave indicada na planta. Estacionamento por confirmar."+(c.point&&!c.pointLot?" Lote de referência, com localização por confirmar.":"")));
+   if(!r.parking)box.append(lpEl("p","lp-r-small","Sem cave indicada na planta. Estacionamento por confirmar."+(c.point&&!c.pointLot?" Lote de referência, com localização por confirmar.":"")));
    const issues=[];
    area=c.point?area:c.total;
    if(area>0&&Math.abs(area-r.area)>.005)issues.push(lpAreaLabel(area)+(c.point?" indicados, ":" medidos, ")+lpAreaLabel(r.area)+" no alvará");
    if(r.dwellings!=null&&dwellings>r.dwellings)issues.push("mais de "+r.dwellings+" fogos");
-   if(target>r.construction||storeys?.above>r.construction)issues.push("construção superior a "+r.construction+" m²");
+   if(!r.parking&&(target>r.construction||storeys?.above>r.construction))issues.push("construção superior a "+r.construction+" m²");
    if(storeys?.floors>r.floors)issues.push("mais de "+r.floors+" pisos");
    if(issues.length)box.append(lpEl("p","lp-rule-alert","Divergência com o título · "+issues.join(" · ")+"."));
    const sources=links?box:lpDetail("Alvará, planta e aditamentos","lp-more");
@@ -4297,6 +4348,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  return docs;}
  function lpLotNotice(check,inventory){
+   if(check?.entered==="42"&&!check.blocked&&!check.mapped&&check.docSource?.d.id==="plot"&&lpParent220(check.docSource.properties))
+     return {lotNotice:"O lote 42 consta como suprimido no quadro B2. Confirme a identificação atual do prédio.",label:"Planta do alvará 220 · quadro B2 e notas",url:lpPlan220};
    if(!check?.entered||check.blocked||!inventory||check.docSource?.d.id!=="slot")return null;
    const {properties:pr,d}=check.docSource;
    const rows=lpInventoryForFeature(inventory.rows,amlNorm(d.group),pr,d,Object.fromEntries(lpFields(pr)));
@@ -4455,7 +4508,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const cite=(label,url,article)=>links.add(label,article?lpArticleUrl(url,article)||url:url,section);
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
    section.append(lpEl("h2","","Estacionamento · "+inputs.use));report.append(section);
-   if(lpLotDocument(ctx)?.conflict){note("Confirme o programa aprovado do lote antes de calcular o estacionamento.");return;}
+   const lotDoc=lpLotDocument(ctx);
+   if(lotDoc?.parking){note(lotDoc.parking);if(!housing)note("A planta refere habitação unifamiliar. Confirme a admissibilidade do uso pretendido.");return;}
+   if(lotDoc?.conflict){note("Confirme o programa aprovado do lote antes de calcular o estacionamento.");return;}
    const general="Confirme o plano eficaz, a operação, o título e eventuais dispensas. Os rácios de estacionamento não autorizam usos nem fixam o número legal de fogos.";
    if(m==="almada"||m==="amadora"){
      const almada=m==="almada",town=almada?"Almada":"Amadora";

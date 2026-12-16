@@ -19,10 +19,10 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
 | Seixal | 263 | 19 | 241 | 3 | 15/15 | 14 | — |
 | Sesimbra | 147 | 3 | 142 | 2 | 13/14 | 13 | REN |
-| Setúbal | 300 | 4 | 294 | 2 | 38/39 | 17 | REN linear |
+| Setúbal | 300 | 8 | 290 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 4 | 115 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3294 | 175 | 2907 | 212 | 444/453 | 102 |  |
+| **AML** | 3294 | 179 | 2903 | 212 | 444/453 | 102 |  |
 
 ## Como ler o balanço
 
