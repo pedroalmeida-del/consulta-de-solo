@@ -603,6 +603,17 @@
  #lp-pq-next{background:#f8f5f0;padding:10px 12px;border-left:3px solid #b65b38;font-size:13px;line-height:1.5;margin:12px 0}
  #lp-pq-next:empty{display:none}
  #lp-pq-next strong{display:block;color:#894022}
+ #lp-cad-offer:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:12px;margin:12px 0;border-radius:10px;background:#eff5f8;color:#17374e;border:1px solid #bdceda}
+ #lp-cad-offer strong{font-size:15px}
+ #lp-cad-offer small,.lp-cad-actions{grid-column:1/-1}
+ .lp-cad-label{display:flex;align-items:center;gap:6px;grid-column:1;font-size:13px;font-variant-numeric:tabular-nums}
+ .lp-cad-label .lp-key-line{margin:0;width:24px}
+ .lp-cad-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+ #lp-cad-offer button{font:inherit;font-weight:600;font-size:13px;cursor:pointer;border:1px solid #b9c9d4;background:#fff;color:#17374e;border-radius:7px;min-height:44px;padding:6px 10px}
+ #lp-cad-offer>button{grid-column:2;grid-row:1/3;background:none;border:0;text-decoration:underline;padding:4px}
+ #lp-cad-offer .lp-cad-actions button:first-child{background:#17374e;color:#fff;border-color:#17374e;flex:1}
+ #lp-cad-offer button:hover{box-shadow:0 0 0 2px #6489a3}
+ #lp-pq-cad[hidden]{display:none}
  .lp-pq-input label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:600}
  .lp-pq-input{margin:15px 0}
  .lp-pq-input input,.lp-pq-input select,.lp-pq-actions button{min-height:44px;font-size:13px}
@@ -667,7 +678,7 @@
       </select>
     </nav>
     <section id="aml-area-results" aria-live="polite" style="padding:0 20px 16px;font-size:12px"></section>
-    <section id="lp-point-quick" hidden aria-label="Pré-análise do ponto" class="lp-point-quick"><div class="lp-pq-head"><span>PRÉ-ANÁLISE · PONTO</span><strong id="lp-pq-status" aria-live="polite">A consultar localização…</strong><small id="lp-pq-coords"></small><div id="lp-pq-zone"></div></div><div id="lp-pq-next"></div><div id="lp-pq-findings" aria-live="polite"></div><div id="lp-lot-check" hidden>
+    <section id="lp-point-quick" hidden aria-label="Pré-análise do ponto" class="lp-point-quick"><div class="lp-pq-head"><span>PRÉ-ANÁLISE · PONTO</span><strong id="lp-pq-status" aria-live="polite">A consultar localização…</strong><small id="lp-pq-coords"></small><div id="lp-pq-zone"></div></div><div id="lp-cad-offer" hidden aria-live="polite"></div><div id="lp-pq-next"></div><div id="lp-pq-findings" aria-live="polite"></div><div id="lp-lot-check" hidden>
       <strong id="lp-lot-title"></strong>
       <label class="lp-pq-input"><span id="lp-lot-label">Sabe o número do lote?</span><input id="lp-lot-number" autocomplete="off" maxlength="24" placeholder="Ex. 12-A" aria-describedby="lp-lot-note"></label>
       <div id="lp-lot-note" aria-live="polite"></div><div id="lp-lot-docs"></div>
@@ -2355,7 +2366,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    while(url&&pages++<4){
      const page=await json(url,signal);
      if(!Array.isArray(page.features))throw Error("Resposta inválida");
-     if(s.d.linear){
+     if(s.d.linear||s.d.id==="cad"){
        const n=page.numberMatched;
        if(page.type!=="FeatureCollection"||!Number.isSafeInteger(n)||n<0||(pages>1&&n!==matched)
          ||(page.numberReturned!=null&&page.numberReturned!==page.features.length))incomplete=true;
@@ -2365,6 +2376,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const next=(page.links||[]).find(l=>l.rel==="next");
      url=next?new URL(next.href,url).href:null;
      if(url&&!url.startsWith(sourceDGT))throw Error("Ligação externa inesperada");
+   }
+   if(s.d.id==="cad"){
+     const ids=features.map(f=>f?.id??f?.properties?.id).map(id=>
+       typeof id==="string"?id.trim():Number.isFinite(id)?String(id):"");
+     if(ids.some(id=>!id)||new Set(ids).size!==features.length||matched!==features.length)incomplete=true;
    }
    if(s.d.linear&&(matched!==features.length||new Set(features.map(f=>f?.id??f?.properties?.fid)).size!==features.length))incomplete=true;
    return {features,limited:incomplete||!!url||matched>features.length};
@@ -2667,6 +2683,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
 
  async function inspect(p,municipality){
   lpClearLocal();pointReady=false;lpPointSnapshot=null;lpInvalidateScenario();lpQuickStart(p);if(municipality!==undefined)currentMunicipality=[...new Set((Array.isArray(municipality)?municipality:[municipality]).map(amlNorm).filter(Boolean))];if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;selected=p;let seq=++clickSeq;if(clickController)clickController.abort();clickController=new AbortController();const pointSignal=clickController.signal;document.querySelector("#out #lp-planning")?.remove();document.querySelector("#out .lp-context-check")?.remove();document.querySelector("#out .lp-context-notice")?.remove();results.replaceChildren();
+  chooseParcel(p);
   const planning=lpEl("section","lp-sec"),conditions=lpEl("section","lp-sec"),auditSection=lpEl("section","lp-sec");planning.id="lp-planning";conditions.id="lp-conditions";auditSection.id="lp-audit";
   function section(node,title){let h=lpEl("div","lp-sec-head");h.append(lpEl("h3","",title));let count=lpEl("span","","");h.append(count);node.append(h);return count;}
   let pc=section(planning,"Instrumentos com incidência"),cc=section(conditions,"Condicionantes com incidência");
@@ -2677,7 +2694,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    function placePlanning(){const pad=document.querySelector("#out .pad");if(!pad||!last||Math.abs(last.lat-p.lat)>1e-8||Math.abs(last.lon-p.lng)>1e-8)return;if(planning.parentElement!==pad)pad.insertBefore(planning,pad.querySelector(".lp-rule-card")||pad.querySelector(":scope > .lp-more")||null);}
    placePlanning();
   const isPlan=s=>s.d.scope==="commitment"||(!/^POC\b/i.test(s.d.label)&&/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar|ced.ncia/i.test(s.d.label));
-  let active=Object.values(state).filter(s=>!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality.length&&(["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group)||["augiDgt","forestDgt"].includes(s.d.id)))||(currentMunicipality.length&&!s.d.manualOnly&&currentMunicipality.includes(amlNorm(s.d.group))&&["arc","arcDiscover","ogc","local","wfs"].includes(s.d.type))));
+  let active=Object.values(state).filter(s=>s.d.id!=="cad"&&!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality.length&&(["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group)||["augiDgt","forestDgt"].includes(s.d.id)))||(currentMunicipality.length&&!s.d.manualOnly&&currentMunicipality.includes(amlNorm(s.d.group))&&["arc","arcDiscover","ogc","local","wfs"].includes(s.d.type))));
   active.sort((a,b)=>Number(isPlan(b))-Number(isPlan(a)));
   let done=0,plans=0,conds=0,fail=0,partial=0;const pointData=new Map(),pointCards=new Map();
   let pEmpty=lpEl("p","lp-note","A verificar instrumentos…"),cEmpty=lpEl("p","lp-note","A verificar condicionantes…");pList.append(pEmpty);cList.append(cEmpty);
@@ -2797,9 +2814,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const lots=regimes.filter(x=>x.d.scope==="lot"&&!x.limited);
      for(const x of lots){for(const f of x.features){if(!f.geometry||!["Polygon","MultiPolygon"].includes(f.geometry.type))continue;const cut=clipUnion(t,parcel,[f]);if(!cut)continue;const a=t.area(f),b=t.area(cut);if(!(a>0)||b/a<.999||b/total<.999)continue;const vals=Object.fromEntries(lpFields(f.properties||{}));if(!vals["Área máxima de construção"]&&!vals["Área de construção"])continue;box.append(lpEl("p","lp-rule-ref","Correspondência geométrica quase integral com lote individual; parâmetros publicados na fonte, sujeitos a título e vigência."),lpFeature(f.properties||{},x.d));}}
    }
-   const gate=lpInterpretGate({zones,complete,total,residuals,municipalities,hits,missing:incomplete.map(s=>s.d.label),totalSources:chosen.length},{area:total});
+   const cad=acceptedCad.get(parcel),gate=lpInterpretGate({cad,zones,complete,total,residuals,municipalities,hits,missing:incomplete.map(s=>s.d.label),totalSources:chosen.length},{area:total});
    if(!gate.ok||!zones[0]?.versionUnique||incomplete.length||unavailable||restrictions.length||regimes.length){
-      const reasons=[];if(renGap)reasons.push("cobertura REN por confirmar");if(lpRanGap({zones,municipalities}))reasons.push("cobertura RAN por confirmar");if(residuals.length)reasons.push("limite cartográfico por confirmar");if(!complete)reasons.push("cobertura CRUS parcial ou sobreposição de classes");if(zones.length!==1||!zones[0]?.versionUnique)reasons.push("classificações/versões distintas");if(gate.reasons.some(r=>r.startsWith("Cartografia anterior")))reasons.push("cartografia anterior ao diploma de referência ou sem data");if(incomplete.length||unavailable||!chosen.length)reasons.push("fontes por verificar");if(restrictions.length)reasons.push("sobreposições de condicionantes");if(regimes.length)reasons.push("instrumentos específicos");if(!reasons.length)reasons.push(...gate.reasons);box.append(lpEl("p","lp-rule-alert","Cálculo agregado não disponibilizado: "+reasons.join("; ")+". Consultar parâmetros de referência nas fichas abaixo."));
+      const reasons=[];if(lpCadMismatch({cad,total}))reasons.push("área cadastral divergente");if(renGap)reasons.push("cobertura REN por confirmar");if(lpRanGap({zones,municipalities}))reasons.push("cobertura RAN por confirmar");if(residuals.length)reasons.push("limite cartográfico por confirmar");if(!complete)reasons.push("cobertura CRUS parcial ou sobreposição de classes");if(zones.length!==1||!zones[0]?.versionUnique)reasons.push("classificações/versões distintas");if(gate.reasons.some(r=>r.startsWith("Cartografia anterior")))reasons.push("cartografia anterior ao diploma de referência ou sem data");if(incomplete.length||unavailable||!chosen.length)reasons.push("fontes por verificar");if(restrictions.length)reasons.push("sobreposições de condicionantes");if(regimes.length)reasons.push("instrumentos específicos");if(!reasons.length)reasons.push(...gate.reasons);box.append(lpEl("p","lp-rule-alert","Cálculo agregado não disponibilizado: "+reasons.join("; ")+". Consultar parâmetros de referência nas fichas abaixo."));
    }else{
       const z=zones[0],details=lpDetail("Simular parâmetros do PDM (após confirmação da área de referência)","lp-more");
       details.append(lpEl("p","lp-note","Nenhum instrumento específico foi devolvido pelas fontes consultadas. Isto não garante a sua inexistência. Confirme a área de referência e os títulos antes de simular."));
@@ -2808,7 +2825,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  async function analyseParcel(parcel){
    const seq=++areaSeq;if(areaController)areaController.abort();areaController=new AbortController();const signal=areaController.signal;
-   lpClearLocal();areaReady=false;lpAreaSnapshot=null;lpInvalidateScenario();document.getElementById("lp-point-quick").hidden=true;geometryValid=false;selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);const panel=document.querySelector(".panel");panel.classList.add("lp-parcel-mode");document.getElementById("lp-tools").open=false;if(window.innerWidth>860)panel.scrollTop=0;
+   resetCad();lpClearLocal();areaReady=false;lpAreaSnapshot=null;lpInvalidateScenario();document.getElementById("lp-point-quick").hidden=true;geometryValid=false;selectedParcel=parcel;areaOut.replaceChildren();let h=document.createElement("h3");h.textContent="Análise do terreno";areaOut.append(h);const panel=document.querySelector(".panel");panel.classList.add("lp-parcel-mode");document.getElementById("lp-tools").open=false;if(window.innerWidth>860)panel.scrollTop=0;
    try{
     const t=await turfLoad();if(seq!==areaSeq)return;
     const total=t.area(parcel), bb=t.bbox(parcel).join(",");
@@ -2822,6 +2839,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     if(total>50000000){areaLine("Terreno demasiado extenso","Limite de 50 km² por análise, para proteger os serviços públicos.");return;}
     geometryValid=true;
     const hero=lpEl("div","lp-area-hero");hero.append(lpEl("small","","Área total do terreno · indicativa"),lpEl("b","",fmtArea(total)));areaOut.append(hero);
+    const cad=acceptedCad.get(parcel);
+    if(cad)hero.append(lpEl("small","","Cadastro DGT · contorno escolhido por si"+(cad.area?" · área indicada pela DGT "+fmtArea(cad.area):"")+". A análise usa a área calculada pelo contorno."));
     let note=document.createElement("p");note.className="aml-note";note.textContent="Áreas indicativas calculadas sobre uma esfera com coordenadas WGS84. Podem diferir das medições em PT-TM06. A mesma área pode integrar várias condicionantes. Não somar percentagens de camadas diferentes. Confirmar vigência e regulamentos.";const method=lpDetail('Como foi medida a área','lp-more');method.append(note);areaOut.append(method);
     let crusRow=areaLine("PDM / CRUS","A consultar classificação e qualificação…");const decision=lpEl("section","lp-rule-card lp-decision");decision.append(lpEl("h3","","Síntese de viabilidade"),lpEl("p","lp-note","A aguardar classificação, instrumentos e condicionantes. Não interpretar os índices isoladamente."));areaOut.insertBefore(decision,crusRow);const areaData=new Map(),zoneRules=[],residuals=[];let crusComplete=false,zoneCoverage=0,zoneOverlap=0;
     const required=["renv","renl","ranv","apv","zpe","zec","firev","agua","albuf","arvores","aero","militar","flood20","flood100f","flood100c","flood1000","augiDgt","forestDgt","pocArea","pocInund","pocEros","pocArriba","pocCrit","pocTerra","pocReserva"];
@@ -2860,7 +2879,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         exactLot.properties=lpJoinPalmelaLots([exactLot],operation.features)[0].properties;
         lpShow247(decision,exactLot);
       }
-      lpAreaSnapshot={seq,total,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label)};lpAreaOverview(lpAreaSnapshot,decision);areaReady=true;msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
+      lpAreaSnapshot={seq,total,cad,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label)};lpAreaOverview(lpAreaSnapshot,decision);areaReady=true;msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";areaOut.append(foot);}
    }catch(e){if(seq===areaSeq){areaReady=false;areaLine("Cálculo indisponível",e.message||"Erro de geometria ou ligação.");}}
  }
 
@@ -2897,11 +2916,109 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function importGeometry(raw,filename){if(/\.kml$/i.test(filename)){let xml=new DOMParser().parseFromString(raw,"application/xml");if(xml.getElementsByTagName("parsererror").length)throw Error("KML inválido.");let polys=Array.from(xml.getElementsByTagNameNS("*","Polygon"));if(!polys.length)throw Error("O KML não contém polígonos.");let ring=node=>{let co=node.getElementsByTagNameNS("*","coordinates")[0];if(!co)throw Error("Coordenadas em falta.");return co.textContent.trim().split(/\s+/).map(v=>v.split(",").slice(0,2).map(Number));};let coords=polys.map(p=>{let out=p.getElementsByTagNameNS("*","outerBoundaryIs")[0];if(!out)throw Error("Limite exterior em falta.");return [ring(out),...Array.from(p.getElementsByTagNameNS("*","innerBoundaryIs")).map(ring)];});return {type:"Feature",properties:{},geometry:coords.length===1?{type:"Polygon",coordinates:coords[0]}:{type:"MultiPolygon",coordinates:coords}};}let d=JSON.parse(raw);if(d.crs&& !/4326|CRS84/i.test(JSON.stringify(d.crs)))throw Error("O ficheiro deve estar em WGS84 (EPSG:4326).");if(d.type==="FeatureCollection"){if(d.features?.length!==1)throw Error("Importe uma única entidade poligonal.");d=d.features[0];}if(d.type!=="Feature")d={type:"Feature",properties:{},geometry:d};return {type:"Feature",properties:{},geometry:d.geometry};}
  document.getElementById("lp-import-file").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>10000000)throw Error("Limite de 10 MB.");const parcel=importGeometry(await f.text(),f.name),g=parcel.geometry;if(!g||!["Polygon","MultiPolygon"].includes(g.type))throw Error("Importe apenas Polygon ou MultiPolygon.");let coords=g.coordinates.flat(Infinity);if(coords.length>200000||coords.some(x=>typeof x!=="number"||!Number.isFinite(x)))throw Error("Coordenadas inválidas ou demasiado numerosas.");const t=await turfLoad();const bb=t.bbox(parcel);if(bb[0]<-9.79||bb[2]>-6||bb[1]<36.96||bb[3]>42.11)throw Error("Coordenadas fora de Portugal continental. Confirme WGS84.");if(!t.booleanValid(parcel)||t.kinks(parcel).features.length||t.area(parcel)<1||t.area(parcel)>50000000)throw Error("Geometria inválida ou área fora dos limites de análise.");clear();shape=L.geoJSON(parcel,{style:{color:"#b28b26",weight:3,fillOpacity:.13},interactive:false}).addTo(map);map.fitBounds(shape.getBounds(),{maxZoom:19});document.getElementById("aml-clear").hidden=false;msg.textContent="Limites importados; análise em curso.";analyseParcel(parcel);}catch(err){msg.textContent="Importação: "+err.message;}finally{e.target.value="";}};
  function drawParcel(){const coords=pts.map(p=>[p.lng,p.lat]);coords.push(coords[0]);return {type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[coords]}};}
- async function chooseParcel(p){pickParcel=false;const seq=clickSeq,startArea=areaSeq,notice=document.getElementById("lp-pq-parcel-message"),say=t=>{msg.textContent=t;notice.textContent=t;};say("A procurar parcela cadastral…");try{const e=.00001,d=await ogcFeatures(state.cad,[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(","));if(seq!==clickSeq||startArea!==areaSeq||drawing)return;const hits=d.features.filter(f=>contains(f.geometry,p.lng,p.lat));if(d.limited||hits.length!==1){say(d.limited?"Consulta cadastral parcial.":hits.length?"Várias parcelas devolvidas. Desenhe o limite pretendido.":"Sem parcela cadastral devolvida neste ponto. Pode indicar a área ou desenhar o terreno.");return;}clear();shape=L.geoJSON(hits[0],{style:{color:"#b28b26",weight:3,fillOpacity:.13},interactive:false}).addTo(map);map.fitBounds(shape.getBounds(),{maxZoom:19});document.getElementById("aml-clear").hidden=false;say("Parcela cadastral DGT selecionada (limites indicativos).");analyseParcel(hits[0]);}catch(e){if(seq===clickSeq&&startArea===areaSeq)say("Cadastro indisponível. Pode continuar com a consulta por ponto.");}}
+ // A consulta do ponto pode repetir-se enquanto chega a CRUS. Reutilizar o mesmo candidato.
+ const cadBox=document.getElementById("lp-cad-offer"),cadButton=document.getElementById("lp-pq-cad");
+ const cadNotice=document.getElementById("lp-pq-parcel-message"),acceptedCad=new WeakMap();
+ let cadLookup=null;
+ function resetCad(){
+   cadLookup?.controller.abort();
+   if(cadLookup?.outline)map.removeLayer(cadLookup.outline);
+   cadLookup=null;cadBox.hidden=true;cadBox.replaceChildren();
+   cadNotice.textContent="";cadButton.hidden=false;cadButton.disabled=false;
+ }
+ function cadCurrent(c){
+   return cadLookup===c&&!drawing&&!selectedParcel&&!pickParcel&&selected?.lat===c.p.lat&&selected?.lng===c.p.lng;
+ }
+ function cadFrame(layer){
+   map.fitBounds(layer.getBounds(),{padding:[26,26],maxZoom:19});
+   if(window.innerWidth<=860)goToPointSection("map");
+ }
+ function showCad(c,feature,area){
+   if(!cadCurrent(c))return;
+   const sourceArea=feature.properties?.areavalue;
+   const stated=Number.isFinite(sourceArea)&&sourceArea>0?sourceArea:null;
+   const parcel={type:"Feature",geometry:feature.geometry,properties:{}};
+   c.outline=L.geoJSON(parcel,{interactive:false,style:{color:"#17374e",weight:3,fillOpacity:.07,dashArray:"9 5",interactive:false}}).addTo(map);
+   marker?.bringToFront();
+   const title=lpEl("strong","","É este o terreno?");
+   const label=lpEl("div","lp-cad-label",stated?"Cadastro DGT · "+fmtArea(stated):"Contorno DGT · cerca de "+fmtArea(area));
+   label.prepend(layerSample({color:"#17374e",dashArray:"9 5",weight:3}));
+   const frame=lpLocalButton("Ver limite",()=>{if(cadCurrent(c))cadFrame(c.outline);});
+   const actions=lpEl("div","lp-cad-actions");
+   const yes=lpLocalButton("Analisar terreno",()=>{
+     if(!cadCurrent(c))return;
+     const use=document.getElementById("lp-pq-use").value;
+     clear();
+     acceptedCad.set(parcel,{area:stated,use});
+     shape=L.geoJSON(parcel,{interactive:false,style:{color:"#17374e",weight:3,fillOpacity:.11}}).addTo(map);
+     cadFrame(shape);
+     document.getElementById("aml-clear").hidden=false;
+     analyseParcel(parcel);
+   });
+   const no=lpLocalButton("Só o ponto",()=>{
+     if(!cadCurrent(c))return;
+     map.removeLayer(c.outline);c.outline=null;
+     cadBox.hidden=true;cadButton.hidden=false;cadNotice.textContent="";
+     document.getElementById("lp-pq-area").focus({preventScroll:true});
+   });
+   actions.append(yes,no);cadBox.replaceChildren(title,label,frame);
+   if(feature.geometry.type==="MultiPolygon"&&feature.geometry.coordinates.length>1)
+     cadBox.append(lpEl("small","","Inclui todas as "+feature.geometry.coordinates.length+" partes do prédio."));
+   if(lpCadMismatch({cad:{area:stated},total:area}))
+     cadBox.append(lpEl("small","","O contorno mede cerca de "+fmtArea(area)+". Confirme a diferença antes de usar a área."));
+   cadBox.append(actions);cadBox.hidden=false;cadButton.hidden=true;cadNotice.textContent="";
+   if(c.explicit)cadFrame(c.outline);
+ }
+ async function chooseParcel(p,explicit=false){
+   if(!p||drawing||selectedParcel||pickParcel)return;
+   const key=p.lat+","+p.lng;
+   if(cadLookup?.key===key&&!explicit){
+     if(cadLookup.explicit||cadLookup.ambiguous)cadNotice.textContent=cadLookup.warning||"";
+     return;
+   }
+   if(cadLookup?.key===key&&cadLookup.pending){cadLookup.explicit=true;return;}
+   resetCad();
+   const c=cadLookup={key,p,controller:new AbortController(),pending:true,explicit};
+   const warn=text=>{if(cadCurrent(c)){c.warning=text;if(c.explicit||c.ambiguous)cadNotice.textContent=text;}};
+   if(explicit)cadNotice.textContent="A procurar parcela cadastral…";
+   try{
+     const e=.00001,box=[p.lng-e,p.lat-e,p.lng+e,p.lat+e].join(",");
+     const d=await ogcFeatures(state.cad,box,c.controller.signal);
+     if(!cadCurrent(c))return;
+     if(d.limited||d.features.some(f=>!["Polygon","MultiPolygon"].includes(f?.geometry?.type))){
+       c.ambiguous=true;return warn("Cadastro incompleto. Confirme os limites ou desenhe o terreno.");
+     }
+     if(!d.features.length)return warn("A DGT não devolveu uma parcela neste ponto. Pode indicar a área ou desenhar os limites.");
+     const t=await turfLoad();
+     if(!cadCurrent(c))return;
+     for(const feature of d.features){
+       const g=feature.geometry,parts=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+       if(!Array.isArray(parts)||!parts.length||parts.some(part=>!Array.isArray(part)||!part.length||part.some(r=>!Array.isArray(r)||r.length<4||
+          r.some(pt=>!Array.isArray(pt)||!Number.isFinite(pt[0])||!Number.isFinite(pt[1])||Math.abs(pt[0])>180||Math.abs(pt[1])>90)))||
+          !t.booleanValid(feature)||!(t.area(feature)>0)||t.kinks(feature).features.length){
+         c.ambiguous=true;return warn("Cadastro incompleto. Confirme os limites ou desenhe o terreno.");
+       }
+     }
+     const hits=d.features.filter(f=>contains(f.geometry,p.lng,p.lat));
+     if(!hits.length)return warn("A DGT não devolveu uma parcela neste ponto. Pode indicar a área ou desenhar os limites.");
+     if(hits.length!==1||!lpGeometryCovers(hits[0].geometry,p.lng,p.lat,true)){
+       c.ambiguous=true;return warn("Limite ou sobreposição de parcelas. Toque mais para o interior ou desenhe os limites.");
+     }
+     const f=hits[0],pr=f.properties||{};
+     const invalidDate=v=>v!=null&&(!Number.isFinite(Date.parse(v))||Date.parse(v)>Date.now());
+     const area=t.area(f);
+     if(pr.validto||pr.endlifespanversion||invalidDate(pr.validfrom)||invalidDate(pr.beginlifespanversion)||
+       !Number.isFinite(area)||area<1||area>50000000){
+       c.ambiguous=true;return warn("Não foi possível validar a parcela da DGT. Desenhe os limites a analisar.");
+     }
+     showCad(c,f,area);
+   }catch{warn("Cadastro indisponível. Pode continuar com o ponto ou desenhar o terreno.");}
+   finally{c.pending=false;}
+ }
  document.getElementById("aml-parcel").onclick=()=>{clear();pickParcel=true;msg.textContent="Clique no interior de uma parcela cadastral."};
 
  function drawArea(p){const R=6371008.8,rad=Math.PI/180;let sum=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];sum+=(b.lng-a.lng)*rad*(2+Math.sin(a.lat*rad)+Math.sin(b.lat*rad));}return Math.abs(sum*R*R/2);}
- function clear(){lpClearLocal();areaReady=false;lpAreaSnapshot=null;lpInvalidateScenario();if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");if(selected)document.getElementById("lp-point-quick").hidden=false;drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;syncDrawing();msg.textContent="";}
+ function clear(){resetCad();lpClearLocal();areaReady=false;lpAreaSnapshot=null;lpInvalidateScenario();if(hitHighlight)map.removeLayer(hitHighlight);hitHighlight=null;stopMeasure(true);document.querySelector(".panel").classList.remove("lp-parcel-mode");if(selected)document.getElementById("lp-point-quick").hidden=false;drawing=false;pickParcel=false;selectedParcel=null;++areaSeq;if(areaController)areaController.abort();areaOut.replaceChildren();pts=[];marks.clearLayers();if(shape)map.removeLayer(shape);shape=null;document.getElementById("aml-finish").hidden=true;document.getElementById("aml-clear").hidden=true;syncDrawing();msg.textContent="";}
  document.getElementById("aml-draw").onclick=()=>{
    if(drawing){cancelDraw();return;}
    clear();drawing=true;renderOutline();mapStatus.hidden=false;
@@ -2911,7 +3028,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  };
  document.getElementById("aml-clear").onclick=()=>{clear();if(selected)lpQuickRefresh();};
  document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;syncDrawing();mapStatus.hidden=true;msg.textContent="Terreno desenhado. A analisar interseções…";analyseParcel(drawParcel());};
- map.on("click",e=>{if(measuring){measurePts.push(e.latlng);L.circleMarker(e.latlng,{radius:3,color:"#292929",fillOpacity:1,interactive:false}).addTo(measureMarks);if(measureLine)map.removeLayer(measureLine);measureLine=L.polyline(measurePts,{color:"#292929",weight:3,dashArray:"5 5",interactive:false}).addTo(map);let meters=measurePts.slice(1).reduce((a,p,i)=>a+map.distance(measurePts[i],p),0);let label=meters>=1000?(meters/1000).toLocaleString("pt-PT",{maximumFractionDigits:3})+" km":meters.toLocaleString("pt-PT",{maximumFractionDigits:1})+" m";document.getElementById("lp-measure-value").textContent=label;mapStatus.textContent="Distância · "+label;return;}if(pickParcel){chooseParcel(e.latlng);return;}if(drawing){pts.push(e.latlng);renderOutline();}else {if(selectedParcel)clear();currentMunicipality=[];query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");}});
+ map.on("click",e=>{if(measuring){measurePts.push(e.latlng);L.circleMarker(e.latlng,{radius:3,color:"#292929",fillOpacity:1,interactive:false}).addTo(measureMarks);if(measureLine)map.removeLayer(measureLine);measureLine=L.polyline(measurePts,{color:"#292929",weight:3,dashArray:"5 5",interactive:false}).addTo(map);let meters=measurePts.slice(1).reduce((a,p,i)=>a+map.distance(measurePts[i],p),0);let label=meters>=1000?(meters/1000).toLocaleString("pt-PT",{maximumFractionDigits:3})+" km":meters.toLocaleString("pt-PT",{maximumFractionDigits:1})+" m";document.getElementById("lp-measure-value").textContent=label;mapStatus.textContent="Distância · "+label;return;}if(pickParcel){pickParcel=false;query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");chooseParcel(e.latlng,true);return;}if(drawing){pts.push(e.latlng);renderOutline();}else {if(selectedParcel)clear();currentMunicipality=[];query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");}});
 
 
  // National catalogue: discover metadata only; never use its rectangle as a plan polygon.
@@ -3192,11 +3309,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return gap||ran||note;
  }
  function lpResidualNotice(labels){return "Interseção residual (até 0,01 m² no cálculo indicativo) · "+labels.join(" / ")+". Pode resultar da precisão cartográfica. Confirme o limite na planta oficial antes de concluir se existe incidência.";}
- function lpReportDecision({zones,missing,hits,complete,point,operation,pending=0,residuals=[],municipalities=[]}) {
+ // Margem técnica de triagem para diferenças de medição. Não tem valor regulamentar.
+ function lpCadMismatch({cad,total}){
+   return !!cad?.area&&Math.abs(cad.area-total)>Math.max(1,cad.area*.01);
+ }
+ function lpReportDecision({cad,total,zones,missing,hits,complete,point,operation,pending=0,residuals=[],municipalities=[]}) {
    const names=zones.map(z=>amlNorm([z.p.classe_2021,z.p.categoria_2021,z.p.designacao_no_plano].join(" ")));
    const specific=hits.filter(x=>lpReportKind(x)==="instrument");
    const restrictions=hits.filter(x=>lpReportKind(x)==="restriction");const procedures=hits.filter(x=>lpReportKind(x)==="procedure");
    const reasons=[];
+   const mismatch=lpCadMismatch({cad,total});if(mismatch)reasons.push("Área cadastral divergente do contorno.");
    if(!zones.length||!complete)reasons.push("Classificação não confirmada em toda a seleção");
    if(zones.length>1)reasons.push("Mais de uma classificação ou versão");
    if(residuals.length)reasons.push("Interseção residual por confirmar");
@@ -3213,7 +3335,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const urban=names.length>0&&names.every(n=>n.includes("solo urbano")&&!n.includes("urbanizavel"));
    if(restricted)reasons.push("Categoria com regime específico ou restritivo; confirmar admissibilidade do uso e operação");
    if(unknown)reasons.push("Qualificação funcional insuficiente");
-   let status=!complete||renGap||ranGap||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
+   let status=mismatch||!complete||renGap||ranGap||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
    if(operation==="Reabilitação de edifício existente"||operation==="Ampliação / alteração")reasons.push("Confirmar legalidade do existente e regime da intervenção");
    return {status,reasons:[...new Set(reasons)],specific,restrictions};
  }
@@ -3242,7 +3364,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpReportArithmetic(area,ius,imp,ref,confirmed){if(ius===null&&imp===null)return null;if(!Number.isFinite(area)||area<=0||!confirmed||!String(ref||"").trim()||ius!==null&&(!Number.isFinite(ius)||ius<0)||imp!==null&&(!Number.isFinite(imp)||imp<0||imp>100))return false;const construction=ius===null?null:area*ius,footprint=imp===null?null:area*(imp/100);if(construction!==null&&!Number.isFinite(construction)||footprint!==null&&!Number.isFinite(footprint))return false;return {construction,footprint};}
 
  function lpReportRiskAdvice(h){if(h.d.linear)return ["REN linear",lpLinearNotice];const n=amlNorm(h.d.label);if(/medidas preventivas|suspens/.test(n))return ["Medidas preventivas / suspensão","Confirmar vigência, perímetro, operação admissível e pareceres exigidos."];if(/\bren\b/.test(n))return ["REN","Confirmar a tipologia de REN, as exceções e a compatibilidade da operação pretendida."];if(/\bran\b/.test(n))return ["RAN","Confirmar a admissibilidade do uso pretendido, incluindo utilizações não agrícolas e pareceres."];if(/inunda|cheia|galgamento|erosao costeira/.test(n))return ["Inundação / risco costeiro","Confirmar classe de risco municipal, cotas e restrições à implantação e ao uso pretendido."];if(/incendio/.test(n))return ["Incêndio rural","Verificar a classe de perigosidade e as condições de implantação e gestão de combustível aplicáveis."];if(/patrimonio|imoveis classificados|zonas especiais de protecao/.test(n))return ["Património","Confirmar o bem ou zona de proteção, as obras admitidas e o parecer da entidade competente."];if(/aeronau|aeroporto/.test(n))return ["Servidão aeronáutica","Confirmar superfície limitativa de obstáculos, altura admissível e pareceres."];if(/sobreir|sobro|florestal|arvores de interesse/.test(n))return ["Proteção florestal / arvoredo","Confirmar presença e delimitação do arvoredo no terreno, intervenções admitidas e autorizações."];if(/natura|areas protegidas|\bzpe\b|\bzec\b/.test(n))return ["Conservação da natureza","Confirmar os valores naturais, o regime da área e eventuais avaliações ou pareceres."];if(/capta[cç]|albufeira|dominio publico hidrico|zona reservada de lagoa/.test(n))return ["Recursos hídricos","Confirmar a faixa ou perímetro de proteção, domínio público e autorização aplicável."];if(/defesa militar/.test(n))return ["Defesa militar","Confirmar o regime da servidão e a entidade competente."];if(/rede rodoviaria|rede ferroviaria|rede eletrica/.test(n))return ["Infraestruturas","Verificar a distância ao traçado e as faixas de proteção oficiais; a linha não representa toda a servidão."];if(/^poc/.test(n))return ["Orla costeira","Confirmar a categoria e as normas específicas do programa na planta eficaz."];return null;}
- function lpReportNextAction(ctx){if(ctx.residuals?.length)return "Confirmar o limite da interseção residual na planta oficial antes de estimar capacidade.";if(!ctx.zones.length||!ctx.complete||ctx.zones.length>1||ctx.zones.some(z=>z.versionUnique===false))return "Confirmar a classificação nas plantas oficiais antes de estimar capacidade.";if(ctx.hits.some(h=>/ced.ncia|dominio publico/i.test(h.d.label)))return "Conferir as cedências e o domínio público com a planta do título antes de definir a área disponível.";if(ctx.hits.some(h=>/medidas preventivas|suspens/i.test(h.d.label)))return "Confirmar o perímetro, a vigência e o regime das medidas preventivas ou suspensão.";if(ctx.hits.some(h=>lpReportIsPermit(h.d)))return "Obter o alvará e a planta do lote, incluindo os aditamentos; confrontar os parâmetros com o programa.";if(ctx.hits.some(h=>lpReportKind(h)==="instrument"))return "Obter regulamento, planta e regime de execução do instrumento específico antes de aplicar índices gerais.";if(ctx.hits.some(h=>lpReportKind(h)==="restriction")){const h=ctx.hits.find(h=>lpReportKind(h)==="restriction"&&lpReportRiskAdvice(h)),advice=h?lpReportRiskAdvice(h):null;return advice?advice[0]+": "+advice[1]:"Verificar o regime das condicionantes identificadas e os pareceres necessários.";}if(ctx.hits.some(h=>lpReportKind(h)==="procedure"))return "Confirmar se os procedimentos foram aprovados, alterados ou revogados; não aplicar documentos históricos como normas eficazes.";if(lpRanGap(ctx))return lpRenGap(ctx)?"Confirmar os limites e o regime da REN e da RAN com o município.":"Confirmar a RAN na planta de condicionantes em vigor com o município.";if(lpRenGap(ctx))return "Confirmar os limites e o regime da REN com o município ou a CCDR LVT.";if(ctx.pending||ctx.missing.length||ctx.hits.some(h=>h.limited&&lpReportKind(h)!=="omit"))return "Completar as consultas territoriais pendentes ou parciais antes de fechar a capacidade.";if(ctx.zones.some(z=>{const v=lpLegalVersion(z.p);return v.latest&&(!v.date||v.date<v.latest);}))return "Confrontar o perímetro com a planta municipal em vigor e verificar as alterações do regulamento.";if(ctx.point)return "Confirmar os limites reais do prédio para verificar a incidência em toda a área.";return "Confirmar admissibilidade do uso, área de referência e parâmetros com o município; ponderar PIP.";}
+ function lpReportNextAction(ctx){if(lpCadMismatch(ctx))return "Confirmar os limites e a diferença entre a área da DGT e a área medida antes de estimar capacidade.";if(ctx.residuals?.length)return "Confirmar o limite da interseção residual na planta oficial antes de estimar capacidade.";if(!ctx.zones.length||!ctx.complete||ctx.zones.length>1||ctx.zones.some(z=>z.versionUnique===false))return "Confirmar a classificação nas plantas oficiais antes de estimar capacidade.";if(ctx.hits.some(h=>/ced.ncia|dominio publico/i.test(h.d.label)))return "Conferir as cedências e o domínio público com a planta do título antes de definir a área disponível.";if(ctx.hits.some(h=>/medidas preventivas|suspens/i.test(h.d.label)))return "Confirmar o perímetro, a vigência e o regime das medidas preventivas ou suspensão.";if(ctx.hits.some(h=>lpReportIsPermit(h.d)))return "Obter o alvará e a planta do lote, incluindo os aditamentos; confrontar os parâmetros com o programa.";if(ctx.hits.some(h=>lpReportKind(h)==="instrument"))return "Obter regulamento, planta e regime de execução do instrumento específico antes de aplicar índices gerais.";if(ctx.hits.some(h=>lpReportKind(h)==="restriction")){const h=ctx.hits.find(h=>lpReportKind(h)==="restriction"&&lpReportRiskAdvice(h)),advice=h?lpReportRiskAdvice(h):null;return advice?advice[0]+": "+advice[1]:"Verificar o regime das condicionantes identificadas e os pareceres necessários.";}if(ctx.hits.some(h=>lpReportKind(h)==="procedure"))return "Confirmar se os procedimentos foram aprovados, alterados ou revogados; não aplicar documentos históricos como normas eficazes.";if(lpRanGap(ctx))return lpRenGap(ctx)?"Confirmar os limites e o regime da REN e da RAN com o município.":"Confirmar a RAN na planta de condicionantes em vigor com o município.";if(lpRenGap(ctx))return "Confirmar os limites e o regime da REN com o município ou a CCDR LVT.";if(ctx.pending||ctx.missing.length||ctx.hits.some(h=>h.limited&&lpReportKind(h)!=="omit"))return "Completar as consultas territoriais pendentes ou parciais antes de fechar a capacidade.";if(ctx.zones.some(z=>{const v=lpLegalVersion(z.p);return v.latest&&(!v.date||v.date<v.latest);}))return "Confrontar o perímetro com a planta municipal em vigor e verificar as alterações do regulamento.";if(ctx.point)return "Confirmar os limites reais do prédio para verificar a incidência em toda a área.";return "Confirmar admissibilidade do uso, área de referência e parâmetros com o município; ponderar PIP.";}
  function lpReportCompare(target,reference){if(!Number.isFinite(target)||target<=0||!Number.isFinite(reference)||reference<0)return null;return {difference:reference-target,fits:target<=reference};}
  function lpReportLotMetric(k){return /^(Área do lote|Área máxima de construção|Área de construção|Área de implantação|N.º.*pisos|Altura máxima|Cércea|N.º (?:máximo )?de fogos|Cota de soleira|Índice máximo|Área máxima impermeabilizada|Estacionamento|Cedência)/.test(k);}
  function lpReportMetricRank(label){const k=amlNorm(label);if(/uso|construcao nova|edificacao interdita|admissibilidade|regime/.test(k))return 0;if(/construcao|edificabilidade|superficie de pavimento|\bius\b|\bie\b|indice global|indice de utilizacao/.test(k))return 1;if(/implantacao|ocupacao/.test(k))return 2;if(/pisos|cercea|altura|fachada/.test(k))return 3;if(/afastamento|recuo|profundidade|frente/.test(k))return 4;if(/impermeabil|permeabil|estacionamento|fogos|densidade|cedencia|area minima/.test(k))return 5;return 6;}
@@ -3340,6 +3462,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpInterpretGate(ctx,inputs={},requireArea=true,{declared=false}={}){
    const zones=ctx.zones||[],hits=ctx.hits||[],missing=(ctx.missing||[]).filter(n=>!/cadastro predial|municipios —caop|municipios — caop|cos 2025|ortofotografia/i.test(amlNorm(n)));
    const reasons=[];
+   if(lpCadMismatch(ctx))reasons.push("Área cadastral divergente do contorno.");
    if(!ctx.complete||zones.length!==1||zones.some(z=>z.versionUnique===false))reasons.push("Classificação ou versão não inequívoca.");
    if(ctx.residuals?.length)reasons.push("Interseção residual por confirmar na planta oficial.");
    if(lpRenGap(ctx))reasons.push("Cobertura territorial da REN por confirmar.");
@@ -4011,6 +4134,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    for(const gap of ctx.municipalGaps||[]){verdict.append(lpEl("p","lp-r-small",gap.message));if(gap.link)links.add(...gap.link);}
    const identity=lpEl("div","lp-r-identity"),left=lpEl("div");identity.append(left,await lpReportLocationMap(ctx));report.append(identity);
    lpReportTable(left,[["Uso / operação",inputs.use+" · "+inputs.operation],[areaLabel,ctx.point?(inputs.area?m2(inputs.area):"Não indicada"):m2(ctx.total)],...(!ctx.point&&inputs.area&&Math.abs(inputs.area-ctx.total)>.01?[["Área indicada pelo utilizador",m2(inputs.area)+" (não altera a geometria)"]]:[]),...(inputs.existing!==null?[["Construção existente (declarada)",m2(inputs.existing)]]:[]),...(inputs.target!==null?[["Construção total pretendida",m2(inputs.target)]]:[]),...(inputs.dwellings!==null?[["Fogos pretendidos",String(inputs.dwellings)]]:[])]);
+   if(ctx.cad){
+     left.append(lpEl("p","lp-r-small","Cadastro DGT · contorno escolhido pelo utilizador."+(ctx.cad.area?" Área indicada pela DGT · "+m2(ctx.cad.area)+".":"")+" A análise usa a área calculada pelo contorno. Confirme os limites e a identidade do prédio."));
+     links.add("DGT · cadastro predial","https://www.dgterritorio.gov.pt/visualizadores");
+   }
    const capacity=lpEl("section","lp-r-capacity");report.append(capacity);const lot=ctx.exactLot||ctx.pointLot,lotInfo=lot?lpReportHitInfo(lot.properties,lot.d):null,lotParams=lotInfo?lotInfo.params.filter(([k])=>lpReportLotMetric(k)):[];report.append(lpEl("h2","",lotParams.length?"Classificação do solo e regime geral do PDM":"Classificação e parâmetros do PDM"));if(lotParams.length)report.append(lpEl("p","lp-r-small","Regime geral de referência; os valores do lote estão no quadro de capacidade. Confirmar a articulação jurídica entre ambos."));
    const splitReady=!ctx.point&&lpSplitReady(ctx);
    if(!ctx.point&&!splitReady){
@@ -4139,7 +4266,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  document.getElementById("lp-lot-number").addEventListener("input",lpQuickRefresh);
  document.getElementById("lp-pq-area").addEventListener("input",e=>{delete e.target.dataset.lot;});
- document.getElementById("lp-pq-area").addEventListener("input",lpQuickRefresh);document.getElementById("lp-pq-use").addEventListener("change",lpQuickRefresh);document.getElementById("lp-pq-pdf").onclick=()=>document.getElementById("aml-export").click();document.getElementById("lp-pq-cad").onclick=()=>{if(selected)chooseParcel(selected);};document.getElementById("lp-pq-draw").onclick=()=>document.getElementById("aml-draw").click();
+ document.getElementById("lp-pq-area").addEventListener("input",lpQuickRefresh);document.getElementById("lp-pq-use").addEventListener("change",lpQuickRefresh);document.getElementById("lp-pq-pdf").onclick=()=>document.getElementById("aml-export").click();document.getElementById("lp-pq-cad").onclick=()=>{if(selected)chooseParcel(selected,true);};document.getElementById("lp-pq-draw").onclick=()=>document.getElementById("aml-draw").click();
  let lpContextSurvey=null;
  function lpSurveyControls(ctx,profile,host){
    if(!profile.fields.some(f=>["heights","meanHeight","maxHeight"].includes(f.id)))return;
@@ -4284,7 +4411,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  document.getElementById("lp-report-close").onclick=()=>reportDialog.close();
  document.getElementById("aml-export").onclick=()=>{
    const c=lpReportCurrent();if(!c){document.getElementById("lp-tools").open=true;msg.textContent="Consulte um ponto ou conclua a análise do terreno antes de gerar a ficha.";msg.scrollIntoView({block:"nearest"});return;}
-   reportContext=c;reportForm.reset();for(const panel of reportForm.querySelectorAll("details"))panel.open=false;document.getElementById("lp-report-geometry").hidden=!!c.point;lpReportContextFields(c);reportArea.value=c.point?document.getElementById("lp-pq-area").value:String(Math.round(c.total*100)/100);if(c.point)document.getElementById("lp-report-use").value=document.getElementById("lp-pq-use").value;lpToggleContextFields();lpSelectionLabel(c);reportError.hidden=true;reportDialog.showModal();
+   reportContext=c;reportForm.reset();for(const panel of reportForm.querySelectorAll("details"))panel.open=false;document.getElementById("lp-report-geometry").hidden=!!c.point;lpReportContextFields(c);reportArea.value=c.point?document.getElementById("lp-pq-area").value:String(Math.round(c.total*100)/100);if(c.point||c.cad)document.getElementById("lp-report-use").value=c.cad?.use||document.getElementById("lp-pq-use").value;lpToggleContextFields();lpSelectionLabel(c);reportError.hidden=true;reportDialog.showModal();
  };
  reportForm.onsubmit=async e=>{e.preventDefault();const c=lpReportCurrent(),button=document.getElementById("lp-report-generate");if(!c||!reportContext||c.token!==reportContext.token){reportError.hidden=false;reportError.textContent="A seleção mudou. Feche e volte a abrir a ficha.";return;}const num=id=>{const v=document.getElementById(id).value;return v===""?null:Number(v);};const area=num("lp-report-area"),existing=num("lp-report-existing"),target=num("lp-report-target"),dwellings=num("lp-report-dwellings"),ius=num("lp-report-ius"),imp=num("lp-report-imp"),ref=document.getElementById("lp-report-ref").value.trim(),calc=lpReportArithmetic(area,ius,imp,ref,document.getElementById("lp-report-confirm").checked);if(area!==null&&(!Number.isFinite(area)||area<=0)||calc===false){reportError.hidden=false;reportError.textContent="Introduza uma área válida. A simulação exige referência legal e confirmação da aplicabilidade dos índices.";return;}button.disabled=true;reportError.hidden=true;try{const setback=num("lp-geo-setback"),geometryInput=!c.point&&!document.getElementById("lp-report-geometry").hidden&&setback!==null?{setback,coverage:num("lp-geo-coverage"),floors:num("lp-geo-floors"),reference:document.getElementById("lp-geo-ref").value.trim(),confirmed:document.getElementById("lp-geo-confirm").checked}:null;let geometric=null;if(geometryInput){if(Math.abs((area??c.total)-c.total)>Math.max(.01,Math.abs(c.total)*1e-8))throw Error("A área indicada difere dos limites desenhados; confirme a geometria antes de simular.");geometric=lpGeometryScenario(await turfLoad(),c.geometry,geometryInput);if(!geometric)throw Error("Confirme os afastamentos, a referência e a geometria para a simulação.");}
  const parking=lpReadParking();
