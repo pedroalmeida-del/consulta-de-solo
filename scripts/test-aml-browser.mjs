@@ -857,6 +857,67 @@ async function verifyCaves({page,select,state}){
   }finally{delete state.testZones;delete state.renFeature;await page.setViewportSize(original);await page.unroute(pattern,reply);}
 }
 
+async function verifyToolbarPress({page,state}){
+  const initial=page.viewportSize(),sample=fixtures.find(f=>f.municipio==='palmela');
+  // Fazer chegar a última camada ou a sugestão de parcela entre pressionar e soltar.
+  for(const width of [1440,390])for(const cad of [false,true]){
+    const touch=width===390?await page.context().newCDPSession(page):null;
+    const pattern=cad?'**/collections/cadastro/items?*':'**/GestaoUrbanistica/MapServer/0/query?*';
+    const properties=cad?{}:{objectid:1250,nprocesso:'L-33/87',numalvara:'173',sitproc:'Emissão de Alvará'};
+    let release;
+    const pending=new Promise(resolve=>release=resolve);
+    const reply=async route=>{
+      await pending;
+      await route.fulfill({headers:cors,json:collection([{...feature(sample),properties}])});
+    };
+    try{
+      if(touch){
+        await touch.send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
+        await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+      }else await page.setViewportSize({width,height:844});
+      await page.reload({waitUntil:'domcontentloaded'});
+      Object.assign(state,{fixture:sample,failRen:false,crusRequests:0,renFailures:0});
+      await page.route(pattern,reply);
+      const start=page.waitForRequest(pattern,{timeout:6000});
+      const done=()=>page.locator('#out .lp-context-check').filter({hasText:/Consulta das fontes configuradas concluída|Consulta parcial/}).waitFor();
+      await page.locator('#aml-search').evaluate((form,pt)=>{
+        form.querySelector('#aml-coord').value=pt[1]+', '+pt[0];
+        form.requestSubmit();
+      },sample.pt);
+      await start;
+      if(cad)await done();
+      else await page.waitForFunction(()=>{
+        const s=document.querySelector('#out .lp-context-check')?.textContent?.match(/(\d+)\s*\/\s*(\d+)/);
+        return !!s&&Number(s[1])===Number(s[2])-1;
+      });
+      const button=page.locator('#lp-open-pdf'),before=await button.boundingBox();
+      const point={x:Math.round(before.x+before.width/2),y:Math.round(before.y+before.height/2)};
+      if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+      else{await page.mouse.move(point.x,point.y);await page.mouse.down();}
+      release();
+      if(cad)await page.waitForFunction(()=>!document.querySelector('#lp-cad-offer').hasAttribute('aria-busy'));
+      else await done();
+      const after=await button.boundingBox();
+      if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      else await page.mouse.up();
+      assert.equal(before.y,after.y,'O botão da ficha deslocou-se durante o gesto');
+      await page.locator('#lp-report-dialog').waitFor();
+      await page.locator(cad?'#lp-cad-offer:not([hidden])':'#lp-local [data-layer="here-plot"]').waitFor({state:'attached'});
+      await closeDialogs(page);
+    }finally{
+      release();
+      await page.unroute(pattern,reply);
+      if(touch){
+        await touch.send('Emulation.setTouchEmulationEnabled',{enabled:false});
+        await touch.send('Emulation.clearDeviceMetricsOverride');
+        await touch.detach();
+      }
+      await page.setViewportSize(initial);
+    }
+  }
+  await page.reload({waitUntil:'domcontentloaded'});
+}
+
 async function verifyOfferPosition({page,state}){
   const sample=fixtures.find(f=>f.municipio==='seixal');
   const parcel={...feature(sample),properties:{},id:'test-offer'};
@@ -2660,6 +2721,7 @@ async function run() {
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);
     await verifyLandSummary(harness);
+    await verifyToolbarPress(harness);
     await verifyOfferPosition(harness);
     await verifyCaves(harness);
     await verifyLotNumber(harness);

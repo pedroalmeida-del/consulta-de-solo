@@ -2831,6 +2831,27 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(limited.length)audit.append(lpEl("p","lp-note","Incompletas ou indisponíveis · "+limited.join(" · ")));
    v.output.append(audit);
  }
+ // Aguardar o fim do gesto antes de mover ou substituir os controlos sob o dedo.
+ const lpDeferredPanels=new Map();
+ let lpToolbarPointer=null;
+ document.querySelector(".lp-toolbar").addEventListener("pointerdown",e=>{
+   if(e.isPrimary&&e.button===0)lpToolbarPointer=e.pointerId;
+ },true);
+ function lpFinishToolbarGesture(e){
+   if(lpToolbarPointer===null||e.type!=="blur"&&lpToolbarPointer!==e.pointerId)return;
+   lpToolbarPointer=null;
+   if(lpDeferredPanels.size)requestAnimationFrame(()=>{
+     if(lpToolbarPointer!==null)return;
+     const jobs=[...lpDeferredPanels.values()];
+     lpDeferredPanels.clear();
+     jobs.forEach(render=>render());
+   });
+ }
+ for(const type of ["pointerup","pointercancel","blur"])window.addEventListener(type,lpFinishToolbarGesture,type!=="blur");
+ function lpWhenToolbarIdle(part,render){
+   if(lpToolbarPointer!==null)lpDeferredPanels.set(part,render);
+   else{lpDeferredPanels.delete(part);render();}
+ }
  function lpLocalLayers(c,hits){
    let v=localView;
    if(!v||v.area||v.seq!==c.seq){
@@ -2856,7 +2877,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    // O painel de camadas mantém a posição e o foco quando se altera a área ou o uso.
    if(v.snapshot===lpPointSnapshot&&v.pending===(!!c.pending||!!c.classificationPending))return;
    v.snapshot=lpPointSnapshot;
-   lpRenderLocalButtons(v,hits);
+   lpWhenToolbarIdle("layers",()=>{
+     if(v!==localView||v.snapshot!==lpPointSnapshot)return;
+     // Uma resposta vazia não obriga a recriar os botões existentes.
+     if(v.hits?.length===hits.length&&hits.every((h,i)=>h.d===v.hits[i].d&&h.features===v.hits[i].features&&h.limited===v.hits[i].limited))return;
+     v.hits=hits;
+     lpRenderLocalButtons(v,hits);
+   });
    v.pending=!!c.pending||!!c.classificationPending;
    v.search.disabled=v.pending||!!v.request&&v.search.disabled;
    v.radius.disabled=v.pending;
@@ -2890,6 +2917,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpRenderLocalButtons(v,hits,restore){
    const focused=v.here.contains(document.activeElement);
+   const focusedKey=focused&&document.activeElement?.dataset.layer;
+   const expanded=v.here.querySelector("details")?.open;
    v.here.replaceChildren();
    const base=lpLocalButton("Classificação do solo",()=>{
      toggleZones();
@@ -2916,7 +2945,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(v.layers.has((v.area?"area-":"here-")+h.d.id))more.open=true;
    }
    if(hits.length>3)v.here.append(more);
-   if(focused)base.focus({preventScroll:true});
+   if(expanded)more.open=true;
+   if(focused){
+     const previous=focusedKey?[...v.here.querySelectorAll("button")].find(b=>b.dataset.layer===focusedKey):more.isConnected?more.querySelector("summary"):null;
+     if(previous&&more.contains(previous)&&focusedKey)more.open=true;
+     (previous||base).focus({preventScroll:true});
+   }
  }
 
  function lpJoinPalmelaLots(lots,parents,point=null){
@@ -3487,14 +3521,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(!lpCadCurrent(pr)||!Number.isFinite(area)||area<1||area>50000000){
        return warn("Não foi possível validar a parcela da DGT. Desenhe os limites a analisar.");
      }
-     showCad(c,f,area);
+     lpWhenToolbarIdle("cad",()=>showCad(c,f,area));
    }catch{warn("Não foi possível consultar o cadastro agora. Pode desenhar os limites.");}
    finally{
      c.pending=false;
      if(cadLookup===c){
        cadBox.removeAttribute("aria-busy");
        if(document.getElementById("lp-report-preview")?.open)lpPreviewState();
-       if(!c.explicit&&cadCurrent(c)&&cadBox.hidden&&last?.lat===p.lat&&last?.lon===p.lng)lpScrollToPointSummary();
+       if(lpToolbarPointer===null&&!c.explicit&&cadCurrent(c)&&cadBox.hidden&&last?.lat===p.lat&&last?.lon===p.lng)lpScrollToPointSummary();
      }
    }
  }
