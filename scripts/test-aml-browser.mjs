@@ -1990,6 +1990,38 @@ async function verifyPalmelaFiles({page,select,state}){
   }finally{state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyPalmelaEstate({page,state,select}){
+ const sample=fixtures.find(f=>f.municipio==='palmela');
+ const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará',numlotes:2,plantasintesepdf:'https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/pdf/ps_L-4_84_alt4.pdf'}};
+ const refused={...feature(sample),properties:{objectid:1098,nprocesso:'L-11/83',sitproc:'Desfavorável/Indeferido'}};
+ const lot=(n,dx)=>({...feature({...sample,pt:[sample.pt[0]+dx,sample.pt[1]]}),properties:{objectid:7152+n,n_lote:String(n),n_processo:'L-004/84',id_lote:'L-004/84_'+n}});
+ const route='**/GestaoUrbanistica/MapServer/3/query?where=n_processo*';
+ const control=page.locator('.lp-estate button');
+ let calls=0;
+ try{
+   await page.route(route,r=>{
+     assert.equal(new URL(r.request().url()).searchParams.get('where'),"n_processo='L-004/84'");
+     calls++;
+     return r.fulfill({headers:cors,json:collection([lot(65,-.00015),lot(66,.00015)])});
+   });
+   state.lotLayers={0:[refused,op],3:[]};
+   await select(sample);
+   await page.locator('.lp-estate button[aria-pressed="true"]').waitFor({state:'attached'});
+   assert.match(await control.innerText(),/209 · 2 no mapa/);
+   assert.equal(await page.locator('.lp-estate a').count(),2);
+   assert.equal(await page.locator('.lp-lot-number.is-active').count(),0);
+   assert.equal(await page.locator('#lp-lot-number').inputValue(),'');
+   await control.click();
+   assert.equal(await page.locator('.lp-lot-number').count(),0);
+   await control.click();
+   assert.equal(calls,1);
+   state.lotLayers[0]=[refused];
+   await select({...sample,pt:[sample.pt[0]+.00002,sample.pt[1]]});
+   assert.equal(await control.count(),0);
+   assert.equal(await page.locator('.lp-lot-number').count(),0);
+ }finally{state.lotLayers=null;await page.unroute(route);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyPermit209({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='palmela');
   const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará'}};
@@ -3739,6 +3771,7 @@ async function run() {
     await verifyPreviewUpdate(harness,true);
     await verifyLouresRen(harness);
     await verifyPalmelaFiles(harness);
+    await verifyPalmelaEstate(harness);
     await verifyPermit209(harness);
     await verifyPermit079(harness);
     await verifyLotContour(harness);
