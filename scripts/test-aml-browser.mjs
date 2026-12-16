@@ -2483,8 +2483,24 @@ async function verifyMoitaLots({page,select,state}){
       assert.doesNotMatch(await form.innerText(),/área de loteamento entre/);
       await page.locator('#lp-report-dwellings').fill(type===1?'45':'50');
       assert(compact(await form.innerText()).includes(type===1?'entre 10000 m²':'e 10000 m²'));
+      const spaces=page.locator('#lp-palm-live .lp-moita-spaces'),choice=page.locator('#lp-moita-collective');
+      assert.equal(await choice.isVisible(),false);
+      await page.fill('#lp-report-target','1200');
+      assert.equal(await spaces.count(),0);
+      await choice.check({timeout:3000});
+      assert.match(await spaces.innerText(),/280 m²[\s\S]*350 m²/);
+      await page.fill('#lp-report-existing','80');
+      assert.equal(await spaces.count(),0);
+      await page.fill('#lp-report-existing','0');
+      assert.equal(await choice.isChecked(),false);
+      await choice.check();
+      await page.fill('#lp-report-target','2400');
+      assert.equal(await choice.isChecked(),false);
+      await choice.check();
+      assert.match(await spaces.innerText(),/560 m²[\s\S]*700 m²/);
       await page.locator('#lp-report-dwellings').fill('46');
       await page.locator('#lp-report-generate').click();await pdf.waitFor();
+      assert.match(await pdf.locator('.lp-moita-spaces').innerText({timeout:3000}),/560 m²[\s\S]*700 m²/);
       const text=await pdf.innerText();
       assert(compact(text).includes(compatible));
       assert(text.includes(range+' fogos em 1 ha')&&text.includes(atc+' m² de construção total'));
@@ -2511,6 +2527,13 @@ async function verifyMoitaLots({page,select,state}){
           assert.equal(await offer.count(),0);
           await page.locator('#lp-pq-pdf').click();await op.selectOption({label:'Loteamento'});
           assert(!await form.locator('.lp-moita-lot').count());
+          await page.locator('#lp-report-target').evaluate(el=>{el.value='1200';el.dispatchEvent(new Event('input',{bubbles:true}));});
+          assert.equal(await page.locator('#lp-moita-collective').isDisabled(),!fail);
+          if(fail){
+            await page.locator('#lp-moita-collective').evaluate(el=>el.click());
+            assert.match(await page.locator('#lp-palm-live').textContent(),/não confirma.*280 m².*350 m²/);
+            assert.equal(await form.locator('.lp-moita-lot').count(),0);
+          }
           await closeDialogs(page);
         }
       }

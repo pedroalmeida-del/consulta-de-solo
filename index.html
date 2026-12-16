@@ -802,6 +802,7 @@
 <label hidden><span id="lp-program-label"></span><input id="lp-program-units" type="number" disabled max="10000000"></label>
 <label hidden>Estacionamento · a área pretendida destina-se toda a<select id="lp-oeiras-type" disabled></select></label>
 <label class="lp-v-check" hidden><input type="checkbox" id="lp-alc-new" disabled>Construção integralmente habitacional de raiz, sem construção anterior. A área pretendida é a ABC habitacional e todos os fogos são novos.</label>
+<label class="lp-v-check" hidden><input type="checkbox" id="lp-moita-collective" disabled>Usar a área pretendida como construção habitacional coletiva nova para dimensionar espaços verdes e equipamentos, sem outros usos nem preexistências.</label>
 <details id="lp-pal-supply" hidden><summary>Testar lugares disponíveis</summary>
 <label>Lugares de ligeiros no total<input id="lp-pal-total" type="number" min="0" max="10000000" step="1" disabled></label>
 <label>Dos quais públicos<input id="lp-pal-public" type="number" min="0" max="10000000" step="1" disabled></label></details>
@@ -6420,6 +6421,27 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    amlLink(more,"PDM da Moita · arts. 4.º, 27.º e 28.º, n.º "+(first?"6":"7"),"https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343");
    host.append(box);
  }
+ // Dimensionamento do programa declarado. Não depende da capacidade atribuível ao prédio.
+ function lpMoitaProgram(c,{use,operation,target,existing}){
+   return use==="Habitação"&&operation==="Loteamento"&&Number.isFinite(target)&&target>0&&!(existing>0)&&
+     !!lpMoitaType(c)&&lpMoitaDeposit(c.zones[0].p)&&c.complete&&!c.pending&&!c.classificationPending&&
+     c.zones[0].versionUnique&&!lpZoneRevised(c.zones[0])&&!lpCadMismatch(c)&&!c.residuals?.length&&
+     !c.lotOrigin&&!c.exactLot&&!c.pointLot&&!c.lotCheck?.blocked&&(c.point||lpSplitReady(c))&&
+     !c.hits.some(h=>lpReportIsPermit(h.d)||["instrument","procedure"].includes(lpReportKind(h)));
+ }
+ function lpMoitaSpaces(host,c,inputs){
+   const {target,moitaCollective}=inputs;
+   if(!moitaCollective||!lpMoitaProgram(c,inputs))return;
+   const box=lpEl("div","lp-moita-spaces");
+   box.append(lpEl("strong","","Áreas de referência · habitação coletiva"),
+     lpEl("p","lp-note","Hipótese para "+lpAreaLabel(target)+" de construção habitacional proposta. A simulação não confirma que esta área é possível no terreno."));
+   lpReportTable(box,[["Espaços verdes e de utilização coletiva · 28/120",lpAreaLabel(target/120*28)],
+     ["Equipamentos ou habitação pública, de custos controlados ou para arrendamento acessível · 35/120",lpAreaLabel(target/120*35)]]);
+   box.append(lpEl("p","lp-note","A cedência efetiva depende da aptidão e dos ónus do terreno, das infraestruturas e das necessidades locais. Pode haver compensação. Não descontar estas áreas automaticamente à área de construção."));
+   amlLink(box,"PDM da Moita · art. 54.º","https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343");
+   amlLink(box,"Portaria 75/2024 · quadro I","https://files.diariodarepublica.pt/1s/2024/02/04300/0002000023.pdf#page=2");
+   host.append(box);
+ }
  function lpRefreshMoitaLot(c){
    const host=document.getElementById("lp-operation-live");
    host.replaceChildren();host.hidden=true;
@@ -7924,6 +7946,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(st123&&!st123.hint&&!operationScenario&&!(st123.band&&gate.ok&&inputs.operation==="Construção nova"&&!inputs.calc))lpSetubal123View(capacity,st123);
    const moitaLot=lpMoitaLot(ctx,inputs);
    if(moitaLot)lpShowMoitaLot(capacity,moitaLot);
+   lpMoitaSpaces(capacity,ctx,inputs);
    const example=lpUaeExample(ctx,inputs.area,review);
    if(example&&!inputs.storeys&&!inputs.calc&&!inputs.geometric)lpUaeBreakdown(capacity,example);
    if(inputs.calc){lpReportTable(capacity,[["Base de cálculo declarada",m2(inputs.area)],...(inputs.calc.byIndex!==null?[["Construção por índice",m2(inputs.calc.byIndex)]]:[]),...(inputs.calc.cap!==null?[["Teto absoluto",m2(inputs.calc.cap)]]:[]),...(inputs.calc.cap!==null&&inputs.calc.byIndex!==null&&!lpCrossPotential(inputs.storeys,inputs.calc)?[["Menor limite declarado",m2(inputs.calc.construction)]]:[]),...(inputs.calc.footprint!==null?[["Implantação por percentagem",m2(inputs.calc.footprint)]]:[]),["Referência indicada",inputs.ref]]);capacity.append(lpEl("p","lp-r-small","Simulação aritmética manual, não validada automaticamente. Os valores podem ser alterados por instrumentos específicos e condicionantes."));}
@@ -8387,6 +8410,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const alcNew=document.getElementById("lp-alc-new");
    const existing=document.getElementById("lp-report-existing").valueAsNumber,target=document.getElementById("lp-report-target").valueAsNumber;
    const dwellings=document.getElementById("lp-report-dwellings").valueAsNumber;
+   const collective=document.getElementById("lp-moita-collective");
+   const lotInputs={area:reportArea.valueAsNumber,use,operation,existing,target};
+   collective.disabled=!current||!lpMoitaProgram(c,lotInputs);
+   collective.closest("label").hidden=collective.disabled;
+   if(collective.disabled)collective.checked=false;
+   if(collective.checked)lpMoitaSpaces(host,c,{...lotInputs,moitaCollective:true});
    alcNew.disabled=!current||!(target>0&&dwellings>0)||existing>0||!lpAlcHousing(c,use,operation);
    alcNew.closest("label").hidden=alcNew.disabled;
    if(alcNew.disabled)alcNew.checked=false;
@@ -8478,7 +8507,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(e.target.matches("#lp-cave-percent,#lp-report-area"))lpRefreshCaves();
    if(lpScenarioA&&e.target.id==="lp-cave-percent")lpRefreshStoreys();
    if(e.target.matches("#lp-cave-percent,#lp-report-area,#lp-report-dwellings,#lp-report-parking input"))lpRefreshParking();
-   if(e.target.matches("#lp-alc-new,#lp-report-existing,#lp-pal-total,#lp-pal-public,#lp-oeiras-type,#lp-report-target,#lp-program-units,#lp-report-dwellings,#lp-report-area"))lpRefreshUseProgram();
+   if(e.target.matches("#lp-report-area,#lp-report-target,#lp-report-existing"))document.getElementById("lp-moita-collective").checked=false;
+   if(e.target.matches("#lp-moita-collective,#lp-alc-new,#lp-report-existing,#lp-pal-total,#lp-pal-public,#lp-oeiras-type,#lp-report-target,#lp-program-units,#lp-report-dwellings,#lp-report-area"))lpRefreshUseProgram();
    if(e.target.matches("#lp-report-parking input")&&lpParkingMunicipality(reportContext)==="moita")lpRefreshMoitaLot(lpReportCurrent());
    if(e.target.id==="lp-report-dwellings"&&lpRuralCategory(reportContext))lpRenderUse(document.getElementById("lp-report-use-notice"),lpSelectedUse(lpReportCurrent()));
    if(e.target.id==="lp-report-dwellings")lpRefreshMoitaLot(lpReportCurrent());
@@ -8539,7 +8569,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const parking=lpReadParking();
 
  if(parking&&lpParkingMunicipality(c)!==(parking.city||"setubal"))throw Error("A identificação do município mudou. Volte a abrir a ficha.");
- const storeys=lpGeometryInputs(lpReadStoreys(c),geometric,c);lpCheckLimits(c,area,storeys,calc);await lpBuildReport(c,{st123:document.getElementById("lp-st123-check").checked,alcParcel:document.getElementById("lp-alc-parcel").checked,alcRoad:num("lp-alc-road"),campus:lpCampusLot(c),alcNew:document.getElementById("lp-alc-new").checked,area,existing,target,targetAbove:document.getElementById("lp-target-above").checked,oeirasType:document.getElementById("lp-oeiras-type").value,palTotal:num("lp-pal-total"),palPublic:num("lp-pal-public"),programUnits:num("lp-program-units"),caves:lpReadCaves(c),storeys,baseline:lpBaseline(c,storeys),previousMix:lpSavedMix?.key===lpMixKey(c)?lpSavedMix.program:null,dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));previewSource=c;preview.showModal();lpPreviewState();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
+ const storeys=lpGeometryInputs(lpReadStoreys(c),geometric,c);lpCheckLimits(c,area,storeys,calc);await lpBuildReport(c,{moitaCollective:document.getElementById("lp-moita-collective").checked,st123:document.getElementById("lp-st123-check").checked,alcParcel:document.getElementById("lp-alc-parcel").checked,alcRoad:num("lp-alc-road"),campus:lpCampusLot(c),alcNew:document.getElementById("lp-alc-new").checked,area,existing,target,targetAbove:document.getElementById("lp-target-above").checked,oeirasType:document.getElementById("lp-oeiras-type").value,palTotal:num("lp-pal-total"),palPublic:num("lp-pal-public"),programUnits:num("lp-program-units"),caves:lpReadCaves(c),storeys,baseline:lpBaseline(c,storeys),previousMix:lpSavedMix?.key===lpMixKey(c)?lpSavedMix.program:null,dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));previewSource=c;preview.showModal();lpPreviewState();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
  const previewDialog=document.getElementById("lp-report-preview");
  const previewPrint=document.getElementById("lp-preview-print");
  const previewState=document.getElementById("lp-preview-state");
