@@ -3670,6 +3670,42 @@ async function verifyGeometricCross({page,state}){
     assert.match(await pdf.innerText(),/Programa excede o cenário com afastamentos/);
   }finally{delete state.testZones;await closeDialogs(page);}
 }
+async function verifyUrbanMix({page,state,select}){
+  for(const [city,size,expected] of [
+    ["odivelas",5,/privados 10 adicionais publicos · 20% 2/],
+    ["loures",4,/privados 7,5 adicionais publicos · 20% 1,5/],
+    ["montijo",2,/no edificio ou parcela 3/],
+    ["sintra",4,/privados 10/]
+  ]){
+    const sample={...fixtures.find(f=>f.municipio===city),designation:"Espaço Habitacional"};
+    sample.row={...sample.row,classe:"Solo Urbano",categoria:"Espaço Habitacional",situacaoPdm:"Vigente"};
+    try{
+      state.testZones=[feature(sample)];
+      await select(sample);await page.click("#lp-pq-pdf");
+      const panel=page.locator("#lp-report-parking");
+      await panel.locator("summary").first().click({timeout:4000});
+      const fields=panel.locator("#lp-park-urban input:enabled"),live=page.locator("#lp-park-live");
+      assert.equal(await fields.count(),size,city);
+      assert.doesNotMatch(await page.innerText("#lp-park-law"),/Setúbal/);
+      for(const field of await fields.all())await field.fill("1");
+      assert.equal(await page.inputValue("#lp-report-dwellings"),String(size));
+      assert.match(normalize(await live.innerText()),expected,city);
+      await page.click("#lp-save-mix");await fields.last().fill("2");
+      assert.match(normalize(await live.innerText()),/antes agora dif/);
+      if(city==="sintra")assert.match(normalize(await live.innerText()),/art. 12/);
+      const old=normalize(await live.innerText());
+      await page.selectOption("#lp-report-operation",{label:"Loteamento"});
+      assert(await panel.isHidden());assert.equal(await fields.count(),0);
+      await page.selectOption("#lp-report-operation",{label:"Construção nova"});
+      assert.match(normalize(await live.innerText()),/simulacao/);
+      const same=normalize(await live.locator(".lp-urban-mix").innerText());
+      assert(old.includes(same));
+      await page.click("#lp-report-generate");
+      const pdf=page.locator("#lp-preview-content .lp-urban-mix");await pdf.waitFor({timeout:4000});
+      assert.equal(normalize(await pdf.innerText()),same);
+    }finally{delete state.testZones;await closeDialogs(page);}
+  }
+}
 async function verifyVillages({page,state,select}){
   for(const [city,designation,sourceDate,area,pattern] of [
     ["odivelas","Aglomerado Rural","2024-09-06",2000,/400 m² com 1 piso ou 500 m² com 2.*2,4 fogos/],
@@ -4059,6 +4095,7 @@ async function run() {
     await verifyResidual(harness);
     await verifyPalmelaMixed(harness);
     await verifyVillages(harness);
+    await verifyUrbanMix(harness);
     await verifyGeometricCross(harness);
     await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
