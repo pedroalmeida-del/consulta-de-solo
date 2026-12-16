@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 const html=fs.readFileSync('index.html','utf8');
 const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j);};
 const styles=[...html.matchAll(/<style[^>]*>[\s\S]*?<\/style>/gi)].map(x=>x[0]).join('\n');
-const pure=slice('function lpPointLink(','function planYear(')+slice('// LP_ARTICLE_LINKS_START','// LP_ARTICLE_LINKS_END')+slice('// LP_REPORT_START','// LP_REPORT_PURE_END');
+const pure=slice('const lpOdivelasOffice=','const lpInventoryFiles=')+slice('function lpPointLink(','function planYear(')+slice('// LP_ARTICLE_LINKS_START','// LP_ARTICLE_LINKS_END')+slice('// LP_REPORT_START','// LP_REPORT_PURE_END');
 const renderer=slice('function lpReportTable','function lpQuickStart')+slice('function lpQuickBase','function lpQuickRefresh');
 for(const id of ['lp-report-dialog','lp-report-form','lp-report-close','lp-report-preview','lp-preview-close','lp-preview-edit','lp-preview-print','lp-pq-area','lp-pq-use','lp-pq-pdf','lp-pq-cad','lp-pq-draw']){const pos=html.indexOf('id="'+id+'"');assert(pos>=0&&pos<html.indexOf('<script src='),'DOM element must precede initialization: '+id);}
 const fields=slice('function lpKey(k)','function lpFeature(pr,d)')+slice('function lpInventoryNormId(','function lpInventoryRows(');
@@ -23,6 +23,7 @@ const lpLegalVersion=p=>({m:p.municipio,date:"2026-01-01"});
 const lpRuleMatch=()=>null;
 const lpLoadLibrary=async()=>({records:[],sources:[]});
 const loadSnitRecon=async()=>new Map();
+const lpInventoryParts=new Map();
 const lpLoadInventory=async()=>({rows:[{municipio:"palmela",category:"Loteamentos / alvarás",process:"",permits:["5/2026"],links:[{label:"Planta de síntese (PDF)",url:"https://example.org/planta"},{label:"Aditamento",url:"https://example.org/aditamento"}]},{municipio:"palmela",category:"Loteamentos / alvarás",process:"",permits:["6/2026"],links:[{label:"Alvará",url:"https://example.org/errado"}]}],unavailable:[]});
 const lpDocCategory=t=>t;
 const lpDocName=amlNorm;
