@@ -3631,6 +3631,40 @@ async function verifyResidual({page, state}) {
   console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
+async function verifyGeometricCross({page,state}){
+  const sample=fixtures.find(f=>f.municipio==="palmela");
+  const zone=feature(sample);
+  try{
+    state.testZones=[zone];await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator("#lp-import-file").setInputFiles({name:"simulacao.geojson",mimeType:"application/geo+json",buffer:Buffer.from(JSON.stringify(zone))});
+    await page.locator("#lp-open-pdf").click();
+    const fill=(id,v)=>page.fill("#lp-"+id,String(v));
+    await page.click("#lp-report-geometry summary");
+    await fill("geo-ref","Exemplo geométrico");await fill("geo-setback",1);
+    await fill("geo-coverage",40);await fill("geo-floors",2);await page.check("#lp-geo-confirm");
+    const result=page.locator("#lp-geo-live");
+    assert.match(await result.innerText(),/limite geométrico/);
+    await page.click("#lp-report-arithmetic summary");
+    await fill("report-ius",.6);await fill("report-ref","Mesma base");await page.check("#lp-report-confirm");
+    assert.match(await result.innerText(),/limite pelo índice/);
+    await fill("geo-setback",3);
+    assert.match(await result.innerText(),/limite pela implantação/);
+    await page.click("#lp-storeys summary");
+    await fill("floor-cap",3);assert.match(await result.innerText(),/diferem/);
+    await fill("floor-cap",2);await fill("footprint-test",50);
+    const out=page.locator("#lp-floor-live");
+    assert.match(await out.innerText(),/implantação proposta superior/);
+    await fill("top-area",30);assert.match(await result.innerText(),/último piso excede/);
+    await fill("top-area","");
+    const first=await out.locator("strong").first().innerText();
+    await page.getByText("Programa pretendido (opcional)",{exact:true}).click();
+    await fill("report-target",50);
+    await page.click("#lp-report-generate");
+    const pdf=page.locator("#lp-preview-content");await pdf.waitFor({timeout:5000});
+    assert((await pdf.innerText()).includes(first));
+    assert.match(await pdf.innerText(),/Programa excede o cenário com afastamentos/);
+  }finally{delete state.testZones;await closeDialogs(page);}
+}
 async function verifyVillages({page,state,select}){
   for(const [city,designation,sourceDate,area,pattern] of [
     ["odivelas","Aglomerado Rural","2024-09-06",2000,/400 m² com 1 piso ou 500 m² com 2.*2,4 fogos/],
@@ -3695,9 +3729,14 @@ async function verifyPalmelaMixed({page,state}){
     await page.fill("#lp-report-dwellings","7");
     const offer=normalize(await page.innerText("#lp-palm-live"));
     assert.match(offer,/6 fogos no maximo/);assert.match(offer,/defice na componente publica · 0,5/);
+    await page.click("#lp-report-arithmetic summary");
+    await page.fill("#lp-report-ius","0.6");
+    await page.fill("#lp-report-ref","Exemplo sobre várias zonas");
+    await page.check("#lp-report-confirm");
     await page.click("#lp-report-generate");
     await page.waitForSelector("#lp-preview-content .lp-palm-program");
     assert.equal(normalize(await page.innerText("#lp-preview-content .lp-palm-program")),offer);
+    assert.match(await page.innerText("#lp-preview-content"),/Simulação manual sobre várias zonas/);
     const pdf=page.locator("#lp-preview-content .lp-part-potential");await pdf.waitFor();
     assert.equal(normalize(await pdf.innerText()),normalize(await box.locator(".lp-part-potential").innerText()));
     assert.doesNotMatch(await pdf.innerText(),/2\s?207,25|2\s?207,26/);
@@ -4007,6 +4046,7 @@ async function run() {
     await verifyResidual(harness);
     await verifyPalmelaMixed(harness);
     await verifyVillages(harness);
+    await verifyGeometricCross(harness);
     await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
   } finally {
