@@ -292,6 +292,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href$="/localizacao-predio-face-a-ran/"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
+    assert.equal(await scope.locator('a[href*="157b00/37173717.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="viewer=LxInterativa.LXi"]').count(),fixture.municipio==='lisboa'?1:0);
     assert.equal(await scope.locator('.lp-gap a[href*="oeirasinterativa.oeiras.pt/#/ig/home"]').count(),fixture.municipio==='oeiras'?1:0);
@@ -1201,7 +1202,12 @@ async function verifyPreviewUpdate({page,state},fail=false){
     await r.fulfill({headers:cors,json:collection([{...feature(sample),properties:{OBJECTID:1,Inclusa:' I01',Publ_DR:'Aviso 18051/2024/2'}}])});
   };
   const old=page.viewportSize();
+  const crus='**/collections/crus/items?*';
+  let locate;
+  const gate=new Promise(resolve=>locate=resolve);
+  const defer=async route=>{await gate;await route.fallback();};
   try{
+    if(!fail)await page.route(crus,defer);
     if(!fail)await page.setViewportSize({width:390,height:844});
     await page.route(service,reply);
     await page.reload({waitUntil:'domcontentloaded'});
@@ -1211,9 +1217,14 @@ async function verifyPreviewUpdate({page,state},fail=false){
       form.querySelector('#aml-coord').value=pt[1]+', '+pt[0];
       form.requestSubmit();
     },sample.pt);
+    if(!fail){
+      await page.locator('#lp-point-quick').waitFor();
+      for(const id of ['lp-open-pdf','aml-export','lp-pq-pdf'])assert(await page.locator('#'+id).isDisabled(),id);
+      locate();
+    }
     await page.locator('#lp-pq-zone').getByText(/Loures/).first().waitFor({state:'attached'});
     await start;
-    await page.locator('#lp-pq-pdf').click();
+    await page.locator(fail?'#lp-pq-pdf':'#lp-open-pdf').click();
     await page.locator('#lp-report-area').fill('1245');
     await page.locator('#lp-report-generate').click();
     const modal=page.locator('#lp-report-preview'),report=page.locator('#lp-preview-content');
@@ -1237,9 +1248,10 @@ async function verifyPreviewUpdate({page,state},fail=false){
     }else{
       assert.match(await report.innerText(),/I01/);
       assert.equal(await report.locator('a[href*="PDF20230123154622343"]').count(),1);
+      assert.match(await report.innerText(),/EN250/);
     }
     assert.equal(await page.locator('#lp-preview-state').isVisible(),false);
-  }finally{release();await closeDialogs(page);await page.unroute(service,reply);await page.setViewportSize(old);}
+  }finally{locate();release();await page.unroute(crus,defer);await closeDialogs(page);await page.unroute(service,reply);await page.setViewportSize(old);}
 }
 
 async function verifyLouresRen({page,select,state}){
@@ -1333,14 +1345,21 @@ async function verifyPermit079({page,state,select}){
     state.lotLayers={0:[parent],3:[lot]};
     await select(sample);
     await verify(page.locator('#lp-point-quick'));
+    const input=page.locator('#lp-pq-area'),box=page.locator('#lp-point-quick .lp-079');
+    assert.match(await box.innerText(),/1\s?000 m² indicados/);
+    await input.fill('396');
+    assert.doesNotMatch(await box.innerText(),/difere da planta/);
+    await input.fill(area);
     await preview(page);
     await verify(report);
+    assert.match(await report.locator('.lp-079').innerText(),/1\s?000 m² indicados/);
     assert.equal(await report.locator('a[href$="ps_L-3_80_adt3.pdf"]').count(),1);
     assert.doesNotMatch(await report.innerText(),/Lote 7 ·|Lote 15 ·|Cenário base pelo índice global/);
     await closeDialogs(page);
     await page.locator('#lp-analyse-lot').click();
     await page.locator('.lp-area-split').waitFor();
     await verify(page.locator('#aml-area-results'));
+    assert.match(await page.locator('#aml-area-results .lp-079').innerText(),/374,15 m² medidos no mapa/);
     state.lotLayers[0].push({...lot,properties:{objectid:9,nprocesso:'L-27/01',numalvara:'273',sitproc:'Emissão de Alvará'}});
     await page.reload({waitUntil:'domcontentloaded'});
     await select(sample);
@@ -2537,7 +2556,8 @@ async function verifyPointNavigation({page,select}){
         for(const [x,y] of [[120,105],[250,180],[250,105],[120,180]])await map.click({position:{x,y}});
         await actions.getByText('Concluir').click();
         await page.locator('#aml-area-results').getByText('Geometria inválida').first().waitFor({timeout:5000});
-        await page.locator('#lp-open-pdf').click();
+        assert(await page.locator('#lp-open-pdf').isDisabled());
+        await page.locator('#lp-open-pdf').evaluate(button=>button.click());
         assert(!await page.locator('#lp-report-dialog').isVisible(),'Nunca abrir a ficha anterior num desenho inválido');
         await page.getByText('Voltar a desenhar',{exact:true}).click();
         for(const [x,y] of [[120,105],[250,105],[250,180]])await map.click({position:{x,y}});
