@@ -3705,10 +3705,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }catch{/* Keep the parcel-level notice if a cut cannot be reconciled. */}
    }
  }
+ function lpMainZoneLabel(c){
+   if(c.point||c.zones.length<2||!lpSplitReady(c)||lpCadMismatch(c)||c.zones.some(lpZoneRevised))return "";
+   const largest=c.zones.find(z=>z.area>c.total/2+.01);
+   if(!largest||lpZoneGap(largest))return "";
+   return lpReportShare(100*largest.area/c.total)+" · "+lpReportZoneLabel(largest.p);
+ }
  function lpAreaOverview(ctx,box,hero,method){
    const top=lpEl("div","lp-area-split"),single=ctx.zones.length===1?ctx.zones[0].p:null;
    const coverage=box.querySelector(".lp-coverage"),split=lpSplitReady(ctx);
-   const name=single?lpReportZoneLabel(single):ctx.zones.length?ctx.zones.length+" classificações do solo":"Classificação por confirmar";
+   const name=single?lpReportZoneLabel(single):lpMainZoneLabel(ctx)||(ctx.zones.length?ctx.zones.length+" classificações do solo":"Classificação por confirmar");
    const place=single?.municipio?titleCase(single.municipio):ctx.municipalities.map(titleCase).join(" / ");
    const loc=lpEl("div","lp-land-heading");
    loc.append(lpEl("small","",place||"Terreno selecionado"),lpEl("h3","",name));
@@ -3753,6 +3759,20 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        lpRenderUse(notice,review?.multiple&&todo===lpReportNextAction(ctx)&&!lpCadMismatch(ctx)&&!ctx.residuals?.length?null:review);quick.replaceChildren();
        const base=lpQuickBase(ctx,ctx.total,use.value);
        if(lpPalmelaParts(quick,ctx,{area:ctx.total,use:use.value,operation:"Construção nova"}))return;
+       const lot=lpSetubal123(ctx,{use:use.value,area:ctx.total,operation:"Loteamento"});
+       if(lot?.partial){
+         const shortcut=lpEl("button","lp-try-lot","Simular loteamento nos "+lpAreaLabel(lot.area)+" habitacionais");
+         shortcut.type="button";
+         shortcut.onclick=()=>{
+           open.click();
+           if(!reportDialog.open||reportContext?.seq!==ctx.seq)return;
+           lpOpSelect.value="Loteamento";
+           lpOpSelect.dispatchEvent(new Event("change",{bubbles:true}));
+           const confirm=document.getElementById("lp-st123-check");
+           if(!confirm.disabled)confirm.focus();
+         };
+         quick.append(shortcut);
+       }
        if(base&&lpSplitReady(ctx)){
          quick.append(lpEl("strong","",lpAreaLabel(base.construction)+" · hipótese pelo índice global"),
            lpEl("p","lp-note","Área medida × "+base.index.toLocaleString("pt-PT")+". Confirme a faixa junto à via e a área elegível no PDM de Palmela."));
@@ -3768,7 +3788,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if((lpRuralCategory(ctx)||notice.hidden)&&lpRulesPending(ctx)&&lpRuleCities(ctx).length===1)lpObserveRules(notice,lpRuleCities(ctx)[0],update);
    }
    if(ctx.zones.length>1){
-     const heading=split?"Como se divide o terreno na carta do solo":"Classificações encontradas";
+     const heading=split?ctx.zones.length+" zonas · selecione para ver no mapa":"Classificações encontradas";
      top.append(lpEl("strong","",heading));
      if(!split){
        top.append(lpEl("p","lp-note","Verifique as lacunas e sobreposições, as versões e os limites nas plantas oficiais antes de repartir a área."));
@@ -7854,7 +7874,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    ctx={...ctx,chartFailures:new Map(localView?.chartFailures)};
    const layerDetails=lpEl("section","lp-r-layer-details");
    const identity=lpEl("div","lp-r-identity"),left=lpEl("div");identity.append(left,await lpReportLocationMap(ctx));report.append(identity);
-   lpReportTable(left,[["Solo · cartografia",ctx.zones.length===1?lpReportZoneLabel(ctx.zones[0].p):ctx.zones.length?ctx.zones.length+" classificações · analisar por zona":"Por confirmar"],["Uso / operação",inputs.use+" · "+inputs.operation],[areaLabel,ctx.point?(inputs.area?m2(inputs.area):"Não indicada"):m2(ctx.total)],...(!ctx.point&&inputs.area&&Math.abs(inputs.area-ctx.total)>.01?[["Área indicada pelo utilizador",m2(inputs.area)+" (não altera a geometria)"]]:[]),...(inputs.existing!==null?[["Construção existente (declarada)",m2(inputs.existing)]]:[]),...(inputs.target!==null?[["Construção total pretendida",m2(inputs.target)]]:[]),...(inputs.dwellings!==null?[["Fogos pretendidos",String(inputs.dwellings)]]:[])]);
+   lpReportTable(left,[["Solo · cartografia",ctx.zones.length===1?lpReportZoneLabel(ctx.zones[0].p):ctx.zones.length?lpMainZoneLabel(ctx)||ctx.zones.length+" classificações · analisar por zona":"Por confirmar"],["Uso / operação",inputs.use+" · "+inputs.operation],[areaLabel,ctx.point?(inputs.area?m2(inputs.area):"Não indicada"):m2(ctx.total)],...(!ctx.point&&inputs.area&&Math.abs(inputs.area-ctx.total)>.01?[["Área indicada pelo utilizador",m2(inputs.area)+" (não altera a geometria)"]]:[]),...(inputs.existing!==null?[["Construção existente (declarada)",m2(inputs.existing)]]:[]),...(inputs.target!==null?[["Construção total pretendida",m2(inputs.target)]]:[]),...(inputs.dwellings!==null?[["Fogos pretendidos",String(inputs.dwellings)]]:[])]);
    if(ctx.lotOrigin&&!specificLot)left.append(lpEl("p","lp-r-small","Limite municipal · lote "+ctx.lotOrigin.number+". Área medida pelo contorno. Confirme a correspondência com o prédio."));
    if(ctx.cad){
      left.append(lpEl("p","lp-r-small","Cadastro DGT · contorno escolhido pelo utilizador."+(ctx.cad.area?" Área indicada pela DGT · "+m2(ctx.cad.area)+".":"")+" A análise usa a área calculada pelo contorno. Confirme os limites e a identidade do prédio."));

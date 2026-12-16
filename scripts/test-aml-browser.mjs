@@ -3920,7 +3920,7 @@ async function verifySetubal123({page,state,select}){
   }
 }
 async function verifySetubalSplit({page,state}){
-  const sample=fixtures.find(f=>f.municipio==="setubal"),[x]=sample.pt;
+  const sample=fixtures.find(f=>f.municipio==="setubal"),x=sample.pt[0]+.000025;
   const urban=feature(sample),rural=feature(sample);
   Object.assign(urban.properties,{classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Solo Urbano - Espaços Habitacionais a Consolidar -Tipo I"});
   Object.assign(rural.properties,{fid:-9,classe_2021:"Solo Rústico",categoria_2021:"Espaço Agrícola",designacao_no_plano:"Solo Rústico - Espaços Agrícolas de Produção"});
@@ -3931,17 +3931,24 @@ async function verifySetubalSplit({page,state}){
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#lp-import-file').setInputFiles({name:'misto.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
     await page.locator('.lp-zone-row').first().waitFor();
-    await page.click('#lp-open-pdf');
+    const shortcut=page.locator('.lp-land-quick .lp-try-lot');
+    await shortcut.waitFor({timeout:3500});
+    const heading=await page.locator('.lp-land-heading h3').innerText();
+    assert.match(heading,/75% · Solo Urbano/);
+    await page.selectOption('#lp-area-use',{label:'Indústria / logística'});
+    assert.equal(await shortcut.count(),0);
+    await page.selectOption('#lp-area-use',{label:'Habitação'});
+    await shortcut.click();
     const check=page.locator('#lp-st123-check');
-    assert.equal(await check.isVisible(),false);
-    await page.selectOption('#lp-report-operation',{label:'Loteamento'});
+    assert.equal(await page.inputValue('#lp-report-operation'),'Loteamento');
+    assert.equal(await check.isChecked(),false);
     await check.check({timeout:3000});
     const value=(await page.locator('#lp-st123-live strong').innerText()).match(/([\d,]+) m²/)[1];
-    assert.ok(Math.abs(Number(value.replace(',','.'))-Number(await page.inputValue('#lp-report-area'))/4)<.01);
+    assert.ok(Math.abs(Number(value.replace(',','.'))-Number(await page.inputValue('#lp-report-area'))*.75*.5)<.01);
     await page.click('#lp-report-generate');
     await page.locator('#lp-report-preview').waitFor();
     const text=await page.innerText('#lp-preview-content');
-    assert.ok(text.includes(value+' m²')&&text.includes('Solo rústico excluído'));
+    assert.ok(text.includes(value+' m²')&&text.includes('Solo rústico excluído')&&text.includes(heading));
   }finally{delete state.testZones;await closeDialogs(page);}
 }
 async function verifyAlcLot({page,state,select}){
@@ -4117,6 +4124,7 @@ async function verifyAreaSplit({page,state}){
       const box=page.locator('.lp-area-split');
       await box.waitFor();
       assert.equal(await box.locator('meter').count(),delta?0:2);
+      assert.equal(await page.locator('.lp-land-heading h3').innerText(),'2 classificações do solo');
       const targets=box.locator('.lp-zone-target');
       assert.equal(await targets.count(),delta?0:2);
       const overlaps=box.getByText(/REN · .* de sobreposição indicativa/);
