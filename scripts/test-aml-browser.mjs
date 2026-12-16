@@ -2762,7 +2762,7 @@ async function verifyOeirasParking({page,select}){
  await select(sample);
  await page.locator("#lp-pq-pdf").click();
  const type=page.locator("#lp-oeiras-type"),live=page.locator("#lp-palm-live"),target=page.locator("#lp-report-target");
- await target.locator("xpath=ancestor::details").locator("summary").click();
+ await target.locator("xpath=ancestor::details").locator(":scope > summary").click();
  assert(await type.isVisible());
  await target.fill("800");
  assert.equal(await live.innerText(),"");
