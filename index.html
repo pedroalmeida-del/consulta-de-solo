@@ -1338,6 +1338,15 @@
   }
   const lpLegalStatusLabels={publicacao_confirmada:"Publicação identificada no inventário",procedimento:"Procedimento anunciado — não eficaz por si só",historico_procedimento:"Histórico / procedimento — triagem",revogado:"Revogação confirmada",por_validar:"Vigência por validar"};
   function lpDocVerified(r){return r.legalStatus==="publicacao_confirmada";}
+  function lpDocBreakdown(rows){
+    const counts={total:rows.length,published:0,pending:0,archive:0};
+    for(const row of rows){
+      if(lpDocVerified(row))counts.published++;
+      else if(["procedimento","historico_procedimento","revogado"].includes(row.legalStatus))counts.archive++;
+      else counts.pending++;
+    }
+    return counts;
+  }
   const lpDocTopics=["PDM","PP / PU","UOPG / SUOPG","UE","Loteamentos / alvarás","AUGI","ARU / ORU","PIP","RMUE","Condicionantes"];
   function lpDocCategory(t){
     const n=amlNorm(t);
@@ -1382,7 +1391,7 @@
       sel.add(new Option("Todos os concelhos",""));for(const m of names)sel.add(new Option(titleCase(m),m));sel.value=municipality;
       topic.add(new Option("Todos os instrumentos",""));for(const t of [...lpDocTopics,"Outros"])topic.add(new Option(t,t));
       legal.setAttribute("aria-label","Estado documental");legal.add(new Option("Publicações identificadas no inventário","publicacao_confirmada"));legal.add(new Option("Por validar — não presumir vigência","por_validar"));legal.add(new Option("Procedimentos e histórico","archive"));legal.add(new Option("Inventário completo — consulta auxiliar","all"));kind.add(new Option("Todos os tipos de documento",""));for(const k of [...new Set(data.records.map(r=>r.kind))].sort())kind.add(new Option(k,k));
-      const info=lpEl("p","lp-note","Por defeito: publicações identificadas no inventário. Não certifica vigência nem a cadeia completa de alterações. Procedimentos e referências por validar estão separados.");
+      const info=lpEl("p","lp-note","Identificar uma publicação não confirma a sua vigência nem a aplicação ao terreno.");
       const audit=lpDetail("Cobertura documental e lacunas","lp-more lp-library-audit"),auditBody=lpEl("div");audit.append(auditBody);
       const controls=lpEl("div","lp-library-controls");controls.append(sel,legal,topic,kind,q);host.append(info,controls,status,audit,list,pagebar);if(data.unavailable?.length)host.prepend(lpEl("p","lp-rule-alert","Inventário parcial: "+data.unavailable.length+" ficheiro(s) indisponíveis."));
       let page=0;
@@ -1392,11 +1401,25 @@
         const found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.relatedZones||[])].join(" ")).includes(t)));
         found.sort((a,b)=>Number(!!b.zone)-Number(!!a.zone)||a.municipio.localeCompare(b.municipio,"pt")||a.title.localeCompare(b.title,"pt"));
         const size=30,pages=Math.max(1,Math.ceil(found.length/size));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();
-        status.textContent=found.length+" referências na seleção · "+base.filter(lpDocVerified).length+" publicações identificadas no âmbito municipal selecionado · "+data.records.length+" no inventário auxiliar";
-        auditBody.replaceChildren(lpEl("p","lp-note","Contagem de referências por família; valores positivos não provam documentação completa."));
-        const coverage=lpEl("div","lp-library-coverage");for(const t of lpDocTopics){const subset=base.filter(r=>lpDocCategory(r.topic)===t),n=subset.filter(lpDocVerified).length;const row=lpEl("div","lp-keyrow");row.append(lpEl("span","",t),lpEl("b","",n+" publicações identificadas · "+(subset.length-n)+" outras referências"));coverage.append(row);}auditBody.append(coverage);
+        const totals=lpDocBreakdown(base),place=sel.value?titleCase(sel.value):"AML";
+        status.textContent=found.length+(found.length===1?" resultado":" resultados")+" · "+place;
+        audit.querySelector("summary").textContent="Cobertura documental · "+totals.total+" referências"+(data.unavailable.length?" (parcial)":"");
+        const breakdown=lpEl("div","lp-doc-breakdown");
+        for(const [name,n] of [["Publicação identificada",totals.published],["Por validar",totals.pending],["Procedimentos, histórico e revogações",totals.archive]]){
+          const row=lpEl("div","lp-keyrow");row.append(lpEl("span","",name),lpEl("b","",n));breakdown.append(row);
+        }
+        auditBody.replaceChildren(breakdown,lpEl("p","lp-note","Total de "+place+" antes dos restantes filtros. Conta cada ligação uma vez por concelho. Podem faltar documentos."));
+        const coverage=lpDetail("Ver por instrumento","lp-more lp-library-coverage");
+        for(const t of [...lpDocTopics,"Outros"]){
+          const counts=lpDocBreakdown(base.filter(r=>lpDocCategory(r.topic)===t));
+          if(!counts.total)continue;
+          const row=lpEl("div","lp-keyrow");
+          row.append(lpEl("span","",t),lpEl("b","","Identificadas "+counts.published+" · Por validar "+counts.pending+" · Outras "+counts.archive));
+          coverage.append(row);
+        }
+        auditBody.append(coverage);
         const failed=data.sources.filter(x=>(!sel.value||x.municipio===sel.value)&&x.status!=="página consultada");
-        if(failed.length){const unavailable=lpDetail(failed.length+" páginas sem acesso confirmado","lp-more");for(const f of failed){const row=lpEl("div","lp-plan-entry");row.append(lpEl("strong","",titleCase(f.municipio)+" · "+f.title),lpEl("p","lp-note",f.error||"Acesso não confirmado"));amlLink(row,"Tentar fonte original",f.url);unavailable.append(row);}auditBody.append(unavailable);}
+        if(failed.length){const unavailable=lpDetail(failed.length+(failed.length===1?" página":" páginas")+" sem acesso confirmado","lp-more");for(const f of failed){const row=lpEl("div","lp-plan-entry");row.append(lpEl("strong","",titleCase(f.municipio)+" · "+f.title),lpEl("p","lp-note",f.error||"Acesso não confirmado"));amlLink(row,"Tentar fonte original",f.url);unavailable.append(row);}auditBody.append(unavailable);}
         for(const rec of found.slice(page*size,(page+1)*size))list.append(lpDocEntry(rec,!sel.value));
         if(!found.length)list.append(lpEl("p","lp-note","Sem referências neste filtro. Selecione «Por validar» para consultar os documentos ainda não auditados. A ausência de atos verificados não significa ausência de instrumentos."));
         pagebar.replaceChildren();
