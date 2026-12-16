@@ -1396,9 +1396,10 @@
     card.append(lpEl("small","lp-library-status",(lpLegalStatusLabels[r.legalStatus]||"Vigência por validar")+(r.published?" · publicado "+r.published:"")+(r.legalChecked?" · verificado "+r.legalChecked:"")+(r.zone?" · associação nominal; confirmar limites":"")));
     const buttons=lpEl("div","lp-docbuttons");
     if(r.alternativeUrl)amlLink(buttons,r.alternativeLabel,r.alternativeUrl);
-    amlLink(buttons,r.alternativeUrl?"Fonte municipal":r.municipalUrl?"Abrir planta municipal":r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.municipalUrl||r.url);
+    amlLink(buttons,r.alternativeUrl?(r.url.startsWith("https://diariodarepublica.pt/")?"Abrir diploma":"Fonte municipal"):r.municipalUrl?"Abrir planta municipal":r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.municipalUrl||r.url);
     if(r.legalSource&&r.legalSource!==r.url&&r.legalSource!==r.source&&/^https:\/\/diariodarepublica\.pt\/dr\//.test(r.legalSource))amlLink(buttons,r.legalStatus==="revogado"?"Ver revogação":"Diário da República",r.legalSource);
     if(r.relatedLegalSource)amlLink(buttons,"Retificação",r.relatedLegalSource);
+    if(r.noticeUrl)amlLink(buttons,r.noticeLabel,r.noticeUrl);
     if(r.source&&r.source!==r.url)amlLink(buttons,r.municipalUrl?"Aviso no Diário da República":"Página de origem",r.source);
     if(r.parts){
       const parts=lpDetail("Regulamentos por plano","lp-more");
@@ -3673,6 +3674,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        detail:detail?[failed.length?"Sem resposta · "+[...new Set(failed)].join(", "):"",partial.length?"Resposta parcial · "+[...new Set(partial)].join(", "):""].filter(Boolean):[]};
    });
  }
+ const lpParkingSheet=["Folha 7 · Acessibilidades e Transportes · SNIT 2020","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1106_1312020_Or_7.jpg"];
+ const lpParkingKey=["Legenda da folha 7","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/PDM/Ordenamento/pdm1106_1312020_or_7_leg.jpg"];
+ const lpMarchanteName=/^(?:pu|plano de urbanizacao) (?:da )?ribeira do marchante$/;
+ function lpSesimbraPlan(ctx,name){
+   return ctx.hits.some(h=>lpReportKind(h)==="instrument"&&[h.d.label,...(h.features||[]).map(f=>f.properties?.NOME)].some(n=>name.test(amlNorm(n||""))));
+ }
  function lpSelectionGaps(ctx){
    const gaps=[...(ctx.sourceGaps||[])];
    // Limitações verificadas do conjunto de camadas. Nunca sugerir incidência de um plano.
@@ -3693,6 +3700,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(Object.hasOwn(limits,name))gaps.push({general:limits[name]===manual,message:titleCase(name)+" · "+limits[name],link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]]});
      if(name==="oeiras"&&!ctx.hits.some(h=>lpReportIsPermit(h.d)))
        gaps.push({message:"Oeiras · loteamentos sem consulta automática. O portal municipal não respondeu no teste de acesso.",link:["Oeiras Interativa · verificar loteamentos","https://oeirasinterativa.oeiras.pt/#/ig/home"]});
+   }
+   if(ctx.zones.some(z=>amlNorm(z.p?.municipio)==="sesimbra"&&amlNorm(z.p?.designacao_no_plano)==="urbano/urbanizavel")){
+     gaps.push({message:"Faltam no edital a planta 0.1 e os extratos 1 a 4. Confirme se a suspensão ou alguma exceção abrange o terreno.",link:["Edital 35/2025","https://www.sesimbra.pt/cmsesimbra/uploads/document/file/18882/edital_35_pdm.pdf"]});
+   }
+   if(ctx.municipalities?.some(m=>amlNorm(m)==="sesimbra")&&lpSesimbraPlan(ctx,lpMarchanteName)){
+     gaps.push({message:"Ribeira do Marchante · falta a planta das exceções no PDF do edital do PU.",link:["Edital 36/2025","https://www.sesimbra.pt/cmsesimbra/uploads/document/file/18883/edital_36_ribeira_do_marchante.pdf"]});
    }
    const palmelaOnly=ctx.municipalities?.length===1&&amlNorm(ctx.municipalities[0])==="palmela";
    const mapLink=palmelaOnly?["Palmela · consultar plantas municipais",lpMapPortals.palmela]:["SNIT · consultar planos",amlSnit];
@@ -3730,6 +3743,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpShowGaps(host,ctx,links=null){
    const gaps=lpSelectionGaps(ctx);
+   if(!links&&lpParkingMunicipality(ctx)==="lisboa"&&ctx.zones.some(z=>amlNorm(z.p?.classe_2021)==="solo urbano"&&/habitacional|atividades economicas|espaco central/.test(amlNorm(z.p?.categoria_2021)))
+      &&!ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id)||lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d))){
+     gaps.push({message:"Estacionamento · confirme a zona na carta.",link:lpParkingSheet});
+   }
    if(!gaps.length)return;
    if(!links&&gaps.length===1&&gaps[0].general){
      const row=lpEl("div","lp-note lp-gap");
@@ -3750,6 +3767,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const row=lpEl("div","lp-gap");
      row.append(lpEl("span","",[...messages].join(" "))," ");
      amlLink(row,...link);links?.remember(link[1]);
+     if(link===lpParkingSheet){row.append(" · ");amlLink(row,...lpParkingKey);}
      if(details.length){
        const extra=links?row:lpDetail("Ver camadas afetadas","lp-more");
        for(const label of details)extra.append(lpEl("div","",label));
@@ -4890,7 +4908,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        return;
      }
      if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
-     note("Confirme os planos específicos e a zona de estacionamento na Planta de Acessibilidades e Transportes. Se houver várias zonas, verifique qual ocupa a maior área do lote ou parcela.");
+     note("Confirme manualmente a zona de estacionamento na folha 7. Se houver várias, verifique qual ocupa a maior área do lote ou parcela.");
      if(housing||commerce){
        const table=lpEl("table","lp-r-table");
        function row(values,tag="td"){
@@ -4921,14 +4939,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }else note("Verifique o uso específico, o regime dos pesados e os estudos de impacte de tráfego e transportes. "+general);
      cite("Lisboa · PDM, arts. 74.º a 79.º",url,"74");
      if(inputs.parking?.city==="lisboa"){
-       cite("Quadro de áreas por veículo · art. 75.º, n.º 2","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Regulamento_PDM.pdf#page=63");
+       cite("Quadro de áreas por veículo · art. 75.º, n.º 2","https://files.diariodarepublica.pt/2s/2020/10/202000000/0029500376.pdf#page=63");
        cite("Impacte relevante ou semelhante · RMUEL, art. 6.º","https://diariodarepublica.pt/dr/detalhe/aviso/16520-2021-170514529","6");
      }
-     cite("Planta de Acessibilidades e Transportes · zonas A a D","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Planta_Acessibilidades_Transportes.pdf");
-     cite("Anexo X · privativo","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_X_Regulamento_PDM.pdf#page=2");
-     cite("Anexo XI · público","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XI_Regulamento_PDM.pdf#page=2");
-     cite("Anexo XII · pesados","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XII_Regulamento_PDM.pdf#page=2");
-     cite("Manual da CML · cálculo por uso","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Manual_tecnico_PDM.pdf#page=32");
+     cite(...lpParkingSheet);
+     cite(...lpParkingKey);
+     cite("Anexo X · privativo · DR 2012","https://files.diariodarepublica.pt/2s/2012/08/168000000/3027530377.pdf#page=101");
+     cite("Anexos XI e XII · público e pesados · DR 2012","https://files.diariodarepublica.pt/2s/2012/08/168000000/3027530377.pdf#page=103");
      return;
    }
    if(m==="palmela"&&(housing||commerce||industry||inputs.use==="Turismo")){
@@ -5017,23 +5034,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(m==="sesimbra"){
      const doc="https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982";
-     const maps="https://www.sesimbra.pt/cmsesimbra/uploads/document/file/";
      const pu="https://files.diariodarepublica.pt/2s/2008/07/126000000/2912029125.pdf";
      const zone=ctx.zones.length===1?amlNorm(ctx.zones[0].p.designacao_no_plano):"";
      const urban=zone==="urbano/urbanizavel",localPlan=ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>["instrument","procedure"].includes(lpReportKind(h)));
      const ref=/^(?:espaco(?: residencial)? |espacos(?: residenciais)? )?h[34]$/.test(zone);
      const showSubzone=ref&&!localPlan&&(housing||commerce||inputs.use==="Turismo");
-     const showLocal=urban||ref&&localPlan;
+     const quinta=lpSesimbraPlan(ctx,/^(?:pu|plano de urbanizacao) (?:da )?quinta do conde$/);
+     const marchante=lpSesimbraPlan(ctx,lpMarchanteName);
      if(showSubzone){
        note("Sesimbra · referência H3 e H4. Confirmar a qualificação atual e as regras locais que podem alterar a dotação.");
        if(housing)lpReportTable(section,[["Total por fogo","1,5 lugares"],["Componente pública","0,5 lugares por fogo, incluídos no total"]]);
        else note(commerce?"Comércio, serviços e similares de hotelaria · 1 lugar por 50 m² no total e a mesma dotação pública. Não somar as duas linhas.":"Unidades hoteleiras · 0,75 lugares por quarto no total. Confirmar o enquadramento do empreendimento.");
      }else{
-       note("Sesimbra · dotação por confirmar. A classificação urbana genérica não identifica a subzona. Verificar a planta, os planos de urbanização e de pormenor e o título antes de usar os rácios do PDM.");
-       if(showLocal){
-         section.append(lpEl("strong","","Regras locais a verificar · sem atribuição ao terreno"));
-         note("Vila de Sesimbra (U01) · o art. 81.º distingue novas construções sem demolição prévia em H5 do programa de conjunto em H6. Não transpor os lugares do conjunto para cada lote.");
-         note("Quinta do Conde · verificar primeiro o PU. No Pinhal do General, o plano de pormenor prevalece na sua área. O art. 11.º do PU distingue loteamento de edificação.");
+       note(urban?"Sesimbra · a classificação não distingue a subzona. Confirme a planta e o plano local antes de calcular os lugares.":"Sesimbra · confirme a dotação para este uso e os parâmetros do plano ou título aplicável.");
+       if(quinta){
+         section.append(lpEl("strong","","PU da Quinta do Conde · referências sem atribuição ao terreno"));
+         note("Verifique se o terreno está no Pinhal do General e se prevalece o plano de pormenor. O art. 11.º do PU distingue loteamento de edificação.");
          if(housing){
            note("Edificação residencial no PU · no lote, pelo menos 1 lugar privado por fogo* ou 1 por 120 m² de superfície total de pavimentos (STP). *Acresce 1 lugar se a STP por fogo for igual ou superior a 150 m².");
            note("Área central e HC1 a HC3 · verificar estacionamento privado em cave e acessos. HB2 · nos lotes com frente de 5 m, é proibida a garagem e o estacionamento faz-se no espaço público frontal.");
@@ -5041,22 +5057,19 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          if(commerce)note("Nas edificações, conferir o quadro do PU para o terciário por superfície total de pavimentos ou unidade de comércio e serviços.");
        }
      }
-     note("Nas áreas urbanizáveis, cruzar o limite com a planta 0.1 e os extratos 1 a 4 das exceções à suspensão e verificar atos posteriores.");
      note(general);
      if(showSubzone){
        cite("Sesimbra · PDM, art. 103.º, n.º 4",doc,"103");
        cite("H4 · remissão do art. 104.º, n.º 5",doc,"104");
      }else cite("Sesimbra · PDM, art. 122.º, n.º 3",doc,"122");
-     if(showLocal){
-       cite("Vila · art. 81.º",doc,"81");
-       cite("Planta 1.1 · Sesimbra, Santana e Zambujal",maps+"11776/1_1_sesimbra_santana_zambujal.pdf");
-       cite("Planta 2.1 · Alfarim",maps+"11773/2_1_alfarim.pdf");
-       cite("Planta 3.1 · Quinta do Conde e Casal do Sapo",maps+"11777/3_1_quinta_conde_casal_sapo.pdf");
+     if(urban&&!localPlan)cite("Sesimbra · consultar as plantas municipais","https://www.sesimbra.pt/viver/urbanismo/planos-e-programas-territoriais");
+     if(marchante)cite("Marchante · zonamento e condicionantes de 2009","https://files.diariodarepublica.pt/2s/2009/02/037000000/0745407461.pdf#page=8");
+     if(quinta){
+       cite("Quinta do Conde · planta de zonamento","https://www.sesimbra.pt/cmsesimbra/uploads/writer_file/document/160/PlantadeZonamento_Final.pdf");
        cite("PU · art. 4.º",pu+"#page=2");
        cite("PU · art. 11.º",pu+"#page=3");
        if(housing)cite("PU · arts. 15.º e 17.º",pu+"#page=4");
      }
-     cite("Edital 35/2025 · exceções à suspensão",maps+"18882/edital_35_pdm.pdf");
      return;
    }
    if(m!=="setubal"){
