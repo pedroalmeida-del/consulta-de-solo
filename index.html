@@ -1177,13 +1177,13 @@
       return false;
     }
     const valid=p=>Array.isArray(p)&&Number.isFinite(p[0])&&Math.abs(p[0])<=180&&Number.isFinite(p[1])&&Math.abs(p[1])<=90;
-    let limited=!!data.limited;
+    let unreadable=false;
     const features=data.features.filter(f=>{
       const g=f?.geometry,lines=g?.type==="MultiLineString"?g.coordinates:g?.type==="LineString"?[g.coordinates]:[];
-      if(!Array.isArray(lines)||!lines.length){limited=true;return false;}
+      if(!Array.isArray(lines)||!lines.length){unreadable=true;return false;}
       let hit=false;
       for(const line of lines){
-        if(!Array.isArray(line)||line.length<2||!line.every(valid)){limited=true;continue;}
+        if(!Array.isArray(line)||line.length<2||!line.every(valid)){unreadable=true;continue;}
         let distinct=false;
         for(let i=1;i<line.length;i++){
           const a=line[i-1],b=line[i];
@@ -1191,32 +1191,41 @@
           distinct=true;
           if(hit||touches(a,b)){hit=true;break;}
         }
-        if(!distinct)limited=true;
+        if(!distinct)unreadable=true;
       }
       return hit;
     });
-    return {features,limited};
+    return {features,unreadable,limited:!!data.limited||unreadable};
   }
   function lpOgcMatchedCount(data){
     const total=data.numberMatched;
     return Number.isSafeInteger(total)&&total>=0?total:0;
   }
-  // Validar antes de filtrar. Ignorar uma feição ilegível pode fazer a vizinha parecer a única classe.
-  function lpCheckCrus(page){
-    const ring=r=>{
-      if(!Array.isArray(r)||r.length<4||!r.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90))return false;
+  // Validar antes de testar incidências. Uma geometria ilegível não é uma resposta vazia.
+  function lpReadablePolygon(g){
+    const ringArea=r=>{
+      if(!Array.isArray(r)||r.length<4||!r.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90))return NaN;
       const [x,y]=r[0],end=r[r.length-1];
-      if(end[0]!==x||end[1]!==y)return false;
+      if(end[0]!==x||end[1]!==y)return NaN;
       let twice=0;
       for(let i=1;i<r.length-1;i++)twice+=(r[i][0]-x)*(r[i+1][1]-y)-(r[i+1][0]-x)*(r[i][1]-y);
-      return twice!==0;
+      return Math.abs(twice);
     };
-    const polygon=p=>Array.isArray(p)&&p.length>0&&p.every(ring);
-    const valid=f=>{
-      const g=f?.geometry;
-      return f?.type==="Feature"&&!!f.properties?.municipio&&(g?.type==="Polygon"?polygon(g.coordinates):
-        g?.type==="MultiPolygon"&&Array.isArray(g.coordinates)&&g.coordinates.length>0&&g.coordinates.every(polygon));
+    const polygon=p=>{
+      if(!Array.isArray(p)||!p.length)return false;
+      let net=ringArea(p[0]);
+      for(let i=1;i<p.length;i++){
+        const hole=ringArea(p[i]);
+        if(!(hole>0))return false;
+        net-=hole;
+      }
+      return net>0;
     };
+    return g?.type==="Polygon"?polygon(g.coordinates):
+      g?.type==="MultiPolygon"&&Array.isArray(g.coordinates)&&g.coordinates.length>0&&g.coordinates.every(polygon);
+  }
+  function lpCheckCrus(page){
+    const valid=f=>f?.type==="Feature"&&!!f.properties?.municipio&&lpReadablePolygon(f.geometry);
     if(page?.type!=="FeatureCollection"||!Array.isArray(page.features)||!page.features.every(valid))
       throw Object.assign(Error("Resposta CRUS inválida"),{unreadable:true});
   }
@@ -2575,12 +2584,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  async function ogcFeatures(s,bbox,signal){
    if(s.d.type==="local"){if(!s.cache){let d=await json(s.d.url,signal);s.cache=lpCheckPolygonData(d,s.d.remote);}let b=bbox.split(",").map(Number);let features=s.cache.filter(f=>{let g=f.geometry;if(!g)return false;let pts=g.coordinates.flat(Infinity);let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(let i=0;i<pts.length;i+=2){x0=Math.min(x0,pts[i]);x1=Math.max(x1,pts[i]);y0=Math.min(y0,pts[i+1]);y1=Math.max(y1,pts[i+1]);}return x1>=b[0]&&x0<=b[2]&&y1>=b[1]&&y0<=b[3];});return {features,limited:false};}
    const features=[];
+   const srupAreas=s.d.group==="Condicionantes vetoriais DGT"&&!s.d.linear;
    let url=s.d.url+"?"+params({bbox,limit:500,f:"json"}),pages=0,matched=0,incomplete=false;
    while(url&&pages++<4){
      const page=await lpSrupPage(url,signal);
      if(s.d.id==="crus")lpCheckCrus(page);
      if(!Array.isArray(page?.features))throw Object.assign(Error("Resposta inválida"),{unreadable:true});
-     if(s.d.linear||s.d.id==="cad"){
+     if(srupAreas||s.d.linear||s.d.id==="cad"){
        const n=page.numberMatched;
        if(page.type!=="FeatureCollection"||!Number.isSafeInteger(n)||n<0||(pages>1&&n!==matched)
          ||(page.numberReturned!=null&&page.numberReturned!==page.features.length))incomplete=true;
@@ -2597,6 +2607,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(ids.some(id=>!id)||new Set(ids).size!==features.length||matched!==features.length)incomplete=true;
    }
    if(s.d.linear&&(matched!==features.length||new Set(features.map(f=>f?.id??f?.properties?.fid)).size!==features.length))incomplete=true;
+   if(srupAreas){
+     const readable=features.filter(f=>f?.type==="Feature"&&lpReadablePolygon(f.geometry));
+     const unreadable=readable.length!==features.length;
+     const ids=readable.map(f=>f.id??f.properties?.fid).filter(id=>id!=null).map(String);
+     const limited=incomplete||!!url||matched!==features.length||unreadable||new Set(ids).size!==ids.length;
+     return {features:readable,limited,unreadable};
+   }
    return {features,limited:incomplete||!!url||matched>features.length};
  }
  async function wmsMeta(s,signal){if(s.wms)return s.wms;let xml=await (await get(s.d.url+"?service=WMS&request=GetCapabilities&version=1.3.0",signal)).text();let doc=new DOMParser().parseFromString(xml,"application/xml");const direct=(n,key)=>Array.from(n.children).find(c=>c.localName===key);
@@ -3030,7 +3047,18 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
   retryButton.onclick=async()=>{
     if(seq!==clickSeq||selectedParcel||pointSignal.aborted||done!==active.length||!failedSources.length)return;
     const pending=failedSources.splice(0);
-    fail-=pending.length;done-=pending.length;pointReady=false;retryButton.hidden=true;
+    for(const {s} of pending){
+      const id=s.d.id;
+      if(!pointData.get(id)?.limited){fail--;continue;}
+      partial--;
+      pointData.delete(id);
+      if(!pointCards.has(id))continue;
+      pointCards.get(id).remove();pointCards.delete(id);
+      if(!--conds)cList.append(cEmpty);
+      const key="here-"+id,overlay=localView?.layers.get(key);
+      if(overlay){map.removeLayer(overlay);localView.layers.delete(key);lpUpdateKey();}
+    }
+    done-=pending.length;pointReady=false;retryButton.hidden=true;
     update();
     for(const {s,line} of pending){
       if(seq!==clickSeq||pointSignal.aborted)return;
@@ -3055,7 +3083,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       else data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));
     }
     else{if(seq===clickSeq){line.textContent=s.d.label+" — visualização apenas, incidência não verificada";partial++;}return;}
-    if(seq!==clickSeq)return;pointData.set(s.d.id,data);let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":"sem resultados")+(data.limited?" (parcial)":"");
+    if(seq!==clickSeq)return;pointData.set(s.d.id,data);let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":data.unreadable?"geometria inválida":"sem resultados")+(data.limited?" (parcial)":"");
+    if(data.limited&&s.d.group==="Condicionantes vetoriais DGT")failedSources.push({s,line});
     if(s.d.id==="renv"&&lpRenGap({municipalities:currentMunicipality}))line.textContent+=" · cobertura municipal por confirmar";
     if(s.d.id==="ranv"&&lpRanGap({municipalities:currentMunicipality}))line.textContent+=" · cobertura municipal por confirmar";
     if(n&&s.d.renChange==="Exclusao"){
@@ -3231,7 +3260,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       redraw.type="button";redraw.onclick=()=>document.getElementById("aml-draw").click();areaOut.append(redraw);
       return;
     }
-    if(total>50000000){areaLine("Terreno demasiado extenso","Limite de 50 km² por análise, para proteger os serviços públicos.");return;}
+    if(total>50000000){lpPdfWaiting(false,true);areaLine("Terreno demasiado extenso","Limite de 50 km² por análise, para proteger os serviços públicos.");return;}
     geometryValid=true;
     lpParcelView(seq,parcel);
     const hero=lpEl("div","lp-area-hero"),size=lpEl("div","lp-land-size");
@@ -3254,7 +3283,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       if(answers.has(id))return answers.get(id);
       try{
         const response=await load();
-        if(seq===areaSeq)answers.set(id,response);
+        if(seq===areaSeq){
+          if(response.limited&&state[id]?.d.group==="Condicionantes vetoriais DGT")failures.add(id);
+          else answers.set(id,response);
+        }
         return response;
       }catch(error){failures.add(id);throw error;}
     }
@@ -3289,10 +3321,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       const coverage={municipalities:[...munis]};
       const gap=s.d.id==="ranv"?lpRanGap(coverage):s.d.id==="renv"?lpRenGap(coverage):s.d.id==="renl"&&(lpRenGap(coverage)||lpRenLineNote(coverage));
       if(s.d.linear){
-        const {features,limited}=lpLineContacts(data,parcel.geometry,t.bbox(parcel)),linearHit=features.length>0;
-        areaData.set(s.d.id,{d:s.d,g:null,limited,features,linearHit});
-        if(limited)areaUnavailable++;
-        const info=linearHit?"Contacto cartográfico · sem área calculada":gap?"Cobertura municipal por confirmar":"Sem contacto nos dados devolvidos";
+        const {features,limited,unreadable}=lpLineContacts(data,parcel.geometry,t.bbox(parcel)),linearHit=features.length>0;
+        areaData.set(s.d.id,{d:s.d,g:null,limited,unreadable,features,linearHit});
+        if(limited){areaUnavailable++;failures.add(s.d.id);answers.delete(s.d.id);}
+        const info=linearHit?"Contacto cartográfico · sem área calculada":unreadable?"Geometria inválida":limited?"Incidência por confirmar":gap?"Cobertura municipal por confirmar":"Sem contacto nos dados devolvidos";
         const next=hitRow(s.d.label,info+(limited?" · PARCIAL":""),features,s.d);
         if(linearHit){row.remove();layers.append(next);}else row.replaceWith(next);
         return;
@@ -3301,9 +3333,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       const contributors=s.d.scope==="lot"||["plot","lpp","lpu"].includes(s.d.id)||s.d.renChange?[]:null;
       const g=clipUnion(t,parcel,data.features,contributors,!!s.d.renChange);
       const features=contributors??data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f));
-      areaData.set(s.d.id,{d:s.d,g,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
+      areaData.set(s.d.id,{d:s.d,g,unreadable:data.unreadable,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&data.unreadable?"Geometria inválida · consulta parcial":!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
       const next=hitRow(s.d.label,info,g?features:[],s.d);if(area>0){row.remove();layers.append(next);}else row.replaceWith(next);
-    }catch(e){if(seq===areaSeq){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
+    }catch(e){if(seq===areaSeq){failures.add(s.d.id);answers.delete(s.d.id);areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
     let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
     if(seq===areaSeq){for(const x of areaData.values()){if(!x.g||["omit","context"].includes(lpReportKind(x)))continue;const a=t.area(x.g);if(a>0&&a<=.01)residuals.push(x.d.label);}
       let exactLot=lpSingleLot(t,areaData,total);
@@ -3906,7 +3938,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(!groups.has(key))groups.set(key,{local,link,failed:[],partial:[]});
      const group=groups.get(key);
      if(permit)group.link=name==="palmela"?lpPalmelaOffice:lpOdivelasOffice;
-     (result?group.partial:group.failed).push(d.label);
+     (result?group.partial:group.failed).push(d.label+(result?.unreadable?" · geometria inválida":""));
    }
    return [...groups].map(([key,{local,link,failed,partial}])=>{
      const lines=[],labels=[...new Set([...failed,...partial])],detail=labels.length>3;
