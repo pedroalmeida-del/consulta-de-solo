@@ -5753,7 +5753,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      h.features?.some(f=>lpDocZoneMatches({mapMatch},[],h.d,f.properties)));
  }
  function lpCampusLot(c){
-   return lpCampusSelection?.key===lpCurrentScenarioKey()&&lpCampusHit(c)?lpCampusSelection.id:"";
+   return lpCampusSelection&&lpCampusHit(c)&&lpCampusSelection.key===(c.token||lpCurrentScenarioKey())?lpCampusSelection.id:"";
  }
  function lpCampusBox(host,c,inputs=null){
    if(!lpCampusHit(c))return;
