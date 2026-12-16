@@ -14,8 +14,12 @@ const samples=[
   {id:'palmela-58',city:'palmela',pt:[-8.91232068674789,38.63988629469855],layers:[0,3],lot:58,oid:2954,amendments:[3],expect:/27,45 m² de construção em cave/},
   {id:'palmela-198',city:'palmela',pt:[-8.910280272260923,38.63886318811724],layers:[0,3],lot:198,oid:7226,amendments:[2,4],expect:/fração O, loja 14/},
   {id:'limite-lote',city:'palmela',pt:[-8.911575505771543,38.638908850204125],layers:[0,3],expect:/Plantas com aditamentos distintos \(3, 4\)/},
+  {id:'079-7',city:'palmela',pt:[-8.882815273056611,38.57395828662785],oid079:2017,fid:[236005],layers:[0,3],expect:/180 m² de área bruta/},
+  {id:'079-11',city:'palmela',pt:[-8.882767735056092,38.57359561790163],oid079:2921,fid:[236005],layers:[0,3],expect:/150 m² de construção/},
+  {id:'079-15',city:'palmela',pt:[-8.881329742260602,38.573604725238525],oid079:2938,fid:[236005],layers:[0,3],expect:/356 m² de construção/},
 ];
-const cases=process.argv.includes('--seixal-lotes')?samples.filter(c=>c.id.startsWith('seixal-')):samples;
+const filter=process.argv.includes('--seixal-lotes')?'seixal-':process.argv.includes('--palmela-079')?'079-':'';
+const cases=samples.filter(c=>c.id.startsWith(filter));
 const remote=new Map([
   ['https://ogcapi.dgterritorio.gov.pt/collections/crus/items','crus'],
   ['https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer/0/query',0],
@@ -83,6 +87,11 @@ try{
         assert.deepEqual(c.observed[3],[7226]);
         assert.match(quick,/Lote por confirmar/);
         assert.doesNotMatch(quick,/Lote cartográfico 198|fração O, loja 14/);
+      }
+      if(c.oid079){
+        assert.deepEqual(c.observed[0],[1295]);
+        assert.deepEqual(c.observed[3],[c.oid079]);
+        assert.match(quick,/1\s?000 m² indicados/);
       }
       if(c.lot){
         assert.deepEqual(c.observed[0],[1214]);
@@ -153,7 +162,7 @@ try{
     }
   }
 }finally{await h.close();}
-await fs.writeFile(cases===samples?'test-output/piloto-aml.json':'test-output/piloto-seixal-lotes.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
+await fs.writeFile('test-output/piloto-'+(filter==='079-'?'palmela-079':filter?'seixal-lotes':'aml')+'.json',JSON.stringify({checkedAt:new Date().toISOString(),results,problems},null,2));
 assert.deepEqual(problems,[]);
 assert.equal(results.length,cases.length);
 console.log('Pontos com respostas CRUS e camadas indicadas reais. As restantes fontes e imagens são simuladas.');
