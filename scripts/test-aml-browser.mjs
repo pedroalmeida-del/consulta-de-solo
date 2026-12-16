@@ -1269,6 +1269,73 @@ async function verifyOfferPosition({page,state}){
   }finally{await page.setViewportSize(original);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+// Os atributos e pontos são da CRUS. Os quadrados de teste simulam a geometria.
+async function verifySetubalChanges({page,state,select}){
+  const sample=fixtures.find(f=>f.municipio==='setubal'),previous=page.viewportSize();
+  const quick=page.locator('#lp-point-quick'),report=page.locator('#lp-preview-content');
+  const data=[
+    [202502,'Espaço Habitacional','Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II',0.86835,[-8.8741703,38.5209029],'espaço habitacional consolidado de tipo II'],
+    [202528,'Espaço Habitacional','Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II',3.00497,[-8.8658414,38.5169891],'espaço central consolidado'],
+    [202569,'Espaço Verde','Solo Urbano - Espaços Verdes de Recreio e Lazer',2.58543,[-8.8707249,38.5324418],'só parte da zona verde'],
+    [202460,'Espaço de Atividades Económicas','Solo Urbano - Espaços de Atividades Económicas - Espaços de Terciário a Consolidar',3.14663,[-8.8788075,38.5479466],'espaço habitacional a consolidar de tipo II']
+  ];
+  const sheet='a[href$="PDM1512_1292026_Or_C2.1.jpg"]';
+  const notice=async(scope,text)=>{
+    const value=await scope.innerText();
+    assert.equal(value.split(text).length,2,value.slice(0,440));
+    assert.match(value,/CRUS 2025/);
+    assert.doesNotMatch(value,/Cartografia anterior|Classificação por conferir na carta|61,1|art\. 123\.|admissibilidade por confirmar/i);
+    assert.equal(await scope.locator(sheet).count(),1);
+  };
+  try{
+    await page.setViewportSize({width:390,height:844});
+    for(const [fid,categoria_2021,designacao_no_plano,area_ha,pt,text] of data){
+      const f={...sample,pt,fid},zone=feature(f);
+      Object.assign(zone.properties,{fid,dtcc:'1512',classe_2021:'Solo Urbano',categoria_2021,designacao_no_plano,area_ha,
+        registo_ou_deposito:'03.15.12/PDM/03/2025/20',data_pub_origem:'2025-01-28T00:00:00'});
+      state.testZones=[zone];
+      await select(f);await notice(quick,text);
+      assert.match(await quick.innerText(),/Capacidade por determinar/);
+      if(fid!==202569)continue;
+      await preview(page);await notice(report,text);
+      assert.match(await report.innerText(),/pode continuar em espaço verde/);
+      await closeDialogs(page);
+      const other={...zone,properties:{...zone.properties,fid:999},id:999};
+      const nextTo={...zone,geometry:feature({...f,pt:[pt[0]+.0001,pt[1]]}).geometry};
+      const land=page.locator('#aml-area-results .lp-decision');
+      const analyse=async zones=>{
+        state.testZones=zones;
+        await page.reload({waitUntil:'domcontentloaded'});
+        await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(f)))});
+        await land.locator('.lp-area-split').waitFor();
+      };
+      await analyse([nextTo,other]);
+      assert.doesNotMatch(await land.innerText(),/só parte da zona verde/);
+      // Duas manchas com a mesma designação, só uma revista. Ambas têm área no terreno.
+      const west=feature({...f,pt:[pt[0]-.00002,pt[1]]}).geometry;
+      const east=feature({...f,pt:[pt[0]+.00008,pt[1]]}).geometry;
+      const [id,cat,d,ha]=data[1],attrs={...zone.properties,categoria_2021:cat,designacao_no_plano:d,area_ha:ha};
+      const revised={...zone,id,geometry:east,properties:{...attrs,fid:id}};
+      const adjacent={...other,geometry:west,properties:{...attrs,fid:other.id}};
+      await analyse([adjacent,revised]);
+      await notice(land,data[1][5]);
+      assert.doesNotMatch(await land.innerText(),/quase toda|só parte da zona verde/);
+      await analyse([{...adjacent,properties:{...adjacent.properties,data_pub_origem:'2026-09-30'}},revised]);
+      assert.doesNotMatch(await land.innerText(),/espaço central consolidado|CRUS 2025/);
+      await analyse([{...other,geometry:nextTo.geometry},zone]);
+      await notice(land,text);
+      await page.locator('#aml-export').evaluate(b=>b.click());await page.locator('#lp-report-generate').click();
+      await page.locator('#lp-report-preview').waitFor();
+      await notice(report,text);
+      await closeDialogs(page);
+      await page.reload({waitUntil:'domcontentloaded'});
+      state.testZones=[{...zone,properties:{...zone.properties,data_pub_origem:'2026-09-30'}}];
+      await select(f);
+      assert.doesNotMatch(await quick.innerText(),/só parte da zona verde|CRUS 2025/);
+    }
+  }finally{delete state.testZones;await closeDialogs(page);await page.setViewportSize(previous);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyLandSummary({page,state}){
   const sample=fixtures.find(f=>f.municipio==='setubal'),zone=feature(sample);
   const props=zone.properties,previous=page.viewportSize();
@@ -3057,6 +3124,7 @@ async function run() {
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);
     await verifyLandSummary(harness);
+    await verifySetubalChanges(harness);
     await verifyToolbarPress(harness);
     await verifyOfferPosition(harness);
     await verifyCaves(harness);
