@@ -1980,7 +1980,7 @@
       }else body.append(lpEl("p","lp-note","Lote sem ficha individual nesta biblioteca. Consulte o alvará e as alterações."));
     }
   }
-  function lpInventoryCard(r,showMunicipio=true,terms=[]){
+  function lpInventoryCard(r,showMunicipio=true,terms=null){
     if(r.palmela){
       const files=lpPalmelaFiles(r.palmela);
       if(files.length){
@@ -1991,7 +1991,7 @@
         r={...r,links:[...additions,...links],note:id==="268"?"O aditamento corrige a mesma alteração.":id==="088"?"O índice municipal aponta para o título 066. Aqui encontra o título 088.":"O índice aponta para o protocolo do 198. A cópia associada ao 218 coincide nas datas e deliberações."};
       }
     }
-    const hasLots=!!lpInventoryLots(r).length;
+    const hasLots=terms!==null&&!!lpInventoryLots(r).length;
     const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length&&!hasLots?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year&&!hasLots?"Ano indicado: "+r.year:"",r.freguesia,hasLots?"":r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else if(!hasLots)node.append(lpEl("p","lp-note",r.note));if(hasLots)lpInventoryLotPicker(node,r,terms);const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
   // Na pesquisa manual, aceitar zeros à esquerda. A associação automática continua a exigir o identificador exato.
   function lpInventorySearch(r,terms){
