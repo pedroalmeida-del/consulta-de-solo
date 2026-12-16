@@ -294,6 +294,9 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="157b00/37173717.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
+    assert.equal(await scope.locator('a[href$="mainPDM.html#013"]').count(),Number(fixture.municipio==='amadora'));
+    assert.equal(await scope.locator('a[href$="/0029500376.pdf#page=25"]').count(),Number(fixture.municipio==='lisboa'));
+    assert.equal(await scope.locator('a[href*="pp_tren_alto_mira"]').count(),0);
     assert.equal(await scope.locator('a[href*="viewer=LxInterativa.LXi"]').count(),fixture.municipio==='lisboa'?1:0);
     assert.equal(await scope.locator('.lp-gap a[href*="oeirasinterativa.oeiras.pt/#/ig/home"]').count(),fixture.municipio==='oeiras'?1:0);
     assert.equal(await scope.locator('.lp-gap a[href*="portalautarquico.dgal.gov.pt/pt-PT/entidades_locais/concelhos/oeiras/"]').count(),fixture.municipio==='oeiras'?1:0);
@@ -908,7 +911,7 @@ async function verifyCaves({page,select,state}){
 async function verifyToolbarPress({page,state}){
   const initial=page.viewportSize(),sample=fixtures.find(f=>f.municipio==='palmela');
   // Fazer chegar a última camada ou a sugestão de parcela entre pressionar e soltar.
-  for(const width of [1440,390])for(const cad of [false,true]){
+  for(const [width,delayed] of [[1440,false],[390,false],[390,true]])for(const cad of [false,true]){
     const touch=width===390?await page.context().newCDPSession(page):null;
     const pattern=cad?'**/collections/cadastro/items?*':'**/GestaoUrbanistica/MapServer/0/query?*';
     const properties=cad?{}:{objectid:1250,nprocesso:'L-33/87',numalvara:'173',sitproc:'Emissão de Alvará'};
@@ -940,16 +943,25 @@ async function verifyToolbarPress({page,state}){
       });
       const button=page.locator('#lp-open-pdf'),before=await button.boundingBox();
       const point={x:Math.round(before.x+before.width/2),y:Math.round(before.y+before.height/2)};
-      if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+      if(delayed)await button.dispatchEvent('pointerdown',{isPrimary:true,pointerType:'touch',pointerId:29,button:0});
+      else if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
       else{await page.mouse.move(point.x,point.y);await page.mouse.down();}
       release();
       if(cad)await page.waitForFunction(()=>!document.querySelector('#lp-cad-offer').hasAttribute('aria-busy'));
       else await done();
       const after=await button.boundingBox();
-      if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      if(delayed){
+        // Reproduzir um clique de compatibilidade posterior à atualização visual.
+        await button.dispatchEvent('pointerup',{isPrimary:true,pointerType:'touch',pointerId:29,button:0});
+        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+        assert.equal((await button.boundingBox()).y,before.y,'O botão deslocou-se antes do clique de compatibilidade');
+        await page.mouse.click(point.x,point.y);
+      }else if(touch)await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       else await page.mouse.up();
       assert.equal(before.y,after.y,'O botão da ficha deslocou-se durante o gesto');
-      await page.locator('#lp-report-dialog').waitFor();
+      await page.locator('#lp-report-dialog').waitFor().catch(error=>{
+        throw new Error('Ficha fechada após gesto '+JSON.stringify({width,cad,delayed,point}),{cause:error});
+      });
       await page.locator(cad?'#lp-cad-offer:not([hidden])':'#lp-local [data-layer="here-plot"]').waitFor({state:'attached'});
       await closeDialogs(page);
     }finally{
@@ -2113,8 +2125,25 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['199','2894','218']);
+  assert.deepEqual(await values(),['201','2886','218']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
+  await city.selectOption({label:'Amadora'});
+  assert.deepEqual(await values(),['5','168','1']);
+  await query.fill('Alto da Mira');
+  const plan=library.locator('article').filter({hasText:'Alto da Mira'});
+  const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
+  assert.equal(await plan.count(),2);
+  await scopeFilter.selectOption("all");
+  assert.equal(await plan.count(),6);
+  assert.equal(await plan.locator('a[href$="0483404838.pdf#page=5"]').count(),1);
+  await scopeFilter.selectOption("publicacao_confirmada");
+  await query.fill('São Brás lote 3');
+  const edital=plan.filter({hasText:'Edital 1/2010'});
+  await edital.locator('summary').click();
+  assert.equal(await edital.locator('.lp-doc-lot').count(),4);
+  assert.match(await edital.locator('.lp-doc-lot').nth(2).innerText(),/Lote 3 · 1252,12 m²\s+Construção final 145,35 m² · 1 piso\s+1 fogo · 3 lugares interiores/);
+  assert.match(await edital.innerText(),/0,30 m²/);
+  assert.equal(await edital.locator('a[href$="edital_1_2010.pdf#page=2"]').count(),1);
   await city.selectOption({label:'Palmela'});
   await query.fill('PDM 2026');
   const sheets=library.getByRole('link',{name:'Abrir planta municipal'});
@@ -2454,6 +2483,8 @@ async function verifyResidual({page, state}) {
   assert.match(await page.locator('#lp-point-quick').innerText(),/Contacto cartográfico com um elemento linear da REN/);
   await preview(page);
   assert.match(await page.locator('#lp-preview-content').innerText(),/Contacto cartográfico com um elemento linear da REN/);
+  for(const scope of [page.locator('#lp-point-quick'),page.locator('#lp-preview-content')])
+    assert.doesNotMatch(await scope.innerText(),/não contém registos lineares/);
   await closeDialogs(page);
   for (const mode of ['control','residual','linear','invalid']) {
     const residual=mode==='residual';
