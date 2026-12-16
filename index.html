@@ -5994,6 +5994,36 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      message:detail+" Com 2 pisos iguais seriam "+lpAreaLabel(limit/2)+" por piso. Até 2 fogos na regra de referência, sem multiplicar a área.",
      caveat:"Apenas para uma parcela inteira elegível. O IUL pode contar construção existente e caves, com exclusões. Confirme RAN, REN, recarga de aquíferos, risco de incêndio, revisão do PDM e medidas do aeroporto. Capacidade por verificar."};
  }
+ function lpVillageReference(c,area){
+   const z=c.zones[0],p=z.p,v=lpLegalVersion(p),od=v.m==="odivelas";
+   if(!od&&v.m!=="moita"||amlNorm(p.classe_2021||"")!=="solo rustico"||
+      amlNorm(p.categoria_2021||"")!=="aglomerado rural"||
+      amlNorm(p.designacao_no_plano||"")!==(od?"aglomerado rural":"solo rustico - aglomerados rurais"))return null;
+   const source={ref:od?"Odivelas · art. 19.º":"Moita · art. 16.º",
+     url:"https://diariodarepublica.pt/dr/detalhe/aviso/"+(od?"19978-2024-887067893":"10087-2025-914926343")};
+   const pending={...source,title:"Aglomerado rural",message:"Confirme o título, a planta em vigor e a área integral elegível antes de estimar."};
+   if(v.date!==(od?"2024-09-06":"2025-04-14")||amlNorm(p.situacao_pdm||"")!=="vigente"||
+      !c.complete||z.versionUnique!==true||c.pending||c.classificationPending||c.residuals?.length||!c.totalSources||
+      lpParkingMunicipality(c)!==v.m||lpCadMismatch(c)||c.lotOrigin||c.exactLot||c.pointLot||c.lotCheck?.blocked||
+      c.hits.some(h=>lpReportIsPermit(h.d)||["instrument","procedure"].includes(lpReportKind(h)))||
+      !Number.isFinite(area)||area<=0||!c.point&&(!lpSplitReady(c)||Math.abs(c.total-area)>.00501))return pending;
+   const a=c.point?area:c.total;
+   if(!od){
+     const indexed=a*.6;
+     return {...source,title:"Hipótese · "+lpAreaLabel(Math.min(indexed,200))+" de construção total",
+       message:lpAreaLabel(a)+" × 0,60 = "+lpAreaLabel(indexed)+". Teto de 200 m² incluindo anexos, até 2 pisos no total. Sem máximo de fogos indicado neste artigo.",
+       caveat:"Só para parcela ou lote destinado a construção, sem divisão, salvo regras diferentes em alvará em vigor. Verifique a construção existente e as restrições antes de usar esta hipótese."};
+   }
+   const flood=/inunda|cheia|\b(?:arpsi|pgri)\b/i;
+   if(c.missing?.some(n=>flood.test(n))||c.hits.some(h=>flood.test(h.d.label)||h.features?.some(f=>Object.values(f.properties||{}).some(v=>typeof v==="string"&&flood.test(v)))))
+     return {...pending,message:"Verifique a zona inundável e a planta 17 antes de simular habitação. Consulte os arts. 44.º e 44.º-A e o anexo XI."};
+   const cap=a*.25,footprint=a*.2,one=Math.min(cap,footprint),two=Math.min(cap,2*footprint);
+   const units=a*12/10000;
+   const precision=Number.isInteger(Math.round(units*100)/100)&&!Number.isInteger(units)?8:2;
+   return {...source,title:"Hipótese · "+lpAreaLabel(one)+" com 1 piso ou "+lpAreaLabel(two)+" com 2",
+     message:"Implantação até "+lpAreaLabel(footprint)+" (20%). O índice de 0,25 limita a construção total a "+lpAreaLabel(cap)+". Densidade máxima de 12 fogos/ha × "+lpAreaLabel(a)+" ÷ 10 000 ≈ "+units.toLocaleString("pt-PT",{maximumFractionDigits:precision})+" fogos. Confirme a área de referência e o arredondamento.",
+     caveat:"Só fora de zona inundável, sem outras restrições, em parcela livre com a mesma base, sem balanços, caves ou anexos. Até 2 pisos em cada fachada. Confirme a planta 17. Ocupação urbana ilegal em parcela indivisa exige PP prévio."};
+ }
  function lpUseReview(c,use,op,area=null){
    if(!c||!use||use==="Outro / a definir"||!c.zones?.length||c.zones.some(lpZoneRevised))return null;
    const industrial=use==="Indústria / logística",housing=use==="Habitação",newBuild=op==="Construção nova";
@@ -6039,6 +6069,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if((factory||economic)&&!industrial&&!housing)return warn("Confirme se «"+use+"» é admitido autonomamente ou apenas como uso complementar nesta zona.");
    if(home&&!housing&&!industrial)return warn("Confirme se «"+use+"» pode ser instalado nesta zona habitacional e em que pisos.");
    if(housing&&newBuild&&lpRuralCategory(c))return lpRuralHousing(c,area);
+   if(housing&&newBuild){const village=lpVillageReference(c,area);if(village)return village;}
    if(/espaco (verde|florestal|natural|agricola|cultural|de equipamentos|de uso especial|de exploracao)/.test(cat)||/rustico/.test(norm(p.classe_2021)))return warn("A classificação «"+(p.categoria_2021||p.classe_2021)+"» pode limitar este uso. Confirme os usos admitidos e as exceções antes de estimar a construção.");
    if(industrial)return warn("Confirme se esta classificação admite indústria ou logística e quais as condições de instalação.");
    return null;
