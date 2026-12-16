@@ -1313,6 +1313,45 @@ async function verifyLouresRen({page,select,state}){
   }finally{delete state.testZones;await page.unroute(services,reply);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyPermit079({page,state,select}){
+  // Contorno e ponto interior do SIG. Envolvente e sobreposição simuladas.
+  const sample={...fixtures.find(f=>f.municipio==='palmela'),pt:[-8.882767735056092,38.57359561790163]};
+  const lot={type:'Feature',geometry:{"type":"Polygon","coordinates":[[[-8.882856522187426,38.57350431532191],[-8.882695379940515,38.57351617801229],[-8.882627428567755,38.57352118033829],[-8.882642534331435,38.573563588980505],[-8.882646674938568,38.57357478222641],[-8.882647616742101,38.57357795610356],[-8.88269230349929,38.57370191425985],[-8.882909214692088,38.57365315421572],[-8.882867339948417,38.573534367776084],[-8.882856522187426,38.57350431532191]]]},
+    properties:{objectid:2921,n_lote:'11',n_processo:'L-3/80',id_lote:'L-3/80_11',area_lote:0,a_brt_cons:0,n_fogos:0,n_pisos_ab:0,n_pisos_ac:0,n_estacion:0}};
+  const data=JSON.parse(await fs.readFile(path.join(root,'data/palmela-loteamentos-sig.json'),'utf8'));
+  const parent={...lot,properties:data.records.find(r=>r.numalvara==='079')};
+  const report=page.locator('#lp-preview-content');
+  const verify=async scope=>{
+    const ref=scope.locator('.lp-079');
+    assert.equal(await ref.count(),1);
+    assert.match(await ref.innerText(),/396,00 m².*1 fogo[\s\S]*150 m²[\s\S]*23 m²[\s\S]*T4[\s\S]*T3[\s\S]*90 m²/);
+    for(const part of ['079_alt1.pdf','079_adt1.pdf','ps_L-3_80_alt1.pdf','ps_L-3_80_adt3.pdf'])
+      assert.equal(await ref.locator('a[href*="'+part+'"]').count(),1,part);
+  };
+  try{
+    state.testZones=[{...feature(sample),geometry:lot.geometry}];
+    state.lotLayers={0:[parent],3:[lot]};
+    await select(sample);
+    await verify(page.locator('#lp-point-quick'));
+    await preview(page);
+    await verify(report);
+    assert.equal(await report.locator('a[href$="ps_L-3_80_adt3.pdf"]').count(),1);
+    assert.doesNotMatch(await report.innerText(),/Lote 7 ·|Lote 15 ·|Cenário base pelo índice global/);
+    await closeDialogs(page);
+    await page.locator('#lp-analyse-lot').click();
+    await page.locator('.lp-area-split').waitFor();
+    await verify(page.locator('#aml-area-results'));
+    state.lotLayers[0].push({...lot,properties:{objectid:9,nprocesso:'L-27/01',numalvara:'273',sitproc:'Emissão de Alvará'}});
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(sample);
+    await preview(page);
+    for(const scope of [page.locator('#lp-point-quick'),report]){
+      assert.equal(await scope.locator('.lp-079').count(),0);
+      assert.match(await scope.innerText(),/processo L-27\/01[\s\S]*300 m²/);
+    }
+  }finally{state.lotLayers=null;delete state.testZones;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyPermit209({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='palmela');
   const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará'}};
@@ -2566,6 +2605,7 @@ async function run() {
     await verifyPreviewUpdate(harness,true);
     await verifyLouresRen(harness);
     await verifyPermit209(harness);
+    await verifyPermit079(harness);
     await verifyLotContour(harness);
     await verifyPermit176(harness);
     await verifyPermit220(harness);

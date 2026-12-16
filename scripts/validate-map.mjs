@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const read=n=>JSON.parse(fs.readFileSync(n,'utf8'));
 const html=fs.readFileSync('index.html','utf8');
 for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){
@@ -114,7 +115,7 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
   const ops=read("data/palmela-loteamentos-sig.json").records;
   const gapsFor=(properties,other={})=>env.lpSelectionGaps({...base,municipalities:["palmela"],hits:[{d:{id:"plot"},features:[{properties}]}],...other});
   const docs=ops.filter(p=>gapsFor(p).length);
-  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["088","125","173","218","252","268"]);
+  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["079","088","125","173","218","252","268"]);
   for(const p of docs){
     const warnings=gapsFor(p,{pending:3});
     assert.equal(warnings.length,1);
@@ -438,6 +439,38 @@ assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.valu
 {
   // Documentos associados a contornos, sem alimentar limites de capacidade.
   const rows=read("data/palmela-loteamentos-sig.json").records;
+  // Alvará 079, quadro municipal de 03/02/2026. Não corrigir os 300 m² do total por repartição.
+  const table=vm.runInContext("lpTable079",env),areas=[451,452.30,451,360.60,303.80,391.50,377,374,433.50,481,396,521.40,467.50,586.50,2295.24];
+  assert.equal(areas.reduce((s,n)=>s+Math.round(n*100),0),864234-30000);
+  const a=rows.find(p=>p.numalvara==="079");
+  assert.deepEqual(Object.values(table).map(v=>v[0]).sort((a,b)=>a-b),areas.map((_,i)=>i+1));
+  // Controlo independente da camada municipal GestaoUrbanistica/MapServer/3 em 16/12/2026.
+  // n_processo='L-3/80', saída EPSG:4326, anel aberto, sete casas decimais.
+  const sourceRows=Object.entries(table).map(([id,[lot,,ring]])=>[Number(id),lot,ring]).sort((a,b)=>a[1]-b[1]);
+  assert.equal(createHash("sha256").update(JSON.stringify(sourceRows)).digest("hex"),"f4fa24a4f5bac27bb49b6b5e6e0da6c1cf1ce153124489ad54fe7121933ea97f");
+  for(const [objectid,[n,area,ring]] of Object.entries(table)){
+    const p={objectid:+objectid,n_lote:String(n),n_processo:a.nprocesso,id_lote:a.nprocesso+"_"+n,area_lote:0,a_brt_cons:0};
+    const lot={properties:p,geometry:{type:"Polygon",coordinates:[[...ring,ring[0]]]}};
+    const lots={d:{id:"plotes",scope:"lot"},features:[lot]};
+    const op={d:{id:"plot",scope:"operation"},features:[{properties:a}],covering:[a.objectid]};
+    const sample={...base,municipalities:["palmela"],hits:[lots,op],exactLot:{properties:p,d:lots.d}};
+    const r=env.lpLotQuestion(sample);
+    assert(r.lot079);assert.equal(r.number,n);assert.equal(r.area,areas[n-1]);assert.equal(area,r.area);
+    assert(!env.lpLotDocument(sample));
+    const gate=env.interpretGate({...gateBase,total:area,hits:sample.hits,exactLot:sample.exactLot},{area});
+    assert(!gate.ok&&gate.reasons.includes("Regime específico ou condicionante por resolver."));
+    assert.equal(env.lpSelectionGaps(sample).length,0);
+    assert.match(env.reportDecision(sample).status,/não determinada/);
+    if(n===11)assert.match(r.text,/150 m².*23 m².*T4.*T3.*90 m²/);
+    if(n===7)assert.match(r.text,/180 m².*2 pisos.*60 m² de cave/);
+    if(n===15)assert.match(r.text,/356 m².*15 m².*371 m²/);
+    for(const changes of [{exactLot:null},{pending:1},{lotCheck:{blocked:true}},{hits:[lots,{...op,covering:[]}]},
+      {hits:[lots,{...op,features:[...op.features,{properties:{sitproc:"Desfavorável/Indeferido"}}]}]},
+      {hits:[{...lots,features:[lot,lot]},op]},{hits:[lots,{...op,limited:true}]},{hits:[lots,{...op,features:[{properties:{...a,alteracoes:4}}]}]}])
+      assert.equal(env.lpLotQuestion({...sample,...changes}),null);
+    p.n_fogos=2;assert.equal(env.lpLotQuestion(sample),null);delete p.n_fogos;
+    lot.geometry.coordinates[0][1]=[0,0];assert.equal(env.lpLotQuestion(sample),null);
+  }
   const contours=vm.runInContext("lpLotContours",env);
   for(const [id,n,process,permit] of [[17,"6","L-19/84","125"],[23,"7","L-19/84","125"],[22,"1","L-19/84","125"],
      [6235,"11","L-49/82","176"],[11835,"11A","L-49/82","176"],[6838,"6","L-009/94","204"]]){
