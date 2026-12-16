@@ -5700,14 +5700,26 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // Número, identificador municipal e primeira página do título. Os complementos 59-A e 69-A têm regime próprio.
  const lpLotDocuments=[
    ["23",2085,4],["70",3881,9],
+   ["41",2965,6,{area:336,construction:1008,dwellings:9,places:8,clause:33}],
+   ["42",2966,6,{places:5,clause:34}],
+   ["43",4804,6,{area:408,construction:1224,dwellings:12,places:9,clause:35}],
+   ["44",4805,6,{storage:true}],
+   ["45",2078,6,{area:408,construction:1224,dwellings:10,places:9,clause:36,previous:12}],
+   ["46",2079,7,{places:5,clause:37}],["47",4841,7],
+   ["48",4843,7,{area:408,construction:1224,dwellings:10,clause:38,previous:11}],
+   ["49",4844,7],["50",4839,7,{area:408,construction:1224,dwellings:10,clause:39,previous:12}],
+   ["51",4838,7],["52",2116,7,{area:408,construction:1224,dwellings:10,clause:40,previous:11}],["53",2115,7],
    ["54",2103,7],["55",2110,7],["56",2111,8],["57",2112,8],["58",2113,8],["59",2114,8],
    ["60",4957,8],["61",4958,8],["62",2210,8],["63",3320,8],["64",7216,8],["65",7217,8],
    ["66",7218,8],["67",4847,9],["68",2117,9],["69",2118,9]
- ].map(([number,feature,page])=>({
+ ].map(([number,feature,page,terms={}])=>({
    city:"palmela",parent:1099,process:"L-4/84",permit:"209",amendments:"4",number,feature,
    area:192,construction:576,floors:3,dwellings:number==="66"?null:6,basements:null,
    use:number==="66"?"Fogos por confirmar":"Habitação coletiva",
    conflict:number==="66"?"O título inicial indica 4 fogos. A 1.ª alteração retirou os 192 m² de terciário. As duas plantas municipais indicam 6 fogos. Faltam a planta e o quadro da 1.ª alteração. Peça o ato que aprovou este número e o quadro em vigor.":null,
+   ...terms,
+   ...(terms.places||terms.storage?{floorLabel:"3 pisos + cave"}:{}),
+   ...(terms.previous?{history:"A 1.ª alteração reduziu de "+terms.previous+" para 10 fogos"+(terms.previous===11?" e eliminou os 120 m² de terciário. O quadro mantém 1 224 m² de STP.":".")}:{}),
    ...(number==="23"?{
      area:352,construction:null,use:"Habitação coletiva e comércio",floorLabel:"3 pisos + cave",
      history:"A 1.ª alteração eliminou os 14 lugares em cave. A 2.ª manteve 6 fogos e destinou 30 m² a comércio e os restantes 322 m² a habitação.",
@@ -5717,7 +5729,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      history:"A 2.ª alteração repôs os 240 m² após os 264 m² da 1.ª. O lote 70-A é distinto."
    }:{}),
    links:[
-     ["Alvará 209 · "+(number==="66"?"pp. 8–9":number==="55"?"pp. 7–8":"p. "+page),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209.pdf#page="+page],
+     ...(terms.clause?[["1.ª alteração · ponto "+terms.clause,"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt1.pdf#page="+(terms.clause===33?4:5)]]:[]),
+     ["Alvará 209 · "+(number==="45"?"pp. 6–7":number==="66"?"pp. 8–9":number==="55"?"pp. 7–8":"p. "+page),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209.pdf#page="+page],
      ...(number==="66"?[["1.ª alteração · p. 5, ponto 41","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt1.pdf#page=5"]]:[]),
      ...(["23","70"].includes(number)?[
        ["1.ª alteração · ponto "+(number==="23"?"23":"42"),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt1.pdf#page="+(number==="23"?3:5)],
@@ -6043,6 +6056,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(!links)box.append(lpEl("p","lp-r-small",r.parking));
    }else box.append(lpEl("p","lp-r-small",r.area+" m² de lote · "+(r.construction!=null?r.construction+" m² de construção · ":"")+(r.floorLabel||r.floors+" pisos")+(r.dwellings!=null?" · "+r.dwellings+" fogos":"")+"."));
    if(r.history)box.append(lpEl("p","lp-r-small",r.history));
+   if(r.places)box.append(lpEl("p","lp-r-small",r.places+" lugares de estacionamento em cave em substituição das arrecadações."));
+   if(r.storage)box.append(lpEl("p","lp-r-small","Cave para arrecadações. Lugares de estacionamento por confirmar."));
    if(r.conflict){
      const issue=lpEl("p","lp-rule-alert",r.conflict+" ");
      if(r.permit==="209"){amlLink(issue,...lpPalmelaCopies);links?.remember(lpPalmelaCopies[1]);}
@@ -7604,6 +7619,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(pendingLot?.check125){note("Confirme as prescrições do lote antes de dimensionar o estacionamento.");return;}
    if(pendingLot?.split176){
      note("O 11.º aditamento não quantifica lugares. Confirme a dotação no título e nas restantes prescrições antes de dimensionar o estacionamento.");
+     return;
+   }
+   if(lotDoc?.places||lotDoc?.storage){
+     if(housing)section.remove();
+     else note("O título refere habitação coletiva. Confirme a admissibilidade do uso e a dotação antes de simular.");
      return;
    }
    if(lotDoc?.parking){note(lotDoc.parking);if(!housing)note("A planta refere habitação unifamiliar. Confirme a admissibilidade do uso pretendido.");return;}
