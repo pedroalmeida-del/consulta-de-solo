@@ -1139,6 +1139,10 @@ async function verifyMunicipalGap({page,select}) {
     await preview(page);
     const report=page.locator('#lp-preview-content');
     assert.match(await report.innerText(),notice);
+    assert.match(await report.locator(".lp-r-identity").innerText(),/Solo · cartografia/);
+    assert.equal(await report.locator(".lp-r-identity ~ .lp-gaps").count(),1);
+    assert.doesNotMatch(await report.locator(".lp-gaps").innerText(),/Sem resposta ·/);
+    assert.match(await report.locator(".lp-r-layer-details").innerText(),/Sem resposta ·/);
     assert.equal(await report.locator(link).count(),1);
     assert.doesNotMatch(await report.innerText(),/Cenário pelo índice global|Lote cartográfico/);
     await closeDialogs(page);
