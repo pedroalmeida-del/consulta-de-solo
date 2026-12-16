@@ -155,6 +155,22 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
  }
  assert.throws(()=>env.lpSetubalPixel([-8.893,38.5243]),/Fora da folha/);
  assert.throws(()=>env.lpSetubalPixel([NaN,NaN]),/Fora da folha/);
+ // Zona 11 do depósito 129/2026. A parte que se manteve verde
+ // pertence ao mesmo FID 202569 de 2025 que a parte alterada.
+ const old={fid:202569,dtcc:"1512",municipio:"SETÚBAL",classe_2021:"Solo Urbano",area_ha:2.58543,
+   data_pub_origem:"2025-01-28T00:00:00",registo_ou_deposito:"03.15.12/PDM/03/2025/20",
+   categoria_2021:"Espaço Verde",designacao_no_plano:"Solo Urbano - Espaços Verdes de Recreio e Lazer"};
+ const change=(override,id=old.fid)=>env.lpChange2026({id,properties:{...old,...override}});
+ assert.equal(change({}),"parcial");
+ for(const key of Object.keys(old))assert.equal(change({[key]:null}),null,key);
+ assert.equal(change({},202528),null);
+ assert.equal(change({area_ha:2.58544}),null);
+ assert.equal(change({registo_ou_deposito:"03.15.12/PDM/02/2026/129"}),null);
+ const marked=env.lpMarkedZone(old,["parcial"]);
+ assert.equal(env.lpZoneGap({p:old}),null);
+ assert.equal(env.testRule(marked,null),null);
+ assert.match(env.lpZoneGap({p:marked}).message,/só parte da zona verde/);
+ assert.equal(env.reportDecision({...base,zones:[{p:marked}]}).status,"Viabilidade não determinada");
 }
 {
   // Registos do SIG municipal. Só a sobreposição é simulada neste teste.
