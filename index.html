@@ -6758,12 +6758,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // A oferta é declarada por piso. Não transferir a folga de um piso para outro.
  // Só comparar oferta estimada quando ainda não foi introduzida a oferta real por piso.
  function lpCaveDemand(section,{parking:p,caves:r}){
-   if(!p.count||p.first!==null||p.second!==null||!r||r.stop||!r.levels||r.unverified)return;
-   const lx=p.city==="lisboa";
-   const scenarios=lx?p.zones.map(z=>[z.zone,z.required]):[["Base",p.demand.base]];
-   if(scenarios.every(([,need])=>need<=p.other))return;
+   if(!p.count||p.first!=null||p.second!=null||!r||r.stop||!r.levels||r.unverified)return;
+   const lx=p.city==="lisboa",urban=!!lpUrbanRates[p.city]||p.city==="cascais",outside=p.other??0;
+   if(urban&&r.auto)return;
+   const base=p.city==="cascais"?p.inside:p.demand?.base;
+   if(!lx&&!Number.isFinite(base))return;
+   const scenarios=lx?p.zones.map(z=>[z.zone,z.required]):p.unknown?
+     [["Mín.",base],["Máx.",base+p.unknown]]:[[urban?"Privados":"Base",base]];
+   if(scenarios.every(([,need])=>need<=outside))return;
    const box=lpEl("div","lp-cave-demand");
-   box.append(lpEl("strong","","Caves para o programa · simulação"));
+   box.append(lpEl("strong","",urban?"Se todos os lugares privados ficarem em cave":"Caves para o programa · simulação"));
    const table=lpEl("table","lp-r-table lp-lx-compare");
    table.setAttribute("aria-label","Pisos de estacionamento estimados por rácio");
    function row(values,head=false){
@@ -6773,7 +6777,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    row([lx?"Zona":"Tipo",...r.rates.map(n=>n+" m²")],true);
    for(const [label,need] of scenarios){
-     const pending=Math.max(0,need-p.other);
+     const pending=Math.max(0,need-outside);
      row([label,...r.places.map(n=>{
        if(!pending)return "0";
        if(n>=pending)return "1 cave";
@@ -6783,7 +6787,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    const other=p.other?" Hipótese de "+p.other+(p.other===1?" lugar adicional":" lugares adicionais")+" fora das caves simuladas.":"";
    box.append(table,lpEl("p","lp-r-small",lpAreaLabel(r.floorArea)+" por piso. As colunas indicam m² por lugar."+other+
-     " Valores negativos indicam lugares em falta com "+(r.levels===1?"uma cave":"duas caves")+
+     (urban?" Estimativa física, sem validação do subsolo.":"")+" Valores negativos indicam lugares em falta com "+(r.levels===1?"uma cave":"duas caves")+
      ". Exclui lugares públicos. Confirme acessos, manobras e admissibilidade das caves."));
    section.append(box);
  }
@@ -6966,6 +6970,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    box.append(lpEl("p","lp-r-small","Valores sem arredondamento. Confirme o título, a operação e os lugares que cabem no terreno."));
    host.append(box);
    lpMixComparison(host,p,inputs,rate.groups.map(g=>g[0]));
+   lpCaveDemand(host,inputs);
  }
  function lpParkingComparison(section,ctx,inputs){
    if(lpUrbanRates[inputs.parking?.city])return lpShowUrbanMix(section,ctx,inputs);
@@ -7113,6 +7118,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    host.append(lpEl("strong","","Simulação · quadro 1 do PDM de Cascais"));
    lpReportTable(host,rows.map(([k,v])=>[k,String(v)]));
    host.append(lpEl("p","lp-r-small",notes.join(" ")+" Aplicação ao terreno por confirmar. Verifique planos, título e regulamento específico em vigor."));
+   if(!lot&&inputs.use==="Habitação")lpCaveDemand(host,inputs);
  }
  function lpPalmProgramKind(ctx,use,operation){
    if(ctx?.zones?.length>1&&lpParkingMunicipality(ctx)==="palmela"&&!ctx.classificationPending&&
