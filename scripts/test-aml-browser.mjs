@@ -975,9 +975,26 @@ async function verifyLisbonPlans({page,select,state}){
       await select(lisboa);
       const link='a[href$="'+document+'"]';
       assert((await page.locator('#lp-point-quick .lp-gap').filter({has:page.locator(link)}).innerText()).includes(correction));
+      const lots=page.locator("#lp-point-quick .lp-campus select");
+      assert.equal(await lots.count(),Number(code==="190"));
+      if(code==="190"){
+        assert.equal(await lots.inputValue(),"");
+        assert.equal(await lots.locator("option").count(),10);
+        await lots.selectOption("LE1b");
+        const box=page.locator("#lp-point-quick .lp-campus");
+        assert.match((await box.innerText()).replace(/\s/g,""),/9000m²dehabitação·até60fogos.*10700m²/);
+        await lots.selectOption("LE2b");
+        assert.match((await box.innerText()).replace(/\s/g,""),/5790m²dehabitação·até39fogos.*7890m².*142lugarespúblicos.*284privados/);
+      }
       await preview(page);
       const report=page.locator('#lp-preview-content');
       assert.equal(await report.locator(link).count(),1,name);
+      if(code==="190"){
+        const box=report.locator(".lp-campus");
+        assert.equal(await box.count(),1);
+        assert.match(await box.innerText(),/LE2b/);
+        assert.equal(await report.locator(".lp-r-parking").count(),0);
+      }
       assert.equal(await report.locator('a[href*="am-lisboa.pt/301000/"]').count(),Number(code==="190"),name);
       assert.equal(await report.locator('a[href*="am-lisboa.pt/documentos/"]').count(),0,name);
       if(change)assert.equal(await report.locator('a[href$="'+change+'"]').count(),1,name);
@@ -985,6 +1002,11 @@ async function verifyLisbonPlans({page,select,state}){
       assert.equal(await report.locator('a[href*="lisboa.pt/fileadmin/portal/temas/urbanismo/planos_pormenor/"]').count(),0);
       if(code==='143')assert.match(await report.innerText(),/Confirme as plantas e anexos/);
       await closeDialogs(page);
+      if(code==="190"){
+        await select({...lisboa,pt:[lisboa.pt[0]+.0001,lisboa.pt[1]]});
+        assert.equal(await lots.inputValue({timeout:3000}),"");
+        assert.doesNotMatch(await page.innerText("#lp-point-quick .lp-campus"),/39 fogos/);
+      }
     }
   }finally{state.lisbonPlans=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
