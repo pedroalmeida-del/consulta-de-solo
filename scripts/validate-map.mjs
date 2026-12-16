@@ -106,6 +106,7 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
   assert.equal(env.lpSelectionGaps({...empty,classificationPending:true}).length,0);
   assert.match(env.lpSelectionGaps(empty)[0].message,/sem correspondência/);
   assert.match(env.lpSelectionGaps({...empty,crusFailed:true})[0].message,/não foi possível/);
+  assert.match(env.lpSelectionGaps({...empty,crusUnreadable:true})[0].message,/interpretar os dados recebidos/);
   assert.match(env.lpSelectionGaps({...empty,crusPartial:true})[0].message,/parcial/);
 }
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
@@ -245,6 +246,15 @@ const descriptor={d:{url:sourceDGT+'crus/items'}};
 const zoneFeatures=[{id:1},{id:2}];
 const next=[{rel:'next',href:'?offset=1'}];
 const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,matchedEnd)+html.slice(ogcStart,ogcEnd)+'return ogcFeatures;');
+{
+ const ok={type:'Feature',properties:{municipio:'Montijo'},geometry:{type:'Polygon',coordinates:[[[-9,38],[-8,38],[-8,39],[-9,38]]]}};
+ const mixed=geometry=>({type:'FeatureCollection',features:[ok,{...ok,geometry}]});
+ const test=page=>runOgc(async()=>page,v=>new URLSearchParams(v),sourceDGT)({d:{...descriptor.d,id:'crus'}},'-9,38,-8,39');
+ assert.equal((await test(mixed({type:'MultiPolygon',coordinates:[ok.geometry.coordinates]}))).limited,false);
+ for(const page of [null,{type:'Feature'},mixed(null),mixed({type:'Point',coordinates:[-9,38]}),mixed({type:'MultiPolygon',coordinates:[ok.geometry.coordinates,[]]}),mixed({type:'Polygon',coordinates:[[[-9,38],[-8,38],[-8,39],[-9,39]]]})]){
+   await assert.rejects(test(page),{unreadable:true});
+ }
+}
 {
  const srup={d:{url:sourceDGT+'srup_ren_areal/items'}};
  for(const reason of [new Error("HTTP 403"),new Error("HTTP 429"),new SyntaxError("JSON inválido")]){
@@ -516,6 +526,15 @@ for(const mu of c.municipalities){
   let ruleInput=null;
   if(env.additional.has(mu.municipio)){const matches=env.matchAdditional(r,mu.municipio,[row.designacao,row.categoria],row.classe);assert.deepEqual(Array.from(matches,x=>x.id).sort(),[...(row.newRuleMatches||[])].sort(),mu.municipio+' '+row.designacao);if(matches.length===1){matched++;const rr=matches[0];ruleInput={rows:rr.metrics||[],notes:[rr.title,rr.conditions,row.designacao,row.categoria],scope:rr.scope,source:rr.source};if(rr.coverageKind==='enquadramento_sem_indice')context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem});}
   else {let n=env.testRule(p,undefined);let flat=n?JSON.stringify(n):'';if(flat.includes('lp-rule-ref')){matched++;const nodes=descendants(n),metrics=nodes.filter(x=>x.kind==="lp-metric").map(x=>[x.children[0]?.textContent,x.children[1]?.textContent]).filter(x=>x[0]&&x[1]!==undefined);ruleInput={rows:metrics,notes:[row.designacao,row.categoria,...nodes.filter(x=>["lp-note","lp-rule-alert","lp-rule-context"].includes(x.kind)).map(x=>x.textContent)],source:nodes.filter(x=>x.kind==="lp-rule-ref").map(x=>x.textContent).join("; ")};if(flat.includes('lp-rule-context'))context++;}else unmatched.push({designation:row.designacao,category:row.categoria,date:row.dataPubOrigem,reason:flat.includes('lp-rule-alert')?'alert only':'no rule'});}
+  const gap=env.lpZoneGap({p});
+  assert.equal(!!gap,!ruleInput,mu.municipio+' · '+row.designacao+' · rever aviso e correspondência');
+  if(gap){
+    const sample={...base,zones:[{p}],total:1500,municipalities:[mu.municipio]};
+    assert.equal(new URL(gap.link[1]).protocol,'https:');
+    assert(env.lpSelectionGaps(sample).some(g=>g.message===gap.message));
+    assert.match(env.reportDecision(sample).status,/não determinada/);
+    assert(env.interpretGate(sample).reasons.includes('Regra aplicável por identificar na planta municipal.'));
+  }
   for(const operation of operationCases){const result=env.interpretRule({...ruleInput,rows:ruleInput?.rows||[],notes:ruleInput?.notes||[],area:1500,use:"Habitação",operation,complete:true});assert(result.modes.length,mu.municipio+" "+row.designacao);assert(result.scenarios.every(x=>Number.isFinite(x.value)&&x.condition));if(!ruleInput)assert.equal(result.scenarios.length,0);designationCases++;}
   if(ruleInput)interpreted++;
  }

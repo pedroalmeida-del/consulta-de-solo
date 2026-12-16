@@ -541,6 +541,70 @@ async function verifyLisbonPlans({page,select,state}){
   }finally{state.lisbonPlans=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyUnreadableClassification({page,select}){
+  const f=fixtures.find(x=>x.municipio==='palmela'),url='**/collections/crus/items?*';
+  const invalid=route=>route.fulfill({json:collection([feature(f),{...feature(f),id:999,geometry:null}]),headers:cors});
+  const message=/a aplicação não conseguiu interpretar os dados recebidos/i;
+  const quick=page.locator('#lp-point-quick');
+  const report=page.locator('#lp-preview-content');
+  await page.route(url,invalid);
+  try{
+    await page.locator('#aml-search').evaluate((form,[x,y])=>{
+      form.querySelector('#aml-coord').value=y+', '+x;
+      form.requestSubmit();
+    },f.pt);
+    await quick.getByText(message).waitFor();
+    assert.doesNotMatch(await quick.innerText(),/não foi possível consultar agora|Cenário indicativo/);
+    await page.locator('#lp-pq-area').fill(area);
+    await preview(page);
+    assert.match(await report.innerText(),message);
+    assert.doesNotMatch(await report.innerText(),/Cenário (base )?pelo índice global/);
+    await closeDialogs(page);
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'resposta-invalida.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(f))),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const status=page.locator('#aml-area-results .lp-decision');
+    assert.match(await status.innerText(),message);
+    assert.doesNotMatch(await status.innerText(),/Cenário indicativo/);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    assert.match(await report.innerText(),message);
+    assert.doesNotMatch(await report.innerText(),/Cenário (base )?pelo índice global/);
+    await closeDialogs(page);
+  }finally{await page.unroute(url,invalid);}
+  await select(f);
+  assert.doesNotMatch(await quick.innerText(),message);
+}
+
+async function verifyZoneGap({page,select}){
+  // Atributos do catálogo, geometrias e sobreposições simuladas.
+  const lisboa=fixtures.find(f=>f.municipio==='lisboa');
+  const row=coverage.municipalities.find(m=>m.municipio==='lisboa').rows.find(r=>r.designacao==='Estuário');
+  const f={...lisboa,row,designation:row.designacao,sourceDate:row.dataPubOrigem};
+  const link='a[href$="PDM1106_1142023_Or_1.jpg"]';
+  const notice=/«Estuário» não identifica uma categoria/;
+  const quick=page.locator('#lp-point-quick');
+  await select(f);
+  assert.match(await quick.innerText(),notice);
+  assert.equal(await quick.locator(link).count(),1);
+  await page.locator('#lp-pq-pdf').click();
+  assert.ok(await page.locator('#lp-report-parking').isHidden());
+  await page.locator('#lp-report-generate').click();
+  await page.locator('#lp-report-preview').waitFor();
+  const report=page.locator('#lp-preview-content');
+  assert.match(await report.innerText(),notice);
+  assert.match(await report.locator('.lp-r-parking').innerText(),/dotação depende/);
+  assert.equal(await report.locator(link).count(),1);
+  await closeDialogs(page);
+  await select(lisboa);
+  assert.equal(await quick.locator(link).count(),0);
+  await page.locator('#lp-pq-pdf').click();
+  assert.ok(await page.locator('#lp-report-parking').isVisible());
+  await closeDialogs(page);
+}
+
 async function verifyMunicipalGap({page,select}) {
   const palmela=fixtures.find(f=>f.municipio==='palmela');
   const pattern='https://geoportal.cm-palmela.pt/arcgis/rest/services/**';
@@ -2379,6 +2443,8 @@ async function run() {
     await verifyLisbonParking(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
+    await verifyZoneGap(harness);
+    await verifyUnreadableClassification(harness);
     await verifyLisbonPlans(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
