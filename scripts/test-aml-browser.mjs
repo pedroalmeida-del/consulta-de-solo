@@ -669,6 +669,40 @@ async function verifyOfferPosition({page,state}){
   }finally{await page.setViewportSize(original);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyLandSummary({page,state}){
+  const sample=fixtures.find(f=>f.municipio==='setubal'),zone=feature(sample);
+  const props=zone.properties,previous=page.viewportSize();
+  const results=page.locator('#aml-area-results'),card=results.locator('.lp-decision');
+  const analyse=async()=>{
+    state.testZones=[zone];
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(zone))});
+    await card.locator('.lp-area-split').waitFor();
+  };
+  try{
+    Object.assign(props,{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'Solo Urbano - Espaços Habitacionais Consolidados — Tipo I',data_pub_origem:'2025-01-28'});
+    await analyse();
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:844});
+      const visible=await results.innerText();
+      assert.equal(visible.match(/Espaços Habitacionais/g)?.length,1);
+      assert.match(visible,/Setúbal[\s\S]*Tipo I[\s\S]*Área de construção por confirmar[\s\S]*carta da REN/);
+      assert.doesNotMatch(visible,/Cálculo agregado|inventário da DGT|Regime de edificabilidade|Síntese de viabilidade/);
+      assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.offsetHeight<390));
+    }
+    await card.locator('.lp-land-law>summary').click();
+    assert.match(await card.innerText(),/Regime de edificabilidade/);
+    await card.locator('.lp-coverage>summary').click();
+    assert.match(await card.innerText(),/inventário da DGT/);
+    Object.assign(props,{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço agrícola'});
+    await analyse();
+    assert.match(await card.innerText(),/Regime restritivo/);
+    Object.assign(props,{municipio:'Montijo',dtcc:'1507',classe_2021:'Solo Urbano',categoria_2021:'Espaço Verde',designacao_no_plano:'Espaço verde urbano'});
+    await analyse();
+    assert.match(await card.innerText(),/interdição de loteamento e de construção.*exceção/);
+  }finally{delete state.testZones;await page.setViewportSize(previous);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyParcelLayers({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='setubal'),[x,y]=sample.pt;
   const parcel={...feature(sample),id:'parcel-layers',properties:{}};
@@ -686,6 +720,10 @@ async function verifyParcelLayers({page,select,state}){
     assert.equal(await page.locator('[data-layer="here-firev"]').count(),0);
     await page.locator('#lp-cad-offer').getByText('Analisar terreno').click();
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const summary=await page.locator('.lp-area-split').innerText();
+    assert.match(summary,/REN: Confirmar a tipologia|Incidências · [^\n]*\bREN\b/);
+    assert.match(summary,/Incêndio rural/);
+    assert.equal(await page.locator('.lp-land-hits .lp-hit-detail').count(),2);
     const layers=page.locator('#lp-local'),legend=page.locator('#lp-local-legend');
     assert.equal(await layers.getAttribute('aria-label'),'Camadas do terreno');
     assert.equal(await layers.locator('[data-layer="area-renv"]').getAttribute('aria-pressed'),'true');
@@ -1744,6 +1782,7 @@ async function run() {
     await verifyPermit209(harness);
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);
+    await verifyLandSummary(harness);
     await verifyOfferPosition(harness);
     await verifyCaves(harness);
     await verifyLotNumber(harness);
