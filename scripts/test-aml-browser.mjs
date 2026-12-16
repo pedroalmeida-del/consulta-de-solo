@@ -2879,6 +2879,10 @@ async function verifyCascaisParking({page,select}){
  await page.locator('#lp-park-c0').fill('101');
  assert.match(await live.innerText(),/Mais de 100 lugares/);
  await page.locator('#lp-park-c0').fill('2');
+ await page.fill("#lp-report-area","500");await page.click("#lp-caves summary");await page.fill("#lp-cave-percent","50");
+ assert.match(await live.innerText(),/2 caves\s+2 caves\s+−1/);
+ await page.fill("#lp-park-c3","1");assert.equal(await live.locator(".lp-cave-demand").count(),0);
+ await page.fill("#lp-park-c3","");
  await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
  await page.locator('#lp-report-generate').click();
  const pdf=page.locator('#lp-preview-content');await pdf.waitFor();assert.match(await pdf.innerText(),result);
@@ -3763,6 +3767,12 @@ async function verifyUrbanMix({page,state,select}){
       for(const field of await fields.all())await field.fill("1");
       assert.equal(await page.inputValue("#lp-report-dwellings"),String(size));
       assert.match(normalize(await live.innerText()),expected,city);
+      assert.equal(await live.locator(".lp-cave-demand").count(),0);
+      await page.fill("#lp-report-area","300");await page.click("#lp-caves summary");await page.fill("#lp-cave-percent","50");
+      const caves=live.locator(".lp-cave-demand");
+      assert.equal(await caves.count(),1,city);
+      if(city==="amadora")assert.deepEqual(await caves.locator("td").allTextContents(),["2 caves","2 caves","−1","2 caves","2 caves","−2"]);
+      if(city==="vila franca de xira")assert.deepEqual(await caves.locator("td").allTextContents(),["2 caves","−1,5","−3,5","2 caves","−2","−4"]);
       await page.click("#lp-save-mix");await fields.last().fill("2");
       assert.match(normalize(await live.innerText()),/antes agora dif/);
       if(city==="sintra")assert.match(normalize(await live.innerText()),/art. 12/);
@@ -3773,10 +3783,12 @@ async function verifyUrbanMix({page,state,select}){
       assert.match(normalize(await live.innerText()),/simulacao/);
       const same=normalize(await live.locator(".lp-urban-mix").innerText());
       assert(old.includes(same));
+      const parkingTest=await caves.innerText();
       await page.click("#lp-report-generate");
       const pdf=page.locator("#lp-preview-content .lp-urban-mix");await pdf.waitFor({timeout:4000});
       if(city==="amadora")assert.equal(await page.locator('#lp-preview-content a[href*="0345903461.pdf"]').count(),1);
       if(city==="vila franca de xira")assert.match(await page.innerText("#lp-preview-content"),/Se este espaço urbanizado estiver na U15/);
+      assert.equal(await page.innerText("#lp-preview-content .lp-cave-demand"),parkingTest);
       assert.equal(normalize(await pdf.innerText()),same);
     }finally{delete state.testZones;await closeDialogs(page);}
   }
