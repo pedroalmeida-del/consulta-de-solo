@@ -834,6 +834,85 @@ async function verifyLayerContrast({page,select}){
   }
 }
 
+async function verifyPermit209({page,select,state}){
+  const sample=fixtures.find(f=>f.municipio==='palmela');
+  const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará'}};
+  const refused={...feature(sample),properties:{objectid:1098,nprocesso:'L-11/83',sitproc:'Desfavorável/Indeferido'}};
+  const number=page.locator('#lp-lot-number'),capacity=page.locator('#lp-pq-capacity');
+  try{
+    await page.reload({waitUntil:'domcontentloaded'});
+    state.lotLayers={0:[op,refused],3:[]};
+    await select(sample);
+    await page.locator('#lp-pq-area').fill('196');
+    await number.fill('65');
+    assert.match(await capacity.innerText(),/192 m² de lote · 576 m² de construção · 3 pisos · 6 fogos/);
+    assert.match(await capacity.innerText(),/196 m² indicados/);
+    await page.locator('#lp-pq-pdf').click();
+    assert(await page.locator('#lp-caves').isHidden());
+    assert(await page.locator('#lp-cave-percent').isDisabled());
+    assert(await page.locator('#lp-copy-floor').isHidden());
+    const dwell=page.locator('#lp-report-dwellings');
+    await dwell.evaluate(el=>el.closest('details').open=true);
+    await dwell.fill('7');
+    assert.match(await page.locator('#lp-lot-document').innerText(),/mais de 6 fogos/);
+    await page.locator('#lp-report-generate').click();
+    const pdf=page.locator('#lp-preview-content');
+    await pdf.waitFor();
+    assert.equal(await pdf.locator('.lp-cave-print').count(),0);
+    assert.match(await pdf.innerText(),/Sem cave indicada na planta/);
+    assert.match(await pdf.innerText(),/mais de 6 fogos/);
+    assert.doesNotMatch(await pdf.innerText(),/2 caves|m² por cave/);
+    await closeDialogs(page);
+    await number.fill('66');
+    assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    state.lotLayers={0:[{...op,properties:{...op.properties,alteracoes:'5'}}],3:[]};
+    await select(sample);
+    await number.fill('65');
+    assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+  }finally{state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
+async function verifyRuralHousing({page,select}){
+  const base=fixtures.find(f=>f.municipio==='alcochete');
+  const sample={...base,designation:'Espaço rural agrícola',sourceDate:'2024-07-30',
+    row:{...base.row,classe:'Solo Rústico',categoria:'Espaço Agrícola',situacaoPdm:'Vigente'}};
+  const field=page.locator('#lp-pq-area'),notice=page.locator('#lp-pq-use-notice');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await select(sample);
+  await field.fill('29999.99');
+  assert.match(await notice.innerText(),/n.º 5/);
+  assert.doesNotMatch(await notice.innerText(),/900 m²/);
+  await field.fill('30000');
+  assert.match(await notice.innerText(),/total de 600 m²/);
+  await field.fill('45000');
+  assert.match(await notice.innerText(),/dois limites coincidem/);
+  await field.fill('73532');
+  const read=async host=>(await host.innerText()).replace(/[\s\u00a0]/g,'');
+  assert.match(await read(notice),/73532m²×0,02=1470,64m².*900m².*450m²porpiso/);
+  await page.locator('#lp-pq-pdf').click();
+  const report=page.locator('#lp-report-use-notice'),dwell=page.locator('#lp-report-dwellings');
+  assert.match(await report.innerText(),/Capacidade por verificar/);
+  await page.locator('#lp-report-operation').selectOption({label:'Reabilitação de edifício existente'});
+  assert.doesNotMatch(await report.innerText(),/900 m²/);
+  await page.locator('#lp-report-operation').selectOption({label:'Construção nova'});
+  await page.locator('#lp-storeys summary').click();
+  await page.locator('#lp-floor-cap').fill('2');
+  await page.locator('#lp-footprint-area').fill('450');
+  assert.doesNotMatch(await page.locator('#lp-floor-live').innerText(),/excede/);
+  await page.locator('#lp-footprint-area').fill('500');
+  assert.match(await page.locator('#lp-floor-live').innerText(),/excede a referência total de 900 m²/);
+  await page.locator('#lp-report-dwellings').evaluate(el=>el.closest('details').open=true);
+  await dwell.fill('3');
+  assert.match(await report.innerText(),/ultrapassa os 2 fogos/);
+  await page.locator('#lp-report-generate').click();
+  const pdf=page.locator('#lp-preview-content');
+  await pdf.waitFor();
+  assert.match(await read(pdf),/1470,64m².*450m²porpiso/);
+  assert.match(await pdf.innerText(),/ultrapassa os 2 fogos/);
+  await closeDialogs(page);
+  await page.reload({waitUntil:'domcontentloaded'});
+}
+
 async function verifyUse({page,select,state}){
   const scenario=(city,designation,sourceDate,categoria='Espaço de Atividades Económicas')=>{
     const f=fixtures.find(x=>x.municipio===city);
@@ -1661,6 +1740,8 @@ async function run() {
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
     await verifyUse(harness);
+    await verifyRuralHousing(harness);
+    await verifyPermit209(harness);
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);
     await verifyOfferPosition(harness);
