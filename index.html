@@ -415,10 +415,10 @@
 .lp-land-size{flex:none;text-align:right;max-width:100%}.lp-land-size:has(.lp-area-diff){flex-basis:100%;text-align:left}.lp-area-hero:has(.lp-area-diff){flex-wrap:wrap}
 .lp-land-risks{font-weight:650;margin-top:6px;color:#75361e}
 .lp-area-hero b{display:block;font-size:21px;font-weight:750;line-height:1.25;letter-spacing:-.03em;color:#352d27}
-#aml-area-results .lp-land-heading h3{margin:4px 0 0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
-#aml-area-results .lp-decision{background:white;margin:0;padding:16px;border-radius:12px}
-.lp-area-split{margin:12px 0;font-size:13px;line-height:1.45}
-.lp-land-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0}
+#aml-area-results .lp-land-heading h3{margin:2px 0 0;font-size:16px;line-height:1.28;overflow-wrap:anywhere}
+#aml-area-results .lp-decision{background:white;margin:0;padding:12px 14px;border-radius:12px}
+.lp-area-split{margin:6px 0;font-size:13px;line-height:1.45}
+.lp-land-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:6px 0}
 .lp-land-actions select,.lp-land-actions button,.lp-try-lot,#lp-compare-save{border-radius:9px;min-width:0;padding:9px 10px;font:inherit;min-height:44px}
 .lp-land-actions select{width:100%;border:1px solid #dbd3cd;background:white;color:#373332}
 .lp-land-actions button,.lp-try-lot,#lp-compare-save{border:1px solid #1d4152;background:#1d4152;color:white;cursor:pointer;font-weight:600}
@@ -430,23 +430,19 @@
 @media(max-width:370px){.lp-land-actions{grid-template-columns:1fr}}
 .lp-area-next small{display:block;font-size:12px;color:#745542;margin-top:4px}
 .lp-land-detail{border-top:1px solid #eae3db;margin:0;font-size:12px}
-.lp-land-detail>summary{cursor:pointer;line-height:1.4;padding:12px 0;font-size:13px;font-weight:650;color:#473c34}
+.lp-land-detail>summary{cursor:pointer;line-height:1.4;padding:10px 0;font-size:13px;font-weight:650;color:#473c34}
 .lp-land-detail:last-child:not([open])>summary{padding-bottom:0}
-@media(max-width:420px){.lp-area-hero{flex-wrap:wrap;gap:8px}.lp-land-size{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;text-align:left}.lp-area-hero b{font-size:19px}}
-@media(max-width:420px){
-  #aml-area-results .lp-decision{padding:14px}
-  .lp-area-hero:not(:has(.lp-area-diff)){display:grid;grid-template-columns:minmax(0,1fr) minmax(auto,max-content);gap:2px 6px;align-items:center}
-  .lp-area-hero:not(:has(.lp-area-diff)) .lp-land-heading{display:contents}
-  .lp-area-hero:not(:has(.lp-area-diff)) .lp-land-heading small{overflow-wrap:anywhere}
-  .lp-area-hero:not(:has(.lp-area-diff)) .lp-land-size{grid-row:1;grid-column:2;max-width:62vw;justify-content:flex-end}
-  .lp-area-hero:not(:has(.lp-area-diff)) h3{grid-column:1/-1}
-  .lp-area-split,.lp-land-actions{margin:8px 0}
-}
+.lp-area-hero:not(:has(.lp-area-diff)){display:grid;grid-template-columns:minmax(0,1fr) minmax(auto,max-content);gap:2px 6px;align-items:center}
+.lp-area-hero:not(:has(.lp-area-diff)) .lp-land-heading{display:contents}
+.lp-area-hero:not(:has(.lp-area-diff)) .lp-land-heading small{overflow-wrap:anywhere}
+.lp-area-hero:not(:has(.lp-area-diff)) .lp-land-size{grid-row:1;grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;max-width:min(210px,55vw);justify-content:flex-end}
+.lp-area-hero:not(:has(.lp-area-diff)) h3{grid-column:1/-1}
+.lp-area-hero:not(:has(.lp-area-diff)) b{font-size:19px}
 .lp-area-split .lp-zone-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0}
 .lp-zone-row meter{grid-column:1/-1;width:100%;height:10px}
 .lp-zone-row meter::-webkit-meter-bar{border:0;background:#ede9e5}
 .lp-zone-row meter::-webkit-meter-optimum-value{background:#9e4c31}
-.lp-area-next{padding:10px 12px;border-left:3px solid #b65b38;background:#f8f5f0;font-size:13px;line-height:1.5;margin:8px 0}
+.lp-area-next{padding:8px 10px;border-left:3px solid #b65b38;background:#f8f5f0;font-size:13px;line-height:1.42;margin:6px 0}
 .lp-area-next strong{display:block;color:#894022}
 .lp-area-class{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:8px 0;border-top:1px solid #e9e3de}
 .lp-area-class strong{font-size:12px;flex:1}

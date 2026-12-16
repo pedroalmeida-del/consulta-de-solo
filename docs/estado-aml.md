@@ -59,7 +59,7 @@ A tabela cruza os endereços da biblioteca com a [verificação técnica de 2026
 - A biblioteca conta cada URL uma vez por concelho. Em Loures e na Amadora, 119 pares de PDF com e sem www foram agrupados após comparação integral por SHA-256. Ligações distintas podem remeter para o mesmo documento. Uma publicação identificada pode ter alterações posteriores ou abranger apenas parte de uma norma. O arquivo inclui procedimentos, referências históricas e revogações.
 - A fração CRUS indica as combinações de classificação, categoria, designação e versão observadas com referência no motor da aplicação. Os casos de mero enquadramento já estão incluídos no numerador. A fração não mede percentagem do território, precisão jurídica ou edificabilidade.
 - A coluna de lacunas apresenta as ausências conhecidas nos inventários vetoriais consultados da Reserva Ecológica Nacional (REN) e da Reserva Agrícola Nacional (RAN). Um travessão significa apenas que não foi identificada essa lacuna. A presença de um registo não prova cobertura integral.
-- Há um [ponto CRUS real verificado por concelho](../data/aml-interpretation-review.json), com última conferência registada em 2026-12-15. Continuam por validar a incidência por perímetro, os regimes especiais, os alvarás e aditamentos por lote, as exceções e a capacidade física efetiva.
+- Há um [ponto CRUS real verificado por concelho](../data/aml-interpretation-review.json), com última conferência registada em 2026-12-16. Continuam por validar a incidência por perímetro, os regimes especiais, os alvarás e aditamentos por lote, as exceções e a capacidade física efetiva.
 
 ## Combinações sem referência específica
 
