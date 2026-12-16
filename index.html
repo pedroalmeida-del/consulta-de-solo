@@ -4707,7 +4707,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const href=lpPointLink(location.href,selected.lng,selected.lat);
    try{await navigator.clipboard.writeText(href);msg.textContent="Ligação do ponto copiada.";}catch(e){msg.textContent=href;}
  };
- document.getElementById("aml-geojson").onclick=()=>{if(drawing||selectedParcel&&!geometryValid||!selectedParcel&&!selected){msg.textContent="Selecione um ponto ou terreno.";return;}const f=selectedParcel?{type:"Feature",properties:{},geometry:{type:selectedParcel.geometry.type,coordinates:selectedParcel.geometry.coordinates}}:{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[selected.lng,selected.lat]}};const blob=new Blob([JSON.stringify({type:"FeatureCollection",features:[f]},null,2)],{type:"application/geo+json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="laplace-localizacao.geojson";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+ function lpDownloadLimit(content,type,name){
+   const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");
+   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
+ function lpSaveKml(geometry){
+   const g=window.turf.rewind(geometry,{mutate:false});
+   const polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+   const body=polys.map(rings=>"<Polygon>"+rings.map((ring,i)=>{
+     const tag=i?"innerBoundaryIs":"outerBoundaryIs";
+     const coords=ring.map(([x,y])=>Number(x)+","+Number(y)).join(" ");
+     return "<"+tag+"><LinearRing><coordinates>"+coords+"</coordinates></LinearRing></"+tag+">";
+   }).join("")+"</Polygon>").join("");
+   const shape=polys.length>1?"<MultiGeometry>"+body+"</MultiGeometry>":body;
+   lpDownloadLimit('<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Placemark><name>Limite indicativo do terreno</name>'+shape+'</Placemark></kml>',"application/vnd.google-earth.kml+xml","limite-terreno.kml");
+ }
+ document.getElementById("aml-geojson").onclick=()=>{if(drawing||selectedParcel&&!geometryValid||!selectedParcel&&!selected){msg.textContent="Selecione um ponto ou terreno.";return;}const f=selectedParcel?{type:"Feature",properties:{},geometry:{type:selectedParcel.geometry.type,coordinates:selectedParcel.geometry.coordinates}}:{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[selected.lng,selected.lat]}};lpDownloadLimit(JSON.stringify({type:"FeatureCollection",features:[f]},null,2),"application/geo+json","laplace-localizacao.geojson");};
 
  // LP_REPORT_START — compact, selection-bound report, independent of the on-screen panel.
  function lpMapReview(ctx){
@@ -4757,7 +4772,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    montijo:["Montijo · Edital 1091/2026, § 2.4.2 · situação da carta em agosto de 2026","https://diariodarepublica.pt/dr/detalhe/edital/1091-2026-1163084357"],
    sesimbra:["Sesimbra · Aviso 8200/2020 · Ecocentro e estação de transferência · E2 e I1","https://diariodarepublica.pt/dr/detalhe/aviso/8200-2020-134604894"]
  };
- const lpRenExtract=["CCDR LVT · pedir extrato da carta da REN","https://www.ccdr-lvt.pt/formularios/pedido-extrato-carta-ren-2/"];
+ const lpRenExtract=["CCDR LVT · pedir extrato da carta da REN · pagamento prévio · plantas 1:25 000 e 1:2 000","https://www.ccdr-lvt.pt/formularios/pedido-extrato-carta-ren-2/"];
  const lpLinearNotice="Contacto cartográfico com um elemento linear da REN. Confirme a tipologia, a delimitação e o regime aplicável na carta e no diploma. A linha não determina a largura de uma faixa nem a sua área.";
  // Falhas da consulta atual e lacunas documentais mantêm ciclos de vida distintos.
  const lpMapPortals={
@@ -5604,6 +5619,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }
      if(gap)list.append(lpEl("p","lp-note","As referências isoladas não confirmam a delimitação integral nem a incidência no terreno."));
      for(const link of links){if(link===lpRenSources.amadora&&lpRioSheet(ctx))continue;const row=lpEl("p","lp-note");amlLink(row,...link);list.append(row);}
+     if(links.includes(lpRenExtract)&&!ctx.point&&selectedParcel&&geometryValid&&window.turf?.rewind){
+       const parcel=selectedParcel,save=lpEl("button","locbtn","Guardar limite em KML para a CCDR");
+       save.type="button";
+       save.onclick=()=>{if(selectedParcel===parcel&&!drawing&&geometryValid)lpSaveKml(parcel.geometry);};
+       list.append(save,lpEl("p","lp-note","Só o limite do terreno. Junte as plantas e identifique separadamente a intervenção. Nada é enviado."));
+     }
      host.append(list);
    }
    return gap||ran||note||flood;
