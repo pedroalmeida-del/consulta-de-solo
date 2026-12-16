@@ -310,8 +310,24 @@ const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,ma
  const mixed=geometry=>({type:'FeatureCollection',features:[ok,{...ok,geometry}]});
  const test=page=>runOgc(async()=>page,v=>new URLSearchParams(v),sourceDGT)({d:{...descriptor.d,id:'crus'}},'-9,38,-8,39');
  assert.equal((await test(mixed({type:'MultiPolygon',coordinates:[ok.geometry.coordinates]}))).limited,false);
- for(const page of [null,{type:'Feature'},mixed(null),mixed({type:'Point',coordinates:[-9,38]}),mixed({type:'MultiPolygon',coordinates:[ok.geometry.coordinates,[]]}),mixed({type:'Polygon',coordinates:[[[-9,38],[-8,38],[-8,39],[-9,39]]]})]){
+ const areas=page=>runOgc(async()=>page,v=>new URLSearchParams(v),sourceDGT)({d:{url:sourceDGT+'srup_ren_areal/items',group:'Condicionantes vetoriais DGT',id:'renv'}},'-9,38,-8,39');
+ const valid={...mixed({type:'MultiPolygon',coordinates:[ok.geometry.coordinates]}),numberMatched:2,numberReturned:2};
+ assert.equal((await areas(valid)).limited,false);
+ assert.equal((await areas({...valid,features:[],numberMatched:0,numberReturned:0})).limited,false);
+ for(const change of [{numberMatched:undefined},{numberMatched:1},{numberMatched:3},{numberReturned:0},{type:'Feature'},{features:[{...ok,id:1},{...ok,id:'1'}]}]){
+   assert.equal((await areas({...valid,...change})).limited,true);
+ }
+ const ring=ok.geometry.coordinates[0];
+ const hole=ring.map(([x,y])=>[-8.75+(x+9)*.5,38.1+(y-38)*.5]).reverse();
+ assert.equal((await areas({...valid,...mixed({type:'Polygon',coordinates:[ring,hole]})})).limited,false);
+ for(const page of [null,{type:'Feature'},mixed(null),mixed({type:'Polygon',coordinates:[ring,[...ring].reverse()]}),mixed({type:'Point',coordinates:[-9,38]}),mixed({type:'MultiPolygon',coordinates:[ok.geometry.coordinates,[]]}),mixed({type:'Polygon',coordinates:[[[-9,38],[-8,38],[-8,39],[-9,39]]]})]){
    await assert.rejects(test(page),{unreadable:true});
+   if(page?.features){
+     const result=await areas({...valid,...page});
+     assert.equal(result.unreadable,true);
+     assert.equal(result.limited,true);
+     assert.deepEqual(result.features,[ok]);
+   }
  }
 }
 {

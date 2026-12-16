@@ -420,6 +420,54 @@ async function closeDialogs(page) {
   }
 }
 
+async function verifyInvalidRen({page,state,select}){
+  const sample=fixtures.find(f=>f.municipio==='palmela'),bad={...feature(sample),geometry:null};
+  const point=page.locator('#lp-point-quick'),areaResult=page.locator('#aml-area-results'),pdf=page.locator('#lp-preview-content');
+  const issue=/Resposta parcial · REN — área vetorial[^.]*geometria/i;
+  const verify=async scope=>{
+    assert.match(await scope.innerText(),issue);
+    assert.equal(await scope.locator('.lp-gap a[href$="/ren"]').count(),1);
+    assert.doesNotMatch(await scope.innerText(),/Cenário (indicativo|pelo índice global)|500\s*m²/);
+  };
+  const button=host=>host.getByRole('button',{name:'Repetir só as consultas em falta'});
+  try{
+    state.renFeature=bad;
+    await select(sample);
+    await verify(point);
+    await preview(page);
+    await verify(pdf);
+    await closeDialogs(page);
+    delete state.renFeature;
+    await button(point).click();
+    await page.locator('#lp-pq-capacity .lp-pq-big').waitFor();
+    assert.doesNotMatch(await point.innerText(),issue);
+    assert.equal(state.crusRequests,1);
+    await preview(page);
+    assert.match(await pdf.locator('.lp-r-capacity').innerText(),/500\s*m²/);
+    assert.doesNotMatch(await pdf.innerText(),issue);
+    await closeDialogs(page);
+    state.renFeature=bad;
+    await page.locator('#lp-import-file').setInputFiles({name:'ren.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+    await page.locator('.lp-area-split').waitFor();
+    await verify(areaResult);
+    await page.locator('#lp-open-pdf').click();
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    await verify(pdf);
+    await closeDialogs(page);
+    const calls=state.crusRequests;
+    delete state.renFeature;
+    await button(areaResult).click();
+    await page.locator('.lp-area-split').waitFor();
+    assert.equal(state.crusRequests,calls);
+    assert.doesNotMatch(await areaResult.innerText(),issue);
+    await page.locator('#lp-open-pdf').click();
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    assert.doesNotMatch(await pdf.innerText(),issue);
+  }finally{delete state.renFeature;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyRen(harness) {
   const {page, state, problems, select} = harness;
   const palmela = fixtures.find((fixture) => fixture.municipio === 'palmela');
@@ -2442,8 +2490,17 @@ async function verifyResidual({page, state}) {
         assert.match(text,/Contacto cartográfico com um elemento linear da REN/);
         assert.match(text,/DIPLOMA DE TESTE/);
       }else{
-        assert.match(text,/Resposta parcial · REN — elementos lineares/i);
-        assert.match(decision,/Resposta parcial · REN — elementos lineares/i);
+        assert.match(text,/Resposta parcial · REN — elementos lineares · geometria inválida/i);
+        assert.match(decision,/Resposta parcial · REN — elementos lineares · geometria inválida/i);
+        await closeDialogs(page);
+        const requests=state.crusRequests;
+        state.renLine=line;
+        await results.getByRole('button',{name:'Repetir só as consultas em falta'}).click();
+        await results.locator('.lp-area-split').waitFor();
+        assert.equal(state.crusRequests,requests);
+        assert.match(await results.innerText(),/Contacto cartográfico com um elemento linear da REN/);
+        assert.doesNotMatch(await results.innerText(),/Resposta parcial · REN/);
+        state.renLine=null;
       }
     }else if (residual) {
       assert.match(text,/Interseção residual.*REN — área vetorial/);
@@ -2737,6 +2794,7 @@ async function run() {
     await verifyLisbonPlans(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
+    await verifyInvalidRen(harness);
     await verifyResidual(harness);
     await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
