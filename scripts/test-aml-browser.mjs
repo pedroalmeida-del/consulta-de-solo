@@ -521,6 +521,7 @@ async function verifyRen(harness) {
       failure);
     assert.equal(await page.locator('#lp-preview-content .lp-gap a[href$="/ren"]').count(),1);
     assert.match(await reportCapacity.innerText(), /Capacidade máxima não determinada/u);
+    assert.match(await reportCapacity.innerText(), /Consulta incompleta de «REN — área vetorial»/u);
     assert.doesNotMatch(await reportCapacity.innerText(), expectedCapacity);
     assert.doesNotMatch(await reportCapacity.innerText(), /Cenário (?:base )?pelo índice global/u);
     await verifyPrint(page, palmela);
@@ -1870,6 +1871,7 @@ async function verifyPreviewUpdate({page,state},fail=false){
     }
     await page.locator('#lp-pq-zone').getByText(/Loures/).first().waitFor({state:'attached'});
     await start;
+    assert.match(await page.locator("#lp-pq-status").textContent(),/A consultar fontes · \d+\/\d+/);
     await page.locator(fail?'#lp-pq-pdf':'#lp-open-pdf').click();
     await page.locator('#lp-report-area').fill('1245');
     await page.locator('#lp-report-generate').click();
