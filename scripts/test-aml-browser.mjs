@@ -2715,6 +2715,53 @@ async function verifyLotNumber({page,state,select,preview}){
   }finally{state.lotLayers=null;await closeDialogs(page);}
 }
 
+async function verifyProgramParking({page,select,state}){
+  const palm=fixtures.find(f=>f.municipio==='palmela');
+  await select(palm);
+  await page.locator('#lp-pq-pdf').click();
+  await page.getByText('Programa pretendido (opcional)',{exact:true}).click();
+  const live=page.locator('#lp-palm-live'),units=page.locator('#lp-program-units'),use=page.locator('#lp-report-use');
+  await page.locator('#lp-report-dwellings').fill('5');
+  assert.match(normalize(await live.innerText()),/ligeiros · total 10 dos quais publicos 2,5/);
+  await use.selectOption({label:'Turismo'});
+  assert.equal(await live.innerText(),'');
+  await units.fill('21');
+  assert.match(normalize(await live.innerText()),/pesados · total 1,05/);
+  await use.selectOption({label:'Indústria / logística'});
+  assert.equal(await units.inputValue(),'');
+  await units.fill('500');
+  await page.locator('#lp-report-operation').selectOption({label:'Ampliação / alteração'});
+  assert(await units.isDisabled());assert.equal(await live.innerText(),'');
+  await page.locator('#lp-report-operation').selectOption({label:'Construção nova'});
+  assert.equal(await units.inputValue(),'');await units.fill('500');
+  const before=normalize(await live.innerText());
+  assert.match(before,/ligeiros · total 7,5 dos quais publicos 2,5 pesados · total 1 dos quais publicos 0,5/);
+  await page.locator('#lp-report-generate').click();
+  const pdf=page.locator('#lp-preview-content');await pdf.waitFor();
+  assert(normalize(await pdf.locator('.lp-palm-program').innerText()).includes(before));
+  await closeDialogs(page);
+  const x={...fixtures.find(f=>f.municipio==='moita'),pt:[-9.0098453,38.6441518],fid:208105,dtcc:'1506',designation:'Solo Urbano - Espaços Habitacionais - Tipo 1',sourceDate:'2025-04-14T00:00:00'};
+  x.row={...x.row,classe:'Solo Urbano',categoria:'Espaço Habitacional',situacaoPdm:'Vigente'};
+  const zone=feature(x);zone.properties.registo_ou_deposito='03.15.06/PDM/02/2025/99';
+  try{
+    state.testZones=[zone];await select(x);await page.locator('#lp-pq-pdf').click();
+    await page.locator('#lp-report-area').fill('800');
+    await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
+    await page.locator('#lp-report-parking summary').click();
+    await page.locator('#lp-park-t1').fill('3');
+    const p=page.locator('#lp-park-live');
+    assert.match(normalize(await p.innerText()),/lugares de base 4,5 acrescimo publico 0,9 total aritmetico 5,4/);
+    assert.equal(await page.locator('#lp-report-dwellings').inputValue(),'3');
+    assert.match(await page.locator('#lp-operation-live').innerText(),/Proposta de 3 fogos/);
+    await page.locator('#lp-report-area').fill('');
+    assert.doesNotMatch(await p.innerText(),/Total aritmético/);
+    await page.locator('#lp-report-area').fill('800');
+    await page.locator('#lp-report-generate').click();await pdf.waitFor();
+    assert.match(normalize(await pdf.innerText()),/total aritmetico 5,4/);
+    assert(await pdf.locator('a[href$="0002000023.pdf#page=2"]').count());
+  }finally{delete state.testZones;await closeDialogs(page);}
+}
+
 async function verifyLouresAccess({page,select}){
   const sample=fixtures.find(f=>f.municipio==='loures');
   const route='**/PDM_Ordenamento_2023_WFS/MapServer/61/query?*';
@@ -3577,6 +3624,7 @@ async function run() {
     await verifyStreet(harness);
     await verifyStoreys(harness);
     await verifyLisbonParking(harness);
+    await verifyProgramParking(harness);
     await verifyParking(harness);
     await verifyCaveDemand(harness);
     await verifyMunicipalGap(harness);
