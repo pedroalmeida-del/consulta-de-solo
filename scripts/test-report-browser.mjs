@@ -18,7 +18,8 @@ const lpEl=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.classNam
 const amlLink=(parent,label,url)=>{const a=lpEl("a","",label+" ↗");a.href=url;parent.append(a);};
 const lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
 const lpAdditionalMunicipalities=new Set();
-const lpLoadAdditionalRules=async()=>({municipalities:{},rules:[]});
+const lpRuleData={municipalities:{},rules:[],problems:{}};
+const lpLoadAdditionalRules=async()=>lpRuleData;
 const lpLegalVersion=p=>({m:p.municipio,date:"2026-01-01"});
 const lpRuleMatch=()=>null;
 const lpLoadLibrary=async()=>({records:[],sources:[]});

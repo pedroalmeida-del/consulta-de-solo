@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 
 const read=f=>fs.readFileSync(f,'utf8');
 const html=read('index.html');
@@ -32,7 +33,15 @@ for(const [file,part] of vm.runInContext('lpDocParts',env)){
 }
 const marker=/const lpDocIndex=.+;/;
 assert(marker.test(html));
-const generated=html.replace(marker,'const lpDocIndex='+JSON.stringify(scope)+';');
+const catalog=JSON.parse(read('data/aml-pdm-parameter-rules.json'));
+const hashes=Object.fromEntries(Object.entries(catalog.municipalities).map(([m,meta])=>{
+  const rules=catalog.rules.filter(r=>r.municipio===m);
+  return [m,createHash('sha256').update(JSON.stringify([meta,rules])).digest('hex')];
+}));
+const ruleMarker=/const lpRuleIndex=.+;/;
+assert(ruleMarker.test(html));
+const generated=html.replace(marker,'const lpDocIndex='+JSON.stringify(scope)+';')
+  .replace(ruleMarker,'const lpRuleIndex='+JSON.stringify(hashes)+';');
 if(process.argv.includes('--write')&&generated!==html)fs.writeFileSync('index.html',generated);
 else assert(generated===html,'Atualizar o âmbito dos índices documentais com node scripts/estado-aml.mjs --write');
 const manifest=JSON.parse(read('data/aml-supplemental-document-library.json'));
