@@ -17,6 +17,20 @@ const env=vm.createContext({fetch:async file=>{
 const load=html.match(/function amlNorm\(v\)\{[^\n]+/)[0]+'\n'+html.slice(start,end);
 const {records,unavailable}=await vm.runInContext(load+'\nlpLoadLibrary()',env);
 assert.equal(unavailable.length,0,'Ficheiros em falta na biblioteca');
+const manifest=JSON.parse(read('data/aml-supplemental-document-library.json'));
+const copies=Object.entries(manifest.matchingPdfSha256);
+assert.equal(copies.length,112);
+for(const [url,digest] of copies){
+  assert.match(digest,/^[a-f0-9]{64}$/);
+  assert.equal(records.find(r=>r.url===url)?.sha256,digest);
+  assert(!records.some(r=>r.url===url.replace('://www.', '://')));
+}
+for(const conflict of [{legalStatus:'revogado'},{legalStatus:'por_validar',sha256:'f'.repeat(64)}]){
+  const key='amadora|'+copies.find(([url])=>url.includes('cm-amadora.pt'))[0];
+  const separate=new Map([[key,{}],[key.replace('://www.', '://'),conflict]]);
+  env.lpGroupCopies(separate,manifest);
+  assert.equal(separate.size,2);
+}
 assert.equal(coverage.length,18);
 assert.equal(new Set(records.map(r=>r.municipio+'|'+r.url)).size,records.length);
 const names={'setubal':'Setúbal','vila franca de xira':'Vila Franca de Xira'};
@@ -45,7 +59,7 @@ const doc=[
   '|---|---:|---:|---:|---:|---:|---:|---|',...rows,
   '| **AML** | '+[total,all.published,all.pending,all.archive,matches+'/'+seen,context,''].join(' | ')+' |','',
   '## Como ler o balanço','',
-  '- A biblioteca conta cada URL uma vez por concelho. Ligações distintas podem remeter para o mesmo documento. Uma publicação identificada pode ter alterações posteriores ou abranger apenas parte de uma norma. O arquivo inclui procedimentos, referências históricas e revogações.',
+  '- A biblioteca conta cada URL uma vez por concelho. Em Loures e na Amadora, '+copies.length+' pares de PDF com e sem www foram agrupados após comparação integral por SHA-256. Ligações distintas podem remeter para o mesmo documento. Uma publicação identificada pode ter alterações posteriores ou abranger apenas parte de uma norma. O arquivo inclui procedimentos, referências históricas e revogações.',
   '- A fração CRUS indica as combinações de classificação, categoria, designação e versão observadas com referência no motor da aplicação. Os casos de mero enquadramento já estão incluídos no numerador. A fração não mede percentagem do território, precisão jurídica ou edificabilidade.',
   '- A coluna de lacunas apresenta as ausências conhecidas nos inventários vetoriais consultados da Reserva Ecológica Nacional (REN) e da Reserva Agrícola Nacional (RAN). Um travessão significa apenas que não foi identificada essa lacuna. A presença de um registo não prova cobertura integral.',
   '- Há um [ponto CRUS real verificado por concelho](../data/aml-interpretation-review.json), com última conferência registada em '+sample.recheckedAt.slice(0,10)+'. Continuam por validar a incidência por perímetro, os regimes especiais, os alvarás e aditamentos por lote, as exceções e a capacidade física efetiva.','',

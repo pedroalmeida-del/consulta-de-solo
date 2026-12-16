@@ -591,6 +591,21 @@ async function verifyLisbonPlans({page,select,state}){
     await page.reload({waitUntil:'domcontentloaded'});
     state.lisbonPlans={0:[hit('999',pp.properties.NOME)],1:[pu]};
     await select(lisboa);await check(false);
+    for(const [code,name,act,file] of [
+      ['187','Av. José Malhoa','11549/2021','0023900251.pdf#page=5'],
+      ['180','Reabilitação Urbana das Janelas Verdes','14521/2021','0034000375.pdf']
+    ]){
+      await page.reload({waitUntil:'domcontentloaded'});
+      const plan=hit(code,name);plan.properties.PUBLICACAO='Aviso n.º '+act;
+      state.lisbonPlans={0:[plan],1:[]};
+      await select(lisboa);
+      const link='a[href$="'+file+'"]';
+      assert.equal(await page.locator('#lp-point-quick .lp-gap '+link).count(),1);
+      await preview(page);
+      assert.equal(await page.locator('#lp-preview-content '+link).count(),1);
+      assert.equal(await page.locator('#lp-preview-content .lp-gap '+link).innerText().then(s=>s.replace(/\s*↗$/,'')),'Aviso '+act);
+      await closeDialogs(page);
+    }
   }finally{state.lisbonPlans=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
@@ -2115,9 +2130,9 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['4','89','4']);
   assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
   await city.selectOption({label:'Lisboa'});
-  assert.deepEqual(await values(),['38','413','118']);
+  assert.deepEqual(await values(),['40','412','118']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
-  assert.deepEqual(await values(),['38','413','118']);
+  assert.deepEqual(await values(),['40','412','118']);
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['19','241','3']);
   await city.selectOption({label:'Setúbal'});
@@ -2125,10 +2140,10 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['201','2886','218']);
+  assert.deepEqual(await values(),['204','2779','218']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
-  assert.deepEqual(await values(),['5','168','1']);
+  assert.deepEqual(await values(),['5','106','1']);
   await query.fill('Alto da Mira');
   const plan=library.locator('article').filter({hasText:'Alto da Mira'});
   const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
@@ -2144,6 +2159,15 @@ async function verifyHistoricalLibrary({page}){
   assert.match(await edital.locator('.lp-doc-lot').nth(2).innerText(),/Lote 3 · 1252,12 m²\s+Construção final 145,35 m² · 1 piso\s+1 fogo · 3 lugares interiores/);
   assert.match(await edital.innerText(),/0,30 m²/);
   assert.equal(await edital.locator('a[href$="edital_1_2010.pdf#page=2"]').count(),1);
+  await scopeFilter.selectOption("all");
+  await query.fill('Brandoa quarteirão 17');
+  assert.equal(await library.locator('article').filter({hasText:'Brandoa · quarteirão 17'}).count(),3);
+  await scopeFilter.selectOption("publicacao_confirmada");
+  await city.selectOption({label:'Mafra'});
+  await query.fill('Ribeira de Ilhas');
+  const ri=library.locator('article').filter({hasText:'PP Ribeira de Ilhas'});
+  assert.equal(await ri.count(),2);
+  assert.equal(await ri.locator('a[href*="cmmafra/uploads/document/"]').count(),5);
   await city.selectOption({label:'Palmela'});
   await query.fill('PDM 2026');
   const sheets=library.getByRole('link',{name:'Abrir planta municipal'});
