@@ -288,6 +288,7 @@ async function verifyIdentity(page, fixture) {
     assert.equal((await scope.innerText()).includes('RAN · cobertura por confirmar'),ranGap);
     assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
+    assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
@@ -1000,6 +1001,7 @@ async function verifyPermit209({page,select,state}){
     await select(sample);
     await page.locator('#lp-pq-area').fill('196');
     await number.fill('65');
+    assert(await page.locator('#lp-analyse-lot').isHidden());
     assert.match(await capacity.innerText(),/192 m² de lote · 576 m² de construção · 3 pisos · 6 fogos/);
     assert.match(await capacity.innerText(),/196 m² indicados/);
     await page.locator('#lp-pq-pdf').click();
@@ -1055,6 +1057,7 @@ async function verifyPermit209({page,select,state}){
     await select(sample);
     const warning=/O índice 252 liga à 1.ª e à 3.ª alterações/;
     assert.match(await page.locator('#lp-planning').textContent(),warning);
+    await page.locator('#lp-lot-docs').getByText(warning).waitFor({state:'attached'});
     await page.locator('#lp-pq-pdf').click();
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
@@ -1062,6 +1065,58 @@ async function verifyPermit209({page,select,state}){
     assert.match(await pdf.locator('a[href="'+index+'"]').first().innerText(),/consultar título e alterações/);
     assert.doesNotMatch(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
   }finally{state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
+async function verifyLotContour({page,state,select}){
+  const sample=fixtures.find(f=>f.municipio==='palmela');
+  const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará'}};
+  const refused={...feature(sample),properties:{objectid:1098,nprocesso:'L-11/83',sitproc:'Desfavorável/Indeferido'}};
+  const lot=n=>({...feature(sample),properties:{objectid:7217+n-65,n_processo:'L-004/84',id_lote:'L-004/84_'+n,n_lote:String(n)}});
+  const analyse=page.locator('#lp-analyse-lot'),number=page.locator('#lp-lot-number');
+  const card=page.locator('.lp-decision'),pdf=page.locator('#lp-preview-content');
+  try{
+    state.testZones=[feature(sample)];
+    state.lotLayers={0:[op,refused],3:[lot(65),lot(66)]};
+    await select(sample);
+    await number.fill('65');
+    assert(await analyse.isHidden());
+    assert.equal(await page.locator('#lp-pq-capacity .lp-lot-document').count(),0);
+    for(const changed of ['', 'lot', 'empty', 'amendment', 'parent']){
+      await page.reload({waitUntil:'domcontentloaded'});
+      state.lotLayers={0:[op,refused],3:[lot(65)]};
+      await select(sample);
+      await number.fill('66');
+      assert(await analyse.isHidden());
+      await number.fill('');
+      assert.match(await analyse.innerText(),/limite municipal do lote 65/);
+      await page.locator('#lp-pq-use').selectOption({label:'Comércio / serviços'});
+      if(changed==='lot')state.lotLayers[3]=[lot(66)];
+      if(changed==='empty')state.lotLayers={0:[],3:[]};
+      if(changed==='amendment')state.lotLayers[0]=[refused,{...op,properties:{...op.properties,alteracoes:'5'}}];
+      if(changed==='parent')state.lotLayers[0]=[refused,{...op,properties:{...op.properties,objectid:1111}}];
+      await analyse.click();
+      await page.locator('.lp-area-split').waitFor();
+      assert.match(await page.locator('.lp-land-size').innerText(),/Limite municipal · lote 65/);
+      assert.equal(await card.locator('.lp-lot-document').count(),changed?0:1);
+      if(changed)assert.match(await card.innerText(),/não confirmou o mesmo lote/);
+      await page.click('#lp-open-pdf');
+      assert.equal(await page.locator('#lp-report-use').inputValue(),'Comércio / serviços');
+      assert(await page.locator('#lp-caves').isHidden());
+      if(changed)await page.locator('#lp-report-use').selectOption({label:'Habitação'});
+      assert.notEqual(await page.locator('#lp-report-area').inputValue(),area);
+      await page.click('#lp-report-generate');
+      await pdf.waitFor();
+      const text=await pdf.innerText();
+      assert.match(text,/Limite municipal · lote 65/);
+      assert.doesNotMatch(text,/Cadastro DGT · contorno|Alvará 209 · lote 66/);
+      if(changed){
+        assert.match(text,/não confirmou o mesmo lote/);
+        assert.doesNotMatch(text,/576 m² de construção|Cenário base pelo índice global|m² por cave/);
+      }
+      else assert.match(text,/576 m² de construção · 3 pisos · 6 fogos/);
+      await closeDialogs(page);
+    }
+  }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
 async function verifyRuralHousing({page,select}){
@@ -1308,6 +1363,7 @@ async function verifyLotNumber({page,state,select,preview}){
     state.lotLayers={0:[parent],3:[lot]};
     await select(palm);
     assert.match(await panel.innerText(),/Lote 012-A no mapa · Alvará SIM-33/);
+    assert(await page.locator('#lp-analyse-lot').isVisible());
     await number.fill('012-a');
     assert.match(await panel.innerText(),/Número coincidente/);
     assert.equal(await panel.locator('a[href="https://example.org/planta.pdf"]').count(),1);
@@ -1339,6 +1395,7 @@ async function verifyLotNumber({page,state,select,preview}){
     await select(palm);
     await number.fill('012-A');
     assert.match(await panel.innerText(),/correspondência é incerta/);
+    assert(await page.locator('#lp-analyse-lot').isHidden());
     assert.doesNotMatch(await capacity.innerText(),/789/);
     state.lotLayers[0]=[parent];
     const edge=structuredClone(lot);
@@ -1937,6 +1994,7 @@ async function run() {
     await verifyRuralHousing(harness);
     await verifyLouresRen(harness);
     await verifyPermit209(harness);
+    await verifyLotContour(harness);
     await verifyAdjacentLots(harness);
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);
