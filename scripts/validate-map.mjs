@@ -82,13 +82,39 @@ vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpRepor
 vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 {
+ // Grelha de 1500 m da folha 7, depósito 131/2020. Os 11 pontos de controlo não entraram no ajuste.
+ // SHA-256 do JPEG SNIT 2887 × 2771 observado em 16/12/2026
+ // 364e19e7e28f5b53e40b35b2a15033d92a6a9a76610d61a19b5933ba677b0f12
+ const controls=[
+   [-93500,-108500,582.1925,2619.5094],
+   [-90500,-98000,1223.2883,374.8788],
+   [-89000,-96500,1544.0861,54.0508],
+   [-87500,-96500,1864.8851,54.0593],
+   [-84500,-96500,2506.0308,54.0472],
+   [-83000,-99500,2826.8131,695.1602],
+   [-83000,-101000,2826.8068,1016.0511],
+   [-83000,-104000,2826.7922,1657.1239],
+   [-89000,-108500,1544.1154,2619.5637],
+   [-86000,-107000,2185.5881,2298.7273],
+   [-84500,-105500,2506.0884,1978.0155]
+ ];
+ const residuals=controls.map(([e,n,px,py])=>{
+   const [x,y]=env.lpSheetPixel([e,n]);
+   return Math.hypot(x-.5-px,y-.5-py)*4.678;
+ });
+ assert(Math.max(...residuals)<1.63);
+ assert(Math.sqrt(residuals.reduce((sum,r)=>sum+r*r,0)/residuals.length)<.88);
+ assert.throws(()=>env.lpSheetPixel([-9.15,38.72]),/Fora da folha/);
+ assert.throws(()=>env.lpSheetPixel([NaN,NaN]),/Fora da folha/);
+}
+{
   // Registos do SIG municipal. Só a sobreposição é simulada neste teste.
   vm.runInContext(html.slice(html.indexOf("function titleCase(s)"),html.indexOf("function lpPointLink(")),env);
   env.amlSnit="https://snit-sgt.dgterritorio.gov.pt/igt";
   const ops=read("data/palmela-loteamentos-sig.json").records;
   const gapsFor=(properties,other={})=>env.lpSelectionGaps({...base,municipalities:["palmela"],hits:[{d:{id:"plot"},features:[{properties}]}],...other});
   const docs=ops.filter(p=>gapsFor(p).length);
-  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["088","173","218","252","268"]);
+  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["088","125","173","218","252","268"]);
   for(const p of docs){
     const warnings=gapsFor(p,{pending:3});
     assert.equal(warnings.length,1);
@@ -408,6 +434,15 @@ assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.valu
     const operations={d:{id:"plot",scope:"operation"},features:[{properties:a}],covering:[a.objectid]};
     const sample={...base,municipalities:["palmela"],hits:[lots,operations],exactLot:{properties:p,d:lots.d}};
     assert.match(env.lpLotQuestion(sample).message,new RegExp("Alvará "+permit+" · lote "+n+" ·"));
+    if(permit==="125"){
+      const issue=env.lpLotQuestion(sample);
+      assert(issue.check125);
+      assert(issue.message.includes({"1":"347 m²","6":"2 883,60 m²","7":"804 m²"}[n]));
+      assert.equal(issue.link[1].split('/').at(-1),n==="1"?"alvara_125_alt1.pdf":"alvara_125_adt1.pdf");
+      assert.match(env.reportDecision(sample).status,/não determinada/);
+      assert.equal(env.lpSelectionGaps(sample).filter(x=>x.message.includes("páginas 2 e 3")).length,1);
+      assert(!env.lpIncomplete125({...a,nprocesso:"L-19/85"}));
+    }
     assert.equal(env.lpLotQuestion({...sample,exactLot:null}),null);
     assert.equal(env.lpLotQuestion({...sample,lotCheck:{mismatch:true}}),null);
     assert.equal(env.lpLotQuestion({...sample,hits:[lots,{...operations,covering:[]}]}),null);
