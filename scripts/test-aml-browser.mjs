@@ -872,6 +872,60 @@ async function verifyLayerContrast({page,select}){
   }
 }
 
+async function verifyAdjacentLots({page,state}){
+  const sample=fixtures.find(f=>f.municipio==='palmela');
+  const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará'}};
+  const refused={...feature(sample),properties:{objectid:1098,nprocesso:'L-11/83',sitproc:'Desfavorável/Indeferido'}};
+  function block(n){
+    const f=feature(sample);
+    f.properties={objectid:7217+n-65,n_processo:'L-004/84',id_lote:'L-004/84_'+n,n_lote:String(n),area_lote:0,a_brt_cons:0,n_pisos_ab:0,n_fogos:0};
+    const ring=f.geometry.coordinates[0];
+    const l=ring[0][0],r=ring[1][0];
+    for(const a of ring)a[0]=n===64?(a[0]===r?l:l-(r-l)):n===66?(a[0]===l?r:r+(r-l)):a[0];
+    return f;
+  }
+  const lots=[64,65,66].map(block);
+  const parcel=lots[1];
+  const analyse=async()=>{
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({name:'lote.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'Feature',properties:{},geometry:parcel.geometry}))});
+    await page.locator('.lp-area-split').waitFor({timeout:8000});
+  };
+  try{
+    state.testZones=[feature(sample)];state.lotLayers={0:[refused,op],3:lots};
+    await analyse();
+    const card=page.locator('.lp-decision');
+    assert.match(await card.innerText(),/Alvará 209 · lote 65/);
+    assert.match(await card.innerText(),/576 m² de construção · 3 pisos · 6 fogos/);
+    assert.match(await card.innerText(),/medidos, 192 m² no alvará/);
+    const hits=card.locator('.lp-land-hits');
+    assert.doesNotMatch(await hits.textContent(),/Lote 64|Lote 66/);
+    await page.click('#lp-open-pdf');
+    assert(await page.locator('#lp-caves').isHidden());
+    await page.locator('#lp-report-area').fill('192');
+    await page.click('#lp-report-generate');
+    const pdf=page.locator('#lp-preview-content');
+    await pdf.waitFor();
+    assert.match(await pdf.innerText(),/Alvará 209 · lote 65/);
+    assert.match(await pdf.innerText(),/medidos, 192 m² no alvará/);
+    assert.doesNotMatch(await pdf.innerText(),/Lote 64|Lote 66|m² por cave/);
+    await closeDialogs(page);
+    state.lotLayers[0]=[refused,{...op,geometry:lots[0].geometry}];
+    await analyse();
+    assert.equal(await card.locator('.lp-lot-document').count(),0);
+    state.lotLayers[0]=[refused,op];
+    state.lotLayers[3]=[{...parcel,properties:{...parcel.properties,id_lote:'L-004/84_66'}}];
+    await analyse();
+    assert.equal(await card.locator('.lp-lot-document').count(),0);
+    const overlap=structuredClone(lots[0]);
+    for(const a of overlap.geometry.coordinates[0])a[0]+=.00000001;
+    state.lotLayers[3]=[overlap,parcel];
+    await analyse();
+    assert.equal(await card.locator('.lp-lot-document').count(),0);
+    assert.doesNotMatch(await hits.locator('.lp-hit-preview').allTextContents().then(x=>x.join(' ')),/Lote 64|Lote 65/);
+  }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyPermit209({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='palmela');
   const op={...feature(sample),properties:{objectid:1099,nprocesso:'L-4/84',numalvara:'209',alteracoes:'4',sitproc:'Emissão de Alvará'}};
@@ -1780,6 +1834,7 @@ async function run() {
     await verifyUse(harness);
     await verifyRuralHousing(harness);
     await verifyPermit209(harness);
+    await verifyAdjacentLots(harness);
     await verifyCadastre(harness);
     await verifyParcelLayers(harness);
     await verifyLandSummary(harness);
