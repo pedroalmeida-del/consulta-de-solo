@@ -1368,7 +1368,11 @@
   }
   function lpDocName(t){return amlNorm(t).replace(/[\u2013\u2014\-_/.,:()]+/g," ").replace(/^(?:plano[s]? (?:de )?(?:pormenor|urbanizacao)|unidade[s]? de execucao|pp|pu|ue)\s+(?:(?:de|do|da|dos|das)\s+)?/,"").replace(/\s+/g," ").trim();}
   function lpDocNameEligible(x){return x.length>=5||/^\d+ \d+(?: \d+)*$/.test(x);}
-  function lpDocZoneMatches(record,names){
+  function lpDocZoneMatches(record,names,d,pr){
+    if(record.mapMatch){
+      const m=record.mapMatch;
+      return d?.id===m.layer&&String(pr?.COD_SIG||"").trim()===m.code&&amlNorm(pr.NOME)===amlNorm(m.name)&&amlNorm(pr.ESTADO)==="eficaz";
+    }
     const candidate=[record.zone,record.zoneCode,...(Array.isArray(record.relatedZones)?record.relatedZones:[])].filter(Boolean).map(lpDocName).filter(lpDocNameEligible);
     return names.some(x=>lpDocNameEligible(x)&&candidate.includes(x));
   }
@@ -1529,11 +1533,11 @@
     const name=lpPick(pr,"nome|designacao|igt|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");
     const code=lpPick(pr,"codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|codsig|identifica");
     const names=[name,code].filter(Boolean).map(lpDocName).filter(lpDocNameEligible);
-    if(!names.length)return;
+    if(!names.length&&!["lpp","lpu"].includes(d?.id))return;
     const host=lpEl("div","lp-zone-docs");parent.append(host);
     lpLoadLibrary().then(lib=>{
       if(!host.isConnected)return;
-      const group=lpDocCategory(d?.label||""),docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names)&&(group==="Outros"||lpDocCategory(r.topic)===group));
+      const group=lpDocCategory(d?.label||""),docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names,d,pr)&&(group==="Outros"||lpDocCategory(r.topic)===group));
       const seen=new Set([...parent.querySelectorAll("a[href]")].map(x=>x.href));
       const unique=rows=>rows.filter(r=>{try{const u=new URL(r.alternativeUrl||r.municipalUrl||r.url).href;if(seen.has(u))return false;seen.add(u);return true;}catch{return false;}});
       const primary=unique(docs.filter(lpDocVerified));if(primary.length){const block=lpEl("div","lp-primary-docs");block.append(lpEl("p","lp-note","Publicações associadas pelo nome ou código; confirmar âmbito e vigência."));const links=lpEl("div","lp-docbuttons");primary.slice(0,3).forEach(r=>amlLink(links,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.municipalUrl||r.url));block.append(links);if(primary.length>3){const more=lpDetail("Restantes publicações ("+(primary.length-3)+")","lp-more");primary.slice(3).forEach(r=>amlLink(more,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.municipalUrl||r.url));block.append(more);}host.append(block);}
@@ -1598,7 +1602,7 @@
    ["Cércea","cercea|cerceamaxima|alturamaxima","number"],
    ["Estacionamento","numestacionamentos|lugaresestacionamento|numlugares|nestacion","number"],
    ["Área de cedências","areacedencias|areatotalcedencias","number"],["Área indicada no alvará (cedência)","areaalvaram2","number"],["Tipo de cedência","tipocedencia"],["Destino da cedência","destinocedencia"],["Limites das cedências","observacaolimitesareascedenc"],["Valor legal da cartografia","observacaovalorlegal"],["Data de inserção","datainsercao"],
-   ["Aprovação","dataaprovacao|dtaprovacao|dataaprov|datapublicacao|aprovassmun","date"],["Comunicação ao IHRU","comunicacaoihru","date"],
+   ["Aprovação","dataaprovacao|dtaprovacao|dataaprov|aprovassmun","date"],["Data de publicação","datapublicacao","date"],["Comunicação ao IHRU","comunicacaoihru","date"],
    ["Alteração","dataalteracao|dataactualizacao|dataatualizacao|dataultimaatualiz","date"],
    ["Código / referência","codigouopg|coduopg|uopg|codigo|codue|codplano|referencia|registo|auginumeracao|idlot|idlote|codsig|identifica|legenda"],
    ["Tipo / classe","tipologia|tipo|classe|categoria|classificacao|nivel|perigosidade|risco"],
@@ -1634,7 +1638,7 @@
    let meta=[permit&&name?name:null,lot&&permit?"Alvará n.º "+permit:null,proc?"Processo "+proc:null,permit&&values["Data do alvará"]?"Emitido em "+values["Data do alvará"]:null,permit&&values["Ano do alvará"]?"Ano "+values["Ano do alvará"]:null,values["Uso dominante"]?titleCase(values["Uso dominante"]):null].filter(Boolean).join(" · ");
    if(meta)head.append(lpEl("div","lp-feature-meta",meta));
    if(lpEmptyLotValues(pr))head.append(lpEl("p","lp-note","O SIG indica zero para as áreas do lote e de construção. Parâmetros por confirmar no título."));
-   if(d?.scope==="lot"&&pr.lpPermitMatched)head.append(lpEl("div","lp-feature-meta","Alvará associado ao processo de loteamento. Confirmar no título."));if(values["Situação"]){const st=lpEl("div","lp-feature-state",values["Situação"]);if(/revog|anulad|caduc|indefer|desfavor|arquiv|desist|substitu/i.test(values["Situação"]))st.classList.add("lp-status-negative");head.append(st);}if(d?.scope==="cession")head.append(lpEl("p","lp-note","Cartografia de cedências sem valor legal autónomo. Confirmar o alvará e todas as alterações; a área indicada não corresponde à capacidade construtiva."));if(d?.scope==="commitment")head.append(lpEl("p","lp-note","Registo publicado de compromisso urbanístico. Confirmar validade, alterações e título junto do município; não é uma autorização de construção automática."));if(d?.scope==="proposedLot")head.append(lpEl("p","lp-note","Lote previsto no plano, não comprova execução ou licenciamento."));
+   if(d?.scope==="lot"&&pr.lpPermitMatched)head.append(lpEl("div","lp-feature-meta","Alvará associado ao processo de loteamento. Confirmar no título."));if(values["Situação"]){const st=lpEl("div","lp-feature-state",(["lpp","lpu"].includes(d?.id)?"No mapa municipal · ":"")+values["Situação"]);if(/revog|anulad|caduc|indefer|desfavor|arquiv|desist|substitu/i.test(values["Situação"]))st.classList.add("lp-status-negative");head.append(st);}if(d?.scope==="cession")head.append(lpEl("p","lp-note","Cartografia de cedências sem valor legal autónomo. Confirmar o alvará e todas as alterações; a área indicada não corresponde à capacidade construtiva."));if(d?.scope==="commitment")head.append(lpEl("p","lp-note","Registo publicado de compromisso urbanístico. Confirmar validade, alterações e título junto do município; não é uma autorização de construção automática."));if(d?.scope==="proposedLot")head.append(lpEl("p","lp-note","Lote previsto no plano, não comprova execução ou licenciamento."));
    if(head.children.length)el.append(head);
    const main=["Área do lote","Área máxima de construção","Área de construção","N.º máximo de fogos","N.º de fogos","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Cota de soleira","N.º de lotes","Área da planta de síntese","Área de implantação","Área total dos lotes","Área de implantação da propriedade","Área de intervenção","Índice de utilização","Índice de implantação","Área de cedências","Área indicada no alvará (cedência)"];
    let grid=lpEl("div","lp-metrics"),secondary=lpEl("div","lp-metrics");let shown=0;for(let label of main){if(values[label]===undefined)continue;let cell=lpEl("div","lp-metric"+(["N.º de lotes","N.º de fogos","Área do lote","Área máxima de construção","N.º máximo de fogos","N.º máximo de pisos"].includes(label)?" major":""));cell.append(lpEl("span","",label),lpEl("b","",lpMetricDisplay(label,values[label],d)));(shown++<6?grid:secondary).append(cell);}if(grid.children.length)el.append(grid);if(secondary.children.length){const extra=lpDetail("Restantes parâmetros","lp-more lp-secondary-metrics");extra.append(secondary);el.append(extra);}
@@ -2226,8 +2230,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  {"id":"aero","group":"Condicionantes vetoriais DGT","label":"Servidões aeronáuticas","source":"DGT · SRUP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/srup_aeronautica/items","color":"#6d5892","min":14},
  {"id":"militar","group":"Condicionantes vetoriais DGT","label":"Defesa militar — zonas","source":"DGT · SRUP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/srup_defesa_militar_zonas/items","color":"#725641","min":14},
  {"id":"caop","group":"Limites administrativos","label":"Municípios — CAOP 2025","source":"DGT · CAOP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/municipios/items","color":"#555555","min":10},
- {"id":"lpp","group":"Lisboa","label":"PP eficazes — delimitação municipal","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[0],"color":"#a76731","min":12,"where":"ESTADO = 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS"},
- {"id":"lpu","group":"Lisboa","label":"PU eficazes — delimitação municipal","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[1],"color":"#596dbe","min":12,"where":"ESTADO = 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS"},
+ {"id":"lpp","group":"Lisboa","label":"PP indicados como eficazes pela Câmara","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[0],"color":"#a76731","min":12,"where":"ESTADO = 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS"},
+ {"id":"lpu","group":"Lisboa","label":"PU indicados como eficazes pela Câmara","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[1],"color":"#596dbe","min":12,"where":"ESTADO = 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS"},
  {"id":"lplanHist","group":"Lisboa","label":"PU / PP — elaboração, alteração ou revogados","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[0,1],"color":"#99918b","min":12,"where":"ESTADO <> 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS","manualOnly":true},
  {"id":"laru","group":"Lisboa","label":"ARU — delimitação municipal","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Limites_AUGI_ARU/FeatureServer","ids":[1],"color":"#cc842b","min":12,"outFields":"OBJECTID,NOME,COD_SIG,AREA_M2,CONDICIONA,ENTIDADE"},
  {"id":"laugi","group":"Lisboa","label":"AUGI — delimitação municipal","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Limites_AUGI_ARU/FeatureServer","ids":[0],"color":"#a84b5f","min":12,"outFields":"OBJECTID,NOME,COD_SIG,AREA_M2,ATIVO"},
@@ -3080,7 +3084,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         return;
       }
       if(data.features.length&&!polyFeatures(data.features).length){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Sem geometria de área calculável."));return;}
-      const contributors=s.d.scope==="lot"||s.d.id==="plot"||s.d.renChange?[]:null;
+      const contributors=s.d.scope==="lot"||["plot","lpp","lpu"].includes(s.d.id)||s.d.renChange?[]:null;
       const g=clipUnion(t,parcel,data.features,contributors);
       const features=contributors??data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f));
       areaData.set(s.d.id,{d:s.d,g,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
@@ -3333,7 +3337,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    planExtentCache.set(rec.endpoint,b);return b;
  }
  let planCatalogPromise=null;
- function lpRevokedPlan(m,title){const key=amlNorm(m),name=amlNorm(title);return key==="lisboa"&&/parque oriente/.test(name)||key==="seixal"&&/vale de chicharos/.test(name)||key==="oeiras"&&!/unidade de execucao|^ue\b/.test(name)&&/moinho das antas|espargal/.test(name)||key==="moita"&&/marginal da moita/.test(name)||key==="montijo"&&/barrao/.test(name)||key==="palmela"&&/alfacanhas|escalrachal|pinheiro grande|geral de urbanizacao de palmela/.test(name)||key==="setubal"&&/azeda|vale de cerejeiras|vale da rosa|quinta do picao|estacal|vale de mulatas/.test(name);}
+ function lpRevokedPlan(m,title){const key=amlNorm(m),name=amlNorm(title);return key==="lisboa"&&/parque oriente|artilharia (um|1)\b/.test(name)||key==="seixal"&&/vale de chicharos/.test(name)||key==="oeiras"&&!/unidade de execucao|^ue\b/.test(name)&&/moinho das antas|espargal/.test(name)||key==="moita"&&/marginal da moita/.test(name)||key==="montijo"&&/barrao/.test(name)||key==="palmela"&&/alfacanhas|escalrachal|pinheiro grande|geral de urbanizacao de palmela/.test(name)||key==="setubal"&&/azeda|vale de cerejeiras|vale da rosa|quinta do picao|estacal|vale de mulatas/.test(name);}
  let snitReconPromise=null;
  function loadSnitRecon(){if(!snitReconPromise)snitReconPromise=json("data/aml-snit-reconciliation.json").then(d=>new Map(d.candidates.map(r=>[r.id,r]))).catch(e=>{snitReconPromise=null;throw e;});return snitReconPromise;}
  function attachPlanDocuments(box,rec){const detail=lpDetail("Documentos deste plano","lp-more"),host=lpEl("div","lp-library-body");detail.append(host);let loaded=false;detail.addEventListener("toggle",async()=>{if(!detail.open||loaded)return;loaded=true;host.replaceChildren(lpEl("p","lp-note","A consultar referências…"));try{const doc=(await loadSnitRecon()).get(rec.id);if(!host.isConnected)return;host.replaceChildren();if(!doc){host.append(lpEl("p","lp-note","Sem correspondência no inventário auxiliar."));return;}if(doc.legalBaseline)host.append(lpEl("p","lp-note",doc.legalBaseline.note));const refs=doc.documentCandidates||[];if(refs.length){host.append(lpEl("p","lp-note","Referências associadas pelo nome do plano. Confirmar âmbito e vigência."));for(const r of refs)host.append(lpDocEntry({...r,municipio:amlNorm(rec.municipio),topic:rec.type,legalStatus:r.status,status:r.access},false));}else host.append(lpEl("p","lp-note","Sem associação nominal exata no inventário. Consultar a ficha SNIG e o SNIT."));if(doc.reviewCandidates?.length){const review=lpDetail("Possíveis variantes do nome — por confirmar","lp-more");review.append(lpEl("p","lp-note","Semelhança textual apenas. Estes documentos podem pertencer a outro plano."));for(const g of doc.reviewCandidates){const group=lpDetail(g.label,"lp-more");for(const r of g.documents)group.append(lpDocEntry({...r,municipio:amlNorm(rec.municipio),topic:rec.type,legalStatus:r.status,status:r.access},false));review.append(group);}host.append(review);}amlLink(host,"Consultar no SNIT",amlSnit);}catch(e){if(host.isConnected)host.replaceChildren(lpEl("p","lp-note","Inventário indisponível."));loaded=false;}});box.append(detail);}
@@ -3677,6 +3681,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    const seen=new Set(),unknown=new Set();
    for(const h of ctx.hits){
+     if(h.d.id==="lpp"&&h.features.some(({properties:p})=>p?.COD_SIG==="189"&&amlNorm(p.NOME)==="zona do recinto da expo 98 (pp 2)"&&amlNorm(p.ESTADO)==="eficaz")){
+       gaps.push({message:"Recinto da EXPO · não foi possível abrir o regulamento em 16/12/2026.",link:["Abrir PP2","https://www.lisboa.pt/temas/urbanismo/planeamento-urbano/planos-de-pormenor/detalhe/pp2-zona-do-recinto-da-expo-98"]});
+     }
      if(h.d.id!=="plot")continue;
      for(const f of h.features){
        const p=f.properties||{},url=p.docalvara,id=lpPalmelaIndex(url);
@@ -4592,8 +4599,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const rows=lpInventoryForFeature(inventory.rows,amlNorm(d.group),pr,d,Object.fromEntries(lpFields(pr)));
    return rows.filter(r=>r.documented).flatMap(r=>r.links).find(link=>Array.isArray(link.lots)&&link.lots.includes(check.entered)&&link.lotNotice);
  }
- function lpReportHitInfo(pr,d){const v=Object.fromEntries(lpFields(pr));const name=lpPick(pr,"nome|designacao|igt|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");const keys=["N.º do lote","Alvará n.º","Data do alvará","Ano do alvará","Licença n.º","Data de emissão da licença","Processo","Código / referência","Tipo de procedimento","Tipo de pedido","Situação","Estado do processo","Estado da publicação","Estado das infraestruturas","Estado da reconversão","Tipo de cedência","Destino da cedência","Diploma","Aprovação","Termo indicado na fonte","Regime / legenda","Regime florestal","Entidade gestora","Uso dominante","Tipo / classe","Diploma indicado pela DGT","Data indicada pela DGT","Área do lote","Área máxima de construção","Área de construção","Área de implantação","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","N.º máximo de fogos",...(d.scope==="lot"&&lpPick(pr,"nfogos")!==null?["N.º de fogos"]:[]),"Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Aditamentos ao alvará","Alterações ao alvará","Alteração","Cota de soleira","Observações"];
-   const params=keys.filter(k=>v[k]!==undefined&&v[k]!==null&&String(v[k]).trim()!=="").filter(k=>d.scope==="lot"||d.scope==="proposedLot"||!/^(Área máxima de construção|Área de construção|Área de implantação|Área do lote|N.º.*pisos|Altura máxima|Cércea|N.º máximo de fogos|Índice máximo|Área máxima impermeabilizada|Estacionamento|Cedência)/.test(k)).map(k=>[k,lpMetricDisplay(k,k==="N.º de fogos"?lpValue(lpPick(pr,"nfogos"),"number"):v[k],d)]);
+ function lpReportHitInfo(pr,d){const v=Object.fromEntries(lpFields(pr));const name=lpPick(pr,"nome|designacao|igt|augidesignacao|designacaooficial|nomeplano|designacaoplano|designacaoue|zonainter|descricao|name|titulo|ti|p");const keys=["N.º do lote","Alvará n.º","Data do alvará","Ano do alvará","Licença n.º","Data de emissão da licença","Processo","Código / referência","Tipo de procedimento","Tipo de pedido","Situação","Estado do processo","Estado da publicação","Estado das infraestruturas","Estado da reconversão","Tipo de cedência","Destino da cedência","Diploma","Aprovação","Data de publicação","Termo indicado na fonte","Regime / legenda","Regime florestal","Entidade gestora","Uso dominante","Tipo / classe","Diploma indicado pela DGT","Data indicada pela DGT","Área do lote","Área máxima de construção","Área de construção","Área de implantação","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","N.º máximo de fogos",...(d.scope==="lot"&&lpPick(pr,"nfogos")!==null?["N.º de fogos"]:[]),"Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Aditamentos ao alvará","Alterações ao alvará","Alteração","Cota de soleira","Observações"];
+   const params=keys.filter(k=>v[k]!==undefined&&v[k]!==null&&String(v[k]).trim()!=="").filter(k=>d.scope==="lot"||d.scope==="proposedLot"||!/^(Área máxima de construção|Área de construção|Área de implantação|Área do lote|N.º.*pisos|Altura máxima|Cércea|N.º máximo de fogos|Índice máximo|Área máxima impermeabilizada|Estacionamento|Cedência)/.test(k)).map(k=>[k==="Situação"&&["lpp","lpu"].includes(d.id)?"Estado no mapa municipal":k,lpMetricDisplay(k,k==="N.º de fogos"?lpValue(lpPick(pr,"nfogos"),"number"):v[k],d)]);
    if(pr.lpPermitConflict)params.push(["Título urbanístico","Referências divergentes entre lote e perímetro; confirmar alvará e não agregar documentos."]);return {name:name||v["Código / referência"]||"",v,params};
  }
  // Referência de desenho para habitação. Nunca converte uma cércea em pisos autorizados.
@@ -4848,15 +4855,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(m==="lisboa"){
      const url="https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233";
      const pu="https://diariodarepublica.pt/dr/detalhe/aviso/14614-2025-920849235";
-     note("Confirme primeiro os planos de urbanização e de pormenor. No Vale de Santo António, o art. 48.º, n.º 3, do PU afasta as dotações privadas e públicas do PDM.");
      if(lpLisbonSpecial(ctx)){
-       note("Possível incidência deste plano. Consulte o regime específico antes de dimensionar estacionamento.");
-       if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
+       note("Possível incidência do PU do Vale de Santo António. Confirme o regime específico de estacionamento antes de aplicar dotações.");
        cite("Vale de Santo António · PU, arts. 39.º e 48.º",pu);
        return;
      }
+     if(ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id))){
+       note("Confirme as regras de estacionamento dos planos identificados antes de usar os rácios gerais do PDM.");
+       return;
+     }
      if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
-     note("Lisboa · confirme a zona de estacionamento na Planta de Acessibilidades e Transportes. Se o terreno abranger várias, aplica-se a que ocupa a maior área da parcela ou lote. Um ponto não determina essa maioria.");
+     note("Confirme os planos específicos e a zona de estacionamento na Planta de Acessibilidades e Transportes. Se houver várias zonas, verifique qual ocupa a maior área do lote ou parcela.");
      if(housing||commerce){
        const table=lpEl("table","lp-r-table");
        function row(values,tag="td"){
@@ -4891,7 +4900,6 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        cite("Impacte relevante ou semelhante · RMUEL, art. 6.º","https://diariodarepublica.pt/dr/detalhe/aviso/16520-2021-170514529","6");
      }
      cite("Planta de Acessibilidades e Transportes · zonas A a D","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Planta_Acessibilidades_Transportes.pdf");
-     cite("Exceção · PU do Vale de Santo António, art. 48.º",pu);
      cite("Anexo X · privativo","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_X_Regulamento_PDM.pdf#page=2");
      cite("Anexo XI · público","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XI_Regulamento_PDM.pdf#page=2");
      cite("Anexo XII · pesados","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_XII_Regulamento_PDM.pdf#page=2");
@@ -5112,8 +5120,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        else for(const [k,url] of Object.entries(pr)){const label=h.d.docLabels?.[k]||lpDocLabel(k,pr);if(lpUrl(url)&&label)links.add(label,url,group);}
        if(h.d.linear&&Number.isSafeInteger(pr.fid))links.add("DGT · elemento linear "+pr.fid,h.d.url+"/"+pr.fid+"?f=json",group);
        const m=amlNorm(h.d.group||pr.municipio),names=[info.name,info.v["Código / referência"],info.v["Processo"],info.v["Alvará n.º"]].filter(Boolean).map(lpDocName).filter(lpDocNameEligible),topic=lpDocCategory(h.d.label);
-       if(library&&names.length)for(const r of library.records.filter(r=>r.municipio===m&&lpDocCategory(r.topic)===topic&&lpDocZoneMatches(r,names)&&!["revogado","historico_procedimento","procedimento"].includes(r.legalStatus)))links.add(r.title+(r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.alternativeUrl||r.municipalUrl||r.url,group);
-       if(planDocs&&info.name&&["PP / PU"].includes(topic)){const candidates=[...planDocs.values()].filter(r=>amlNorm(r.municipio)===m&&lpDocName(r.title)===lpDocName(info.name));if(candidates.length===1)for(const r of candidates[0].documentCandidates||[])if(!["revogado","historico_procedimento","procedimento"].includes(r.status)&&/regul|planta|diploma|publica/i.test(r.kind))links.add(r.title+" — confirmar eficácia",r.url,group);}
+       if(library&&(names.length||["lpp","lpu"].includes(h.d.id)))for(const r of library.records.filter(r=>r.municipio===m&&lpDocCategory(r.topic)===topic&&lpDocZoneMatches(r,names,h.d,pr)&&!["revogado","historico_procedimento","procedimento"].includes(r.legalStatus)))links.add(r.title+(r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.alternativeUrl||r.municipalUrl||r.url,group);
+       if(planDocs&&info.name&&["PP / PU"].includes(topic)){const candidates=[...planDocs.values()].filter(r=>amlNorm(r.municipio)===m&&lpDocName(r.title)===lpDocName(info.name));if(candidates.length===1)for(const r of candidates[0].documentCandidates||[])if((!r.mapMatch||lpDocZoneMatches(r,names,h.d,pr))&&!["revogado","historico_procedimento","procedimento"].includes(r.status)&&/regul|planta|diploma|publica/i.test(r.kind))links.add(r.title+" — confirmar eficácia",r.url,group);}
       }if(isPermit){if(permitMissing.size)group.append(lpEl("p","lp-r-small","Documentação a obter junto do município: "+[...permitMissing].join("; ")+"."));
      for(const w of permitWarnings)group.append(lpEl("p","lp-r-small",w));group.append(lpEl("p","lp-r-small","Confirmar vigência do título e correspondência ao prédio."));}if(h.d.documentUrl)links.add("Fonte oficial — "+h.d.label,h.d.documentUrl,group);else if(h.d.url&&!group.querySelector("a[href]"))links.add("Fonte cartográfica (não substitui o título)",h.d.url.replace(/\/items$/,""),group);const signature=JSON.stringify([group.textContent,[...group.querySelectorAll("a[href]")].map(a=>a.href).sort()]);if(!seen.has(signature)){seen.add(signature);report.append(group);}}
    };
