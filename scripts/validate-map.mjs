@@ -389,6 +389,11 @@ assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}
   const fire=(...classes)=>({d:{id:'firev',label:'Perigosidade de incêndio rural'},features:classes.map(tipologia=>({properties:{tipologia}}))});
   const aviation={d:{label:'Servidões aeronáuticas'}};
   const action=(...hits)=>env.reportNextAction({...base,hits});
+  const seixal=(codigo,lpBoundary=false)=>({d:{id:"suopg",label:"UOPG"},features:[{properties:{codigo,lpBoundary}}]});
+  assert.match(action(seixal("UOPG41")),/cheia centenária/);
+  for(const other of [seixal("UOPG410"),seixal("UOPG41",true),{...seixal("UOPG41"),limited:true}])
+    assert.doesNotMatch(action(other),/rio Judeu/);
+  assert.match(action(seixal("UOPG41"),{d:{label:'Medidas preventivas'}}),/medidas preventivas/);
   for(const f of [fire('Muito Baixa'),fire('Baixa'),fire(null),fire('não identificada'),{...fire('Alta'),limited:true}]){
     assert.match(action(f,aviation),/aeronáutica/);
     assert.equal(action(f,aviation),action(aviation,f));
