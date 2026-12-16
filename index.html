@@ -2871,8 +2871,29 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  ];
  const state={}; let lpPointSnapshot=null,lpAreaSnapshot=null,lpQuickKey="",lpPointLookupFailed=false,lpCrusStatus=""; let currentMunicipality=[], pointReady=false, areaReady=false, clickSeq=0, clickController=null, selected=null, areaSeq=0, areaController=null, selectedParcel=null, pickParcel=false,geometryValid=false;
  const params=o=>new URLSearchParams(o).toString();
- async function get(url,signal){const ctrl=new AbortController();const abort=()=>ctrl.abort();if(signal?.aborted)ctrl.abort();else signal?.addEventListener("abort",abort,{once:true});let expired=false;const timer=setTimeout(()=>{expired=true;ctrl.abort();},25000);try{const res=await fetch(url,{signal:ctrl.signal});if(!res.ok){const error=Error("HTTP "+res.status);error.temporary=[502,503,504].includes(res.status)&&!res.headers.has("Retry-After");throw error;}return res;}catch(e){if(expired&&!signal?.aborted)throw Object.assign(Error("Tempo de resposta excedido"),{sourceIssue:"timeout"});throw e;}finally{clearTimeout(timer);signal?.removeEventListener("abort",abort);}}
- async function json(url,signal){let j=await (await get(url,signal)).json();if(j?.error)throw Object.assign(Error(j.error.message||"Erro da fonte"),{sourceIssue:[498,499].includes(Number(j.error.code))?"auth":null});return j;}
+ async function get(url,signal,format="text"){
+   const ctrl=new AbortController(),abort=()=>ctrl.abort();
+   if(signal?.aborted)ctrl.abort();else signal?.addEventListener("abort",abort,{once:true});
+   let expired=false;
+   const timer=setTimeout(()=>{expired=true;ctrl.abort();},25000);
+   try{
+     const res=await fetch(url,{signal:ctrl.signal});
+     if(!res.ok){
+       const error=Error("HTTP "+res.status);
+       error.temporary=[502,503,504].includes(res.status)&&!res.headers.has("Retry-After");
+       throw error;
+     }
+     // Keep cancellation and deadline alive until the response body has finished.
+     return format==="json"?await res.json():await res.text();
+   }catch(e){
+     if(expired&&!signal?.aborted)throw Object.assign(Error("Tempo de resposta excedido"),{sourceIssue:"timeout"});
+     throw e;
+   }finally{
+     clearTimeout(timer);
+     signal?.removeEventListener("abort",abort);
+   }
+ }
+ async function json(url,signal){let j=await get(url,signal,"json");if(j?.error)throw Object.assign(Error(j.error.message||"Erro da fonte"),{sourceIssue:[498,499].includes(Number(j.error.code))?"auth":null});return j;}
  function setStatus(s,t){s.status.textContent=t;}
  const layerGroups=new Map();let currentGroup=root;
  function groupTitle(g){if(layerGroups.has(g)){currentGroup=layerGroups.get(g);return;}const x=lpDetail(g,"lp-layer-group");x.dataset.group=g;x.open=["Cadastro e cartografia","Condicionantes nacionais","Condicionantes vetoriais DGT"].includes(g);root.append(x);layerGroups.set(g,x);currentGroup=x;}
@@ -3033,7 +3054,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    return {features,limited:incomplete||!!url||matched>features.length};
  }
- async function wmsMeta(s,signal){if(s.wms)return s.wms;let xml=await (await get(s.d.url+"?service=WMS&request=GetCapabilities&version=1.3.0",signal)).text();let doc=new DOMParser().parseFromString(xml,"application/xml");const direct=(n,key)=>Array.from(n.children).find(c=>c.localName===key);
+ async function wmsMeta(s,signal){if(s.wms)return s.wms;let xml=await get(s.d.url+"?service=WMS&request=GetCapabilities&version=1.3.0",signal);let doc=new DOMParser().parseFromString(xml,"application/xml");const direct=(n,key)=>Array.from(n.children).find(c=>c.localName===key);
  let leaves=Array.from(doc.getElementsByTagNameNS("*","Layer")).filter(n=>direct(n,"Name")&&!Array.from(n.children).some(c=>c.localName==="Layer"));let matched=leaves.filter(n=>s.d.pattern.test((direct(n,"Title")?.textContent||"")+" "+direct(n,"Name").textContent));if(!matched.length&&s.d.id!=="ap"&&leaves.length===1)matched=leaves;if(!matched.length)throw Error("Nome da camada não confirmado");
  let names=matched.map(n=>direct(n,"Name").textContent);s.wms={names:names.join(","),queryable:matched.filter(n=>n.getAttribute("queryable")==="1").map(n=>direct(n,"Name").textContent).join(",")};return s.wms;}
  function tileWatch(s,l){let good=false;l.on("tileload",()=>{good=true;if(s.active)setStatus(s,"Mapa recebido");});l.on("tileerror",()=>{if(s.active)setStatus(s,good?"Tiles incompletos":"Falha na fonte");});}
@@ -4240,7 +4261,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        return warn("Não foi possível validar a parcela da DGT. Desenhe os limites a analisar.");
      }
      lpWhenToolbarIdle("cad",()=>showCad(c,f,area));
-   }catch{warn("Não foi possível consultar o cadastro agora. Pode desenhar os limites.");}
+   }catch(e){warn(e?.sourceIssue==="timeout"?"O cadastro da DGT não respondeu a tempo. Repita a consulta ou desenhe os limites.":"Não foi possível consultar o cadastro agora. Pode desenhar os limites.");}
    finally{
      c.pending=false;
      if(cadLookup===c){
@@ -4430,7 +4451,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function officialService(value){try{let u=new URL(value);return u.protocol==="https:"&&["servicos.dgterritorio.pt","snit-mais.dgterritorio.gov.pt","geo.dgterritorio.gov.pt","geo2.dgterritorio.gov.pt","geo3.dgterritorio.gov.pt","ogcapi.dgterritorio.gov.pt","snig.dgterritorio.gov.pt"].includes(u.hostname)?u:null;}catch(e){return null;}}
  async function showPlan(record,href,box){let u=officialService(href);if(!u)return;u.search="";let endpoint=u.href;let status=document.createElement("p");status.className="aml-note";status.textContent="A confirmar camadas publicadas…";box.append(status);
-   try{let xml=await (await get(endpoint+"?service=WMS&request=GetCapabilities&version=1.3.0")).text();let doc=new DOMParser().parseFromString(xml,"application/xml"),direct=(n,k)=>Array.from(n.children).find(c=>c.localName===k);let leaves=Array.from(doc.getElementsByTagNameNS("*","Layer")).filter(n=>direct(n,"Name")&&!Array.from(n.children).some(c=>c.localName==="Layer"));let matched=leaves.filter(n=>/limite|delimita|per.metro|.rea de interven..o/i.test(direct(n,"Title")?.textContent||""));
+   try{let xml=await get(endpoint+"?service=WMS&request=GetCapabilities&version=1.3.0");let doc=new DOMParser().parseFromString(xml,"application/xml"),direct=(n,k)=>Array.from(n.children).find(c=>c.localName===k);let leaves=Array.from(doc.getElementsByTagNameNS("*","Layer")).filter(n=>direct(n,"Name")&&!Array.from(n.children).some(c=>c.localName==="Layer"));let matched=leaves.filter(n=>/limite|delimita|per.metro|.rea de interven..o/i.test(direct(n,"Title")?.textContent||""));
    if(!matched.length){status.textContent="Sem camada de limite confirmada. Escolha uma planta oficial para visualizar, não para concluir incidência.";matched=leaves.filter(n=>/implanta|zonamento|ordenamento|s.ntese/i.test(direct(n,"Title")?.textContent||""));}
    else status.textContent="Escolha a camada oficial de delimitação.";
    if(!matched.length){matched=leaves;status.textContent="Limite não identificado pelo nome; escolha a planta publicada. A visualização não confirma incidência.";}if(!matched.length){status.textContent="Serviço sem plantas identificáveis; consulte o metadado oficial.";return;}
@@ -4443,7 +4464,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(planExtentCache.has(rec.endpoint))return planExtentCache.get(rec.endpoint);
    const u=officialService(rec.endpoint);if(!u)throw Error("Fonte não autorizada");
    u.search="";u.searchParams.set("service","WMS");u.searchParams.set("request","GetCapabilities");u.searchParams.set("version","1.3.0");
-   const xml=await (await get(u.href,signal)).text(),doc=new DOMParser().parseFromString(xml,"application/xml");
+   const xml=await get(u.href,signal),doc=new DOMParser().parseFromString(xml,"application/xml");
    const layers=Array.from(doc.getElementsByTagNameNS("*","Layer")).filter(n=>n.parentElement?.localName==="Capability");
    const boxes=layers.map(n=>{const x=Array.from(n.children).find(c=>c.localName==="EX_GeographicBoundingBox");if(!x)return null;
      return ["westBoundLongitude","southBoundLatitude","eastBoundLongitude","northBoundLatitude"].map(k=>{const v=Array.from(x.children).find(c=>c.localName===k)?.textContent?.trim();return v?Number(v):NaN;});
