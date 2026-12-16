@@ -922,6 +922,7 @@ async function verifyAdjacentLots({page,state}){
     state.lotLayers[3]=[overlap,parcel];
     await analyse();
     assert.equal(await card.locator('.lp-lot-document').count(),0);
+    assert.match(await card.innerText(),/O limite cruza vários lotes no mapa/);
     assert.doesNotMatch(await hits.locator('.lp-hit-preview').allTextContents().then(x=>x.join(' ')),/Lote 64|Lote 65/);
   }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
@@ -1022,14 +1023,27 @@ async function verifyPermit209({page,select,state}){
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.match(await pdf.innerText(),/4 fogos.*terciário.*6 fogos/);
+    assert.match(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
+    const lotSources=pdf.locator('.lp-lot-document');
+    assert.equal(await lotSources.locator('a[href*="loteamento_alvara_planta/ps_L-4_84_alt4.pdf"]').count(),1);
+    assert.equal(await lotSources.locator('a[href*="loteamentos/pdf/ps_L-4_84_alt4.pdf"]').count(),1);
     assert.match(await pdf.innerText(),/Confirme o programa aprovado do lote antes de calcular o estacionamento/);
     assert.doesNotMatch(await pdf.innerText(),/mais de null|mais de 6 fogos|3 pisos · 6 fogos/);
     await closeDialogs(page);
     await number.fill('64');
     assert.match(await capacity.innerText(),/Alvará 209 · lote 64/);
     assert.match(await capacity.innerText(),/3 pisos · 6 fogos/);
-    await number.fill('67');
-    assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    for(const n of [54,55,56,57,58,59,60,61,62,63,67,68,69]){
+      await number.fill(String(n));
+      assert.match(await capacity.innerText(),new RegExp("Alvará 209 · lote "+n+" · Habitação coletiva"));
+      assert.match(await capacity.innerText(),/3 pisos · 6 fogos/);
+      const pageNo=n<=55?7:n<=65?8:9;
+      assert.equal(await capacity.locator('a[href$="alvara_209.pdf#page='+pageNo+'"]').count(),1);
+    }
+    for(const outside of ['53','59A','69-A','70']){
+      await number.fill(outside);
+      assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    }
     state.lotLayers={0:[{...op,properties:{...op.properties,alteracoes:'5'}}],3:[]};
     await select(sample);
     await number.fill('65');

@@ -41,6 +41,8 @@ assert(env.inventoryExact(inventory,'seixal','30A82','8/88').every(x=>x.municipi
 assert(!env.inventoryExact(inventory,'seixal','','').length);
 assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.id));
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
+const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
+vm.runInContext(fields,env);
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
 vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;',env);
 vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
@@ -312,8 +314,6 @@ assert(env.inventoryExact(inventory,"seixal","95A73","").some(x=>x.id===realSeix
 assert(realSeixalRow.links.some(x=>/Ficha oficial do objeto SIG/.test(x.label)));
 assert(realSeixalRow.links.some(x=>x.url==='https://www.cm-seixal.pt/sites/default/files/documents/aviso_aditamento_10_2024.pdf#page=1'));
 assert.match(realSeixalRow.note,/2.º aditamento ao alvará 4\/1981/);
-const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
-vm.runInContext(fields,env);
 const joinStart=html.indexOf('function lpJoinPalmelaLots(');
 const joinEnd=html.indexOf('function hitRow(',joinStart);
 assert(joinStart>0&&joinEnd>joinStart);
