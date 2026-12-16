@@ -1562,6 +1562,41 @@
     const sheets=new Set(docs.filter(lpDocVerified).flatMap(r=>(r.sheets||[]).map(([,url])=>url)));
     return docs.filter(r=>r.legalStatus!=="por_validar"||!sheets.has(r.url));
   }
+  function lpTalaideParcels(host,r){
+    if(!r.parcels?.length||!r.url.endsWith("/19702-2025-927905451"))return;
+    const panel=lpDetail("Consultar parcelas de Talaíde","lp-more");
+    const choose=lpEl("select","lp-library-select"),info=lpEl("div","lp-doc-lot");
+    choose.setAttribute("aria-label","Parcela no plano de Talaíde");
+    info.setAttribute("aria-live","polite");choose.add(new Option("Escolher parcela do plano",""));
+    for(const row of r.parcels)choose.add(new Option(row.id+" · "+row.uso,row.id));
+    choose.onchange=()=>{
+      info.replaceChildren();
+      const p=r.parcels.find(row=>row.id===choose.value);
+      if(!p)return;
+      const area=v=>v.toLocaleString("pt-PT",{maximumFractionDigits:2})+" m²";
+      const note=t=>info.append(lpEl("p","lp-note",t));
+      info.append(lpEl("b","",p.id+" · "+p.uso+" · "+area(p.areaM2)));
+      const hotel=p.uaMax!=null;
+      if(hotel)note("Mínimo de 4 estrelas. Até "+p.uaMax+" unidades de alojamento e "+p.camasMax+" camas.");
+      note("Máximos do plano · confirmar em conjunto com a planta.");
+      const table=lpEl("table","lp-r-table");
+      for(const [label,value] of [["Implantação",area(p.implantacaoMaxM2)],["Superfície de pavimento",area(p.spMaxM2)],
+        ["Pisos acima / abaixo da soleira",p.pMax+" / "+p.cvMax],["Altura",p.alturaMaxM+" m"],["Volume",p.volumeMaxM3.toLocaleString("pt-PT")+" m³"],
+        ["Impermeabilização",area(p.impermeabilizacaoMaxM2)]]){
+        const row=lpEl("tr","lp-r-row");
+        row.append(lpEl("td","",label),lpEl("td","",value));table.append(row);
+      }
+      info.append(table);
+      if(p.implantacaoMaxM2>p.impermeabilizacaoMaxM2)note("A implantação máxima excede a impermeabilização máxima. Confirme a solução com a Câmara.");
+      if(p.id==="P03"){
+        const shared=r.parcels.find(x=>x.id==="P02").ligeirosMin;
+        note("Ligeiros · "+p.ligeirosMin+" próprios + "+shared+" da P02 = "+(p.ligeirosMin+shared)+" previstos no projeto da P03.");
+      }else note("Ligeiros · "+p.ligeirosMin+(p.id==="P02"?" a assegurar na P03. Confirmar também a servidão de acesso do art. 21.º.":" lugares de referência."));
+      note("Art. 28.º · a dotação pode ser ajustada em projeto, respeitando os mínimos do PDM.");
+    };
+    panel.append(choose,info,lpEl("p","lp-note","Parcelas previstas no plano. Confirme a transformação fundiária e o registo antes de as associar ao terreno."));
+    host.append(panel);
+  }
   function lpDocEntry(r,showMunicipio){
     const card=lpEl("article","lp-plan-entry lp-library-entry");
     card.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.topic+" · "+r.kind),lpEl("strong","",r.title));
@@ -1590,6 +1625,7 @@
       for(const p of r.parts)amlLink(parts,p.title,p.url);
       card.append(parts);
     }
+    lpTalaideParcels(card,r);
     if(r.archiveLots?.length){
       const extra=lpDetail("Consultar lotes · planta de 1992","lp-more");
       const choose=lpEl("select","lp-library-select"),info=lpEl("div","lp-doc-lot");
@@ -1704,7 +1740,7 @@
         const base=data.records.filter(r=>!sel.value||r.municipio===sel.value);
         const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);
         const scope=(r,key)=>key==="all"||key==="publicacao_confirmada"&&lpDocVerified(r)||key==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||key==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar");
-        const matches=base.filter(r=>(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.displayZone,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.searchAliases||[]),...(r.lotTable||r.archiveLots||[]).map(row=>'lote '+row.lot),...(r.relatedZones||[])].join(" ")).includes(t)));
+        const matches=base.filter(r=>(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.displayZone,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.parcels||[]).map(p=>"parcela "+p.id+" "+p.uso),...(r.searchAliases||[]),...(r.lotTable||r.archiveLots||[]).map(row=>'lote '+row.lot),...(r.relatedZones||[])].join(" ")).includes(t)));
         let found=matches.filter(r=>scope(r,legal.value));
         if(legal.value==="all"){
           const copies=new Set(found.map(r=>r.municipalUrl).filter(Boolean));
@@ -1913,6 +1949,7 @@
           amlLink(line,"Consultar fonte",first.source||first.url);host.append(line);
         }
       }
+      for(const doc of primary)lpTalaideParcels(host,doc);
       const sheets=primary.flatMap(r=>r.sheets||[]);
       if(sheets.length){
         const extra=lpDetail("Plantas e quadros do plano","lp-more");
@@ -4214,6 +4251,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        lpSheetButtons(rec,item);
        attachPlanDocuments(item,rec);
      }
+     if(rec.code==="4150"&&amlNorm(rec.municipio)==="cascais"){
+       const info=lpEl("p","lp-note","Talaíde · os limites do GeoCascais e do desenho depositado diferem. Confirme a parcela na planta 01.2. ");
+       amlLink(info,"Desenho urbano","https://www.cascais.pt/sites/default/files/anexos/gerais/new/01.2_plt_implantacao_d-urb_0.pdf");
+       if(print){info.append(" · ");amlLink(info,"Quadros por parcela","https://files.diariodarepublica.pt/2s/2025/08/150000000/0029200316.pdf#page=23");}
+       item.append(info);
+     }
      // A caixa da folha só justifica uma nota condicional dentro da própria entrada.
      if(rec.type==="PU"&&amlNorm(rec.municipio)==="sesimbra"){
        const r=lpSesimbraNotices.find(a=>a.plan?.test(amlNorm(rec.title)));
@@ -4965,7 +5008,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(name==="oeiras"&&lpOeirasTransport(ctx))gaps.push({
        message:"Interface de transporte próximo. Falta confirmar o raio na Planta de Acessibilidades e Transportes. Se abranger o terreno, o estacionamento exige estudo de tráfego.",
        link:["PDM · arts. 6.º e 68.º","https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163"],
-       related:[["Localização dos interfaces · SNIT (ZIP)","https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1110_PO_Alteracoes_z3u2q92k.zip"]]
+       related:["Localização dos interfaces · SNIT (ZIP)","https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1110_PO_Alteracoes_z3u2q92k.zip"]
      });
    }
    if(ctx.municipalities?.some(m=>amlNorm(m)==="sesimbra")){
