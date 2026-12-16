@@ -75,7 +75,7 @@ const actions=String.raw`
  await wait(()=>$("lp-pq-zone").textContent.includes("H2"),"new location");
  check($("lp-pq-area").value==="","new point resets area");
  await wait(()=>$("lp-local")?.querySelector('[data-layer="here-renv"]')?.textContent.includes("REN — área vetorial"),"restriction in local layers");
- check($("lp-local").nextElementSibling===$("lp-point-quick"),"local layers immediately before point summary");
+ check($("lp-local").previousElementSibling===$("lp-cad-offer")&&$("lp-local").nextElementSibling.matches(".lp-mini-label"),"local layers between cadastre and location");
  check(!$("lp-point-quick").querySelector('[data-layer="here-renv"]'),"no duplicate REN control in summary");
  $("lp-pq-area").value="1000";$("lp-pq-area").dispatchEvent(new Event("input",{bubbles:true}));
  check(!$("lp-pq-capacity").textContent.includes("650 m²"),"restriction suppresses automatic scenario");
