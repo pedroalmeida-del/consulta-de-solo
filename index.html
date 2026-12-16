@@ -831,8 +831,13 @@
 <label>T5 ou superior · fogos<input type="number" id="lp-park-c3" min="0" max="1000000" step="1" inputmode="numeric" disabled></label>
 </div>
 <div id="lp-park-lx" hidden>
-<p class="lp-note">Use a superfície de pavimento de cada fogo. Compare as quatro zonas sem presumir qual se aplica.</p>
-<div class="lp-park-grid">
+<label>Tipo de habitação<select id="lp-lx-type"><option value="coletiva">Habitação coletiva</option><option value="moradia">Moradias unifamiliares</option></select></label>
+<p class="lp-note">Use a superfície de pavimento de cada unidade.</p>
+<div id="lp-lx-houses" class="lp-park-grid" hidden>
+<label>Até 150 m² · 1 lugar<input type="number" id="lp-park-h0" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Moradias"></label>
+<label>Acima de 150 m² · 2 lugares<input type="number" id="lp-park-h1" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Moradias"></label>
+</div>
+<div class="lp-park-grid" id="lp-lx-flats">
 <label>T0 a T2 até 150 m²<input type="number" id="lp-park-l0" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Fogos"></label>
 <label>T0 a T2 acima de 150 m²<input type="number" id="lp-park-l1" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Fogos"></label>
 <label>T3 ou superior<input type="number" id="lp-park-l2" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Fogos"></label>
@@ -6712,12 +6717,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    ["A",70,100,0,10],["B",90,125,25,40],["C",100,135,40,60],["D",100,150,40,60]
  ];
  const lpLisbonPublicOperation=op=>["Loteamento","Edificação de impacte relevante / semelhante a loteamento"].includes(op);
- function lpLisbonParking(mix,supply,dwellings,operation,sp){
+ function lpLisbonParking(mix,supply,dwellings,operation,sp,houses=false){
    const withPublic=lpLisbonPublicOperation(operation);
    if(!withPublic&&operation!=="Construção nova")throw Error("Operação fora do cenário de estacionamento.");
    if(!withPublic){sp=null;supply=[...supply.slice(0,3),null];}
    if(mix.length!==3||supply.length!==4||[...mix,...supply,dwellings].some(n=>n!==null&&(!Number.isSafeInteger(n)||n<0||n>1000000)))throw Error("Indique fogos e lugares em números inteiros não negativos.");
-   if([...mix,...supply,sp].every(n=>n===null))return null;
+   if(!dwellings&&[...mix,...supply,sp].every(n=>n===null))return null;
+   if(houses&&mix[2]!=null)throw Error("Confirme o tipo de habitação.");
    const [small,large,t3]=mix.map(n=>n??0),count=small+large+t3;
    if(!count&&mix.some(n=>n!==null))throw Error("Indique pelo menos um fogo ou deixe todas as tipologias em branco.");
    if(count&&dwellings!==null&&count!==dwellings)throw Error("A soma das tipologias difere do número de fogos pretendidos.");
@@ -6730,12 +6736,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(sp!==null&&(!Number.isFinite(sp)||sp<=0||sp>1e9||units/100!==sp))throw Error("Use uma superfície de pavimento positiva com até duas casas decimais.");
    if(sp!==null&&large&&sp<=large*150)throw Error("A superfície total é insuficiente para os fogos acima de 150 m².");
    const zones=lpLisbonRates.map(([zone,a,b,lo,hi])=>{
-     const required=count?Math.ceil((small*a+(large+t3)*b)/100):null;
+     const required=count?houses?small+2*large:Math.ceil((small*a+(large+t3)*b)/100):null;
      const range=units===null?null:[lo,hi].map(rate=>Math.ceil(units*rate/1000000));
      const gaps=options.map(([,places])=>required===null?null:Math.max(0,required-places));
      return {zone,required,gaps,range};
    });
-   return {city:"lisboa",count,program:count||dwellings,mix:[small,large,t3],options,first,second,other:other??0,withPublic,publicPlaces,sp,zones};
+   return {city:"lisboa",houses,count,program:count||dwellings,mix:[small,large,t3],options,first,second,other:other??0,withPublic,publicPlaces,sp,zones};
  }
  function lpLisbonSpecial(ctx){
    return ctx.hits.some(h=>lpReportKind(h)==="instrument"&&/vale de santo antonio|\bpuvsa\b/.test(amlNorm([h.d.label,...(h.features||[]).flatMap(f=>Object.values(f.properties||{}))].join(" "))));
@@ -7071,7 +7077,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(urban&&r.auto)return;
    const base=p.city==="cascais"?p.inside:p.demand?.base;
    if(!lx&&!Number.isFinite(base))return;
-   const scenarios=lx?p.zones.map(z=>[z.zone,z.required]):p.unknown?
+   const scenarios=lx?p.houses?[["A–D",p.zones[0].required]]:p.zones.map(z=>[z.zone,z.required]):p.unknown?
      [["Mín.",base],["Máx.",base+p.unknown]]:[[urban?"Privados":"Base",base]];
    if(scenarios.every(([,need])=>need<=outside))return;
    const box=lpEl("div","lp-cave-demand");
@@ -7139,13 +7145,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(block){note("Simulação suspensa. "+block);return;}
    const z=ctx.zones?.[0]?.p||{};
    const residential=amlNorm(z.classe_2021||"")==="solo urbano"&&amlNorm(z.categoria_2021||"")==="espaco habitacional"&&/espaco central e habitacional/.test(amlNorm(z.designacao_no_plano||""));
-   if(lpRanGap(ctx))note("Confirme a carta da RAN antes de avaliar a implantação das caves.");
+   if(lpRanGap(ctx)&&(p.first!=null||inputs.caves&&!inputs.caves.auto))note("Confirme a carta da RAN antes de avaliar a implantação das caves.");
    const reason=lpInterpretGate(ctx,inputs,false,{declared:true}).reasons[0]||(!residential?"Confirme a classificação e a admissibilidade habitacional.":"");
-   section.append(lpEl("strong","","Simulação de habitação coletiva · zona por confirmar"));
+   section.append(lpEl("strong","",p.houses?"Moradias · estacionamento privado igual nas zonas A–D":"Simulação de habitação coletiva · zona por confirmar"));
    if(reason)note("Comparação de capacidade suspensa. "+reason+" Apenas procura aritmética do programa.");
-   if(p.program>300)note("Mais de 300 fogos. Verifique o estudo de impacte de tráfego e transportes.");
+   if(!p.houses&&p.program>300)note("Mais de 300 fogos em habitação coletiva. É necessário estudo de impacte de tráfego e transportes.");
+   if(!p.count&&p.program){
+     const n=p.program,lo=p.houses?n:Math.ceil(70*n/100),hi=p.houses?2*n:Math.ceil(150*n/100);
+     note("Mínimos privados possíveis para "+n+" unidades · de "+lo+" a "+hi+" lugares, sem dispensas. Indique a distribuição para apurar o mínimo de cada cenário.");
+   }
    if(p.count){
-     const groups=["T0–T2 até 150 m²","T0–T2 acima de 150 m²","T3 ou superior"];
+     const groups=p.houses?["até 150 m²","acima de 150 m²"]:["T0–T2 até 150 m²","T0–T2 acima de 150 m²","T3 ou superior"];
      lpMixComparison(section,p,inputs,groups);
      note([p.count+(p.count===1?" fogo":" fogos"),...p.mix.flatMap((n,i)=>n?[n+" × "+groups[i]]:[])].join(" · "));
    }
@@ -7156,14 +7166,24 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(below.length)note("25 m² por ligeiro em estrutura, art. 75.º, n.º 2. Confirme a implantação, rampas, manobra e risco de inundação.");
    }
    if(p.count){
-     grid(["Zona","Mín. privado",...options.map(([label])=>"Faltam · "+label)],p.zones.map(r=>[r.zone,r.required,...r.gaps.slice(0,options.length)]));
+     if(p.houses){
+       const min=p.zones[0].required;
+       section.append(lpEl("strong","",min+(min===1?" lugar privado":" lugares privados")+" · mínimo de referência"));
+       note("Por moradia · 1 lugar até 150 m² inclusive, 2 acima. Sem dispensas.");
+       options.forEach(([label],i)=>note(label+" · "+(p.zones[0].gaps[i]?"em falta "+p.zones[0].gaps[i]:"mínimo coberto em número")));
+     }else{
+       const min=p.zones[0].required,max=p.zones[3].required;
+       section.append(lpEl("strong","",min===max?"Mínimo privado · "+min+" em todas as zonas":"Mínimos privados · "+min+" a "+max+" lugares conforme a zona"));
+       grid(["Zona","Mín. privado",...options.map(([label])=>"Faltam · "+label)],p.zones.map(r=>[r.zone,r.required,...r.gaps.slice(0,options.length)]));
+     }
      if(!reason)lpCaveDemand(section,inputs);
-     note("Mínimo inteiro após somar os rácios dos fogos deste uso. Sem dispensas. "+(options.length?"Zero em falta só indica cobertura numérica.":""));
+     if(!p.houses)note("Mínimo inteiro após somar os rácios dos fogos deste uso. Sem dispensas. "+(options.length?"Zero em falta só indica cobertura numérica.":""));
    }else if(options.length){
      note("Sem tipologias indicadas. Fogos por estacionamento privativo se todos forem do mesmo grupo, sem somar alternativas.");
      for(const [label,places] of options){
        section.append(lpEl("strong","",label+" · "+places+" lugares privativos"));
-       grid(["Zona","T0–T2 até 150 m²","T3+ ou acima de 150 m²"],lpLisbonRates.map(([zone,a,b])=>[zone,Math.floor(100*places/a),Math.floor(100*places/b)]));
+       if(p.houses)note("Até 150 m² · "+places+" moradias. Acima de 150 m² · "+Math.floor(places/2)+" moradias.");
+       else grid(["Zona","T0–T2 até 150 m²","T3+ ou acima de 150 m²"],lpLisbonRates.map(([zone,a,b])=>[zone,Math.floor(100*places/a),Math.floor(100*places/b)]));
      }
    }else if(!p.options.length)note("Indique fogos por grupo para calcular a procura privativa.");
    if(p.withPublic){
@@ -7172,10 +7192,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        const compare=!reason&&p.publicPlaces!==null;
        section.append(lpEl("strong","","Uso público · "+p.sp.toLocaleString("pt-PT",{maximumFractionDigits:2})+" m² de superfície de pavimento"));
        grid(["Zona","Mín.","Máx.",...(compare?["Propostos · "+p.publicPlaces]:[])],p.zones.map(({zone,range:[lo,hi]})=>[zone,lo,hi,...(compare?[p.publicPlaces<lo?"Défice de "+(lo-p.publicPlaces):p.publicPlaces>hi?"Excesso de "+(p.publicPlaces-hi):"No intervalo"]:[])]));
+       if(compare&&p.count)options.forEach(([label],i)=>{
+         const compatible=p.zones.filter(r=>!r.gaps[i]&&p.publicPlaces>=r.range[0]&&p.publicPlaces<=r.range[1]).map(r=>r.zone);
+         note(label+" · "+(compatible.length?"Oferta privada e pública compatível em número em "+compatible.join(", ")+".":"Nenhuma zona satisfaz simultaneamente as duas dotações indicadas.")+" Antes de dispensas ou ajustes.");
+       });
        note("Dotação pública bruta adicional. Confirme os lugares no passeio confinante dentro do alinhamento. Não os desconte dos privados.");
      }
    }else note("Se a obra tiver impacte relevante ou semelhante a loteamento, altere a operação para testar também a dotação pública.");
-   note("Confirme a zona predominante na planta, as dispensas, os acessos e a admissibilidade das caves. O estacionamento não autoriza fogos.");
+   if(section.id==="lp-park-live")note("Confirme as dispensas e os acessos. O estacionamento não autoriza fogos.");
  }
  // A comparação utiliza apenas a procura dos modelos já calculados. A oferta e as caves pertencem ao programa atual.
  function lpMixComparison(host,p,inputs,labels){
@@ -7183,7 +7207,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const live=host.id==="lp-park-live";
    if(live)lpMixButton.hidden=false;
    const a=inputs.previousMix;
-   if(!a||p.city!==a.city)return;
+   if(!a||p.city!==a.city||p.houses!==a.houses)return;
    if(p.mix.every((n,i)=>(n||0)===(a.mix[i]||0))){
      if(live)host.append(lpEl("p","lp-note","Programa guardado. Altere as tipologias para comparar."));
      return;
@@ -7202,7 +7226,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    };
    add("Fogos",a.count,p.count);
    if(p.city==="lisboa"){
-     p.zones.forEach((zone,i)=>add("Privados · "+zone.zone,a.zones[i].required,zone.required));
+     if(p.houses)add("Privados",a.zones[0].required,p.zones[0].required);else p.zones.forEach((zone,i)=>add("Privados · "+zone.zone,a.zones[i].required,zone.required));
    }else if(p.city==="seixal"){
      add("Mínimo total",a.demand.base,p.demand.base);
      add("Públicos se oferta mínima",a.demand.base*.3,p.demand.base*.3);
@@ -7659,7 +7683,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        return;
      }
      if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
-     note("Confirme manualmente a zona de estacionamento na folha 7. Se houver várias, verifique qual ocupa a maior área do lote ou parcela.");
+     if(!inputs.parking?.houses||inputs.parking.withPublic)note("Confirme manualmente a zona de estacionamento na folha 7. Se houver várias, verifique qual ocupa a maior área do lote ou parcela.");
      if(housing||commerce){
        const table=lpEl("table","lp-r-table");
        function row(values,tag="td"){
@@ -7670,11 +7694,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        row(["Zona de estacionamento","A","B","C","D"],"th");
        if(housing){
          const rate=n=>n%100?(n/100).toFixed(2).replace(".",","):String(n/100);
+         if(inputs.parking?.houses){
+           table.hidden=true;
+           if(inputs.parking.withPublic)note("Por 100 m² de superfície de pavimento · A 0–0,10 · B 0,25–0,40 · C e D 0,40–0,60. Arredonde por excesso.");
+         }else{
          row(["Coletiva · abaixo de T3 e S.p. ≤ 150 m²",...lpLisbonRates.map(r=>rate(r[1]))]);
          row(["Coletiva · T3 ou superior ou S.p. > 150 m²",...lpLisbonRates.map(r=>rate(r[2]))]);
          row(["Público · por 100 m² de S.p.",...lpLisbonRates.map(r=>rate(r[3])+"–"+rate(r[4]))]);
          note("Mínimos privados por fogo. Acima de 150 m² de superfície de pavimento (S.p.) use a segunda linha mesmo abaixo de T3. O anexo não fixa máximo privado habitacional.");
          note("Unifamiliar · 1 lugar privado por unidade até 150 m² de S.p. inclusive e 2 acima. Mais de 300 fogos em coletiva exigem estudo de impacte de tráfego e transportes.");
+         }
        }else{
          note("Mínimo e máximo por 100 m² de superfície de pavimento (S.p.). Distinguir serviços, comércio retalhista e conjuntos comerciais.");
          row(["Serviços · privado","0,50–0,80","0,80–1,10","0,90–2","0,90–2,20"]);
@@ -7684,9 +7713,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          row(["Serviços · público","0–0,20","0,25–0,40","0,40–0,60","0,40–0,60"]);
          row(["Retalho · público","0,25–0,50","0,55–0,75","0,75–1","0,75–1"]);
        }
-       section.append(table);
+       if(!table.hidden)section.append(table);
+       if(inputs.parking?.houses){
+         note("Dispensa privada por decisão municipal se o mínimo não exceder 5 lugares ou em área consolidada com condicionamentos físicos ou regulamentares. Confirme acessos e planos específicos.");
+       }else{
        note("Privado em loteamento, construção ou ampliação. A componente pública adicional, com mínimo e máximo, aplica-se a loteamentos e edificações com impacte relevante ou semelhante a loteamento. Arredondar por uso ao inteiro superior antes de somar.");
        note("A dispensa do art. 75.º, n.º 4, exige decisão municipal. Confirmar planos específicos, défices, estudos e mobilidade condicionada.");
+       }
      }else note("Verifique o uso específico, o regime dos pesados e os estudos de impacte de tráfego e transportes. "+general);
      cite("Lisboa · PDM, arts. 74.º a 79.º",url,"74");
      if(inputs.parking?.city==="lisboa"){
@@ -8579,7 +8612,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const group=id=>[0,1,2,3].map(i=>read("lp-park-"+id+i));
    if(lpParkingMunicipality(reportContext)==="cascais")return lpCascaisParking(group("c"),read("lp-report-dwellings"));
     if(lpParkingMunicipality(reportContext)==="lisboa"){
-      return lpLisbonParking([0,1,2].map(i=>read("lp-park-l"+i)),group("p"),read("lp-report-dwellings"),document.getElementById("lp-report-operation").value,read("lp-park-sp"));
+      const houses=document.getElementById("lp-lx-type").value==="moradia";
+      return lpLisbonParking(houses?[read("lp-park-h0"),read("lp-park-h1"),null]:[0,1,2].map(i=>read("lp-park-l"+i)),group("p"),read("lp-report-dwellings"),document.getElementById("lp-report-operation").value,read("lp-park-sp"),houses);
     }
    const p=lpParkingModel(group("t"),group("p"),read("lp-report-dwellings"));
    if(p&&lpParkingMunicipality(reportContext)==="moita")p.city="moita";
@@ -8587,7 +8621,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  let lpSavedMix=null;
  const lpMixButton=document.getElementById("lp-save-mix");
- const lpMixKey=c=>JSON.stringify([lpComparisonKey(c),lpParkingMunicipality(c)]);
+ const lpMixKey=c=>JSON.stringify([lpComparisonKey(c),lpParkingMunicipality(c),document.getElementById("lp-lx-type").value]);
  lpMixButton.onclick=()=>{
    const c=lpReportCurrent();
    if(lpSavedMix)lpSavedMix=null;
@@ -8668,6 +8702,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      (lx&&(op==="Construção nova"||publicUse)||rate||cas||moita||city==="setubal"&&op==="Construção nova"));
    group.querySelector("summary").textContent="Estacionamento e fogos · "+(rate?titleCase(city):cas?"Cascais":lx?"Lisboa":moita?"Moita":"Setúbal");
    document.getElementById("lp-park-lx").hidden=!lx;
+   const house=document.getElementById("lp-lx-type").value==="moradia";
+   document.getElementById("lp-lx-houses").hidden=!house;
+   document.getElementById("lp-lx-flats").hidden=house;
    document.getElementById("lp-park-set").hidden=lx||cas||!!rate;
    document.getElementById("lp-park-cas").hidden=!cas;
    const rates=document.getElementById("lp-set-rates");
@@ -8685,6 +8722,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    lpRefreshParking();
    lpRefreshCaves();
  }
+ document.getElementById("lp-lx-type").addEventListener("change",lpToggleContextFields);
  document.getElementById("lp-report-use").addEventListener("change",lpToggleContextFields);document.getElementById("lp-report-operation").addEventListener("change",lpToggleContextFields);
  function lpReadContextFields(ctx){const profile=!document.getElementById("lp-report-context-inputs").hidden&&ctx?.zones?.length===1?lpContextInputs(ctx.zones[0].p):null,values={};for(const f of profile?.fields||[]){const v=document.getElementById("lp-context-"+f.id)?.value;if(v!==undefined&&v!=="")values[f.id]=f.type==="select"||f.type==="text"?v:Number(v);}return {profile,values,byFloors:!!profile&&document.getElementById("lp-report-context-inputs").dataset.byFloors==="true",verified:!!document.getElementById("lp-context-verified")?.checked,survey:lpContextSurvey};}
  document.getElementById("lp-report-close").onclick=()=>reportDialog.close();

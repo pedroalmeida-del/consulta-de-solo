@@ -366,7 +366,16 @@ assert.equal(env.reportArithmetic(1000,null,null,'Teste',false,900),false);
  const noPublic=calc([1,0,0],[null,null,null,500],1,build,500);
  assert.equal(noPublic.publicPlaces,null);
  assert(noPublic.zones.every(z=>z.range===null));
- assert.equal(calc([null,null,null],empty,5,build,null),null);
+ const totalOnly=calc([null,null,null],empty,5,build,null);
+ assert.equal(totalOnly.program,5);
+ assert(totalOnly.zones.every(z=>z.required===null));
+ assert.equal(calc([null,null,null],empty,null,build,null),null);
+ for(const [mix,sp,n] of [[[1,0,null],150,1],[[0,1,null],150.01,2],[[2,1,null],420,4]]){
+  const house=calc(mix,empty,mix[0]+mix[1],pub,sp,true);
+  assert(house.houses&&house.zones.every(z=>z.required===n));
+ }
+ assert.throws(()=>calc([0,1,null],empty,1,pub,150,true),/insuficiente/);
+ assert.throws(()=>calc([0,1,1],empty,2,pub,360,true),/tipo de habitação/);
  assert.throws(()=>calc([0,2,0],empty,2,pub,300),/insuficiente/);
  assert.throws(()=>calc([2,0,1],empty,5,pub,null),/soma/);
  assert.throws(()=>calc([1,0,0],[null,1,null,null],1,build,null),/primeira cave/);
