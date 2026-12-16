@@ -17,12 +17,12 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Odivelas | 222 | 7 | 212 | 3 | 16/16 | 0 | — |
 | Oeiras | 68 | 20 | 38 | 10 | 24/24 | 0 | — |
 | Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
-| Seixal | 263 | 22 | 238 | 3 | 15/15 | 14 | — |
+| Seixal | 265 | 24 | 238 | 3 | 15/15 | 14 | — |
 | Sesimbra | 146 | 11 | 133 | 2 | 13/14 | 13 | REN |
 | Setúbal | 300 | 11 | 287 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 5 | 114 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3195 | 249 | 2723 | 223 | 444/453 | 102 |  |
+| **AML** | 3197 | 251 | 2723 | 223 | 444/453 | 102 |  |
 
 ## Acesso técnico das ligações por validar
 

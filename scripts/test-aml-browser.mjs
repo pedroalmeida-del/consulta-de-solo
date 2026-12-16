@@ -2715,6 +2715,30 @@ async function verifyLotNumber({page,state,select,preview}){
   }finally{state.lotLayers=null;await closeDialogs(page);}
 }
 
+async function verifyLouresAccess({page,select}){
+  const sample=fixtures.find(f=>f.municipio==='loures');
+  const route='**/PDM_Ordenamento_2023_WFS/MapServer/61/query?*';
+  const notice=/O serviço pediu autenticação/;
+  try{
+    await page.route(route,r=>r.fulfill({headers:cors,json:{error:{code:499,message:'Token Required'}}}));
+    await select(sample);
+    const gaps=page.locator('#lp-pq-findings .lp-gaps');
+    assert.match(await gaps.innerText(),notice);
+    assert(await gaps.locator('a[href^="https://www.cm-loures.pt/"]').count());
+    await preview(page);
+    const pdf=page.locator('#lp-preview-content');
+    assert.match(await pdf.innerText(),notice);
+    await closeDialogs(page);
+    await page.locator('#lp-import-file').setInputFiles({name:'loures.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    assert.match(await page.locator('#aml-area-results').innerText(),notice);
+    await page.locator('#aml-export').evaluate(b=>b.click());await page.click('#lp-report-generate');await pdf.waitFor();
+    assert.match(await pdf.innerText(),notice);
+  }finally{await page.unroute(route);await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+  await select(sample);
+  assert.doesNotMatch(await page.locator('#lp-pq-findings').innerText(),notice);
+}
+
 async function verifyHistoricalLibrary({page}){
   await page.locator('#lp-open-library').click();
   const library=page.locator('#lp-library-main'),audit=library.locator('.lp-library-audit');
@@ -2739,13 +2763,25 @@ async function verifyHistoricalLibrary({page}){
   await publicationSearch.fill('improvável-314159');
   assert.deepEqual(await values(),['58','396','120']);
   await city.selectOption({label:'Seixal'});
-  assert.deepEqual(await values(),['22','238','3']);
+  assert.deepEqual(await values(),['24','238','3']);
+  await publicationSearch.fill('Arrentela lote 4');
+  await library.getByText('Consultar lotes · planta de 1992').click();
+  const choice=library.getByLabel('Lote na planta de Arrentela');
+  const historic=library.locator('article').filter({has:page.locator('select[aria-label="Lote na planta de Arrentela"]')});
+  await choice.selectOption('4');
+  assert.match(await historic.innerText(),/937,50 m².*Comércio · 187,50 m²/);
+  await choice.selectOption('8');
+  assert.match(await historic.innerText(),/Estacionamento · 187,50 m²/);
+  await choice.selectOption('9');
+  assert.match(await historic.innerText(),/Habitação · leitura incerta/);
+  assert.doesNotMatch(await historic.innerText(),/937,50|875,00|Estacionamento ·/);
+  await publicationSearch.fill('');
   await city.selectOption({label:'Setúbal'});
   assert.deepEqual(await values(),['11','287','2']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['249','2723','223']);
+  assert.deepEqual(await values(),['251','2723','223']);
   await access(['1948','299','27','438','11']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
@@ -3537,6 +3573,7 @@ async function run() {
     await verifyCaves(harness);
     await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
+    await verifyLouresAccess(harness);
     await verifyStreet(harness);
     await verifyStoreys(harness);
     await verifyLisbonParking(harness);
