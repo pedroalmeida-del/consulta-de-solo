@@ -6538,21 +6538,32 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpSetubal123(c,{use,operation,area}){
    if(use!=="Habitação"||!c?.complete||c.classificationPending||c.pending||!c.totalSources||c.residuals?.length||
-      c.zones?.length!==1||!c.zones[0].versionUnique||lpZoneRevised(c.zones[0])||lpCadMismatch(c)||
+      !c.zones?.length||c.zones.some(z=>!z.versionUnique||lpZoneRevised(z))||lpCadMismatch(c)||
       lpParkingMunicipality(c)!=="setubal"||c.lotOrigin||c.exactLot||c.pointLot||c.lotCheck?.blocked||
       c.hits.some(h=>lpReportIsPermit(h.d)||["instrument","procedure"].includes(lpReportKind(h)))||
       !c.point&&!lpSplitReady(c))return null;
-   const p=c.zones[0].p,d=amlNorm(p.designacao_no_plano||"").replace(/[–—-]/g," ").replace(/\s+/g," ").trim();
+   const partial=c.zones.length>1;
+   const urban=c.zones.filter(z=>amlNorm(z.p.classe_2021||"")==="solo urbano");
+   if(partial&&(c.point||urban.length!==1||c.missing.length||c.hits.some(h=>h.limited)||
+      !Number.isFinite(area)||Math.abs(area-c.total)>.00501||c.zones.some(z=>z!==urban[0]&&amlNorm(z.p.classe_2021||"")!=="solo rustico")))return null;
+   const zone=partial?urban[0]:c.zones[0];
+   const p=zone.p,d=amlNorm(p.designacao_no_plano||"").replace(/[–—-]/g," ").replace(/\s+/g," ").trim();
    if(amlNorm(p.classe_2021||"")!=="solo urbano"||!/^solo urbano espacos habitacionais (consolidados|a consolidar) tipo ii?$/.test(d))return null;
    const consolidated=d.includes("consolidados"),type=d.endsWith(" ii")?"II":"I";
    const lot=["Loteamento","Edificação de impacte relevante / semelhante a loteamento"].includes(operation);
+   if(partial){
+     if(consolidated||!Number.isFinite(zone.area)||zone.area<=0||zone.area>=c.total)return null;
+     if(operation==="Construção nova")return {hint:"A parte habitacional ocupa "+lpAreaLabel(zone.area)+". Para simular o índice nessa parte, selecione loteamento ou edificação de impacte relevante ou semelhante, se aplicável."};
+     if(!lot)return null;
+   }
    if(operation!=="Construção nova"&&!lot)return null;
    if(!consolidated&&!lot)return {hint:"Na construção avulsa comum, a área depende da envolvente. O índice do quadro só se aplica a loteamento ou operação de impacte relevante ou semelhante."};
-   if(!Number.isFinite(area)||area<=0||!c.point&&Math.abs(area-c.total)>.00501)return null;
+   if(partial)area=zone.area;
+   if(!Number.isFinite(area)||area<=0||!partial&&!c.point&&Math.abs(area-c.total)>.00501)return null;
    const op=lot&&lpSetubalOperationScenario(p,area,use,operation);
    const ref=consolidated&&lpReportSetubalContext(p,area);
    if(!op&&!ref)return null;
-   return {type,area,band:!!ref,value:op?op.value:ref.construction,index:type==="I"?.5:1.5};
+   return {type,area,partial,lot:operation==="Loteamento",band:!!ref,value:op?op.value:ref.construction,index:type==="I"?.5:1.5};
  }
  function lpSetubal123View(host,r){
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
@@ -6560,6 +6571,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    box.append(lpEl("strong","","Hipótese · "+lpAreaLabel(r.value)+" de construção contabilizável"),
      lpEl("p","lp-note",fmt(r.area)+" m² × "+fmt(r.index)+" · Tipo "+r.type+" · art. 123.º, n.º "+(r.band?"9, apenas se a edificação se prolongar para além da faixa marginal ao arruamento.":"8, apenas em loteamento ou operação de impacte relevante ou semelhante.")),
      lpEl("p","lp-note","Sem majoração nem desconto de condicionantes. Exclui a área do estacionamento mínimo obrigatório. A ABC acima do solo depende do projeto."));
+   if(r.partial){
+     box.prepend(lpEl("p","lp-note","Só na parte habitacional a consolidar. Solo rústico excluído do cálculo. Confirme a delimitação, a planta em vigor, as condicionantes e o regime da operação."));
+     if(r.lot)amlLink(box,"Confirmar perímetro urbano e urbanização existente ou programada · RJUE, art. 41.º","https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34567875-45237475");
+   }
    amlLink(box,"PDM de Setúbal · arts. 6.º e 123.º","https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087");
    host.append(box);
  }
@@ -6574,7 +6589,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    check.closest("label").hidden=check.disabled;
    if(!r)return;
    if(r.hint){out.textContent=r.hint;return;}
-   check.nextElementSibling.textContent="Simular toda a área indicada nesta subcategoria"+(r.band?", com prolongamento além da faixa marginal ao arruamento.":", para a operação escolhida.");
+   check.nextElementSibling.textContent=r.partial?"Simular a operação só nos "+lpAreaLabel(r.area)+" da parte habitacional a consolidar, sujeita a confirmação.":"Simular toda a área indicada nesta subcategoria"+(r.band?", com prolongamento além da faixa marginal ao arruamento.":", para a operação escolhida.");
    if(check.checked)lpSetubal123View(out,r);
  }
  function lpSetubalOperationScenario(p,area,use,operation){
