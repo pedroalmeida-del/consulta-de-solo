@@ -550,6 +550,51 @@ async function verifyRen(harness) {
   return ren;
 }
 
+async function verifyReserveSheet({page,select}){
+  // Projeção simulada e imagem sintética. Os nove controlos em ortofoto são independentes deste ensaio.
+  const source=fixtures.find(f=>f.municipio==='loures');
+  const proj='**/proj4@2.15.0/dist/proj4.js',wms='https://servicos.dgterritorio.pt/SDISNITWMSREN_*/service.svc/get?*';
+  const image=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=800;c.height=470;return c.toDataURL();});
+  const project=r=>r.fulfill({contentType:'text/javascript',body:'window.proj4=(_f,_t,p)=>p||{forward:([x,y])=>[-93000+100000*(x-('+source.pt[0]+')),-84000+100000*(y-('+source.pt[1]+'))]}'});
+  let calls=0;
+  const draw=r=>{
+    const params=new URL(r.request().url()).searchParams;
+    assert.equal(params.get('LAYERS'),'Carta_da_REN_-_Loures');
+    assert.equal(params.get('CRS'),'EPSG:3763');
+    assert.deepEqual(params.get('BBOX').split(',').map(Number),calls===2?[-93799,-84470,-92199,-83530]:[-93800,-84470,-92200,-83530]);
+    return ++calls===1?r.fulfill({status:503,body:'temporário'}):r.fulfill({contentType:'image/png',body:Buffer.from(image.split(',')[1],'base64')});
+  };
+  await page.route(proj,project);await page.route(wms,draw);
+  const scope=page.locator('#lp-point-quick'),outer=scope.locator('.lp-review-sources');
+  const loc=outer.locator('.lp-lx-locator'),pdf=page.locator('#lp-preview-content');
+  const check=async failed=>{
+    await preview(page);
+    assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
+    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · cobertura vetorial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
+    assert.match(await pdf.innerText(),/Viabilidade não determinada/);
+    await closeDialogs(page);
+  };
+  try{
+    await page.reload({waitUntil:'domcontentloaded'});await select(source);
+    assert.equal(calls,0);
+    await outer.locator(':scope > summary').click();await loc.locator('summary').click();
+    await loc.getByText(/Não foi possível localizar/).waitFor();await check(true);
+    if(!await outer.evaluate(n=>n.open))await outer.locator(':scope > summary').click();
+    if(await loc.evaluate(n=>n.open))await loc.locator('summary').click();
+    await loc.locator('summary').click();await loc.locator('canvas').waitFor();
+    assert.match(await loc.innerText(),/dezenas de metros.*não exclui REN/);
+    await check(false);
+    await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature({...source,pt:[source.pt[0]+.00001,source.pt[1]]})))});
+    const card=page.locator('#aml-area-results .lp-decision');
+    await card.locator('.lp-area-split').waitFor();
+    await card.locator('.lp-coverage>summary').click();
+    await card.getByText('Confirmar a carta da REN',{exact:true}).click();
+    await card.getByText('Localizar terreno · Loures · 2025',{exact:true}).click();
+    await card.locator('.lp-lx-locator canvas').waitFor();
+    assert.equal(calls,3);
+  }finally{await closeDialogs(page);await page.unroute(wms,draw);await page.unroute(proj,project);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyPlanSheets({page,select}){
   // Coordenadas confrontadas com o município. Os demais serviços e o PNG são simulados.
   const source=fixtures.find(f=>f.municipio==='cascais');
@@ -1706,6 +1751,7 @@ async function verifyPreviewUpdate({page,state},fail=false){
     }else{
       assert.match(await report.innerText(),/I01/);
       assert.equal(await report.locator('a[href*="PDF20230123154622343"]').count(),1);
+      assert.equal(await report.locator('a[href$="PDF20230123154210440.pdf#page=11"]').count(),1);
       assert.match(await report.innerText(),/EN250/);
     }
     assert.equal(await page.locator('#lp-preview-state').isVisible(),false);
@@ -1761,6 +1807,7 @@ async function verifyLouresRen({page,select,state}){
     assert.match(await card.innerText(),/Exclusão C59a/);
     assert.doesNotMatch(await card.textContent(),/Área com sobreposições cartográficas/);
     assert.equal(await card.locator('a[href*="PDF20230123154622343"]').count(),0);
+    assert.equal(await card.locator('a[href*="PDF20230123154210440"]').count(),0);
     await card.locator('.lp-coverage>summary').click();
     await card.getByText('Confirmar a carta da REN',{exact:true}).click();
     const [download]=await Promise.all([page.waitForEvent('download'),card.getByText('Guardar limite para o SNIT').click()]);
@@ -3177,6 +3224,7 @@ async function run() {
     await verifyMissingDocuments(harness);
     await verifyRuleFailure(harness);
     await verifyPlanSheets(harness);
+    await verifyReserveSheet(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
     await verifyInvalidRen(harness);
