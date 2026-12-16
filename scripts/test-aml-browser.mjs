@@ -1644,6 +1644,34 @@ async function verifyParcelLayers({page,select,state}){
   }finally{delete state.renFeature;await page.setViewportSize(size);await page.unroute(pattern,reply);await page.unroute(fire,edge);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyStalledBody({page,select}){
+  await page.reload({waitUntil:'domcontentloaded'});
+  try{
+    await page.evaluate(()=>{
+      const request=window.fetch,delay=window.setTimeout;
+      window.setTimeout=(fn,ms,...args)=>delay(fn,ms===25000?1250:ms,...args);
+      let stalled=false;
+      window.fetch=async (url,options)=>{
+        if(stalled||!String(url).includes('/collections/cadastro/items?'))return request(url,options);
+        stalled=true;
+        // HTTP headers arrived but the response body never finishes.
+        return new Response(new ReadableStream({start(stream){
+          stream.enqueue(new TextEncoder().encode('{"type":'));
+          options.signal.addEventListener('abort',()=>stream.error(options.signal.reason),{once:true});
+        }}));
+      };
+    });
+    await select(fixtures.find(f=>f.municipio==='seixal'));
+    const notice=page.locator('#lp-pq-parcel-message');
+    await notice.getByText(/cadastro.*tempo|tempo.*cadastro/i).waitFor({timeout:4000});
+    await preview(page);
+    assert.match(await page.locator('#lp-preview-content').innerText(),/cadastro.*tempo|tempo.*cadastro/i);
+    await closeDialogs(page);
+    await page.locator('#lp-pq-cad').click();
+    await notice.getByText(/não devolveu uma parcela/).waitFor();
+    assert.doesNotMatch(await notice.innerText(),/tempo/i);
+  }finally{await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
 async function verifyCadastre({page,select}){
   const sample=fixtures.find(f=>f.municipio==='seixal'),[x,y]=sample.pt;
   const offer=page.locator('#lp-cad-offer'),notice=page.locator('#lp-pq-parcel-message');
@@ -4400,6 +4428,7 @@ async function run() {
     await verifyPermit220(harness);
     await verifyAdjacentLots(harness);
     await verifyCadastre(harness);
+    await verifyStalledBody(harness);
     await verifyParcelLayers(harness);
     await verifyLandSummary(harness);
     await verifySetubalChanges(harness);
