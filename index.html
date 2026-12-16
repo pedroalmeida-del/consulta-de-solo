@@ -1941,7 +1941,46 @@
     detail.append(lpEl("p","lp-note","A área de construção consta da planta. A ocupação pode variar entre pisos."));
     node.append(detail);
   }
-  function lpInventoryCard(r,showMunicipio=true){
+  let lpLotCatalogue=null;
+  function lpInventoryLots(r){
+    const p=r.palmela;
+    if(!lpLotCatalogue||!p||amlNorm(p.sitproc)!=="emissao de alvara")return [];
+    return lpLotCatalogue.lots.filter(d=>d.city===r.municipio&&d.parent===Number(p.objectid)&&d.process===p.nprocesso&&
+      d.permit===String(p.numalvara)&&d.amendments===String(p.alteracoes)).sort((a,b)=>Number(a.number)-Number(b.number));
+  }
+  function lpLotLookup(terms){
+    const i=terms.indexOf("lote");
+    if(i<0||!terms[i+1])return null;
+    const suffix=terms[i+2]==="-"?terms[i+3]:terms[i+2];
+    const extra=/^[a-z]$/.test(suffix||"")?(terms[i+2]==="-"?2:1):0;
+    return {number:terms[i+1].replace(/^0+(?=\d)/,"")+(extra?"-"+suffix:""),rest:terms.filter((t,j)=>j<i||j>i+1+extra)};
+  }
+  function lpInventoryLotPicker(node,r,terms){
+    const lots=lpInventoryLots(r);
+    if(!lots.length)return;
+    const label=lpEl("label","lp-pq-input",""+lots.length+" lotes com ficha");
+    const select=lpEl("select"),body=lpEl("div","");
+    select.setAttribute("aria-label","Lote do alvará "+r.palmela.numalvara);
+    select.add(new Option("Escolher lote",""));
+    for(const lot of lots)select.add(new Option("Lote "+lot.number,lot.number));
+    body.setAttribute("aria-live","polite");
+    label.append(select);node.append(label,body);
+    function show(){
+      body.replaceChildren();
+      const doc=lots.find(d=>d.number===select.value);
+      if(!doc)return;
+      body.append(lpEl("p","lp-note","Consulta documental. Confirme a vigência e a localização. Não altera o mapa."));
+      lpLotCatalogue.render(body,doc);
+    }
+    select.onchange=show;
+    const query=lpLotLookup(terms);
+    if(query){
+      if(lots.some(d=>d.number===query.number)){
+        select.value=query.number;show();
+      }else body.append(lpEl("p","lp-note","Lote sem ficha individual nesta biblioteca. Consulte o alvará e as alterações."));
+    }
+  }
+  function lpInventoryCard(r,showMunicipio=true,terms=[]){
     if(r.palmela){
       const files=lpPalmelaFiles(r.palmela);
       if(files.length){
@@ -1952,21 +1991,31 @@
         r={...r,links:[...additions,...links],note:id==="268"?"O aditamento corrige a mesma alteração.":id==="088"?"O índice municipal aponta para o título 066. Aqui encontra o título 088.":"O índice aponta para o protocolo do 198. A cópia associada ao 218 coincide nas datas e deliberações."};
       }
     }
-    const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year?"Ano indicado: "+r.year:"",r.freguesia,r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else node.append(lpEl("p","lp-note",r.note));const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
+    const hasLots=!!lpInventoryLots(r).length;
+    const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length&&!hasLots?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year&&!hasLots?"Ano indicado: "+r.year:"",r.freguesia,hasLots?"":r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else if(!hasLots)node.append(lpEl("p","lp-note",r.note));if(hasLots)lpInventoryLotPicker(node,r,terms);const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
   // Na pesquisa manual, aceitar zeros à esquerda. A associação automática continua a exigir o identificador exato.
   function lpInventorySearch(r,terms){
+    if(r.palmela){
+      const lookup=lpLotLookup(terms);
+      const scoped=lookup?lookup.rest:terms;
+      const number=scoped.find((t,i)=>i>0&&scoped[i-1]==="alvara"&&/^\d+$/.test(t));
+      const match=n=>r.permits.some(p=>p===n.replace(/^0+(?=\d)/,""));
+      if(number&&!match(number))return false;
+      if(lookup&&!scoped.some(t=>/^\d+$/.test(t)&&match(t))&&!lpInventoryLots(r).some(l=>l.number===lookup.number))return false;
+      if(lookup||number)terms=scoped.filter(t=>t!=="alvara"&&t!==number&&!(lookup&&/^\d+$/.test(t)&&match(t)));
+    }
     if(r.historical&&terms.some((t,i)=>t==="lote"&&/^\d+$/.test(terms[i+1])&&!r.historical.lots.some(l=>l.number===Number(terms[i+1]))))return false;
     const text=amlNorm([r.name,r.municipio,r.process,...r.permits,r.freguesia,r.ref,r.type,r.historical?.title,...(r.historical?.lots||[]).map(l=>"lote "+l.number)].join(" "));
     const key=x=>x.replace(/^0+(?=\d+\/)/,"");
     return terms.every(t=>/^\d+\/(?:[a-z]+\/)?\d+$/.test(t)?text.split(/[^a-z0-9/]+/).some(x=>key(x)===key(t)):text.includes(t));
   }
-  async function lpMountInventory(host,municipality="",filter={}){const loading=lpEl("p","lp-note","A carregar registos municipais…");host.replaceChildren(loading);try{const data=await lpLoadInventory(true);if(!loading.isConnected)return;host.replaceChildren();const city=lpEl("select","lp-library-select"),type=lpEl("select","lp-library-select"),q=lpEl("input","lp-layer-filter"),status=lpEl("p","lp-note"),list=lpEl("div","lp-plan-list"),pagebar=lpEl("div","lp-library-page");city.add(new Option("Todos os concelhos",""));for(const m of [...new Set(data.rows.map(r=>r.municipio))].sort((a,b)=>a.localeCompare(b,"pt")))city.add(new Option(titleCase(m),m));if(municipality&&![...city.options].some(o=>o.value===municipality))city.add(new Option(titleCase(municipality),municipality));city.value=municipality;type.add(new Option("Todos os tipos",""));for(const k of [...new Set(data.rows.map(r=>r.category))].sort())type.add(new Option(k,k));const category=filter.type??(municipality==="setubal"?"Loteamentos / alvarás":"");if(category&&![...type.options].some(o=>o.value===category))type.add(new Option(category,category));type.value=category;q.type="search";q.value=filter.query||"";q.placeholder="Alvará, processo, freguesia ou designação";q.setAttribute("aria-label","Pesquisar registos");city.setAttribute("aria-label","Concelho");type.setAttribute("aria-label","Tipo de registo");const controls=lpEl("div","lp-library-controls");controls.append(city,type,q);host.append(lpEl("p","lp-note","Inventários auxiliares — cada linha representa um registo de fonte, não necessariamente um instrumento distinto. Não certifica vigência nem sobreposição territorial."),controls,status,list,pagebar);if(data.unavailable.length){
+  async function lpMountInventory(host,municipality="",filter={}){const loading=lpEl("p","lp-note","A carregar registos municipais…");host.replaceChildren(loading);try{const data=await lpLoadInventory(true);if(!loading.isConnected)return;host.replaceChildren();const city=lpEl("select","lp-library-select"),type=lpEl("select","lp-library-select"),q=lpEl("input","lp-layer-filter"),status=lpEl("p","lp-note"),list=lpEl("div","lp-plan-list"),pagebar=lpEl("div","lp-library-page");city.add(new Option("Todos os concelhos",""));for(const m of [...new Set(data.rows.map(r=>r.municipio))].sort((a,b)=>a.localeCompare(b,"pt")))city.add(new Option(titleCase(m),m));if(municipality&&![...city.options].some(o=>o.value===municipality))city.add(new Option(titleCase(municipality),municipality));city.value=municipality;type.add(new Option("Todos os tipos",""));for(const k of [...new Set(data.rows.map(r=>r.category))].sort())type.add(new Option(k,k));const category=filter.type??(municipality==="setubal"?"Loteamentos / alvarás":"");if(category&&![...type.options].some(o=>o.value===category))type.add(new Option(category,category));type.value=category;q.type="search";q.value=filter.query||"";q.placeholder="Alvará, processo ou lote · ex. 209 lote 45";q.setAttribute("aria-label","Pesquisar registos");city.setAttribute("aria-label","Concelho");type.setAttribute("aria-label","Tipo de registo");const controls=lpEl("div","lp-library-controls");controls.append(city,type,q);host.append(lpEl("p","lp-note","Inventários auxiliares — cada linha representa um registo de fonte, não necessariamente um instrumento distinto. Não certifica vigência nem sobreposição territorial."),controls,status,list,pagebar);if(data.unavailable.length){
        const alert=lpEl("div","lp-rule-alert","Alguns inventários não abriram. ");
        if(municipality==="setubal"&&data.unavailable.includes("setubal-loteamentos-compromissos.json"))amlLink(alert,...lpSetubalMap);
        if(municipality==="odivelas"&&data.unavailable.includes("aml-loteamentos-inventory.json"))amlLink(alert,...lpOdivelasOffice);
        const retry=lpEl("button","locbtn","Tentar de novo");retry.type="button";retry.onclick=()=>lpMountInventory(host,city.value,{query:q.value,type:type.value});
        alert.append(retry);host.prepend(alert);
-     }let page=0;function render(){const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);const rows=data.rows.filter(r=>(!city.value||r.municipio===city.value)&&(!type.value||r.category===type.value)&&lpInventorySearch(r,terms));const count=Math.max(1,Math.ceil(rows.length/25));page=Math.min(Math.max(0,page),count-1);status.textContent=rows.length+" registos na seleção · "+data.rows.length+" registos de fonte no total";list.replaceChildren(...rows.slice(page*25,(page+1)*25).map(r=>lpInventoryCard(r,!city.value)));if(!rows.length)list.append(lpEl("p","lp-note","Sem registos no inventário disponível. Não significa inexistência de títulos."));const prev=lpEl("button","","Anterior"),next=lpEl("button","","Seguinte");prev.type=next.type="button";prev.disabled=page===0;next.disabled=page>=count-1;prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};pagebar.replaceChildren(prev,lpEl("span","","Página "+(page+1)+" / "+count),next);}for(const el of [city,type,q])el.addEventListener(el===q?"input":"change",()=>{page=0;render();});render();if(municipality)q.focus();}catch(e){if(host.isConnected)host.replaceChildren(lpEl("p","lp-rule-alert","Inventários indisponíveis; consultar fontes oficiais."));}}
+     }let page=0;function render(){const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);const rows=data.rows.filter(r=>(!city.value||r.municipio===city.value)&&(!type.value||r.category===type.value)&&lpInventorySearch(r,terms));const count=Math.max(1,Math.ceil(rows.length/25));page=Math.min(Math.max(0,page),count-1);status.textContent=rows.length+(rows.length===1?" resultado":" resultados")+" · "+data.rows.length+" registos no total";list.replaceChildren(...rows.slice(page*25,(page+1)*25).map(r=>lpInventoryCard(r,!city.value,terms)));if(!rows.length)list.append(lpEl("p","lp-note","Sem registos no inventário disponível. Não significa inexistência de títulos."));const prev=lpEl("button","","Anterior"),next=lpEl("button","","Seguinte");prev.type=next.type="button";prev.disabled=page===0;next.disabled=page>=count-1;prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};pagebar.hidden=count===1;pagebar.replaceChildren(prev,lpEl("span","","Página "+(page+1)+" / "+count),next);}for(const el of [city,type,q])el.addEventListener(el===q?"input":"change",()=>{page=0;render();});render();if(municipality)q.focus();}catch(e){if(host.isConnected)host.replaceChildren(lpEl("p","lp-rule-alert","Inventários indisponíveis; consultar fontes oficiais."));}}
   function lpAttachInventory(parent,pr,d,key){if(!/loteament|alvar|augi|compromiss|execu/i.test(d?.label||""))return;const fields=Object.fromEntries(lpFields(pr)),process=fields["Processo"],permit=fields["Alvará n.º"];if(pr.lpPermitConflict||(!process&&!permit&&d?.id!=="slot"))return;const host=lpEl("div","lp-zone-docs");parent.append(host);lpLoadInventory().then(data=>{if(!host.isConnected)return;const rows=lpInventoryForFeature(data.rows,key,pr,d,fields);if(!rows.length){host.remove();return;}
     for(const row of rows.filter(r=>r.documented))host.append(lpEl("p","lp-note",row.note));
     const more=lpDetail("Registos com referência coincidente ("+rows.length+")","lp-more");more.append(lpEl("p","lp-note","Correspondência exata de número de processo ou alvará no mesmo concelho. Confirmar identidade, título e limites; não é uma validação espacial."));for(const r of rows.slice(0,20))more.append(lpInventoryCard(r,false));if(rows.length>20)more.append(lpEl("p","lp-note","Consultar os restantes registos na Biblioteca."));host.append(more);}).catch(()=>host.remove());}
@@ -6047,6 +6096,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpShowLotDocument(host,c,{area,dwellings,target,storeys}={},links){
    const r=lpLotDocument(c);
    if(!r){const ref=c&&lpLotQuestion(c);if(ref?.lot079)lpShow079(host,ref,links,c.point?area:c.total,c.point);return;}
+   lpRenderLotDocument(host,r,c,{area,dwellings,target,storeys},links);
+ }
+ lpLotCatalogue={lots:lpLotDocuments,render:(host,doc)=>lpRenderLotDocument(host,doc)};
+ function lpRenderLotDocument(host,r,c={}, {area,dwellings,target,storeys}={},links){
    const box=lpEl("div","lp-example lp-lot-document");
    box.append(lpEl("strong","","Alvará "+r.permit+" · lote "+r.number+" · "+r.use));
    if(r.parking){
