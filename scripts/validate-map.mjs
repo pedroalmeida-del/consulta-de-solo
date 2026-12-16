@@ -40,6 +40,11 @@ for(const label of ["Espargal","Moinho das Antas"]){
  assert(!env.lpRevokedPlan("Oeiras","UE "+label));
 }
 for(const title of ['Parque Oriente','Plano de Pormenor da Artilharia Um'])assert(env.lpRevokedPlan('Lisboa',title));
+for(const title of ['Marginal da Moita','Frente Nascente do Largo Conde Ferreira','Quinta da Fonte da Prata Sul']){
+  assert(env.lpRevokedPlan('Moita','Plano de Pormenor da '+title));
+  assert(!env.lpRevokedPlan('Moita','UE '+title));
+}
+assert(!env.lpRevokedPlan('Moita','PP Quinta da Fonte da Prata Norte'));
 {
   const plans=read('data/aml-document-library-supplement.json').records.filter(r=>r.municipio==='lisboa');
   const acts=[...plans,...b.candidates.filter(c=>c.municipio==='Lisboa').flatMap(c=>c.documentCandidates)]

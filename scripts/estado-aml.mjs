@@ -52,6 +52,15 @@ for(const conflict of [{legalStatus:'revogado'},{legalStatus:'por_validar',sha25
   env.lpGroupCopies(separate,manifest);
   assert.equal(separate.size,2);
 }
+const supplement=JSON.parse(read('data/aml-document-library-supplement.json'));
+for(const [city,target,copy,digest] of supplement.noticeCopies){
+  const act=records.find(r=>r.municipio===city&&r.url===target);
+  assert.match(digest,/^[a-f0-9]{64}$/);
+  assert.equal(act.legalStatus,'revogado');
+  assert.equal(act.alternativeUrl,copy);
+  assert(!records.some(r=>r.url===copy));
+  assert.equal(records.filter(r=>r.noticeUrl===target&&r.legalStatus==='revogado'&&r.sha256).length,1);
+}
 assert.equal(coverage.length,18);
 assert.equal(new Set(records.map(r=>r.municipio+'|'+r.url)).size,records.length);
 const names={'setubal':'Setúbal','vila franca de xira':'Vila Franca de Xira'};

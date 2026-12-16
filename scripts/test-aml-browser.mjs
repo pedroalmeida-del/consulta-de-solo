@@ -576,6 +576,11 @@ async function verifyPlanSheets({page,select}){
     assert.equal(calls.length,2);
     assert.equal(calls[0].get('REQUEST'),'GetMap');
     assert.equal(calls[0].get('LAYERS'),'Planta_de_Implantacao');
+    await page.locator('#lp-pq-area').fill('1400');
+    await point.getByText('Cartografia a conferir (1)').waitFor();
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    assert.ok(await button.isVisible(),'Manter a lista aberta ao atualizar a análise');
+    await page.locator('#lp-pq-area').fill('1000');
     await button.click();assert.equal(await button.getAttribute('aria-pressed'),'false');
     await point.getByText('Documentos deste plano',{exact:true}).click();
     await point.getByText(/50% de estacionamento no interior dos lotes/).waitFor();
@@ -598,6 +603,31 @@ async function verifyPlanSheets({page,select}){
       await point.getByText('Cartografia a conferir ('+count+')').click();
       assert.match(await point.innerText(),/Pode ficar fora do plano/);
     }
+    for(const [municipio,pt,names] of [
+      ['amadora',[-9.23481325106676,38.79410931013607],['Alto da Mira']],
+      ['sesimbra',[-9.04470327334159,38.563545127922325],['Pinhal do General','Quinta do Conde']]
+    ]){
+      await page.reload({waitUntil:'domcontentloaded'});
+      await select({...fixtures.find(f=>f.municipio===municipio),pt});
+      await point.getByText('Cartografia a conferir ('+names.length+')').click();
+      const text=await point.locator('.lp-nearby-sheets').innerText();
+      for(const name of names)assert.ok(text.includes(name),text);
+      await preview(page);
+      const printed=await report.locator('.lp-nearby-sheets').innerText();
+      for(const name of names)assert.ok(printed.includes(name),printed);
+      await closeDialogs(page);
+    }
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(fixtures.find(f=>f.municipio==='setubal'));
+    const soil='a[href*="C2.1-Classificacao"]',industry='a[href*="C3.6-SARUP"]';
+    await point.locator(soil).waitFor();
+    assert.equal(await point.locator(industry).count(),0);
+    await page.locator('#lp-pq-use').selectOption({label:'Indústria / logística'});
+    await point.locator(industry).waitFor();
+    await preview(page);
+    assert.equal(await report.locator(soil).count(),1);
+    assert.equal(await report.locator(industry).count(),1);
+    await closeDialogs(page);
     assert.equal(calls.length,2,'Abertura de imagens só a pedido');
   }finally{await page.unroute(pattern,image);await page.reload({waitUntil:'domcontentloaded'});}
 }
@@ -2249,7 +2279,7 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['208','2776','218']);
+  assert.deepEqual(await values(),['208','2770','221']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['5','106','1']);

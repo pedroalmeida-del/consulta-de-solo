@@ -23,6 +23,7 @@ const lpLegalVersion=p=>({m:p.municipio,date:"2026-01-01"});
 const lpRuleMatch=()=>null;
 const lpLoadLibrary=async()=>({records:[],sources:[]});
 const loadSnitRecon=async()=>new Map();
+const localView=null,loadPlanCatalogue=async()=>({records:[]}),lpLinkPlanSheets=()=>{};
 const lpInventoryParts=new Map();
 const lpLoadInventory=async()=>({rows:[{municipio:"palmela",category:"Loteamentos / alvarás",process:"",permits:["5/2026"],links:[{label:"Planta de síntese (PDF)",url:"https://example.org/planta"},{label:"Aditamento",url:"https://example.org/aditamento"}]},{municipio:"palmela",category:"Loteamentos / alvarás",process:"",permits:["6/2026"],links:[{label:"Alvará",url:"https://example.org/errado"}]}],unavailable:[]});
 const lpDocCategory=t=>t;
