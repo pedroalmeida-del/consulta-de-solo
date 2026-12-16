@@ -224,6 +224,16 @@ const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,ma
  const lookup=runOgc(async()=>{calls++;controller.abort();throw new TypeError("fetch");},v=>new URLSearchParams(v),sourceDGT);
  await assert.rejects(lookup(srup,'-9,38,-8,39',controller.signal),TypeError);
  assert.equal(calls,1);
+ let active=0,peak=0,started=0;
+ const queued=runOgc(async()=>{
+   started++;peak=Math.max(peak,++active);
+   await new Promise(resolve=>setTimeout(resolve,2));
+   active--;return {features:[]};
+ },v=>new URLSearchParams(v),sourceDGT);
+ const batch=Array.from({length:6},()=>queued(srup,'-9,38,-8,39'));
+ const cancelled=queued(srup,'-9,38,-8,39',controller.signal);
+ await Promise.all([...batch,assert.rejects(cancelled,{name:"AbortError"})]);
+ assert.equal(peak,2);assert.equal(started,6);
 }
 const pages=async(responses)=>runOgc(async()=>{
  assert(responses.length,'unexpected additional OGC page');

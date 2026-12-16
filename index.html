@@ -1317,6 +1317,17 @@
   const lpSouthDocs={"setubal":[["UOPG / SUOPG","Planta de programação estratégica (C2.11)","https://www.mun-setubal.pt/wp-content/uploads/2024/10/C2.11-Programacao-Estrategica.pdf","Cartografia publicada na página municipal do PDM; confirmar versão em vigor"],["Loteamentos / PIP","Relatório de compromissos urbanísticos","https://www.mun-setubal.pt/wp-content/uploads/2024/11/RPDM_Relatorio_Compromissos_Urbanisticos.pdf","Inventário de agosto de 2024: alvarás, AUGI e PIP; confirmar estado atual"],["Loteamentos / PIP","Planta de compromissos urbanísticos (A7)","https://www.mun-setubal.pt/wp-content/uploads/2024/11/A7-Compromissos-Urbanisticos.pdf","Cartografia de acompanhamento do PDM, não prova vigência individual"],["Loteamentos / PIP","Edital 229/2026/CMS — operação de loteamento","https://www.mun-setubal.pt/central_documental/edital-n-o-229-2026-cms-licenca-sobre-operacao-de-loteamento-em-area-abrangida-por-plano-de-pormenor-ou-unidade-de-execucao/","Publicação municipal; confirmar localização"],["Geoportal","PMOT — geoportal atual indicado pelo município","https://setubal.city-platform.com/app/?a=pmots","Acesso interativo; integração vetorial não confirmada"]],"barreiro":[["UOPG","Planta de identificação das UOPG","https://www.cm-barreiro.pt/wp-content/uploads/2025/03/02_Planta_identificacao_UOPGs.pdf","Publicada na página municipal; confirmar versão"],["PDM","Planta de ordenamento","https://www.cm-barreiro.pt/wp-content/uploads/2025/03/01_Planta_de_Ordenamento.pdf","Publicada na página municipal; confirmar versão"],["Geoportal","Novo geoportal municipal — apresentação","https://www.cm-barreiro.pt/autarquia-do-barreiro-apresenta-novo-geoportal-municipal/","Informação municipal de novembro de 2026"]],"moita":[["UOPG","UOPG 5 — redelimitação, Aviso 18693/2024/2","https://www.cm-moita.pt/cmmoita/uploads/writer_file/document/9381/aviso_18693_2024_2.pdf","Publicação de 26/08/2024; cruzar com a republicação de 2025"],["UOPG","UOPG 5 — memória descritiva","https://www.cm-moita.pt/cmmoita/uploads/writer_file/document/9014/memoria_descritiva_uopg5_proposta_out_23_final.pdf","Documento de fundamentação"],["PDM","Regulamento e anexos — Aviso 10087/2025/2","https://www.cm-moita.pt/cmmoita/uploads/writer_file/document/9939/2024_04_14___pdm_rjigt___aviso_no_10087_2025_2___dr_73_2025_serie_ii.pdf","Inclui anexo 1 — UOPG, reconversão e regeneração"]],"sesimbra":[["PP","Mata de Sesimbra — Zona Norte","https://www.sesimbra.pt/cmsesimbra/uploads/writer_file/document/5106/regulamento___ateracao_por_adaptacao_ao_poppafcc.pdf","Republicação de 02/08/2021; confirmar alterações posteriores"],["PP","Mata de Sesimbra — Zona Sul","https://www.sesimbra.pt/cmsesimbra/uploads/writer_file/document/5114/regulamento_alteracao_adaptacao_popna_poocss.pdf","Republicação de 16/08/2021; confirmar alterações posteriores"],["PP / PU","Planos e programas territoriais","https://www.sesimbra.pt/viver/urbanismo/planos-e-programas-territoriais","Documentos municipais e alterações"],["Alvarás","Editais e avisos de 2024","https://www.sesimbra.pt/balcao-virtual/nova-interface/inicio/editais-e-avisos?folders_list_75_folder_id=4059","Arquivo de avisos; não equivale a lista de alvarás vigentes"],["Geoportal","Informação geográfica municipal","https://www.sesimbra.pt/viver/urbanismo/informacao-geografica","Acesso ao geoSesimbra"]],"alcochete":[["Geoportal","IGT — PDM, PP, loteamentos e pesquisa de processos","https://munigeo.cm-alcochete.pt/MuniSIG/Html5Viewer/index.html?viewer=INTER_IGTs.Instrumentos_de_Gesto_Territorial","Visualizador oficial; integração vetorial não confirmada"],["UE","Unidades de execução — informação municipal","https://cm-alcochete.pt/ListaDetalhe/n4-unidades-de-execucao","Página em desenvolvimento; não constitui inventário"],["PDM","Editais municipais — revisão do PDM em discussão pública","https://www.cm-alcochete.pt/ListaDocumentos/editais","Edital 283/2026: verificar suspensão dos procedimentos e delimitação aplicável"],["Loteamentos","Operações de loteamento e obras de urbanização","https://cm-alcochete.pt/FAQs/n4-operacoes-de-loteamento-e-obras-de-urbanizacao","Informação procedimental municipal"]]};
   const lpZoneDocs=key=>key==="vila franca de xira"?lpVfxDocs:lpSouthDocs[key]||[];
   let lpLibraryPromise=null;
+  // Corrigir os endereços confirmados sem alterar os inventários de origem.
+  function lpLibraryAccess(x){
+    if(amlNorm(x.municipio)!=="loures")return x;
+    const path=x.url.replace(/^https:\/\/(?:www\.)?cm-loures\.pt\//,"");
+    const verified={technicalAccess:"pdf_signature_confirmed",technicalChecked:"2026-12-16"};
+    if(path==="\\media\\Documentos\\EU Quinta de Santa Maria\\TR_UEQtaStaMaria.pdf")
+      return {...x,...verified,zone:"Quinta de Santa Maria",title:"Unidade de Execução da Quinta de Santa Maria — Termos de Referência",url:"https://www.cm-loures.pt/media/Documentos/EU%20Quinta%20de%20Santa%20Maria/TR_UEQtaStaMaria.pdf"};
+    if(path==="www.cm-loures.pt/media/pdf/PDF20200331213924142.pdf")
+      return {...x,...verified,zone:"Tocadelos",title:"Estudo Urbanístico de Tocadelos",url:"https://www.cm-loures.pt/media/pdf/PDF20200331213924142.pdf"};
+    return x;
+  }
   function lpLoadLibrary(){
     if(!lpLibraryPromise){
       const paths=["aml-document-library.json","aml-document-library-supplement.json","aml-supplemental-document-library.json","aml-legal-link-audit.json","aml-candidate-access-enriched.json","aml-snit-reconciliation.json","aml-ue-verified-sources.json"];
@@ -1324,7 +1335,7 @@
         if(parts[0].status!=="fulfilled")throw Error("Inventário principal indisponível");
         const records=new Map(),sources=new Map(),unavailable=[];
         const rank=r=>({revogado:5,historico_procedimento:4,publicacao_confirmada:3,procedimento:2,por_validar:1}[r.legalStatus]||0);
-        parts.forEach((part,i)=>{if(part.status!=="fulfilled"){unavailable.push(paths[i]);return;}const d=part.value;for(const x of d.records||d.newActs||[]){if(!x.url||!x.municipio)continue;const r={...x,municipio:amlNorm(x.municipio)},k=r.municipio+"|"+r.url,prev=records.get(k);if(!prev){records.set(k,r);continue;}const best=rank(r)>rank(prev)||(rank(r)===rank(prev)&&r.legalChecked&&!prev.legalChecked)?r:prev,other=best===r?prev:r;records.set(k,{...other,...best,zone:best.zone||other.zone,relatedZones:[...new Set([best.zone,other.zone,...(best.relatedZones||[]),...(other.relatedZones||[])].filter(Boolean))],technicalAccess:best.technicalAccess||other.technicalAccess,technicalChecked:best.technicalChecked||other.technicalChecked});}for(const x of d.sources||[])if(x.url)sources.set(amlNorm(x.municipio)+"|"+x.url,{...x,municipio:amlNorm(x.municipio)});});
+        parts.forEach((part,i)=>{if(part.status!=="fulfilled"){unavailable.push(paths[i]);return;}const d=part.value;for(const x of d.records||d.newActs||[]){if(!x.url||!x.municipio)continue;const r={...lpLibraryAccess(x),municipio:amlNorm(x.municipio)},k=r.municipio+"|"+r.url,prev=records.get(k);if(!prev){records.set(k,r);continue;}const best=rank(r)>rank(prev)||(rank(r)===rank(prev)&&r.legalChecked&&!prev.legalChecked)?r:prev,other=best===r?prev:r;records.set(k,{...other,...best,zone:best.zone||other.zone,relatedZones:[...new Set([best.zone,other.zone,...(best.relatedZones||[]),...(other.relatedZones||[])].filter(Boolean))],technicalAccess:best.technicalAccess||other.technicalAccess,technicalChecked:best.technicalChecked||other.technicalChecked});}for(const x of d.sources||[])if(x.url)sources.set(amlNorm(x.municipio)+"|"+x.url,{...x,municipio:amlNorm(x.municipio)});});
         return {records:[...records.values()],sources:[...sources.values()],unavailable};
       }).catch(e=>{lpLibraryPromise=null;throw e;});
     }
@@ -1369,10 +1380,10 @@
     if(r.note)card.append(lpEl("p","lp-note",r.note));if(r.technicalAccess&&!r.sha256)card.append(lpEl("p","lp-note",r.technicalAccess==="pdf_signature_confirmed"?"Acesso técnico: assinatura PDF confirmada (não valida conteúdo).":r.technicalAccess==="zip_signature_confirmed"?"Acesso técnico: assinatura ZIP confirmada.":"Acesso técnico: "+r.technicalAccess));
     card.append(lpEl("small","lp-library-status",(lpLegalStatusLabels[r.legalStatus]||"Vigência por validar")+(r.published?" · publicado "+r.published:"")+(r.legalChecked?" · verificado "+r.legalChecked:"")+(r.zone?" · associação nominal; confirmar limites":"")));
     const buttons=lpEl("div","lp-docbuttons");
-    amlLink(buttons,r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.url);
+    amlLink(buttons,r.municipalUrl?"Abrir planta municipal":r.kind==="Página oficial"?"Abrir página oficial":"Abrir documento",r.municipalUrl||r.url);
     if(r.legalSource&&r.legalSource!==r.url&&r.legalSource!==r.source&&/^https:\/\/diariodarepublica\.pt\/dr\//.test(r.legalSource))amlLink(buttons,"Diário da República",r.legalSource);
     if(r.relatedLegalSource)amlLink(buttons,"Retificação",r.relatedLegalSource);
-    if(r.source&&r.source!==r.url)amlLink(buttons,"Página de origem",r.source);
+    if(r.source&&r.source!==r.url)amlLink(buttons,r.municipalUrl?"Aviso no Diário da República":"Página de origem",r.source);
     card.append(buttons);return card;
   }
   async function lpMountLibrary(host,municipality=""){
@@ -1394,7 +1405,11 @@
       const render=()=>{
         const base=data.records.filter(r=>!sel.value||r.municipio===sel.value);
         const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);
-        const found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.relatedZones||[])].join(" ")).includes(t)));
+        let found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.relatedZones||[])].join(" ")).includes(t)));
+        if(legal.value==="all"){
+          const copies=new Set(found.map(r=>r.municipalUrl).filter(Boolean));
+          found=found.filter(r=>!copies.has(r.url));
+        }
         found.sort((a,b)=>Number(!!b.zone)-Number(!!a.zone)||a.municipio.localeCompare(b.municipio,"pt")||a.title.localeCompare(b.title,"pt"));
         const size=30,pages=Math.max(1,Math.ceil(found.length/size));page=Math.max(0,Math.min(page,pages-1));list.replaceChildren();
         const totals=lpDocBreakdown(base),place=sel.value?titleCase(sel.value):"AML";
@@ -1520,8 +1535,8 @@
       if(!host.isConnected)return;
       const group=lpDocCategory(d?.label||""),docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names)&&(group==="Outros"||lpDocCategory(r.topic)===group));
       const seen=new Set([...parent.querySelectorAll("a[href]")].map(x=>x.href));
-      const unique=rows=>rows.filter(r=>{try{const u=new URL(r.url).href;if(seen.has(u))return false;seen.add(u);return true;}catch{return false;}});
-      const primary=unique(docs.filter(lpDocVerified));if(primary.length){const block=lpEl("div","lp-primary-docs");block.append(lpEl("p","lp-note","Publicações associadas pelo nome ou código; confirmar âmbito e vigência."));const links=lpEl("div","lp-docbuttons");primary.slice(0,3).forEach(r=>amlLink(links,r.title,r.url));block.append(links);if(primary.length>3){const more=lpDetail("Restantes publicações ("+(primary.length-3)+")","lp-more");primary.slice(3).forEach(r=>amlLink(more,r.title,r.url));block.append(more);}host.append(block);}
+      const unique=rows=>rows.filter(r=>{try{const u=new URL(r.municipalUrl||r.url).href;if(seen.has(u))return false;seen.add(u);return true;}catch{return false;}});
+      const primary=unique(docs.filter(lpDocVerified));if(primary.length){const block=lpEl("div","lp-primary-docs");block.append(lpEl("p","lp-note","Publicações associadas pelo nome ou código; confirmar âmbito e vigência."));const links=lpEl("div","lp-docbuttons");primary.slice(0,3).forEach(r=>amlLink(links,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.municipalUrl||r.url));block.append(links);if(primary.length>3){const more=lpDetail("Restantes publicações ("+(primary.length-3)+")","lp-more");primary.slice(3).forEach(r=>amlLink(more,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.municipalUrl||r.url));block.append(more);}host.append(block);}
       for(const [label,rows] of [["Referências por validar",docs.filter(r=>!r.legalStatus||r.legalStatus==="por_validar")],["Procedimentos e histórico — não aplicar",docs.filter(r=>["historico_procedimento","revogado","procedimento"].includes(r.legalStatus))]]){const entries=unique(rows);if(entries.length){const more=lpDetail(label+" ("+entries.length+")","lp-more");entries.forEach(r=>more.append(lpDocEntry(r,false)));host.append(more);}}
       if(!host.children.length)host.remove();
     }).catch(()=>{host.remove();});
@@ -2378,10 +2393,20 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // A DGT pode falhar no fim de um grupo de pedidos simultâneos.
  // Espaçar uma única segunda tentativa por página, sem refazer as restantes consultas.
  let lpNextDgtRetry=0;
- async function lpSrupPage(url,signal){
+ const lpSrupSlots=[Promise.resolve(),Promise.resolve()];
+ function lpSrupPage(url,signal){
+   if(!url.startsWith(sourceDGT+"srup_"))return json(url,signal);
+   const request=lpSrupSlots.shift().then(()=>{
+     signal?.throwIfAborted();
+     return lpSrupRequest(url,signal);
+   });
+   lpSrupSlots.push(request.catch(()=>{}));
+   return request;
+ }
+ async function lpSrupRequest(url,signal){
    try{return await json(url,signal);}
    catch(error){
-     if(signal?.aborted||!url.startsWith(sourceDGT+"srup_")||navigator.onLine===false||
+     if(signal?.aborted||navigator.onLine===false||
         !(error instanceof TypeError||error.temporary))throw error;
      const now=Date.now(),retry=Math.max(now+950,lpNextDgtRetry);
      if(retry-now>4000)throw error;
@@ -2801,7 +2826,20 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    function lpPublishPoint(){if(seq!==clickSeq)return;const hits=[...pointData].filter(([id,data])=>data.features?.length).map(([id,data])=>({d:state[id].d,features:id==="plotes"&&pointData.has("plot")&&!pointData.get("plot").limited?lpJoinPalmelaLots(data.features,pointData.get("plot").features,p):data.features,limited:!!data.limited,planning:isPlan(state[id])}));const sourceGaps=done===active.length?lpSourceGaps(currentMunicipality,active,pointData):[];lpPointSnapshot={seq,p,sourceGaps,municipalGaps:sourceGaps.filter(g=>g.local),municipalities:currentMunicipality.slice(),total:active.length,hits,missing:active.filter(x=>!pointData.has(x.d.id)||pointData.get(x.d.id).limited).map(x=>x.d.label),pending:Math.max(0,active.length-done),classificationPending:!currentMunicipality.length&&!lpPointLookupFailed};lpQuickRefresh();}
    if(!active.length){pointReady=!!currentMunicipality.length;update();return;}
-  const failedSources=[];const retryButton=lpEl("button","","Repetir consulta das fontes");retryButton.type="button";retryButton.hidden=true;retryButton.onclick=()=>inspect(p,currentMunicipality.slice());audit.append(retryButton);
+  const failedSources=[],retryButton=lpEl("button","","Repetir só as consultas em falta");
+  retryButton.type="button";retryButton.hidden=true;audit.append(retryButton);
+  retryButton.onclick=async()=>{
+    if(seq!==clickSeq||selectedParcel||pointSignal.aborted||done!==active.length||!failedSources.length)return;
+    const pending=failedSources.splice(0);
+    fail-=pending.length;done-=pending.length;pointReady=false;retryButton.hidden=true;
+    update();
+    for(const {s,line} of pending){
+      if(seq!==clickSeq||pointSignal.aborted)return;
+      line.remove();
+      await one(s);
+    }
+    if(seq===clickSeq){pointReady=!!currentMunicipality.length;lpPublishPoint();}
+  };
   function syncPointPriority(){
     if(seq!==clickSeq)return;
     const lotData=pointData.get("plotes"),parentData=pointData.get("plot");
@@ -2827,8 +2865,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       auditSection.before(context);
     }else if(n){let el=hitRow(s.d.label,data.limited?"Resultado parcial":n>1?n+" ocorrências":null,data.features,s.d);let order=s.d.label;el.dataset.rank=String(["lot","proposedLot"].includes(s.d.scope)?-1:/loteament|alvar/i.test(order)?0:/execu|\bue\b/i.test(order)?1:/pormenor|\bpp\b/i.test(order)?2:/urbaniza|\bpu\b/i.test(order)?3:/uopg/i.test(order)?4:/^REN|^RAN|inunda|natura|protegid/i.test(order)?5:6);let dest=isPlan(s)?pList:cList;if(isPlan(s)){pEmpty.remove();plans++;}else{cEmpty.remove();conds++;el.classList.add("lp-condition");}let after=[...dest.children].find(x=>Number(x.dataset.rank)>Number(el.dataset.rank));dest.insertBefore(el,after||null);pointCards.set(s.d.id,el);}
    syncPointPriority();
-  }catch(e){if(seq===clickSeq){line.textContent=s.d.label+" — indisponível, não verificado"+(e?.message?" ("+String(e.message).slice(0,140)+")":"");fail++;failedSources.push(s.d.id);retryButton.hidden=false;}}
-  finally{if(seq===clickSeq){done++;update();}}}
+  }catch(e){if(seq===clickSeq){line.textContent=s.d.label+" — indisponível, não verificado"+(e?.message?" ("+String(e.message).slice(0,140)+")":"");fail++;failedSources.push({s,line});}}
+  finally{if(seq===clickSeq){done++;retryButton.hidden=done<active.length||!failedSources.length;update();}}}
   update();await Promise.all(Array.from({length:Math.min(6,active.length)},async()=>{while(i<active.length&&seq===clickSeq)await one(active[i++]);}));if(seq===clickSeq){pointReady=!!currentMunicipality.length;lpPublishPoint();}
  }
  document.getElementById("aml-search").onsubmit=e=>{e.preventDefault();let m=document.getElementById("aml-coord").value.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)$/);if(!m){msg.textContent="Use latitude, longitude (ex.: 38.7067, -8.9739).";return;}let lat=Number(m[1]),lng=Number(m[2]);if(lat<36.96||lat>42.11||lng< -9.79||lng> -6){msg.textContent="Coordenadas fora do âmbito continental.";return;}msg.textContent="";map.setView([lat,lng],17);if(selectedParcel)clear();query(lat,lng);inspect(L.latLng(lat,lng),"");};
@@ -3602,11 +3640,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    for(const name of new Set((ctx.municipalities||[]).map(amlNorm))){
      if(Object.hasOwn(limits,name))gaps.push({general:limits[name]===manual,message:titleCase(name)+" · "+limits[name],link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]]});
    }
+   const palmelaOnly=ctx.municipalities?.length===1&&amlNorm(ctx.municipalities[0])==="palmela";
+   const mapLink=palmelaOnly?["Palmela · consultar plantas municipais",lpMapPortals.palmela]:["SNIT · consultar planos",amlSnit];
    if(!ctx.classificationPending&&!ctx.zones.length){
      const reason=ctx.crusFailed?"não foi possível consultar agora":ctx.crusPartial?"resposta parcial":"sem correspondência confirmada";
-     gaps.push({message:"Classificação do solo · "+reason+".",link:["SNIT · consultar planos",amlSnit]});
+     gaps.push({message:"Classificação do solo · "+reason+".",link:mapLink});
    }else if(!ctx.point&&ctx.zones.length&&!ctx.complete){
-     gaps.push({message:"Classificação do solo · cobertura parcial ou limites sobrepostos.",link:["SNIT · consultar planos",amlSnit]});
+     gaps.push({message:"Classificação do solo · cobertura parcial ou limites sobrepostos.",link:mapLink});
+   }else if(palmelaOnly&&ctx.zones.some(z=>{const v=lpLegalVersion(z.p||{});return v.latest&&(!v.date||v.date<v.latest);})){
+     gaps.push({message:"Classificação do solo · conferir a versão da planta com o aviso de 2026.",link:mapLink});
    }
    const seen=new Set(),unknown=new Set();
    for(const h of ctx.hits){
@@ -3674,6 +3716,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const gaps=lpRenMunicipalities(ctx,lpRanReview);
    if(!gaps.length)return [];
    const links=[["DGADR · cartografia da Reserva Agrícola Nacional","https://www.dgadr.gov.pt/cartografia/reserva-agricola-nacional"]];
+   if(gaps.includes("lisboa"))links.push(["Lisboa Interativa · Temática › PDM em vigor › Planta de condicionantes","https://websig.cm-lisboa.pt/MuniSIG/visualizador/index.html?viewer=LxInterativa.LXi"]);
    if(gaps.includes("amadora"))links.push(
      ["Amadora · consultar RAN e REN no mapa municipal","https://geoportal.cm-amadora.pt/files_geoportal/servico_05_PMOTS_PDM_condicionantes.html"],
      ["Amadora · planta de condicionantes RAN e REN · confirmar versão","https://cm-amadora.pt/images/TERRITORIO/URBANISMO/PDF/PDM/pdm_planta_condicionantes_ran_ren.pdf"]);
@@ -5044,7 +5087,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        else for(const [k,url] of Object.entries(pr)){const label=h.d.docLabels?.[k]||lpDocLabel(k,pr);if(lpUrl(url)&&label)links.add(label,url,group);}
        if(h.d.linear&&Number.isSafeInteger(pr.fid))links.add("DGT · elemento linear "+pr.fid,h.d.url+"/"+pr.fid+"?f=json",group);
        const m=amlNorm(h.d.group||pr.municipio),names=[info.name,info.v["Código / referência"],info.v["Processo"],info.v["Alvará n.º"]].filter(Boolean).map(lpDocName).filter(lpDocNameEligible),topic=lpDocCategory(h.d.label);
-       if(library&&names.length)for(const r of library.records.filter(r=>r.municipio===m&&lpDocCategory(r.topic)===topic&&lpDocZoneMatches(r,names)&&!["revogado","historico_procedimento","procedimento"].includes(r.legalStatus)))links.add(r.title+(r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.url,group);
+       if(library&&names.length)for(const r of library.records.filter(r=>r.municipio===m&&lpDocCategory(r.topic)===topic&&lpDocZoneMatches(r,names)&&!["revogado","historico_procedimento","procedimento"].includes(r.legalStatus)))links.add(r.title+(r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.municipalUrl||r.url,group);
        if(planDocs&&info.name&&["PP / PU"].includes(topic)){const candidates=[...planDocs.values()].filter(r=>amlNorm(r.municipio)===m&&lpDocName(r.title)===lpDocName(info.name));if(candidates.length===1)for(const r of candidates[0].documentCandidates||[])if(!["revogado","historico_procedimento","procedimento"].includes(r.status)&&/regul|planta|diploma|publica/i.test(r.kind))links.add(r.title+" — confirmar eficácia",r.url,group);}
       }if(isPermit){if(permitMissing.size)group.append(lpEl("p","lp-r-small","Documentação a obter junto do município: "+[...permitMissing].join("; ")+"."));
      for(const w of permitWarnings)group.append(lpEl("p","lp-r-small",w));group.append(lpEl("p","lp-r-small","Confirmar vigência do título e correspondência ao prédio."));}if(h.d.documentUrl)links.add("Fonte oficial — "+h.d.label,h.d.documentUrl,group);else if(h.d.url&&!group.querySelector("a[href]"))links.add("Fonte cartográfica (não substitui o título)",h.d.url.replace(/\/items$/,""),group);const signature=JSON.stringify([group.textContent,[...group.querySelectorAll("a[href]")].map(a=>a.href).sort()]);if(!seen.has(signature)){seen.add(signature);report.append(group);}}
