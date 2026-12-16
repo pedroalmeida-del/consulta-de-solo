@@ -2269,6 +2269,51 @@ async function verifyRuralHousing({page,select}){
   await page.reload({waitUntil:'domcontentloaded'});
 }
 
+async function verifyFireClass({page,select,state}){
+  // Valores observados em dois registos da Moita. Geometrias de teste, incluindo contacto só pelo limite.
+  const source=fixtures.find(f=>f.municipio==='moita'),[x,y]=source.pt;
+  const f={...source,dtcc:'1506',designation:'Solo Urbano - Espaços Habitacionais - Tipo 1',sourceDate:'2025-04-14T00:00:00',
+    row:{...source.row,classe:'Solo Urbano',categoria:'Espaço Habitacional',situacaoPdm:'Vigente'}};
+  const zone=feature(f);zone.properties.registo_ou_deposito='03.15.06/PDM/02/2025/99';
+  const low={...zone,id:368565,properties:{fid:368565,tipologia:'Muito Baixa'}};
+  const blank={...zone,id:398106,properties:{fid:398106,tipologia:null}};
+  const edge={...blank,geometry:structuredClone(blank.geometry)};
+  const east=x+.00005;
+  for(const p of edge.geometry.coordinates[0])p[0]=p[0]===east?east+.0001:east;
+  let fires=[blank];
+  const route='**/collections/srup_perigosidade_inc_rural/items?*',reply=r=>r.fulfill({headers:cors,json:collection(fires)});
+  const gap='.lp-gap a[href$="/srup_perigosidade_inc_rural/items/398106?f=html"]';
+  const point=page.locator('#lp-point-quick'),report=page.locator('#lp-preview-content');
+  const imported=async()=>{
+    await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(zone))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    return page.locator('#aml-area-results');
+  };
+  try{
+    await page.route(route,reply);state.testZones=[zone];
+    for(const missing of [true,false]){
+      fires=missing?[blank]:[low,edge];
+      await page.reload({waitUntil:'domcontentloaded'});await select(f);
+      assert.equal(await point.locator(gap).count(),Number(missing));
+      assert.equal(await point.locator('.lp-try-lot').count(),0);
+      if(!missing)assert.match(await point.innerText(),/Incêndio rural · DGT · Muito Baixa/);
+      await page.locator('#lp-pq-pdf').click();await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
+      assert.match(await page.locator('#lp-operation-live').innerText(),missing?/classe de incêndio rural está por confirmar/:/Muito Baixa/);
+      await page.locator('#lp-report-generate').click();await report.waitFor();
+      assert.equal(await report.locator(gap).count(),Number(missing));
+      assert.equal(await report.locator('.lp-moita-lot').count(),0);
+      if(!missing)assert.match(await report.innerText(),/Muito Baixa/);
+      await closeDialogs(page);
+      const land=await imported();
+      assert.equal(await land.locator(gap).count(),Number(missing));
+      if(!missing)assert.match(await land.locator('.lp-area-split').innerText(),/Incêndio rural · DGT · Muito Baixa/);
+      await page.locator('#aml-export').evaluate(b=>b.click());await page.locator('#lp-report-generate').click();await report.waitFor();
+      assert.equal(await report.locator(gap).count(),Number(missing));
+      await closeDialogs(page);
+    }
+  }finally{state.testZones=null;await closeDialogs(page);await page.unroute(route,reply);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyMoitaLots({page,select,state}){
   // Identificadores e pontos da consulta CRUS de 16-12-2026. Contorno e restantes respostas simulados.
   const source=fixtures.find(x=>x.municipio==='moita'),deposit='03.15.06/PDM/02/2025/99';
@@ -3391,6 +3436,7 @@ async function run() {
     await verifyLocalLayers(harness);
     await verifyUse(harness);
     await verifyMoitaLots(harness);
+    await verifyFireClass(harness);
     await verifyRuralHousing(harness);
     await verifyPreviewUpdate(harness);
     await verifyPreviewUpdate(harness,true);
