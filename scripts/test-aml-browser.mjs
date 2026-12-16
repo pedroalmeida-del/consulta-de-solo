@@ -479,8 +479,10 @@ async function verifyInvalidRen({page,state,select}){
     assert.doesNotMatch(await pdf.innerText(),issue);
     assert.match(await pdf.innerText(),/Indústria \/ logística/);
     await closeDialogs(page);
+    const oldArea=await page.locator('#lp-area-use').elementHandle();
     const other=feature({...sample,pt:[sample.pt[0]+0.0002,sample.pt[1]]});
     await page.locator('#lp-import-file').setInputFiles({name:'outro.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(other))});
+    await page.waitForFunction(old=>!old.isConnected,oldArea);
     await page.locator('.lp-area-split').waitFor();
     assert.equal(await page.inputValue('#lp-area-use'),'Habitação');
   }finally{delete state.renFeature;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
@@ -3177,15 +3179,18 @@ async function verifyMontijoCais({page,select}){
  }
 }
 
-async function verifyLouresAccess({page,select}){
+async function verifyLouresAccess({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='loures');
   const route='**/PDM_Ordenamento_2023_WFS/MapServer/61/query?*';
   const notice=/O serviço pediu autenticação/;
   try{
-    await page.route(route,r=>r.fulfill({headers:cors,json:{error:{code:499,message:'Token Required'}}}));
+    let blockedCalls=0;
+    await page.route(route,r=>{blockedCalls++;return r.fulfill({headers:cors,json:{error:{code:499,message:'Token Required'}}});});
+    const retry=scope=>scope.getByRole('button',{name:'Repetir só as consultas em falta'});
     await select(sample);
     const gaps=page.locator('#lp-pq-findings .lp-gaps');
     assert.match(await gaps.innerText(),notice);
+    assert.equal(await retry(page.locator('#lp-point-quick')).count(),0);
     assert(await gaps.locator('a[href^="https://www.cm-loures.pt/"]').count());
     await preview(page);
     const pdf=page.locator('#lp-preview-content');
@@ -3193,12 +3198,25 @@ async function verifyLouresAccess({page,select}){
     assert(await pdf.locator('a[href$="1107_PLANTA_TEMA_7t7oqati.zip"]').count());
     assert.doesNotMatch(await pdf.innerText(),/7[ .\u202f]?666,67|6[ .\u202f]?279,32/);
     await closeDialogs(page);
+    state.renFeature={...feature(sample),geometry:null};
     await page.locator('#lp-import-file').setInputFiles({name:'loures.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
     assert.match(await page.locator('#aml-area-results').innerText(),notice);
+    const area=page.locator('#aml-area-results'),beforeRetry=blockedCalls;
+    const coverage=area.locator('.lp-coverage');
+    if(!await coverage.evaluate(el=>el.open))await coverage.locator(':scope > summary').click();
+    await coverage.getByText('Como foi medida a área',{exact:true}).click();
+    delete state.renFeature;
+    await retry(area).click();
+    await area.locator('.lp-area-split').waitFor();
+    assert.equal(blockedCalls,beforeRetry);
+    assert(await coverage.evaluate(el=>el.open));
+    assert(await coverage.locator('details').filter({hasText:'Como foi medida a área'}).last().evaluate(el=>el.open));
+    assert.match(await area.innerText(),notice);
+    assert.equal(await retry(area).count(),0);
     await page.locator('#aml-export').evaluate(b=>b.click());await page.click('#lp-report-generate');await pdf.waitFor();
     assert.match(await pdf.innerText(),notice);
-  }finally{await page.unroute(route);await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+  }finally{delete state.renFeature;await page.unroute(route);await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
   await select(sample);
   assert.doesNotMatch(await page.locator('#lp-pq-findings').innerText(),notice);
 }

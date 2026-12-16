@@ -61,7 +61,7 @@ async function audit({municipio,pt,designation},mobile) {
     phase='analysis';
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent),null,{timeout:85000});
     phase='hero';
-    const hero=await get('.lp-area-hero').innerText();
+    const hero=await get('.lp-area-hero .lp-land-size').innerText();
     if(!(await get('body').innerText()).includes('Cadastro DGT · contorno escolhido por si')) {
       phase='coverage';
       const coverage=get('.lp-coverage');
