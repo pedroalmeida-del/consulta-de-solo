@@ -4084,6 +4084,7 @@ async function verifyAreaSplit({page,state}){
     for(const delta of [0,-.00001,.00001,-.00000005,.00000005]){
       for(const a of east.geometry.coordinates[0])if(a[0]<x+.00003)a[0]=x+delta;
       state.testZones=[west,east];
+      state.renFeature=west;
       await page.reload({waitUntil:'domcontentloaded'});
       await page.locator('#lp-import-file').setInputFiles({
         name:'limite.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(parcel)),
@@ -4091,6 +4092,21 @@ async function verifyAreaSplit({page,state}){
       const box=page.locator('.lp-area-split');
       await box.waitFor();
       assert.equal(await box.locator('meter').count(),delta?0:2);
+      const targets=box.locator('.lp-zone-target');
+      assert.equal(await targets.count(),delta?0:2);
+      const overlaps=box.getByText(/REN · .* de sobreposição indicativa/);
+      assert.equal(await overlaps.count(),delta?0:1);
+      if(!delta){
+        const row=box.locator('.lp-zone-row').filter({hasText:/REN · .* de sobreposição indicativa/});
+        assert.ok((await overlaps.innerText()).includes(await row.locator('strong').innerText()));
+        for(const [i,count] of [[0,1],[1,1],[1,0]]){
+          await targets.nth(i).click();
+          assert.equal(await page.locator('.lp-zone-focus').count(),count);
+          assert.equal(await box.locator('[aria-pressed=true]').count(),count);
+          assert.equal(await targets.nth(1-i).getAttribute('aria-pressed'),'false');
+        }
+        assert.equal(await page.locator('.lp-zone-focus').count(),0);
+      }
       if(delta)assert.match(await box.innerText(),/lacunas e sobreposições/);
       else {
         assert.deepEqual(await box.locator('.lp-zone-row b').allTextContents(),['50%','50%']);
@@ -4106,11 +4122,14 @@ async function verifyAreaSplit({page,state}){
       const report=await page.locator('#lp-preview-content').innerText();
       if(delta){
         assert.match(report,delta>0?/Sem cobertura ·/:/Sobreposição entre classes ·/);
-        assert.doesNotMatch(report,/m² \([\d,]+%\)/);
+        const zoneText=await page.locator('#lp-preview-content .lp-r-zone').allInnerTexts();
+        assert.equal(zoneText.length,2);
+        assert.doesNotMatch(zoneText.join(' '),/m² \([\d,]+%\)|de sobreposição indicativa/);
       }else for(const area of measures)assert.ok(report.includes(area+' (50%)'),area);
+      if(!delta)assert.ok(report.includes(await overlaps.innerText()));
       await closeDialogs(page);
     }
-  }finally{delete state.testZones}
+  }finally{delete state.testZones;delete state.renFeature}
 }
 
 async function verifyNic({page,state}){

@@ -451,6 +451,9 @@
 .lp-zone-row .lp-zone-measure{text-align:right;white-space:nowrap}
 .lp-zone-measure b{display:block;color:#61574e;font-weight:500}
 .lp-zone-row meter{grid-column:1/-1;width:100%;height:10px}
+.lp-zone-row .lp-zone-target{text-align:left;color:#006260;font:inherit;min-height:44px;background:transparent;padding:3px 0;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lp-zone-row .lp-zone-target[aria-pressed=true]{background:#e2f5f1;font-weight:700}
+.lp-zone-row .lp-note{grid-column:1/-1;margin:0}
 .lp-zone-row meter::-webkit-meter-bar{border:0;background:#ede9e5}
 .lp-zone-row meter::-webkit-meter-optimum-value{background:#9e4c31}
 .lp-area-next{padding:8px 10px;border-left:3px solid #b65b38;background:#f8f5f0;font-size:13px;line-height:1.42;margin:6px 0}
@@ -3125,6 +3128,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!toolsPanel.open)nearTools.open=false;
  });
  function lpClearLocal(){
+   lpResetZoneFocus();
    if(activePlantButton?.dataset.scope==="selection")lpRemoveSheet();
    const v=localView;
    if(!v)return;
@@ -3664,6 +3668,43 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!cuts.length)return null;return cuts.length===1?cuts[0]:t.union(t.featureCollection(cuts));}
  function metric(t,geom,total){const n=geom?t.area(geom):0;return fmtArea(n)+" · "+(100*n/total).toLocaleString("pt-PT",{maximumFractionDigits:2})+"%";}
  function lpRegimeSensitive(d){return d.scope==="lot"||d.scope==="proposedLot"||d.scope==="operation"||d.scope==="commitment"||d.scope==="cession"||/loteament|alvar|suspens|medidas preventivas|execu|\bue\b|uopg|pormenor|\bpp\b|urbaniza|\bpu\b|augi|pmot|ced.ncia/i.test(d.label);}
+ const lpZoneCuts=new WeakMap();
+ let lpFocusedZone=null;
+ function lpResetZoneFocus(){
+   if(!lpFocusedZone)return;
+   lpFocusedZone.layer.remove();
+   lpFocusedZone.button.setAttribute("aria-pressed","false");
+   lpFocusedZone=null;
+ }
+ function lpFocusZone(button,z){
+   const same=lpFocusedZone?.button===button;
+   lpResetZoneFocus();
+   if(same)return;
+   const layer=L.geoJSON(lpZoneCuts.get(z),{interactive:false,style:{className:"lp-zone-focus",color:"#006260",weight:3,fillColor:"#00bdb4",fillOpacity:.35,dashArray:"8 4"}}).addTo(map);
+   lpFocusedZone={button,layer};
+   button.setAttribute("aria-pressed","true");
+   map.fitBounds(layer.getBounds(),{padding:[24,24],maxZoom:19});
+ }
+ // Measure only complete areal layers against disjoint CRUS cuts. Never infer buildable area by subtraction.
+ function lpZoneReserves(t,c){
+   if(c.zones.length<2||!lpSplitReady(c))return;
+   for(const [id,name] of [["ranv","RAN"],["renv","REN"]]){
+     const hit=c.hits.find(h=>h.d.id===id);
+     if(!hit?.clippedGeometry||hit.limited||!(hit.area>.01))continue;
+     try{
+       const parts=c.zones.map(z=>{
+         const part=t.intersect(t.featureCollection([lpZoneCuts.get(z),t.feature(hit.clippedGeometry)]));
+         return part?t.area(part):0;
+       });
+       if(!parts.every((a,i)=>Number.isFinite(a)&&a>=0&&a<=c.zones[i].area+.01)||Math.abs(parts.reduce((a,b)=>a+b,0)-hit.area)>.01)continue;
+       parts.forEach((a,i)=>{
+         if(a<=0)return;
+         const z=c.zones[i];
+         (z.reserves??=[]).push(name+" · "+(a<=.01?"interseção residual por confirmar":lpAreaLabel(a)+" de sobreposição indicativa"));
+       });
+     }catch{/* Keep the parcel-level notice if a cut cannot be reconciled. */}
+   }
+ }
  function lpAreaOverview(ctx,box,hero,method){
    const top=lpEl("div","lp-area-split"),single=ctx.zones.length===1?ctx.zones[0].p:null;
    const coverage=box.querySelector(".lp-coverage"),split=lpSplitReady(ctx);
@@ -3740,7 +3781,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          meter.max=100;meter.value=pct;meter.setAttribute("aria-hidden","true");
          const measure=lpEl("span","lp-zone-measure");
          measure.append(lpEl("strong","",lpAreaLabel(z.area)),lpEl("b","",lpReportShare(pct)));
-         row.append(lpEl("span","",name),measure,meter);top.append(row);
+         const button=lpEl("button","lp-zone-target",name);
+         button.type="button";button.setAttribute("aria-pressed","false");
+         button.setAttribute("aria-label","Destacar no mapa · "+name);button.title="Destacar no mapa";
+         button.onclick=()=>lpFocusZone(button,z);
+         row.append(button,measure,meter);
+         if(z.reserves)row.append(lpEl("p","lp-note",z.reserves.join(" · ")));
+         top.append(row);
        }
      }
    }
@@ -3900,7 +3947,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
            if(part&&t.area(part)>.01){origin??=f.properties;changes.push(change);}
          }
          const pr=lpMarkedZone(origin||fs[0].properties||{},changes);
-         let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",changes.length?"CRUS 2025 · "+k:k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");docs.append(amlDocumentBox(pr));box.append(docs);sumArea+=area;zoneRules.push({p:pr,area,versionUnique:versions.size===1});if(versions.size===1){const law=lpRegulatoryBox(pr,null);if(law)box.append(law);}else box.append(lpEl("p","lp-note","Versões cartográficas distintas; não calcular índices."));}}
+         let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",changes.length?"CRUS 2025 · "+k:k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");docs.append(amlDocumentBox(pr));box.append(docs);sumArea+=area;const zone={p:pr,area,versionUnique:versions.size===1};lpZoneCuts.set(zone,g);zoneRules.push(zone);if(versions.size===1){const law=lpRegulatoryBox(pr,null);if(law)box.append(law);}else box.append(lpEl("p","lp-note","Versões cartográficas distintas; não calcular índices."));}}
        const cov=clipUnion(t,parcel,data.features);zoneCoverage=cov?t.area(cov):0;zoneOverlap=Math.max(0,sumArea-zoneCoverage);crusComplete=!data.limited&&zoneCoverage>=total*.999&&zoneOverlap<=Math.max(.05,total*.001);box.append(hitRow("Área com dados CRUS",metric(t,cov,total)));if(zoneOverlap>Math.max(.05,total*.001))box.append(hitRow("Sobreposição de classificações","Há "+fmtArea(zoneOverlap)+" de duplicação geométrica entre classes; não somar capacidades."));if(!data.limited&&(!cov||t.area(cov)<total*0.999))box.append(hitRow("Área sem cobertura CRUS devolvida",fmtArea(Math.max(0,total-(cov?t.area(cov):0)))));
        crusRow.replaceWith(box);
        if(crusComplete&&Math.abs(total-zoneCoverage)<=.01&&zoneOverlap<=.01&&zoneRules.length===1&&zoneRules[0].versionUnique&&!lpZoneRevised(zoneRules[0])&&!residuals.length){
@@ -3968,6 +4015,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         exactLot.properties=lpJoinPalmelaLots([exactLot],covering)[0].properties;
       }
       lpAreaSnapshot={seq,total,lotOverlap,cad,lotOrigin,crusFailed,crusUnreadable,crusPartial:!!crusData?.limited,sourceGaps,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,covering:x.covering,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label)};
+      lpZoneReserves(t,lpAreaSnapshot);
       if(lotOrigin){
         lotOrigin.matched=!!exactLot&&!exactLot.properties.lpPermitConflict&&lpLotKey(exactLot,lpAreaSnapshot)===lotOrigin.key&&!lpMissingLots(lpAreaSnapshot);
         if(lotOrigin.documented&&!lpLotDocument(lpAreaSnapshot))lotOrigin.matched=false;
@@ -7812,6 +7860,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const operationScenario=gate.ok&&!inputs.calc?lpSetubalOperationScenario(ctx.zones[0]?.p,gate.area,inputs.use,inputs.operation):null;const interpretations=[];
    const airportNotice=new Set();
    for(const z of ctx.zones){const gap=lpZoneGap(z),p=z.p,m=amlNorm(p.municipio),item=lpEl("div","lp-r-item lp-r-zone");item.append(lpEl("strong","",lpReportZoneLabel(p)));const d=lpLegalVersion(p);item.append(lpEl("p","lp-r-small",(ctx.municipalities.length>1?titleCase(m)+" · ":"")+(d.date?"Cartografia: "+d.date:"Data cartográfica por confirmar")+(ctx.zones.length>1&&Number.isFinite(z.area)&&ctx.total>0?" · "+m2(z.area)+(splitReady?" ("+lpReportShare(z.area/ctx.total*100)+")":""):"")));let box=z.versionUnique===false?null:lpRegulatoryBox(p,null,!!gap);
+     if(splitReady&&z.reserves)item.append(lpEl("p","lp-r-small",z.reserves.join(" · ")));
      if(inputs.campus&&m==="lisboa"&&ctx.zones.length===1&&!gap&&!lpZoneRevised(z)){
        item.append(lpEl("p","lp-r-small","Verifique o regime do plano de pormenor antes de aplicar os índices gerais do PDM."));
        report.append(item);continue;
