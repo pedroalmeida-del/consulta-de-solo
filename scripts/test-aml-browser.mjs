@@ -1190,6 +1190,58 @@ async function verifyAdjacentLots({page,state}){
   }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
+async function verifyPreviewUpdate({page,state},fail=false){
+  const sample=fixtures.find(f=>f.municipio==='loures');
+  const service='**/PDM_Condicionantes_2025_wfs/MapServer/515/query?*';
+  let release;
+  const wait=new Promise(resolve=>release=resolve);
+  const reply=async r=>{
+    await wait;
+    if(fail)return r.fulfill({status:503,headers:cors,body:''});
+    await r.fulfill({headers:cors,json:collection([{...feature(sample),properties:{OBJECTID:1,Inclusa:' I01',Publ_DR:'Aviso 18051/2024/2'}}])});
+  };
+  const old=page.viewportSize();
+  try{
+    if(!fail)await page.setViewportSize({width:390,height:844});
+    await page.route(service,reply);
+    await page.reload({waitUntil:'domcontentloaded'});
+    Object.assign(state,{fixture:sample,failRen:false,crusRequests:0,renFailures:0});
+    const start=page.waitForRequest(service,{timeout:6500});
+    await page.locator('#aml-search').evaluate((form,pt)=>{
+      form.querySelector('#aml-coord').value=pt[1]+', '+pt[0];
+      form.requestSubmit();
+    },sample.pt);
+    await page.locator('#lp-pq-zone').getByText(/Loures/).first().waitFor({state:'attached'});
+    await start;
+    await page.locator('#lp-pq-pdf').click();
+    await page.locator('#lp-report-area').fill('1245');
+    await page.locator('#lp-report-generate').click();
+    const modal=page.locator('#lp-report-preview'),report=page.locator('#lp-preview-content');
+    await modal.getByRole('button',{name:'Imprimir ficha parcial'}).waitFor();
+    assert.match(await page.locator('#lp-preview-state').innerText(),/consulta em curso/i);
+    assert.doesNotMatch(await report.innerText(),/Ficha gerada antes do fim da consulta/);
+    assert.match(await page.locator('#aml-print').textContent(),/Ficha gerada antes do fim da consulta/);
+    assert.doesNotMatch(await report.innerText(),/I01/);
+    release();
+    const update=modal.getByRole('button',{name:'Atualizar ficha'});
+    await update.waitFor();
+    assert(await modal.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+    await update.click();
+    await modal.getByRole('button',{name:'Imprimir / guardar PDF'}).waitFor();
+    assert.equal(await page.locator('#lp-report-area').inputValue(),'1245');
+    assert.doesNotMatch(await report.innerText(),/Ficha gerada antes do fim da consulta/);
+    assert.doesNotMatch(await page.locator('#aml-print').textContent(),/Ficha gerada antes do fim da consulta/);
+    if(fail){
+      assert.match(await report.innerText(),/Loures · Não foi possível consultar agora/);
+      assert.doesNotMatch(await report.innerText(),/I01|Casal dos Reis/);
+    }else{
+      assert.match(await report.innerText(),/I01/);
+      assert.equal(await report.locator('a[href*="PDF20230123154622343"]').count(),1);
+    }
+    assert.equal(await page.locator('#lp-preview-state').isVisible(),false);
+  }finally{release();await closeDialogs(page);await page.unroute(service,reply);await page.setViewportSize(old);}
+}
+
 async function verifyLouresRen({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='loures');
   const zone=feature(sample),find=page.locator('#lp-pq-findings');
@@ -1222,6 +1274,7 @@ async function verifyLouresRen({page,select,state}){
     assert.equal(await find.locator('a[href*="49-2016-73934159"]').count(),1);
     assert.equal(await find.locator('a[href*="18051-2024-884941462"]').count(),1);
     assert.equal(await find.locator('a[href*="30872-2025-989596130"]').count(),1);
+    assert.equal(await find.locator('a[href*="PDF20230123154622343"]').count(),1);
     assert.equal(await find.getByText('Guardar limite para o SNIT').count(),0);
     await page.click('#lp-pq-pdf');
     await page.click('#lp-report-generate');
@@ -1237,6 +1290,7 @@ async function verifyLouresRen({page,select,state}){
     const card=page.locator('.lp-decision');
     assert.match(await card.innerText(),/Exclusão C59a/);
     assert.doesNotMatch(await card.textContent(),/Área com sobreposições cartográficas/);
+    assert.equal(await card.locator('a[href*="PDF20230123154622343"]').count(),0);
     await card.locator('.lp-coverage>summary').click();
     await card.getByText('Confirmar a carta da REN',{exact:true}).click();
     const [download]=await Promise.all([page.waitForEvent('download'),card.getByText('Guardar limite para o SNIT').click()]);
@@ -1244,6 +1298,15 @@ async function verifyLouresRen({page,select,state}){
     assert.equal(file.features.length,1);
     assert.deepEqual(file.features[0].properties,{});
     assert.deepEqual(file.features[0].geometry,zone.geometry);
+    mock[504]={OBJECTID:127,Exclusao:'E141',Publ_DR:'Aviso n.º 18051/2024/2'};
+    await upload();
+    assert.equal(await card.locator('a[href*="PDF20230123154622343"]').count(),1);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    assert.equal(await pdf.locator('a[href*="PDF20230123154622343"]').count(),1);
+    await closeDialogs(page);
+    mock[504].Publ_DR='Aviso 30872/2025/2';
     mode='failed';await upload();
     assert.match(await card.innerText(),/Loures · Não foi possível consultar agora/);
     assert.doesNotMatch(await card.innerText(),/Simular parâmetros/);
@@ -2499,6 +2562,8 @@ async function run() {
     await verifyLocalLayers(harness);
     await verifyUse(harness);
     await verifyRuralHousing(harness);
+    await verifyPreviewUpdate(harness);
+    await verifyPreviewUpdate(harness,true);
     await verifyLouresRen(harness);
     await verifyPermit209(harness);
     await verifyLotContour(harness);

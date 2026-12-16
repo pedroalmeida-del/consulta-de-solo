@@ -5,6 +5,7 @@ import * as turf from '@turf/turf';
 const origin = 'https://pedroalmeida-del.github.io';
 const service = 'https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_wfs/MapServer';
 const samples = [
+  {layer: 504, objectId: 127, field: 'Exclusao', code: 'E141', notice: '18051/2024/2'},
   {layer: 504, objectId: 509, field: 'Exclusao', code: 'C377', notice: '30872/2025/2'},
   {layer: 515, objectId: 1, field: 'Inclusa', code: 'I01', notice: '18051/2024/2'},
   {layer: 516, objectId: 6, field: 'Reintegrac', code: 'R06', notice: '30872/2025/2'},

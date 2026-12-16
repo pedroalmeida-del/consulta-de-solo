@@ -122,6 +122,20 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
     assert.match(warnings[0].link[1],/^https:\/\/(geoportal|www)\.cm-palmela\.pt\//);
   }
   assert.equal(gapsFor(ops.find(p=>p.numalvara==="220")).length,0);
+  const hit={d:{id:"loRenEx"},features:[{renInterior:true,properties:{codigo:"E141",diploma:"Aviso n.º 18051/2024/2"}}]};
+  const casal=(h=hit,over={})=>env.lpCasalDosReis({municipalities:["Loures"],point:true,hits:[h],...over});
+  const edited=edits=>({...hit,features:[{...hit.features[0],...edits}]});
+  assert(casal());
+  assert(!casal(hit,{pending:1}));
+  assert(!casal({...hit,limited:true}));
+  assert(!casal(edited({renInterior:false})));
+  assert(!casal(edited({renOverlap:.01}),{point:false}));
+  assert(casal(edited({renOverlap:.02}),{point:false}));
+  assert(!casal({...hit,d:{id:"loRenIn"}}));
+  assert(!casal(edited({properties:{codigo:"E141",diploma:"Aviso 30872/2025/2"}})));
+  const parent={nprocesso:"L-3/80",numalvara:"079",objectid:1295,alteracoes:3,docalvara:"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_079.htm"};
+  assert.equal(env.lpActs079(parent).length,4);
+  for(const other of [{objectid:10},{alteracoes:4},{nprocesso:"L-2/80"},{lpPermitConflict:true},{numalvara:79}])assert.equal(env.lpActs079({...parent,...other}).length,0);
   const local={d:{id:"maPdm",label:"PDM municipal",group:"Mafra"}};
   const getGaps=(map,municipio="Mafra")=>env.lpSourceGaps([municipio],[local],map);
   assert.match(getGaps(new Map())[0].message,/Não foi possível consultar agora/);
