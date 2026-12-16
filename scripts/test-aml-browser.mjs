@@ -790,6 +790,104 @@ async function verifyLayerContrast({page,select}){
   }
 }
 
+async function verifyUse({page,select,state}){
+  const scenario=(city,designation,sourceDate,categoria='Espaço de Atividades Económicas')=>{
+    const f=fixtures.find(x=>x.municipio===city);
+    return {...f,designation,sourceDate,row:{...f.row,classe:'Solo Urbano',categoria,situacaoPdm:'Vigente'}};
+  };
+  const ind='Indústria / logística',home='Habitação',use=page.locator('#lp-report-use');
+  const notice=page.locator('#lp-report-use-notice'),live=page.locator('#lp-floor-live');
+  const pct=page.locator('#lp-footprint-test'),pavilion=page.locator('#lp-pavilion-apply');
+  const pdf=page.locator('#lp-preview-content');
+  const residential=scenario('setubal','Solo Urbano - Espaços Habitacionais Consolidados — Tipo I','2025-01-28','Espaço Habitacional');
+  await select(residential);
+  await page.locator('#lp-pq-use').selectOption({label:ind});
+  assert.match(await page.locator('#lp-pq-use-notice').innerText(),/Indústria em zona habitacional/);
+  await page.locator('#lp-pq-pdf').click();
+  assert.match(await notice.innerText(),/art. 122.º/);
+  assert(await page.locator('#lp-abc-height').isHidden());
+  assert(await page.locator('#lp-report-dwellings').isDisabled());
+  assert(await pavilion.isHidden());
+  await pct.fill('45');
+  assert.match(await live.innerText(),/450 m²/);
+  await page.locator('#lp-floor-cap').fill('2');
+  assert.match(await live.innerText(),/900 m²/);
+  await use.selectOption({label:home});
+  assert(await notice.isHidden());
+  assert.equal(await pct.inputValue(),'');
+  await use.selectOption({label:ind});
+  assert.equal(await pct.inputValue(),'45');
+  await page.locator('#lp-report-generate').click();
+  await pdf.waitFor();
+  assert.match(await pdf.innerText(),/Indústria em zona habitacional/);
+  assert.match(await pdf.innerText(),/900 m²/);
+  await closeDialogs(page);
+  const uae=scenario('alcochete','Espaço Urbano de Atividades Económicas - UAE1','2024-07-30');
+  const od=scenario('odivelas','Espaço de Atividades Económicas Consolidados','2024-09-06');
+  for(const [sample,rate] of [[uae,50],[od,60]]){
+    const pattern='**/collections/cadastro/items?*';
+    const reply=r=>r.fulfill({headers:cors,json:collection([{...feature(sample),id:'mock-use',properties:{}}])});
+    await page.route(pattern,reply);
+    try{
+      await page.reload({waitUntil:'domcontentloaded'});
+      await select(sample);
+      await page.locator('#lp-cad-offer').getByText('Analisar terreno').click();
+      await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+      await page.locator('#aml-export').evaluate(b=>b.click());
+      if(sample===uae){
+        assert.match(await notice.innerText(),/proíbe novos edifícios/);
+        assert(await page.locator('#lp-storeys').isHidden());
+        const op=page.locator('#lp-report-operation');
+        await op.selectOption({label:'Reabilitação de edifício existente'});
+        assert.doesNotMatch(await notice.innerText(),/proíbe novos edifícios/);
+        assert(await page.locator('#lp-storeys').isVisible());
+        await op.selectOption({label:'Construção nova'});
+      }
+      await use.selectOption({label:ind});
+      assert.match(await notice.innerText(),new RegExp(rate+'%'));
+      if(sample===uae){
+        assert(await pavilion.isHidden(),'REN por confirmar impede a sugestão de implantação');
+        await pct.fill('40');
+        assert.match(await live.innerText(),/ABC potencial/);
+        await closeDialogs(page);
+        continue;
+      }
+      assert(await pavilion.isVisible());
+      assert(!await pavilion.isChecked());
+      await pavilion.check();
+      assert.match(await live.innerText(),new RegExp(rate+'%'));
+      assert(await pct.isDisabled());
+      await page.locator('#lp-report-generate').click();
+      await pdf.waitFor();
+      assert.match(await pdf.innerText(),/Aplicação ao terreno por confirmar/);
+      await closeDialogs(page);
+    }finally{await page.unroute(pattern,reply);}
+  }
+  const [x]=uae.pt;
+  try{
+    for(const mixed of [false,true]){
+      const west=feature(uae),east=feature({...uae,fid:-2,designation:mixed?'Outra zona de ensaio':uae.designation.replace('UAE1','UAE2')});
+      for(const a of west.geometry.coordinates[0])if(a[0]>x)a[0]=x;
+      for(const a of east.geometry.coordinates[0])if(a[0]<x)a[0]=x;
+      state.testZones=[west,east];
+      await page.reload({waitUntil:'domcontentloaded'});
+      await page.locator('#lp-import-file').setInputFiles({
+        name:'limite.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(uae))),
+      });
+      await page.locator('.lp-area-split').waitFor();
+      await page.click('#lp-open-pdf');
+      assert(await page.locator('#lp-storeys').isHidden());
+      await page.click('#lp-report-generate');
+      await pdf.waitFor();
+      assert.match(await pdf.innerText(),mixed?/Analise separadamente a restante área/:/Habitação nova proibida na regra/);
+      if(mixed)assert.match(await pdf.locator('.lp-r-verdict').innerText(),/Restrição parcial/);
+      assert.doesNotMatch(await pdf.locator('.lp-r-capacity').innerText(),/ABC potencial|Cenário base pelo índice/);
+      await closeDialogs(page);
+    }
+  }finally{delete state.testZones;}
+  await page.reload({waitUntil:'domcontentloaded'});
+}
+
 async function verifyLocalLayers({page,state,select}){
   const sample=fixtures.find(f=>f.municipio==='lisboa');
   state.localTest={calls:0};
@@ -810,18 +908,24 @@ async function verifyLocalLayers({page,state,select}){
     assert(await page.locator('#legend').isVisible());
     await base.click();
     assert.equal(await page.locator('#lp-pq-coords').textContent(),coords);
-    assert(await panel.locator('#lp-local-radius').isHidden());
+    const tools=page.locator('#lp-tools'),near=tools.locator('#lp-near-tools');
+    const radius=near.locator('#lp-local-radius'),output=near.locator('.lp-local-output');
+    assert.equal(await panel.getByRole('button',{name:/^(No ponto|Perto|Todas)$/}).count(),0);
+    assert.equal(await panel.locator('#lp-local-radius').count(),0);
+    assert(await radius.isHidden());
     await here.click();
     assert.equal(await here.getAttribute('aria-pressed'),'true');
     await here.click();
     assert.equal(await here.getAttribute('aria-pressed'),'false');
-    await panel.getByText('Perto',{exact:true}).click();
-    const radius=panel.locator('#lp-local-radius'),output=panel.locator('.lp-local-output');
+    if(!await tools.evaluate(t=>t.open))await tools.locator(':scope > summary').click();
+    await near.locator('summary').first().click();
+    assert(await radius.isVisible());
+    assert(await base.isVisible());
     await radius.fill('1001');
     await radius.press('Enter');
     assert.match(await output.innerText(),/1 000 m/);
     assert.equal(state.localTest.calls,0);
-    await panel.getByText('50 m',{exact:true}).click();
+    await near.getByText('50 m',{exact:true}).click();
     await output.locator('details').waitFor({state:'attached'});
     assert.equal(await output.locator('.lp-map-item').count(),0);
     await radius.fill('150');
@@ -835,11 +939,16 @@ async function verifyLocalLayers({page,state,select}){
     await preview(page);
     assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),/distância aproximada ao elemento| · 10\d m\b/);
     await closeDialogs(page);
+    await near.locator('summary').first().click();
+    await nearby.waitFor({state:'detached'});
+    assert(await radius.isHidden());
+    await near.locator('summary').first().press('Enter');
     await radius.fill('75');
     assert.equal(await page.locator('#lp-local-legend .li').count(),0);
     assert.equal(await output.innerText(),'');
     assert.equal(state.localTest.calls,2);
     await select(fixtures.find(f=>f.municipio==='moita'));
+    assert.equal(await page.locator('#lp-local-radius').count(),1);
     assert(await radius.isHidden());
     assert.equal(await output.innerText(),'');
     assert.equal(await panel.locator('[aria-pressed="true"].lp-map-item').count(),0);
@@ -1375,6 +1484,16 @@ async function verifyPointNavigation({page,select}){
       await page.setViewportSize(viewport);
       await select(fixtures.find(f=>f.municipio==='setubal'));
       const nav=page.locator('#lp-nav');
+      const local=page.locator('#lp-local');
+      assert.equal(await local.count(),1);
+      assert(await local.evaluate(el=>{
+        const box=el.getBoundingClientRect();
+        return document.querySelector('.lp-toolbar').getBoundingClientRect().bottom<=box.top
+          && box.bottom<=document.querySelector('#lp-point-quick').getBoundingClientRect().top;
+      }),'As camadas ficam entre a localização e a pré-análise');
+      await page.locator('#lp-open-layers').click();
+      assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=document.querySelector('#lp-nav').getBoundingClientRect().bottom-1));
+      assert(await local.locator('#lp-zone-toggle').isVisible());
       const area=await page.locator('#lp-pq-area').inputValue();
       assert.match(await page.locator('#lp-pq-next').innerText(),/Próximo passo/);
       for(const id of ['lp-conditions','lp-audit']){
@@ -1416,6 +1535,7 @@ async function verifyPointNavigation({page,select}){
         await finish.click();
         await page.locator('.lp-area-hero').waitFor({timeout:5000});
         assert(!await page.locator('#lp-point-quick').isVisible());
+        assert.equal(await local.count(),0,'Não mostrar camadas do ponto anterior ao analisar um perímetro');
         await page.waitForFunction(()=>document.querySelector('#aml-message').textContent.includes('Análise do terreno concluída'),null,{timeout:8000});
         await page.locator('#lp-open-pdf').click();
         assert(await page.locator('#lp-report-geometry').isVisible());
@@ -1463,6 +1583,7 @@ async function run() {
     await verifyPointNavigation(harness);
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
+    await verifyUse(harness);
     await verifyCadastre(harness);
     await verifyOfferPosition(harness);
     await verifyCaves(harness);
