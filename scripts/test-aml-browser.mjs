@@ -161,6 +161,8 @@ async function installRoutes(context, state, vendor) {
       return payload({layers: ['Planos de Pormenor', 'PMOTs', 'Alvarás', 'UOPG']
         .map((name, id) => ({name, id}))});
     }
+    const lisbonLayer=url.pathname.match(/\/Planeamento\/FeatureServer\/([01])\/query\/?$/i)?.[1];
+    if(lisbonLayer&&state.lisbonPlans)return payload(collection(state.lisbonPlans[lisbonLayer]||[]));
     const lotKey=url.pathname.match(/\/(GestaoUrbanistica|SERV_GEST_MUNI_INTER)\/MapServer\/(0|3|957)\/query\/?$/i)?.[2];
     if(lotKey&&state.lotLayers?.[lotKey])return payload(collection(state.lotLayers[lotKey]));
     if (/\/query\/?$/i.test(url.pathname) || url.searchParams.get('request') === 'GetFeature') {
@@ -487,6 +489,45 @@ async function verifyRen(harness) {
     problems.push(`Palmela, falha da REN: ${error.message}`);
   }finally{await page.emulateMedia({media:"screen"});await closeDialogs(page);}
   return ren;
+}
+
+async function verifyLisbonPlans({page,select,state}){
+  // Identificadores municipais reais. As geometrias e a sobreposição são simuladas.
+  const lisboa=fixtures.find(f=>f.municipio==='lisboa');
+  const hit=(COD_SIG,NOME)=>({...feature(lisboa),properties:{COD_SIG,NOME,ESTADO:'Eficaz',DATAPUBLICACAO:'09-07-2020'}});
+  const pp=hit('189','Zona do Recinto da Expo 98 (PP 2)\r\n'),pu=hit('064','Expo');
+  const check=async (withPP,area=false)=>{
+    const origin=page.locator(area?'#aml-area-results':'#lp-point-quick');
+    const notice='a[href$="/detalhe/pp2-zona-do-recinto-da-expo-98"]';
+    assert.equal(await origin.locator('.lp-gap '+notice).count(),Number(withPP));
+    if(area){
+      await page.locator('#aml-export').evaluate(b=>b.click());
+      await page.locator('#lp-report-generate').click();
+      await page.locator('#lp-report-preview').waitFor();
+    }else await preview(page);
+    const report=page.locator('#lp-preview-content');
+    assert.equal(await report.locator('.lp-gap '+notice).count(),Number(withPP));
+    assert.equal(await report.locator('a[href$="0037500380.pdf"]').count(),1,'PU EXPO');
+    assert.equal(await report.locator('a[href$="0039200393.pdf"]').count(),Number(withPP),'PP2');
+    assert.equal(await report.locator('a[href$="0041000410.pdf"]').count(),0,'PP3 não identificado');
+    const text=await report.innerText();
+    assert.match(text,/Data de publicação/);
+    assert.doesNotMatch(text,/Aprovação\s*09-07-2020|Vale de Santo António|Coletiva · abaixo de T3/);
+    assert.match(text,/regras de estacionamento dos planos/);
+    await closeDialogs(page);
+  };
+  try{
+    state.lisbonPlans={0:[pp],1:[pu]};
+    await select(lisboa);await check(true);
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'lisboa-simulada.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(lisboa))),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    await check(true,true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    state.lisbonPlans={0:[hit('999',pp.properties.NOME)],1:[pu]};
+    await select(lisboa);await check(false);
+  }finally{state.lisbonPlans=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
 async function verifyMunicipalGap({page,select}) {
@@ -1583,9 +1624,9 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['4','89','4']);
   assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
   await city.selectOption({label:'Lisboa'});
-  assert.deepEqual(await values(),['20','418','115']);
+  assert.deepEqual(await values(),['38','413','118']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
-  assert.deepEqual(await values(),['20','418','115']);
+  assert.deepEqual(await values(),['38','413','118']);
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['19','241','3']);
   await city.selectOption({label:'Setúbal'});
@@ -1593,7 +1634,7 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['181','2899','215']);
+  assert.deepEqual(await values(),['199','2894','218']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Palmela'});
   await query.fill('PDM 2026');
@@ -2233,6 +2274,7 @@ async function run() {
     await verifyLisbonParking(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
+    await verifyLisbonPlans(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
     await verifyResidual(harness);

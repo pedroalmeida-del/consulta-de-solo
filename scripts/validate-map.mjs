@@ -26,6 +26,25 @@ for(const label of ["Espargal","Moinho das Antas"]){
  assert(!env.lpRevokedPlan("Oeiras","Unidade de Execução do "+label));
  assert(!env.lpRevokedPlan("Oeiras","UE "+label));
 }
+for(const title of ['Parque Oriente','Plano de Pormenor da Artilharia Um'])assert(env.lpRevokedPlan('Lisboa',title));
+{
+  const plans=read('data/aml-document-library-supplement.json').records.filter(r=>r.municipio==='lisboa');
+  const acts=[...plans,...b.candidates.filter(c=>c.municipio==='Lisboa').flatMap(c=>c.documentCandidates)]
+    .filter(r=>r.published==='2022-04-14'&&/Declaração \(extrato\) n.º \d+\/2022/.test(r.title));
+  const index=new Map(acts.map(r=>[Number(r.title.match(/(\d+)\/2022/)[1]),r]));
+  assert.equal(acts.length,21);
+  const match=vm.runInContext('('+html.slice(html.indexOf('function lpDocZoneMatches('),html.indexOf('function lpDocEntry('))+')',env);
+  for(let n=46;n<=66;n++){
+    const r=index.get(n);
+    if([54,55].includes(n)){assert.equal(r.legalStatus,'historico_procedimento');assert(!r.mapMatch);continue;}
+    const {layer,code,name}=r.mapMatch;
+    const pr={COD_SIG:code,NOME:name,ESTADO:'Eficaz'};
+    assert(match(r,[],{id:layer},pr));
+    assert(!match(r,[],{id:layer},{...pr,ESTADO:'Em elaboração'}));
+    assert(!match(r,[],{id:layer},{...pr,COD_SIG:'000'}));
+    assert(!match(r,[],{id:layer==='lpp'?'lpu':'lpp'},pr));
+  }
+}
 const oeiras=read('data/aml-document-library.json').records.filter(x=>x.municipio==='oeiras'&&x.alternativeUrl);
 assert.equal(oeiras.length,25);
 for(const row of oeiras){
