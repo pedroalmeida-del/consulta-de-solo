@@ -24,7 +24,8 @@ const crus='https://ogcapi.dgterritorio.gov.pt/collections/crus/items';
 const data=await source(crus+'?f=json&limit=100&bbox='+bbox(feature).join(','));
 assert.equal(data.numberMatched,data.features.length);
 assert.equal(data.features.length,6,'Mudou a amostra da DGT. Rever o perímetro e as classificações.');
-const {page,problems,close}=await openAmlBrowser();
+const {page,state,problems,close}=await openAmlBrowser();
+state.lotLayers={957:op.features};
 try {
   await page.setViewportSize({width:390,height:844});
   await page.route(crus+'*',route=>route.fulfill({json:data,headers:{'access-control-allow-origin':'*'}}));
@@ -34,6 +35,9 @@ try {
   const summary=page.locator('#aml-area-results .lp-area-split');
   await summary.waitFor();
   const rows=await summary.locator('.lp-zone-row').allTextContents();
+  const channel='.lp-gap a[href*="servicosonline.cm-seixal.pt/"]';
+  assert.equal(await page.locator('#aml-area-results '+channel).count(),1);
+  assert.match(await page.locator('#aml-area-results .lp-gaps').innerText(),/30A82 · alvará 8\/88/);
   assert.equal(rows.length,3);
   assert.match(rows[0],/Residencial.*50,92%/);
   assert.match(rows[1],/Verde.*29,46%/);
@@ -43,6 +47,9 @@ try {
   await page.locator('#lp-report-preview').waitFor();
   const text=(await page.locator('#lp-preview-content').innerText()).replace(/\s+/gu,' ');
   assert.match(text,/Capacidade máxima não determinada/);
+  assert.equal(await page.locator('#lp-preview-content '+channel).count(),1);
+  assert.match(text,/30A82 · alvará 8\/88.*Sem ligação no mapa/);
+  assert.doesNotMatch(text,/Documentação a obter junto do município: alvará/);
   for(const amount of ['55 448,47','28 234,83','16 336,83','10 876,81'])assert(text.includes(amount+' m²'),amount);
   assert.deepEqual(problems,[]);
   console.log('Operação 4228, Seixal. Perímetro e CRUS oficiais, outros serviços simulados. Ficha e pré-visualização conferidas.');

@@ -488,6 +488,24 @@ for(const change of [{OBJECTID:0},{OBJECTID:null},{OBJECTID:4228},{id_lot:null},
  assert.equal(attachments(change).length,0,JSON.stringify(change));
 }
 assert.equal(attachments({},'sue').length,0);
+{
+ const records=read("data/seixal-loteamentos-sig.json").records;
+ const missing=properties=>env.lpSeixalMissing({features:[{properties}]});
+ for(const r of records){
+   const properties={OBJECTID:r.objectid,id_lot:r.processo,alvara:r.alvara,ADITAM_ALVARA:r.aditamentos};
+   const gap=missing(properties);
+   assert(gap?.message.includes(r.processo),r.processo);
+   assert.equal(new URL(gap.link[1]).hostname,"servicosonline.cm-seixal.pt");
+   if(!r.alvara||/^(?:duvida|s\/alvará|certidão)$/i.test(r.alvara)){
+     assert(!Object.fromEntries(env.lpFields(properties))["Alvará n.º"]);
+     assert.match(gap.message,/não identifica.*planta de síntese.*alterações/);
+   }
+ }
+ const doc={id_lot:"SIMULADO",alvara:"8/88",docalvara:"https://example.org/titulo.pdf"};
+ assert.match(missing(doc).message,/Sem ligação no mapa à planta/);
+ assert.equal(missing({...doc,plantasintesepdf:"https://example.org/planta.pdf"}),null);
+ assert.equal(missing({}),null);
+}
 
 const out=[];let designationCases=0;
 const descendants=(node)=>node?[node,...(node.children||[]).flatMap(descendants)]:[];
