@@ -87,11 +87,12 @@ const fixture=String.raw`
   check(!legalItem.textContent.includes("Regulamento republicado — artigo 123"),"eliminar ligação de regulamento repetida");
   check([...legalItem.querySelectorAll("td a")].some(a=>a.textContent==="art. 123.º, n.º 15"&&decodeURIComponent(a.href).includes("construção de caves")),"citação agrupada preservada no PDF");
   check([...legalItem.querySelectorAll("td a")].some(a=>a.textContent==="n.º 15"&&decodeURIComponent(a.href).includes("construção de caves")),"número isolado resolve no âmbito do artigo no PDF");
- const parkingTest=(municipio,use,hits=[],designacao_no_plano="")=>{
+ const parkingSection=(municipio,use,hits=[],designacao_no_plano="")=>{
    const host=lpEl("div");
    lpReportParking(host,{municipalities:[municipio],zones:[{p:{municipio,designacao_no_plano}}],hits},{use},lpReportLinkCollector());
-   return host.textContent;
+   return host;
  };
+ const parkingTest=(...args)=>parkingSection(...args).textContent;
  const puParking=parkingTest("lisboa","Habitação",[{d:{label:"PU do Vale de Santo António"},planning:true}]);
  check(puParking.includes("Possível incidência")&&!puParking.includes("abaixo de T3"),"Exceção de estacionamento do PU");
  check( parkingTest("lisboa","Comércio / serviços").includes("Retalho até 500"),"Uso e dimensão do comércio de Lisboa");
@@ -99,8 +100,16 @@ const fixture=String.raw`
  check( parkingTest("barreiro","Outro / a definir").includes("divergência"),"Divergência na republicação do Barreiro");
  check( parkingTest("montijo","Comércio / serviços").includes("exatamente em 2 000 m²"),"Montijo · lacuna entre escalões comerciais");
  check( parkingTest("montijo","Indústria / logística").includes("0,5 de pesado por 500 m²"),"Montijo · estacionamento de pesados");
- const puQuinta=parkingTest("sesimbra","Habitação",[{d:{label:"PU da Quinta do Conde"},planning:true}],"H3");
+ const quintaSection=parkingSection("sesimbra","Habitação",[{d:{label:"PU da Quinta do Conde"},planning:true}],"H3");
+ const puQuinta=quintaSection.textContent;
  check(puQuinta.includes("sem atribuição ao terreno")&&!puQuinta.includes("1,5 lugares"),"Sesimbra · PU impede adoção automática da referência H3");
+ check(["Pinhal do General","1 lugar privado por fogo","1 por 120 m²","igual ou superior a 150 m²","HB2","frente de 5 m","é proibida a garagem"].every(term=>puQuinta.includes(term)),"Referências locais só no PU da Quinta do Conde");
+ for(const piece of ["2912029125.pdf#page=2","2912029125.pdf#page=3","2912029125.pdf#page=4","PlantadeZonamento_Final.pdf"])check( [...quintaSection.querySelectorAll("a")].filter(a=>a.href.endsWith(piece)).length===1,"Fonte do PU "+piece);
+ const marchante={d:{label:"PU da Ribeira do Marchante"},planning:true};
+ const gapsSesimbra=hits=>lpSelectionGaps({municipalities:["sesimbra"],zones:[{p:{municipio:"Sesimbra",designacao_no_plano:"Urbano/Urbanizável"}}],hits,complete:true}).map(g=>g.link[1]);
+ check(gapsSesimbra([marchante]).some(url=>url.includes("edital_36_ribeira"))&&!gapsSesimbra([{d:{label:"PU da Quinta do Conde"},planning:true}]).some(url=>url.includes("edital_36_ribeira")),"Exceções do Marchante exigem correspondência do PU");
+ const marchanteSection=parkingSection("sesimbra","Habitação",[marchante],"Urbano/Urbanizável");
+ check(marchanteSection.textContent.includes("zonamento e condicionantes de 2009")&&marchanteSection.querySelectorAll('a[href$="0745407461.pdf#page=8"]').length===1,"Plantas do Marchante no Diário da República");
  check(parkingTest("sesimbra","Comércio / serviços",[],"Espaços residenciais H4").includes("1 lugar por 50 m²"),"Sesimbra · designação residencial completa");
  check(!parkingTest("sesimbra","Habitação",[],"Agrícola").includes("HB2"),"Sesimbra · sem exemplos urbanos em solo agrícola");
  const png="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVx0AAAAASUVORK5CYII=";

@@ -294,7 +294,11 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="viewer=LxInterativa.LXi"]').count(),fixture.municipio==='lisboa'?1:0);
     assert.equal(await scope.locator('.lp-gap a[href*="oeirasinterativa.oeiras.pt/#/ig/home"]').count(),fixture.municipio==='oeiras'?1:0);
-    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
+    assert.equal(await scope.locator('a[href$="edital_35_pdm.pdf"]').count(),Number(fixture.municipio==='sesimbra'));
+    assert.equal(await scope.locator('a[href*="edital_36_ribeira"]').count(),0);
+    for(const sheet of ['PDM1106_1312020_Or_7.jpg','pdm1106_1312020_or_7_leg.jpg'])
+      assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='lisboa'),sheet);
+    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(fixture.municipio==='lisboa'?2:0));
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
     if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
@@ -310,8 +314,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.match(parking,/abaixo de t3 e s.p. ≤ 150 m² 0,70 0,90 1 1/);
     assert.match(parking,/150 m² 1 1,25 1,35 1,50/);
     assert.match(parking,/0–0,10 0,25–0,40 0,40–0,60 0,40–0,60/);
-    assert.equal(await report.locator('.lp-r-parking a[href*="ANEXO_X"]').count(),3);
-    assert.equal(await report.locator('.lp-r-parking a[href*="Planta_Acessibilidades_Transportes.pdf"]').count(),1);
+    for (const p of [101,103])assert.equal(await report.locator('.lp-r-parking a[href$="3027530377.pdf#page='+p+'"]').count(),1);
+    assert.equal(await report.locator('.lp-r-parking a[href*="www.lisboa.pt/fileadmin/"]').count(),0);
   }else if(fixture.municipio==='palmela')assert.match(parking,/total por fogo 2 lugares.*0,5 lugares publicos por fogo/);
   else if(fixture.municipio==='barreiro')assert.match(parking,/consolidada.*reconversao.*expansao/);
   else if(fixture.municipio==='moita')assert.match(parking,/1 lugar por fogo.*nucleos antigos/);
@@ -320,10 +324,9 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   else if(fixture.municipio==='cascais')assert.match(parking,/t2 2 t3 e t4 3 t5 ou superior confirmar.*sobrepoem-se.*loteamento/);
   else if(fixture.municipio==='sesimbra'){
     assert.doesNotMatch(parking,/1,5 lugares/);
-    assert.match(parking,/sem atribuicao ao terreno.*pinhal do general.*fogo\* ou 1 por 120 m².*igual ou superior a 150 m².*hb2.*5 m.*proibida a garagem/);
-    const sources=report.locator('.lp-r-parking');
-    for (const name of ['1_1_sesimbra','2_1_alfarim','3_1_quinta','edital_35_pdm','2912029125.pdf#page=3','2912029125.pdf#page=4'])
-      assert.equal(await sources.locator('a[href*="'+name+'"]').count(),1,name);
+    assert.doesNotMatch(parking,/pinhal do general|hb2|vila de sesimbra|quinta do conde/);
+    assert.match(parking,/nao distingue a subzona/);
+    assert.match(await report.locator('.lp-gap').filter({hasText:'planta 0.1'}).innerText(),/extratos 1 a 4/);
   }
   const checks={
     alcochete:/1,25 lugares por 100 m².*1 novo lugar por unidade/,
@@ -500,6 +503,7 @@ async function verifyLisbonPlans({page,select,state}){
     const origin=page.locator(area?'#aml-area-results':'#lp-point-quick');
     const notice='a[href$="/detalhe/pp2-zona-do-recinto-da-expo-98"]';
     assert.equal(await origin.locator('.lp-gap '+notice).count(),Number(withPP));
+    assert.equal(await origin.locator('a[href$="PDM1106_1312020_Or_7.jpg"]').count(),0);
     if(area){
       await page.locator('#aml-export').evaluate(b=>b.click());
       await page.locator('#lp-report-generate').click();
@@ -507,6 +511,7 @@ async function verifyLisbonPlans({page,select,state}){
     }else await preview(page);
     const report=page.locator('#lp-preview-content');
     assert.equal(await report.locator('.lp-gap '+notice).count(),Number(withPP));
+    assert.equal(await report.locator('a[href$="PDM1106_1312020_Or_7.jpg"]').count(),0);
     assert.equal(await report.locator('a[href$="0037500380.pdf"]').count(),1,'PU EXPO');
     assert.equal(await report.locator('a[href$="0039200393.pdf"]').count(),Number(withPP),'PP2');
     assert.equal(await report.locator('a[href$="0041000410.pdf"]').count(),0,'PP3 não identificado');
@@ -1884,6 +1889,7 @@ async function verifyParking({page,select}) {
   await select(H3);
   await preview(page);
   assert.match(normalize(await page.locator('#lp-preview-content .lp-r-parking').innerText()),/1,5 lugares.*0,5 lugares por fogo, incluidos no total/);
+  assert.equal(await page.locator('#lp-pq-findings a[href$="edital_35_pdm.pdf"],#lp-preview-content a[href$="edital_35_pdm.pdf"]').count(),0);
   await closeDialogs(page);
   // Synthetic positive control, distinct from the original point and its cartographic date.
   const sample={...fixtures.find(f=>f.municipio==='setubal'),sourceDate:'2026-09-30'};
