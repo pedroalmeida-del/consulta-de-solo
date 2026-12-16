@@ -910,7 +910,7 @@ async function verifyPermitLookup({page,select}){
   const results=page.locator('#lp-library-main .lp-library-entry');
   const quick=page.locator('#lp-point-quick');
   const open=async (town,city)=>{
-    await quick.getByText('Consultar alvarás de '+town,{exact:true}).click();
+    await quick.getByText(city==='setubal'?/^Consultar (planos e )?alvarás de Setúbal$/: 'Consultar alvarás de '+town,{exact:true}).click();
     await quick.getByRole('button',{name:'Pesquisar na biblioteca'}).click();
     await search.waitFor();
     assert.equal(await page.locator('#lp-library-main select[aria-label="Concelho"]').inputValue(),city);

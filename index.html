@@ -4225,13 +4225,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    ["Consultar processo e planta","https://www.mun-setubal.pt/central_documental/urbanismo-requerimentos-tipo-consulta-de-processo-artigo-110-o-do-rjue/"],
    ["Certidão de vigência","https://www.mun-setubal.pt/central_documental/certidao-de-alvara-de-loteamento/"]
  ];
- function lpPermitAccess(row,town,links){
+ function lpPermitAccess(row,town,links,plans=false){
    const file=town==="setubal"?"setubal-loteamentos-compromissos.json":"aml-loteamentos-inventory.json";
    const note=lpEl("span",""," A lista local de alvarás não abriu.");
    note.dataset.permitFile=file;
    note.hidden=!lpInventoryParts.get(file)?.failed;
    row.append(note);
-   const menu=links?row:lpDetail("Consultar alvarás de "+titleCase(town),"lp-more");
+   const menu=links?row:lpDetail(plans?"Consultar planos e alvarás de Setúbal":"Consultar alvarás de "+titleCase(town),"lp-more");
    if(!links){
      const search=lpEl("button","locbtn","Pesquisar na biblioteca");
      search.type="button";
@@ -4240,6 +4240,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        libMounted=true;
        lpSwitchLibrary(true,town);
      };
+     if(plans){
+       amlLink(menu,"Planos municipais",lpMapPortals.setubal);
+       amlLink(menu,"Loteamentos · planta A7 de 2024",lpSetubalMap[1]);
+     }
      menu.append(search);row.append(menu);
    }
    if(town==="setubal")for(const [label,url] of lpSetubalRequests){
@@ -4630,11 +4634,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const row=lpEl("div","lp-note lp-gap lp-manual","");
      const maps=gaps.find(g=>g.setubalSheets);
      if(maps)lpSetubalCharts(row,ctx,maps.setubalSheets);
-     row.append("Conferir · ");amlLink(row,"Planos",lpMapPortals.setubal);
-     if(gaps.some(g=>g.link===lpSetubalMap)){
-       row.append(" · ");amlLink(row,"Loteamentos (A7)",lpSetubalMap[1]);
-       lpPermitAccess(row,"setubal",null);
-     }
+     if(gaps.some(g=>g.link===lpSetubalMap))lpPermitAccess(row,"setubal",null,true);
+     else amlLink(row,"Limites dos planos municipais · consulta manual",lpMapPortals.setubal);
      host.append(row);lpLinkPlanSheets(row,ctx);
      return;
    }
