@@ -4257,16 +4257,27 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    block.append(lpEl("p","lp-note","A imagem abrange a localização. Pode ficar fora do plano."));
    for(const rec of matches){
      const item=lpEl("div",print?"":"lp-plan-entry");
+     const nascente=rec.type==="PU"&&rec.code==="783"&&amlNorm(rec.municipio)==="amadora";
+     const planImage=nascente?"https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PU1115_2102012_Zon.jpg":null;
      if(print){
-       const drawing=rec.sheet.layers.find(([,title])=>/^Planta de (Implantação|Síntese)$/.test(title));
+       const zoning=rec.type==="PU"?rec.sheet.layers.filter(([,title])=>/^Planta de Zonamento/i.test(title)):[];
+       const drawing=rec.sheet.layers.find(([,title])=>/^Planta de (Implantação|Síntese)$/.test(title))||(zoning.length===1?zoning[0]:null);
        const failed=lpSheetErrors(rec,ctx.planIssues);
-       const url=!failed.length&&drawing&&lpSheetUrl(rec,drawing[0]);
+       const url=drawing&&(planImage||(!failed.length&&lpSheetUrl(rec,drawing[0])));
        amlLink(item,rec.title+" · "+(url?drawing[1]:"Ficha SNIG"),url||rec.metadata);
-       if(failed.length)item.append(" · Falha ao abrir na DGT · "+failed.join(", ")+".");
+       if(failed.length)item.append((nascente?" · Falha na sobreposição da DGT · ":" · Falha ao abrir na DGT · ")+failed.join(", ")+".");
      }else{
        amlLink(item,rec.title,rec.metadata);
        lpSheetButtons(rec,item);
        attachPlanDocuments(item,rec);
+     }
+     if(nascente){
+       const info=lpEl("p","lp-note","Confirme o limite do PU. ");
+       if(!print){amlLink(info,"Zonamento",planImage);info.append(" · ");}
+       amlLink(info,"Legenda","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/PU/pu1115_2102012_zon_leg.jpg");
+       info.append(" · ");
+       amlLink(info,"Estacionamento · art. 11.º","https://www.cm-amadora.pt/images/TERRITORIO/URBANISMO/PDF/PU/puazn_aviso_16764_2012.pdf#page=5");
+       item.append(info);
      }
      if(rec.code==="4150"&&amlNorm(rec.municipio)==="cascais"){
        const info=lpEl("p","lp-note","Talaíde · os limites do GeoCascais e do desenho depositado diferem. Confirme a parcela na planta 01.2. ");
@@ -6524,19 +6535,24 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    host.append(lpEl("p",over?"lp-rule-alert":"lp-r-small","Altura estimada · "+floors+" × "+lpFloorMetres+" m ≈ "+fmt(estimate)+" m. "+
      (source?(over?"Rever cenário. Ultrapassa a referência de ":"Referência de ")+refs+" ("+source+"). ":"")+"Confirme a medição da fachada e a envolvente."));
  }
- function lpShowComparison(host,a,b,caves){
+ function lpShowComparison(host,a,b,caves,calc){
    if(!a||!Number.isFinite(b?.above))return;
    const box=lpEl("div","lp-abc-comparison"),prev=a.caves;
    const parking=prev?.places&&caves?.places&&!prev.auto&&!caves.auto&&prev.levels===caves.levels&&prev.percent!==caves.percent;
-   if(!parking&&a.footprint===b.footprint&&a.floors===b.floors&&a.top===b.top){
+   if(!parking&&a.footprint===b.footprint&&a.floors===b.floors&&a.top===b.top&&a.geometryLimit===b.geometryLimit&&a.check?.floors===b.check?.floors){
      if(host.id==="lp-compare-live")host.append(lpEl("p","lp-note","A guardado. Altere a implantação ou os pisos para comparar com B."));
      return;
    }
-   const diff=Math.round((b.above-a.above)*100)/100;
-   const label=r=>lpAreaLabel(r.footprint)+" × "+(r.top===null?r.floors:r.floors-1)+(r.top!==null?" + "+lpAreaLabel(r.top):"")+" → "+lpAreaLabel(r.above);
-   box.append(lpEl("strong","",diff===0?"Mesma ABC acima do solo":(diff>0?"+":"−")+lpAreaLabel(Math.abs(diff))+" de ABC acima do solo"),
-     lpEl("p","lp-r-small","A · "+label(a)),lpEl("p","lp-r-small","B · "+label(b)),
-     lpEl("p","lp-r-small","Comparação física. A viabilidade de cada hipótese depende do plano, do título e do estacionamento."));
+   // As mesmas referências declaradas são aplicadas às duas propostas sobre o mesmo terreno.
+   const lower=lpCrossPotential(a,calc),upper=lpCrossPotential(b,calc);
+   const paired=lower&&upper;
+   const difference=(x,y)=>Math.round((y-x)*100)/100;
+   const diff=paired?difference(lower.result,upper.result):difference(a.above,b.above);
+   const label=(r,cross)=>lpAreaLabel(r.footprint)+" × "+(r.top==null?r.floors:r.floors-1)+(r.top!=null?" + "+lpAreaLabel(r.top):"")+" → "+lpAreaLabel(r.above)+(paired&&cross.result<r.above?" · limitada a "+lpAreaLabel(cross.result):"");
+   const metric=paired?"ABC potencial":"ABC acima do solo";
+   box.append(lpEl("strong","",diff===0?"Mesma "+metric:(diff>0?"+":"−")+lpAreaLabel(Math.abs(diff))+" de "+metric),
+     lpEl("p","lp-r-small","A · "+label(a,lower)),lpEl("p","lp-r-small","B · "+label(b,upper)),
+     lpEl("p","lp-r-small",(paired?"Limites da simulação aplicados a ambos. ":"Comparação física. ")+"A viabilidade depende do plano, do título e do estacionamento."));
    if(parking){
      const spaces=r=>lpAreaLabel(r.floorArea)+" → "+r.places.join(" / ");
      box.append(lpEl("strong","","Lugares por cave · "+caves.rates.join(" / ")+" m² por lugar"),
@@ -6609,7 +6625,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return {area:g.total,floors:g.floors,coverage:null,top:null,above:g.aboveGround,footprint:g.footprint,geometryLimit:g.footprint,fromGeometry:true,wholeEnvelope:g.coverage===null,check:lpFloorReview(ctx,g.floors)};
  }
  function lpCrossPotential(r,calc){
-   if(!r||(!Number.isFinite(calc?.construction)&&r.geometryLimit==null)||calc?.construction<0||!Number.isSafeInteger(r.floors)||r.floors<1)return null;
+   if(!r||(!Number.isFinite(calc?.construction)&&!Number.isFinite(calc?.footprint)&&r.geometryLimit==null)||calc?.construction<0||!Number.isSafeInteger(r.floors)||r.floors<1)return null;
    const footprints=[calc?.footprint,r.footprint,r.geometryLimit].filter(Number.isFinite);
    if(!footprints.length)return null;
    const footprint=Math.min(...footprints),floors=Number.isSafeInteger(r.check?.floors)&&r.check.floors>0?Math.min(r.floors,r.check.floors):r.floors;
@@ -6624,7 +6640,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const result=r.floors+(r.floors===1?" piso":" pisos")+(r.above===null?"":" · "+fmt(r.above)+" m² brutos acima do solo");
    const cross=lpCrossPotential(r,calc);
    if(cross){
-     const binding=cross.cap==null?"limite geométrico":cross.physical===cross.cap?"limites coincidentes":cross.physical>cross.cap?"limite pelo índice":"limite pela implantação e pisos";
+     const binding=cross.cap==null?calc?.footprint!=null?"limite pela implantação e pisos":"limite geométrico":cross.physical===cross.cap?"limites coincidentes":cross.physical>cross.cap?"limite pelo índice":"limite pela implantação e pisos";
      host.append(lpEl("strong","",r.wholeEnvelope&&calc?.footprint==null?lpAreaLabel(cross.result)+" · hipótese de ocupação de todo o interior, sem verificar a implantação máxima":lpAreaLabel(cross.result)+" de ABC potencial · "+binding),
        lpEl("p","lp-r-small","Hipótese sobre a mesma base · "+(cross.cap==null?"":lpAreaLabel(cross.cap)+" pelo índice e ")+lpAreaLabel(cross.physical)+" por "+lpAreaLabel(cross.footprint)+(r.geometryLimit!=null?" de implantação após afastamentos em ":" de implantação em ")+cross.floors+(cross.floors===1?" piso":" pisos")+(r.top!=null?" com recuo":"")+"."));
    }else host.append(lpEl("strong","",(r.ruralLimit!=null&&r.above>r.ruralLimit?"ABC simulada acima da referência · ":r.above!==null&&r.floors?"ABC potencial · ":"Estimativa física · ")+result));
@@ -6645,7 +6661,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(calc?.construction!=null&&r.above!=null&&r.above-calc.construction>=.005)differences.push("área bruta acima do solo superior em "+fmt(r.above-calc.construction)+" m² ao cálculo por índice");
    if(calc?.footprint!=null&&r.footprint!=null&&r.footprint-calc.footprint>=.005)differences.push("implantação superior em "+fmt(r.footprint-calc.footprint)+" m² à indicada na simulação aritmética");
    if(differences.length)host.append(lpEl("p","lp-rule-alert","Rever pressupostos · "+differences.join(" · ")+". Confirme se as áreas e os critérios de medição são comparáveis."));
-   host.append(lpEl("p","lp-r-small","Sem caves. Confirme alvará, índices, regras de medição, afastamentos e estacionamento. A ABC simulada não é uma área autorizada."));
+   host.append(lpEl("p","lp-r-small","O cálculo acima do solo exclui as caves. Confirme alvará, índices, regras de medição, afastamentos e estacionamento. A ABC simulada não é uma área autorizada."));
  }
  // A oferta é declarada por piso. Não transferir a folga de um piso para outro.
  // Só comparar oferta estimada quando ainda não foi introduzida a oferta real por piso.
@@ -6803,7 +6819,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const lpAreaBands=base=>[["Até T3 e até 150 m²",base],["T4+ ou mais de 150 m²",base+2],["Até T3 sem área conhecida",base]];
  const lpUrbanRates={
    almada:{groups:lpAreaBands(2),byArea:true,note:"Art. 126.º. Use a área bruta de cada fogo, sem médias. Confirme se existe plano próprio, alvará ou exceção."},
-   amadora:{groups:lpAreaBands(4),byArea:true,note:"Art. 43.º alterado em 2003. Área bruta de cada fogo. Confirme o plano. No PU da Zona Nascente, os 150 m² exatos já entram no escalão superior."},
+   amadora:{groups:lpAreaBands(4),byArea:true,note:"Art. 43.º alterado em 2003. Área bruta de cada fogo. Confirme o plano e as exceções antes de aplicar o PDM."},
    odivelas:{groups:[["T0 e T1",2],["T2",3],["T3 e T4",4],["T5",5],["Acima de T5",6]],public20:true,
      note:"Art. 51.º e anexo VII. Simulação pela tipologia. Confirme se prevalece a área média do fogo e se há reduções por transporte público ou reconversão."},
    loures:{groups:lpParkGroups,public20:true,
@@ -7079,8 +7095,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        lpReportTable(section,[["Coletiva · até T3 e área bruta até 150 m²",almada?"1 lugar por fogo":"2 lugares por fogo"],["Coletiva · T4 ou superior ou área bruta acima de 150 m²",almada?"2 lugares por fogo":"3 lugares por fogo"],["Moradia unifamiliar",(almada?"2 lugares. Admite-se 1 abaixo de 200":"3 lugares. Admitem-se 2 abaixo de 150")+" m² de área bruta edificada."]]);
        note(almada?"Loteamentos · conferir habitação social ou de custos controlados, silo e exceções dos arts. 135.º e 136.º. Verificar também as bicicletas no regulamento municipal.":"Em loteamento urbano, verificar ainda a componente exterior pública do art. 52.º por fogo e/ou por 120 m² de construção, os regimes especiais e o art. 53.º.");
        if(!almada){
-         note("No PU da Zona Nascente, o escalão superior começa nos 150 m² inclusive. Verifique o plano e os regimes especiais de habitação.");
-         cite("PU da Zona Nascente · art. 11.º","https://www.cm-amadora.pt/images/TERRITORIO/URBANISMO/PDF/PU/puazn_aviso_16764_2012.pdf#page=5");
+         if(!ctx.planCatalogue||lpPlanCandidates(ctx.planCatalogue.records,ctx).some(r=>r.code==="783")){
+           note("No PU da Zona Nascente, o escalão superior começa nos 150 m² inclusive. Verifique o plano e os regimes especiais de habitação.");
+           cite("PU da Zona Nascente · art. 11.º","https://www.cm-amadora.pt/images/TERRITORIO/URBANISMO/PDF/PU/puazn_aviso_16764_2012.pdf#page=5");
+         }
          if(inputs.parking?.demand)cite("Amadora · RMUE, arts. 12.º, 13.º e 41.º","https://diariodarepublica.pt/dr/detalhe/aviso/25570-2025-939532557","41");
        }
      }else note("Verificar a disposição específica do uso e as condições de loteamento. As regras para comércio retalhista, serviços, indústria e hotelaria são distintas.");
@@ -7585,7 +7603,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(ctx.zones.length>1&&(inputs.calc||inputs.storeys||inputs.geometric))
      capacity.append(lpEl("strong","lp-rule-alert","Simulação manual sobre várias zonas. Não aplique um índice de uma só zona à totalidade do terreno."));
    lpShowStoreys(capacity,inputs.storeys,inputs.calc);
-   lpShowComparison(capacity,inputs.baseline,inputs.storeys,inputs.caves);
+   lpShowComparison(capacity,inputs.baseline,inputs.storeys,inputs.caves,inputs.calc);
    const moitaLot=lpMoitaLot(ctx,inputs);
    if(moitaLot)lpShowMoitaLot(capacity,moitaLot);
    const example=lpUaeExample(ctx,inputs.area,review);
@@ -7947,7 +7965,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(lpScenarioA)lpScenarioA=null;
    else{
      let r;
-     try{r=lpReadStoreys(c);}catch{lpRefreshStoreys();return;}
+     try{r=lpGeometryInputs(lpReadStoreys(c),lpReadGeometry(c,reportArea.valueAsNumber),c);}catch{lpRefreshStoreys();return;}
      if(lpComparable(c,r))lpScenarioA={key:lpComparisonKey(c),data:{...r,caves:lpReadCaves(c)}};
    }
    lpRefreshStoreys();
@@ -7966,10 +7984,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const g=lpReadGeometry(ctx,reportArea.value===""?null:reportArea.valueAsNumber);
      if(g)geoLive.textContent=lpAreaLabel(g.envelope)+" dentro dos afastamentos. A área pode estar dividida em várias partes.";
      const r=lpGeometryInputs(lpReadStoreys(ctx),g,ctx);
+     const field=id=>document.getElementById("lp-report-"+id);
+     const num=id=>field(id).value===""?null:field(id).valueAsNumber;
+     const calc=r&&lpReportArithmetic(r.area,num("ius"),num("imp"),field("ref").value,field("confirm").checked);
      if(lpComparable(ctx,r)){
        lpCompareButton.hidden=false;
        const a=lpBaseline(ctx,r);
-       if(a)lpShowComparison(comparison,a,r,lpReadCaves(ctx));
+       if(a)lpShowComparison(comparison,a,r,lpReadCaves(ctx),calc);
      }
      if(!r){
        const c=lpReportCurrent(),sample=lpUaeExample(c,reportArea.valueAsNumber,lpSelectedUse(c));
@@ -7978,9 +7999,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        }
        return;
      }
-     const field=id=>document.getElementById("lp-report-"+id);
-     const num=id=>field(id).value===""?null:field(id).valueAsNumber;
-     lpShowStoreys(out,r,lpReportArithmetic(r.area,num("ius"),num("imp"),field("ref").value,field("confirm").checked));
+     lpShowStoreys(out,r,calc);
      if(g&&out.firstElementChild)geoLive.prepend(lpEl("strong","",out.firstElementChild.textContent+" · "));
    }
    catch(e){out.textContent=e.message;if(document.getElementById("lp-geo-setback").value)geoLive.textContent=e.message;}

@@ -692,6 +692,7 @@ async function verifyPlanSheets({page,select}){
     }
     for(const [municipio,pt,names] of [
       ['amadora',[-9.23481325106676,38.79410931013607],['Alto da Mira']],
+      ['amadora',[-9.225,38.776],['Alto da Mira','Brandoa','Zona Nascente']],
       ['sesimbra',[-9.04470327334159,38.563545127922325],['Pinhal do General','Quinta do Conde']]
     ]){
       await page.reload({waitUntil:'domcontentloaded'});
@@ -702,6 +703,14 @@ async function verifyPlanSheets({page,select}){
       await preview(page);
       const printed=await report.locator('.lp-nearby-sheets').innerText();
       for(const name of names)assert.ok(printed.includes(name),printed);
+      if(municipio==='amadora'){
+        for(const root of [point,report]){
+          const sheets=root.locator('.lp-nearby-sheets');
+          const expected=names.includes('Zona Nascente')?1:0;
+          for(const suffix of ['PU1115_2102012_Zon.jpg','pu1115_2102012_zon_leg.jpg','puazn_aviso_16764_2012.pdf#page=5'])
+            assert.equal(await sheets.locator('a[href$="'+suffix+'"]').count(),expected,suffix);
+        }
+      }
       await closeDialogs(page);
     }
     for(const [pt,process,other] of [
@@ -3290,6 +3299,13 @@ async function verifyStoreys({page,select}) {
   await page.locator('#lp-report-confirm').check();
   await fill('report-ius',2);
   assert.match(await read(),/600 m² de abc potencial · limite pela implantacao/);
+  assert.match(await compare.innerText(),/−200 m² de ABC potencial/);
+  await fill('report-ius',1.3);
+  assert.match(await compare.innerText(),/−50 m² de ABC potencial/);
+  await fill('report-ius','');
+  await fill('report-imp',30);
+  assert.match(await compare.innerText(),/−150 m² de ABC potencial/);
+  await fill('report-imp',40);
   await fill('report-ius',.9);
   assert.match(await read(),/450 m² de abc potencial · limite pelo indice/);
   const expected=await read();
@@ -3299,7 +3315,7 @@ async function verifyStoreys({page,select}) {
   await preview.waitFor({state:'visible',timeout:6000});
   const text=normalize(await preview.innerText());
   assert(text.includes(expected));
-  assert.match(await preview.locator('.lp-abc-comparison').innerText(),/−200 m² de ABC/);
+  assert.match(await preview.locator('.lp-abc-comparison').innerText(),/Mesma ABC potencial[\s\S]*800 m² · limitada a 450 m²[\s\S]*600 m² · limitada a 450 m²/);
   assert.match(await preview.locator('.lp-abc-comparison').innerText(),/Lugares por cave · 30 \/ 35 \/ 40/);
   assert.match(text,/construcao por indice 450 m² implantacao por percentagem 200 m² referencia indicada hipotese de ensaio/);
   await page.emulateMedia({media:'print'});
