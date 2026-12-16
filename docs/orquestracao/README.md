@@ -29,11 +29,11 @@ Antes de atribuir, repetir ou escalar, consulta a última evidência e as tarefa
 | --- | --- |
 | Verificação objetiva, recolha ou cálculo repetível | Reutilizar código local, GIS e testes. Automatizar só quando houver vantagem concreta. |
 | Leitura simples, integração corrente | Trabalhar diretamente ou usar modelo económico se a precisão for equivalente. |
-| Problema independente com trabalho material em paralelo | Delegar uma entrega delimitada no perfil adequado. Escolher separadamente o modelo e o esforço do catálogo da sessão. |
+| Entregas independentes com ganho de tempo | Distribuir em paralelo a execução documental, cartográfica e técnica. Escolher modelo e esforço por entrega. O orquestrador integra, resolve conflitos e mantém a fila a avançar. |
 | Risco elevado, conflito de versões ou inferência complexa | Usar desde logo raciocínio robusto e auditoria independente. Confirmar fontes primárias, unidades, exceções e limites. |
 | Resultado insuficiente com evidência disponível | Mudar a hipótese ou o método antes de repetir. Escalar até `max`, `ultra` ou `persistent` se suportado e justificado pelo trabalho restante. Fixar critério de paragem. |
 
-O cliente pode expor perfis genéricos. Nesse caso transmite o essencial de [cada especialidade](../../.codex/agents/). Indica ID, resultado pretendido, fontes disponíveis, método já tentado, ficheiros editáveis e limites. Usa o mínimo de agentes necessário, dentro do [limite do projeto](../../.codex/config.toml). Um autor por ficheiro. Uma pessoa ou agente independente revê a conclusão crítica em leitura, por método próprio. Não delegues a mesma pesquisa a vários agentes por precaução. Um agente mais potente não resolve por si uma fonte inacessível.
+O cliente pode expor perfis genéricos. Nesse caso transmite o essencial de [cada especialidade](../../.codex/agents/). Indica ID, resultado pretendido, fontes disponíveis, método já tentado, ficheiros editáveis e limites. Usa até três lugares conforme o [limite do projeto](../../.codex/config.toml) e a capacidade disponível. Liberta-os quando a entrega terminar. Um autor por ficheiro. Uma pessoa ou agente independente revê a conclusão crítica em leitura, por método próprio. Agrupa a revisão das conclusões críticas de uma mesma entrega. Repete-a se houver nova evidência, alteração material ou falha. Para alterações correntes, executa os testes proporcionais ao risco e reutiliza resultados ainda válidos. Um agente mais potente não resolve por si uma fonte inacessível.
 
 ## Melhoria contínua da orquestração
 

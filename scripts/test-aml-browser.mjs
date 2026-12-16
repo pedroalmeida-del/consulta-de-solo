@@ -290,6 +290,8 @@ async function verifyIdentity(page, fixture) {
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap?1:0);
+    const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
+    if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
   }
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
@@ -1048,6 +1050,17 @@ async function verifyPermit209({page,select,state}){
     await select(sample);
     await number.fill('65');
     assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    const index='https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_252.htm';
+    state.lotLayers={0:[{...op,properties:{nprocesso:'L-23/97',numalvara:'252',docalvara:index,alteracoes:'3'}}],3:[]};
+    await select(sample);
+    const warning=/O índice 252 liga à 1.ª e à 3.ª alterações/;
+    assert.match(await page.locator('#lp-planning').textContent(),warning);
+    await page.locator('#lp-pq-pdf').click();
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    assert.match(await pdf.innerText(),warning);
+    assert.match(await pdf.locator('a[href="'+index+'"]').first().innerText(),/consultar título e alterações/);
+    assert.doesNotMatch(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
   }finally{state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
@@ -1377,8 +1390,10 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['18','418','115']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
   assert.deepEqual(await values(),['18','418','115']);
+  await city.selectOption({label:'Seixal'});
+  assert.deepEqual(await values(),['19','241','3']);
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['168','2914','212']);
+  assert.deepEqual(await values(),['175','2907','212']);
   await page.locator('#lp-library-inv-tab').click();
   const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
   const result=page.locator('#lp-library-main .lp-library-entry');
