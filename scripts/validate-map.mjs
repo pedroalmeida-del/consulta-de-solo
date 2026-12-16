@@ -35,6 +35,15 @@ for(const title of ['Parque Oriente','Plano de Pormenor da Artilharia Um'])asser
   const index=new Map(acts.map(r=>[Number(r.title.match(/(\d+)\/2022/)[1]),r]));
   assert.equal(acts.length,21);
   const match=vm.runInContext('('+html.slice(html.indexOf('function lpDocZoneMatches('),html.indexOf('function lpPlanDocsForHit('))+')',env);
+  const linked=plans.filter(r=>r.mapMatch?.act);
+  assert.equal(linked.length,2);
+  for(const r of linked){
+    const {layer,code,name,act}=r.mapMatch;
+    const pr={COD_SIG:code,NOME:name,ESTADO:'Eficaz',PUBLICACAO:'Aviso n.º '+act};
+    assert(match(r,[],{id:layer},pr));
+    for(const change of [{PUBLICACAO:''},{PUBLICACAO:'9'+act},{NOME:'Outro'},{COD_SIG:'000'},{ESTADO:'Em elaboração'}])
+      assert(!match(r,[],{id:layer},{...pr,...change}));
+  }
   for(let n=46;n<=66;n++){
     const r=index.get(n);
     if([54,55].includes(n)){assert.equal(r.legalStatus,'historico_procedimento');assert(!r.mapMatch);continue;}

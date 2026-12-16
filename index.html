@@ -1362,9 +1362,14 @@
   let lpLibraryPromise=null;
   // Corrigir os endereços confirmados sem alterar os inventários de origem.
   function lpLibraryAccess(x){
-    // Só estas seis cópias com e sem www tiveram SHA-256 idêntico em 16/12/2026.
-    if(amlNorm(x.municipio)==="amadora"&&/^https:\/\/cm-amadora\.pt\/images\/TERRITORIO\/URBANISMO\/PDF\/PP\/pp_tren_alto_mira_(?:planta_implantacao(?:_1rectificacao)?|planta_condicionantes_(?:servidoes|ran_ren)|aviso_2833_2009|edital_1_2010)\.pdf$/.test(x.url))
-      return {...x,url:x.url.replace("https://","https://www.")};
+    if(amlNorm(x.municipio)==="amadora"&&x.url.includes("/PDF/PP/")){
+      const file=x.url.split("/").pop();
+      const names={r_elias_garcia:"Rua Elias Garcia · zona poente",casal_s_bras:"Ligação de Casal S. Brás à Rua Comandante Ferreira do Amaral",r_gramos_r_flencastre:"Rua Gonçalves Ramos — Rua Filipa de Lencastre",serra_carnaxide:"Encosta Norte da Serra de Carnaxide",ribeira_falagueira:"Ribeira da Falagueira",pq_urbano_neudel:"Parque Urbano do Neudel",brandoa_q15q16:"Brandoa · quarteirões 16 e 15 (parte)",brandoa_q50q54:"Brandoa · quarteirões 50 e 54"};
+      const block=/^pp_brandoa_q(10|17|51|2|32|21|52|1)_/.exec(file);
+      // Legenda da biblioteca apenas. Não associa um prédio ao plano.
+      const displayZone=block?"Brandoa · quarteirão "+block[1]:Object.entries(names).find(([key])=>file.startsWith("pp_"+key+"_"))?.[1];
+      if(displayZone)return {...x,displayZone};
+    }
     if(amlNorm(x.municipio)!=="loures")return x;
     const path=x.url.replace(/^https:\/\/(?:www\.)?cm-loures\.pt\//,"");
     const verified={technicalAccess:"pdf_signature_confirmed",technicalChecked:"2026-12-16"};
@@ -1374,6 +1379,23 @@
       return {...x,...verified,zone:"Tocadelos",title:"Estudo Urbanístico de Tocadelos",url:"https://www.cm-loures.pt/media/pdf/PDF20200331213924142.pdf"};
     return x;
   }
+  // O inventário mantém as duas fontes. Juntar só cópias integrais conferidas com e sem www.
+  function lpGroupCopies(records,manifest){
+    for(const [url,digest] of Object.entries(manifest?.matchingPdfSha256||{})){
+      const city=/^https:\/\/www\.cm-(amadora|loures)\.pt\/.+\.pdf$/i.exec(url)?.[1];
+      if(!city||!/^[a-f0-9]{64}$/.test(digest))continue;
+      const key=city+"|"+url,alias=key.replace("://www.","://");
+      const a=records.get(key),b=records.get(alias);
+      if(!a||!b||[a,b].some(r=>r.sha256&&r.sha256!==digest)||b.legalStatus!=="por_validar"||b.mapMatch||b.parts)continue;
+      const friendly=/^PDF\d+|\.pdf$/i.test(a.title)&&!/^PDF\d+|\.pdf$/i.test(b.title);
+      const title=friendly?b.title:a.title;
+      const topic=a.topic==="Outros"&&url.includes("/PDF/PDM/")?b.topic:a.topic;
+      const aliasTitle=friendly?a.title:b.title;
+      records.set(key,{...a,title,topic,sha256:digest,technicalChecked:manifest.copiesChecked,
+        zone:a.zone||b.zone,searchAliases:[aliasTitle,b.zone,...(b.relatedZones||[])].filter(Boolean)});
+      records.delete(alias);
+    }
+  }
   function lpLoadLibrary(){
     if(!lpLibraryPromise){
       const paths=["aml-document-library.json","aml-document-library-supplement.json","aml-supplemental-document-library.json","aml-legal-link-audit.json","aml-candidate-access-enriched.json","aml-snit-reconciliation.json","aml-ue-verified-sources.json"];
@@ -1382,6 +1404,7 @@
         const records=new Map(),sources=new Map(),unavailable=[];
         const rank=r=>({revogado:5,historico_procedimento:4,publicacao_confirmada:3,procedimento:2,por_validar:1}[r.legalStatus]||0);
         parts.forEach((part,i)=>{if(part.status!=="fulfilled"){unavailable.push(paths[i]);return;}const d=part.value;for(const x of d.records||d.newActs||[]){if(!x.url||!x.municipio)continue;const r={...lpLibraryAccess(x),municipio:amlNorm(x.municipio)},k=r.municipio+"|"+r.url,prev=records.get(k);if(!prev){records.set(k,r);continue;}const best=rank(r)>rank(prev)||(rank(r)===rank(prev)&&r.legalChecked&&!prev.legalChecked)?r:prev,other=best===r?prev:r;records.set(k,{...other,...best,zone:best.zone||other.zone,relatedZones:[...new Set([best.zone,other.zone,...(best.relatedZones||[]),...(other.relatedZones||[])].filter(Boolean))],technicalAccess:best.technicalAccess||other.technicalAccess,technicalChecked:best.technicalChecked||other.technicalChecked});}for(const x of d.sources||[])if(x.url)sources.set(amlNorm(x.municipio)+"|"+x.url,{...x,municipio:amlNorm(x.municipio)});});
+        for(const part of parts)if(part.status==="fulfilled"&&part.value.matchingPdfSha256)lpGroupCopies(records,part.value);
         return {records:[...records.values()],sources:[...sources.values()],unavailable};
       }).catch(e=>{lpLibraryPromise=null;throw e;});
     }
@@ -1418,7 +1441,8 @@
   function lpDocZoneMatches(record,names,d,pr){
     if(record.mapMatch){
       const m=record.mapMatch;
-      return d?.id===m.layer&&String(pr?.COD_SIG||"").trim()===m.code&&amlNorm(pr.NOME)===amlNorm(m.name)&&amlNorm(pr.ESTADO)==="eficaz";
+      return d?.id===m.layer&&String(pr?.COD_SIG||"").trim()===m.code&&amlNorm(pr.NOME)===amlNorm(m.name)&&amlNorm(pr.ESTADO)==="eficaz"&&
+        (!m.act||String(pr.PUBLICACAO||"").match(/\b\d+\/\d{4}\b/g)?.includes(m.act)===true);
     }
     const candidate=[record.zone,record.zoneCode,...(Array.isArray(record.relatedZones)?record.relatedZones:[])].filter(Boolean).map(lpDocName).filter(lpDocNameEligible);
     return names.some(x=>lpDocNameEligible(x)&&candidate.includes(x));
@@ -1437,7 +1461,7 @@
   function lpDocEntry(r,showMunicipio){
     const card=lpEl("article","lp-plan-entry lp-library-entry");
     card.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.topic+" · "+r.kind),lpEl("strong","",r.title));
-    if(r.zone)card.append(lpEl("p","lp-note","Instrumento: "+r.zone));
+    if(r.displayZone||r.zone)card.append(lpEl("p","lp-note","Instrumento: "+(r.displayZone||r.zone)));
     if(r.note)card.append(lpEl("p","lp-note",r.note));if(r.technicalAccess&&!r.sha256)card.append(lpEl("p","lp-note",r.technicalAccess==="pdf_signature_confirmed"?"Acesso técnico: assinatura PDF confirmada (não valida conteúdo).":r.technicalAccess==="zip_signature_confirmed"?"Acesso técnico: assinatura ZIP confirmada.":"Acesso técnico: "+r.technicalAccess));
     card.append(lpEl("small","lp-library-status",(lpLegalStatusLabels[r.legalStatus]||"Vigência por validar")+(r.published?" · publicado "+r.published:"")+(r.legalChecked?" · verificado "+r.legalChecked:"")+(r.zone?" · associação nominal; confirmar limites":"")));
     const buttons=lpEl("div","lp-docbuttons");
@@ -1447,6 +1471,11 @@
     if(r.relatedLegalSource)amlLink(buttons,"Retificação",r.relatedLegalSource);
     if(r.noticeUrl)amlLink(buttons,r.noticeLabel,r.noticeUrl);
     if(r.source&&r.source!==r.url)amlLink(buttons,r.municipalUrl?"Aviso no Diário da República":"Página de origem",r.source);
+    if(r.sheets?.length){
+      const drawings=lpDetail("Plantas e quadros ("+r.sheets.length+")","lp-more");
+      for(const [label,url] of r.sheets){const item=lpEl("p","lp-note");amlLink(item,label,url);drawings.append(item);}
+      card.append(drawings);
+    }
     if(r.parts){
       const parts=lpDetail("Regulamentos por plano","lp-more");
       for(const p of r.parts)amlLink(parts,p.title,p.url);
@@ -1486,7 +1515,7 @@
       const render=()=>{
         const base=data.records.filter(r=>!sel.value||r.municipio===sel.value);
         const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);
-        let found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.lotTable||[]).map(row=>'lote '+row.lot),...(r.relatedZones||[])].join(" ")).includes(t)));
+        let found=base.filter(r=>(legal.value==="all"||legal.value==="publicacao_confirmada"&&lpDocVerified(r)||legal.value==="archive"&&["procedimento","historico_procedimento","revogado"].includes(r.legalStatus)||legal.value==="por_validar"&&(!r.legalStatus||r.legalStatus==="por_validar"))&&(!topic.value||lpDocCategory(r.topic)===topic.value)&&(!kind.value||r.kind===kind.value)&&terms.every(t=>amlNorm([r.title,r.displayZone,r.zone,r.zoneCode,r.topic,r.kind,r.note,...(r.searchAliases||[]),...(r.lotTable||[]).map(row=>'lote '+row.lot),...(r.relatedZones||[])].join(" ")).includes(t)));
         if(legal.value==="all"){
           const copies=new Set(found.map(r=>r.municipalUrl).filter(Boolean));
           found=found.filter(r=>!copies.has(r.url));
@@ -4130,6 +4159,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    const seen=new Set(),unknown=new Set();
    for(const h of ctx.hits){
+     if(h.d.id==="lpp"&&amlNorm(h.d.group)==="lisboa")for(const [mapMatch,label,path,pdf] of [
+       [{"layer":"lpp","code":"187","name":"Av. José Malhoa","act":"11549/2021"},"Av. José Malhoa","avenida-jose-malhoa","https://files.diariodarepublica.pt/2s/2021/06/119000000/0023900251.pdf#page=5"],
+       [{"layer":"lpp","code":"180","name":"Reabilitação Urbana das Janelas Verdes","act":"14521/2021"},"Janelas Verdes","janelas-verdes","https://files.diariodarepublica.pt/2s/2021/08/148000000/0034000375.pdf"]
+     ]){
+       if(h.features.some(f=>lpDocZoneMatches({mapMatch},[],h.d,f.properties))){
+         gaps.push({message:label+" · não foi possível abrir o dossiê municipal na recolha automática.",
+           link:["Aviso "+mapMatch.act,pdf],related:["Dossiê municipal","https://www.lisboa.pt/temas/urbanismo/planeamento-urbano/planos-de-pormenor/detalhe/"+path]});
+       }
+     }
      if(h.d.id==="lpp"&&h.features.some(({properties:p})=>p?.COD_SIG==="189"&&amlNorm(p.NOME)==="zona do recinto da expo 98 (pp 2)"&&amlNorm(p.ESTADO)==="eficaz")){
        gaps.push({message:"PP2 · a cópia municipal não abriu. Consulte os textos de 1999 e 2022 e confirme a consolidação.",link:["Dossiê municipal","https://www.lisboa.pt/temas/urbanismo/planeamento-urbano/planos-de-pormenor/detalhe/pp2-zona-do-recinto-da-expo-98"]});
      }
@@ -5241,7 +5279,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      wrap.append(svg,lpEl("p","lp-r-small",(ctx.point?"Ponto consultado":"Limite selecionado")+" · Ortofotografia DGT 2025 (25 cm)"));return wrap;
    }catch{const wrap=fallback();const note=lpEl("p","lp-r-small","Fotografia aérea DGT indisponível. ");amlLink(note,"Ver ortofotos de 2025","https://cdd.dgterritorio.gov.pt/dgt-fe/mapa?collection=ORTOS-2025");wrap.append(note);return wrap;}
  }
- function lpReportLinkCollector(){const seen=new Map(),placed=new Set();return {remember(url){placed.add(url);seen.delete(url);},add(label,url,parent=null){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol)||u.username||u.password||/(?:alvara_|ps_)\.(?:html?|pdf)$/i.test(u.pathname))return false;const name=String(label||"Fonte oficial").replace(/\s*↗\s*$/,"").trim();if(parent){let list=parent.querySelector(":scope > .lp-r-links");if(!list){list=lpEl("div","lp-r-links");parent.append(list);}const existing=[...list.querySelectorAll("a[href]")].find(a=>a.href===u.href);if(existing){const old=existing.textContent.replace(/\s*↗\s*$/,"").trim(),specific=n=>/artigo|art\.|aditamento|planta de s.ntese|quadro de .reas|alvar. n[.º]/i.test(n),generic=n=>/refer.ncia geral|artigo espec.fico n.o identificado|^fonte (oficial|cartogr.fica)|^regulamento de refer.ncia/i.test(n);if(old!==name){if(specific(name)&&generic(old))existing.textContent=name+" ↗";else if(!(specific(old)&&generic(name))&&!old.split(" · ").includes(name))existing.textContent=old+" · "+name+" ↗";}return true;}const row=lpEl("div");amlLink(row,name,u.href);if(!row.children.length)return false;list.append(row);placed.add(u.href);seen.delete(u.href);return true;}if(!placed.has(u.href)&&!seen.has(u.href))seen.set(u.href,name);return true;}catch{return false;}},render(parent){if(!seen.size)return;parent.append(lpEl("h2","","Fontes complementares e localização"));const list=lpEl("div","lp-r-links");for(const [url,label] of seen){const row=lpEl("div");amlLink(row,label,url);list.append(row);}parent.append(list);}};}
+ function lpReportLinkCollector(){const seen=new Map(),placed=new Set(),inSummary=new Set();return {remember(url){inSummary.add(url);placed.add(url);seen.delete(url);},add(label,url,parent=null){try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol)||u.username||u.password||/(?:alvara_|ps_)\.(?:html?|pdf)$/i.test(u.pathname))return false;const name=String(label||"Fonte oficial").replace(/\s*↗\s*$/,"").trim();if(parent&&inSummary.has(u.href))return true;if(parent){let list=parent.querySelector(":scope > .lp-r-links");if(!list){list=lpEl("div","lp-r-links");parent.append(list);}const existing=[...list.querySelectorAll("a[href]")].find(a=>a.href===u.href);if(existing){const old=existing.textContent.replace(/\s*↗\s*$/,"").trim(),specific=n=>/artigo|art\.|aditamento|planta de s.ntese|quadro de .reas|alvar. n[.º]/i.test(n),generic=n=>/refer.ncia geral|artigo espec.fico n.o identificado|^fonte (oficial|cartogr.fica)|^regulamento de refer.ncia/i.test(n);if(old!==name){if(specific(name)&&generic(old))existing.textContent=name+" ↗";else if(!(specific(old)&&generic(name))&&!old.split(" · ").includes(name))existing.textContent=old+" · "+name+" ↗";}return true;}const row=lpEl("div");amlLink(row,name,u.href);if(!row.children.length)return false;list.append(row);placed.add(u.href);seen.delete(u.href);return true;}if(!placed.has(u.href)&&!seen.has(u.href))seen.set(u.href,name);return true;}catch{return false;}},render(parent){if(!seen.size)return;parent.append(lpEl("h2","","Fontes complementares e localização"));const list=lpEl("div","lp-r-links");for(const [url,label] of seen){const row=lpEl("div");amlLink(row,label,url);list.append(row);}parent.append(list);}};}
  function lpReportDocType(label){const n=amlNorm(label);if(/planta|sintese|quadro de areas/.test(n))return "plan";if(/aditament|alterac|retific/.test(n))return "amendment";if(/ficha|relatorio|sig|dossier|processo|portal|registo|cartograf|lista|inventario|consulta de|pesquisa de/.test(n))return "reference";if(/alvara/.test(n))return "permit";return "other";}
  function lpReportPermitDocs(pr,d,inventory,info){const docs=[],seen=new Set(),verified=lpVerified176(pr);const push=(label,url,origin,notice)=>{if(!lpUrl(url)||/(?:alvara_|ps_)\.(?:html?|pdf)(?:$|[?#])/i.test(url))return;let u;try{u=new URL(url);}catch{return;}if(!["http:","https:"].includes(u.protocol)||u.username||u.password)return;
    if(u.href==="https://geoportal.cm-palmela.pt/docs/loteamento_alvara_planta/ps_L-49_82_adt11.pdf")u=new URL(lpPlan176);

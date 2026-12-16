@@ -6,12 +6,12 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 |---|---:|---:|---:|---:|---:|---:|---|
 | Alcochete | 70 | 9 | 38 | 23 | 30/30 | 0 | REN |
 | Almada | 314 | 7 | 305 | 2 | 33/34 | 1 | — |
-| Amadora | 174 | 5 | 168 | 1 | 7/7 | 0 | REN, RAN |
+| Amadora | 112 | 5 | 106 | 1 | 7/7 | 0 | REN, RAN |
 | Barreiro | 43 | 1 | 41 | 1 | 12/13 | 4 | REN |
 | Cascais | 337 | 17 | 304 | 16 | 24/25 | 12 | — |
-| Lisboa | 569 | 38 | 413 | 118 | 18/19 | 4 | REN linear, RAN |
-| Loures | 280 | 9 | 267 | 4 | 52/52 | 4 | REN |
-| Mafra | 33 | 6 | 13 | 14 | 17/17 | 0 | — |
+| Lisboa | 570 | 40 | 412 | 118 | 18/19 | 4 | REN linear, RAN |
+| Loures | 236 | 9 | 223 | 4 | 52/52 | 4 | REN |
+| Mafra | 34 | 7 | 13 | 14 | 17/17 | 0 | — |
 | Moita | 86 | 5 | 78 | 3 | 24/25 | 0 | — |
 | Montijo | 97 | 4 | 89 | 4 | 19/21 | 9 | REN |
 | Odivelas | 222 | 7 | 212 | 3 | 16/16 | 0 | — |
@@ -22,11 +22,11 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Setúbal | 300 | 8 | 290 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 4 | 115 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3305 | 201 | 2886 | 218 | 444/453 | 102 |  |
+| **AML** | 3201 | 204 | 2779 | 218 | 444/453 | 102 |  |
 
 ## Como ler o balanço
 
-- A biblioteca conta cada URL uma vez por concelho. Ligações distintas podem remeter para o mesmo documento. Uma publicação identificada pode ter alterações posteriores ou abranger apenas parte de uma norma. O arquivo inclui procedimentos, referências históricas e revogações.
+- A biblioteca conta cada URL uma vez por concelho. Em Loures e na Amadora, 112 pares de PDF com e sem www foram agrupados após comparação integral por SHA-256. Ligações distintas podem remeter para o mesmo documento. Uma publicação identificada pode ter alterações posteriores ou abranger apenas parte de uma norma. O arquivo inclui procedimentos, referências históricas e revogações.
 - A fração CRUS indica as combinações de classificação, categoria, designação e versão observadas com referência no motor da aplicação. Os casos de mero enquadramento já estão incluídos no numerador. A fração não mede percentagem do território, precisão jurídica ou edificabilidade.
 - A coluna de lacunas apresenta as ausências conhecidas nos inventários vetoriais consultados da Reserva Ecológica Nacional (REN) e da Reserva Agrícola Nacional (RAN). Um travessão significa apenas que não foi identificada essa lacuna. A presença de um registo não prova cobertura integral.
 - Há um [ponto CRUS real verificado por concelho](../data/aml-interpretation-review.json), com última conferência registada em 2026-12-15. Continuam por validar a incidência por perímetro, os regimes especiais, os alvarás e aditamentos por lote, as exceções e a capacidade física efetiva.
