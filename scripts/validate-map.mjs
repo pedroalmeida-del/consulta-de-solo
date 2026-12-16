@@ -567,6 +567,19 @@ assert.equal(env.interpretRule({rows:[["Construção nova","Regra de não edific
 assert.equal(env.interpretRule({rows:[["Estacionamento total habitacional","2 lugares/fogo"]],operation:"Construção nova",use:"Habitação",dwellings:1.5,source:"Teste"}).scenarios.length,0);
 
 const operationCases=["Construção nova","Loteamento","Edificação de impacte relevante / semelhante a loteamento","Ampliação / alteração"];
+// 2 900 m² × 100 fogos/ha são 29 fogos exatos. A divisão prévia por 10 000 dava 28,999… em vírgula flutuante.
+{
+ const density=(rows,area)=>env.interpretRule({rows,notes:["Operações de loteamento habitacional"],scope:"Operações de loteamento",area,use:"Habitação",operation:"Loteamento",source:"Teste",complete:true}).scenarios.filter(x=>x.unit==="fogos").map(x=>x.value);
+ assert.equal(density([["Densidade máxima","100 fogos/ha"]],2900).join(),"29");
+ assert.equal(density([["Densidade máxima","100 fogos/ha"]],2950).join(),"29");
+ assert.equal(density([["Densidade","30–100 fogos/ha"]],2900).join(),"29");
+}
+// A pesquisa por raio só pode referir camadas que existem.
+{
+ const ids=JSON.parse(html.match(/\(\[("renv"[^\]]*)\]\.includes\(d\.id\)/)[1].replace(/^/,"[")+"]");
+ for(const id of ids)assert(new RegExp('["{,]id"?:"'+id+'"').test(html),"Camada inexistente na pesquisa por raio: "+id);
+ for(const id of ["flood20","flood100f","flood100c","flood1000"])assert(ids.includes(id),id);
+}
 let engineCases=0;
 for(const rule of r.rules)for(const operation of operationCases){
  const input={rows:rule.metrics||[],notes:[rule.title,rule.conditions],scope:rule.scope,area:2000,use:"Habitação",operation,source:rule.source,complete:true};
