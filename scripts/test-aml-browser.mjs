@@ -266,7 +266,7 @@ async function preview(page) {
   if (!await dialog.isVisible()) throw Error(await error.innerText());
 }
 
-async function verifyIdentity(page, fixture) {
+async function verifyIdentity(page, fixture, renFailed=false) {
   const zone = page.locator('#lp-pq-zone');
   assert(await page.locator('#lp-point-quick').isVisible(), 'Ficha rápida deve estar visível');
   const quickText = normalize(await zone.innerText());
@@ -290,7 +290,7 @@ async function verifyIdentity(page, fixture) {
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
-    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap?1:0);
+    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
     if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
   }
@@ -361,7 +361,7 @@ async function verifyPrint(page, fixture) {
   assert(await print.isVisible(), 'Conteúdo de impressão em CSS print');
   const text = normalize(await print.innerText());
   assert(text.includes(normalize(fixture.designation)), 'Designação no documento de impressão');
-  assert(text.includes('fontes nao verificadas ou parciais: ren — area vetorial')
+  assert(text.includes('nao foi possivel consultar agora · ren — area vetorial')
     && text.includes('capacidade maxima nao determinada'),
     'Suspensão e fonte crítica no documento de impressão');
   const pdf = await page.pdf({path: path.join(output, 'aml-palmela-ren-indisponivel.pdf'),
@@ -435,8 +435,10 @@ async function verifyRen(harness) {
   try {
     await select(palmela, true);
     assert(state.renFailures > 0, 'A aplicação deve tentar consultar a REN e receber HTTP 503');
-    await verifyIdentity(page, palmela);
-    assert.match(await page.locator('#lp-pq-findings').innerText(), /Fontes com limitações:\s*1\./u);
+    await verifyIdentity(page, palmela, true);
+    const failure=/Não foi possível consultar agora · REN — área vetorial/u;
+    assert.match(await page.locator('#lp-pq-findings').innerText(),failure);
+    assert.equal(await page.locator('#lp-pq-findings .lp-gap a[href$="/ren"]').count(),1);
     const auditRen = page.locator('#lp-audit li').filter({hasText: 'REN — área vetorial'});
     assert.match(await auditRen.textContent(), /indisponível, não verificado \(HTTP 503\)/u);
     assert.match(await quickCapacity.innerText(), /Capacidade construtiva por confirmar/u);
@@ -444,7 +446,8 @@ async function verifyRen(harness) {
     assert.doesNotMatch(await quickCapacity.innerText(), /Cenário indicativo/u);
     assert.equal(await quickCapacity.locator('.lp-pq-big').count(), 0);
     assert.match(await page.locator('#lp-preview-content').innerText(),
-      /Fontes não verificadas ou parciais: REN — área vetorial/u);
+      failure);
+    assert.equal(await page.locator('#lp-preview-content .lp-gap a[href$="/ren"]').count(),1);
     assert.match(await reportCapacity.innerText(), /Capacidade máxima não determinada/u);
     assert.doesNotMatch(await reportCapacity.innerText(), expectedCapacity);
     assert.doesNotMatch(await reportCapacity.innerText(), /Cenário (?:base )?pelo índice global/u);
@@ -454,7 +457,7 @@ async function verifyRen(harness) {
     console.log('Palmela: suspensão com HTTP 503 da REN na ficha, no relatório e na impressão.');
   } catch (error) {
     problems.push(`Palmela, falha da REN: ${error.message}`);
-  }
+  }finally{await page.emulateMedia({media:"screen"});await closeDialogs(page);}
   return ren;
 }
 
@@ -462,17 +465,17 @@ async function verifyMunicipalGap({page,select}) {
   const palmela=fixtures.find(f=>f.municipio==='palmela');
   const pattern='https://geoportal.cm-palmela.pt/arcgis/rest/services/**';
   const unavailable=route=>route.abort('failed');
-  const notice=/Palmela · camadas municipais por confirmar \((\d+) de (\d+)\)/i;
+  const notice=/Palmela · Não foi possível consultar agora · /i;
   const link='a[href*="alvaras-de-loteamento-consulte-no-menu-balcao-unico"]';
   await page.route(pattern,unavailable);
   try{
     await select(palmela);
     const quick=page.locator('#lp-point-quick');
-    const match=(await quick.innerText()).match(notice);
-    assert(match&&Number(match[1])>=2&&Number(match[1])<=Number(match[2]),await quick.innerText());
+    assert.match(await quick.innerText(),notice);
     assert.equal(await quick.locator(link).count(),1);
     assert.doesNotMatch(await quick.innerText(),/Cenário indicativo|Lote cartográfico/);
-    await quick.getByText('Ver camadas municipais por confirmar',{exact:true}).click();
+    const details=quick.getByText('Ver camadas afetadas',{exact:true});
+    for(const entry of await details.all())await entry.click();
     assert.match(await quick.innerText(),/Lotes de alvará — parâmetros por lote/);
     await preview(page);
     const report=page.locator('#lp-preview-content');
@@ -985,7 +988,7 @@ async function verifyLouresRen({page,select,state}){
     assert.deepEqual(file.features[0].properties,{});
     assert.deepEqual(file.features[0].geometry,zone.geometry);
     mode='failed';await upload();
-    assert.match(await card.innerText(),/camadas municipais por confirmar/);
+    assert.match(await card.innerText(),/Loures · Não foi possível consultar agora/);
     assert.doesNotMatch(await card.innerText(),/Simular parâmetros/);
   }finally{delete state.testZones;await page.unroute(services,reply);await page.reload({waitUntil:'domcontentloaded'});}
 }
@@ -1055,15 +1058,48 @@ async function verifyPermit209({page,select,state}){
     const index='https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_252.htm';
     state.lotLayers={0:[{...op,properties:{nprocesso:'L-23/97',numalvara:'252',docalvara:index,alteracoes:'3'}}],3:[]};
     await select(sample);
-    const warning=/O índice 252 liga à 1.ª e à 3.ª alterações/;
-    assert.match(await page.locator('#lp-planning').textContent(),warning);
-    await page.locator('#lp-lot-docs').getByText(warning).waitFor({state:'attached'});
+    const warning=/Alvará 252 · falta confirmar a 2.ª alteração/;
+    assert.match(await page.locator('#lp-pq-findings').innerText(),warning);
+    assert.equal(await page.locator('#lp-pq-findings .lp-gap a[href="'+index+'"]').count(),1);
     await page.locator('#lp-pq-pdf').click();
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.match(await pdf.innerText(),warning);
-    assert.match(await pdf.locator('a[href="'+index+'"]').first().innerText(),/consultar título e alterações/);
+    assert.match(await pdf.locator('a[href="'+index+'"]').first().innerText(),/Consultar título e alterações/i);
     assert.doesNotMatch(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
+    await closeDialogs(page);
+    const adjacent=structuredClone(state.lotLayers[0][0]);
+    const east=adjacent.geometry.coordinates[0][1][0];
+    adjacent.geometry.coordinates[0]=adjacent.geometry.coordinates[0].map(([x,y])=>[east+(east-x),y]);
+    const noTitle={...op,properties:{objectid:1250,nprocesso:'L-33/87',numalvara:'173',sitproc:'Emissão de Alvará',docalvara:index.replace('252','')}};
+    const unknown={...op,properties:{nprocesso:'L-24/82',numalvara:' ',sitproc:'Informação não disponível'}};
+    state.lotLayers={0:[noTitle,unknown,unknown,refused],3:[]};
+    await select(sample);
+    const checkMissing=async scope=>{
+      const gaps=scope.locator('.lp-gaps');
+      const text=await gaps.innerText();
+      assert.match(text,/Alvará 173 · identificado no mapa municipal, sem ligação ao título/);
+      assert.equal(text.match(/L-24\/82/g)?.length,1);
+      assert.doesNotMatch(text,/L-11\/83|Alvará 252|não foi possível consultar agora/i);
+      assert.equal(await gaps.locator('a[href$="/gestao-urbanistica"]').count(),1);
+      assert.equal(await scope.locator('a[href$="/alvara_.htm"]').count(),0);
+    };
+    await checkMissing(page.locator('#lp-point-quick'));
+    await preview(page);
+    await checkMissing(pdf);
+    await closeDialogs(page);
+    state.lotLayers[0].push(adjacent); // O 252 só toca na aresta do perímetro.
+    await page.locator('#lp-import-file').setInputFiles({name:'lacuna.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+    await page.locator('.lp-area-split').waitFor();
+    await checkMissing(page.locator('#aml-area-results'));
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    await checkMissing(pdf);
+    await closeDialogs(page);
+    state.lotLayers={0:[],3:[]};
+    await select(sample);
+    assert.doesNotMatch(await page.locator('#lp-point-quick').innerText(),/sem ligação ao título|L-24\/82|Alvará 252/);
   }finally{state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
@@ -1828,7 +1864,10 @@ async function verifyResidual({page, state}) {
       if(mode==='linear'){
         assert.match(text,/Contacto cartográfico com um elemento linear da REN/);
         assert.match(text,/DIPLOMA DE TESTE/);
-      }else assert.match(text,/fontes sem verificação completa/i);
+      }else{
+        assert.match(text,/Resposta parcial · REN — elementos lineares/i);
+        assert.match(decision,/Resposta parcial · REN — elementos lineares/i);
+      }
     }else if (residual) {
       assert.match(text,/Interseção residual.*REN — área vetorial/);
       assert.match(text,/Confirmar o limite da interseção residual/);
