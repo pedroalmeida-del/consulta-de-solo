@@ -28,6 +28,8 @@ Mantém pensamento crítico, inclusive perante sugestões do utilizador. Adapta,
 
 Liga as interpretações ao município, fonte oficial, versão, artigo, camada e geometria. Distingue ponto, perímetro, cadastro, classe do solo, condicionante, título e cenário declarado. Valida unidades, exceções e fronteiras. Uma resposta vazia ou incompleta não demonstra ausência de incidência. As fichas são instrumentos de pré-viabilidade.
 
+Na consulta de ponto ou perímetro e no PDF, mostra uma só vez cada lacuna relevante para a seleção, com o motivo em linguagem simples e uma ligação à fonte oficial ou ao canal para pedir o documento. Distingue falha de consulta, resposta parcial, cobertura insuficiente e documento identificado sem acesso. Não deduzas existência ou incidência por mera omissão. Retira a falha após resposta completa. Mantém as lacunas documentais até integrar e verificar a informação em falta.
+
 Avalia o estacionamento como possível limite do programa, mesmo quando não há máximo expresso de fogos. Distingue usos, tipologias, área de referência, lugares públicos incluídos ou adicionais, pesados, arredondamentos e exceções. Verifica a admissibilidade das caves e os lugares implantáveis por piso. No PDF mostra a regra, a fonte, os pressupostos e o que falta confirmar. Uma simulação de estacionamento nunca basta para determinar os fogos autorizados.
 
 Testa o âmbito afetado no mapa, no cálculo e no PDF. Separa simulações, reprodução de dados oficiais e acesso direto em produção. Verifica a publicação antes de a anunciar. Executa `node scripts/validate-orchestration.mjs` após alterações à fila e ao histórico.

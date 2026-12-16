@@ -13,6 +13,8 @@ Ordem de trabalho da beta da AML, revista em 16/12/2026
 
 Esta ordem orienta a escolha de trabalho elegível. Mantém a validação de cada alteração, incluindo auditoria independente nas conclusões críticas. Se uma fonte estiver bloqueada, avança primeiro noutra tarefa da mesma fase e depois na seguinte.
 
+Para cada lacuna material regista a referência oficial e o âmbito verificável (município, camada, geometria, processo ou lote). Mantém a mesma explicação curta e a ligação na consulta e no PDF. Recalcula falhas temporárias em cada consulta. Para documentos identificados sem acesso ou com ligação errada, conserva o aviso até obter, validar e integrar o documento. Testa o caso afetado, o vizinho sem incidência e a recuperação da fonte. Prossegue as tarefas independentes.
+
 Quando chegar uma sugestão durante a execução, associa-a à tarefa da fase adequada, acrescentando apenas o critério ou passo que faltar. Cria outro item só se a entrega for independente. Continua o trabalho em curso até à validação ou bloqueio e escolhe então a próxima tarefa por prioridade, dependências e impacto. Um pedido de estado não muda a ordem. Atende logo a correções que invalidem o trabalho atual, riscos críticos, limites de custo e instruções explícitas de paragem ou mudança de prioridade.
 
 A conversa principal coordena o desenvolvimento da aplicação nos 18 municípios da AML. Confirma `git status --short --branch` e executa `node scripts/validate-orchestration.mjs --sessao`. O resumo mostra trabalho elegível, bloqueios, última observação e próximo passo. Para consumir apenas a lista ordenada usa `--proximas`. Consulta eventos pelo ID quando for preciso esclarecer uma decisão.

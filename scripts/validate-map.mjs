@@ -47,6 +47,33 @@ const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// 
 vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;',env);
 vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
+{
+  // Registos do SIG municipal. Só a sobreposição é simulada neste teste.
+  vm.runInContext(html.slice(html.indexOf("function titleCase(s)"),html.indexOf("function lpPointLink(")),env);
+  env.amlSnit="https://snit-sgt.dgterritorio.gov.pt/igt";
+  const ops=read("data/palmela-loteamentos-sig.json").records;
+  const gapsFor=(properties,other={})=>env.lpSelectionGaps({...base,municipalities:["palmela"],hits:[{d:{id:"plot"},features:[{properties}]}],...other});
+  const docs=ops.filter(p=>gapsFor(p).length);
+  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["088","173","218","252","268"]);
+  for(const p of docs){
+    const warnings=gapsFor(p,{pending:3});
+    assert.equal(warnings.length,1);
+    assert.match(warnings[0].message,new RegExp("Alvará "+p.numalvara));
+    assert.match(warnings[0].link[1],/^https:\/\/(geoportal|www)\.cm-palmela\.pt\//);
+  }
+  assert.equal(gapsFor(ops.find(p=>p.numalvara==="220")).length,0);
+  const local={d:{id:"maPdm",label:"PDM municipal",group:"Mafra"}};
+  const getGaps=(map,municipio="Mafra")=>env.lpSourceGaps([municipio],[local],map);
+  assert.match(getGaps(new Map())[0].message,/Não foi possível consultar agora/);
+  assert.equal(getGaps(new Map(),"Sintra").length,0);
+  assert.match(getGaps(new Map([["maPdm",{limited:true}]]))[0].message,/Resposta parcial/);
+  assert.equal(getGaps(new Map([["maPdm",{features:[]}]] )).length,0);
+  const empty={...base,point:true,zones:[],municipalities:[]};
+  assert.equal(env.lpSelectionGaps({...empty,classificationPending:true}).length,0);
+  assert.match(env.lpSelectionGaps(empty)[0].message,/sem correspondência/);
+  assert.match(env.lpSelectionGaps({...empty,crusFailed:true})[0].message,/não foi possível/);
+  assert.match(env.lpSelectionGaps({...empty,crusPartial:true})[0].message,/parcial/);
+}
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
 assert.match(env.reportDecision({...base,zones:[],complete:false}).status,/não determinada/);
 assert.match(env.reportDecision({...base,zones:[...base.zones,...base.zones]}).status,/não determinada/);
