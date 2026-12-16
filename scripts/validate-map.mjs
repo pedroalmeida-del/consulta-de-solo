@@ -310,6 +310,12 @@ assert.match(env.reportDecision({...base,missing:['REN']}).status,/Viabilidade n
 assert.match(env.reportDecision({...base,hits:[{d:{linear:true,label:'REN — elementos lineares'}}]}).status,/Viabilidade não determinada/);
 assert(env.reportDecision({...base,point:true}).reasons.some(x=>x.includes('Consulta pontual')));
 assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).construction,600);
+assert.equal(env.reportArithmetic(73532,.02,null,'Teste',true,900).construction,900);
+assert.equal(env.reportArithmetic(73532,.02,null,'Teste',true,900).byIndex,1470.64);
+assert.equal(env.reportArithmetic(1000,.6,40,'Teste',true,900).construction,600);
+assert.equal(env.reportArithmetic(1000,null,null,'Teste',true,0).construction,0);
+assert.equal(env.reportArithmetic(1000,null,null,'Teste',true,-1),false);
+assert.equal(env.reportArithmetic(1000,null,null,'Teste',false,900),false);
 {
  const calc=env.lpParkingModel,blank=[null,null,null,null];
  assert.equal(calc(blank,blank,4),null);
