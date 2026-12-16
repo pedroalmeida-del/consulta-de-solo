@@ -533,6 +533,76 @@ async function verifyRanParcel({page,select}){
   }
 }
 
+async function verifyCadastre({page,select}){
+  const sample=fixtures.find(f=>f.municipio==='seixal'),[x,y]=sample.pt;
+  const offer=page.locator('#lp-cad-offer'),notice=page.locator('#lp-pq-parcel-message');
+  const parcel={...feature(sample),properties:{areavalue:125},id:'test-1'};
+  const pattern='**/collections/cadastro/items?*';
+  let data=collection([parcel]),calls=0;
+  const reply=route=>{calls++;return route.fulfill({headers:cors,json:data});};
+  await page.route(pattern,reply);
+  const reload=async value=>{
+    data=value;
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(sample);
+  };
+  try{
+    await reload(collection([parcel]));
+    await offer.waitFor();
+    assert.equal(calls,1,'A confirmação CRUS não deve repetir o pedido ao cadastro');
+    assert.match(await offer.innerText(),/Cadastro DGT · 125 m²/);
+    assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+    await preview(page);
+    assert.match(await page.locator('#lp-preview-content').innerText(),/Área indicada \(não delimitada\)/);
+    assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),/contorno escolhido pelo utilizador/);
+    await closeDialogs(page);
+    await offer.getByText('Só o ponto').click();
+    assert(await offer.isHidden());
+    assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+    await page.locator('#lp-pq-cad').click();
+    await offer.waitFor();
+    await page.locator('#lp-pq-use').selectOption({label:'Comércio / serviços'});
+    await offer.getByText('Analisar terreno').click();
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    assert(await offer.isHidden());
+    assert.match(await page.locator('.lp-area-hero').innerText(),/área indicada pela DGT 125 m²/);
+    assert.match(await page.locator('.lp-decision').innerText(),/diferença entre a área da DGT e a área medida/);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    assert.equal(await page.locator('#lp-report-use').inputValue(),'Comércio / serviços');
+    assert.notEqual(await page.locator('#lp-report-area').inputValue(),'125');
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    assert.match(await page.locator('#lp-preview-content').innerText(),/Cadastro DGT · contorno escolhido pelo utilizador.*125 m²/);
+    await closeDialogs(page);
+    const edge=feature({...sample,pt:[x+.00005,y]});
+    for(const [response,expected] of [
+      [collection([edge]),/Limite ou sobreposição/],
+      [collection([parcel,{...parcel,id:'test-2'}]),/Limite ou sobreposição/],
+      [{...collection([parcel]),numberMatched:2},/Cadastro incompleto/],
+      [collection([parcel,{id:'truncado',type:'Feature',geometry:{type:'Polygon',coordinates:[]}}]),/Cadastro incompleto/],
+      [collection([{...parcel,id:null}]),/Cadastro incompleto/],
+      [collection([{...parcel,id:' '}]),/Cadastro incompleto/],
+      [collection([{...parcel,properties:{validfrom:'?'}}]),/Não foi possível validar/],
+      [collection([{...parcel,properties:{validto:'2020-12-01'}}]),/Não foi possível validar/],
+    ]){
+      await reload(response);
+      await notice.waitFor();assert.match(await notice.innerText(),expected);
+      assert(await offer.isHidden());
+    }
+    await reload(collection([parcel]));
+    await offer.waitFor();
+    data=collection();
+    await select(fixtures.find(f=>f.municipio==='moita'));
+    assert(await offer.isHidden());
+    await page.locator('#lp-pq-cad').click();
+    await notice.filter({hasText:'não devolveu'}).waitFor();
+    assert(await offer.isHidden());
+  }finally{
+    await page.unroute(pattern,reply);
+    await page.reload({waitUntil:'domcontentloaded'});
+  }
+}
+
 async function verifyLayerContrast({page,select}){
   // Reprodução visual do Montijo com limites coincidentes simulados.
   const sample={...fixtures.find(f=>f.municipio==='montijo'),pt:[-8.964329,38.706115]};
@@ -1225,6 +1295,7 @@ async function run() {
     await verifyPointNavigation(harness);
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
+    await verifyCadastre(harness);
     await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
     await verifyStreet(harness);

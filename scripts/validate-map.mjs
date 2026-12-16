@@ -146,6 +146,11 @@ assert.match(env.reportDecision(seixalOld).reasons.join(' '),/Cartografia anteri
 assert.equal(env.lpFormatBareArticles('123, 124–125'),'123.º, 124.º–125.º');
 assert.equal(env.lpFormatBareArticles('123.º'),'123.º');
 assert(env.interpretGate(gateBase,{area:1000}).ok);
+const cadDiff={...gateBase,total:1000,cad:{area:1250}};
+assert(!env.interpretGate(cadDiff,{area:1000}).ok);
+assert.match(env.reportDecision(cadDiff).status,/Viabilidade não determinada/);
+assert.match(env.reportNextAction(cadDiff),/diferença entre a área da DGT e a área medida/);
+assert(env.interpretGate({...cadDiff,cad:{area:1001}},{area:1000}).ok);
 const residualOnly={...gateBase,residuals:['CRUS · outra classificação']};
 assert(!env.interpretGate(residualOnly,{area:1000}).ok);
 assert.match(env.reportDecision(residualOnly).status,/Viabilidade não determinada/);
