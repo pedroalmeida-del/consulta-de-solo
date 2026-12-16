@@ -2715,6 +2715,47 @@ async function verifyLotNumber({page,state,select,preview}){
   }finally{state.lotLayers=null;await closeDialogs(page);}
 }
 
+async function verifyCascaisParking({page,select}){
+ const source=fixtures.find(f=>f.municipio==='cascais');
+ await select(source);
+ await page.locator('#lp-pq-pdf').click();
+ assert(await page.locator('#lp-report-parking').isHidden(),'O plano específico deve impedir a aplicação automática do quadro geral.');
+ await closeDialogs(page);
+ const x={...source,pt:[-9.32785,38.71106]};
+ await select(x);
+ await page.locator('#lp-pq-pdf').click();
+ await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
+ const group=page.locator('#lp-report-parking'),live=group.locator('#lp-park-live');
+
+ await group.locator('summary').click();
+ for(const [i,n] of [[0,2],[1,1],[2,3]])await page.locator('#lp-park-c'+i).fill(String(n));
+ const result=/Interior do lote\s+13\s+Públicos adicionais\s+6\s+Total\s+19/;
+ assert.match(await live.innerText(),result);
+ await page.locator('#lp-park-c3').fill('1');assert.match(await live.innerText(),/rácios sobrepostos/);
+ assert.doesNotMatch(await live.innerText(),/Total/);
+ await page.locator('#lp-park-c3').fill('');
+ await page.locator('#lp-report-operation').selectOption({label:'Construção nova'});
+ await page.locator('#lp-park-c0').fill('101');
+ assert.match(await live.innerText(),/Mais de 100 lugares/);
+ await page.locator('#lp-park-c0').fill('2');
+ await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
+ await page.locator('#lp-report-generate').click();
+ const pdf=page.locator('#lp-preview-content');await pdf.waitFor();assert.match(await pdf.innerText(),result);
+ await closeDialogs(page);
+ await select(x);
+ await page.locator('#lp-pq-pdf').click();
+ await page.locator('#lp-report-use').selectOption({label:'Indústria / logística'});
+ assert(await group.isHidden());
+ await page.getByText('Programa pretendido (opcional)',{exact:true}).click();
+ const sp=page.locator('#lp-program-units');
+ await sp.fill('1010');
+ const truck=/Ligeiros\s+10,1\s+Pesados\s+1,01\s+Total arredondado\s+12/;
+ assert.match(await page.locator('#lp-palm-live').innerText(),truck);
+ await page.locator('#lp-report-generate').click();
+ await pdf.waitFor();assert.match(await pdf.innerText(),truck);
+ await closeDialogs(page);
+}
+
 async function verifyProgramParking({page,select,state}){
   const palm=fixtures.find(f=>f.municipio==='palmela');
   await select(palm);
@@ -3625,6 +3666,7 @@ async function run() {
     await verifyStoreys(harness);
     await verifyLisbonParking(harness);
     await verifyProgramParking(harness);
+    await verifyCascaisParking(harness);
     await verifyParking(harness);
     await verifyCaveDemand(harness);
     await verifyMunicipalGap(harness);

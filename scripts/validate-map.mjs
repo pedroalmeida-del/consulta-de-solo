@@ -379,6 +379,19 @@ assert.equal(env.reportArithmetic(null,null,null,'',false),null);
 assert.match(env.reportNextAction({...base,point:true}),/limites reais/);
 assert.match(env.reportNextAction({...base,hits:[{planning:true,d:{label:'Loteamento',scope:'lot'}}]}),/alvará/);
 assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}}]}),/tipologia de REN/);
+{
+  const fire=(...classes)=>({d:{id:'firev',label:'Perigosidade de incêndio rural'},features:classes.map(tipologia=>({properties:{tipologia}}))});
+  const aviation={d:{label:'Servidões aeronáuticas'}};
+  const action=(...hits)=>env.reportNextAction({...base,hits});
+  for(const f of [fire('Muito Baixa'),fire('Baixa'),fire(null),fire('não identificada'),{...fire('Alta'),limited:true}]){
+    assert.match(action(f,aviation),/aeronáutica/);
+    assert.equal(action(f,aviation),action(aviation,f));
+    assert.match(action(f),/Incêndio rural/);
+  }
+  assert.match(action(fire(null)),/classe/);
+  assert.match(action(aviation,fire('Baixa','Muito Alta',null)),/Muito Alta/);
+  assert.match(action(fire('Elevada'),{d:{label:'Medidas preventivas'}}),/medidas preventivas/);
+}
 assert.equal(env.reportCompare(700,600).difference,-100);
 assert.equal(env.reportCompare(500,600).fits,true);
 assert.equal(env.reportCompare(500,null),null);
