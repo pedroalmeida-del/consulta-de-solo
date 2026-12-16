@@ -18,11 +18,11 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Oeiras | 68 | 20 | 38 | 10 | 24/24 | 0 | — |
 | Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
 | Seixal | 265 | 24 | 238 | 3 | 15/15 | 14 | — |
-| Sesimbra | 146 | 11 | 133 | 2 | 13/14 | 13 | REN |
+| Sesimbra | 146 | 16 | 128 | 2 | 13/14 | 13 | REN |
 | Setúbal | 300 | 11 | 287 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 5 | 114 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3197 | 251 | 2723 | 223 | 444/453 | 102 |  |
+| **AML** | 3197 | 256 | 2718 | 223 | 444/453 | 102 |  |
 
 ## Acesso técnico das ligações por validar
 
@@ -42,11 +42,11 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Oeiras | 38 | 1 | 6 | 0 | 28 | 3 |
 | Palmela | 105 | 90 | 15 | 0 | 0 | 0 |
 | Seixal | 238 | 227 | 11 | 0 | 0 | 0 |
-| Sesimbra | 133 | 121 | 8 | 1 | 2 | 1 |
+| Sesimbra | 128 | 116 | 8 | 1 | 2 | 1 |
 | Setúbal | 287 | 270 | 7 | 9 | 0 | 1 |
 | Sintra | 23 | 11 | 9 | 0 | 1 | 2 |
 | Vila Franca de Xira | 114 | 81 | 33 | 0 | 0 | 0 |
-| **AML** | 2723 | 1948 | 299 | 27 | 438 | 11 |
+| **AML** | 2718 | 1943 | 299 | 27 | 438 | 11 |
 
 A tabela cruza os endereços da biblioteca com a [verificação técnica de 2026-12-15](../data/aml-document-access-verification.json) e com as provas de acesso da própria biblioteca. O endereço é comparado sem o fragmento que indica uma página ou secção. Para cada ligação conta a prova direta de acesso registada na biblioteca, quando disponível, ou o resultado da verificação em lote.
 
