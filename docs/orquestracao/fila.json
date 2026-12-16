@@ -380,6 +380,25 @@
       "evidencias": [],
       "bloqueio": null,
       "proximo_passo": "Moita, a carta municipal de janeiro de 2014 só permite comparação histórica. Confrontar a classe de perigosidade das fichas DGT 368565 e 398106 com a carta em vigor e o regime aplicável, sem deduzir autorização. Lisboa, recuperar plantas e anexos por depósito oficial. Começar pelos planos 143, 148, 163 e 190. Confirmar versões e divergências da publicação no SIG. Confirmar em Safari de iPhone físico o toque durante a chegada das camadas e a rolagem da página quando surge o cadastro. Consolidar os restantes pares de Loures e sete da Amadora acima de 8 MB só após comparação integral. Verificar em produção os cenários de pisos e o acesso às fontes por município. Confirmar cópia municipal do PP2 da EXPO e ato municipal referido em 09/07/2020. A Portaria 1130-B/99 e as alterações de 2022 estão ligadas por plano. Confrontar perímetros de lotes com títulos consolidados e restrições da envolvente."
+    },
+    {
+      "id": "PDM-020",
+      "titulo": "Verificar o primeiro turno nativo do Claude Code e a devolução ao Codex",
+      "prioridade": "P2",
+      "estado": "bloqueada",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": ["PDM-001"],
+      "criterios": [
+        {"id":"A","descricao":"Perfis sincronizados e teste bidirecional entre clones com exclusão de escrita cooperativa."},
+        {"id":"B","descricao":"Confirmar no Claude Code instruções, oito perfis, delegação, capacidades disponíveis sem custo adicional e retoma do mesmo trabalho no Codex."}
+      ],
+      "evidencias": [
+        {"criterio":"A","referencia":"scripts/agent-profiles.mjs","resultado":"Oito perfis gerados e verificados com a mesma fonte.","verificado":true},
+        {"criterio":"A","referencia":"scripts/test-pdm-turn.mjs","resultado":"Dois clones locais e três turnos com disputa inicial e recusas por estado inseguro.","verificado":true}
+      ],
+      "bloqueio": "Claude Code não localizado nesta instalação. Teste de Git e ficheiros não comprova funcionamento do cliente.",
+      "proximo_passo": "No primeiro turno Claude seguir o manual, verificar importação, ferramentas, aliases e esforços reais. Confirmar a mesma fila após regresso ao Codex. Enquanto isso continuar a AML."
     }
   ]
 }

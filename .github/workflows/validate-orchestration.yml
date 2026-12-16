@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.claude/**'
+      - 'scripts/agent-profiles.mjs'
+      - 'scripts/*pdm-turn.mjs'
       - '.codex/**'
       - 'docs/orquestracao/**'
       - 'scripts/validate-orchestration.mjs'
@@ -11,6 +15,10 @@ on:
   pull_request:
     paths:
       - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - '.claude/**'
+      - 'scripts/agent-profiles.mjs'
+      - 'scripts/*pdm-turn.mjs'
       - '.codex/**'
       - 'docs/orquestracao/**'
       - 'scripts/validate-orchestration.mjs'
@@ -28,3 +36,5 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/validate-orchestration.mjs --sessao
+      - run: node scripts/agent-profiles.mjs
+      - run: node scripts/test-pdm-turn.mjs

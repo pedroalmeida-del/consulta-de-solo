@@ -1,0 +1,74 @@
+import {execFileSync} from 'node:child_process';
+import {randomUUID,createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync,writeFileSync,unlinkSync} from 'node:fs';
+
+// A cooperative mutex across clones. No checkout, reset, forced update or expiry.
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',input:'',stdio:['pipe','pipe','pipe']}).trim();
+const ref='refs/heads/codex/pdm-turno', main='refs/heads/main';
+const digest=id=>createHash('sha256').update(id).digest('hex');
+const key=id=>git('rev-parse','--git-path','pdm-turn-'+id);
+const remote=name=>git('ls-remote','--refs','origin',name).split(/\s/)[0];
+const [cmd,arg]=process.argv.slice(2);
+function read(){
+  const rev=remote(ref);
+  if(!rev)return {rev,owner:null};
+  git('fetch','--no-tags','--no-write-fetch-head','origin',ref);
+  const state=JSON.parse(git('show','-s','--format=%B',rev));
+  assert.ok(remote(ref)===rev,'Turno alterado durante a leitura. Repetir a consulta.');
+  assert.ok(state.v===1 && [null,'codex','claude'].includes(state.owner));
+  return {...state,rev};
+}
+function publish(previous,owner,id,base){
+  const tree=git('mktree');
+  const state={v:1,owner,proof:owner?digest(id):null,base,utc:new Date().toISOString()};
+  const next=git('commit-tree',tree,...(previous.rev?['-p',previous.rev]:[]),'-m',JSON.stringify(state));
+  git('push','--no-follow-tags','origin',next+':'+ref);
+  assert.equal(remote(ref),next,'Reserva alterada em paralelo. Não editar.');
+}
+function cleanMain(){
+  assert.ok(git('symbolic-ref','HEAD')===main,'Muda para main sem perder trabalho.');
+  for(const name of ['MERGE_HEAD','REBASE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply','sequencer']){
+    assert.ok(!existsSync(git('rev-parse','--git-path',name)),'Operação Git em curso.');
+  }
+  assert.ok(!git('status','--porcelain','--untracked-files=all','--ignore-submodules=none'),'Preserva as alterações pendentes antes da transferência.');
+  const base=git('rev-parse','HEAD');
+  assert.equal(base,remote(main),'HEAD deve coincidir com a main do GitHub.');
+  return base;
+}
+function run(){
+  assert.ok(['start','status','check','finish'].includes(cmd),'status | start codex|claude | check ID | finish ID');
+  const url=git('remote','get-url','--all','origin');
+  assert.ok(!url.includes('\n')&&url===git('remote','get-url','--push','--all','origin'),'Verifica os destinos de leitura e escrita de origin.');
+  const current=read();
+  if(cmd==='status'){
+    console.log(current.owner?'Ocupado por '+current.owner+' desde '+current.utc:'Livre',current.base||'');
+    return;
+  }
+  if(cmd==='start'){
+    assert.ok(['codex','claude'].includes(arg),'Indica codex ou claude.');
+    assert.equal(current.owner,null,'Ocupado. Mantém apenas leitura.');
+    const base=cleanMain(),id=randomUUID();
+    const secret=randomUUID();
+    writeFileSync(key(id),secret,{flag:'wx',mode:0o600});
+    console.log('ID local para check e finish (aguarda confirmação): '+id);
+    try {publish(current,arg,secret,base);}
+    catch(e){
+      if(read().proof!==digest(secret))unlinkSync(key(id));
+      throw e;
+    }
+    console.log('Reserva confirmada para '+arg);
+    return;
+  }
+  assert.ok(current.owner&&/^[a-f0-9-]{36}$/.test(arg)&&existsSync(key(arg))&&
+    current.proof===digest(readFileSync(key(arg),'utf8')),'Reserva ausente ou de outra sessão.');
+  if(cmd==='finish'){
+    publish(current,null,null,cleanMain());
+    unlinkSync(key(arg));
+    console.log('Turno livre.');
+  }else console.log('Reserva confirmada para '+current.owner);
+}
+try{run();}catch(e){
+  console.error(e.code==='ERR_ASSERTION'?e.message:'Falhou o acesso Git ou a validação do turno. Verifica origin, permissões e status. Só leitura.');
+  process.exitCode=1;
+}
