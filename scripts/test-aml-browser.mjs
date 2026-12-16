@@ -3275,6 +3275,10 @@ async function verifyStoreys({page,select}) {
   await fill('report-imp',40);
   await fill('report-ref','Hipótese de ensaio');
   await page.locator('#lp-report-confirm').check();
+  await fill('report-ius',2);
+  assert.match(await read(),/600 m² de abc potencial · limite pela implantacao/);
+  await fill('report-ius',.9);
+  assert.match(await read(),/450 m² de abc potencial · limite pelo indice/);
   const expected=await read();
   assert.match(expected,/superior em 150 m² ao calculo por indice/);
   await page.locator('#lp-report-generate').click();
@@ -3618,6 +3622,39 @@ async function verifyResidual({page, state}) {
   console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
+async function verifyPalmelaMixed({page,state}){
+  // Retângulos simulados, com as áreas de uma consulta real de Cabanas. Sem guardar a parcela ou o NIC.
+  const source=fixtures.find(f=>f.municipio==="palmela");
+  const x=-8.967087,y=38.557279,h=.00025,rad=Math.PI/180;
+  const unit=6371008.8**2*rad*(Math.sin((y+h)*rad)-Math.sin((y-h)*rad));
+  function rect(w,e,id,label,category){
+    const f=feature({...source,fid:id,sourceDate:"2026-08-10",designation:label});
+    f.properties.categoria_2021=category;
+    f.geometry.coordinates=[[[w,y-h],[e,y-h],[e,y+h],[w,y+h],[w,y-h]]];
+    return f;
+  }
+  const left=x-1272.973027/unit,right=x+3141.536529/unit;
+  const parcel=rect(left,right,1,"Terreno simulado","Teste");
+  const ec=rect(left,x,2,"Solo Urbano - Espaços Centrais - Centralidade Principal","Espaço Central");
+  const h1=rect(x,right,3,"Solo Urbano - Espaços Habitacionais - do tipo 1","Espaço Habitacional");
+  try{
+    state.testZones=[ec,h1];await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator("#lp-import-file").setInputFiles({name:"misto.geojson",mimeType:"application/geo+json",buffer:Buffer.from(JSON.stringify(parcel))});
+    const box=page.locator(".lp-area-split");await box.waitFor();
+    const text=normalize(await box.innerText()).replace(/\s/g,"");
+    assert.match(text,/1570,77m²peloindiceglobal/);
+    assert.match(text,/2094,36m²/);
+    assert.match(text,/2356,15m²/);
+    await page.locator("#lp-area-use").selectOption({label:"Indústria / logística"});
+    assert.equal(await box.locator(".lp-part-potential").count(),0);
+    await page.locator("#lp-area-use").selectOption({label:"Habitação"});
+    await page.click("#lp-open-pdf");await page.click("#lp-report-generate");
+    const pdf=page.locator("#lp-preview-content .lp-part-potential");await pdf.waitFor();
+    assert.equal(normalize(await pdf.innerText()),normalize(await box.locator(".lp-part-potential").innerText()));
+    assert.doesNotMatch(await pdf.innerText(),/2\s?207,25|2\s?207,26/);
+  }finally{delete state.testZones;await closeDialogs(page);}
+}
+
 async function verifyAreaSplit({page,state}){
   const fixture=fixtures.find(f=>f.municipio==='seixal');
   const parcel=feature(fixture),[x]=fixture.pt;
@@ -3919,6 +3956,7 @@ async function run() {
     ren = await verifyRen(harness);
     await verifyInvalidRen(harness);
     await verifyResidual(harness);
+    await verifyPalmelaMixed(harness);
     await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
   } finally {
