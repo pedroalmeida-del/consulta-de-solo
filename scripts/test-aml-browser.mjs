@@ -343,7 +343,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   const checks={
     alcochete:/1,25 lugares por 100 m².*1 novo lugar por unidade/,
     almada:/t4 ou superior.*abaixo de 200 m²/,
-    amadora:/t4 ou superior.*abaixo de 150 m²/,
+    amadora:/ate t3 e area bruta ate 150 m² 2 lugares por fogo.*t4 ou superior.*3 lugares por fogo.*abaixo de 150 m²/,
     loures:/suspendeu o anexo iv.*t2 e t3 1,5 lugares.*20% publicos/,
     mafra:/150 m² ou em t4.*divergencia/,
     montijo:/coletiva · ate t3 1 lugar por fogo.*t4 ou superior 2 lugares por fogo.*2023.*loteamento urbano.*edificacao isolada/,
@@ -3672,6 +3672,8 @@ async function verifyGeometricCross({page,state}){
 }
 async function verifyUrbanMix({page,state,select}){
   for(const [city,size,expected] of [
+    ["almada",3,/interior do lote 4–5/],
+    ["amadora",3,/interior do lote 7–8/],
     ["odivelas",5,/privados 10 adicionais publicos · 20% 2/],
     ["loures",4,/privados 7,5 adicionais publicos · 20% 1,5/],
     ["montijo",2,/no edificio ou parcela 3/],
@@ -3702,6 +3704,7 @@ async function verifyUrbanMix({page,state,select}){
       assert(old.includes(same));
       await page.click("#lp-report-generate");
       const pdf=page.locator("#lp-preview-content .lp-urban-mix");await pdf.waitFor({timeout:4000});
+      if(city==="amadora")assert.equal(await page.locator('#lp-preview-content a[href*="0345903461.pdf"]').count(),1);
       assert.equal(normalize(await pdf.innerText()),same);
     }finally{delete state.testZones;await closeDialogs(page);}
   }
