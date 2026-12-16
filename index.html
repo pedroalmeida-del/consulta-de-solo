@@ -543,6 +543,10 @@
 #lp-park-live td,#lp-park-live th{text-align:right;padding:5px 3px;border-bottom:1px solid #e6ddd6}
 #lp-park-live tr>:first-child{text-align:left;width:44%}
 #lp-park-live p{margin:6px 0;color:#61544b}
+#lp-report-parking [hidden]{display:none!important}
+.lp-r-parking table.lp-lx-compare{table-layout:fixed;width:100%;break-inside:avoid}
+.lp-r-parking table.lp-lx-compare tr>:first-child,#lp-park-live table.lp-lx-compare tr>:first-child{width:16%}
+.lp-r-parking table.lp-lx-compare tr>:not(:first-child){text-align:center;overflow-wrap:anywhere;width:auto}
 .lp-local{margin:10px 0;color:#332822;font:13px/1.35 Arial,sans-serif}
 .lp-local-bar,.lp-local-presets,.lp-local-control{display:flex;gap:6px;align-items:center;margin-bottom:8px}
 .lp-local-bar{background:#f2eee9;border-radius:10px;padding:3px}
@@ -669,21 +673,30 @@
 <dialog id="lp-report-dialog" class="lp-library-dialog lp-report-dialog" aria-labelledby="lp-report-title"><div class="lp-dialog-header"><h2 id="lp-report-title">Ficha de pré-viabilidade</h2><button type="button" id="lp-report-close">Fechar</button></div><form id="lp-report-form" class="lp-report-form"><p id="lp-report-selection" class="lp-note"></p><label>Área do terreno / prédio (m²)<input id="lp-report-area" type="number" min="0.01" step="any" placeholder="Indicar área, se conhecida"></label><label>Uso pretendido<select id="lp-report-use"><option value="Habitação">Habitação</option><option value="Comércio / serviços">Comércio / serviços</option><option value="Indústria / logística">Indústria / logística</option><option value="Turismo">Turismo</option><option value="Outro / a definir">Outro / a definir</option></select></label><label>Operação pretendida<select id="lp-report-operation"><option>Construção nova</option><option>Ampliação / alteração</option><option>Reabilitação de edifício existente</option><option>Loteamento</option><option>Edificação de impacte relevante / semelhante a loteamento</option><option>A definir</option></select></label><p class="lp-note">Só a seleção de uma parcela ou o desenho dos limites permite analisar toda a área.</p><div id="lp-report-context-inputs" hidden></div><details id="lp-report-geometry" class="lp-more" hidden><summary>Testar implantação no terreno (opcional)</summary><p class="lp-note">Simulação com o mesmo afastamento a todo o perímetro. Se frente, tardoz e laterais forem diferentes, só introduza um afastamento uniforme escolhido para o cenário, nunca como substituto desses limites.</p><label>Afastamento uniforme (m)<input id="lp-geo-setback" type="number" min="0" step="any"></label><label>Ocupação máxima / implantação (%) — se aplicável<input id="lp-geo-coverage" type="number" min="0" max="100" step="any"></label><label>Pisos acima do solo — se confirmados<input id="lp-geo-floors" type="number" min="1" step="1"></label><label>Artigo / fundamento dos valores<input id="lp-geo-ref" type="text" maxlength="250"></label><label class="lp-v-check"><input id="lp-geo-confirm" type="checkbox">Confirmo estes pressupostos para a simulação geométrica.</label></details><details class="lp-more"><summary>Programa pretendido (opcional)</summary><label>Área de construção existente (m²)<input id="lp-report-existing" type="number" min="0" step="any"></label><label>Área de construção total pretendida (m²)<input id="lp-report-target" type="number" min="0.01" step="any"></label><label>N.º de fogos pretendidos (se aplicável)<input id="lp-report-dwellings" type="number" min="1" step="1"></label></details>
 <details id="lp-report-parking" class="lp-more" hidden>
 <summary>Estacionamento e fogos · Setúbal</summary>
-<p class="lp-note">Simulação opcional para habitação coletiva comum em construção nova. Indique a combinação de fogos. Os campos de tipologia em branco contam como zero se indicar algum fogo.</p>
-<div class="lp-park-grid">
+<p class="lp-note">Habitação coletiva comum. Ao indicar fogos, os grupos em branco contam como zero.</p>
+<div class="lp-park-grid" id="lp-park-set">
 <label>T0 e T1 · fogos<input type="number" id="lp-park-t0" min="0" max="1000000" step="1" inputmode="numeric"></label>
 <label>T2 e T3 · fogos<input type="number" id="lp-park-t1" min="0" max="1000000" step="1" inputmode="numeric"></label>
 <label>T4 a T6 · fogos<input type="number" id="lp-park-t2" min="0" max="1000000" step="1" inputmode="numeric"></label>
 <label>Acima de T6 · fogos<input type="number" id="lp-park-t3" min="0" max="1000000" step="1" inputmode="numeric"></label>
 </div>
+<div id="lp-park-lx" hidden>
+<p class="lp-note">Use a superfície de pavimento de cada fogo. Compare as quatro zonas sem presumir qual se aplica.</p>
+<div class="lp-park-grid">
+<label>T0 a T2 até 150 m²<input type="number" id="lp-park-l0" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Fogos"></label>
+<label>T0 a T2 acima de 150 m²<input type="number" id="lp-park-l1" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Fogos"></label>
+<label>T3 ou superior<input type="number" id="lp-park-l2" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Fogos"></label>
+</div>
+<label id="lp-park-sp-label">Superfície de pavimento habitacional total (m²)<input id="lp-park-sp" type="number" min="0.01" max="1000000000" step="0.01" inputmode="decimal" placeholder="Para a dotação pública"></label>
+</div>
 <p class="lp-note">Lugares previstos para ligeiros, após descontar rampas e circulação. Não conte o mesmo lugar duas vezes. Para comparar as caves indique os lugares da primeira e os adicionais da segunda. Os lugares públicos são independentes.</p>
 <div class="lp-park-grid">
 <label>1.ª cave<input type="number" id="lp-park-p0" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Por indicar"></label>
 <label>2.ª cave · adicionais<input type="number" id="lp-park-p1" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Por indicar"></label>
-<label>Outros de base<input type="number" id="lp-park-p2" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0"></label>
-<label>Públicos<input type="number" id="lp-park-p3" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Por indicar"></label>
+<label><span id="lp-park-other">Outros de base</span><input type="number" id="lp-park-p2" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0"></label>
+<label id="lp-park-public">Públicos<input type="number" id="lp-park-p3" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Por indicar"></label>
 </div>
-<p class="lp-note">Outros lugares de base começam em zero. Confirme acessos, circulação e admissibilidade das caves em planta. PDM de Setúbal, art. 143.º e REUMS, arts. 37.º a 40.º.</p>
+<p class="lp-note" id="lp-park-law">Outros lugares de base começam em zero. Confirme acessos, circulação e admissibilidade das caves em planta. PDM de Setúbal, art. 143.º e REUMS, arts. 37.º a 40.º.</p>
 <div id="lp-park-live" class="lp-r-parking" aria-live="polite" aria-atomic="true"></div>
 </details>
 <details class="lp-more" id="lp-storeys">
@@ -3297,6 +3310,45 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(second!==null)option("Duas caves",first+second);
    return {mix,count,demand,options,publicPlaces,first,second,other:other??0};
  }
+ // Anexos X e XI de Lisboa. Coeficientes em centésimos, sem arredondar os grupos do mesmo uso separadamente.
+ const lpLisbonRates=[
+   ["A",70,100,0,10],["B",90,125,25,40],["C",100,135,40,60],["D",100,150,40,60]
+ ];
+ const lpLisbonPublicOperation=op=>["Loteamento","Edificação de impacte relevante / semelhante a loteamento"].includes(op);
+ function lpLisbonParking(mix,supply,dwellings,operation,sp){
+   const withPublic=lpLisbonPublicOperation(operation);
+   if(!withPublic&&operation!=="Construção nova")throw Error("Operação fora do cenário de estacionamento.");
+   if(!withPublic){sp=null;supply=[...supply.slice(0,3),null];}
+   if(mix.length!==3||supply.length!==4||[...mix,...supply,dwellings].some(n=>n!==null&&(!Number.isSafeInteger(n)||n<0||n>1000000)))throw Error("Indique fogos e lugares em números inteiros não negativos.");
+   if([...mix,...supply,sp].every(n=>n===null))return null;
+   const [small,large,t3]=mix.map(n=>n??0),count=small+large+t3;
+   if(!count&&mix.some(n=>n!==null))throw Error("Indique pelo menos um fogo ou deixe todas as tipologias em branco.");
+   if(count&&dwellings!==null&&count!==dwellings)throw Error("A soma das tipologias difere do número de fogos pretendidos.");
+   const [first,second,other,publicPlaces]=supply,options=[];
+   if(second!==null&&first===null)throw Error("Indique os lugares da primeira cave antes de adicionar a segunda.");
+   if(first!==null)options.push(["1 cave",first+(other??0)]);
+   else if(other!==null)options.push(["Sem cave",other]);
+   if(second!==null)options.push(["2 caves",first+second+(other??0)]);
+   const units=sp===null?null:Math.round(sp*100);
+   if(sp!==null&&(!Number.isFinite(sp)||sp<=0||sp>1e9||units/100!==sp))throw Error("Use uma superfície de pavimento positiva com até duas casas decimais.");
+   if(sp!==null&&large&&sp<=large*150)throw Error("A superfície total é insuficiente para os fogos acima de 150 m².");
+   const zones=lpLisbonRates.map(([zone,a,b,lo,hi])=>{
+     const required=count?Math.ceil((small*a+(large+t3)*b)/100):null;
+     const range=units===null?null:[lo,hi].map(rate=>Math.ceil(units*rate/1000000));
+     const gaps=options.map(([,places])=>required===null?null:Math.max(0,required-places));
+     return {zone,required,gaps,range};
+   });
+   return {city:"lisboa",count,program:count||dwellings,mix:[small,large,t3],options,first,second,other:other??0,withPublic,publicPlaces,sp,zones};
+ }
+ function lpLisbonSpecial(ctx){
+   return ctx.hits.some(h=>lpReportKind(h)==="instrument"&&/vale de santo antonio|\bpuvsa\b/.test(amlNorm([h.d.label,...(h.features||[]).flatMap(f=>Object.values(f.properties||{}))].join(" "))));
+ }
+ function lpLisbonParkingBlock(ctx){
+   if(lpLisbonSpecial(ctx))return "No Vale de Santo António, consulte o PU, art. 48.º, n.º 3. As dotações do PDM não se aplicam.";
+   if(ctx.pending||ctx.classificationPending||!ctx.totalSources||ctx.hits.some(h=>h.limited&&lpRegimeSensitive(h.d))||ctx.missing.some(s=>/\b(?:pp|pu)\b|planos? de (?:pormenor|urbaniza)/.test(amlNorm(s))))return "Falta verificar os planos de urbanização e de pormenor.";
+   if(ctx.hits.some(h=>lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d)))return "Confirme primeiro os parâmetros do plano ou título específico.";
+   return "";
+ }
  // LP_REPORT_PURE_END
  const reportDialog=document.getElementById("lp-report-dialog"),reportForm=document.getElementById("lp-report-form"),reportArea=document.getElementById("lp-report-area"),reportError=document.getElementById("lp-report-error");
  let reportContext=null;
@@ -3423,7 +3475,58 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(differences.length)host.append(lpEl("p","lp-rule-alert","Rever pressupostos · "+differences.join(" · ")+". Confirme se as áreas e os critérios de medição são comparáveis."));
    host.append(lpEl("p","lp-r-small","Hipótese de pisos iguais em planta, sem caves. Não verifica alvará, regras de medição, índices, afastamentos ou estacionamento. Não determina a área autorizada."));
  }
+ function lpLisbonComparison(section,ctx,inputs){
+   const p=inputs.parking,block=lpLisbonParkingBlock(ctx);
+   const note=t=>section.append(lpEl("p","lp-r-small",t));
+   const grid=(labels,rows)=>{
+     const table=lpEl("table","lp-r-table lp-lx-compare");
+     for(const [i,row] of [labels,...rows].entries()){
+       const tr=lpEl("tr","lp-r-row");
+       for(const text of row)tr.append(lpEl(i?"td":"th","",String(text)));
+       table.append(tr);
+     }
+     section.append(table);
+   };
+   if(block){note("Simulação suspensa. "+block);return;}
+   const z=ctx.zones?.[0]?.p||{};
+   const residential=amlNorm(z.classe_2021||"")==="solo urbano"&&amlNorm(z.categoria_2021||"")==="espaco habitacional"&&/espaco central e habitacional/.test(amlNorm(z.designacao_no_plano||""));
+   const reason=lpInterpretGate(ctx,inputs,false).reasons[0]||(!residential?"Confirme a classificação e a admissibilidade habitacional.":"");
+   const options=reason?[]:p.options;
+   section.append(lpEl("strong","","Simulação de habitação coletiva · zona por confirmar"));
+   if(reason)note("Comparação de capacidade suspensa. "+reason+" Apenas procura aritmética do programa.");
+   if(p.program>300)note("Mais de 300 fogos. Verifique o estudo de impacte de tráfego e transportes.");
+   if(p.count){
+     const groups=["T0–T2 até 150 m²","T0–T2 acima de 150 m²","T3 ou superior"];
+     note([p.count+(p.count===1?" fogo":" fogos"),...p.mix.flatMap((n,i)=>n?[n+" × "+groups[i]]:[])].join(" · "));
+   }
+   if(options.length){
+     const below=[p.first,p.second].flatMap((n,i)=>n===null?[]:[(i+1)+".ª cave · "+n+" lugares ("+(n*25).toLocaleString("pt-PT")+" m²)"]);
+     note([...below,"Outros privativos · "+p.other].join(" · ")+".");
+     if(below.length)note("25 m² por ligeiro em estrutura, art. 75.º, n.º 2. Confirme a implantação, rampas, manobra e risco de inundação.");
+   }
+   if(p.count){
+     grid(["Zona","Mín. privado",...options.map(([label])=>"Faltam · "+label)],p.zones.map(r=>[r.zone,r.required,...r.gaps.slice(0,options.length)]));
+     note("Mínimo inteiro após somar os rácios dos fogos deste uso. Sem dispensas. "+(options.length?"Zero em falta só indica cobertura numérica.":""));
+   }else if(options.length){
+     note("Sem tipologias indicadas. Fogos por estacionamento privativo se todos forem do mesmo grupo, sem somar alternativas.");
+     for(const [label,places] of options){
+       section.append(lpEl("strong","",label+" · "+places+" lugares privativos"));
+       grid(["Zona","T0–T2 até 150 m²","T3+ ou acima de 150 m²"],lpLisbonRates.map(([zone,a,b])=>[zone,Math.floor(100*places/a),Math.floor(100*places/b)]));
+     }
+   }else note("Indique fogos por grupo para calcular a procura privativa.");
+   if(p.withPublic){
+     if(p.sp===null)note("Dotação pública por calcular. Indique a superfície de pavimento habitacional.");
+     else{
+       const compare=!reason&&p.publicPlaces!==null;
+       section.append(lpEl("strong","","Uso público · "+p.sp.toLocaleString("pt-PT",{maximumFractionDigits:2})+" m² de superfície de pavimento"));
+       grid(["Zona","Mín.","Máx.",...(compare?["Propostos · "+p.publicPlaces]:[])],p.zones.map(({zone,range:[lo,hi]})=>[zone,lo,hi,...(compare?[p.publicPlaces<lo?"Défice de "+(lo-p.publicPlaces):p.publicPlaces>hi?"Excesso de "+(p.publicPlaces-hi):"No intervalo"]:[])]));
+       note("Dotação pública bruta adicional. Confirme os lugares no passeio confinante dentro do alinhamento. Não os desconte dos privados.");
+     }
+   }else note("Se a obra tiver impacte relevante ou semelhante a loteamento, altere a operação para testar também a dotação pública.");
+   note("Confirme a zona predominante na planta, as dispensas, os acessos e a admissibilidade das caves. O estacionamento não autoriza fogos.");
+ }
  function lpParkingComparison(section,ctx,inputs){
+   if(inputs.parking?.city==="lisboa")return lpLisbonComparison(section,ctx,inputs);
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
    const p=inputs.parking,note=text=>section.append(lpEl("p","lp-r-small",text));
    const eligible=lpParkingEligible(ctx,inputs);
@@ -3576,11 +3679,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const url="https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233";
      const pu="https://diariodarepublica.pt/dr/detalhe/aviso/14614-2025-920849235";
      note("Confirme primeiro os planos de urbanização e de pormenor. No Vale de Santo António, o art. 48.º, n.º 3, do PU afasta as dotações privadas e públicas do PDM.");
-     if(ctx.hits.some(h=>lpReportKind(h)==="instrument"&&/vale de santo antonio|\bpuvsa\b/.test(amlNorm([h.d.label,...(h.features||[]).flatMap(f=>Object.values(f.properties||{}))].join(" "))))){
+     if(lpLisbonSpecial(ctx)){
        note("Possível incidência deste plano. Consulte o regime específico antes de dimensionar estacionamento.");
+       if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
        cite("Vale de Santo António · PU, arts. 39.º e 48.º",pu);
        return;
      }
+     if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
      note("Lisboa · confirme a zona de estacionamento na Planta de Acessibilidades e Transportes. Se o terreno abranger várias, aplica-se a que ocupa a maior área da parcela ou lote. Um ponto não determina essa maioria.");
      if(housing||commerce){
        const table=lpEl("table","lp-r-table");
@@ -3591,9 +3696,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        }
        row(["Zona de estacionamento","A","B","C","D"],"th");
        if(housing){
-         row(["Coletiva · abaixo de T3","0,70","0,90","1","1"]);
-         row(["Coletiva · T3 ou superior ou S.p. > 150 m²","1","1,25","1,35","1,50"]);
-         row(["Público · por 100 m² de S.p.","0–0,10","0,25–0,40","0,40–0,60","0,40–0,60"]);
+         const rate=n=>n%100?(n/100).toFixed(2).replace(".",","):String(n/100);
+         row(["Coletiva · abaixo de T3 e S.p. ≤ 150 m²",...lpLisbonRates.map(r=>rate(r[1]))]);
+         row(["Coletiva · T3 ou superior ou S.p. > 150 m²",...lpLisbonRates.map(r=>rate(r[2]))]);
+         row(["Público · por 100 m² de S.p.",...lpLisbonRates.map(r=>rate(r[3])+"–"+rate(r[4]))]);
          note("Mínimos privados por fogo. Acima de 150 m² de superfície de pavimento (S.p.) use a segunda linha mesmo abaixo de T3. O anexo não fixa máximo privado habitacional.");
          note("Unifamiliar · 1 lugar privado por unidade até 150 m² de S.p. inclusive e 2 acima. Mais de 300 fogos em coletiva exigem estudo de impacte de tráfego e transportes.");
        }else{
@@ -3610,6 +3716,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        note("A dispensa do art. 75.º, n.º 4, exige decisão municipal. Confirmar planos específicos, défices, estudos e mobilidade condicionada.");
      }else note("Verifique o uso específico, o regime dos pesados e os estudos de impacte de tráfego e transportes. "+general);
      cite("Lisboa · PDM, arts. 74.º a 79.º",url,"74");
+     if(inputs.parking?.city==="lisboa"){
+       cite("Quadro de áreas por veículo · art. 75.º, n.º 2","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Regulamento_PDM.pdf#page=63");
+       cite("Impacte relevante ou semelhante · RMUEL, art. 6.º","https://diariodarepublica.pt/dr/detalhe/aviso/16520-2021-170514529","6");
+     }
      cite("Planta de Acessibilidades e Transportes · zonas A a D","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/1_alteracao/Planta_Acessibilidades_Transportes.pdf");
      cite("Exceção · PU do Vale de Santo António, art. 48.º",pu);
      cite("Anexo X · privativo","https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_X_Regulamento_PDM.pdf#page=2");
@@ -4002,10 +4112,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(document.getElementById("lp-report-parking").hidden)return null;
    function read(id){
      const field=document.getElementById(id);
+     if(field.disabled)return null;
+     if(id==="lp-park-sp"&&!field.validity.valid)throw Error("Indique uma superfície de pavimento positiva com até duas casas decimais.");
      if(!field.validity.valid)throw Error("Indique fogos e lugares em números inteiros entre 0 e 1 000 000.");
      return field.value===""?null:field.valueAsNumber;
    }
    const group=id=>[0,1,2,3].map(i=>read("lp-park-"+id+i));
+    if(lpParkingMunicipality(reportContext)==="lisboa"){
+      return lpLisbonParking([0,1,2].map(i=>read("lp-park-l"+i)),group("p"),read("lp-report-dwellings"),document.getElementById("lp-report-operation").value,read("lp-park-sp"));
+    }
    return lpParkingModel(group("t"),group("p"),read("lp-report-dwellings"));
  }
  function lpRefreshParking(){
@@ -4015,7 +4130,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const parking=lpReadParking();
      if(!parking)return;
      const c=lpReportCurrent();
-     if(!c||c.token!==reportContext?.token||lpParkingMunicipality(c)!=="setubal")throw Error("A seleção mudou. Volte a abrir a ficha.");
+     if(!c||c.token!==reportContext?.token||lpParkingMunicipality(c)!==(parking.city||"setubal"))throw Error("A seleção mudou. Volte a abrir a ficha.");
      if(!reportArea.validity.valid)throw Error("Confirme a área indicada.");
      lpParkingComparison(host,c,{parking,area:reportArea.value===""?null:reportArea.valueAsNumber,use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});
    }catch(error){host.textContent=error.message;}
@@ -4028,8 +4143,20 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(host.hidden&&host.querySelector("#lp-context-verified"))host.querySelector("#lp-context-verified").checked=false;
    lpRefreshContext();
    const group=document.getElementById("lp-report-parking");
-   group.hidden=!(reportContext&&lpParkingMunicipality(reportContext)==="setubal"&&document.getElementById("lp-report-use").value==="Habitação"&&document.getElementById("lp-report-operation").value==="Construção nova");
-   for(const input of group.querySelectorAll("input"))input.disabled=group.hidden;
+   const city=reportContext&&lpParkingMunicipality(reportContext),lx=city==="lisboa",op=document.getElementById("lp-report-operation").value;
+   const publicUse=lpLisbonPublicOperation(op);
+   group.hidden=!(document.getElementById("lp-report-use").value==="Habitação"&&
+     (lx&&(op==="Construção nova"||publicUse)||city==="setubal"&&op==="Construção nova"));
+   group.querySelector("summary").textContent="Estacionamento e fogos · "+(lx?"Lisboa":"Setúbal");
+   document.getElementById("lp-park-lx").hidden=!lx;
+   document.getElementById("lp-park-set").hidden=lx;
+   document.getElementById("lp-park-sp-label").hidden=!publicUse;
+   document.getElementById("lp-park-public").hidden=lx&&!publicUse;
+   document.getElementById("lp-park-other").textContent=lx?"Outros privativos":"Outros de base";
+   const law=document.getElementById("lp-park-law");
+   law.dataset.original??=law.textContent;
+   law.textContent=lx?"PDM de Lisboa · arts. 74.º a 76.º e anexos X e XI. Confirme a operação e os planos específicos.":law.dataset.original;
+   for(const input of group.querySelectorAll("input"))input.disabled=!!input.closest("[hidden]");
    lpRefreshParking();
  }
  document.getElementById("lp-report-use").addEventListener("change",lpToggleContextFields);document.getElementById("lp-report-operation").addEventListener("change",lpToggleContextFields);
@@ -4042,7 +4169,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  reportForm.onsubmit=async e=>{e.preventDefault();const c=lpReportCurrent(),button=document.getElementById("lp-report-generate");if(!c||!reportContext||c.token!==reportContext.token){reportError.hidden=false;reportError.textContent="A seleção mudou. Feche e volte a abrir a ficha.";return;}const num=id=>{const v=document.getElementById(id).value;return v===""?null:Number(v);};const area=num("lp-report-area"),existing=num("lp-report-existing"),target=num("lp-report-target"),dwellings=num("lp-report-dwellings"),ius=num("lp-report-ius"),imp=num("lp-report-imp"),ref=document.getElementById("lp-report-ref").value.trim(),calc=lpReportArithmetic(area,ius,imp,ref,document.getElementById("lp-report-confirm").checked);if(area!==null&&(!Number.isFinite(area)||area<=0)||calc===false){reportError.hidden=false;reportError.textContent="Introduza uma área válida. A simulação exige referência legal e confirmação da aplicabilidade dos índices.";return;}button.disabled=true;reportError.hidden=true;try{const setback=num("lp-geo-setback"),geometryInput=!c.point&&!document.getElementById("lp-report-geometry").hidden&&setback!==null?{setback,coverage:num("lp-geo-coverage"),floors:num("lp-geo-floors"),reference:document.getElementById("lp-geo-ref").value.trim(),confirmed:document.getElementById("lp-geo-confirm").checked}:null;let geometric=null;if(geometryInput){if(Math.abs((area??c.total)-c.total)>Math.max(.01,Math.abs(c.total)*1e-8))throw Error("A área indicada difere dos limites desenhados; confirme a geometria antes de simular.");geometric=lpGeometryScenario(await turfLoad(),c.geometry,geometryInput);if(!geometric)throw Error("Confirme os afastamentos, a referência e a geometria para a simulação.");}
  const parking=lpReadParking();
 
- if(parking&&lpParkingMunicipality(c)!=="setubal")throw Error("A identificação do município mudou. Volte a abrir a ficha.");
+ if(parking&&lpParkingMunicipality(c)!==(parking.city||"setubal"))throw Error("A identificação do município mudou. Volte a abrir a ficha.");
  await lpBuildReport(c,{area,existing,target,storeys:lpReadStoreys(c),dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));preview.showModal();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
  const previewDialog=document.getElementById("lp-report-preview");document.getElementById("lp-preview-close").onclick=()=>previewDialog.close();document.getElementById("lp-preview-edit").onclick=()=>{previewDialog.close();if(lpReportCurrent()?.token===reportContext?.token){lpSyncContext();lpRefreshParking();reportDialog.showModal();}else document.getElementById("aml-export").click();};document.getElementById("lp-preview-print").onclick=()=>{if(lpReportCurrent()?.token!==reportContext?.token){previewDialog.close();document.getElementById("aml-export").click();return;}previewDialog.close();window.print();};
  // LP_REPORT_END

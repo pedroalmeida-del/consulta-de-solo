@@ -43,7 +43,7 @@ assert(!env.inventoryExact(inventory,'seixal','','8/8').some(x=>x.id===example.i
 assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===example.id));
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
 vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;',env);
-env.lpRegimeSensitive=d=>/loteament|alvar|execu|pormenor|urbaniza|uopg|augi/i.test(d.label);
+vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
 assert.match(env.reportDecision(base).status,/Potencial a verificar/);
 assert.match(env.reportDecision({...base,zones:[],complete:false}).status,/não determinada/);
@@ -84,6 +84,36 @@ assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).construction,600);
  assert(!can({designacao_no_plano:'Não Atribuído'}));
  assert(!can({},{missing:['REN']}));
  assert(!can({},{municipalities:['Setúbal','Palmela']}));
+}
+{
+ const calc=env.lpLisbonParking,pub='Loteamento',build='Construção nova',empty=[null,null,null,null];
+ const mixed=calc([3,null,1],[3,2,0,1],4,pub,400);
+ const results=v=>JSON.parse(JSON.stringify(v));
+ assert.deepEqual(results(mixed.zones.map(r=>[r.required,r.gaps,r.range])),[
+  [4,[1,0],[0,1]],[4,[1,0],[1,2]],[5,[2,0],[2,3]],[5,[2,0],[2,3]]
+ ]);
+ assert.equal(calc([null,1,null],empty,1,pub,150.01).zones[1].required,2);
+ assert.equal(calc([1,null,null],empty,1,pub,150).zones[1].required,1);
+ assert.deepEqual(results(calc([10,0,0],empty,10,pub,1000).zones.map(z=>z.required)),[7,9,10,10]);
+ assert.deepEqual(results(calc([1,0,0],empty,1,pub,400.01).zones[1].range),[2,2]);
+ const noPublic=calc([1,0,0],[null,null,null,500],1,build,500);
+ assert.equal(noPublic.publicPlaces,null);
+ assert(noPublic.zones.every(z=>z.range===null));
+ assert.equal(calc([null,null,null],empty,5,build,null),null);
+ assert.throws(()=>calc([0,2,0],empty,2,pub,300),/insuficiente/);
+ assert.throws(()=>calc([2,0,1],empty,5,pub,null),/soma/);
+ assert.throws(()=>calc([1,0,0],[null,1,null,null],1,build,null),/primeira cave/);
+ assert.throws(()=>calc([1,0,0],empty,1,pub,147.003),/decimais/);
+ assert.throws(()=>calc([1,0,0],empty,1,'A definir',null),/Operação/);
+ for(const bad of [NaN,-1,1.5,Infinity])assert.throws(()=>calc([bad,0,0],empty,1,build,null),/inteiros/);
+ assert.match(env.lpLisbonParkingBlock({...base,totalSources:1,missing:['PU eficazes']}),/planos/);
+ assert.match(env.lpLisbonParkingBlock({...base,totalSources:1,hits:[{planning:true,d:{label:'Plano de Pormenor'}}]}),/específico/);
+ for(const label of ['PP eficazes — delimitação municipal','PU eficazes — delimitação municipal']){
+  const hit={planning:true,d:{label}};
+  assert.match(env.lpLisbonParkingBlock({...base,totalSources:1,hits:[hit]}),/específico/);
+  hit.features=[{properties:{NOME:'PU do Vale de Santo António'}}];
+  assert.match(env.lpLisbonParkingBlock({...base,totalSources:1,hits:[hit]}),/48.º/);
+ }
 }
 assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).footprint,400);
 assert.equal(env.reportArithmetic(1000,.6,40,'',true),false);
