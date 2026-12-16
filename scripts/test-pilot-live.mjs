@@ -17,13 +17,19 @@ const samples=[
   {id:'079-7',city:'palmela',pt:[-8.882815273056611,38.57395828662785],oid079:2017,fid:[236005],layers:[0,3],expect:/180 m² de área bruta/},
   {id:'079-11',city:'palmela',pt:[-8.882767735056092,38.57359561790163],oid079:2921,fid:[236005],layers:[0,3],expect:/150 m² de construção/},
   {id:'079-15',city:'palmela',pt:[-8.881329742260602,38.573604725238525],oid079:2938,fid:[236005],layers:[0,3],expect:/356 m² de construção/},
+  {id:'175-3',city:'palmela',pt:[-8.931631284457955,38.588307059765775],layers:[0,3],oid175:3384,expect:/49,90%/},
+  {id:'175-5',city:'palmela',pt:[-8.932305367255701,38.58924902034294],layers:[0,3],oid175:3386,expect:/retificação da 9.ª alteração mantém/},
+  {id:'175-7',city:'palmela',pt:[-8.933070542836719,38.59014647329136],layers:[0,3],oid175:3388,expect:/Alvará 175 · lote 7/},
+  {id:'175-9',city:'palmela',pt:[-8.932696504263847,38.591091109416155],layers:[0,3],oid175:3390,expect:/59,84%/},
+  {id:'175-15',city:'palmela',pt:[-8.930574005639015,38.58785778330737],layers:[0,3],oid175:3396,expect:/uso industrial ou de armazém/},
+  {id:'175-17',city:'palmela',pt:[-8.93314618733183,38.59128217016928],layers:[0,3],oid175:3398,expect:/planta identifica parte em RAN/},
   {id:'252-32',city:'palmela',pt:[-9.01076479814419,38.59743309653834],layers:[0,3],expect:/Comparar lote 32/},
   {id:'252-35',city:'palmela',pt:[-9.011657074884392,38.597554553051225],layers:[0,3],expect:/Comparar lote 35/},
   {id:'218',city:'palmela',pt:[-8.914522923361552,38.57130018350287],layers:[0],expect:/mapas de quantidades e orçamentos/},
   {id:'088',city:'palmela',pt:[-8.832439620521484,38.56906529703077],layers:[0],expect:/título de 1985/},
   {id:'268',city:'palmela',pt:[-8.882179382581265,38.5674163687083],layers:[0],expect:/Aditamento à mesma alteração/},
 ];
-const sets={'--seixal-lotes':['seixal-lotes',/^seixal-/],'--palmela-079':['palmela-079',/^079-/],'--palmela-atos':['palmela-atos',/^(252-|088$|218$|268$)/]};
+const sets={'--palmela-175':['palmela-175',/^175-/],'--seixal-lotes':['seixal-lotes',/^seixal-/],'--palmela-079':['palmela-079',/^079-/],'--palmela-atos':['palmela-atos',/^(252-|088$|218$|268$)/]};
 const [output,match]=sets[process.argv[2]]||['aml',/.*/];
 const cases=samples.filter(c=>match.test(c.id));
 const remote=new Map([
@@ -118,6 +124,21 @@ try{
       const reopened=await report.getByRole('link',{name:/Reabrir ponto/}).getAttribute('href');
       assert.equal(reopened,shared.href);
       assert.match(text,c.expect);
+      if(c.oid175){
+        assert(c.observed[0].includes(1285)&&c.observed[0].includes(654));
+        assert.deepEqual(c.observed[3],[c.oid175]);
+        assert.doesNotMatch(text,/não foi identificado um lote individual inequívoco/);
+        if(c.id==="175-3")assert.match(text,/Estacionamento · alvará 175, lote 3\s+A 2.ª alteração prevê 27 lugares/);
+        if(c.id==="175-17")assert.equal(await report.locator(".lp-r-parking").count(),0);
+        for(const node of [page.locator('#lp-pq-findings'),report]){
+          const notice=node.locator('.lp-gap').filter({hasText:'Alvará 175'});
+          assert.equal(await notice.count(),1);
+          assert.match(await notice.textContent(),/Sobreposição com L-12\/89/);
+          assert.match(await notice.textContent(),/planta original de 1992/);
+          assert.equal(await notice.locator('a[href*="alvara_175_alt9_adit"]').count(),Number(c.id==='175-5'));
+          assert.equal(await notice.locator('a[href*="ps_L-3_90_alt15"]').count(),1);
+        }
+      }
       if(c.id.startsWith("252-")){
         assert.doesNotMatch(text+screen,/235,72 m²/);
         assert.match(text,/Lote cartográfico (32|35) · processo L-23\/97 · alvará 252 por confirmar/);

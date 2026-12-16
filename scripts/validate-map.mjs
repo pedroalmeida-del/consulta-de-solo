@@ -115,7 +115,7 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
   const ops=read("data/palmela-loteamentos-sig.json").records;
   const gapsFor=(properties,other={})=>env.lpSelectionGaps({...base,municipalities:["palmela"],hits:[{d:{id:"plot"},features:[{properties}]}],...other});
   const docs=ops.filter(p=>gapsFor(p).length);
-  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["079","125","173","218","252"]);
+  assert.deepEqual(docs.map(p=>p.numalvara).sort(),["079","125","173","175","218","252"]);
   for(const [id,n,first,last] of [["088",3,"088.pdf#page=1","88_adt1.PDF#page=1"],["218",5,"218.pdf#page=1","218_alt3.pdf#page=1"],["268",2,"268_alt1.pdf#page=1","268_alt2.pdf#page=2"]]){
     const p=ops.find(p=>p.numalvara===id),files=env.lpPalmelaFiles(p);
     assert.equal(files.length,n);
@@ -473,6 +473,31 @@ assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.valu
 {
   // Documentos associados a contornos, sem alimentar limites de capacidade.
   const rows=read("data/palmela-loteamentos-sig.json").records;
+  // Processo L-3/90, 17 lotes do SIG em 16/12/2026, coordenadas EPSG:4326 com sete decimais.
+  const table175=vm.runInContext("lpTable175",env),parent175=rows.find(p=>p.numalvara==="175");
+  const parts175=Object.entries(table175).map(([id,[lot,,parts]])=>[Number(id),lot,parts]).sort((a,b)=>a[1]-b[1]);
+  assert.equal(createHash("sha256").update(JSON.stringify(parts175)).digest("hex"),"14789e6889ad1b4e18fc82c9e89fea66d922d8302d453d5396f6042eec54b22a");
+  const acts175=[[],[2],[2],[14],[9],[1,11],[],[7],[6],[13],[3],[4],[8],[],[10,12,15],[5],[]];
+  for(const [objectid,n,parts] of parts175){
+    const p={objectid,n_lote:String(n),n_processo:"L-3/90",id_lote:"L-3/90_"+n};
+    const polygons=parts.map(ring=>[[...ring,ring[0]]]);
+    const lot={properties:p,geometry:parts.length===1?{type:"Polygon",coordinates:polygons[0]}:{type:"MultiPolygon",coordinates:polygons}};
+    const lots={d:{id:"plotes",scope:"lot"},features:[lot]};
+    const op={d:{id:"plot",scope:"operation"},features:[{properties:parent175},{properties:{objectid:654,nprocesso:"L-12/89",sitproc:"Informação não disponível"}}],covering:[1285,654]};
+    const sample={...base,municipalities:["palmela"],hits:[lots,op],exactLot:{properties:p,d:lots.d}};
+    const ref=env.lpLotQuestion(sample);
+    assert.equal(ref.number,n);
+    assert.deepEqual(Array.from(ref.docs,d=>d[1].split('175_')[1]),[...acts175[n-1].map(i=>'alt'+i+'.pdf#page=1'),...(n===5?['alt9_adit.pdf#page=1']:[])]);
+    const gaps=env.lpSelectionGaps(sample);
+    assert.equal(gaps.filter(g=>g.message.includes("L-12/89")).length,1);
+    assert.equal(gaps.filter(g=>g.message.includes("Alvará 175")).length,1);
+    assert.equal(env.lpLotDocument(sample),null);
+    assert.equal(env.reportDecision(sample).status,"Viabilidade não determinada");
+    for(const delta of [{pending:1},{lotCheck:{blocked:true}},{hits:[lots,{...op,limited:true}]},{hits:[lots,{...op,covering:[654]}]}])assert.equal(env.lpLotQuestion({...sample,...delta}),null);
+    assert.equal(env.lpReference175(lot,{...parent175,alteracoes:16},sample),null);
+    assert.equal(env.lpReference175({...lot,properties:{...p,id_lote:"L-3/90_0"}},parent175,sample),null);
+    polygons.at(-1)[0][1]=[0,0];assert.equal(env.lpLotQuestion(sample),null);
+  }
   // Alvará 079, quadro municipal de 03/02/2026. Não corrigir os 300 m² do total por repartição.
   const table=vm.runInContext("lpTable079",env),areas=[451,452.30,451,360.60,303.80,391.50,377,374,433.50,481,396,521.40,467.50,586.50,2295.24];
   assert.equal(areas.reduce((s,n)=>s+Math.round(n*100),0),864234-30000);
