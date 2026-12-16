@@ -583,6 +583,10 @@
 .lp-local-presets button{flex:1}
 .lp-local-control button{color:white;background:#382e27}
 .lp-local .lp-map-item{display:flex;width:100%;margin:4px 0;align-items:center;gap:9px;text-align:left}
+.lp-lot-number{pointer-events:none;background:#fffef9eb;border:1px solid #78377496;color:#521552;text-align:center;border-radius:6px;font:700 12px/17px Arial,sans-serif;box-sizing:border-box}
+.lp-lot-number.is-active{background:#61205f;color:white;border-color:white}
+.lp-estate{font-size:12px;line-height:1.55}.lp-estate a{display:inline-block;margin:0 12px 4px 0;color:#663068;text-decoration:underline}
+.lp-estate .lp-note:not(:empty){display:block}
 .lp-map-item:before{content:"";flex:none;width:12px;height:12px;border:2px solid var(--ink);border-radius:4px}
 .lp-local .lp-map-item[aria-pressed=true]{color:#262320;border-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,white)}
 .lp-map-item[aria-pressed=true]:before{background:var(--ink);box-shadow:inset 0 0 0 2px white}
@@ -3042,6 +3046,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!v)return;
    localView=null;
    v.request?.abort();
+   v.estate?.request?.abort();
    v.layers.forEach(layer=>map.removeLayer(layer));
    lpUpdateKey();
    if(v.ring)map.removeLayer(v.ring);
@@ -3207,6 +3212,114 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(lpToolbarPointer!==null)lpDeferredPanels.set(part,render);
    else{lpDeferredPanels.delete(part);render();}
  }
+ // A operação pode abranger arruamentos. As geometrias vizinhas são só para o mapa.
+ let lpLastEstate=null;
+ function lpPalmEstate(v,hits){
+   const h=hits.find(x=>x.d.id==="plot");
+   if(!h||h.limited)return null;
+   const issued=h.features.filter(f=>amlNorm(f.properties?.sitproc||"")==="emissao de alvara");
+   if(issued.length!==1)return null;
+   const f=issued[0],pr=f.properties,permit=String(pr.numalvara??"").trim();
+   const match=/^L-(\d{1,4})\/(\d{2}|\d{4})$/.exec(pr.nprocesso);
+   if(!pr.numlotes&&!pr.plantasintesepdf)return null;
+   if(!match||!/^\d+[A-Z]?$/.test(permit)||!lpGeometryCovers(f.geometry,v.p.lng,v.p.lat,true))return null;
+   const padded="L-"+match[1].padStart(3,"0")+"/"+match[2];
+   const local=hits.find(x=>x.d.id==="plotes")?.features.map(x=>x.properties?.n_processo)||[];
+   const process=local.includes(pr.nprocesso)&&!local.includes(padded)?pr.nprocesso:padded;
+   const plan=lpReportPermitDocs(pr,h.d,null,{v:Object.fromEntries(lpFields(pr))})
+     .find(d=>d.type==="plan"&&/^https:\/\/geoportal\.cm-palmela\.pt\/.*\.pdf$/i.test(d.url));
+   return {process,raw:pr.nprocesso,permit,plan,count:Number(pr.numlotes),key:pr.objectid+"-"+process+"-"+permit+"-"+pr.alteracoes};
+ }
+ async function lpEstateFeatures(e,signal){
+   if(lpLastEstate?.key===e.key)return lpLastEstate.rows;
+   const q={where:"n_processo='"+e.process+"'",outFields:"objectid,n_processo,id_lote,n_lote",returnGeometry:"true",outSR:4326,f:"geojson"};
+   const data=await json(state.plotes.d.url+"/3/query?"+params(q),signal);
+   if(data.type==="FeatureCollection"&&data.features?.length===0&&!data.exceededTransferLimit&&e.raw!==e.process)
+     return lpEstateFeatures({...e,process:e.raw},signal);
+   if(data.type!=="FeatureCollection"||!Array.isArray(data.features)||!data.features.length||data.exceededTransferLimit||data.properties?.exceededTransferLimit)throw Error();
+   const numbers=new Set(),ids=new Set();
+   for(const f of data.features){
+     const pr=f.properties,n=String(pr?.n_lote??"").trim(),g=f.geometry;
+     if(!/^\d{1,5}[A-Z]?$/.test(n)||pr.n_processo!==e.process||pr.id_lote!==e.process+"_"+n||
+       !Number.isInteger(pr.objectid)||ids.has(pr.objectid)||numbers.has(n)||!["Polygon","MultiPolygon"].includes(g?.type))throw Error();
+     ids.add(pr.objectid);numbers.add(n);
+   }
+   if(signal.aborted)throw Error();
+   lpLastEstate={key:e.key,rows:data.features};
+   return data.features;
+ }
+ function lpEstateLayer(rows,v,ink){
+   const labels=L.layerGroup(),centers=[];
+   const selected=v.area?null:rows.filter(f=>lpGeometryCovers(f.geometry,v.p.lng,v.p.lat,true));
+   const focus=selected?.length===1?selected[0]:null;
+   const edges=L.geoJSON(rows,{interactive:false,style:f=>f===focus?{...ink,weight:3,fill:true,fillOpacity:.16,fillColor:ink.color}:ink});
+   edges.eachLayer(layer=>{
+     const f=layer.feature,p=L.PolyUtil.polygonCenter(layer.getLatLngs(),map.options.crs);
+     if(lpGeometryCovers(f.geometry,p.lng,p.lat,true))centers.push({p,n:String(f.properties.n_lote),active:f===focus});
+   });
+   centers.sort((a,b)=>Number(b.active)-Number(a.active)||a.n.localeCompare(b.n,"pt",{numeric:true}));
+   function redraw(){
+     labels.clearLayers();
+     if(map.getZoom()<16)return;
+     const used=[],size=map.getSize();
+     for(const {p,n,active} of centers){
+       const {x,y}=map.latLngToContainerPoint(p),w=12+n.length*8;
+       if(x<w/2||x>size.x-w/2||y<10||y>size.y-10||used.some(b=>Math.abs(x-b.x)<(w+b.w)/2+3&&Math.abs(y-b.y)<23))continue;
+       used.push({x,y,w});
+       const icon=L.divIcon({className:"lp-lot-number"+(active?" is-active":""),html:n,iconSize:[w,19]});
+       L.marker(p,{icon,interactive:false,keyboard:false,pane:"tooltipPane"}).addTo(labels);
+     }
+   }
+   const group=L.featureGroup([edges,labels]);
+   group.on("add",()=>{map.on("moveend resize",redraw);redraw();});
+   group.on("remove",()=>{map.off("moveend resize",redraw);labels.clearLayers();});
+   return group;
+ }
+ function lpEstateControl(v,hits){
+   const e=lpPalmEstate(v,hits),key="estate";
+   if(v.estate?.key!==e?.key){
+     v.estate?.request?.abort();
+     if(v.layers.has(key)){map.removeLayer(v.layers.get(key));v.layers.delete(key);lpUpdateKey();}
+     v.estate=e;
+   }
+   if(!e)return;
+   const estate=v.estate,ink={color:"#723278",weight:1.6,opacity:.94,fill:false};
+   if(estate.box){v.here.append(estate.box);return;}
+   const box=estate.box=lpEl("div","lp-estate"),title="Lotes do alvará "+e.permit;
+   const button=lpLocalButton(title,toggle);
+   button.className="lp-map-item";button.dataset.layer=key;button.style.setProperty("--ink",ink.color);
+   button.setAttribute("aria-pressed","false");
+   const info=lpEl("span","lp-note","A consultar limites…");
+   info.setAttribute("role","status");
+   box.append(button,info);v.here.append(box);
+   if(e.plan&&lpPlan209(e.plan.url)){
+     amlLink(box,"Quadro de ocupação",lpPlans209[0][1]);
+     amlLink(box,"Proposta de 2023",lpPlans209[1][1]);
+   }else if(e.plan)amlLink(box,"Planta de síntese",e.plan.url);
+   async function toggle(){
+     if(v!==localView||v.estate!==estate)return;
+     if(v.layers.has(key)){
+       map.removeLayer(v.layers.get(key));v.layers.delete(key);lpUpdateKey();
+       button.setAttribute("aria-pressed","false");return;
+     }
+     button.disabled=true;
+     estate.request=new AbortController();
+     try{
+       const rows=await lpEstateFeatures(e,estate.request.signal);
+       if(v!==localView||v.estate!==estate)return;
+       const layer=lpEstateLayer(rows,v,ink);
+       layer.ink=ink;layer.caption=title;layer.topic=key;
+       v.layers.set(key,layer.addTo(map));lpUpdateKey();
+       button.setAttribute("aria-pressed","true");
+       button.textContent=title+" · "+rows.length+" no mapa";
+       info.textContent=e.count>0&&e.count!==rows.length?"O processo indica "+e.count+" lotes. Confirme a planta.":"";
+     }catch{
+       info.textContent=e.plan?"Limites por confirmar. Consulte a planta.":"Limites por confirmar no geoportal municipal.";
+       button.textContent=title+" · tentar novamente";
+     }finally{button.disabled=false;}
+   }
+   toggle();
+ }
  function lpLocalLayers(c,hits){
    let v=localView;
    if(!v||v.area||v.seq!==c.seq){
@@ -3284,22 +3397,25 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    base.title="Mostrar ou ocultar as cores da classificação do solo no mapa";
    base.append(lpEl("span","lp-key-zones"));
    v.here.append(base);
+   lpEstateControl(v,hits);
    const names=["Loteamentos","Planos e operações","Condicionantes","Outras referências"];
    const groupOf=h=>lpReportIsPermit(h.d)?0:lpReportKind(h)==="instrument"?1:lpReportKind(h)==="restriction"?2:3;
    const groups=names.map(()=>[]);
    for(const h of hits)groups[groupOf(h)].push(h);
    for(const group of groups)group.sort((a,b)=>a.d.label.localeCompare(b.d.label,"pt"));
    const priority=groups.slice(0,3).flatMap(rows=>rows.slice(0,1));
-   const ordered=[...priority,...groups.flat().filter(h=>!priority.includes(h))];
-   const more=lpDetail("Ver mais camadas "+(v.area?"no terreno":"no ponto")+" ("+Math.max(0,hits.length-3)+")","lp-more");
+   const rank=h=>v.estate&&["plot","plotes"].includes(h.d.id)?1:0;
+   const ordered=[...priority,...groups.flat().filter(h=>!priority.includes(h))].sort((a,b)=>rank(a)-rank(b));
+   const visible=v.estate?Math.min(2,ordered.filter(h=>!rank(h)).length):3;
+   const more=lpDetail("Ver mais camadas "+(v.area?"no terreno":"no ponto")+" ("+Math.max(0,hits.length-visible)+")","lp-more");
    for(const [index,h] of ordered.entries()){
      const suffix=h.d.renChange?" · "+h.features.map(f=>f.properties.codigo).filter(Boolean).slice(0,3).join(", ")+(h.features.length>3?" …":"")+(h.limited?" · parcial":""):(h.features.length>1?" · "+h.features.length:"")+(h.limited?" · parcial":"");
-     const target=index<3?v.here:more;
+     const target=index<visible?v.here:more;
      lpLocalFeature(v,target,h.d.id,h.d.label+suffix,h.features,false,restore?.has(h.d.id));
      target.lastElementChild.title=names[groupOf(h)]+" · "+h.d.source;
      if(v.layers.has((v.area?"area-":"here-")+h.d.id))more.open=true;
    }
-   if(hits.length>3)v.here.append(more);
+   if(hits.length>visible)v.here.append(more);
    if(expanded)more.open=true;
    if(focused){
      const previous=focusedKey?[...v.here.querySelectorAll("button")].find(b=>b.dataset.layer===focusedKey):more.isConnected?more.querySelector("summary"):null;
