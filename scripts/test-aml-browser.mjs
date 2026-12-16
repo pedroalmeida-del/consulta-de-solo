@@ -1046,6 +1046,22 @@ async function verifyUnreadableClassification({page,select}){
   }finally{await page.unroute(url,invalid);}
   await select(f);
   assert.doesNotMatch(await quick.innerText(),message);
+  const retry=quick.getByRole('button',{name:'Repetir consulta do ponto'});
+  const unavailable=route=>route.fulfill({status:503,headers:cors,body:''});
+  await page.route(url,unavailable);
+  try{
+    await page.locator('#aml-search').evaluate((form,[x,y])=>{
+      form.querySelector('#aml-coord').value=y+', '+x;
+      form.requestSubmit();
+    },f.pt);
+    await retry.waitFor({timeout:8000});
+    await page.locator('#lp-pq-area').fill('1234');
+  }finally{await page.unroute(url,unavailable);}
+  await retry.click();
+  await page.locator('#lp-pq-zone b').waitFor({timeout:8000});
+  assert.equal(await retry.count(),0);
+  assert.equal(await page.locator('#lp-pq-area').inputValue(),'1234');
+  assert.doesNotMatch(await quick.innerText(),/não foi possível consultar agora.*SNIT/);
 }
 
 async function verifyZoneGap({page,select}){
@@ -3944,7 +3960,13 @@ async function verifyAreaSplit({page,state}){
       await box.waitFor();
       assert.equal(await box.locator('meter').count(),delta?0:2);
       if(delta)assert.match(await box.innerText(),/lacunas e sobreposições/);
-      else assert.deepEqual(await box.locator('.lp-zone-row b').allTextContents(),['50%','50%']);
+      else {
+        assert.deepEqual(await box.locator('.lp-zone-row b').allTextContents(),['50%','50%']);
+        assert.doesNotMatch(await box.innerText(),/Há várias classificações/);
+        assert.match(await box.innerText(),/usos admitidos em cada zona/);
+      }
+      const measures=await box.locator('.lp-zone-measure strong').allTextContents();
+      assert.equal(measures.length,delta?0:2);
       assert.doesNotMatch(await page.locator('.lp-decision').innerText(),/Simular parâmetros/);
       await page.click('#lp-open-pdf');
       await page.click('#lp-report-generate');
@@ -3953,7 +3975,7 @@ async function verifyAreaSplit({page,state}){
       if(delta){
         assert.match(report,delta>0?/Sem cobertura ·/:/Sobreposição entre classes ·/);
         assert.doesNotMatch(report,/m² \([\d,]+%\)/);
-      }else assert.match(report,/m² \(50%\)/);
+      }else for(const area of measures)assert.ok(report.includes(area+' (50%)'),area);
       await closeDialogs(page);
     }
   }finally{delete state.testZones}
