@@ -588,6 +588,7 @@
 .lp-local button:hover{border-color:#a34f30}
 @media(max-width:860px){.lp-local button{min-height:44px}.lp-local-control input{font-size:16px}}
 #lp-floor-live:not(:empty){border-left:3px solid #a34f30;padding:10px;background:#faf6f2;font:13px/1.45 Arial,sans-serif;overflow-wrap:anywhere}#lp-floor-live p{margin:5px 0 0;font-size:12px}
+#lp-copy-floor{color:#145c58;border:1px solid #96b5ae;background:#f4faf8;border-radius:6px;padding:8px;font-size:12px;margin:6px 0;white-space:normal}
 #lp-context-live:not(:empty){border-left:3px solid #a34f30;padding:8px 10px;background:#faf6f2;font-size:13px}#lp-context-live strong{display:block}.lp-history-lot{padding:9px 0;border-top:1px solid #e6ddd6}
 .lp-report-form,.lp-report-form .lp-more,.lp-report-form label,.lp-report-form select,.lp-report-form input{min-width:0}
 .lp-r-parking strong{display:block;margin:7px 0 3px;break-after:avoid}.lp-r-parking th{background:#f6f3ef;color:#753e2c;font-weight:650;font-size:inherit;text-align:left;padding:4px;overflow-wrap:anywhere}.lp-r-parking th:first-child{width:37%}
@@ -705,6 +706,25 @@
 
 
 <dialog id="lp-report-dialog" class="lp-library-dialog lp-report-dialog" aria-labelledby="lp-report-title"><div class="lp-dialog-header"><h2 id="lp-report-title">Ficha de pré-viabilidade</h2><button type="button" id="lp-report-close">Fechar</button></div><form id="lp-report-form" class="lp-report-form"><p id="lp-report-selection" class="lp-note"></p><label>Área do terreno / prédio (m²)<input id="lp-report-area" type="number" min="0.01" step="any" placeholder="Indicar área, se conhecida"></label><label>Uso pretendido<select id="lp-report-use"><option value="Habitação">Habitação</option><option value="Comércio / serviços">Comércio / serviços</option><option value="Indústria / logística">Indústria / logística</option><option value="Turismo">Turismo</option><option value="Outro / a definir">Outro / a definir</option></select></label><label>Operação pretendida<select id="lp-report-operation"><option>Construção nova</option><option>Ampliação / alteração</option><option>Reabilitação de edifício existente</option><option>Loteamento</option><option>Edificação de impacte relevante / semelhante a loteamento</option><option>A definir</option></select></label><p id="lp-report-point-help" class="lp-note">Só a seleção de uma parcela ou o desenho dos limites permite analisar toda a área.</p>
+<details class="lp-more" id="lp-storeys">
+<summary>ABC acima do solo · implantação × pisos</summary>
+<p class="lp-note">Para estimar a área bruta de construção (ABC), indique a implantação em m² ou em percentagem e o número de pisos, incluindo o rés do chão.</p>
+<div class="lp-park-grid">
+<label>Implantação (m²)<input id="lp-footprint-area" type="number" step="any" min="0.01" placeholder="Ex. 600"></label>
+<label>Ou % do terreno<input id="lp-footprint-test" type="number" step="any" min="0" max="100" placeholder="Ex. 40"></label>
+<label>Pisos acima do solo<input id="lp-floor-cap" type="number" min="1" step="1" placeholder="Ex. 4"></label>
+<label>Último piso (m²)<input id="lp-top-area" type="number" min="0.01" step="any" placeholder="Igual aos outros"></label>
+</div>
+<button type="button" id="lp-copy-floor" hidden></button>
+<div id="lp-floor-live" aria-live="polite"></div>
+<p class="lp-note">Se só conhecer a altura disponível, desconte a cobertura e os desníveis. Com altura e pisos, aplica-se o menor resultado.</p>
+<div class="lp-park-grid">
+<label>Altura disponível (m)<input id="lp-height-budget" type="number" step="0.001" min="0.001" placeholder="Ex. 12"></label>
+<label>Entre pavimentos (m)<input id="lp-floor-step" type="number" step="0.001" min="0.001" value="3"></label>
+<label>Rés do chão (m)<input id="lp-ground-step" type="number" step="0.001" min="0.001" placeholder="Igual aos outros"></label>
+</div>
+<p class="lp-note">Os 3 m são uma hipótese editável, incluindo laje. A altura de fachada pode ter outra base de medição.</p>
+</details>
 <details id="lp-caves" class="lp-more">
 <summary>Estacionamento potencial em cave</summary>
 <label>Área por cave (% do terreno)<input id="lp-cave-percent" type="number" step="0.01" min="0.01" max="100" placeholder="%" aria-describedby="lp-cave-results"></label>
@@ -739,19 +759,6 @@
 </div>
 <p class="lp-note" id="lp-park-law">Outros lugares de base começam em zero. Confirme acessos, circulação e admissibilidade das caves em planta. PDM de Setúbal, art. 143.º e REUMS, arts. 37.º a 40.º.</p>
 <div id="lp-park-live" class="lp-r-parking" aria-live="polite" aria-atomic="true"></div>
-</details>
-<details class="lp-more" id="lp-storeys">
-<summary>Estimar pisos e área acima do solo</summary>
-<p class="lp-note">Ensaio físico opcional. Use a altura disponível para os pisos depois de reservar espaço para a cobertura e desníveis. A altura da fachada pode ter outra base de medição.</p>
-<div class="lp-park-grid">
-<label>Altura disponível (m)<input id="lp-height-budget" type="number" step="0.001" min="0.001" placeholder="Ex. 12"></label>
-<label>Entre pavimentos (m)<input id="lp-floor-step" type="number" step="0.001" min="0.001" value="3"></label>
-<label>Rés do chão (m)<input id="lp-ground-step" type="number" step="0.001" min="0.001" placeholder="Igual aos outros"></label>
-<label>Implantação a testar (%)<input id="lp-footprint-test" type="number" step="any" min="0" max="100" placeholder="Opcional"></label>
-<label>Limite de pisos acima do solo<input id="lp-floor-cap" type="number" min="1" step="1" placeholder="Opcional"></label>
-</div>
-<p class="lp-note">Os 3 m são uma hipótese editável, incluindo laje. Conte o rés do chão como um piso. Se conhecer apenas o limite de pisos, deixe a altura disponível em branco.</p>
-<div id="lp-floor-live" aria-live="polite"></div>
 </details>
 <details class="lp-more"><summary>Simulação aritmética (opcional)</summary><p class="lp-note">Só introduza índices confirmados para o uso, operação e base de área selecionados. Não equivale a licença.</p><label>Índice de construção<input id="lp-report-ius" type="number" min="0" step="any"></label><label>Implantação máxima (%)<input id="lp-report-imp" type="number" min="0" max="100" step="any"></label><label>Referência legal / artigo e base de área<input id="lp-report-ref" type="text" maxlength="250"></label><label class="lp-v-check"><input id="lp-report-confirm" type="checkbox">Confirmo a base e aplicabilidade dos índices para esta simulação.</label></details><p id="lp-report-error" class="lp-rule-alert" hidden></p><button type="submit" id="lp-report-generate">Pré-visualizar ficha</button></form></dialog><dialog id="lp-report-preview" class="lp-library-dialog lp-report-preview" aria-labelledby="lp-preview-title"><div class="lp-dialog-header"><h2 id="lp-preview-title">Pré-visualização</h2><button type="button" id="lp-preview-close">Fechar</button></div><div class="lp-preview-actions"><button type="button" id="lp-preview-edit">Editar dados</button><button type="button" id="lp-preview-print">Imprimir / guardar PDF</button></div><div id="lp-preview-content"></div></dialog><div id="aml-print" class="sheet"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
@@ -3418,16 +3425,21 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const c=lpReportCurrent(),b=lpCaveBasis(c),field=document.getElementById("lp-cave-percent"),out=document.getElementById("lp-cave-results");
    out.replaceChildren();
    field.disabled=!!b.stop;
+   const copy=document.getElementById("lp-copy-floor");copy.hidden=true;
    if(b.stop){if(!field.dataset.edited)field.value="";out.textContent=b.stop;return;}
    const r=lpReadCaves(c);
-   if(r)lpShowCaves(out,r);
+   if(r){
+     lpShowCaves(out,r);
+     copy.hidden=false;
+     copy.textContent="Copiar da cave · testar "+r.percent.toLocaleString("pt-PT")+"% de implantação";
+   }
    else out.textContent="Indique a percentagem do terreno a testar por piso, acima de 0 e até 100%.";
  }
- function lpStoreyEstimate({area,budget,step,ground,coverage,cap}){
-   if([budget,ground,coverage,cap].every(n=>n===null))return null;
+ function lpStoreyEstimate({area,budget,step,ground,coverage,cap,base=null,top=null}){
+   if([budget,ground,coverage,cap,base,top].every(n=>n===null))return null;
    const positive=n=>Number.isFinite(n)&&n>0;
    if(cap!==null&&(!Number.isSafeInteger(cap)||cap<1))throw Error("Indique um número inteiro positivo de pisos.");
-   if(budget===null&&(ground!==null||cap===null))throw Error("Indique a altura disponível para testar a altura dos pisos, ou apenas o limite de pisos.");
+   if(budget===null&&(ground!==null||cap===null))throw Error("Indique o número de pisos ou a altura disponível. A altura do rés do chão só se aplica com a altura disponível.");
    let physical=null;
    if(budget!==null){
      const mm=n=>{
@@ -3440,10 +3452,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    const floors=physical===null?cap:cap===null?physical:Math.min(physical,cap);
    if(coverage!==null&&(!positive(coverage)||coverage>100||!positive(area)))throw Error("Para calcular a área indique o terreno em m² e uma implantação superior a 0 e até 100%.");
-   const footprint=coverage===null?null:area*coverage/100;
-   const above=footprint===null?null:footprint*floors;
+   if(base!==null&&(!positive(base)||area!==null&&base>area))throw Error("A implantação deve ser positiva e caber na área do terreno.");
+   const footprint=base??(coverage===null?null:area*coverage/100);
+   if(top!==null&&(floors<2||!positive(top)||footprint===null||top-footprint>4*Number.EPSILON*footprint))throw Error("Para um último piso recuado, indique pelo menos dois pisos e uma área até à implantação.");
+   const above=footprint===null?null:top===null?footprint*floors:footprint*(floors-1)+top;
    if(above!==null&&!Number.isFinite(above))throw Error("Verifique as dimensões do cenário.");
-   return {area,budget,step,ground:ground??step,cap,coverage,physical,floors,footprint,above};
+   return {area,budget,step,ground:ground??step,cap,coverage,physical,floors,footprint,above,top};
  }
  function lpReportArithmetic(area,ius,imp,ref,confirmed){if(ius===null&&imp===null)return null;if(!Number.isFinite(area)||area<=0||!confirmed||!String(ref||"").trim()||ius!==null&&(!Number.isFinite(ius)||ius<0)||imp!==null&&(!Number.isFinite(imp)||imp<0||imp>100))return false;const construction=ius===null?null:area*ius,footprint=imp===null?null:area*(imp/100);if(construction!==null&&!Number.isFinite(construction)||footprint!==null&&!Number.isFinite(footprint))return false;return {construction,footprint};}
 
@@ -3788,17 +3802,18 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!r)return;
    const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:3});
    const result=r.floors===0?"O rés do chão não cabe na altura indicada.":r.floors+(r.floors===1?" piso":" pisos")+(r.above===null?"":" · "+fmt(r.above)+" m² brutos acima do solo");
-   host.append(lpEl("strong","","Estimativa física · "+result));
+   host.append(lpEl("strong","",(r.above!==null&&r.floors?"ABC potencial · ":"Estimativa física · ")+result));
    const parts=[];
    if(r.physical!==null)parts.push(fmt(r.budget)+" m disponíveis, rés do chão de "+fmt(r.ground)+" m e restantes pisos de "+fmt(r.step)+" m");
-   if(r.cap!==null)parts.push("limite indicado de "+r.cap+" pisos");
-   if(r.footprint!==null)parts.push(fmt(r.area)+" m² × "+fmt(r.coverage)+"% = "+fmt(r.footprint)+" m² de implantação assumida, repetida em cada piso");
-   host.append(lpEl("p","lp-r-small",parts.join(" · ")+"."));
+   if(r.cap!==null&&r.physical!==null)parts.push("limite indicado de "+r.cap+" pisos");
+   if(r.coverage!==null)parts.push(fmt(r.area)+" m² × "+fmt(r.coverage)+"% = "+fmt(r.footprint)+" m² de implantação assumida"+(r.copied?" (cópia pontual da percentagem da cave, editável em separado)":""));
+   if(r.footprint!==null&&r.floors)parts.push(fmt(r.footprint)+" m² × "+(r.top===null?r.floors:r.floors-1)+(r.top===null?"":" + "+fmt(r.top)+" m²")+" = "+fmt(r.above)+" m²");
+   if(parts.length)host.append(lpEl("p","lp-r-small",parts.join(" · ")+"."));
    const differences=[];
    if(calc?.construction!=null&&r.above!=null&&r.above-calc.construction>=.005)differences.push("área bruta acima do solo superior em "+fmt(r.above-calc.construction)+" m² ao cálculo por índice");
    if(calc?.footprint!=null&&r.footprint!=null&&r.footprint-calc.footprint>=.005)differences.push("implantação superior em "+fmt(r.footprint-calc.footprint)+" m² à indicada na simulação aritmética");
    if(differences.length)host.append(lpEl("p","lp-rule-alert","Rever pressupostos · "+differences.join(" · ")+". Confirme se as áreas e os critérios de medição são comparáveis."));
-   host.append(lpEl("p","lp-r-small","Hipótese de pisos iguais em planta, sem caves. Não verifica alvará, regras de medição, índices, afastamentos ou estacionamento. Não determina a área autorizada."));
+   host.append(lpEl("p","lp-r-small","Sem caves. Confirme alvará, índices, regras de medição, afastamentos e estacionamento. A ABC simulada não é uma área autorizada."));
  }
  function lpLisbonComparison(section,ctx,inputs){
    const p=inputs.parking,block=lpLisbonParkingBlock(ctx);
@@ -4420,15 +4435,39 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpReportContextFields(ctx){lpContextSurvey=null;const host=document.getElementById("lp-report-context-inputs");host.replaceChildren();const profile=ctx?.zones?.length===1&&lpInterpretGate(ctx,{},false,{declared:true}).ok?lpContextInputs(ctx.zones[0].p):null;host.dataset.kind=profile?.kind||"";host.hidden=!profile;if(!profile)return;const guide=lpHeightGuide(profile);if(guide)host.append(lpEl("strong","","Edifícios de referência"),lpEl("p","lp-note",guide));else host.append(lpEl("p","lp-note","Dados opcionais para interpretar a regra específica (valores confirmados por si, não medidos pelo mapa)."));for(const field of profile.fields){const label=lpEl("label","",field.label),input=lpEl(field.type==="select"?"select":"input");if(field.type==="select"){for(const [v,t] of field.options)input.add(new Option(t,v));}else{input.type=field.type||"number";if(input.type==="number"){input.min=field.id==="neighborFloors"?"1":["roadArea","concrete"].includes(field.id)?"0":"0.01";input.step=field.id==="neighborFloors"?"1":"any";}else if(field.placeholder)input.placeholder=field.placeholder;}input.id="lp-context-"+field.id;label.append(input);host.append(label);}const label=lpEl("label","lp-v-check"),check=lpEl("input");check.type="checkbox";check.id="lp-context-verified";label.append(check,document.createTextNode("Confirmo os dados e os pressupostos regulamentares deste cenário."));host.append(label);if(guide){const out=lpEl("div");out.id="lp-context-live";out.setAttribute("aria-live","polite");host.append(out);}lpSurveyControls(ctx,profile,host);host.addEventListener("input",lpInvalidateContext,{once:false});}
  function lpInvalidateContext(e){if(e.target.id!=="lp-context-verified"){const verified=document.getElementById("lp-context-verified");if(verified)verified.checked=false;}lpRefreshContext();}
  reportArea.addEventListener("input",lpRefreshContext);
+ const footprintM=document.getElementById("lp-footprint-area"),footprintPct=document.getElementById("lp-footprint-test");
+ const floorCopy=document.getElementById("lp-copy-floor");
+ function lpSyncFootprint(changed){
+   if(changed===footprintM||changed===footprintPct){
+     footprintM.dataset.unit=changed===footprintM?"m2":"pct";
+     delete footprintM.dataset.copied;
+   }
+   const byArea=footprintM.dataset.unit==="m2",src=byArea?footprintM:footprintPct,dest=byArea?footprintPct:footprintM;
+   const area=reportArea.valueAsNumber,n=src.valueAsNumber;
+   const value=byArea?n/area*100:n*area/100;
+   dest.value=area>0&&n>0&&Number.isFinite(value)&&src.validity.valid&&(!byArea||n<=area)?String(+value.toFixed(byArea?2:5)||value):"";
+ }
+ floorCopy.onclick=()=>{
+   const r=lpReadCaves(lpReportCurrent());
+   if(!r?.percent)return;
+   footprintPct.value=String(r.percent);
+   lpSyncFootprint(footprintPct);
+   footprintM.dataset.copied="1";
+   lpRefreshStoreys();
+   document.getElementById("lp-floor-cap").focus();
+ };
+ reportForm.addEventListener("reset",()=>{delete footprintM.dataset.unit;delete footprintM.dataset.copied;});
  function lpReadStoreys(c){
    const read=id=>{
      const x=document.getElementById(id);
      if(!x.validity.valid)throw Error("Confirme os valores da estimativa de pisos.");
      return x.value===""?null:x.valueAsNumber;
    };
-   const r=lpStoreyEstimate({area:read("lp-report-area"),budget:read("lp-height-budget"),step:read("lp-floor-step"),ground:read("lp-ground-step"),coverage:read("lp-footprint-test"),cap:read("lp-floor-cap")});
+   const byArea=footprintM.dataset.unit==="m2";
+   const r=lpStoreyEstimate({area:read("lp-report-area"),budget:read("lp-height-budget"),step:read("lp-floor-step"),ground:read("lp-ground-step"),coverage:byArea?null:read("lp-footprint-test"),base:byArea?read("lp-footprint-area"):null,cap:read("lp-floor-cap"),top:read("lp-top-area")});
+   if(r)r.copied=!!footprintM.dataset.copied;
    if(r&&(!c||c.token!==reportContext?.token))throw Error("A seleção mudou. Volte a abrir a ficha.");
-   if(r?.coverage!=null&&!c.point&&(!Number.isFinite(c.total)||Math.abs(c.total-r.area)>Math.max(.01,c.total*1e-8)))throw Error("A área indicada difere dos limites desenhados. Confirme a área antes de estimar os pisos.");
+   if(r?.footprint!=null&&!c.point&&(lpCadMismatch(c)||r.area===null||!Number.isFinite(c.total)||Math.abs(c.total-r.area)>Math.max(.01,c.total*1e-8)))throw Error("A área indicada difere dos limites desenhados. Confirme a área antes de estimar os pisos.");
    return r;
  }
  function lpRefreshStoreys(){
@@ -4444,6 +4483,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    catch(e){out.textContent=e.message;}
  }
  reportForm.addEventListener("input",e=>{
+   if(e.target.matches("#lp-footprint-area,#lp-footprint-test,#lp-report-area"))lpSyncFootprint(e.target);
    if(e.target.matches("#lp-storeys input,#lp-report-area,#lp-report-ius,#lp-report-imp,#lp-report-ref,#lp-report-confirm"))lpRefreshStoreys();
  });
  reportForm.addEventListener("reset",()=>document.getElementById("lp-floor-live").replaceChildren());
