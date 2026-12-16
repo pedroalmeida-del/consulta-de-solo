@@ -464,6 +464,7 @@
 .lp-rule-card a{display:block;color:#934d34;font-size:11.5px;font-weight:650;margin:6px 0}.lp-rule-card a.lp-article-link,.lp-rule-card a.lp-legal-document{display:inline;margin:0;font:inherit;color:inherit;text-decoration:underline}
 .lp-rule-alert{font-size:12px;color:#86502c;line-height:1.5}
 .lp-gaps{color:#544331;background:#fbf7f1;border-left:3px solid #ae5b31;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.lp-gap{margin-top:5px;break-inside:avoid}.lp-gap+.lp-gap{border-top:1px solid #e8dfd3;padding-top:6px}.lp-gap a{font-weight:600;color:#844025;text-decoration:underline}.lp-gaps.lp-r-small{font-size:9pt;background:none;margin:6pt 0;padding:4pt 7pt}
+.lp-gap.lp-manual{margin:8px 0;line-height:1.55}.lp-manual>a{display:inline;font-size:12px}.lp-manual>.lp-more{margin-top:0;font-size:12px}.lp-manual>.lp-more>summary{padding:5px 0}
 .lp-rule-input{display:block;width:100%;margin:6px 0;padding:9px;border:1px solid #dfd6ce;border-radius:6px;background:#fff;font:inherit;box-sizing:border-box}
 .lp-rule-result{font-size:12px;font-weight:650;line-height:1.5;padding:9px;background:#f2e7df;border-radius:6px}
 .lp-coverage-grid{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}.lp-coverage-cell{border-top:1px solid #eee8e2;padding:8px 0}.lp-coverage-cell strong{display:block;font-size:12px}.lp-coverage-cell small{display:block;font-size:11px;color:#746b65}.lp-coverage-cell .lp-more{margin-top:3px} .lp-layer-filter[type=search]{box-sizing:border-box;width:100%;margin:7px 0;padding:8px;border:1px solid #e1dbd5;border-radius:7px;font:inherit}.lp-more a[hidden]{display:none!important}
@@ -1490,6 +1491,8 @@
   }
 
   // LP_INVENTORY_START — separate source records; never infer legal identity or spatial coverage.
+ const lpOdivelasOffice=["Odivelas · mapas e alvarás","https://www.cm-odivelas.pt/areas-de-intervencao/urbanismo/mapas-interativos-e-alvaras-de-loteamento"];
+ const lpSetubalMap=["Planta A7 · 2024","https://www.mun-setubal.pt/wp-content/uploads/2024/11/A7-Compromissos-Urbanisticos.pdf"];
   const lpInventoryFiles=["aml-augi-inventory.json","aml-loteamentos-inventory.json","seixal-loteamentos-sig.json","palmela-compromissos-urbanisticos.json","palmela-loteamentos-sig.json","setubal-loteamentos-compromissos.json","odivelas-compromissos-urbanisticos.json"];
   function lpInventoryCategory(t){const n=amlNorm(t);if(/unidade de execucao|^ue$/.test(n))return "UE";if(/augi|genese ilegal/.test(n))return "AUGI";if(/plano de pormenor|plano de urbanizacao/.test(n))return "PP / PU";if(/loteament|alvara/.test(n))return "Loteamentos / alvarás";if(/^pip$/.test(n))return "PIP";return "Outros compromissos";}
   function lpInventoryNormId(x){return String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/\s+/g,"").trim();}
@@ -1539,8 +1542,32 @@
       base.links=base.links.filter(Boolean);base.permits=base.permits.filter(x=>x.trim()&&!/^(?:null|n\/a|-)$/i.test(x));if(!base.name)base.name=base.permits.length?"Alvará "+base.permits.join(", "):base.process?"Processo "+base.process:base.type+(base.ref?" · "+base.ref:"");rows.push(base);
     }return rows;
   }
+  // Reutilizar cada inventário com resposta válida. Ao reabrir a pesquisa tentar apenas os ficheiros que falharam.
+  const lpInventoryParts=new Map();
   let lpInventoryPromise=null;
-  function lpLoadInventory(){if(!lpInventoryPromise)lpInventoryPromise=Promise.allSettled(lpInventoryFiles.map(async path=>{const res=await fetch("./data/"+path);if(!res.ok)throw Error("HTTP "+res.status);const data=await res.json();if(!Array.isArray(data.records))throw Error("Inventário inválido");return lpInventoryRows(data,path);})).then(parts=>({rows:parts.flatMap(x=>x.status==="fulfilled"?x.value:[]),unavailable:parts.flatMap((x,i)=>x.status==="rejected"?[lpInventoryFiles[i]]:[])})).catch(e=>{lpInventoryPromise=null;throw e;});return lpInventoryPromise;}
+  function lpLoadInventory(retry=false){
+    if(lpInventoryPromise&&(!retry||![...lpInventoryParts.values()].some(p=>p.failed)))return lpInventoryPromise;
+    lpInventoryPromise=Promise.allSettled(lpInventoryFiles.map(path=>{
+      const prev=lpInventoryParts.get(path);
+      if(prev&&!(retry&&prev.failed))return prev.promise;
+      const item={failed:false};
+      item.promise=fetch("./data/"+path).then(async res=>{
+        if(!res.ok)throw Error("HTTP "+res.status);
+        const data=await res.json();
+        if(!Array.isArray(data.records)||!data.records.length)throw Error("Inventário inválido");
+        return lpInventoryRows(data,path);
+      }).catch(e=>{item.failed=true;throw e;});
+      lpInventoryParts.set(path,item);
+      return item.promise;
+    })).then(parts=>{
+      const unavailable=parts.flatMap((x,i)=>x.status==="rejected"?[lpInventoryFiles[i]]:[]);
+      for(const note of document.querySelectorAll(".lp-gap [data-permit-file]")){
+        if(!note.closest("#aml-print,#lp-preview-content"))note.hidden=!unavailable.includes(note.dataset.permitFile);
+      }
+      return {rows:parts.flatMap(x=>x.status==="fulfilled"?x.value:[]),unavailable};
+    });
+    return lpInventoryPromise;
+  }
   function lpHistoricalLots(node,h){
     const detail=lpDetail("Consultar lotes históricos · "+h.lots.map(l=>l.number).join(" e "),"lp-more");
     const fmt=n=>n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1557,12 +1584,20 @@
     node.append(detail);
   }
   function lpInventoryCard(r,showMunicipio=true){const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year?"Ano indicado: "+r.year:"",r.freguesia,r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else node.append(lpEl("p","lp-note",r.note));const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
+  // Na pesquisa manual, aceitar zeros à esquerda. A associação automática continua a exigir o identificador exato.
   function lpInventorySearch(r,terms){
     if(r.historical&&terms.some((t,i)=>t==="lote"&&/^\d+$/.test(terms[i+1])&&!r.historical.lots.some(l=>l.number===Number(terms[i+1]))))return false;
     const text=amlNorm([r.name,r.municipio,r.process,...r.permits,r.freguesia,r.ref,r.type,r.historical?.title,...(r.historical?.lots||[]).map(l=>"lote "+l.number)].join(" "));
-    return terms.every(t=>/^\d+\/(?:[a-z]+\/)?\d+$/.test(t)?text.split(/[^a-z0-9/]+/).includes(t):text.includes(t));
+    const key=x=>x.replace(/^0+(?=\d+\/)/,"");
+    return terms.every(t=>/^\d+\/(?:[a-z]+\/)?\d+$/.test(t)?text.split(/[^a-z0-9/]+/).some(x=>key(x)===key(t)):text.includes(t));
   }
-  async function lpMountInventory(host,municipality=""){host.replaceChildren(lpEl("p","lp-note","A carregar registos municipais…"));try{const data=await lpLoadInventory();if(!host.isConnected)return;host.replaceChildren();const city=lpEl("select","lp-library-select"),type=lpEl("select","lp-library-select"),q=lpEl("input","lp-layer-filter"),status=lpEl("p","lp-note"),list=lpEl("div","lp-plan-list"),pagebar=lpEl("div","lp-library-page");city.add(new Option("Todos os concelhos",""));for(const m of [...new Set(data.rows.map(r=>r.municipio))].sort((a,b)=>a.localeCompare(b,"pt")))city.add(new Option(titleCase(m),m));city.value=municipality;type.add(new Option("Todos os tipos",""));for(const k of [...new Set(data.rows.map(r=>r.category))].sort())type.add(new Option(k,k));q.type="search";q.placeholder="Alvará, processo, freguesia ou designação";q.setAttribute("aria-label","Pesquisar registos");city.setAttribute("aria-label","Concelho");type.setAttribute("aria-label","Tipo de registo");const controls=lpEl("div","lp-library-controls");controls.append(city,type,q);host.append(lpEl("p","lp-note","Inventários auxiliares — cada linha representa um registo de fonte, não necessariamente um instrumento distinto. Não certifica vigência nem sobreposição territorial."),controls,status,list,pagebar);if(data.unavailable.length)host.prepend(lpEl("p","lp-rule-alert","Fontes indisponíveis: "+data.unavailable.join(", ")));let page=0;function render(){const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);const rows=data.rows.filter(r=>(!city.value||r.municipio===city.value)&&(!type.value||r.category===type.value)&&lpInventorySearch(r,terms));const count=Math.max(1,Math.ceil(rows.length/25));page=Math.min(Math.max(0,page),count-1);status.textContent=rows.length+" registos na seleção · "+data.rows.length+" registos de fonte no total";list.replaceChildren(...rows.slice(page*25,(page+1)*25).map(r=>lpInventoryCard(r,!city.value)));if(!rows.length)list.append(lpEl("p","lp-note","Sem registos no inventário disponível. Não significa inexistência de títulos."));const prev=lpEl("button","","Anterior"),next=lpEl("button","","Seguinte");prev.type=next.type="button";prev.disabled=page===0;next.disabled=page>=count-1;prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};pagebar.replaceChildren(prev,lpEl("span","","Página "+(page+1)+" / "+count),next);}for(const el of [city,type,q])el.addEventListener(el===q?"input":"change",()=>{page=0;render();});render();}catch(e){if(host.isConnected)host.replaceChildren(lpEl("p","lp-rule-alert","Inventários indisponíveis; consultar fontes oficiais."));}}
+  async function lpMountInventory(host,municipality="",filter={}){const loading=lpEl("p","lp-note","A carregar registos municipais…");host.replaceChildren(loading);try{const data=await lpLoadInventory(true);if(!loading.isConnected)return;host.replaceChildren();const city=lpEl("select","lp-library-select"),type=lpEl("select","lp-library-select"),q=lpEl("input","lp-layer-filter"),status=lpEl("p","lp-note"),list=lpEl("div","lp-plan-list"),pagebar=lpEl("div","lp-library-page");city.add(new Option("Todos os concelhos",""));for(const m of [...new Set(data.rows.map(r=>r.municipio))].sort((a,b)=>a.localeCompare(b,"pt")))city.add(new Option(titleCase(m),m));if(municipality&&![...city.options].some(o=>o.value===municipality))city.add(new Option(titleCase(municipality),municipality));city.value=municipality;type.add(new Option("Todos os tipos",""));for(const k of [...new Set(data.rows.map(r=>r.category))].sort())type.add(new Option(k,k));const category=filter.type??(municipality==="setubal"?"Loteamentos / alvarás":"");if(category&&![...type.options].some(o=>o.value===category))type.add(new Option(category,category));type.value=category;q.type="search";q.value=filter.query||"";q.placeholder="Alvará, processo, freguesia ou designação";q.setAttribute("aria-label","Pesquisar registos");city.setAttribute("aria-label","Concelho");type.setAttribute("aria-label","Tipo de registo");const controls=lpEl("div","lp-library-controls");controls.append(city,type,q);host.append(lpEl("p","lp-note","Inventários auxiliares — cada linha representa um registo de fonte, não necessariamente um instrumento distinto. Não certifica vigência nem sobreposição territorial."),controls,status,list,pagebar);if(data.unavailable.length){
+       const alert=lpEl("div","lp-rule-alert","Alguns inventários não abriram. ");
+       if(municipality==="setubal"&&data.unavailable.includes("setubal-loteamentos-compromissos.json"))amlLink(alert,...lpSetubalMap);
+       if(municipality==="odivelas"&&data.unavailable.includes("aml-loteamentos-inventory.json"))amlLink(alert,...lpOdivelasOffice);
+       const retry=lpEl("button","locbtn","Tentar de novo");retry.type="button";retry.onclick=()=>lpMountInventory(host,city.value,{query:q.value,type:type.value});
+       alert.append(retry);host.prepend(alert);
+     }let page=0;function render(){const terms=amlNorm(q.value).split(/\s+/).filter(Boolean);const rows=data.rows.filter(r=>(!city.value||r.municipio===city.value)&&(!type.value||r.category===type.value)&&lpInventorySearch(r,terms));const count=Math.max(1,Math.ceil(rows.length/25));page=Math.min(Math.max(0,page),count-1);status.textContent=rows.length+" registos na seleção · "+data.rows.length+" registos de fonte no total";list.replaceChildren(...rows.slice(page*25,(page+1)*25).map(r=>lpInventoryCard(r,!city.value)));if(!rows.length)list.append(lpEl("p","lp-note","Sem registos no inventário disponível. Não significa inexistência de títulos."));const prev=lpEl("button","","Anterior"),next=lpEl("button","","Seguinte");prev.type=next.type="button";prev.disabled=page===0;next.disabled=page>=count-1;prev.onclick=()=>{page--;render();};next.onclick=()=>{page++;render();};pagebar.replaceChildren(prev,lpEl("span","","Página "+(page+1)+" / "+count),next);}for(const el of [city,type,q])el.addEventListener(el===q?"input":"change",()=>{page=0;render();});render();if(municipality)q.focus();}catch(e){if(host.isConnected)host.replaceChildren(lpEl("p","lp-rule-alert","Inventários indisponíveis; consultar fontes oficiais."));}}
   function lpAttachInventory(parent,pr,d,key){if(!/loteament|alvar|augi|compromiss|execu/i.test(d?.label||""))return;const fields=Object.fromEntries(lpFields(pr)),process=fields["Processo"],permit=fields["Alvará n.º"];if(pr.lpPermitConflict||(!process&&!permit&&d?.id!=="slot"))return;const host=lpEl("div","lp-zone-docs");parent.append(host);lpLoadInventory().then(data=>{if(!host.isConnected)return;const rows=lpInventoryForFeature(data.rows,key,pr,d,fields);if(!rows.length){host.remove();return;}
     for(const row of rows.filter(r=>r.documented))host.append(lpEl("p","lp-note",row.note));
     const more=lpDetail("Registos com referência coincidente ("+rows.length+")","lp-more");more.append(lpEl("p","lp-note","Correspondência exata de número de processo ou alvará no mesmo concelho. Confirmar identidade, título e limites; não é uma validação espacial."));for(const r of rows.slice(0,20))more.append(lpInventoryCard(r,false));if(rows.length>20)more.append(lpEl("p","lp-note","Consultar os restantes registos na Biblioteca."));host.append(more);}).catch(()=>host.remove());}
@@ -2524,7 +2559,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const lpMunicipalAudit={"alcochete":"Instrumentos municipais identificados; REST exige autenticação. Incidência automática por confirmar.","almada":"ARU e zona de pressão urbanística testadas no navegador; AUGI/loteamentos confirmados na fonte, validação visual a concluir.","amadora":"Catálogo e documentação identificados; serviço vetorial municipal não confirmado.","barreiro":"Documentação municipal e SNIG; serviço municipal sem resposta na verificação.","cascais":"AUGI em dados abertos; outros instrumentos têm lacunas de cobertura vetorial.","lisboa":"Camadas municipais de planos e operações urbanísticas; confirmar cobertura e vigência por instrumento.","loures":"Camadas municipais de planeamento identificadas; cobertura não exaustiva.","mafra":"Serviço municipal com PDM e POC identificado; unidades de execução por confirmar geometricamente.","moita":"Metadados SNIG de PDM, REN e CRUS; não identificámos PU/PP no catálogo consultado.","montijo":"ARU e cedências: consulta de atributos confirmada, incluindo processos e referências documentais; validação visual a concluir.","odivelas":"Documentação identificada; serviço municipal sem resposta na verificação.","oeiras":"Fontes GeoJSON indisponíveis (HTTP 517 na verificação); consulta manual disponível.","palmela":"Loteamentos e lotes testados; PIP e licenças de construção em consulta opcional, validade a confirmar.","seixal":"UE e UOPG com designação e código confirmados; camadas de loteamentos e AUGI configuradas.","sesimbra":"Documentação identificada; serviço vetorial municipal não confirmado.","setubal":"Documentação e catálogo identificados; geoportal sem resposta utilizável na verificação.","sintra":"Fontes públicas de PP/PU e suspensão parcial configuradas; serviço UE exige autenticação.","vila franca de xira":"Catálogo documental municipal; serviço vetorial específico ainda não confirmado."};
  const coverage=lpDetail("Cobertura dos 18 municípios","lp-layer-group");coverage.append(lpEl("p","lp-note","Versão da consulta: 15/12/2026 · triagem jurídica documental e correção do PDM de Sintra."));const coverageTable=lpEl("div","lp-coverage-grid");const municipalNames=Object.keys(cities).sort((a,b)=>a.localeCompare(b,"pt"));for(const name of municipalNames){const cell=lpEl("div","lp-coverage-cell");const configured=layers.filter(d=>d.group===name);const testedIds=new Set(["plot","plotes","pcanlotes","pcanue","pbacue","pimplant","slot","saugi","lpp","lpu","laru","laugi","louopg","losuopg","almAru","almAugi","almZpu","snpp","snpu","snSusp","maru","mced","sue","suopg","pPip"]);const tested=configured.filter(d=>testedIds.has(d.id)).length;cell.append(lpEl("strong","",name),lpEl("small","",configured.length?configured.length+" camadas configuradas"+(tested?" · "+tested+" com consulta ou esquema testado":" · validação a completar"):"Documentação disponível · integração vetorial municipal por confirmar"));cell.append(lpEl("p","lp-note",lpMunicipalAudit[amlNorm(name)]||"Validação em curso."));const list=amlDocs[amlNorm(name)]||[];if(list.length){let more=lpDetail("Documentos oficiais","lp-more");list.forEach(([label,url])=>amlLink(more,label,url));cell.append(more);}coverageTable.append(cell);}coverage.append(lpEl("p","lp-note","Todos os concelhos têm CRUS e acesso às condicionantes nacionais. A contagem indica configuração, não cobertura exaustiva ou validação jurídica."),coverageTable);root.append(coverage);
  const filter=document.getElementById("lp-layer-filter");filter.oninput=()=>{let q=amlNorm(filter.value);for(const [name,group] of layerGroups){let n=0;for(const row of group.querySelectorAll(".aml-layer")){row.hidden=!!q&&!amlNorm(name+" "+row.textContent).includes(q);if(!row.hidden)n++;}group.hidden=!!q&&!n&&!amlNorm(name).includes(q);if(q&&n)group.open=true;}};
- const libPanel=document.getElementById("lp-document-library");let libMounted=false;const libMain=document.getElementById("lp-library-main"),libDocTab=document.getElementById("lp-library-doc-tab"),libInvTab=document.getElementById("lp-library-inv-tab");function lpSwitchLibrary(inv){libDocTab.setAttribute("aria-pressed",String(!inv));libInvTab.setAttribute("aria-pressed",String(inv));const mount=lpEl("div");libMain.replaceChildren(mount);if(inv)lpMountInventory(mount);else lpMountLibrary(mount);}libDocTab.onclick=()=>lpSwitchLibrary(false);libInvTab.onclick=()=>lpSwitchLibrary(true);document.getElementById("lp-open-library").onclick=()=>{if(!libPanel.open)libPanel.showModal();if(!libMounted){libMounted=true;lpSwitchLibrary(false);}};document.getElementById("lp-close-library").onclick=()=>libPanel.close();const toolsPanel=document.getElementById("lp-tools");document.getElementById("lp-open-layers").onclick=()=>{if(localView&&!drawing){goToPointSection("lp-local");}else lpAllLayers();};document.getElementById("lp-open-draw").onclick=()=>{if(!drawing)toolsPanel.open=true;document.getElementById("aml-draw").click();};document.getElementById("lp-open-pdf").onclick=()=>document.getElementById("aml-export").click();
+ const libPanel=document.getElementById("lp-document-library");let libMounted=false;const libMain=document.getElementById("lp-library-main"),libDocTab=document.getElementById("lp-library-doc-tab"),libInvTab=document.getElementById("lp-library-inv-tab");function lpSwitchLibrary(inv,city=""){libDocTab.setAttribute("aria-pressed",String(!inv));libInvTab.setAttribute("aria-pressed",String(inv));const mount=lpEl("div");libMain.replaceChildren(mount);if(inv)lpMountInventory(mount,city);else lpMountLibrary(mount);}libDocTab.onclick=()=>lpSwitchLibrary(false);libInvTab.onclick=()=>lpSwitchLibrary(true);document.getElementById("lp-open-library").onclick=()=>{if(!libPanel.open)libPanel.showModal();if(!libMounted){libMounted=true;lpSwitchLibrary(false);}};document.getElementById("lp-close-library").onclick=()=>libPanel.close();const toolsPanel=document.getElementById("lp-tools");document.getElementById("lp-open-layers").onclick=()=>{if(localView&&!drawing){goToPointSection("lp-local");}else lpAllLayers();};document.getElementById("lp-open-draw").onclick=()=>{if(!drawing)toolsPanel.open=true;document.getElementById("aml-draw").click();};document.getElementById("lp-open-pdf").onclick=()=>document.getElementById("aml-export").click();
  const pointNav=document.getElementById("lp-nav"),sectionChoice=document.getElementById("lp-section-choice");
  function goToPointSection(id){
    const panel=pointNav.closest(".panel"),mobile=window.innerWidth<=860;
@@ -2974,7 +3009,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const documented=lpLotDocument(ctx);
    const change=lpRenChanges(ctx),action=change&&!ctx.lotOrigin&&!lpCadMismatch(ctx)&&!ctx.residuals?.length&&ctx.complete&&ctx.zones.length===1&&!ctx.hits.some(h=>lpReportKind(h)==="instrument"||lpReportKind(h)==="restriction"&&!h.d.renChange)?change:lpReportNextAction(ctx);
    const checkMap=!ctx.lotOrigin&&outdated&&single&&split&&!lpCadMismatch(ctx)&&!ctx.missing.length&&!gap&&!ran&&!ctx.hits.some(h=>["instrument","procedure","restriction"].includes(lpReportKind(h)));
-   const todo=checkMap?"A cartografia pode estar desatualizada. Consulte a planta municipal em vigor"+(line?" e a carta da REN":"")+".":action;
+   const todo=checkMap?"Mapa possivelmente desatualizado. Verifique o PDM"+(line?" e a carta da REN":"")+".":action;
    const title=checkMap&&status.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":status.status;
    next.append(lpEl("strong","",title),document.createTextNode(todo));
    const alerts=[];
@@ -3723,6 +3758,31 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    })[id]||"";
  }
  const lpPalmelaOffice=["Palmela · consultar alvarás no Balcão Único","https://www.cm-palmela.pt/viver/noticias/2025/noticia/alvaras-de-loteamento-consulte-no-menu-balcao-unico"];
+ const lpSetubalRequests=[
+   ["Consultar processo e planta","https://www.mun-setubal.pt/central_documental/urbanismo-requerimentos-tipo-consulta-de-processo-artigo-110-o-do-rjue/"],
+   ["Certidão de vigência","https://www.mun-setubal.pt/central_documental/certidao-de-alvara-de-loteamento/"]
+ ];
+ function lpPermitAccess(row,town,links){
+   const file=town==="setubal"?"setubal-loteamentos-compromissos.json":"aml-loteamentos-inventory.json";
+   const note=lpEl("span",""," A lista local de alvarás não abriu.");
+   note.dataset.permitFile=file;
+   note.hidden=!lpInventoryParts.get(file)?.failed;
+   row.append(note);
+   const menu=links?row:lpDetail("Consultar alvarás de "+titleCase(town),"lp-more");
+   if(!links){
+     const search=lpEl("button","locbtn","Pesquisar na biblioteca");
+     search.type="button";
+     search.onclick=()=>{
+       if(!libPanel.open)libPanel.showModal();
+       libMounted=true;
+       lpSwitchLibrary(true,town);
+     };
+     menu.append(search);row.append(menu);
+   }
+   if(town==="setubal")for(const [label,url] of lpSetubalRequests){
+     if(links)menu.append(" · ");amlLink(menu,label,url);links?.remember(url);
+   }
+ }
  function lpSourceGaps(municipalities,sources,data){
    const names=new Set(municipalities.map(amlNorm).filter(Boolean)),groups=new Map();
    for(const {d} of sources){
@@ -3737,18 +3797,18 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      else if(d.documentUrl)link=[d.group==="Condicionantes APA"?"APA · consultar planos costeiros":"Consultar fonte oficial",d.documentUrl];
      else if(d.group==="Condicionantes APA")link=["APA · consultar inundações",d.url];
      else link=["Geoportal SNIT · consultar cartografia","https://snit-mais.dgterritorio.gov.pt/PortalSNIT/"];
-     const permit=local&&name==="palmela"&&lpReportIsPermit(d);
-     const key=permit?"palmela-permit":local?name:link[1];
+     const permit=local&&(name==="palmela"&&lpReportIsPermit(d)||name==="odivelas"&&d.id==="odlot");
+     const key=permit?name+"-permit":local?name:link[1];
      if(!groups.has(key))groups.set(key,{local,link,failed:[],partial:[]});
      const group=groups.get(key);
-     if(permit)group.link=lpPalmelaOffice;
+     if(permit)group.link=name==="palmela"?lpPalmelaOffice:lpOdivelasOffice;
      (result?group.partial:group.failed).push(d.label);
    }
    return [...groups].map(([key,{local,link,failed,partial}])=>{
      const lines=[],labels=[...new Set([...failed,...partial])],detail=labels.length>3;
      if(failed.length)lines.push("Não foi possível consultar agora · "+(detail?failed.length+" camadas":[...new Set(failed)].join(", "))+".");
      if(partial.length)lines.push("Resposta parcial · "+(detail?partial.length+" camadas":[...new Set(partial)].join(", "))+".");
-     return {local,link,message:(local?titleCase(key==="palmela-permit"?"palmela":key)+" · ":"")+lines.join(" "),
+     return {local,link,message:(local?titleCase(key.replace(/-permit$/,""))+" · ":"")+lines.join(" "),
        detail:detail?[failed.length?"Sem resposta · "+[...new Set(failed)].join(", "):"",partial.length?"Resposta parcial · "+[...new Set(partial)].join(", "):""].filter(Boolean):[]};
    });
  }
@@ -3869,7 +3929,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      "vila franca de xira":manual
    };
    for(const name of new Set((ctx.municipalities||[]).map(amlNorm))){
-     if(Object.hasOwn(limits,name))gaps.push({general:limits[name]===manual,message:titleCase(name)+" · "+limits[name],link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]]});
+     if(name==="setubal"&&ctx.zones.some(({p})=>amlNorm(p?.municipio)==="setubal"&&amlNorm(p?.classe_2021).startsWith("solo urbano"))&&
+        !ctx.hits.some(h=>amlNorm(h.d.group)==="setubal"&&lpReportIsPermit(h.d)))
+       gaps.push({message:"Setúbal · sem delimitação automática. Consulte os planos municipais e a planta de loteamentos.",link:lpSetubalMap});
+     else if(Object.hasOwn(limits,name))gaps.push({general:limits[name]===manual,message:titleCase(name)+" · "+limits[name],link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]]});
      if(name==="oeiras"&&!ctx.hits.some(h=>lpReportIsPermit(h.d)))
        gaps.push({message:"Oeiras · loteamentos sem consulta automática. O portal municipal não respondeu no teste de acesso.",link:["Oeiras Interativa · verificar loteamentos","https://oeirasinterativa.oeiras.pt/#/ig/home"]});
    }
@@ -3927,6 +3990,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      gaps.push({message:"Estacionamento · confirme a zona na carta.",link:lpParkingSheet});
    }
    if(!gaps.length)return;
+   if(!links&&gaps.length===1&&gaps[0].link===lpSetubalMap){
+     const row=lpEl("div","lp-note lp-gap lp-manual","Consulta manual · ");
+     amlLink(row,"Planos",lpMapPortals.setubal);row.append(" · ");
+     amlLink(row,"Planta A7",lpSetubalMap[1]);
+     lpPermitAccess(row,"setubal",null);
+     host.append(row);
+     return;
+   }
    if(!links&&gaps.length===1&&gaps[0].general){
      const row=lpEl("div","lp-note lp-gap");
      amlLink(row,"Limites dos planos municipais · consulta manual",gaps[0].link[1]);
@@ -3946,7 +4017,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const row=lpEl("div","lp-gap");
      row.append(lpEl("span","",[...messages].join(" "))," ");
      amlLink(row,...link);links?.remember(link[1]);
+     if(link===lpSetubalMap){row.append(" · ");amlLink(row,"Planos municipais",lpMapPortals.setubal);links?.remember(lpMapPortals.setubal);}
      if(link===lpParkingSheet){row.append(" · ");amlLink(row,...lpParkingKey);if(!ctx.pending)row.append(lpSheetLocator(ctx));}
+     if(link===lpSetubalMap||link===lpOdivelasOffice)lpPermitAccess(row,link===lpSetubalMap?"setubal":"odivelas",links);
      if(details.length){
        const extra=links?row:lpDetail("Ver camadas afetadas","lp-more");
        for(const label of details)extra.append(lpEl("div","",label));
@@ -5320,6 +5393,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    const lotReference=lpLotQuestion(ctx);
    const split176=lotReference?.split176;
+   let inventory=null;try{inventory=await lpLoadInventory();}catch{}
    lpShowGaps(report,ctx,links);
    const identity=lpEl("div","lp-r-identity"),left=lpEl("div");identity.append(left,await lpReportLocationMap(ctx));report.append(identity);
    lpReportTable(left,[["Uso / operação",inputs.use+" · "+inputs.operation],[areaLabel,ctx.point?(inputs.area?m2(inputs.area):"Não indicada"):m2(ctx.total)],...(!ctx.point&&inputs.area&&Math.abs(inputs.area-ctx.total)>.01?[["Área indicada pelo utilizador",m2(inputs.area)+" (não altera a geometria)"]]:[]),...(inputs.existing!==null?[["Construção existente (declarada)",m2(inputs.existing)]]:[]),...(inputs.target!==null?[["Construção total pretendida",m2(inputs.target)]]:[]),...(inputs.dwellings!==null?[["Fogos pretendidos",String(inputs.dwellings)]]:[])]);
@@ -5360,7 +5434,6 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(ctx.residuals?.length)report.append(lpEl("p","lp-r-small",lpResidualNotice(ctx.residuals)));
    let library=null;try{library=await lpLoadLibrary();}catch{}
    let planDocs=null;try{planDocs=await loadSnitRecon();}catch{}
-   let inventory=null;try{inventory=await lpLoadInventory();}catch{}
    const linkedPermits=new Set();
    function parentSuppliesDocuments(pr,d,docs){
      if(d.id!=="plotes"||pr.lpPermitConflict||!pr.n_processo)return false;

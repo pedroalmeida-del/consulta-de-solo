@@ -618,6 +618,65 @@ async function verifyZoneGap({page,select}){
   await closeDialogs(page);
 }
 
+async function verifyPermitLookup({page,select}){
+  const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
+  const results=page.locator('#lp-library-main .lp-library-entry');
+  const quick=page.locator('#lp-point-quick');
+  const open=async (town,city)=>{
+    await quick.getByText('Consultar alvarás de '+town,{exact:true}).click();
+    await quick.getByRole('button',{name:'Pesquisar na biblioteca'}).click();
+    await search.waitFor();
+    assert.equal(await page.locator('#lp-library-main select[aria-label="Concelho"]').inputValue(),city);
+  };
+  const setubal=fixtures.find(x=>x.municipio==='setubal');
+  const report=page.locator('#lp-preview-content'),notice='A lista local de alvarás não abriu.';
+  const path='**/data/setubal-loteamentos-compromissos.json',fail=r=>r.abort('failed');
+  let seixal=0;
+  const count=r=>{if(r.url().includes('seixal-loteamentos-sig'))seixal++;};
+  page.on('request',count);
+  await page.route(path,fail);
+  try{
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(setubal);
+    await preview(page);
+    for(const scope of [quick,report])assert.ok(await scope.getByText(notice,{exact:true}).isVisible());
+    await closeDialogs(page);
+    await open('Setúbal','setubal');
+    await search.fill('1/75');
+  }finally{await page.unroute(path,fail);}
+  await page.locator('#lp-library-main').getByRole('button',{name:'Tentar de novo'}).click();
+  await search.waitFor();
+  page.off('request',count);
+  assert.equal(seixal,1);
+  assert.equal(await search.inputValue(),'1/75');
+  assert.equal(await page.locator('#lp-library-main [aria-label="Tipo de registo"]').inputValue(),'Loteamentos / alvarás');
+  assert.equal(await results.count(),2);
+  assert.equal(await results.locator('a[href$="pdf#page=9"]').count(),2);
+  await page.locator('#lp-close-library').click();
+  await preview(page);
+  for(const scope of [quick,report])assert.equal(await scope.getByText(notice,{exact:true}).isVisible(),false);
+  assert.doesNotMatch(await report.innerText(),/01\/75|Pesquisar na biblioteca/);
+  for(const scope of [quick,report])for(const part of ['A7-Compromissos-Urbanisticos','certidao-de-alvara-de-loteamento','consulta-de-processo-artigo-110'])
+    assert.equal(await scope.locator('a[href*="'+part+'"]').count(),1,part);
+  await closeDialogs(page);
+  const od=fixtures.find(x=>x.municipio==='odivelas');
+  const route='**/UrbanismoINTERnet/MapServer**';
+  const unavailable=r=>r.abort('failed');
+  await page.route(route,unavailable);
+  try{
+    await select(od);
+    await open('Odivelas','odivelas');
+    await search.fill('1/77 arroja');
+    assert.equal(await results.count(),1);
+    await page.locator('#lp-close-library').click();
+    await preview(page);
+    for(const scope of [quick,report])assert.equal(await scope.locator('a[href$="mapas-interativos-e-alvaras-de-loteamento"]').count(),1);
+    await closeDialogs(page);
+  }finally{await page.unroute(route,unavailable);}
+  await select(od);
+  assert.equal(await quick.locator('a[href$="mapas-interativos-e-alvaras-de-loteamento"]').count(),0);
+}
+
 async function verifyMunicipalGap({page,select}) {
   const palmela=fixtures.find(f=>f.municipio==='palmela');
   const pattern='https://geoportal.cm-palmela.pt/arcgis/rest/services/**';
@@ -872,7 +931,8 @@ async function verifyLandSummary({page,state}){
       assert.equal(visible.match(/Espaços Habitacionais/g)?.length,1);
       assert.match(visible,/Setúbal[\s\S]*Tipo I[\s\S]*Área de construção por confirmar[\s\S]*carta da REN/);
       assert.doesNotMatch(visible,/Cálculo agregado|inventário da DGT|Regime de edificabilidade|Síntese de viabilidade/);
-      assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.offsetHeight<390));
+      const size=await card.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,height:el.offsetHeight}));
+      assert(size.scroll<=size.width+1&&size.height<390,JSON.stringify(size));
     }
     await card.locator('.lp-land-law>summary').click();
     assert.match(await card.innerText(),/Regime de edificabilidade/);
@@ -881,6 +941,7 @@ async function verifyLandSummary({page,state}){
     Object.assign(props,{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço agrícola'});
     await analyse();
     assert.match(await card.innerText(),/Regime restritivo/);
+    assert.equal(await card.locator('a[href*="A7-Compromissos"]').count(),0);
     Object.assign(props,{municipio:'Montijo',dtcc:'1507',classe_2021:'Solo Urbano',categoria_2021:'Espaço Verde',designacao_no_plano:'Espaço verde urbano'});
     await analyse();
     assert.match(await card.innerText(),/interdição de loteamento e de construção.*exceção/);
@@ -2456,6 +2517,7 @@ async function run() {
     await verifyLisbonParking(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
+    await verifyPermitLookup(harness);
     await verifyZoneGap(harness);
     await verifyUnreadableClassification(harness);
     await verifyLisbonPlans(harness);
