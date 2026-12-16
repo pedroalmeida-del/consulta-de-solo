@@ -4022,6 +4022,34 @@ async function verifyPalmelaMixed({page,state}){
   }finally{delete state.testZones;await closeDialogs(page);}
 }
 
+async function verifyAreaQueue({page,state}){
+  const sample=fixtures.find(f=>f.municipio==='sintra'),parcel=feature(sample);
+  const calls=[],pattern='https://sig.cm-sintra.pt/**/query?*';
+  let release;
+  const blocked=new Promise(resolve=>{release=resolve});
+  const hold=async route=>{
+    calls.push(new URL(route.request().url()).pathname);
+    await blocked;
+    await route.fulfill({json:collection(),headers:cors});
+  };
+  state.testZones=[parcel];
+  await page.route(pattern,hold);
+  try{
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'sintra.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(parcel))
+    });
+    const pending=page.locator('#aml-area-results .lp-decision');
+    await pending.getByText(/Sintra.*A verificar condicionantes/).waitFor({timeout:5000});
+    await page.waitForFunction(()=>document.querySelector('#aml-area-results')?.innerText.includes('camadas consultadas'),null,{timeout:5000});
+    assert.equal(new Set(calls).size,5);
+    assert.equal(await pending.locator('.lp-area-split').count(),0);
+    release();
+    await pending.locator('.lp-area-split').waitFor({timeout:5000});
+    assert.equal(calls.length,5);
+    assert.doesNotMatch(await pending.innerText(),/A verificar condicionantes/);
+  }finally{release();delete state.testZones;await page.unroute(pattern,hold);}
+}
 async function verifyAreaSplit({page,state}){
   const fixture=fixtures.find(f=>f.municipio==='seixal');
   const parcel=feature(fixture),[x]=fixture.pt;
@@ -4335,6 +4363,7 @@ async function run() {
     await verifyVillages(harness);
     await verifyUrbanMix(harness);
     await verifyGeometricCross(harness);
+    await verifyAreaQueue(harness);
     await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
   } finally {

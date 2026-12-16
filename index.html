@@ -3858,7 +3858,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     method.append(lpEl("p","aml-note","Áreas indicativas calculadas sobre uma esfera em WGS84. Podem diferir das medições em PT-TM06. As percentagens de camadas diferentes podem sobrepor-se."));
     const decision=lpEl("section","lp-rule-card lp-decision"),law=lpDetail("Parâmetros e regulamento do PDM","lp-land-detail lp-land-law");
     const crusRow=hitRow("PDM / CRUS","A consultar classificação e qualificação…");law.append(crusRow);
-    decision.append(hero,lpEl("p","lp-note","A consultar o plano e as condicionantes…"));areaOut.append(decision,law);
+    const pendingSummary=lpEl("p","lp-note","A consultar o plano e as condicionantes…");
+    decision.append(hero,pendingSummary);areaOut.append(decision,law);
     const areaData=new Map(),zoneRules=[],residuals=[];let crusComplete=false,zoneCoverage=0,zoneOverlap=0;
     // Só para uma repetição pedida no mesmo perímetro. Nunca partilhado entre seleções.
     const answers=previous?.parcel===parcel?previous.answers:new Map();
@@ -3901,6 +3902,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          let hit=lpEl("div","lp-area-class");hit.append(lpEl("strong","",changes.length?"CRUS 2025 · "+k:k),lpEl("span","",metric(t,g,total)));box.append(hit);let docs=lpDetail("Regulamento desta classificação","lp-more");docs.append(amlDocumentBox(pr));box.append(docs);sumArea+=area;zoneRules.push({p:pr,area,versionUnique:versions.size===1});if(versions.size===1){const law=lpRegulatoryBox(pr,null);if(law)box.append(law);}else box.append(lpEl("p","lp-note","Versões cartográficas distintas; não calcular índices."));}}
        const cov=clipUnion(t,parcel,data.features);zoneCoverage=cov?t.area(cov):0;zoneOverlap=Math.max(0,sumArea-zoneCoverage);crusComplete=!data.limited&&zoneCoverage>=total*.999&&zoneOverlap<=Math.max(.05,total*.001);box.append(hitRow("Área com dados CRUS",metric(t,cov,total)));if(zoneOverlap>Math.max(.05,total*.001))box.append(hitRow("Sobreposição de classificações","Há "+fmtArea(zoneOverlap)+" de duplicação geométrica entre classes; não somar capacidades."));if(!data.limited&&(!cov||t.area(cov)<total*0.999))box.append(hitRow("Área sem cobertura CRUS devolvida",fmtArea(Math.max(0,total-(cov?t.area(cov):0)))));
        crusRow.replaceWith(box);
+       if(crusComplete&&Math.abs(total-zoneCoverage)<=.01&&zoneOverlap<=.01&&zoneRules.length===1&&zoneRules[0].versionUnique&&!lpZoneRevised(zoneRules[0])&&!residuals.length){
+         const p=zoneRules[0].p;
+         pendingSummary.textContent=titleCase(p.municipio)+" · "+lpReportZoneLabel(p)+" · A verificar condicionantes…";
+       }
       }catch(e){
         if(seq!==areaSeq)return;
         crusUnreadable=!!crusData||!!e?.unreadable||e instanceof SyntaxError;
@@ -3930,7 +3935,23 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       areaData.set(s.d.id,{d:s.d,g,cultural:data.cultural,unreadable:data.unreadable,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&data.unreadable?"Geometria inválida · consulta parcial":!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
       const next=hitRow(s.d.label,info,g?features:[],s.d);if(area>0){row.remove();layers.append(next);}else row.replaceWith(next);
     }catch(e){if(seq===areaSeq){areaIssues.set(s.d.id,e?.sourceIssue);failures.add(s.d.id);answers.delete(s.d.id);areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
-    let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
+    // Evitar que um serviço municipal lento ocupe toda a fila das fontes nacionais.
+    const municipal=[],other=[];
+    for(const [index,fn] of work.entries()){
+      const layer=chosen[index-1]?.d;
+      (layer&&munis.has(amlNorm(layer.group))&&layer.type==="arc"&&layer.ids?.length===1?municipal:other).push(fn);
+    }
+    const worker=async(queue)=>{
+      while(seq===areaSeq&&queue.length)await queue.shift()();
+    };
+    if(municipal.length>=4){
+      // Duas filas nacionais imediatas e até duas adicionais à medida que a fila municipal esvazia.
+      const local=Array.from({length:Math.min(5,municipal.length)},async(_,i)=>{
+        await worker(municipal);
+        if(i<2)await worker(other);
+      });
+      await Promise.all([...local,worker(other),worker(other)]);
+    }else await Promise.all(Array.from({length:4},()=>worker(work)));
     if(seq===areaSeq){for(const x of areaData.values()){if(!x.g||["omit","context"].includes(lpReportKind(x)))continue;const a=t.area(x.g);if(a>0&&a<=.01)residuals.push(x.d.label);}
       const lotOverlap=lpLotOverlap(t,areaData,total);
       let exactLot=lotOverlap&&lotOverlap.common/lotOverlap.area>=.999&&lotOverlap.common/total>=.999?
