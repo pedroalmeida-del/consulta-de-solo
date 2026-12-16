@@ -204,13 +204,27 @@ for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
  }
 }
 const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
-const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
+const ogcStart=html.indexOf('let lpNextDgtRetry='),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
 assert(matchedStart>=0&&matchedEnd>matchedStart&&ogcStart>=0&&ogcEnd>ogcStart,'OGC source missing');
 const sourceDGT='https://ogcapi.dgterritorio.gov.pt/collections/';
 const descriptor={d:{url:sourceDGT+'crus/items'}};
 const zoneFeatures=[{id:1},{id:2}];
 const next=[{rel:'next',href:'?offset=1'}];
 const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,matchedEnd)+html.slice(ogcStart,ogcEnd)+'return ogcFeatures;');
+{
+ const srup={d:{url:sourceDGT+'srup_ren_areal/items'}};
+ for(const reason of [new Error("HTTP 403"),new Error("HTTP 429"),new SyntaxError("JSON inválido")]){
+   let calls=0;
+   const lookup=runOgc(async()=>{calls++;throw reason;},v=>new URLSearchParams(v),sourceDGT);
+   await assert.rejects(lookup(srup,'-9,38,-8,39'),reason);
+   assert.equal(calls,1);
+ }
+ const controller=new AbortController();
+ let calls=0;
+ const lookup=runOgc(async()=>{calls++;controller.abort();throw new TypeError("fetch");},v=>new URLSearchParams(v),sourceDGT);
+ await assert.rejects(lookup(srup,'-9,38,-8,39',controller.signal),TypeError);
+ assert.equal(calls,1);
+}
 const pages=async(responses)=>runOgc(async()=>{
  assert(responses.length,'unexpected additional OGC page');
  return responses.shift();
@@ -327,6 +341,28 @@ assert.equal(env.contextScenario({profile:{kind:"alcocheteUC",cap:3},values:{nei
 assert.equal(env.contextScenario({profile:{kind:"alcocheteUC",cap:4},values:{neighborFloors:2},verified:true,area:null}).value,2);
 assert(interpret("loures","colmatar-a","Loteamento").scenarios.some(x=>x.value===1400&&/não apenas habitação/.test(x.condition)));
 assert(interpret("moita","habitacional-2","Loteamento").scenarios.some(x=>x.value===13&&/10–13 fogos/.test(x.condition)));
+{
+  // Documentos associados a contornos, sem alimentar limites de capacidade.
+  const rows=read("data/palmela-loteamentos-sig.json").records;
+  const contours=vm.runInContext("lpLotContours",env);
+  for(const [id,n,process,permit] of [[17,"6","L-19/84","125"],[23,"7","L-19/84","125"],[22,"1","L-19/84","125"],
+     [6235,"11","L-49/82","176"],[11835,"11A","L-49/82","176"],[6838,"6","L-009/94","204"]]){
+    const p={objectid:id,n_lote:n,n_processo:process,id_lote:process+"_"+n};
+    const a=rows.find(p=>p.numalvara===permit);
+    const lot={properties:p,geometry:{type:"Polygon",coordinates:[[...contours[id],contours[id][0]]]}};
+    const lots={d:{id:"plotes",scope:"lot"},features:[lot]};
+    const operations={d:{id:"plot",scope:"operation"},features:[{properties:a}],covering:[a.objectid]};
+    const sample={...base,municipalities:["palmela"],hits:[lots,operations],exactLot:{properties:p,d:lots.d}};
+    assert.match(env.lpLotQuestion(sample).message,new RegExp("Alvará "+permit+" · lote "+n+" ·"));
+    assert.equal(env.lpLotQuestion({...sample,exactLot:null}),null);
+    assert.equal(env.lpLotQuestion({...sample,lotCheck:{mismatch:true}}),null);
+    assert.equal(env.lpLotQuestion({...sample,hits:[lots,{...operations,covering:[]}]}),null);
+    assert.equal(env.lpLotQuestion({...sample,hits:[lots,{...operations,limited:true}]}),null);
+    assert.equal(env.lpLotQuestion({...sample,hits:[lots,{...operations,features:[{properties:{...a,alteracoes:99}}]}]}),null);
+    lot.geometry.coordinates[0][1]=[0,0];
+    assert.equal(env.lpLotQuestion(sample),null);
+  }
+}
 const realPalmela=read("data/palmela-loteamentos-sig.json").records.find(x=>x.objectid===1214);
 assert.equal(realPalmela.nprocesso,"L-30/01");assert.equal(realPalmela.numalvara,"247");
 const realPlanDocs=[realPalmela.plantasintesepdf,realPalmela.plantasintesedwf].map(url=>({type:"plan",url}));

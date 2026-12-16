@@ -141,6 +141,7 @@ async function installRoutes(context, state, vendor) {
     if (url.hostname === 'ogcapi.dgterritorio.gov.pt' && /^\/collections\/[\w-]+\/items$/.test(url.pathname)) {
       if (url.pathname === unavailablePath && state.failRen) {
         state.renFailures++;
+        if(state.failRen==='once'&&state.renFailures===2)return payload(collection([]));
         return payload({title: 'REN temporariamente indisponível (simulado)'}, 503);
       }
       if (url.pathname === unavailablePath && state.localTest) {
@@ -433,8 +434,12 @@ async function verifyRen(harness) {
   }
 
   try {
+    await select(palmela,'once');
+    assert.equal(state.renFailures,2);
+    assert.doesNotMatch(await page.locator('#lp-pq-findings').innerText(),/Não foi possível consultar agora · REN/);
+    assert.match(await quickCapacity.innerText(),expectedCapacity);
     await select(palmela, true);
-    assert(state.renFailures > 0, 'A aplicação deve tentar consultar a REN e receber HTTP 503');
+    assert.equal(state.renFailures,2,'A falha persistente da REN deve parar na segunda tentativa');
     await verifyIdentity(page, palmela, true);
     const failure=/Não foi possível consultar agora · REN — área vetorial/u;
     assert.match(await page.locator('#lp-pq-findings').innerText(),failure);
@@ -1174,6 +1179,21 @@ async function verifyPermit220({page,state,select}){
       state.lotLayers[3]=[bad];await select(sample);
       assert.equal(await capacity.locator('.lp-lot-document').count(),0);
     }
+    const unclear={...op,properties:{objectid:733,nprocesso:'L-24/82',sitproc:'Informação não disponível'}};
+    state.lotLayers={0:[op,unclear],3:[lot]};
+    await select(sample);
+    const gaps=page.locator('#lp-pq-findings .lp-gaps');
+    assert.match(await gaps.innerText(),/L-24\/82/);
+    assert.equal(await gaps.locator('a[href$="alvara_220_adt8.pdf"]').count(),1);
+    assert.equal(await capacity.locator('.lp-lot-document').count(),0);
+    await preview(page);
+    const report=page.locator('#lp-preview-content');
+    assert.equal(await report.locator('.lp-gaps a[href$="alvara_220_adt8.pdf"]').count(),1);
+    assert.equal(await report.locator('.lp-lot-document').count(),0);
+    await closeDialogs(page);
+    await number.fill('42');
+    assert.equal(await gaps.locator('a[href$="alvara_220_adt8.pdf"]').count(),0);
+    state.lotLayers[0]=[op];
     state.lotLayers[3]=[lot];state.testZones=[{...feature(sample),geometry:op.geometry}];
     await select(sample);
     assert.match(await capacity.innerText(),/250 m² de habitação/);

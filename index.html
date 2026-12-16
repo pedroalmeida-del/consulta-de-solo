@@ -2276,7 +2276,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  ];
  const state={}; let lpPointSnapshot=null,lpAreaSnapshot=null,lpQuickKey="",lpPointLookupFailed=false,lpCrusStatus=""; let currentMunicipality=[], pointReady=false, areaReady=false, clickSeq=0, clickController=null, selected=null, areaSeq=0, areaController=null, selectedParcel=null, pickParcel=false,geometryValid=false;
  const params=o=>new URLSearchParams(o).toString();
- async function get(url,signal){const ctrl=new AbortController();const abort=()=>ctrl.abort();if(signal?.aborted)ctrl.abort();else signal?.addEventListener("abort",abort,{once:true});const timer=setTimeout(()=>ctrl.abort(),25000);try{const res=await fetch(url,{signal:ctrl.signal});if(!res.ok)throw Error("HTTP "+res.status);return res;}finally{clearTimeout(timer);signal?.removeEventListener("abort",abort);}}
+ async function get(url,signal){const ctrl=new AbortController();const abort=()=>ctrl.abort();if(signal?.aborted)ctrl.abort();else signal?.addEventListener("abort",abort,{once:true});const timer=setTimeout(()=>ctrl.abort(),25000);try{const res=await fetch(url,{signal:ctrl.signal});if(!res.ok){const error=Error("HTTP "+res.status);error.temporary=[502,503,504].includes(res.status)&&!res.headers.has("Retry-After");throw error;}return res;}finally{clearTimeout(timer);signal?.removeEventListener("abort",abort);}}
  async function json(url,signal){let j=await (await get(url,signal)).json();if(j.error)throw Error(j.error.message||"Erro da fonte");return j;}
  function setStatus(s,t){s.status.textContent=t;}
  const layerGroups=new Map();let currentGroup=root;
@@ -2375,12 +2375,28 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return {features,limited:j.features.length>=500||Number(j.numberMatched)>j.features.length};
  }
  function lpCheckPolygonData(d,remote){if(d.type!=="FeatureCollection"||!Array.isArray(d.features))throw Error("GeoJSON inválido");if(remote){if(!d.features.length)throw Error("Ficheiro vazio; cobertura não confirmada");if(d.crs&&!/4326|CRS84/i.test(JSON.stringify(d.crs)))throw Error("CRS não suportado; requer WGS84");for(const f of d.features){if(!["Polygon","MultiPolygon"].includes(f.geometry?.type))throw Error("Geometria poligonal não confirmada");const pts=f.geometry.coordinates.flat(Infinity);if(!pts.length||pts.length%2||pts.some((v,i)=>!Number.isFinite(v)||(i%2?(v<36.8||v>42.2):(v< -9.8||v> -6))))throw Error("Coordenadas incompatíveis com Portugal continental em WGS84");}}return d.features;}
+ // A DGT pode falhar no fim de um grupo de pedidos simultâneos.
+ // Espaçar uma única segunda tentativa por página, sem refazer as restantes consultas.
+ let lpNextDgtRetry=0;
+ async function lpSrupPage(url,signal){
+   try{return await json(url,signal);}
+   catch(error){
+     if(signal?.aborted||!url.startsWith(sourceDGT+"srup_")||navigator.onLine===false||
+        !(error instanceof TypeError||error.temporary))throw error;
+     const now=Date.now(),retry=Math.max(now+950,lpNextDgtRetry);
+     if(retry-now>4000)throw error;
+     lpNextDgtRetry=retry+250;
+     await new Promise(resolve=>setTimeout(resolve,retry-now));
+     if(signal?.aborted)throw error;
+     return json(url,signal);
+   }
+ }
  async function ogcFeatures(s,bbox,signal){
    if(s.d.type==="local"){if(!s.cache){let d=await json(s.d.url,signal);s.cache=lpCheckPolygonData(d,s.d.remote);}let b=bbox.split(",").map(Number);let features=s.cache.filter(f=>{let g=f.geometry;if(!g)return false;let pts=g.coordinates.flat(Infinity);let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(let i=0;i<pts.length;i+=2){x0=Math.min(x0,pts[i]);x1=Math.max(x1,pts[i]);y0=Math.min(y0,pts[i+1]);y1=Math.max(y1,pts[i+1]);}return x1>=b[0]&&x0<=b[2]&&y1>=b[1]&&y0<=b[3];});return {features,limited:false};}
    const features=[];
    let url=s.d.url+"?"+params({bbox,limit:500,f:"json"}),pages=0,matched=0,incomplete=false;
    while(url&&pages++<4){
-     const page=await json(url,signal);
+     const page=await lpSrupPage(url,signal);
      if(!Array.isArray(page.features))throw Error("Resposta inválida");
      if(s.d.linear||s.d.id==="cad"){
        const n=page.numberMatched;
@@ -3609,6 +3625,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }
    }
    if(unknown.size)gaps.push({message:(unknown.size===1?"Processo ":"Processos ")+[...unknown].sort().join(", ")+" · a Câmara não indica o estado no mapa. Confirme a relação com o terreno.",link:lpPalmelaOffice});
+   const question=lpLotQuestion(ctx);
+   if(question)gaps.push(question);
    return gaps;
  }
  function lpShowGaps(host,ctx,links=null){
@@ -3794,11 +3812,56 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       !["","L-16/97"].includes(String(p.n_processo??"").trim())||!["","L-16/97_41"].includes(String(p.id_lote??"").trim())||
       p.numalvara!=null&&String(p.numalvara)!=="220"||p.alteracoes!=null&&String(p.alteracoes)!=="8"||
       g?.type!=="Polygon"||g.coordinates.length!==1)return false;
+   return lpSameContour(g,ref);
+ }
+ function lpSameContour(g,ref){
+   if(g?.type!=="Polygon"||g.coordinates?.length!==1||!ref)return false;
    const ring=g.coordinates[0];
    if(ring.length!==ref.length+1||ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])return false;
    const same=(a,b)=>Math.abs(a[0]-b[0])<1e-6&&Math.abs(a[1]-b[1])<1e-6;
    const start=ref.findIndex(v=>same(v,ring[0]));
    return start>=0&&[1,-1].some(step=>ref.every((_,i)=>same(ring[i],ref[(start+step*i+ref.length)%ref.length])));
+ }
+ // Referências documentais para esclarecer divergências. Não alimentam os cálculos.
+ const lpLotContours={
+   17:[[-9.0117427,38.5995072],[-9.0111271,38.5995308],[-9.0111762,38.5997478],[-9.0112992,38.6002953],[-9.0113974,38.6002645],[-9.0113883,38.6002593],[-9.0113845,38.6002536],[-9.0113182,38.5999688],[-9.0116914,38.599878],[-9.0116711,38.5997594],[-9.0117846,38.5997496]],
+   22:[[-9.011384,38.5999528],[-9.0113182,38.5999688],[-9.0113845,38.6002536],[-9.0113883,38.6002593],[-9.0113974,38.6002645],[-9.011529,38.6002232],[-9.0116451,38.6001868],[-9.0115058,38.5999231]],
+   23:[[-9.0111762,38.5997478],[-9.010944,38.5997738],[-9.0110568,38.6003713],[-9.0112992,38.6002953]],
+   6235:[[-8.9454473,38.6028785],[-8.9455582,38.6031698],[-8.9456966,38.603149],[-8.9455877,38.6028569]],
+   6838:[[-8.9117592,38.6247289],[-8.9117762,38.624731],[-8.9119293,38.6247503],[-8.9119575,38.6246125],[-8.9118045,38.6245932],[-8.9117875,38.624591]],
+   11835:[[-8.9454473,38.6028785],[-8.9453099,38.6028996],[-8.9453276,38.602945],[-8.9453738,38.6030637],[-8.9454231,38.6031902],[-8.9455582,38.6031698]]
+ };
+ function lpLotQuestion(c){
+   if(!c.hits?.length||c.pending||c.lotCheck?.mismatch||c.lotOrigin&&!c.lotOrigin.matched||lpMissingLots(c)||c.residuals?.length||
+      lpParkingMunicipality(c)!=="palmela")return null;
+   const layers=c.hits.filter(h=>h.d.scope==="lot"),operations=c.hits.filter(h=>["plot","slot","odlot"].includes(h.d.id));
+   if(layers.length!==1||layers[0].d.id!=="plotes"||layers[0].limited||layers[0].features.length!==1||
+      operations.length!==1||operations[0].d.id!=="plot"||operations[0].limited)return null;
+   const f=layers[0].features[0],p=f.properties||{},id=Number(p.objectid),number=String(p.n_lote||"").trim();
+   if(p.lpPermitConflict||c.point&&(!c.p||!lpGeometryCovers(f.geometry,c.p.lng,c.p.lat,true))||
+      !c.point&&(!c.exactLot||Number(c.exactLot.properties.objectid)!==id))return null;
+   const parents=operations[0].features.filter(x=>amlNorm(x.properties?.sitproc)==="emissao de alvara");
+   if(parents.length!==1)return null;
+   const parent=parents[0],a=parent.properties,permit=String(a.numalvara);
+   if(c.point?!lpGeometryCovers(parent.geometry,c.p.lng,c.p.lat,true):!operations[0].covering?.includes(Number(a.objectid)))return null;
+   const ref=(key,message,label)=>({message:"Alvará "+permit+" · lote "+number+" · "+message,
+     link:[label,"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_"+permit+"_"+key+".pdf"]});
+   if(id===4194&&lpParent220(a)&&lpReference220(f)&&operations[0].features.length>1)
+     return ref("adt8","confirme o aditamento face aos processos sobrepostos.","Ver 8.º aditamento");
+   const row=({
+     22:[13,"125","L-19/84","2","1"],17:[13,"125","L-19/84","2","6"],23:[13,"125","L-19/84","2","7"],
+     6235:[1313,"176","L-49/82","11","11"],11835:[1313,"176","L-49/82","11","11A"],
+     6838:[1180,"204","L-9/94","3","6"]
+   })[id];
+   const clean=s=>String(s||"").trim().replace(/^L-0+/,"L-");
+   if(!row||row[0]!==Number(a.objectid)||row[1]!==permit||row[2]!==a.nprocesso||row[3]!==String(a.alteracoes)||
+      row[4]!==number||clean(p.n_processo)!==a.nprocesso||clean(p.id_lote)!==a.nprocesso+"_"+number||
+      lpPalmelaIndex(a.docalvara)!==permit||p.numalvara!=null&&String(p.numalvara)!==permit||
+      p.alteracoes!=null&&String(p.alteracoes)!==row[3]||!lpSameContour(f.geometry,lpLotContours[id]))return null;
+   if(id===22)return ref("alt1","a planta indica 686,80 m² e o contorno mede cerca de 668 m². Confirme os limites e se os 347 m² incluem os anexos.","Ver alteração do lote 1");
+   if(permit==="125")return ref("adt1","as áreas do aditamento de 1989, da planta e do mapa divergem. Peça o quadro em vigor.","Ver aditamento dos lotes 6 e 7");
+   if(permit==="176")return ref("adt11","o aditamento separa os lotes 11 e 11A. A planta indica 420 m² para cada um. O contorno mede cerca de "+(number==="11"?"415":"406")+" m². Confirme os limites.","Ver 11.º aditamento");
+   return ref("adt2","o aditamento refere 7 fogos. Confirme o uso dos 90 m² e os lugares de estacionamento numa cópia legível da planta.","Ver 2.º aditamento");
  }
  function lpMissingLots(c){return c.missing?.some(label=>/lotes de alvar|processos de loteamento|parâmetros máximos dos lotes/i.test(label));}
  function lpLotDocument(c){
