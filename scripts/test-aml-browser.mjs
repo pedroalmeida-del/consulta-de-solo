@@ -931,7 +931,8 @@ async function verifyLandSummary({page,state}){
       assert.equal(visible.match(/Espaços Habitacionais/g)?.length,1);
       assert.match(visible,/Setúbal[\s\S]*Tipo I[\s\S]*Área de construção por confirmar[\s\S]*carta da REN/);
       assert.doesNotMatch(visible,/Cálculo agregado|inventário da DGT|Regime de edificabilidade|Síntese de viabilidade/);
-      assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.offsetHeight<390));
+      const size=await card.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,height:el.offsetHeight}));
+      assert(size.scroll<=size.width+1&&size.height<390,JSON.stringify(size));
     }
     await card.locator('.lp-land-law>summary').click();
     assert.match(await card.innerText(),/Regime de edificabilidade/);

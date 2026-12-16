@@ -3009,7 +3009,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const documented=lpLotDocument(ctx);
    const change=lpRenChanges(ctx),action=change&&!ctx.lotOrigin&&!lpCadMismatch(ctx)&&!ctx.residuals?.length&&ctx.complete&&ctx.zones.length===1&&!ctx.hits.some(h=>lpReportKind(h)==="instrument"||lpReportKind(h)==="restriction"&&!h.d.renChange)?change:lpReportNextAction(ctx);
    const checkMap=!ctx.lotOrigin&&outdated&&single&&split&&!lpCadMismatch(ctx)&&!ctx.missing.length&&!gap&&!ran&&!ctx.hits.some(h=>["instrument","procedure","restriction"].includes(lpReportKind(h)));
-   const todo=checkMap?"A cartografia pode estar desatualizada. Consulte a planta municipal em vigor"+(line?" e a carta da REN":"")+".":action;
+   const todo=checkMap?"Mapa possivelmente desatualizado. Verifique o PDM"+(line?" e a carta da REN":"")+".":action;
    const title=checkMap&&status.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":status.status;
    next.append(lpEl("strong","",title),document.createTextNode(todo));
    const alerts=[];
@@ -3991,9 +3991,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(!gaps.length)return;
    if(!links&&gaps.length===1&&gaps[0].link===lpSetubalMap){
-     const row=lpEl("div","lp-note lp-gap lp-manual","Verificar limites manualmente · ");
+     const row=lpEl("div","lp-note lp-gap lp-manual","Consulta manual · ");
      amlLink(row,"Planos",lpMapPortals.setubal);row.append(" · ");
-     amlLink(row,"Loteamentos A7",lpSetubalMap[1]);
+     amlLink(row,"Planta A7",lpSetubalMap[1]);
      lpPermitAccess(row,"setubal",null);
      host.append(row);
      return;
