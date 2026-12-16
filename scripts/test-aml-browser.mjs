@@ -310,7 +310,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     for(const sheet of ['PDM1506_992025_Or_1.jpg','pdm1506_992025_or_1_leg.jpg'])
       assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='moita'),sheet);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(['lisboa','setubal','moita'].includes(fixture.municipio)?2:0));
-    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
+    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed||fixture.municipio==='sintra'?1:0);
+    assert.equal(await scope.locator('a[href$="1111_REN_shp_1e0f7b8h.zip"]').count(),Number(fixture.municipio==='sintra'));
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
     if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
   }
