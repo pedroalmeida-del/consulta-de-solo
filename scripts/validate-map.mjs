@@ -7,6 +7,19 @@ const html=fs.readFileSync('index.html','utf8');
 for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].entries()){
  if(!/\bsrc\s*=/.test(m[1])&&m[2].trim())new vm.Script(m[2],{filename:'inline-'+i+'.js'});
 }
+{
+  const c=vm.createContext({lpAreaLabel:String,lpMissingLots:()=>false});
+  vm.runInContext(html.slice(html.indexOf('function lpLotOverlap('),html.indexOf('function lpAreaDecision(')),c);
+  const feature={area:600,properties:{n_lote:'41'}};
+  const check=(total,area,x={})=>c.lpLotExtent({lotOverlap:c.lpLotOverlap({area:f=>f.area},
+    new Map([['lot',{d:{scope:'lot',id:'plotes'},features:[feature],g:{area},...x}]]),total)});
+  assert.match(check(300,300),/50% do lote/);
+  assert.match(check(800,600),/75% do terreno/);
+  assert.match(check(500,300),/50% do lote e 60% do terreno/);
+  for(const x of [{limited:true},{unreadable:true},{features:[feature,feature]},{d:{scope:'lot',id:'pcanlotes'}}])
+    assert.equal(check(500,300,x),'');
+  for(const area of [0,.001,599.5,600])assert.equal(check(600,area),'');
+}
 for(const f of fs.readdirSync('data').filter(n=>n.endsWith('.json')))read('data/'+f);
 const b=read('data/aml-snit-reconciliation.json'),r=read('data/aml-pdm-parameter-rules.json'),c=read('data/aml-crus-designation-coverage.json'),m=read('data/aml-document-coverage-manifest.json');
 assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
@@ -52,8 +65,8 @@ assert(!env.lpRevokedPlan('Moita','PP Quinta da Fonte da Prata Norte'));
   const index=new Map(acts.map(r=>[Number(r.title.match(/(\d+)\/2022/)[1]),r]));
   assert.equal(acts.length,21);
   const match=vm.runInContext('('+html.slice(html.indexOf('function lpDocZoneMatches('),html.indexOf('function lpPlanDocsForHit('))+')',env);
-  const linked=plans.filter(r=>r.mapMatch?.act);
-  assert.deepEqual(linked.map(p=>p.mapMatch.code).sort(),['143','148','163','180','187','190']);
+  const linked=[...plans,...b.candidates.filter(c=>c.municipio==='Lisboa').flatMap(c=>c.documentCandidates).filter(r=>r.mapMatch?.layer==='lpu')].filter(r=>r.mapMatch?.act);
+  assert.deepEqual(linked.map(p=>p.mapMatch.code).sort(),['009','009','143','148','163','180','187','190']);
   for(const r of linked){
     const {layer,code,name,act}=r.mapMatch;
     const pr={COD_SIG:code,NOME:name,ESTADO:'Eficaz',PUBLICACAO:'Aviso n.º '+act};
