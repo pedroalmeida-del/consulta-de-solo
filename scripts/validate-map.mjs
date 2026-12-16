@@ -133,6 +133,28 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
  assert(Math.sqrt(residuals.reduce((sum,r)=>sum+r*r,0)/residuals.length)<.88);
  assert.throws(()=>env.lpSheetPixel([-9.15,38.72]),/Fora da folha/);
  assert.throws(()=>env.lpSheetPixel([NaN,NaN]),/Fora da folha/);
+ // Dez cruzes de controlo fora do ajuste, centros de píxel em cada recorte SNIT 129/2026.
+ // SHA-256 C2.1 9ef4537f131ebaca721cf8d1cc5fa7d7fa89b63806c43c40311b37d83beaf879
+ // SHA-256 C3.6 73650db6d20350643fa98eeb137670e5ca4254855b9933004b0df1a4ca6b4e4d
+ const checkSetubal=[
+   [-77500,-122500,470.1797,358.1899,470.1855,358.1641],
+   [-62500,-122500,2501.2942,358.2468,2501.2942,358.2468],
+   [-57500,-122500,3178.3378,358.2512,3178.3378,358.2512],
+   [-72500,-125000,1147.2318,696.69,1147.2314,696.6897],
+   [-80000,-130000,131.9353,1373.6411,132.0614,1373.6252],
+   [-77500,-132500,470.282,1712.1407,470.5005,1712.1327],
+   [-70000,-132500,1485.702,1712.1562,1485.702,1712.1562],
+   [-67500,-132500,1824.2651,1712.1575,1824.2651,1712.1575],
+   [-62500,-132500,2501.2887,1712.16,2501.2887,1712.16],
+   [-55000,-132500,3516.5614,1712.152,3516.9169,1712.5735]
+ ];
+ for(const [e,n,x1,y1,x2,y2] of checkSetubal){
+   const [x,y]=env.lpSetubalPixel([e,n]);
+   assert(Math.hypot(x-.5-x1,y-.5-y1)*7.387<1.7);
+   assert(Math.hypot(x-.5-x2,y-.5-y2)*7.387<3.8);
+ }
+ assert.throws(()=>env.lpSetubalPixel([-8.893,38.5243]),/Fora da folha/);
+ assert.throws(()=>env.lpSetubalPixel([NaN,NaN]),/Fora da folha/);
 }
 {
   // Registos do SIG municipal. Só a sobreposição é simulada neste teste.

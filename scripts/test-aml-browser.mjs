@@ -304,7 +304,9 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="edital_36_ribeira"]').count(),0);
     for(const sheet of ['PDM1106_1312020_Or_7.jpg','pdm1106_1312020_or_7_leg.jpg'])
       assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='lisboa'),sheet);
-    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(fixture.municipio==='lisboa'?2:0));
+    for(const sheet of ['PDM1512_1292026_Or_C2.1.jpg','pdm1512_1292026_or_c2.1_leg.jpg'])
+      assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='setubal'),sheet);
+    assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(['lisboa','setubal'].includes(fixture.municipio)?2:0));
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
     if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
@@ -619,15 +621,29 @@ async function verifyPlanSheets({page,select}){
     }
     await page.reload({waitUntil:'domcontentloaded'});
     await select(fixtures.find(f=>f.municipio==='setubal'));
-    const soil='a[href*="C2.1-Classificacao"]',industry='a[href*="C3.6-SARUP"]';
-    await point.locator(soil).waitFor();
+    const soil='a[href$="PDM1512_1292026_Or_C2.1.jpg"]',industry='a[href$="PDM1512_1292026_Co_C3.6.jpg"]';
+    await point.locator(soil).waitFor({state:'attached'});
     assert.equal(await point.locator(industry).count(),0);
     await page.locator('#lp-pq-use').selectOption({label:'Indústria / logística'});
-    await point.locator(industry).waitFor();
-    await preview(page);
-    assert.equal(await report.locator(soil).count(),1);
-    assert.equal(await report.locator(industry).count(),1);
-    await closeDialogs(page);
+    await point.locator(industry).waitFor({state:'attached'});
+    const frame=point.locator('details').filter({has:page.locator(soil)}).filter({hasText:'Ver ponto · C2.1'}).last();
+    const sheet='**/PDM1512_1292026_Or_C2.1.jpg';
+    let requests=0;
+    const fail=r=>{requests++;return r.fulfill({body:png,contentType:'image/png'});};
+    await page.route(sheet,fail);
+    try{
+      await frame.locator('summary').click();
+      await frame.getByText(/Não foi possível localizar/).waitFor();
+      assert.equal(requests,1);
+      assert.equal(await frame.locator('canvas').count(),0);
+      assert.equal(await frame.locator('a[href*="C2.1-Classificacao"]').count(),1);
+      await preview(page);
+      assert.equal(await report.locator(soil).count(),1);
+      assert.equal(await report.locator(industry).count(),1);
+      assert.equal(await report.locator('a[href*="1512_1292026_"][href$="_leg.jpg"]').count(),2);
+      assert.match(await report.innerText(),/Não foi possível localizar a seleção nesta cópia/);
+      await closeDialogs(page);
+    }finally{await page.unroute(sheet,fail);}
     assert.equal(calls.length,2,'Abertura de imagens só a pedido');
   }finally{await page.unroute(pattern,image);await page.reload({waitUntil:'domcontentloaded'});}
 }
@@ -894,7 +910,7 @@ async function verifyPermitLookup({page,select}){
   const results=page.locator('#lp-library-main .lp-library-entry');
   const quick=page.locator('#lp-point-quick');
   const open=async (town,city)=>{
-    await quick.getByText('Consultar alvarás de '+town,{exact:true}).click();
+    await quick.getByText(city==='setubal'?/^Consultar (planos e )?alvarás de Setúbal$/: 'Consultar alvarás de '+town,{exact:true}).click();
     await quick.getByRole('button',{name:'Pesquisar na biblioteca'}).click();
     await search.waitFor();
     assert.equal(await page.locator('#lp-library-main select[aria-label="Concelho"]').inputValue(),city);
@@ -1768,12 +1784,15 @@ async function verifyPermit209({page,select,state}){
     await closeDialogs(page);
     await number.fill('66');
     assert.match(await capacity.innerText(),/4 fogos.*terciário.*6 fogos/);
+    const copies='a[href*="procedure_id=T0JQI0UjRk5DIzI"]';
+    assert.equal(await capacity.locator(copies).count(),1);
     assert.doesNotMatch(await capacity.innerText(),/3 pisos · 6 fogos/);
     await page.locator('#lp-pq-pdf').click();
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.match(await pdf.innerText(),/4 fogos.*terciário.*6 fogos/);
     assert.match(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
+    assert.equal(await pdf.locator(copies).count(),1);
     const lotSources=pdf.locator('.lp-lot-document');
     assert.equal(await lotSources.locator('a[href*="loteamento_alvara_planta/ps_L-4_84_alt4.pdf"]').count(),1);
     assert.equal(await lotSources.locator('a[href*="loteamentos/pdf/ps_L-4_84_alt4.pdf"]').count(),1);
@@ -1782,6 +1801,7 @@ async function verifyPermit209({page,select,state}){
     await closeDialogs(page);
     await number.fill('64');
     assert.match(await capacity.innerText(),/Alvará 209 · lote 64/);
+    assert.equal(await capacity.locator(copies).count(),0);
     assert.match(await capacity.innerText(),/3 pisos · 6 fogos/);
     for(const n of [54,55,56,57,58,59,60,61,62,63,67,68,69]){
       await number.fill(String(n));
@@ -1808,6 +1828,7 @@ async function verifyPermit209({page,select,state}){
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.match(await pdf.innerText(),warning);
+    assert.equal(await pdf.locator(copies).count(),1);
     assert.match(await pdf.locator('a[href="'+index+'"]').first().innerText(),/Consultar título e alterações/i);
     assert.doesNotMatch(await pdf.innerText(),/duas plantas municipais indicam 6 fogos/);
     await closeDialogs(page);
