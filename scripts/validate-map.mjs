@@ -10,6 +10,18 @@ for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
 for(const f of fs.readdirSync('data').filter(n=>n.endsWith('.json')))read('data/'+f);
 const b=read('data/aml-snit-reconciliation.json'),r=read('data/aml-pdm-parameter-rules.json'),c=read('data/aml-crus-designation-coverage.json'),m=read('data/aml-document-coverage-manifest.json');
 assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
+const sheets=read('data/aml-plan-catalog.json').records;
+assert.equal(new Set(sheets.map(rec=>rec.id)).size,sheets.length);
+for(const {id,endpoint,sheet,code,version,type} of sheets){
+  assert(b.candidates.some(plan=>plan.id===id&&plan.type===type&&plan.code===code&&plan.version===version),id);
+  assert(/^https:\/\/servicos\.dgterritorio\.pt\/sdisnitwms(pp6|pu7)_\d+_\d+_\d+\/wmservice\.aspx$/i.test(endpoint));
+  assert(endpoint.includes('_'+code+'_'+version+'/'));
+  const [w,s,e,n]=sheet.bbox;
+  assert(-10<w&&w<e&&e<-8&&37.8<s&&s<n&&n<39.4);
+  assert(/^[a-f0-9]{64}$/.test(sheet.sha256));
+  assert(sheet.layers.some(([key])=>key==='Limite_do_IGT'));
+  assert(sheet.layers.every(([key,title])=>key&&title&&!/[<>]/.test(key+title)));
+}
 assert.equal(b.documentCrosswalk.totalWithCandidates,b.candidates.filter(p=>p.documentCandidates.length).length);
 assert.equal(m.parameterCoverage.additionalRules,r.rules.length);
 const ruleIds=new Set(r.rules.map(p=>p.municipio+'|'+p.id));
