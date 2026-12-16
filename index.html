@@ -3400,8 +3400,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const outdated=ctx.zones.some(z=>{const v=lpLegalVersion(z.p);return v.latest&&(!v.date||v.date<v.latest);});
    const documented=lpLotDocument(ctx);
    const change=lpRenChanges(ctx),action=change&&!ctx.lotOrigin&&!lpCadMismatch(ctx)&&!ctx.residuals?.length&&ctx.complete&&ctx.zones.length===1&&!ctx.hits.some(h=>lpReportKind(h)==="instrument"||lpReportKind(h)==="restriction"&&!h.d.renChange)?change:lpReportNextAction(ctx);
-   const checkMap=!ctx.zones.some(lpZoneRevised)&&!ctx.lotOrigin&&outdated&&single&&split&&!lpCadMismatch(ctx)&&!ctx.missing.length&&!gap&&!ran&&!ctx.hits.some(h=>["instrument","procedure","restriction"].includes(lpReportKind(h)));
-   const todo=checkMap?"Mapa por atualizar ou sem data. Confira o PDM"+(line?" e a carta da REN":"")+".":action;
+   const checkMap=lpMapReview(ctx);
+   const todo=checkMap||action;
    const title=checkMap&&status.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":status.status;
    next.append(lpEl("strong","",title),document.createTextNode(todo));
    const extent=lpLotExtent(ctx);
@@ -4283,6 +4283,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  document.getElementById("aml-geojson").onclick=()=>{if(drawing||selectedParcel&&!geometryValid||!selectedParcel&&!selected){msg.textContent="Selecione um ponto ou terreno.";return;}const f=selectedParcel?{type:"Feature",properties:{},geometry:{type:selectedParcel.geometry.type,coordinates:selectedParcel.geometry.coordinates}}:{type:"Feature",properties:{},geometry:{type:"Point",coordinates:[selected.lng,selected.lat]}};const blob=new Blob([JSON.stringify({type:"FeatureCollection",features:[f]},null,2)],{type:"application/geo+json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="laplace-localizacao.geojson";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 
  // LP_REPORT_START — compact, selection-bound report, independent of the on-screen panel.
+ function lpMapReview(ctx){
+   if(ctx.point||ctx.lotOrigin||ctx.zones.length!==1||!lpSplitReady(ctx)||ctx.missing.length||
+      lpCadMismatch(ctx)||lpRenGap(ctx)||lpRanGap(ctx)||ctx.zones.some(lpZoneRevised)||
+      ctx.hits.some(h=>["instrument","procedure","restriction"].includes(lpReportKind(h))))return "";
+   const v=lpLegalVersion(ctx.zones[0].p);
+   return v.latest&&(!v.date||v.date<v.latest)?"Mapa por atualizar ou sem data. Confira o PDM"+(lpRenLineNote(ctx)?" e a carta da REN":"")+".":"";
+ }
  function lpSplitReady(ctx){
    return ctx.complete&&!ctx.residuals?.length&&ctx.overlap<=.01&&Math.abs(ctx.total-ctx.covered)<=.01
      &&ctx.zones.length>0&&ctx.zones.every(z=>z.versionUnique!==false);
@@ -6183,6 +6190,37 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    host.append(lpEl("p","lp-r-small","Sem caves. Confirme alvará, índices, regras de medição, afastamentos e estacionamento. A ABC simulada não é uma área autorizada."));
  }
  // A oferta é declarada por piso. Não transferir a folga de um piso para outro.
+ // Só comparar oferta estimada quando ainda não foi introduzida a oferta real por piso.
+ function lpCaveDemand(section,{parking:p,caves:r}){
+   if(!p.count||p.first!==null||p.second!==null||!r||r.stop||!r.levels||r.unverified)return;
+   const lx=p.city==="lisboa";
+   const scenarios=lx?p.zones.map(z=>[z.zone,z.required]):[["Base",p.demand.base]];
+   if(scenarios.every(([,need])=>need<=p.other))return;
+   const box=lpEl("div","lp-cave-demand");
+   box.append(lpEl("strong","","Caves para o programa · simulação"));
+   const table=lpEl("table","lp-r-table lp-lx-compare");
+   table.setAttribute("aria-label","Pisos de estacionamento estimados por rácio");
+   function row(values,head=false){
+     const tr=lpEl("tr","lp-r-row");
+     values.forEach((v,i)=>{const cell=lpEl(head||!i?"th":"td","",String(v));if(!i||head)cell.scope=head?"col":"row";tr.append(cell);});
+     table.append(tr);
+   }
+   row([lx?"Zona":"Tipo",...r.rates.map(n=>n+" m²")],true);
+   for(const [label,need] of scenarios){
+     const pending=Math.max(0,need-p.other);
+     row([label,...r.places.map(n=>{
+       if(!pending)return "0";
+       if(n>=pending)return "1 cave";
+       if(r.levels>=2&&2*n>=pending)return "2 caves";
+       return "−"+(pending-r.levels*n).toLocaleString("pt-PT",{maximumFractionDigits:2});
+     })]);
+   }
+   const other=p.other?" Hipótese de "+p.other+(p.other===1?" lugar adicional":" lugares adicionais")+" fora das caves simuladas.":"";
+   box.append(table,lpEl("p","lp-r-small",lpAreaLabel(r.floorArea)+" por piso. As colunas indicam m² por lugar."+other+
+     " Valores negativos indicam lugares em falta com "+(r.levels===1?"uma cave":"duas caves")+
+     ". Exclui lugares públicos. Confirme acessos, manobras e admissibilidade das caves."));
+   section.append(box);
+ }
  function lpCheckedSupply(section,{parking:p,caves:r,area},ctx){
    if(p.first===null)return p.options;
    if(r?.stop)return [];
@@ -6223,7 +6261,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(block){note("Simulação suspensa. "+block);return;}
    const z=ctx.zones?.[0]?.p||{};
    const residential=amlNorm(z.classe_2021||"")==="solo urbano"&&amlNorm(z.categoria_2021||"")==="espaco habitacional"&&/espaco central e habitacional/.test(amlNorm(z.designacao_no_plano||""));
-   if(lpRanGap(ctx))note("A comparação usa apenas os lugares indicados e não confirma a implantação de caves.");
+   if(lpRanGap(ctx))note("Confirme a carta da RAN antes de avaliar a implantação das caves.");
    const reason=lpInterpretGate(ctx,inputs,false,{declared:true}).reasons[0]||(!residential?"Confirme a classificação e a admissibilidade habitacional.":"");
    section.append(lpEl("strong","","Simulação de habitação coletiva · zona por confirmar"));
    if(reason)note("Comparação de capacidade suspensa. "+reason+" Apenas procura aritmética do programa.");
@@ -6240,6 +6278,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(p.count){
      grid(["Zona","Mín. privado",...options.map(([label])=>"Faltam · "+label)],p.zones.map(r=>[r.zone,r.required,...r.gaps.slice(0,options.length)]));
+     if(!reason)lpCaveDemand(section,inputs);
      note("Mínimo inteiro após somar os rácios dos fogos deste uso. Sem dispensas. "+(options.length?"Zero em falta só indica cobertura numérica.":""));
    }else if(options.length){
      note("Sem tipologias indicadas. Fogos por estacionamento privativo se todos forem do mesmo grupo, sem somar alternativas.");
@@ -6276,6 +6315,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const reason=lpInterpretGate(ctx,inputs,false).reasons[0]||"Confirme a zona habitacional ou central no plano.";
      note("Comparação de capacidade suspensa. "+reason+" A procura indicada é apenas aritmética.");
    }
+   if(eligible)lpCaveDemand(section,inputs);
    if(p.options.length){
      const below=[p.first,p.second].flatMap((n,i)=>n===null?[]:[(i+1)+".ª cave · "+n+" lugares"]).join(" + ");
      note([below,"Outros lugares de base · "+p.other].filter(Boolean).join(" · "));
@@ -6644,7 +6684,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    report.append(lpEl("p","lp-r-small",loc+" · "+(ctx.point?"Ponto":"Centro indicativo do terreno")+" "+coords[1]+", "+coords[0]+" · "+new Date().toLocaleDateString("pt-PT")));
    const catalog=lpRuleCities(ctx).length?await lpLoadAdditionalRules():null;
    if(catalog)ctx={...ctx,sourceGaps:[...(ctx.sourceGaps||[]),...lpRuleGaps(ctx,catalog)]};
-   ctx={...ctx,missing:ctx.missing.filter(n=>!/cadastro predial|municipios — caop|cos 2025|ortofotografia/i.test(amlNorm(n)))};const gate=lpInterpretGate(ctx,inputs),decision=lpReportDecision({...ctx,operation:inputs.operation});const verdict=lpEl("div","lp-r-verdict");verdict.append(lpEl("strong","",decision.status));const keyReasons=decision.reasons.filter(x=>/Categoria com regime|legalidade do existente|Cartografia anterior|Mais de uma classificação|Qualificação funcional insuficiente/.test(x));if(keyReasons.length)verdict.append(lpEl("p","",keyReasons.join(". ")+ "."));const action=lpEl("p","lp-r-action");verdict.append(action);report.append(verdict);
+   const mapReview=lpMapReview(ctx);
+   ctx={...ctx,missing:ctx.missing.filter(n=>!/cadastro predial|municipios — caop|cos 2025|ortofotografia/i.test(amlNorm(n)))};const gate=lpInterpretGate(ctx,inputs),decision=lpReportDecision({...ctx,operation:inputs.operation});const verdict=lpEl("div","lp-r-verdict");verdict.append(lpEl("strong","",mapReview&&decision.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":decision.status));const keyReasons=decision.reasons.filter(x=>!(mapReview&&x.startsWith("Cartografia anterior"))&&/Categoria com regime|legalidade do existente|Cartografia anterior|Mais de uma classificação|Qualificação funcional insuficiente/.test(x));if(keyReasons.length)verdict.append(lpEl("p","",keyReasons.join(". ")+ "."));const action=lpEl("p","lp-r-action");verdict.append(action);report.append(verdict);
    if(ctx.pending||ctx.classificationPending)report.append(lpEl("p","lp-rule-alert lp-snapshot-warning","Ficha gerada antes do fim da consulta. "+(ctx.pending===1?"Faltava uma fonte.":ctx.pending?"Faltavam "+ctx.pending+" fontes.":"Classificação em consulta.")+" Atualize a ficha antes de usar os resultados."));
    const review=lpUseReview(ctx,inputs.use,inputs.operation,inputs.area);
    if(review?.ruralLimit!=null&&inputs.dwellings>2)review.excessDwellings=true;
@@ -6817,7 +6858,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const scenarios=lpMoitaType(ctx)?[]:interpretations.flatMap(x=>x.evaluation.scenarios.map(y=>({...y,source:x.evaluation.source})));
    if(scenarios.length&&!lotParams.length&&!inputs.calc){const grouped=new Map();for(const x of scenarios){const key=x.condition+" · "+x.source;const list=grouped.get(key)||[];list.push([x.label,fmt(x.value)+" "+x.unit]);grouped.set(key,list);}for(const [condition,rows] of grouped){lpReportTable(capacity,rows);capacity.append(lpEl("p","lp-r-small",condition));}}
    const dynamicNeeds=[...new Set(interpretations.flatMap(x=>x.evaluation.needs))].filter(n=>!((lotReference?.lot079||lotReference?.check175)&&/^(Levantar alturas|Medir a área elegível)/.test(n))&&!/^Resolver a incidência/.test(n)&&!(lotParams.length&&/índice|Índice|área elegível|subzona|núcleo/i.test(n))&&!(contextual&&contextual.label.startsWith("Construção —")&&n.startsWith("Medir a área elegível"))&&!(contextual&&contextual.unit==="m"&&n.startsWith("Levantar alturas")));const interdicted=review?.block||interpretations.some(x=>x.evaluation.modes.includes("Interdição expressa na referência"));if(interdicted){verdict.firstElementChild.textContent=review?.partial?"Restrição parcial · avaliar cada zona em separado":"Uso / operação com interdição regulamentar de referência";}
-   const priority=documented?.conflict?"Pedir a planta aprovada e o quadro de ocupação atualizado do lote 66.":documented?"Confrontar a localização e a área com a planta do lote. Confirmar a vigência do título e a articulação com o PDM.":review?.partial?"Delimitar as zonas e confirmar a regra aplicável a cada parte.":interdicted?"Verificar o âmbito, a vigência e as exceções à interdição.":gate.reasons.includes("Área declarada diverge do perímetro analisado.")?"Confirmar a área de referência e corrigir os limites antes de calcular.":moitaLot?"Confirmar o perímetro do loteamento, as cedências e a dotação de estacionamento.":!lpInterpretGate(ctx,inputs,false).ok?lpReportNextAction(ctx):dynamicNeeds[0]||(!gate.ok?"Indicar a área de referência se necessária ao cálculo.":lpReportNextAction(ctx));action.textContent="Próxima ação: "+priority;
+   const priority=documented?.conflict?"Pedir a planta aprovada e o quadro de ocupação atualizado do lote 66.":documented?"Confrontar a localização e a área com a planta do lote. Confirmar a vigência do título e a articulação com o PDM.":review?.partial?"Delimitar as zonas e confirmar a regra aplicável a cada parte.":interdicted?"Verificar o âmbito, a vigência e as exceções à interdição.":gate.reasons.includes("Área declarada diverge do perímetro analisado.")?"Confirmar a área de referência e corrigir os limites antes de calcular.":mapReview?mapReview:moitaLot?"Confirmar o perímetro do loteamento, as cedências e a dotação de estacionamento.":!lpInterpretGate(ctx,inputs,false).ok?lpReportNextAction(ctx):dynamicNeeds[0]||(!gate.ok?"Indicar a área de referência se necessária ao cálculo.":lpReportNextAction(ctx));action.textContent="Próxima ação: "+priority;
    const extent=lpLotExtent(ctx);
    if(extent&&priority!==extent)verdict.insertBefore(lpEl("p","lp-r-small",extent),action);
    if(!inputs.calc&&capacity.dataset.legalSource){for(const node of capacity.querySelectorAll("td,p"))if(!/Simulação:|Consulta auxiliar/.test(node.textContent))lpInlineArticle(node,capacity.dataset.legalSource);}

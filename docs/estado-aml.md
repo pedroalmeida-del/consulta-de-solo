@@ -6,23 +6,23 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 |---|---:|---:|---:|---:|---:|---:|---|
 | Alcochete | 70 | 9 | 38 | 23 | 30/30 | 0 | REN |
 | Almada | 314 | 7 | 305 | 2 | 33/34 | 1 | — |
-| Amadora | 105 | 5 | 99 | 1 | 7/7 | 0 | REN, RAN |
-| Barreiro | 43 | 1 | 41 | 1 | 12/13 | 4 | REN |
-| Cascais | 338 | 21 | 301 | 16 | 24/25 | 12 | — |
-| Lisboa | 574 | 57 | 397 | 120 | 18/19 | 4 | REN linear, RAN |
+| Amadora | 105 | 6 | 98 | 1 | 7/7 | 0 | REN, RAN |
+| Barreiro | 43 | 2 | 40 | 1 | 12/13 | 4 | REN |
+| Cascais | 338 | 22 | 300 | 16 | 24/25 | 12 | — |
+| Lisboa | 574 | 58 | 396 | 120 | 18/19 | 4 | REN linear, RAN |
 | Loures | 236 | 9 | 223 | 4 | 52/52 | 4 | REN |
 | Mafra | 34 | 7 | 13 | 14 | 17/17 | 0 | — |
 | Moita | 83 | 5 | 72 | 6 | 24/25 | 0 | — |
-| Montijo | 97 | 4 | 89 | 4 | 19/21 | 9 | REN |
+| Montijo | 97 | 5 | 88 | 4 | 19/21 | 9 | REN |
 | Odivelas | 222 | 7 | 212 | 3 | 16/16 | 0 | — |
-| Oeiras | 68 | 16 | 42 | 10 | 24/24 | 0 | — |
+| Oeiras | 68 | 20 | 38 | 10 | 24/24 | 0 | — |
 | Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
-| Seixal | 263 | 19 | 241 | 3 | 15/15 | 14 | — |
+| Seixal | 263 | 22 | 238 | 3 | 15/15 | 14 | — |
 | Sesimbra | 146 | 11 | 133 | 2 | 13/14 | 13 | REN |
 | Setúbal | 300 | 11 | 287 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 5 | 114 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3195 | 237 | 2735 | 223 | 444/453 | 102 |  |
+| **AML** | 3195 | 249 | 2723 | 223 | 444/453 | 102 |  |
 
 ## Acesso técnico das ligações por validar
 
@@ -30,23 +30,23 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 |---|---:|---:|---:|---:|---:|---:|
 | Alcochete | 38 | 26 | 12 | 0 | 0 | 0 |
 | Almada | 305 | 282 | 22 | 0 | 1 | 0 |
-| Amadora | 99 | 89 | 10 | 0 | 0 | 0 |
-| Barreiro | 41 | 35 | 5 | 0 | 1 | 0 |
-| Cascais | 301 | 191 | 105 | 0 | 5 | 0 |
-| Lisboa | 397 | 2 | 0 | 0 | 392 | 3 |
+| Amadora | 98 | 88 | 10 | 0 | 0 | 0 |
+| Barreiro | 40 | 34 | 5 | 0 | 1 | 0 |
+| Cascais | 300 | 190 | 105 | 0 | 5 | 0 |
+| Lisboa | 396 | 1 | 0 | 0 | 392 | 3 |
 | Loures | 223 | 209 | 8 | 4 | 2 | 0 |
 | Mafra | 13 | 2 | 11 | 0 | 0 | 0 |
 | Moita | 72 | 56 | 3 | 13 | 0 | 0 |
-| Montijo | 89 | 81 | 5 | 0 | 3 | 0 |
+| Montijo | 88 | 80 | 5 | 0 | 3 | 0 |
 | Odivelas | 212 | 179 | 29 | 0 | 3 | 1 |
-| Oeiras | 42 | 5 | 6 | 0 | 28 | 3 |
+| Oeiras | 38 | 1 | 6 | 0 | 28 | 3 |
 | Palmela | 105 | 90 | 15 | 0 | 0 | 0 |
-| Seixal | 241 | 230 | 11 | 0 | 0 | 0 |
+| Seixal | 238 | 227 | 11 | 0 | 0 | 0 |
 | Sesimbra | 133 | 121 | 8 | 1 | 2 | 1 |
 | Setúbal | 287 | 270 | 7 | 9 | 0 | 1 |
 | Sintra | 23 | 11 | 9 | 0 | 1 | 2 |
 | Vila Franca de Xira | 114 | 81 | 33 | 0 | 0 | 0 |
-| **AML** | 2735 | 1960 | 299 | 27 | 438 | 11 |
+| **AML** | 2723 | 1948 | 299 | 27 | 438 | 11 |
 
 A tabela cruza os endereços da biblioteca com a [verificação técnica de 2026-12-15](../data/aml-document-access-verification.json) e com as provas de acesso da própria biblioteca. O endereço é comparado sem o fragmento que indica uma página ou secção. Para cada ligação conta a prova direta de acesso registada na biblioteca, quando disponível, ou o resultado da verificação em lote.
 

@@ -1512,6 +1512,11 @@ async function verifyLandSummary({page,state}){
       const size=await card.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,height:el.offsetHeight}));
       assert(size.scroll<=size.width+1&&size.height<390,JSON.stringify(size));
     }
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    const verdict=page.locator('#lp-preview-content .lp-r-verdict');await verdict.waitFor();
+    assert.match(await verdict.innerText(),/Área de construção por confirmar[\s\S]*Confira o PDM e a carta da REN/);
+    await closeDialogs(page);
     await card.locator('.lp-land-law>summary').click();
     assert.match(await card.innerText(),/Regime de edificabilidade/);
     await card.locator('.lp-coverage>summary').click();
@@ -2721,31 +2726,31 @@ async function verifyHistoricalLibrary({page}){
     await audit.locator('.lp-access-summary b').first().waitFor();
     assert.deepEqual(await audit.locator('.lp-access-summary b').allTextContents(),expected);
   };
-  assert.deepEqual(await values(),['4','89','4']);
+  assert.deepEqual(await values(),['5','88','4']);
   assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
   await city.selectOption({label:'Lisboa'});
-  await access(['2','392','3']);
-  assert.deepEqual(await values(),['57','397','120']);
+  await access(['1','392','3']);
+  assert.deepEqual(await values(),['58','396','120']);
   const publicationSearch=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await publicationSearch.fill('14147/2020');
   await library.locator('a[href$="14147-2020-143067687"]').waitFor();
   await publicationSearch.fill('7341/2025');
   assert.equal(await library.locator('a[href$="7341-2025-911479270"]').count(),0);
   await publicationSearch.fill('improvável-314159');
-  assert.deepEqual(await values(),['57','397','120']);
+  assert.deepEqual(await values(),['58','396','120']);
   await city.selectOption({label:'Seixal'});
-  assert.deepEqual(await values(),['19','241','3']);
+  assert.deepEqual(await values(),['22','238','3']);
   await city.selectOption({label:'Setúbal'});
   assert.deepEqual(await values(),['11','287','2']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['237','2735','223']);
-  await access(['1960','299','27','438','11']);
+  assert.deepEqual(await values(),['249','2723','223']);
+  await access(['1948','299','27','438','11']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
-  assert.deepEqual(await values(),['5','99','1']);
-  await access(['89','10']);
+  assert.deepEqual(await values(),['6','98','1']);
+  await access(['88','10']);
   await query.fill('Alto da Mira');
   const plan=library.locator('article').filter({hasText:'Alto da Mira'});
   const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
@@ -2788,7 +2793,7 @@ async function verifyHistoricalLibrary({page}){
     assert.equal(await library.locator('a[href^="https://www.cm-loures.pt/media/"][href$="'+file+'"]').count(),1);
   }
   await city.selectOption({label:'Oeiras'});
-  assert.deepEqual(await values(),['16','42','10']);
+  assert.deepEqual(await values(),['20','38','10']);
   await query.fill('Quinta da Fonte');
   const carnaxide=library.locator('article').filter({hasText:'1.ª alteração'});
   assert.equal(await carnaxide.count(),1);
@@ -3036,6 +3041,38 @@ async function verifyLisbonParking({page,select}) {
   assert.match(await live.innerText(),/Comparação de capacidade suspensa/);
   assert.deepEqual(await values(live),[]);
   await closeDialogs(page);
+}
+
+async function verifyCaveDemand({page,select}){
+  for(const city of ['lisboa','setubal']){
+    const sample={...fixtures.find(f=>f.municipio===city)};
+    if(city==='setubal')sample.sourceDate='2026-09-30';
+    await select(sample);
+    await page.locator('#lp-pq-pdf').click();
+    await page.locator('#lp-report-area').fill('300');
+    await page.locator('#lp-caves summary').click();
+    await page.locator('#lp-cave-percent').fill('50');
+    await page.locator('#lp-report-parking summary').click();
+    const lx=city==='lisboa',mix=page.locator(lx?'#lp-park-l0':'#lp-park-t0');
+    await mix.fill('10');
+    const live=page.locator('#lp-park-live .lp-cave-demand');
+    const values=host=>host.locator('tr').nth(1).locator('td').allTextContents();
+    assert.deepEqual(await values(live),lx?['2 caves','2 caves','−1']:['2 caves','−2','−4']);
+    await page.locator('#lp-park-p2').fill('5');
+    assert.deepEqual(await values(live),lx?['1 cave','1 cave','1 cave']:['1 cave','2 caves','2 caves']);
+    await page.locator('#lp-park-p0').fill('1');assert.equal(await live.count(),0);
+    await page.locator('#lp-park-p0').fill('');
+    await page.locator('#lp-park-p2').fill('');
+    const before=await values(live);
+    const size=page.viewportSize();
+    await page.setViewportSize({width:320,height:710});
+    assert(await page.locator('#lp-report-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.setViewportSize(size);
+    await page.locator('#lp-report-generate').click();
+    const report=page.locator('#lp-preview-content');await report.waitFor();
+    assert.deepEqual(await values(report.locator('.lp-cave-demand')),before);
+    await closeDialogs(page);
+  }
 }
 
 async function verifyParking({page,select}) {
@@ -3504,6 +3541,7 @@ async function run() {
     await verifyStoreys(harness);
     await verifyLisbonParking(harness);
     await verifyParking(harness);
+    await verifyCaveDemand(harness);
     await verifyMunicipalGap(harness);
     await verifyPermitLookup(harness);
     await verifyZoneGap(harness);
