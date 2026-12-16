@@ -548,14 +548,71 @@ async function verifyRen(harness) {
   return ren;
 }
 
+async function verifyPlanSheets({page,select}){
+  // Coordenadas confrontadas com o município. Os demais serviços e o PNG são simulados.
+  const source=fixtures.find(f=>f.municipio==='cascais');
+  const point=page.locator('#lp-point-quick'),area=page.locator('#aml-area-results'),report=page.locator('#lp-preview-content');
+  const one={...source,pt:[-9.32785,38.71106]};
+  const pattern='https://servicos.dgterritorio.pt/**/wmservice.aspx?*';
+  const calls=[];
+  const image=route=>{
+    calls.push(new URL(route.request().url()).searchParams);
+    if(calls.length===1)return route.fulfill({status:503,body:'indisponível'});
+    return route.fulfill({body:png,contentType:'image/png'});
+  };
+  await page.route(pattern,image);
+  try{
+    await select(one);
+    const open=point.getByText('Cartografia a conferir (1)');
+    await open.click();
+    assert.match(await point.innerText(),/Pode ficar fora do plano/);
+    const button=point.getByRole('button',{name:'Planta de Implantação'});
+    await button.click();await point.getByText(/Falha ao abrir na DGT/).waitFor();
+    await preview(page);
+    assert.match(await report.innerText(),/Falha ao abrir na DGT · Planta de Implantação/);
+    await closeDialogs(page);
+    await button.click();await point.getByText(/Imagem da DGT/).waitFor();
+    assert.doesNotMatch(await point.innerText(),/Falha ao abrir na DGT/);
+    assert.equal(calls.length,2);
+    assert.equal(calls[0].get('REQUEST'),'GetMap');
+    assert.equal(calls[0].get('LAYERS'),'Planta_de_Implantacao');
+    await button.click();assert.equal(await button.getAttribute('aria-pressed'),'false');
+    await point.getByText('Documentos deste plano',{exact:true}).click();
+    await point.getByText(/50% de estacionamento no interior dos lotes/).waitFor();
+    await preview(page);
+    assert.doesNotMatch(await report.innerText(),/Falha ao abrir na DGT/);
+    const printed=report.locator('.lp-gap a[href*="GetMap"]');
+    assert.equal(await printed.count(),1);
+    assert.match(await printed.getAttribute('href'),/1025_1.*Planta_de_Implantacao/);
+    await closeDialogs(page);
+    await page.locator('#lp-import-file').setInputFiles({name:'simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(one)))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    await area.getByText('Cartografia a conferir (1)').waitFor();
+    await page.locator('#aml-export').evaluate(b=>b.click());await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    assert.equal(await printed.count(),1);
+    await closeDialogs(page);
+    for(const [pt,count] of [[[-9.33030,38.709],1],[[-9.333,38.696],2]]){
+      await page.reload({waitUntil:'domcontentloaded'});
+      await select({...source,pt});
+      await point.getByText('Cartografia a conferir ('+count+')').click();
+      assert.match(await point.innerText(),/Pode ficar fora do plano/);
+    }
+    assert.equal(calls.length,2,'Abertura de imagens só a pedido');
+  }finally{await page.unroute(pattern,image);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyMissingDocuments({page,select}){
   const paths=['aml-document-library.json','aml-document-library-supplement.json','aml-snit-reconciliation.json','aml-ue-verified-sources.json'];
   const counts=new Map();
   let failed=new Set([paths[0],paths[2],paths[3]]);
-  const handler=route=>{
+  let release;
+  const waiting=new Promise(resolve=>{release=resolve;});
+  const handler=async route=>{
     const key=new URL(route.request().url()).pathname.split('/').pop();
     if(!paths.includes(key))return route.fallback();
     counts.set(key,1+(counts.get(key)||0));
+    if(key===paths[2]&&!failed.has(key))await waiting;
     if(!failed.has(key))return route.fallback();
     if(key===paths[2])return route.fulfill({json:{candidates:[]}});
     return route.fulfill({status:503,body:'temporariamente indisponível'});
@@ -588,11 +645,15 @@ async function verifyMissingDocuments({page,select}){
     };
     await exportArea();await check(report);await closeDialogs(page);
     failed.delete(paths[2]);
-    await button(area).click();await button(area).waitFor({state:'detached'});
+    await button(area).click();
+    await area.locator('.lp-gap button:disabled').filter({hasText:'A carregar'}).waitFor();
+    await check(area);
+    release();
+    await area.locator('.lp-gap').filter({hasText:notice}).waitFor({state:'detached'});
     await check(area,false);
     await exportArea();await check(report,false);await closeDialogs(page);
     assert.deepEqual(paths.slice(0,3).map(p=>counts.get(p)),[2,1,3]);
-  }finally{await page.unroute(filter,handler);await page.reload({waitUntil:'domcontentloaded'});}
+  }finally{release();await page.unroute(filter,handler);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
 async function verifyLisbonPlans({page,select,state}){
@@ -2188,7 +2249,7 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['204','2780','218']);
+  assert.deepEqual(await values(),['208','2776','218']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['5','106','1']);
@@ -2896,6 +2957,7 @@ async function run() {
     await verifyUnreadableClassification(harness);
     await verifyLisbonPlans(harness);
     await verifyMissingDocuments(harness);
+    await verifyPlanSheets(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
     await verifyInvalidRen(harness);
