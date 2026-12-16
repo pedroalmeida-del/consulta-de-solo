@@ -28,6 +28,7 @@ const lpDocCategory=t=>t;
 const lpDocName=amlNorm;
 const lpDocNameEligible=n=>n.length>=5;
 const lpDocZoneMatches=()=>false;
+const lpPlanDocsForHit=()=>[];
 const amlDocs={palmela:[["Urbanismo — município","https://example.org/municipio"]]};
 const lpMunicipalAudit={palmela:"Dados fictícios — teste de impressão."};
 const amlSnit="https://example.org/snit";

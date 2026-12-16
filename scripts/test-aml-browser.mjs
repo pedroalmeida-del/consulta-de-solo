@@ -471,8 +471,8 @@ async function verifyRen(harness) {
     const initial=state.crusRequests;
     page.on('request',track);
     try{
-      const retry=page.locator('#lp-audit details button').filter({hasText:'Repetir só'});
-      await retry.evaluate(b=>{b.closest('details').open=true;b.click();});
+      const retry=page.locator('#lp-point-quick').getByRole('button',{name:'Repetir só as consultas em falta'});
+      await retry.click({timeout:4000});
       await quickCapacity.locator('.lp-pq-big').waitFor({timeout:5000});
       assert.match(await quickCapacity.innerText(),expectedCapacity);
       assert.equal(state.crusRequests,initial);
@@ -510,6 +510,11 @@ async function verifyLisbonPlans({page,select,state}){
     assert.equal(await report.locator('a[href$="0037500380.pdf"]').count(),1,'PU EXPO');
     assert.equal(await report.locator('a[href$="0039200393.pdf"]').count(),Number(withPP),'PP2');
     assert.equal(await report.locator('a[href$="0041000410.pdf"]').count(),0,'PP3 não identificado');
+    for(const [piece,count] of [['#page=1',1],['#page=12',1],['#page=40',Number(withPP)],['#page=44',Number(withPP)],['#page=33',0],['#page=25',0],['#page=18',0]]){
+      assert.equal(await report.locator('a[href$="00140059.pdf'+piece+'"]').count(),count,piece);
+    }
+    assert.equal(await report.locator('a[href$="PP1106_022000_Imp_01.jpg"]').count(),Number(withPP));
+    assert.equal(await report.locator('a[href$="PU1106_872022_Zon_01.jpg"]').count(),1);
     const text=await report.innerText();
     assert.match(text,/Data de publicação/);
     assert.doesNotMatch(text,/Aprovação\s*09-07-2020|Vale de Santo António|Coletiva · abaixo de T3/);

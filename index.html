@@ -627,7 +627,8 @@
  #lp-cad-offer>button{grid-column:2;grid-row:1/3;background:none;border:0;text-decoration:underline;padding:4px}
  #lp-cad-offer .lp-cad-actions button:first-child{background:#17374e;color:#fff;border-color:#17374e;flex:1}
  #lp-cad-offer button:hover{box-shadow:0 0 0 2px #6489a3}
- #lp-pq-cad[hidden]{display:none}
+ #lp-retry-point[hidden],#lp-pq-cad[hidden]{display:none}
+ #lp-retry-point{width:100%;margin:4px 0 10px;justify-content:center;min-height:44px}
  .lp-pq-input label{display:grid;gap:6px;min-width:0;font-size:13px;font-weight:600}
  .lp-pq-input{margin:15px 0}
  .lp-pq-input input,.lp-pq-input select,.lp-pq-actions button{min-height:44px;font-size:13px}
@@ -1376,6 +1377,17 @@
     const candidate=[record.zone,record.zoneCode,...(Array.isArray(record.relatedZones)?record.relatedZones:[])].filter(Boolean).map(lpDocName).filter(lpDocNameEligible);
     return names.some(x=>lpDocNameEligible(x)&&candidate.includes(x));
   }
+  function lpPlanDocsForHit(records,municipio,group,names,d,pr){
+    const docs=[];
+    for(const r of records){
+      if(r.municipio!==municipio||group!=="Outros"&&lpDocCategory(r.topic)!==group)continue;
+      if(r.parts){
+        const part=r.parts.find(p=>lpDocZoneMatches(p,names,d,pr));
+        if(part)docs.push({...r,...part,parts:undefined});
+      }else if(lpDocZoneMatches(r,names,d,pr))docs.push(r);
+    }
+    return docs;
+  }
   function lpDocEntry(r,showMunicipio){
     const card=lpEl("article","lp-plan-entry lp-library-entry");
     card.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.topic+" · "+r.kind),lpEl("strong","",r.title));
@@ -1388,6 +1400,11 @@
     if(r.legalSource&&r.legalSource!==r.url&&r.legalSource!==r.source&&/^https:\/\/diariodarepublica\.pt\/dr\//.test(r.legalSource))amlLink(buttons,r.legalStatus==="revogado"?"Ver revogação":"Diário da República",r.legalSource);
     if(r.relatedLegalSource)amlLink(buttons,"Retificação",r.relatedLegalSource);
     if(r.source&&r.source!==r.url)amlLink(buttons,r.municipalUrl?"Aviso no Diário da República":"Página de origem",r.source);
+    if(r.parts){
+      const parts=lpDetail("Regulamentos por plano","lp-more");
+      for(const p of r.parts)amlLink(parts,p.title,p.url);
+      card.append(parts);
+    }
     card.append(buttons);return card;
   }
   async function lpMountLibrary(host,municipality=""){
@@ -1537,10 +1554,16 @@
     const host=lpEl("div","lp-zone-docs");parent.append(host);
     lpLoadLibrary().then(lib=>{
       if(!host.isConnected)return;
-      const group=lpDocCategory(d?.label||""),docs=lib.records.filter(r=>r.municipio===key&&lpDocZoneMatches(r,names,d,pr)&&(group==="Outros"||lpDocCategory(r.topic)===group));
+      const group=lpDocCategory(d?.label||""),docs=lpPlanDocsForHit(lib.records,key,group,names,d,pr);
       const seen=new Set([...parent.querySelectorAll("a[href]")].map(x=>x.href));
       const unique=rows=>rows.filter(r=>{try{const u=new URL(r.alternativeUrl||r.municipalUrl||r.url).href;if(seen.has(u))return false;seen.add(u);return true;}catch{return false;}});
       const primary=unique(docs.filter(lpDocVerified));if(primary.length){const block=lpEl("div","lp-primary-docs");block.append(lpEl("p","lp-note","Publicações associadas pelo nome ou código; confirmar âmbito e vigência."));const links=lpEl("div","lp-docbuttons");primary.slice(0,3).forEach(r=>amlLink(links,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.municipalUrl||r.url));block.append(links);if(primary.length>3){const more=lpDetail("Restantes publicações ("+(primary.length-3)+")","lp-more");primary.slice(3).forEach(r=>amlLink(more,r.title+(r.municipalUrl?' · folha municipal a conferir':''),r.municipalUrl||r.url));block.append(more);}host.append(block);}
+      const sheets=primary.flatMap(r=>r.sheets||[]);
+      if(sheets.length){
+        const extra=lpDetail("Plantas e quadros do plano","lp-more");
+        for(const [label,url] of sheets)amlLink(extra,label,url);
+        host.append(extra);
+      }
       for(const [label,rows] of [["Referências por validar",docs.filter(r=>!r.legalStatus||r.legalStatus==="por_validar")],["Procedimentos e histórico — não aplicar",docs.filter(r=>["historico_procedimento","revogado","procedimento"].includes(r.legalStatus))]]){const entries=unique(rows);if(entries.length){const more=lpDetail(label+" ("+entries.length+")","lp-more");entries.forEach(r=>more.append(lpDocEntry(r,false)));host.append(more);}}
       if(!host.children.length)host.remove();
     }).catch(()=>{host.remove();});
@@ -2828,9 +2851,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      progress.title="Cobertura municipal: "+localTested+"/"+local.length+" fontes automáticas configuradas com resposta completa; universo não exaustivo.";
    }
    function lpPublishPoint(){if(seq!==clickSeq)return;const hits=[...pointData].filter(([id,data])=>data.features?.length).map(([id,data])=>({d:state[id].d,features:id==="plotes"&&pointData.has("plot")&&!pointData.get("plot").limited?lpJoinPalmelaLots(data.features,pointData.get("plot").features,p):data.features,limited:!!data.limited,planning:isPlan(state[id])}));const sourceGaps=done===active.length?lpSourceGaps(currentMunicipality,active,pointData):[];lpPointSnapshot={seq,p,sourceGaps,municipalGaps:sourceGaps.filter(g=>g.local),municipalities:currentMunicipality.slice(),total:active.length,hits,missing:active.filter(x=>!pointData.has(x.d.id)||pointData.get(x.d.id).limited).map(x=>x.d.label),pending:Math.max(0,active.length-done),classificationPending:!currentMunicipality.length&&!lpPointLookupFailed};lpQuickRefresh();}
+   document.getElementById("lp-retry-point")?.remove();
    if(!active.length){pointReady=!!currentMunicipality.length;update();return;}
-  const failedSources=[],retryButton=lpEl("button","","Repetir só as consultas em falta");
-  retryButton.type="button";retryButton.hidden=true;audit.append(retryButton);
+  const failedSources=[],retryButton=lpEl("button","locbtn","Repetir só as consultas em falta");
+  retryButton.id="lp-retry-point";retryButton.type="button";retryButton.hidden=true;
+  document.getElementById("lp-pq-findings").after(retryButton);
   retryButton.onclick=async()=>{
     if(seq!==clickSeq||selectedParcel||pointSignal.aborted||done!==active.length||!failedSources.length)return;
     const pending=failedSources.splice(0);
@@ -3115,7 +3140,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       lpAreaOverview(lpAreaSnapshot,decision,hero,method);areaReady=true;lpParcelLayers(lpAreaSnapshot,restore);lpUaeDisplay();msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";lpFinishLandDetails(decision,law,layers,areaPending,areaAudit,foot);
       if(failures.size){
         const retry=lpEl("button","locbtn","Repetir só as consultas em falta");
-        retry.type="button";areaPending.after(retry);
+        retry.type="button";(decision.querySelector(".lp-gaps")||areaPending).after(retry);
         retry.onclick=()=>{
           if(seq!==areaSeq||selectedParcel!==parcel||signal.aborted||retry.disabled)return;
           retry.disabled=true;
@@ -3682,7 +3707,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const seen=new Set(),unknown=new Set();
    for(const h of ctx.hits){
      if(h.d.id==="lpp"&&h.features.some(({properties:p})=>p?.COD_SIG==="189"&&amlNorm(p.NOME)==="zona do recinto da expo 98 (pp 2)"&&amlNorm(p.ESTADO)==="eficaz")){
-       gaps.push({message:"Recinto da EXPO · não foi possível abrir o regulamento em 16/12/2026.",link:["Abrir PP2","https://www.lisboa.pt/temas/urbanismo/planeamento-urbano/planos-de-pormenor/detalhe/pp2-zona-do-recinto-da-expo-98"]});
+       gaps.push({message:"PP2 · a cópia municipal não abriu. Consulte os textos de 1999 e 2022 e confirme a consolidação.",link:["Dossiê municipal","https://www.lisboa.pt/temas/urbanismo/planeamento-urbano/planos-de-pormenor/detalhe/pp2-zona-do-recinto-da-expo-98"]});
      }
      if(h.d.id!=="plot")continue;
      for(const f of h.features){
@@ -5120,7 +5145,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        else for(const [k,url] of Object.entries(pr)){const label=h.d.docLabels?.[k]||lpDocLabel(k,pr);if(lpUrl(url)&&label)links.add(label,url,group);}
        if(h.d.linear&&Number.isSafeInteger(pr.fid))links.add("DGT · elemento linear "+pr.fid,h.d.url+"/"+pr.fid+"?f=json",group);
        const m=amlNorm(h.d.group||pr.municipio),names=[info.name,info.v["Código / referência"],info.v["Processo"],info.v["Alvará n.º"]].filter(Boolean).map(lpDocName).filter(lpDocNameEligible),topic=lpDocCategory(h.d.label);
-       if(library&&(names.length||["lpp","lpu"].includes(h.d.id)))for(const r of library.records.filter(r=>r.municipio===m&&lpDocCategory(r.topic)===topic&&lpDocZoneMatches(r,names,h.d,pr)&&!["revogado","historico_procedimento","procedimento"].includes(r.legalStatus)))links.add(r.title+(r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.alternativeUrl||r.municipalUrl||r.url,group);
+       if(library&&(names.length||["lpp","lpu"].includes(h.d.id))){
+         for(const r of lpPlanDocsForHit(library.records,m,topic,names,h.d,pr)){
+           if(["revogado","historico_procedimento","procedimento"].includes(r.legalStatus))continue;
+           links.add(r.title+(r.municipalUrl?" — folha municipal a conferir":r.legalStatus==="publicacao_confirmada"?"":" — referência por validar"),r.alternativeUrl||r.municipalUrl||r.url,group);
+           for(const [label,url] of r.sheets||[])links.add(label,url,group);
+         }
+       }
        if(planDocs&&info.name&&["PP / PU"].includes(topic)){const candidates=[...planDocs.values()].filter(r=>amlNorm(r.municipio)===m&&lpDocName(r.title)===lpDocName(info.name));if(candidates.length===1)for(const r of candidates[0].documentCandidates||[])if((!r.mapMatch||lpDocZoneMatches(r,names,h.d,pr))&&!["revogado","historico_procedimento","procedimento"].includes(r.status)&&/regul|planta|diploma|publica/i.test(r.kind))links.add(r.title+" — confirmar eficácia",r.url,group);}
       }if(isPermit){if(permitMissing.size)group.append(lpEl("p","lp-r-small","Documentação a obter junto do município: "+[...permitMissing].join("; ")+"."));
      for(const w of permitWarnings)group.append(lpEl("p","lp-r-small",w));group.append(lpEl("p","lp-r-small","Confirmar vigência do título e correspondência ao prédio."));}if(h.d.documentUrl)links.add("Fonte oficial — "+h.d.label,h.d.documentUrl,group);else if(h.d.url&&!group.querySelector("a[href]"))links.add("Fonte cartográfica (não substitui o título)",h.d.url.replace(/\/items$/,""),group);const signature=JSON.stringify([group.textContent,[...group.querySelectorAll("a[href]")].map(a=>a.href).sort()]);if(!seen.has(signature)){seen.add(signature);report.append(group);}}

@@ -33,7 +33,7 @@ for(const title of ['Parque Oriente','Plano de Pormenor da Artilharia Um'])asser
     .filter(r=>r.published==='2022-04-14'&&/Declaração \(extrato\) n.º \d+\/2022/.test(r.title));
   const index=new Map(acts.map(r=>[Number(r.title.match(/(\d+)\/2022/)[1]),r]));
   assert.equal(acts.length,21);
-  const match=vm.runInContext('('+html.slice(html.indexOf('function lpDocZoneMatches('),html.indexOf('function lpDocEntry('))+')',env);
+  const match=vm.runInContext('('+html.slice(html.indexOf('function lpDocZoneMatches('),html.indexOf('function lpPlanDocsForHit('))+')',env);
   for(let n=46;n<=66;n++){
     const r=index.get(n);
     if([54,55].includes(n)){assert.equal(r.legalStatus,'historico_procedimento');assert(!r.mapMatch);continue;}
