@@ -23,13 +23,18 @@ for(const [i,m] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
 for(const f of fs.readdirSync('data').filter(n=>n.endsWith('.json')))read('data/'+f);
 const b=read('data/aml-snit-reconciliation.json'),r=read('data/aml-pdm-parameter-rules.json'),c=read('data/aml-crus-designation-coverage.json'),m=read('data/aml-document-coverage-manifest.json');
 assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
-const sheets=read('data/aml-plan-catalog.json').records;
+const {records:sheets,instrumentIndex}=read('data/aml-plan-catalog.json');
+assert.equal(instrumentIndex.source,'https://snit-sgt.dgterritorio.gov.pt/api/Instrument/GetInstrumentsAsync');
+assert.equal(new Set(instrumentIndex.regionsMunicipalitiesSelected).size,18);
 assert.equal(new Set(sheets.map(rec=>rec.id)).size,sheets.length);
-for(const {id,endpoint,sheet,code,version,type} of sheets){
+for(const {id,endpoint,sheet,code,version,type,instrumentBbox} of sheets){
   assert(b.candidates.some(plan=>plan.id===id&&plan.type===type&&plan.code===code&&plan.version===version),id);
   assert(/^https:\/\/servicos\.dgterritorio\.pt\/sdisnitwms(pp6|pu7)_\d+_\d+_\d+\/wmservice\.aspx$/i.test(endpoint));
   assert(endpoint.includes('_'+code+'_'+version+'/'));
   const [w,s,e,n]=sheet.bbox;
+  assert(instrumentBbox.length===4&&instrumentBbox.every(Number.isFinite),id);
+  const [west,south,east,north]=instrumentBbox;
+  assert(west<east&&south<north&&west>=w-.0001&&east<=e+.0001&&south>=s-.0001&&north<=n+.0001,id);
   assert(-10<w&&w<e&&e<-8&&37.8<s&&s<n&&n<39.4);
   assert(/^[a-f0-9]{64}$/.test(sheet.sha256));
   assert(sheet.layers.some(([key])=>key==='Limite_do_IGT'));

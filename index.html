@@ -4249,13 +4249,21 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpSheetErrors(rec,issues){
    return rec.sheet.layers.filter(([key])=>issues?.has(rec.id+"|"+key)).map(([,label])=>label);
  }
- function lpPlanCandidates(records,ctx){
+ function lpPlanCandidates(records,ctx,narrow=false){
    const cities=lpSheetCities(ctx);
    return records.filter(rec=>{
      if(!rec.sheet||!cities.includes(amlNorm(rec.municipio))||rec.code==="1028"||lpRevokedPlan(rec.municipio,rec.title))return false;
-     const [w,s,e,n]=rec.sheet.bbox;
+     // Only narrow the list of suggested sheets. Never infer incidence or change legal checks.
+     const [a,b,c,d]=rec.sheet.bbox,box=rec.instrumentBbox;
+     let extent=rec.sheet.bbox;
+     if(narrow&&Array.isArray(box)&&box.length===4&&box.every(Number.isFinite)){
+       const [x0,y0,x1,y1]=box,pad=.0002;
+       if(x0<x1&&y0<y1&&x0>=a-.0001&&x1<=c+.0001&&y0>=b-.0001&&y1<=d+.0001)
+         extent=[Math.max(a,x0-pad),Math.max(b,y0-pad),Math.min(c,x1+pad),Math.min(d,y1+pad)];
+     }
+     const [w,s,e,n]=extent;
      if(ctx.point){const [x,y]=ctx.center;return x>=w&&x<=e&&y>=s&&y<=n;}
-     return !!ctx.geometry&&window.turf.booleanIntersects(ctx.geometry,window.turf.bboxPolygon(rec.sheet.bbox));
+     return !!ctx.geometry&&window.turf.booleanIntersects(ctx.geometry,window.turf.bboxPolygon(extent));
    });
  }
  function lpLinkPlanSheets(host,ctx,print=false){
@@ -4274,7 +4282,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }));
      row.append(notice);return;
    }
-   const matches=lpPlanCandidates(catalogue.records,ctx);
+   const matches=lpPlanCandidates(catalogue.records,ctx,true);
    if(!matches.length)return;
    const key=matches.map(r=>r.id).join("|");
    if(!print&&localView?.sheets?.key===key){row.append(localView.sheets.block);return;}

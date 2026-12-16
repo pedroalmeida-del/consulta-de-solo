@@ -684,19 +684,29 @@ async function verifyPlanSheets({page,select}){
     await page.locator('#lp-report-preview').waitFor();
     assert.equal(await printed.count(),1);
     await closeDialogs(page);
-    for(const [pt,count] of [[[-9.33030,38.709],1],[[-9.333,38.696],2]]){
+    for(const [pt,count] of [[[-9.32995,38.709],1],[[-9.333,38.696],2]]){
       await page.reload({waitUntil:'domcontentloaded'});
       await select({...source,pt});
       await point.getByText('Cartografia a conferir ('+count+')').click();
       assert.match(await point.innerText(),/Pode ficar fora do plano/);
     }
     for(const [municipio,pt,names] of [
-      ['amadora',[-9.23481325106676,38.79410931013607],['Alto da Mira']],
-      ['amadora',[-9.225,38.776],['Alto da Mira','Brandoa','Zona Nascente']],
-      ['sesimbra',[-9.04470327334159,38.563545127922325],['Pinhal do General','Quinta do Conde']]
+      ['cascais',[-9.33030,38.709],[]],
+      ['amadora',[-9.23481325106676,38.79410931013607],[]],
+      ['amadora',[-9.236976,38.779104],['Alto da Mira']],
+      ['amadora',[-9.225,38.776],['Zona Nascente']],
+      ['amadora',[-9.215715,38.771125],['Quarteirão 51','Quarteirão 52','Zona Nascente']],
+      ['sesimbra',[-9.04470327334159,38.563545127922325],['Quinta do Conde']],
+      ['sesimbra',[-9.054518,38.557517],['Pinhal do General','Quinta do Conde']]
     ]){
       await page.reload({waitUntil:'domcontentloaded'});
       await select({...fixtures.find(f=>f.municipio===municipio),pt});
+      if(!names.length){
+        await preview(page);
+        for(const root of [point,report])assert.equal(await root.locator('.lp-nearby-sheets').count(),0);
+        await closeDialogs(page);
+        continue;
+      }
       await point.getByText('Cartografia a conferir ('+names.length+')').click();
       const text=await point.locator('.lp-nearby-sheets').innerText();
       for(const name of names)assert.ok(text.includes(name),text);
