@@ -2904,7 +2904,12 @@ async function verifyProgramParking({page,select,state}){
     assert.match(normalize(await p.innerText()),/lugares de base 4,5 acrescimo publico 0,9 total aritmetico 5,4/);
     assert.equal(await page.locator('#lp-report-dwellings').inputValue(),'3');
     assert.match(await page.locator('#lp-operation-live').innerText(),/Proposta de 3 fogos/);
+    await page.locator('#lp-save-mix').click();
+    await page.locator('#lp-park-t1').fill('4');
+    assert.match(normalize(await p.locator('.lp-mix-diff').innerText()),/base 4,5 6 \+1,5/);
+    await page.locator('#lp-park-t1').fill('3');
     await page.locator('#lp-report-area').fill('');
+    assert.equal(await page.locator('#lp-save-mix').isVisible(),false);
     assert.doesNotMatch(await p.innerText(),/Total aritmético/);
     await page.locator('#lp-report-area').fill('800');
     await page.locator('#lp-report-generate').click();await pdf.waitFor();
@@ -3355,6 +3360,42 @@ async function verifyLisbonParking({page,select}) {
   assert.match(await live.innerText(),/Comparação de capacidade suspensa/);
   assert.deepEqual(await values(live),[]);
   await closeDialogs(page);
+}
+
+async function verifyMixComparison({page,select}){
+ const save=page.locator('#lp-save-mix'),live=page.locator('#lp-park-live .lp-mix-diff');
+ for(const city of ['lisboa','setubal','cascais']){
+   const sample={...fixtures.find(f=>f.municipio===city)};
+   if(city==="cascais")sample.pt=[-9.32785,38.71106];
+   await select(sample);
+   await page.locator('#lp-pq-pdf').click();
+   await page.locator('#lp-report-area').fill('900');
+   await page.locator('#lp-report-parking summary').click();
+   assert(await save.isHidden());
+   const key=city==="lisboa"?"l":city==="cascais"?"c":"t";
+   const field=n=>page.locator("#lp-park-"+key+n);
+   await field(0).fill("10");
+   await save.click();
+   assert.equal(await live.count(),0);
+   await field(0).fill("6");
+   await field(1).fill("4");
+   const base=await live.locator("tr").nth(2).locator("td").allTextContents();
+   assert.deepEqual(base.slice(1),city==="lisboa"?["7","9","+2"]:city==="cascais"?["10","14","+4"]:["10","12","+2"]);
+   assert.deepEqual(await live.locator("tr").nth(1).locator("td").allTextContents(),["Fogos","10","10","0"]);
+   if(city==="cascais"){
+     await field(3).fill("1");assert.equal(await live.count(),0);
+     await field(3).fill("");
+   }
+   const data=await live.innerText();
+   await page.click('#lp-report-generate');
+   const printed=page.locator('#lp-preview-content .lp-mix-diff');
+   await printed.waitFor({state:"visible"});
+   assert.equal(normalize(await printed.innerText()),normalize(data));
+   await closeDialogs(page);
+   await page.locator('#lp-pq-pdf').click();
+   assert.equal(await live.count(),0);
+   await closeDialogs(page);
+ }
 }
 
 async function verifyCaveDemand({page,select}){
@@ -3862,6 +3903,7 @@ async function run() {
     await verifyTalaide(harness);
     await verifyCascaisParking(harness);
     await verifyParking(harness);
+    await verifyMixComparison(harness);
     await verifyCaveDemand(harness);
     await verifyMunicipalGap(harness);
     await verifyPermitLookup(harness);

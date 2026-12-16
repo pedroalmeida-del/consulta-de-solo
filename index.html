@@ -420,10 +420,10 @@
 #aml-area-results .lp-decision{background:white;margin:0;padding:12px 14px;border-radius:12px}
 .lp-area-split{margin:6px 0;font-size:13px;line-height:1.45}
 .lp-land-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:6px 0}
-.lp-land-actions select,.lp-land-actions button,.lp-try-lot,#lp-compare-save{border-radius:9px;min-width:0;padding:9px 10px;font:inherit;min-height:44px}
+.lp-land-actions select,.lp-land-actions button,.lp-try-lot,:is(#lp-compare-save,#lp-save-mix){border-radius:9px;min-width:0;padding:9px 10px;font:inherit;min-height:44px}
 .lp-land-actions select{width:100%;border:1px solid #dbd3cd;background:white;color:#373332}
-.lp-land-actions button,.lp-try-lot,#lp-compare-save{border:1px solid #1d4152;background:#1d4152;color:white;cursor:pointer;font-weight:600}
-.lp-land-actions button:hover,.lp-try-lot:hover,#lp-compare-save:hover{background:#0b6968}
+.lp-land-actions button,.lp-try-lot,:is(#lp-compare-save,#lp-save-mix){border:1px solid #1d4152;background:#1d4152;color:white;cursor:pointer;font-weight:600}
+.lp-land-actions button:hover,.lp-try-lot:hover,:is(#lp-compare-save,#lp-save-mix):hover{background:#0b6968}
 .lp-abc-comparison,.lp-land-quick:not(:empty),#lp-operation-live,.lp-access-summary{margin:10px 0;padding:12px;background:#eff6f6;border-radius:10px;color:#183d46;line-height:1.45;font-size:13px;overflow-wrap:anywhere}
 .lp-abc-comparison,.lp-moita-lot{break-inside:avoid}
 .lp-abc-comparison p,.lp-moita-lot p{margin:6px 0}
@@ -570,6 +570,9 @@
 :is(#lp-park-live,#lp-palm-live) tr>:first-child{text-align:left;width:44%}
 :is(#lp-park-live,#lp-palm-live) p{margin:6px 0;color:#61544b}
 #lp-park-live .lp-cave-conflict,.lp-r-parking .lp-cave-conflict{border-left:3px solid #a34f30;padding:4px 8px;color:#823616;font-weight:600;break-inside:avoid}
+.lp-mix-diff{padding:10px 0;margin:6px 0;border-block:1px solid #e6ddd6;break-inside:avoid}
+.lp-mix-diff table{width:100%;font-variant-numeric:tabular-nums}.lp-mix-diff tr>:not(:first-child){text-align:right}
+#lp-save-mix{margin-top:8px;min-height:44px}
 #lp-report-parking [hidden]{display:none!important}
 .lp-r-parking table.lp-lx-compare{table-layout:fixed;width:100%;break-inside:avoid}
 .lp-r-parking table.lp-lx-compare tr>:first-child,#lp-park-live table.lp-lx-compare tr>:first-child{width:16%}
@@ -816,6 +819,7 @@
 <label id="lp-park-public">Públicos<input type="number" id="lp-park-p3" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Por indicar"></label>
 </div>
 <p class="lp-note" id="lp-park-law">Outros lugares de base começam em zero. Confirme acessos, circulação e admissibilidade das caves em planta. PDM de Setúbal, art. 143.º e REUMS, arts. 37.º a 40.º.</p>
+<button id="lp-save-mix" type="button" hidden>Comparar tipologias</button>
 <div id="lp-park-live" class="lp-r-parking" aria-live="polite" aria-atomic="true"></div>
 </details>
 <details class="lp-more" id="lp-report-arithmetic"><summary>Simulação aritmética (opcional)</summary><p class="lp-note">Só introduza índices confirmados para o uso, operação e base de área selecionados. Não equivale a licença.</p><label>Índice de construção<input id="lp-report-ius" type="number" min="0" step="any"></label><label>Implantação máxima (%)<input id="lp-report-imp" type="number" min="0" max="100" step="any"></label><label>Referência legal / artigo e base de área<input id="lp-report-ref" type="text" maxlength="250"></label><label class="lp-v-check"><input id="lp-report-confirm" type="checkbox">Confirmo a base e aplicabilidade dos índices para esta simulação.</label></details><p id="lp-report-error" class="lp-rule-alert" hidden></p><button type="submit" id="lp-report-generate">Pré-visualizar ficha</button></form></dialog><dialog id="lp-report-preview" class="lp-library-dialog lp-report-preview" aria-labelledby="lp-preview-title"><div class="lp-dialog-header"><h2 id="lp-preview-title">Pré-visualização</h2><button type="button" id="lp-preview-close">Fechar</button></div><p id="lp-preview-state" role="status" hidden></p><div class="lp-preview-actions"><button type="button" id="lp-preview-edit">Editar dados</button><button type="button" id="lp-preview-print">Imprimir / guardar PDF</button></div><div id="lp-preview-content"></div></dialog><div id="aml-print" class="sheet"></div>
@@ -6571,6 +6575,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(p.program>300)note("Mais de 300 fogos. Verifique o estudo de impacte de tráfego e transportes.");
    if(p.count){
      const groups=["T0–T2 até 150 m²","T0–T2 acima de 150 m²","T3 ou superior"];
+     lpMixComparison(section,p,inputs,groups);
      note([p.count+(p.count===1?" fogo":" fogos"),...p.mix.flatMap((n,i)=>n?[n+" × "+groups[i]]:[])].join(" · "));
    }
    const options=reason?[]:lpCheckedSupply(section,inputs,ctx);
@@ -6601,6 +6606,42 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }else note("Se a obra tiver impacte relevante ou semelhante a loteamento, altere a operação para testar também a dotação pública.");
    note("Confirme a zona predominante na planta, as dispensas, os acessos e a admissibilidade das caves. O estacionamento não autoriza fogos.");
  }
+ // A comparação utiliza apenas a procura dos modelos já calculados. A oferta e as caves pertencem ao programa atual.
+ function lpMixComparison(host,p,inputs,labels){
+   if(!p.count||p.city==="cascais"&&p.inside===null)return;
+   const live=host.id==="lp-park-live";
+   if(live)lpMixButton.hidden=false;
+   const a=inputs.previousMix;
+   if(!a||p.city!==a.city)return;
+   if(p.mix.every((n,i)=>(n||0)===(a.mix[i]||0))){
+     if(live)host.append(lpEl("p","lp-note","Programa guardado. Altere as tipologias para comparar."));
+     return;
+   }
+   const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2});
+   const box=lpEl("div","lp-mix-diff"),table=lpEl("table","lp-r-table");
+   box.append(lpEl("strong","","Procura de estacionamento · simulação"));
+   box.append(lpEl("p","lp-r-small","Guardado · "+labels.flatMap((label,i)=>a.mix[i]?[a.mix[i]+" × "+label]:[]).join(" · ")));
+   const header=lpEl("tr","lp-r-row");
+   for(const name of ["","Antes","Agora","Dif."])header.append(lpEl("th","",name));
+   table.append(header);
+   const add=(name,x,y)=>{
+     const tr=lpEl("tr","lp-r-row"),diff=Math.round((y-x)*100)/100;
+     tr.append(lpEl("td","",name),lpEl("td","",fmt(x)),lpEl("td","",fmt(y)),lpEl("td","",(diff>0?"+":"")+fmt(diff)));
+     table.append(tr);
+   };
+   add("Fogos",a.count,p.count);
+   if(p.city==="lisboa"){
+     p.zones.forEach((zone,i)=>add("Privados · "+zone.zone,a.zones[i].required,zone.required));
+   }else if(p.city==="cascais"){
+     add("Interior",a.inside,p.inside);
+     if(inputs.operation==="Loteamento")add("Públicos",a.count,p.count);
+   }else{
+     add("Base",a.demand.base,p.demand.base);
+     add("Adic. públicos",a.demand.public,p.demand.public);
+   }
+   box.append(table,lpEl("p","lp-r-small",p.city==="lisboa"?"Compare na mesma zona. A dotação pública depende da operação e da superfície de pavimento.":"Os lugares exigíveis e a sua execução no terreno continuam por confirmar."));
+   host.append(box);
+ }
  function lpParkingComparison(section,ctx,inputs){
    if(inputs.parking?.city==="cascais")return lpShowCascais(section,ctx,inputs);
    if(inputs.parking?.city==="lisboa")return lpLisbonComparison(section,ctx,inputs);
@@ -6608,6 +6649,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const p=inputs.parking,note=text=>section.append(lpEl("p","lp-r-small",text));
    const moita=p.city==="moita";
    if(moita&&!lpMoitaLot(ctx,inputs)){note("A simulação de estacionamento depende da confirmação do loteamento e da área da operação.");return;}
+   lpMixComparison(section,p,inputs,lpParkGroups.map(g=>g[0]));
    const eligible=moita||lpParkingEligible(ctx,inputs);
    section.append(lpEl("strong","",moita?"Hipótese supletiva · habitação coletiva comum":"Simulação declarada · habitação coletiva comum"));
    if(p.demand){
@@ -6713,6 +6755,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(inputs.use==="Habitação"){
      if(p?.city!=="cascais")return;
      const labels=["T0–T1","T2","T3–T4","T5 ou superior"];
+     lpMixComparison(host,p,inputs,labels);
      rows.push(["Programa · "+p.count+(p.count===1?" fogo":" fogos"),labels.flatMap((k,i)=>p.mix[i]?[k+" × "+p.mix[i]]:[]).join(" · ")]);
      rows.push(["Interior do lote",p.inside??"Por confirmar"]);
      if(lot)rows.push(["Públicos adicionais",p.count]);
@@ -7733,6 +7776,21 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(p&&lpParkingMunicipality(reportContext)==="moita")p.city="moita";
    return p;
  }
+ let lpSavedMix=null;
+ const lpMixButton=document.getElementById("lp-save-mix");
+ const lpMixKey=c=>JSON.stringify([lpComparisonKey(c),lpParkingMunicipality(c)]);
+ lpMixButton.onclick=()=>{
+   const c=lpReportCurrent();
+   if(lpSavedMix)lpSavedMix=null;
+   else if(c&&c.token===reportContext?.token){
+     try{
+       const p=lpReadParking();
+       if(p?.count)lpSavedMix={key:lpMixKey(c),program:p};
+     }catch{lpRefreshParking();return;}
+   }
+   lpRefreshParking();
+ };
+ reportForm.addEventListener("reset",()=>{lpSavedMix=null;lpMixButton.hidden=true;});
  function lpRefreshParking(){
    const current=lpReportCurrent();
    const levels=current&&!lpSelectedUse(current)?.block&&!lpCaveBasis(current).risk?lpCaveLevels(current):0;
@@ -7749,13 +7807,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    const host=document.getElementById("lp-park-live");
    host.replaceChildren();
+   if(lpSavedMix&&(!current||lpMixKey(current)!==lpSavedMix.key))lpSavedMix=null;
+   lpMixButton.hidden=!lpSavedMix;
+   lpMixButton.textContent=lpSavedMix?"Limpar comparação de tipologias":"Comparar tipologias";
    try{
      const parking=lpReadParking();
      if(!parking)return;
      const c=lpReportCurrent();
      if(!c||c.token!==reportContext?.token||lpParkingMunicipality(c)!==(parking.city||"setubal"))throw Error("A seleção mudou. Volte a abrir a ficha.");
      if(!reportArea.validity.valid)throw Error("Confirme a área indicada.");
-     lpParkingComparison(host,c,{parking,caves:lpReadCaves(c),area:reportArea.value===""?null:reportArea.valueAsNumber,use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});
+     lpParkingComparison(host,c,{parking,previousMix:lpSavedMix?.program,caves:lpReadCaves(c),area:reportArea.value===""?null:reportArea.valueAsNumber,use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});
    }catch(error){host.textContent=error.message;}
  }
  reportForm.addEventListener("input",e=>{
@@ -7812,7 +7873,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const parking=lpReadParking();
 
  if(parking&&lpParkingMunicipality(c)!==(parking.city||"setubal"))throw Error("A identificação do município mudou. Volte a abrir a ficha.");
- const storeys=lpReadStoreys(c);await lpBuildReport(c,{area,existing,target,oeirasType:document.getElementById("lp-oeiras-type").value,programUnits:num("lp-program-units"),caves:lpReadCaves(c),storeys,baseline:lpBaseline(c,storeys),dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));previewSource=c;preview.showModal();lpPreviewState();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
+ const storeys=lpReadStoreys(c);await lpBuildReport(c,{area,existing,target,oeirasType:document.getElementById("lp-oeiras-type").value,programUnits:num("lp-program-units"),caves:lpReadCaves(c),storeys,baseline:lpBaseline(c,storeys),previousMix:lpSavedMix?.key===lpMixKey(c)?lpSavedMix.program:null,dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));previewSource=c;preview.showModal();lpPreviewState();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
  const previewDialog=document.getElementById("lp-report-preview");
  const previewPrint=document.getElementById("lp-preview-print");
  const previewState=document.getElementById("lp-preview-state");
