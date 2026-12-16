@@ -3629,7 +3629,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         return;
       }
       if(data.features.length&&!polyFeatures(data.features).length){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Sem geometria de área calculável."));return;}
-      const contributors=s.d.scope==="lot"||["plot","lpp","lpu"].includes(s.d.id)||s.d.renChange?[]:null;
+      const contributors=s.d.scope==="lot"||["plot","lpp","lpu","firev"].includes(s.d.id)||s.d.renChange?[]:null;
       const g=clipUnion(t,parcel,data.features,contributors,!!s.d.renChange);
       const features=contributors??data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f));
       areaData.set(s.d.id,{d:s.d,g,unreadable:data.unreadable,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&data.unreadable?"Geometria inválida · consulta parcial":!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
@@ -4367,6 +4367,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(links)menu.append(" · ");amlLink(menu,label,url);links?.remember(url);
    }
  }
+ const lpFireSource="https://ogcapi.dgterritorio.gov.pt/collections/srup_perigosidade_inc_rural";
  function lpSourceGaps(municipalities,sources,data){
    const names=new Set(municipalities.map(amlNorm).filter(Boolean)),groups=new Map();
    for(const {d} of sources){
@@ -4376,6 +4377,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(!local&&Object.hasOwn(lpMapPortals,name))continue;
      let link;
      if(local)link=[titleCase(name)+" · consultar cartografia",lpMapPortals[name]||amlSnit];
+     else if(d.id==="firev")link=["DGT · incêndio rural",lpFireSource+"?f=html"];
      else if(d.id==="ranv")link=["DGADR · carta da RAN","https://www.dgadr.gov.pt/cartografia/reserva-agricola-nacional"];
      else if(d.id==="renv"||d.id==="renl")link=["SNIT · consultar REN","https://snit-sgt.dgterritorio.gov.pt/ren"];
      else if(d.documentUrl)link=[d.group==="Condicionantes APA"?"APA · consultar planos costeiros":"Consultar fonte oficial",d.documentUrl];
@@ -4658,8 +4660,29 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return (ctx.municipalities||[]).map(amlNorm).filter(m=>lpManualPlanCities.has(m)&&
      !ctx.hits.some(h=>amlNorm(h.d.group)===m&&["oepp","oepu"].includes(h.d.id)));
  }
+ // A tipologia é um atributo da carta da DGT. Nenhum destes valores desbloqueia a edificabilidade.
+ function lpFireInfo(h){
+   if(h?.d.id!=="firev"||h.limited||!h.features?.length)return null;
+   const classes=new Map(),missing=[];
+   for(const f of h.features){
+     const raw=f.properties?.tipologia,cl=typeof raw==="string"?raw.trim().replace(/\s+/g," "):"";
+     const key=amlNorm(cl);
+     if(/^(?:muito )?(?:baixa|media|moderada|elevada|alta)$/.test(key))classes.set(key,cl);
+     else missing.push(f);
+   }
+   const label=classes.size?[...classes.values()].join(" / "):"";
+   const id=missing.length===1?missing[0].properties?.fid??missing[0].id:null;
+   const direct=Number.isSafeInteger(id)&&id>0||typeof id==="string"&&/^[1-9]\d*$/.test(id);
+   return {label,gap:missing.length?{
+     message:"Incêndio rural · "+(classes.size?"há zonas sem classe identificável na resposta da DGT.":
+       missing.every(f=>!String(f.properties?.tipologia??"").trim())?"a DGT não indicou a classe.":"não foi possível interpretar a classe da DGT."),
+     link:direct?["Ver registo da DGT",lpFireSource+"/items/"+id+"?f=html"]:["Ver carta da DGT",lpFireSource+"?f=html"]
+   }:null};
+ }
  function lpSelectionGaps(ctx){
    const gaps=[...(ctx.sourceGaps||[])];
+   const fire=lpFireInfo(ctx.hits.find(h=>h.d.id==="firev"));
+   if(fire?.gap)gaps.push(fire.gap);
    if(lpCasalDosReis(ctx))gaps.push({message:"Casal dos Reis · planta da REN 71293 de 2024 indisponível nesta consulta. Na carta de 2025, procure a EN250 junto à A40. A escala não permite confirmar os limites do prédio.",related:["Proposta de REN · 2021, p. 11","https://www.cm-loures.pt/media/pdf/PDF20230123154210440.pdf#page=11"],link:["Extrato do PDM · 2022","https://www.cm-loures.pt/media/pdf/PDF20230123154622343.pdf#page=1"]});
    for(const z of ctx.zones){const gap=lpZoneGap(z);if(gap&&!gap.revision)gaps.push(gap);}
    // Limitações verificadas do conjunto de camadas. Nunca sugerir incidência de um plano.
@@ -5464,7 +5487,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpReportArithmetic(area,ius,imp,ref,confirmed){if(ius===null&&imp===null)return null;if(!Number.isFinite(area)||area<=0||!confirmed||!String(ref||"").trim()||ius!==null&&(!Number.isFinite(ius)||ius<0)||imp!==null&&(!Number.isFinite(imp)||imp<0||imp>100))return false;const construction=ius===null?null:area*ius,footprint=imp===null?null:area*(imp/100);if(construction!==null&&!Number.isFinite(construction)||footprint!==null&&!Number.isFinite(footprint))return false;return {construction,footprint};}
 
- function lpReportRiskAdvice(h){if(h.d.linear)return ["REN linear",lpLinearNotice];const n=amlNorm(h.d.label);if(/medidas preventivas|suspens/.test(n))return ["Medidas preventivas / suspensão","Confirmar vigência, perímetro, operação admissível e pareceres exigidos."];if(/\bren\b/.test(n))return ["REN","Confirmar a tipologia de REN, as exceções e a compatibilidade da operação pretendida."];if(/\bran\b/.test(n))return ["RAN","Confirmar a admissibilidade do uso pretendido, incluindo utilizações não agrícolas e pareceres."];if(/inunda|cheia|galgamento|erosao costeira/.test(n))return ["Inundação / risco costeiro","Confirmar classe de risco municipal, cotas e restrições à implantação e ao uso pretendido."];if(/incendio/.test(n))return ["Incêndio rural","Verificar a classe de perigosidade e as condições de implantação e gestão de combustível aplicáveis."];if(/patrimonio|imoveis classificados|zonas especiais de protecao/.test(n))return ["Património","Confirmar o bem ou zona de proteção, as obras admitidas e o parecer da entidade competente."];if(/aeronau|aeroporto/.test(n))return ["Servidão aeronáutica","Confirmar superfície limitativa de obstáculos, altura admissível e pareceres."];if(/sobreir|sobro|florestal|arvores de interesse/.test(n))return ["Proteção florestal / arvoredo","Confirmar presença e delimitação do arvoredo no terreno, intervenções admitidas e autorizações."];if(/natura|areas protegidas|\bzpe\b|\bzec\b/.test(n))return ["Conservação da natureza","Confirmar os valores naturais, o regime da área e eventuais avaliações ou pareceres."];if(/capta[cç]|albufeira|dominio publico hidrico|zona reservada de lagoa/.test(n))return ["Recursos hídricos","Confirmar a faixa ou perímetro de proteção, domínio público e autorização aplicável."];if(/defesa militar/.test(n))return ["Defesa militar","Confirmar o regime da servidão e a entidade competente."];if(/rede rodoviaria|rede ferroviaria|rede eletrica/.test(n))return ["Infraestruturas","Verificar a distância ao traçado e as faixas de proteção oficiais; a linha não representa toda a servidão."];if(/^poc/.test(n))return ["Orla costeira","Confirmar a categoria e as normas específicas do programa na planta eficaz."];return null;}
+ function lpReportRiskAdvice(h){if(h.d.linear)return ["REN linear",lpLinearNotice];const n=amlNorm(h.d.label);if(/medidas preventivas|suspens/.test(n))return ["Medidas preventivas / suspensão","Confirmar vigência, perímetro, operação admissível e pareceres exigidos."];if(/\bren\b/.test(n))return ["REN","Confirmar a tipologia de REN, as exceções e a compatibilidade da operação pretendida."];if(/\bran\b/.test(n))return ["RAN","Confirmar a admissibilidade do uso pretendido, incluindo utilizações não agrícolas e pareceres."];if(/inunda|cheia|galgamento|erosao costeira/.test(n))return ["Inundação / risco costeiro","Confirmar classe de risco municipal, cotas e restrições à implantação e ao uso pretendido."];if(h.d.id==="firev"){
+     const fire=lpFireInfo(h);
+     return ["Incêndio rural"+(fire?.label?(fire.gap?" · DGT parcial · ":" · DGT · ")+fire.label:""),"Confirme a carta em vigor e as condições de implantação e gestão de combustível aplicáveis."];
+   }
+   if(/incendio/.test(n))return ["Incêndio rural","Verificar a classe de perigosidade e as condições de implantação e gestão de combustível aplicáveis."];if(/patrimonio|imoveis classificados|zonas especiais de protecao/.test(n))return ["Património","Confirmar o bem ou zona de proteção, as obras admitidas e o parecer da entidade competente."];if(/aeronau|aeroporto/.test(n))return ["Servidão aeronáutica","Confirmar superfície limitativa de obstáculos, altura admissível e pareceres."];if(/sobreir|sobro|florestal|arvores de interesse/.test(n))return ["Proteção florestal / arvoredo","Confirmar presença e delimitação do arvoredo no terreno, intervenções admitidas e autorizações."];if(/natura|areas protegidas|\bzpe\b|\bzec\b/.test(n))return ["Conservação da natureza","Confirmar os valores naturais, o regime da área e eventuais avaliações ou pareceres."];if(/capta[cç]|albufeira|dominio publico hidrico|zona reservada de lagoa/.test(n))return ["Recursos hídricos","Confirmar a faixa ou perímetro de proteção, domínio público e autorização aplicável."];if(/defesa militar/.test(n))return ["Defesa militar","Confirmar o regime da servidão e a entidade competente."];if(/rede rodoviaria|rede ferroviaria|rede eletrica/.test(n))return ["Infraestruturas","Verificar a distância ao traçado e as faixas de proteção oficiais; a linha não representa toda a servidão."];if(/^poc/.test(n))return ["Orla costeira","Confirmar a categoria e as normas específicas do programa na planta eficaz."];return null;}
  function lpReportNextAction(ctx){if(lpCadMismatch(ctx))return "Confirmar os limites e a diferença entre a área da DGT e a área medida antes de estimar capacidade.";if(ctx.residuals?.length)return "Confirmar o limite da interseção residual na planta oficial antes de estimar capacidade.";if(!ctx.zones.length||!ctx.complete||ctx.zones.length>1||ctx.zones.some(z=>z.versionUnique===false))return "Confirmar a classificação nas plantas oficiais antes de estimar capacidade.";if(ctx.hits.some(h=>/ced.ncia|dominio publico/i.test(h.d.label)))return "Conferir as cedências e o domínio público com a planta do título antes de definir a área disponível.";if(ctx.hits.some(h=>/medidas preventivas|suspens/i.test(h.d.label)))return "Confirmar o perímetro, a vigência e o regime das medidas preventivas ou suspensão.";if(!ctx.point&&ctx.hits.some(h=>h.d.scope==="lot"&&h.features?.length>1))return "O limite cruza vários lotes no mapa. Confirme as estremas na planta ou consulte um ponto no interior de cada lote.";if(ctx.lotOrigin&&!ctx.lotOrigin.matched)return "O mapa não confirmou o mesmo lote e título na análise do contorno. "+(ctx.lotOrigin.conflict?"Confirme os fogos na planta aprovada e nos aditamentos.":"Confira os limites e a referência na planta municipal.");if(ctx.hits.some(h=>lpReportIsPermit(h.d))){const doc=lpLotDocument(ctx);if(doc)return doc.conflict?"Pedir a planta aprovada e o quadro de ocupação atualizado do lote "+doc.number+".":ctx.point?"Confirme a localização e os aditamentos na planta do alvará.":"Confronte o limite medido com a planta do alvará e os aditamentos.";const q=lpLotQuestion(ctx);if(q?.check175)return "Pedir à Câmara a planta consolidada e as prescrições em vigor do lote "+q.number+".";if(q?.lot079)return q.number===11?"Pedir à Câmara o quadro atualizado do lote 11 e confirmar a tipologia.":"Confirmar a área e os limites do lote "+q.number+" com a Câmara de Palmela.";if(q?.split176)return "Confrontar o limite municipal com a planta do 11.º aditamento antes de usar as áreas do lote.";return "Conferir o alvará, a planta e os aditamentos aplicáveis ao lote.";}if(ctx.hits.some(h=>lpReportKind(h)==="instrument"))return "Obter regulamento, planta e regime de execução do instrumento específico antes de aplicar índices gerais.";if(ctx.hits.some(h=>lpReportKind(h)==="restriction")){const h=ctx.hits.find(h=>lpReportKind(h)==="restriction"&&lpReportRiskAdvice(h)),advice=h?lpReportRiskAdvice(h):null;return advice?advice[0]+": "+advice[1]:"Verificar o regime das condicionantes identificadas e os pareceres necessários.";}if(ctx.hits.some(h=>lpReportKind(h)==="procedure"))return "Confirmar se os procedimentos foram aprovados, alterados ou revogados; não aplicar documentos históricos como normas eficazes.";if(ctx.zones.some(lpZoneRevised))return "Localize a seleção na carta C2.1 de 2026 antes de aplicar os índices.";if(ctx.zones.some(lpZoneGap))return "Confirmar com a Câmara se o uso pretendido é admitido e qual o artigo aplicável.";if(ctx.pending||ctx.missing.length||ctx.hits.some(h=>h.limited&&lpReportKind(h)!=="omit"))return "Completar as consultas territoriais pendentes ou parciais antes de fechar a capacidade.";if(lpRanGap(ctx))return lpRenGap(ctx)?"Confirmar os limites e o regime da REN e da RAN com o município.":"Confirmar a RAN na planta de condicionantes em vigor com o município.";if(lpRenGap(ctx))return "Confirmar os limites e o regime da REN com o município ou a CCDR LVT.";if(ctx.zones.some(z=>{const v=lpLegalVersion(z.p);return v.latest&&(!v.date||v.date<v.latest);}))return ctx.point?"Confirme a classificação do ponto na planta municipal em vigor.":"Confronte o terreno com a planta municipal em vigor e verifique as alterações do regulamento.";if(ctx.point)return "Confirmar os limites reais do prédio para verificar a incidência em toda a área.";return "Confirmar admissibilidade do uso, área de referência e parâmetros com o município; ponderar PIP.";}
  function lpReportCompare(target,reference){if(!Number.isFinite(target)||target<=0||!Number.isFinite(reference)||reference<0)return null;return {difference:reference-target,fits:target<=reference};}
  function lpReportLotMetric(k){return /^(Área do lote|Área máxima de construção|Área de construção|Área de implantação|N.º.*pisos|Altura máxima|Cércea|N.º (?:máximo )?de fogos|Cota de soleira|Índice máximo|Área máxima impermeabilizada|Estacionamento|Cedência)/.test(k);}
@@ -5772,7 +5799,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const r=lpMoitaLot(c,{use:lpUseSelect.value,operation:lpOpSelect.value,area:reportArea.valueAsNumber,dwellings:document.getElementById("lp-report-dwellings").valueAsNumber});
    host.hidden=false;
    if(r)lpShowMoitaLot(host,r);
-   else host.textContent=!reportArea.value?"Indique a área de toda a operação de loteamento.":"Cálculo suspenso. Confirme a área da operação e as verificações territoriais indicadas na consulta.";
+   else{
+     const fire=lpFireInfo(c.hits.find(h=>h.d.id==="firev"));
+     const reason=fire?.gap?"A classe de incêndio rural está por confirmar.":fire?.label?"Incêndio rural · "+fire.label+" na carta da DGT. Confirme o regime com o município.":"";
+     host.textContent=!reportArea.value?"Indique a área de toda a operação de loteamento.":"Cálculo suspenso. "+(reason||"Confirme a área da operação e as verificações territoriais indicadas na consulta.");
+   }
  }
  function lpOfferMoitaLot(host,c,use,area){
    if(!lpMoitaLot(c,{area,use,operation:"Loteamento"}))return false;
