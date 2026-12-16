@@ -290,6 +290,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
+    assert.equal(await scope.locator('a[href*="viewer=LxInterativa.LXi"]').count(),fixture.municipio==='lisboa'?1:0);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
@@ -460,6 +461,27 @@ async function verifyRen(harness) {
     ren.failure = {status: 503, requests: state.renFailures, quickBlocked: true, reportBlocked: true,
       printVerified: true, pdf: 'test-output/aml-palmela-ren-indisponivel.pdf'};
     console.log('Palmela: suspensão com HTTP 503 da REN na ficha, no relatório e na impressão.');
+    await page.emulateMedia({media:"screen"});
+    await closeDialogs(page);
+    const requested=[],track=req=>{const path=new URL(req.url()).pathname;if(path.includes('/collections/srup_'))requested.push(path);};
+    state.failRen=false;
+    const initial=state.crusRequests;
+    page.on('request',track);
+    try{
+      const retry=page.locator('#lp-audit details button').filter({hasText:'Repetir só'});
+      await retry.evaluate(b=>{b.closest('details').open=true;b.click();});
+      await quickCapacity.locator('.lp-pq-big').waitFor({timeout:5000});
+      assert.match(await quickCapacity.innerText(),expectedCapacity);
+      assert.equal(state.crusRequests,initial);
+      assert.deepEqual(requested,[unavailablePath]);
+      assert.equal(await auditRen.count(),1);
+      assert.doesNotMatch(await auditRen.textContent(),/indisponível/);
+      assert.doesNotMatch(await page.locator('#lp-pq-findings').innerText(),failure);
+      assert.equal(await retry.isHidden(),true);
+      await preview(page);
+      assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),failure);
+      assert.match(await reportCapacity.innerText(),expectedCapacity);
+    }finally{page.off('request',track);}
   } catch (error) {
     problems.push(`Palmela, falha da REN: ${error.message}`);
   }finally{await page.emulateMedia({media:"screen"});await closeDialogs(page);}
@@ -1549,7 +1571,25 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['179','2903','212']);
+  assert.deepEqual(await values(),['179','2901','212']);
+  const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
+  await city.selectOption({label:'Palmela'});
+  await query.fill('PDM 2026');
+  const sheets=library.getByRole('link',{name:'Abrir planta municipal'});
+  const addresses=await sheets.evaluateAll(nodes=>nodes.map(a=>a.href).sort());
+  assert.equal(addresses.length,18);
+  for(const [i,url] of addresses.entries()){
+    assert.ok(url.startsWith('https://www.cm-palmela.pt/cmpalmela/uploads/writer_file/document/'+(23928+i)+'/'));
+    assert.ok(url.endsWith('.pdf')&&url.includes(i%2?'_b_':'_a_'));
+  }
+  assert.equal(await library.locator('a[href*="ssaigt.dgterritorio.pt/i/"]').count(),0);
+  assert.equal(await library.getByRole('link',{name:'Aviso no Diário da República'}).count(),18);
+  await city.selectOption({label:'Loures'});
+  await library.getByRole('combobox',{name:'Estado documental'}).selectOption('por_validar');
+  for(const [name,file] of [['Quinta de Santa Maria','TR_UEQtaStaMaria.pdf'],['Estudo Urbanístico de Tocadelos','PDF20200331213924142.pdf']]){
+    await query.fill(name);
+    assert.equal(await library.locator('a[href^="https://www.cm-loures.pt/media/"][href$="'+file+'"]').count(),1);
+  }
   await page.locator('#lp-library-inv-tab').click();
   const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
   const result=page.locator('#lp-library-main .lp-library-entry');
