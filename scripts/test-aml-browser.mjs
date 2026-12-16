@@ -3857,6 +3857,48 @@ async function verifyUrbanMix({page,state,select}){
     assert.equal(await page.locator("#lp-preview-content .lp-barreiro-ref").innerText({timeout:4000}),message);
   }finally{delete state.testZones;await closeDialogs(page);}
 }
+async function verifyAlcLot({page,state,select}){
+  for(const [name,sp,density] of [["Alcochete","3050","30"],["Samouco","2440","24"],["São Francisco","1830","21"]]){
+    const sample={...fixtures.find(f=>f.municipio==="alcochete"),designation:"Espaço urbano consolidado - "+name};
+    sample.row={...sample.row,classe:"Solo Urbano",categoria:"Não Atribuída",situacaoPdm:"Vigente"};
+    try{
+      state.testZones=[feature(sample)];
+      await select(sample);await page.click("#lp-pq-pdf");
+      const live=page.locator("#lp-alc-lot-out"),check=page.locator("#lp-alc-parcel");
+      assert.match(await page.innerText("#lp-report-use-notice"),/edifícios confinantes/);
+      assert.equal(await check.isVisible(),false);
+      await page.selectOption("#lp-report-operation",{label:"Loteamento"});
+      await page.fill("#lp-report-area","4999");
+      await check.check({timeout:3000});
+      await live.locator("summary").click();
+      assert.match(await live.innerText(),/contiguidade/);
+      await page.selectOption("#lp-report-operation",{label:"Construção nova"});
+      assert.equal(await check.isVisible(),false);
+      await page.selectOption("#lp-report-operation",{label:"Loteamento"});
+      assert.equal(await check.isChecked(),false);
+      await page.fill("#lp-report-area","5000");
+      if(name==="Samouco"){
+        assert.match(await live.innerText(),/sem esclarecer a igualdade/);
+        assert.equal(await check.isVisible(),false);
+      }else assert.ok(await check.isVisible());
+      await page.fill("#lp-report-area","6000");
+      await check.check({timeout:3000});
+      assert.match(await live.innerText(),/Falta a área/);
+      await page.fill("#lp-alc-road","0");
+      assert.doesNotMatch(await live.innerText(),/Falta a área/);
+      await page.fill("#lp-report-area","6100");
+      assert.equal(await check.isChecked(),false);
+      await page.fill("#lp-report-area","6000");await check.check();
+      await page.fill("#lp-alc-road","100");
+      const contents=await live.innerText();
+      assert.ok(contents.includes(sp+" m²")&&contents.includes("Fogos pela densidade\t"+density),contents);
+      await page.click("#lp-report-generate");
+      await page.locator("#lp-report-preview").waitFor();
+      const text=await page.innerText("#lp-preview-content");
+      assert.ok(text.includes(sp+" m²")&&text.includes("Fogos pela densidade\t"+density),text.slice(0,800));
+    }finally{delete state.testZones;await closeDialogs(page);}
+  }
+}
 async function verifyVillages({page,state,select}){
   for(const [city,designation,sourceDate,area,pattern] of [
     ["odivelas","Aglomerado Rural","2024-09-06",2000,/400 m² com 1 piso ou 500 m² com 2.*2,4 fogos/],
@@ -4251,6 +4293,7 @@ async function run() {
     await verifyInvalidRen(harness);
     await verifyResidual(harness);
     await verifyPalmelaMixed(harness);
+    await verifyAlcLot(harness);
     await verifyVillages(harness);
     await verifyUrbanMix(harness);
     await verifyGeometricCross(harness);
