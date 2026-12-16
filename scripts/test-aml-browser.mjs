@@ -285,7 +285,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
   const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
   const warning = 'REN · cobertura vetorial da DGT por confirmar';
-  const sheets=({amadora:2,loures:1,sesimbra:1})[fixture.municipio]??0;
+  // O ponto 18153 fica fora da janela da peça 828. Em 18224 testamos as duas folhas.
+  const sheets=({amadora:1,loures:1,sesimbra:1})[fixture.municipio]??0;
   const ranGap=['lisboa','amadora'].includes(fixture.municipio);
   for(const scope of [page.locator('#lp-pq-findings'),report]){
     assert.equal((await scope.innerText()).includes('RAN · cobertura por confirmar'),ranGap);
@@ -599,6 +600,36 @@ async function verifyReserveSheet({page,select}){
     await card.locator('.lp-lx-locator canvas').waitFor();
     assert.equal(calls,3);
   }finally{await closeDialogs(page);await page.unroute(wms,draw);await page.unroute(proj,project);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
+async function verifyRioSheet({page,select}){
+  // Atributos e ponto da CRUS 18224. Serviços e geometrias de ensaio simulados.
+  const source=fixtures.find(f=>f.municipio==='amadora');
+  const row=coverage.municipalities.find(x=>x.municipio==='amadora').rows.find(x=>x.designacao==='Espaço verde urbano protecção e enquadramento');
+  const sample={...source,row,designation:row.designacao,sourceDate:row.dataPubOrigem,fid:18224,pt:[-9.21401683,38.77391162]};
+  const quick=page.locator('#lp-point-quick'),pdf=page.locator('#lp-preview-content');
+  const check=async(host,show)=>{
+    assert.equal(await host.locator('a[href$="REN1115_2012_porm.jpg"]').count(),+show);
+    assert.equal(await host.locator('a[href$="0033200334.pdf"]').count(),1);
+    assert.equal(await host.getByText(/Falta confirmar a conclusão das obras/).count(),+show);
+  };
+  await select(sample);
+  await check(quick,true);
+  await quick.locator('.lp-review-sources>summary').click();
+  assert.equal(await quick.locator('.lp-lx-locator').count(),2);
+  await preview(page);
+  await check(pdf,true);
+  assert.match(await pdf.innerText(),/Viabilidade não determinada/);
+  await closeDialogs(page);
+  await page.locator('#lp-import-file').setInputFiles({name:'rio.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+  const card=page.locator('#aml-area-results .lp-decision');
+  await card.locator('.lp-area-split').waitFor();
+  await check(card,true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await select(source);
+  await check(quick,false);
+  await preview(page);await check(pdf,false);
+  await closeDialogs(page);
 }
 
 async function verifyPlanSheets({page,select}){
@@ -2519,10 +2550,10 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['208','2771','221']);
+  assert.deepEqual(await values(),['208','2764','221']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
-  assert.deepEqual(await values(),['5','106','1']);
+  assert.deepEqual(await values(),['5','99','1']);
   await query.fill('Alto da Mira');
   const plan=library.locator('article').filter({hasText:'Alto da Mira'});
   const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
@@ -3274,6 +3305,7 @@ async function run() {
     await verifyRuleFailure(harness);
     await verifyPlanSheets(harness);
     await verifyReserveSheet(harness);
+    await verifyRioSheet(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
     await verifyInvalidRen(harness);
