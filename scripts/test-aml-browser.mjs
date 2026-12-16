@@ -291,6 +291,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="viewer=LxInterativa.LXi"]').count(),fixture.municipio==='lisboa'?1:0);
+    assert.equal(await scope.locator('.lp-gap a[href*="oeirasinterativa.oeiras.pt/#/ig/home"]').count(),fixture.municipio==='oeiras'?1:0);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
@@ -529,6 +530,27 @@ async function verifyMunicipalGap({page,select}) {
     assert.match(await print.innerText(),notice);
     assert.equal(await print.locator(link).count(),1);
     console.log('Consulta municipal simulada indisponível. Aviso e ligação no ponto, no perímetro e na impressão.');
+    await page.emulateMedia({media:'screen'});
+    await closeDialogs(page);
+    await page.unroute(pattern,unavailable);
+    const calls=[],watch=req=>calls.push(req.url());
+    page.on('request',watch);
+    try{
+      const retry=status.getByRole('button',{name:'Repetir só as consultas em falta'});
+      await retry.click({timeout:4000});
+      await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+      assert.ok(calls.some(url=>url.includes('geoportal.cm-palmela.pt/arcgis/rest/services/')));
+      assert.equal(calls.filter(url=>url.includes('ogcapi.dgterritorio.gov.pt/collections/')).length,0);
+      assert.equal(await status.locator('.lp-area-class').count(),1);
+      assert.equal(await retry.count(),0);
+      assert.doesNotMatch(await status.innerText(),notice);
+      assert.match(await status.innerText(),/Simular parâmetros/);
+      await page.locator('#aml-export').evaluate(b=>b.click());
+      await page.locator('#lp-report-generate').click();
+      await page.locator('#lp-report-preview').waitFor();
+      assert.doesNotMatch(await report.innerText(),notice);
+      await closeDialogs(page);
+    }finally{page.off('request',watch);}
   }finally{
     await page.emulateMedia({media:'screen'});
     await page.unroute(pattern,unavailable);
@@ -1561,9 +1583,9 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['4','89','4']);
   assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
   await city.selectOption({label:'Lisboa'});
-  assert.deepEqual(await values(),['18','418','115']);
+  assert.deepEqual(await values(),['20','418','115']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
-  assert.deepEqual(await values(),['18','418','115']);
+  assert.deepEqual(await values(),['20','418','115']);
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['19','241','3']);
   await city.selectOption({label:'Setúbal'});
@@ -1571,7 +1593,7 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['179','2901','212']);
+  assert.deepEqual(await values(),['181','2899','215']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Palmela'});
   await query.fill('PDM 2026');
@@ -1590,6 +1612,28 @@ async function verifyHistoricalLibrary({page}){
     await query.fill(name);
     assert.equal(await library.locator('a[href^="https://www.cm-loures.pt/media/"][href$="'+file+'"]').count(),1);
   }
+  await city.selectOption({label:'Oeiras'});
+  assert.deepEqual(await values(),['16','42','10']);
+  await query.fill('Quinta da Fonte');
+  const carnaxide=library.locator('article').filter({hasText:'1.ª alteração'});
+  assert.equal(await carnaxide.count(),1);
+  assert.match(await carnaxide.locator('strong').innerText(),/Carnaxide/);
+  assert.equal(await carnaxide.locator('a[href$="11092-2013-3136696"]').count(),1);
+  await query.fill('Norte de Oeiras');
+  assert.equal(await library.locator('a[href$="DECL%2022_5_91.pdf"]').count(),1);
+  const scope=library.getByRole('combobox',{name:'Estado documental'});
+  for(const [name,act] of [['Espargal','18834-2023-222239387'],['Moinho das Antas','3589-2026-1051479636']]){
+    await query.fill(name);
+    await scope.selectOption('por_validar');
+    assert.equal(await library.locator('article strong').filter({hasText:'PP '+name}).count(),0);
+    await scope.selectOption('archive');
+    assert.equal(await library.locator('a[href$="'+act+'"]').filter({hasText:'Ver revogação'}).count(),1);
+    await scope.selectOption('publicacao_confirmada');
+    assert.ok(await library.locator('article').filter({hasText:'UE '+name}).count()>=1);
+  }
+  await city.selectOption({label:'Lisboa'});
+  await query.fill('EXPO 98');
+  for(const file of ['0037500380','0039200393'])assert.equal(await library.locator('a[href$="'+file+'.pdf"]').count(),1);
   await page.locator('#lp-library-inv-tab').click();
   const search=page.getByRole('searchbox',{name:'Pesquisar registos'});
   const result=page.locator('#lp-library-main .lp-library-entry');
