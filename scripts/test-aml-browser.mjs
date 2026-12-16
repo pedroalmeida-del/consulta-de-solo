@@ -2725,6 +2725,56 @@ async function verifyLotNumber({page,state,select,preview}){
   }finally{state.lotLayers=null;await closeDialogs(page);}
 }
 
+async function verifyOeirasParking({page,select}){
+ const sample=fixtures.find(f=>f.municipio==="oeiras");
+ await select(sample);
+ await page.locator("#lp-pq-pdf").click();
+ const type=page.locator("#lp-oeiras-type"),live=page.locator("#lp-palm-live"),target=page.locator("#lp-report-target");
+ await target.locator("xpath=ancestor::details").locator("summary").click();
+ assert(await type.isVisible());
+ await target.fill("800");
+ assert.equal(await live.innerText(),"");
+ await type.selectOption("coletiva");
+ const values=()=>live.locator("tr td:last-child").allTextContents();
+ assert.deepEqual(await values(),["12","4,8"]);
+ await type.selectOption("moradia");
+ assert.match(await live.innerText(),/número de fogos/);
+ await page.locator("#lp-report-dwellings").fill("3");
+ assert.deepEqual(await values(),["8","1,5","9,5"]);
+ await page.locator("#lp-report-use").selectOption({label:"Comércio / serviços"});
+ assert.equal(await type.inputValue(),"");
+ assert.equal(await live.innerText(),"");
+ await type.selectOption("servicos");
+ assert.deepEqual(await values(),["19,2","7,68"]);
+ await type.selectOption("loja");
+ await target.fill("500");
+ assert.doesNotMatch(await live.innerText(),/ultrapassa/);
+ await target.fill("501");
+ assert.match(await live.innerText(),/ultrapassa/);
+ await page.locator("#lp-report-use").selectOption({label:"Indústria / logística"});
+ await type.selectOption("industria");
+ await target.fill("1000");
+ assert.deepEqual(await values(),["4","2"]);
+ await page.locator("#lp-report-operation").selectOption({label:"Loteamento"});
+ assert(await type.isHidden());
+ assert.equal(await live.innerText(),"");
+ await page.locator("#lp-report-operation").selectOption({label:"Construção nova"});
+ assert.equal(await type.inputValue(),"");
+ await page.locator("#lp-report-use").selectOption({label:"Habitação"});
+ await target.fill("800");await type.selectOption("coletiva");
+ await page.click("#lp-report-generate");
+ const pdf=page.locator("#lp-preview-content .lp-r-parking").first();
+ await pdf.waitFor();assert.match(await pdf.innerText(),/4,8/);
+ assert.doesNotMatch(await pdf.innerText(),/Moradia unifamiliar/);
+ await closeDialogs(page);
+ const near={...sample,pt:[-9.2835611,38.7514033]};
+ await select(near);
+ assert.match(await page.locator("#lp-pq-findings").innerText(),/Interface de transporte próximo/);
+ await preview(page);
+ assert.match(await page.locator("#lp-preview-content").innerText(),/Interface de transporte próximo/);
+ await closeDialogs(page);
+}
+
 async function verifyCascaisParking({page,select}){
  const source=fixtures.find(f=>f.municipio==='cascais');
  await select(source);
@@ -3709,6 +3759,7 @@ async function run() {
     await verifyStoreys(harness);
     await verifyLisbonParking(harness);
     await verifyProgramParking(harness);
+    await verifyOeirasParking(harness);
     await verifyCascaisParking(harness);
     await verifyParking(harness);
     await verifyCaveDemand(harness);
