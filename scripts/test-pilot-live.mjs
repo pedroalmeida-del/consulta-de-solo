@@ -61,7 +61,12 @@ try{
       for(const id of c.fid||[])assert(c.observed.crus.includes(id),String(id));
       for(const id of c.layers||[])assert(c.observed[id]?.length,'Sem registo municipal '+id);
       if(c.id==='fronteira')assert.equal(await page.locator('#lp-pq-zone b').count(),3);
-      if(c.id==='reservas')for(const s of ['REN —','RAN —','Risco de incêndio'])assert(quick.includes(s),s);
+      const controls=page.locator('#lp-local');
+      if(c.id==='reservas'){
+        assert(await controls.isVisible());
+        const labels=await controls.innerText();
+        for(const s of ['REN — delimitação municipal','RAN — delimitação municipal','Risco de incêndio alto/muito alto'])assert(labels.includes(s),s);
+      }
       if(c.id==='seixal-4233'){
         await page.waitForSelector('#lp-planning .lp-zone-docs p',{state:'attached',timeout:3500});
         await page.locator('#lp-lot-number').fill('27');
@@ -73,7 +78,7 @@ try{
         await page.locator('#lp-lot-number').fill('27');
         assert.match(await page.locator('#lp-lot-note').innerText(),/por localizar/);
       }
-      const screen=quick+' '+await page.locator('#lp-planning').textContent();
+      const screen=quick+' '+(c.id==='reservas'?await controls.innerText():'')+' '+await page.locator('#lp-planning').textContent();
       if(c.id==='limite-lote'){
         assert.deepEqual(c.observed[3],[7226]);
         assert.match(quick,/Lote por confirmar/);

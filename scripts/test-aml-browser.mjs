@@ -2184,6 +2184,8 @@ async function verifyNic({page,state}){
     await preview(page);
     assert.equal(await page.locator('#lp-preview-content .lp-gap '+source).count(),0);
     await closeDialogs(page);
+    await offer.getByText('Só o ponto').click();
+    await offer.waitFor({state:'hidden'});
     await search('abc 000 123 456');
     await offer.waitFor();
     assert.match(await offer.innerText(),/ABC000123456/);
