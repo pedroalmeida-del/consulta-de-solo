@@ -3067,8 +3067,12 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['258','2716','223']);
-  await access(['1943','299','27','436','11']);
+  // O inventário auditado inclui as fontes novas. Os casos municipais mantêm valores explícitos.
+  const totals=(await read("docs/estado-aml.md")).toString("utf8").split(/\r?\n/)
+    .filter(s=>s.startsWith("| **AML** |")).map(s=>s.split("|").slice(2,-1).map(v=>v.trim()));
+  assert.equal(totals.length,2);
+  assert.deepEqual(await values(),totals[0].slice(1,4));
+  await access(totals[1].slice(1));
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['6','98','1']);
@@ -3637,6 +3641,7 @@ async function verifyGeometricCross({page,state}){
   try{
     state.testZones=[zone];await page.reload({waitUntil:"domcontentloaded"});
     await page.locator("#lp-import-file").setInputFiles({name:"simulacao.geojson",mimeType:"application/geo+json",buffer:Buffer.from(JSON.stringify(zone))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector("#aml-message").textContent),null,{timeout:10000});
     await page.locator("#lp-open-pdf").click();
     const fill=(id,v)=>page.fill("#lp-"+id,String(v));
     await page.click("#lp-report-geometry summary");
@@ -3678,6 +3683,8 @@ async function verifyVillages({page,state,select}){
       await page.fill("#lp-pq-area",String(area));
       const note=page.locator("#lp-pq-use-notice");
       assert.match(normalize(await note.innerText()),pattern);
+      const flood=page.locator('#lp-pq-findings a[href*="1116po_17riscci"]');
+      assert.equal(await flood.count(),city==="odivelas"?1:0);
       if(city==="odivelas"){
         await page.fill("#lp-pq-area","833.33");
         assert.match(await note.innerText(),/0,999996 fogos/);
@@ -3693,6 +3700,12 @@ async function verifyVillages({page,state,select}){
       await page.click("#lp-report-generate");
       const pdf=page.locator("#lp-preview-content .lp-use-notice").first();await pdf.waitFor();
       assert.match(normalize(await pdf.innerText()),pattern);
+      const source=page.locator('#lp-preview-content a[href*="1116po_17riscci"]');
+      assert.equal(await source.count(),city==="odivelas"?1:0);
+      if(city==="odivelas"){
+        assert.match(await flood.getAttribute("href"),/#page=1&zoom=100,\d+,\d+/);
+        assert.equal(await source.getAttribute("href"),await flood.getAttribute("href"));
+      }
     }finally{delete state.testZones;await closeDialogs(page);}
   }
 }
