@@ -533,6 +533,77 @@ async function verifyRanParcel({page,select}){
   }
 }
 
+async function verifyCaves({page,select,state}){
+  const base=fixtures.find(f=>f.municipio==='setubal');
+  const sample={...base,designation:'Solo Urbano - Espaços Habitacionais Consolidados — Tipo I',
+    row:{...base.row,classe:'Solo Urbano',categoria:'Espaço Habitacional'},sourceDate:'2025-01-28'};
+  const polygon=feature(sample),parcel={...polygon,id:'mock-cave',properties:{}};
+  const pattern='**/collections/cadastro/items?*',reply=r=>r.fulfill({headers:cors,json:collection([parcel])});
+  const field=page.locator('#lp-cave-percent'),out=page.locator('#lp-cave-results'),original=page.viewportSize();
+  await page.route(pattern,reply);
+  const open=async()=>{
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(sample);
+    await page.locator('#lp-cad-offer').getByText('Analisar terreno').click({timeout:4000});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    assert(await page.locator('#lp-report-point-help').isHidden());
+  };
+  try{
+    await open();
+    assert.equal(await field.inputValue(),'70');
+    assert.match(await out.innerText(),/Não fixa a implantação/);
+    await page.setViewportSize({width:320,height:680});
+    assert(await page.locator('#lp-report-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await field.fill('50');
+    assert.doesNotMatch(await out.innerText(),/Hipótese de 70%/);
+    assert.match(await out.innerText(),/inferior a 70%/);
+    assert.equal(await page.locator('#lp-park-p0').inputValue(),'');
+    assert.equal(await page.locator('#lp-report-imp').inputValue(),'');
+    const before=await out.locator('table').innerText();
+    await page.locator('#lp-report-generate').click();
+    const section=page.locator('#lp-preview-content .lp-cave-print');
+    await section.waitFor({timeout:6000});
+    assert.equal(await section.locator('table').innerText(),before);
+    assert.match(await section.innerText(),/50% de/);
+    assert(await section.locator('a[href*="15851-2025"]').count());
+    await closeDialogs(page);
+    await page.setViewportSize(original);
+    const flooded='**/Diretiva60CE2007_2ciclo_v2/MapServer/230/query*';
+    const risk=r=>r.fulfill({headers:cors,json:collection([polygon])});
+    await page.route(flooded,risk);
+    try{
+      await open();
+      assert(await field.isDisabled());
+      assert.match(await out.innerText(),/Possível inundação/);
+      assert.equal(await out.locator('table').count(),0);
+      await closeDialogs(page);
+    }finally{await page.unroute(flooded,risk);}
+    state.renFeature={...polygon,properties:{tipologia:'Zonas ameaçadas pelas cheias'}};
+    await open();
+    assert(await field.isDisabled());
+    await closeDialogs(page);
+    delete state.renFeature;
+    state.testZones=[{...polygon,properties:{...polygon.properties,designacao_no_plano:'Outra classe'}}];
+    await open();
+    assert.equal(await field.inputValue(),'');
+    await closeDialogs(page);
+    delete state.testZones;
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select(sample);
+    await page.locator('#lp-pq-area').fill('1699.03');
+    await page.locator('#lp-pq-pdf').click();
+    assert.equal(await field.inputValue(),'');
+    await page.locator('#lp-caves summary').click();
+    await field.fill('70');
+    assert.deepEqual(await out.locator('td').allTextContents(),['39','33','29','78','66','58']);
+    await field.fill('101');
+    assert.equal(await out.locator('td').count(),0);
+    await field.fill('');
+    await closeDialogs(page);
+  }finally{delete state.testZones;delete state.renFeature;await page.setViewportSize(original);await page.unroute(pattern,reply);}
+}
+
 async function verifyCadastre({page,select}){
   const sample=fixtures.find(f=>f.municipio==='seixal'),[x,y]=sample.pt;
   const offer=page.locator('#lp-cad-offer'),notice=page.locator('#lp-pq-parcel-message');
@@ -570,6 +641,7 @@ async function verifyCadastre({page,select}){
     await page.locator('#aml-export').evaluate(b=>b.click());
     assert.equal(await page.locator('#lp-report-use').inputValue(),'Comércio / serviços');
     assert.notEqual(await page.locator('#lp-report-area').inputValue(),'125');
+    assert(await page.locator('#lp-cave-percent').isDisabled());
     await page.locator('#lp-report-generate').click();
     await page.locator('#lp-report-preview').waitFor();
     assert.match(await page.locator('#lp-preview-content').innerText(),/Cadastro DGT · contorno escolhido pelo utilizador.*125 m²/);
@@ -984,6 +1056,7 @@ async function verifyParking({page,select}) {
     const form=page.locator('#lp-report-parking');
     await form.locator('summary').click();
     for (const [id,n] of Object.entries({t0:2,t1:4,t2:1,p0:6,p1:4,p3:2}))await form.locator('#lp-park-'+id).fill(String(n));
+    assert.equal(await page.locator('#lp-report-dwellings').inputValue(),'7');
     const live=form.locator('#lp-park-live'),read=async()=>normalize(await live.innerText());
     assert.match(await read(),/lugares de base 10 acrescimo publico 2/);
     if(failure){
@@ -1007,6 +1080,7 @@ async function verifyParking({page,select}) {
       assert.match(await read(),/soma das tipologias difere/);
       assert.doesNotMatch(await read(),/fogos por grupo/);
       await page.locator('#lp-report-dwellings').fill('');
+      assert.equal(await page.locator('#lp-report-dwellings').inputValue(),'7');
       await form.locator('#lp-park-p0').fill('');
       assert.match(await read(),/primeira cave/);
       await form.locator('#lp-park-p0').fill('6');
@@ -1296,6 +1370,7 @@ async function run() {
     await verifyLayerContrast(harness);
     await verifyLocalLayers(harness);
     await verifyCadastre(harness);
+    await verifyCaves(harness);
     await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
     await verifyStreet(harness);
