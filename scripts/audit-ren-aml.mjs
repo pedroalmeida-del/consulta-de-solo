@@ -1,6 +1,7 @@
 // Read the nationwide DGT inventory without geometries. Presence is not proof of complete coverage.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {readSrupInventory} from './srup-inventory.mjs';
 
 const read = file => fs.readFile(new URL('../' + file,import.meta.url),'utf8');
 const normalize = s => String(s).normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
@@ -13,31 +14,7 @@ const onlyAreas = JSON.parse(html.match(/const lpRenOnlyAreas = (\{[^\n]+\});/)[
 assert.equal(municipalities.length,18);
 for (const kind of ['areal','linear']) {
 const endpoint='https://ogcapi.dgterritorio.gov.pt/collections/srup_ren_'+kind+'/items';
-const seen=new Set(), features=[];
-let count, pages=0;
-for (;;) {
-  const offset=features.length;
-  const url=endpoint+'?f=json&limit=100&skipGeometry=true&offset='+offset;
-  const response=await fetch(url,{signal:AbortSignal.timeout(25000)});
-  assert(response.ok,url+' HTTP '+response.status);
-  const data=await response.json();
-  assert.equal(data.type,'FeatureCollection');
-  count ??= data.numberMatched;
-  assert(Number.isSafeInteger(count)&&count>0&&count===data.numberMatched,'Total ausente ou instável');
-  assert(data.features.length>0&&++pages<=100,'Paginação sem progresso');
-  for(const {properties:p} of data.features) {
-    assert(p&&Number.isInteger(p.fid)&&!seen.has(p.fid),'Identificador ausente ou repetido');
-    seen.add(p.fid);
-    assert(p.municipio&&p.dtcc,'Registo sem identificação municipal');
-    features.push(p);
-  }
-  const next=data.links?.find(l=>l.rel==='next');
-  if(!next)break;
-  assert.equal(Number(new URL(next.href,url).searchParams.get('offset')),features.length);
-  assert(features.length<count);
-  await new Promise(resolve=>setTimeout(resolve,500));
-}
-assert.equal(features.length,count,'Resposta parcial da DGT');
+const {features,count,pages}=await readSrupInventory(endpoint);
 const results=municipalities.map(({municipio,dtcc})=>{
   const byCode=features.filter(p=>String(p.dtcc)===dtcc);
   const byName=features.filter(p=>normalize(p.municipio)===municipio);
