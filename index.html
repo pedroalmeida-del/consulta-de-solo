@@ -4224,11 +4224,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const lpRenOnlyAreas = {"1106":"lisboa","1508":"palmela","1512":"setubal","1111":"sintra","1114":"vila franca de xira"};
  const lpRenSources = {
    alcochete:["Alcochete · PP do Passil, artigo 32.º · referência local à planta do PDM","https://diariodarepublica.pt/dr/detalhe/aviso/26638-2026-1186534832"],
-   amadora:["Amadora · Portaria 17/2012 · confirmar condições de eficácia do artigo 3.º","https://files.diariodarepublica.pt/1s/2012/01/01400/0033200334.pdf"],
+   amadora:["Amadora · Portaria 17/2012 · alteração da REN","https://files.diariodarepublica.pt/1s/2012/01/01400/0033200334.pdf"],
    barreiro:["Barreiro · planta original de 1997 · RCM 116/97","https://files.diariodarepublica.pt/1s/1997/07/156b00/33903391.pdf#page=2"],
    loures:["Loures · delimitação e alterações publicadas pelo município","https://cm-loures.pt/AreaConteudo.aspx?DisplayId=1939"],
    montijo:["Montijo · Edital 1091/2026, § 2.4.2 · situação da carta em agosto de 2026","https://diariodarepublica.pt/dr/detalhe/edital/1091-2026-1163084357"],
-   sesimbra:["Sesimbra · Aviso 8200/2020 · alteração das áreas E2 e I1","https://diariodarepublica.pt/dr/detalhe/aviso/8200-2020-134604894"]
+   sesimbra:["Sesimbra · Aviso 8200/2020 · Ecocentro e estação de transferência · E2 e I1","https://diariodarepublica.pt/dr/detalhe/aviso/8200-2020-134604894"]
  };
  const lpRenExtract=["CCDR LVT · pedir extrato da carta da REN","https://www.ccdr-lvt.pt/formularios/pedido-extrato-carta-ren-2/"];
  const lpLinearNotice="Contacto cartográfico com um elemento linear da REN. Confirme a tipologia, a delimitação e o regime aplicável na carta e no diploma. A linha não determina a largura de uma faixa nem a sua área.";
@@ -4368,14 +4368,28 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // A caixa pedida cobre a vista, sem transmitir vértices individuais do terreno.
  // As imagens da REN servem só para leitura visual. O serviço não devolve polígonos.
  const lpReserveSheets={
-   amadora:{dico:"1115",label:"Amadora · desenho 02 de 2011",scope:"Consulte também o pormenor de Rio da Costa e as alterações posteriores.",extent:[-104809,-104928,-86158,-95732]},
+   amadora:{dico:"1115",label:"Amadora · desenho 02 de 2011",scope:"Confirme o regime em vigor e as alterações posteriores.",extent:[-104809,-104928,-86158,-95732]},
    loures:{dico:"1107",label:"Loures · 2025",scope:"Confirme os limites e eventuais alterações posteriores.",extent:[-102953,-99466,-74879,-79551]},
    sesimbra:{dico:"1511",label:"Sesimbra · alteração de 2020",scope:"A folha assinala alterações e pode não incluir todas as que estão em vigor.",extent:[-107698,-140271,-64668,-119056]}
  };
+ // Janela do desenho, não da REN. Píxeis visíveis no WMS da peça 828
+ // em PT-TM06 [-94632.125,-99014.875,-93597.750,-97577.375], grelha incluída.
+ const lpRioWindow=[-9.222212,38.771318,-9.210113,38.784376];
+ function lpRioSheet(ctx){
+   if(!lpRenMunicipalities(ctx,lpRenReview).includes("amadora"))return false;
+   if(ctx.point){
+     const [x,y]=ctx.center||[],[w,s,e,n]=lpRioWindow;
+     return x>=w&&x<=e&&y>=s&&y<=n;
+   }
+   return !!ctx.geometry&&window.turf.booleanIntersects(ctx.geometry,window.turf.bboxPolygon(lpRioWindow));
+ }
+ const lpRioNote="Planta a conferir · Rio da Costa. Falta confirmar a conclusão das obras de regularização do rio e da via Amadora–Odivelas. Os efeitos da alteração dependem de ambas. A planta pode não abranger o terreno.";
  function lpReserveCharts(ctx){
-   return lpRenMunicipalities(ctx,lpRenReview).filter(m=>lpReserveSheets[m]).map(m=>({
+   const sheets=lpRenMunicipalities(ctx,lpRenReview).filter(m=>lpReserveSheets[m]).map(m=>({
      ...lpReserveSheets[m],id:"REN · "+(m[0].toUpperCase()+m.slice(1)),layer:"Carta_da_REN_-_"+(m[0].toUpperCase()+m.slice(1)),reserve:true
    }));
+   if(lpRioSheet(ctx))sheets.unshift({...lpReserveSheets.amadora,id:"REN · Rio da Costa",label:"Rio da Costa · pormenor",layer:"Carta_da_REN_-_Amadora_-_Pormenor",reserve:true,detail:true,scope:"A quadrícula inclui áreas fora do desenho da alteração."});
+   return sheets;
  }
  function lpReservePixel(sheet,[x,y]){
    const [w,s,e,n]=sheet.extent;
@@ -4449,7 +4463,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        const points=ctx.point?[pixel(ctx.center)]:rings.flat();
        let w=Infinity,e=-Infinity,n=Infinity,s=-Infinity;
        for(const [x,y] of points){w=Math.min(w,x);e=Math.max(e,x);n=Math.min(n,y);s=Math.max(s,y);}
-       const scale=Math.min(reserve ? 0.5 : 3.4,720/(e-w),390/(s-n));
+       const scale=Math.min(sheet?.detail ? 1.25 : reserve ? 0.5 : 3.4,720/(e-w),390/(s-n));
        const cx=(w+e)/2,cy=(n+s)/2;
        const canvas=lpEl("canvas","");canvas.width=800;canvas.height=470;
        canvas.setAttribute("role","img");
@@ -4873,6 +4887,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const root="https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/";
    for(const m of lpRenMunicipalities(ctx,lpRenReview)){
      for(const [name,map,legend] of sheets[m]||[]){
+       if(map==="REN1115_2012_porm"&&!lpRioSheet(ctx))continue;
        sources.push([name+" · carta da REN (SNIT)",root+"AcessoSimples_SNIT/"+map+".jpg"],
          [name+" · legenda (SNIT)",root+"REN/"+legend+".jpg"]);
      }
@@ -4896,6 +4911,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    for(const notice of warnings){
      const row=lpEl("div","lp-r-item");
      row.append(lpEl("p","lp-r-small",notice));
+     if(notice===lpRenGap(ctx)&&lpRioSheet(ctx)){row.append(lpEl("p","lp-r-small",lpRioNote));links.add("Portaria 17/2012 · art. 3.º",lpRenSources.amadora[1],row);}
      if(notice===lpRenGap(ctx))for(const sheet of lpReserveCharts(ctx))if(ctx.chartFailures?.has(sheet.id))row.append(lpEl("p","lp-r-small",sheet.label+" · falhou a localização na imagem. "+ctx.chartFailures.get(sheet.id)));
      if(notice.startsWith("RAN"))links.add(...ran[0],row);
      else{
@@ -4925,6 +4941,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        for(const warning of warnings)list.append(lpEl("p","lp-note",warning.slice(warning.indexOf(". ")+2)));
        if(note)list.append(lpEl("p","lp-note",note));
      }
+     if(lpRioSheet(ctx)){const row=lpEl("p","lp-note",lpRioNote+" ");amlLink(row,"Portaria 17/2012 · art. 3.º",lpRenSources.amadora[1]);list.append(row);}
      if(!ctx.pending)for(const sheet of lpReserveCharts(ctx))list.append(lpSheetLocator(ctx,sheet));
      if(links.some(([,url])=>url.includes("PortalSNIT"))){
        list.append(lpEl("p","lp-note","No Geoportal SNIT, abra SRUP, procure a Reserva Ecológica Nacional e selecione o município. Verifique a carta e as alterações em vigor."));
@@ -4936,7 +4953,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        }
      }
      if(gap)list.append(lpEl("p","lp-note","As referências isoladas não confirmam a delimitação integral nem a incidência no terreno."));
-     for(const link of links){const row=lpEl("p","lp-note");amlLink(row,...link);list.append(row);}
+     for(const link of links){if(link===lpRenSources.amadora&&lpRioSheet(ctx))continue;const row=lpEl("p","lp-note");amlLink(row,...link);list.append(row);}
      host.append(list);
    }
    return gap||ran||note;

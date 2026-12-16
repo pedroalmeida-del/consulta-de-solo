@@ -49,7 +49,7 @@ for(const [city,url,kind] of manifest.recheckedLinks){
   assert(records.some(r=>r.municipio===city&&r.url===url&&r.technicalAccess===kind&&r.technicalChecked===manifest.recheckedOn),url);
 }
 const copies=Object.entries(manifest.matchingPdfSha256);
-assert.equal(copies.length,112);
+assert.equal(copies.length,119);
 for(const [url,digest] of copies){
   assert.match(digest,/^[a-f0-9]{64}$/);
   assert.equal(records.find(r=>r.url===url)?.sha256,digest);
