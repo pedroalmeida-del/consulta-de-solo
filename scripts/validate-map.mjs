@@ -146,6 +146,32 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
    assert(Math.abs((east-w)/800-(north-s)/470)<.0001);
  }
  assert.throws(()=>env.lpLisbonCrop(0,0,0),/Escala/);
+ // Três controlos visuais por folha frente às ortoimagens DGT OrtoSat2023.
+ // Os pares são históricos e não constituem uma calibração nem um limiar de incidência.
+ const controlsRen=[
+   ["am1",-95641,-101898,-95634,-101914],
+   ["am2",-93906,-103899,-93890,-103906],
+   ["am3",-96465,-99839,-96453,-99850],
+   ["lo1",-92962,-83967,-92962,-83969],
+   ["lo2",-91411,-94109,-91407,-94111],
+   ["lo3",-84190,-95868,-84188,-95870],
+   ["se1",-86748,-136568,-86728,-136545],
+   ["se2",-94263,-138335,-94213,-138338],
+   ["se3",-87498,-125758,-87488,-125744]
+ ];
+ for(const [id,x,y,ox,oy] of controlsRen){
+   const city={am:"amadora",lo:"loures",se:"sesimbra"}[id.slice(0,2)];
+   const [sheet]=env.lpReserveCharts({municipalities:[city]});
+   assert.deepEqual([...env.lpReservePixel(sheet,[x,y])],[x,-y]);
+   assert.throws(()=>env.lpReservePixel(sheet,[y,Math.abs(x)]),/Fora/);
+   const p=new URL(env.lpDgtCrop("REN_"+sheet.dico+"_1",sheet.layer,ox,oy,800,470)).searchParams;
+   const [w,s,e,n]=p.get("BBOX").split(",").map(Number);
+   assert(w<x&&x<e&&s<y&&y<n);
+   assert.equal((w+e)/2,ox);
+   assert.equal((s+n)/2,oy);
+   assert.equal(p.get("LAYERS"),"Carta_da_REN_-_"+city[0].toUpperCase()+city.slice(1));
+ }
+ assert.equal(env.lpReserveCharts({municipalities:["barreiro","alcochete","montijo"]}).length,0);
  // Dez cruzes de controlo fora do ajuste, centros de píxel em cada recorte SNIT 129/2026.
  // SHA-256 C2.1 9ef4537f131ebaca721cf8d1cc5fa7d7fa89b63806c43c40311b37d83beaf879
  // SHA-256 C3.6 73650db6d20350643fa98eeb137670e5ca4254855b9933004b0df1a4ca6b4e4d
