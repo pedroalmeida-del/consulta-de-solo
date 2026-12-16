@@ -3067,8 +3067,12 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['258','2716','223']);
-  await access(['1943','299','27','436','11']);
+  // O inventário auditado inclui as fontes novas. Os casos municipais mantêm valores explícitos.
+  const totals=(await read("docs/estado-aml.md")).toString("utf8").split(/\r?\n/)
+    .filter(s=>s.startsWith("| **AML** |")).map(s=>s.split("|").slice(2,-1).map(v=>v.trim()));
+  assert.equal(totals.length,2);
+  assert.deepEqual(await values(),totals[0].slice(1,4));
+  await access(totals[1].slice(1));
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['6','98','1']);
