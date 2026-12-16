@@ -3792,6 +3792,38 @@ async function verifyUrbanMix({page,state,select}){
       assert.equal(normalize(await pdf.innerText()),same);
     }finally{delete state.testZones;await closeDialogs(page);}
   }
+  for(const city of ["seixal","alcochete"]){
+    const sample={...fixtures.find(f=>f.municipio===city),designation:city==="seixal"?"Espaço Residencial":"Espaço urbano consolidado -  São Francisco"};
+    sample.row={...sample.row,classe:"Solo Urbano",categoria:"Espaço Habitacional",situacaoPdm:"Vigente"};
+    try{
+      if(city==="seixal")sample.pt=[-9.097956087297604,38.639355664374094];
+      state.testZones=[feature(sample)];
+      await select(sample);await page.click("#lp-pq-pdf");
+      const sx=city==="seixal",part=sx?".lp-urban-mix":".lp-alc-program";
+      const live=page.locator((sx?"#lp-park-live ":"#lp-palm-live ")+part);
+      if(sx){
+        await page.click("#lp-report-parking summary",{timeout:3000});
+        await page.fill("#lp-park-u0","4");await page.fill("#lp-park-u1","2");
+        assert.match(normalize(await live.innerText()),/minimo total 11 uso publico se oferta minima · 30% 3,3/);
+        await page.click("#lp-seixal-offer summary");
+        await page.fill("#lp-sx-all","14");await page.fill("#lp-sx-pub","4");
+        assert.match(normalize(await live.innerText()),/30% da oferta 4,2.*falta para uso publico 0,2/);
+        assert.equal(await page.inputValue("#lp-report-dwellings"),"6");
+      }else{
+        await page.getByText("Programa pretendido (opcional)",{exact:true}).click();
+        await page.fill("#lp-report-target","560");await page.fill("#lp-report-dwellings","8");
+        assert.equal(await live.count(),0);await page.check("#lp-alc-new",{timeout:3000});
+        assert.match(await live.innerText(),/8 lugares/);
+        await page.fill("#lp-report-existing","10");assert.equal(await live.count(),0);
+        await page.fill("#lp-report-existing","0");await page.check("#lp-alc-new");await page.fill("#lp-report-target","800");
+        assert.match(await live.innerText(),/10 lugares/);
+      }
+      const text=normalize(await live.innerText());
+      await page.click("#lp-report-generate");
+      await page.locator("#lp-report-preview").waitFor({state:"visible"});
+      assert.equal(normalize(await page.locator("#lp-preview-content "+part).innerText({timeout:3000})),text);
+    }finally{delete state.testZones;await closeDialogs(page);}
+  }
   const sample={...fixtures.find(f=>f.municipio==="barreiro"),designation:"Espaços Urbanos - Habitação em Área Consolidada"};
   sample.row={...sample.row,classe:"Solo Urbano",categoria:"Espaço Habitacional",situacaoPdm:"Vigente"};
   try{
