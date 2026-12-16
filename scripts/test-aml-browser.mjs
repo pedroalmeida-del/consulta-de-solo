@@ -2868,7 +2868,7 @@ async function verifyCascaisParking({page,select}){
  await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
  const group=page.locator('#lp-report-parking'),live=group.locator('#lp-park-live');
 
- await group.locator('summary').click();
+ await group.locator(':scope > summary').click();
  for(const [i,n] of [[0,2],[1,1],[2,3]])await page.locator('#lp-park-c'+i).fill(String(n));
  const result=/Interior do lote\s+13\s+Públicos adicionais\s+6\s+Total\s+19/;
  assert.match(await live.innerText(),result);
@@ -2942,7 +2942,7 @@ async function verifyProgramParking({page,select,state}){
     state.testZones=[zone];await select(x);await page.locator('#lp-pq-pdf').click();
     await page.locator('#lp-report-area').fill('800');
     await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
-    await page.locator('#lp-report-parking summary').click();
+    await page.locator('#lp-report-parking > summary').click();
     await page.locator('#lp-park-t1').fill('3');
     const p=page.locator('#lp-park-live');
     assert.match(normalize(await p.innerText()),/lugares de base 4,5 acrescimo publico 0,9 total aritmetico 5,4/);
@@ -3383,7 +3383,7 @@ async function verifyLisbonParking({page,select}) {
   const open=async f=>{
     await select(f);
     await page.locator('#lp-pq-pdf').click();
-    await form.locator('summary').click();
+    await form.locator(':scope > summary').click();
   };
   await open(sample);
   assert(await form.locator('#lp-park-set').isHidden());
@@ -3450,7 +3450,7 @@ async function verifyMixComparison({page,select}){
    await select(sample);
    await page.locator('#lp-pq-pdf').click();
    await page.locator('#lp-report-area').fill('900');
-   await page.locator('#lp-report-parking summary').click();
+   await page.locator('#lp-report-parking > summary').click();
    assert(await save.isHidden());
    const key=city==="lisboa"?"l":city==="cascais"?"c":"t";
    const field=n=>page.locator("#lp-park-"+key+n);
@@ -3487,7 +3487,7 @@ async function verifyCaveDemand({page,select}){
     await page.locator('#lp-report-area').fill('300');
     await page.locator('#lp-caves summary').click();
     await page.locator('#lp-cave-percent').fill('50');
-    await page.locator('#lp-report-parking summary').click();
+    await page.locator('#lp-report-parking > summary').click();
     const lx=city==='lisboa',mix=page.locator(lx?'#lp-park-l0':'#lp-park-t0');
     await mix.fill('10');
     const live=page.locator('#lp-park-live .lp-cave-demand');
@@ -3524,7 +3524,7 @@ async function verifyParking({page,select}) {
     await select(sample,failure);
     await page.locator('#lp-pq-pdf').click();
     const form=page.locator('#lp-report-parking');
-    await form.locator('summary').click();
+    await form.locator(':scope > summary').click();
     for (const [id,n] of Object.entries({t0:2,t1:4,t2:1,p0:6,p1:4,p3:2}))await form.locator('#lp-park-'+id).fill(String(n));
     assert.equal(await page.locator('#lp-report-dwellings').inputValue(),'7');
     const live=form.locator('#lp-park-live'),read=async()=>normalize(await live.innerText());
@@ -3760,7 +3760,7 @@ async function verifyUrbanMix({page,state,select}){
       await select(sample);await page.click("#lp-pq-pdf");
       const panel=page.locator("#lp-report-parking");
       if(city==="vila franca de xira")assert.equal(await page.locator('#lp-report-use-notice a[href*="7067_iii_02_po_ar.pdf"]').count(),1);
-      await panel.locator("summary").first().click({timeout:4000});
+      await panel.locator(":scope > summary").click({timeout:4000});
       const fields=panel.locator("#lp-park-urban input:enabled"),live=page.locator("#lp-park-live");
       assert.equal(await fields.count(),size,city);
       assert.doesNotMatch(await page.innerText("#lp-park-law"),/Setúbal/);
@@ -3790,6 +3790,38 @@ async function verifyUrbanMix({page,state,select}){
       if(city==="vila franca de xira")assert.match(await page.innerText("#lp-preview-content"),/Se este espaço urbanizado estiver na U15/);
       assert.equal(await page.innerText("#lp-preview-content .lp-cave-demand"),parkingTest);
       assert.equal(normalize(await pdf.innerText()),same);
+    }finally{delete state.testZones;await closeDialogs(page);}
+  }
+  for(const city of ["seixal","alcochete"]){
+    const sample={...fixtures.find(f=>f.municipio===city),designation:city==="seixal"?"Espaço Residencial":"Espaço urbano consolidado -  São Francisco"};
+    sample.row={...sample.row,classe:"Solo Urbano",categoria:"Espaço Habitacional",situacaoPdm:"Vigente"};
+    try{
+      if(city==="seixal")sample.pt=[-9.097956087297604,38.639355664374094];
+      state.testZones=[feature(sample)];
+      await select(sample);await page.click("#lp-pq-pdf");
+      const sx=city==="seixal",part=sx?".lp-urban-mix":".lp-alc-program";
+      const live=page.locator((sx?"#lp-park-live ":"#lp-palm-live ")+part);
+      if(sx){
+        await page.click("#lp-report-parking > summary",{timeout:3000});
+        await page.fill("#lp-park-u0","4");await page.fill("#lp-park-u1","2");
+        assert.match(normalize(await live.innerText()),/minimo total 11 uso publico se oferta minima · 30% 3,3/);
+        await page.click("#lp-seixal-offer summary");
+        await page.fill("#lp-sx-all","14");await page.fill("#lp-sx-pub","4");
+        assert.match(normalize(await live.innerText()),/30% da oferta 4,2.*falta para uso publico 0,2/);
+        assert.equal(await page.inputValue("#lp-report-dwellings"),"6");
+      }else{
+        await page.getByText("Programa pretendido (opcional)",{exact:true}).click();
+        await page.fill("#lp-report-target","560");await page.fill("#lp-report-dwellings","8");
+        assert.equal(await live.count(),0);await page.check("#lp-alc-new",{timeout:3000});
+        assert.match(await live.innerText(),/8 lugares/);
+        await page.fill("#lp-report-existing","10");assert.equal(await live.count(),0);
+        await page.fill("#lp-report-existing","0");await page.check("#lp-alc-new");await page.fill("#lp-report-target","800");
+        assert.match(await live.innerText(),/10 lugares/);
+      }
+      const text=normalize(await live.innerText());
+      await page.click("#lp-report-generate");
+      await page.locator("#lp-report-preview").waitFor({state:"visible"});
+      assert.equal(normalize(await page.locator("#lp-preview-content "+part).innerText({timeout:3000})),text);
     }finally{delete state.testZones;await closeDialogs(page);}
   }
   const sample={...fixtures.find(f=>f.municipio==="barreiro"),designation:"Espaços Urbanos - Habitação em Área Consolidada"};
