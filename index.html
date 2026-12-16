@@ -3927,6 +3927,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        lpSheetButtons(rec,item);
        attachPlanDocuments(item,rec);
      }
+     // A caixa da folha só justifica uma nota condicional dentro da própria entrada.
+     if(rec.type==="PU"&&amlNorm(rec.municipio)==="sesimbra"){
+       const r=lpSesimbraNotices.find(a=>a.plan?.test(amlNorm(rec.title)));
+       if(r&&lpSesimbraApplies(ctx,lpSesimbraNotices[0])&&!lpSesimbraApplies(ctx,r)){
+         const notice=lpEl("div","lp-note","Se o plano abranger o terreno, peça a planta das exceções em falta no edital. Processo "+r.process+". ");
+         amlLink(notice,...lpSesimbraGap(r).link);
+         item.append(notice);
+       }
+     }
      block.append(item);
    }
    row.append(block);
@@ -4351,11 +4360,35 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }
    }
  }
+ // A DGT serve a mesma folha por WMS. Só tentar este recorte se falhar o JPG.
+ // A caixa pedida cobre a vista, sem transmitir vértices individuais do terreno.
+ function lpLisbonCrop(cx,cy,scale){
+   const east=(cx-.5)*4.677834833-96223.650806,north=(cy-.5)*-4.677734311-96247.369278;
+   const dx=400*4.677834833/scale,dy=235*4.677734311/scale;
+   if(![east,north,dx,dy].every(Number.isFinite)||scale<=0||scale>3.4)throw Error("Escala inválida");
+   const u=new URL("https://servicos.dgterritorio.pt/SDISNITWMSPDM1_1106_1815_2/service.svc/get");
+   u.search=new URLSearchParams({SERVICE:"WMS",VERSION:"1.3.0",REQUEST:"GetMap",
+     LAYERS:"Planta_de_Ordenamento_-_7_-_Acessibilidades_e_Transportes",STYLES:"",CRS:"EPSG:3763",
+     BBOX:[east-dx,north-dy,east+dx,north+dy].map(v=>v.toFixed(3)).join(","),
+     WIDTH:"800",HEIGHT:"470",FORMAT:"image/png",TRANSPARENT:"FALSE"});
+   return u.href;
+ }
+ async function lpChartImage(url,width,height,timeout){
+   const img=new Image();
+   img.referrerPolicy="no-referrer";
+   img.src=url;
+   let timer;
+   try{
+     await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(reject,timeout);})]);
+     if(img.naturalWidth!==width||img.naturalHeight!==height)throw Error("Dimensões diferentes");
+     return img;
+   }finally{clearTimeout(timer);}
+ }
  function lpSheetLocator(ctx,sheet=null){
    const el=lpDetail(sheet?"Ver "+(ctx.point?"ponto":"terreno")+" · "+sheet.id+" · "+sheet.label:ctx.point?"Localizar o ponto na folha 7":"Localizar o terreno na folha 7","lp-more lp-lx-locator");
-   const failures=sheet&&localView?(localView.chartFailures??=new Set()):null;
+   const key=sheet?.id||"Lisboa7",failures=localView?(localView.chartFailures??=new Set()):null;
    const width=sheet?3962:2887,height=sheet?2019:2771;
-   if(failures?.has(sheet.id))el.querySelector("summary").append(" · Tentar de novo");
+   if(failures?.has(key))el.querySelector("summary").append(" · Tentar de novo");
    const msg=lpEl("p","lp-note","");msg.setAttribute("role","status");el.append(msg);
    let busy=false;
    el.addEventListener("toggle",async()=>{
@@ -4364,12 +4397,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      msg.textContent="A abrir a carta do SNIT…";
      let timer;
      try{
-       const img=new Image();
-       img.referrerPolicy="no-referrer";
-       img.src=sheet?.image||lpParkingSheet[1];
-       const [proj]=await Promise.race([Promise.all([lpProjLoad(),img.decode()]),new Promise((_,reject)=>{timer=setTimeout(reject,15000);})]);
+       const [proj,original]=await Promise.race([
+         Promise.all([lpProjLoad(),lpChartImage(sheet?.image||lpParkingSheet[1],width,height,sheet?15000:7000).catch(()=>null)]),
+         new Promise((_,reject)=>{timer=setTimeout(reject,15000);})
+       ]);
        if(!el.isConnected||!el.open)return;
-       if(img.naturalWidth!==width||img.naturalHeight!==height)throw Error("Dimensões diferentes");
+       if(!original&&sheet)throw Error("Carta indisponível");
        const tr=proj("EPSG:4326",lpPTTM06);
        const pixel=p=>(sheet?lpSetubalPixel:lpSheetPixel)(tr.forward(p.slice(0,2)));
        const g=ctx.geometry,polys=ctx.point?[]:g?.type==="Polygon"?[g.coordinates]:g?.type==="MultiPolygon"?g.coordinates:null;
@@ -4384,7 +4417,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        canvas.setAttribute("role","img");
        canvas.setAttribute("aria-label",sheet?"Localização indicativa na carta "+sheet.id+" de Setúbal":ctx.point?"Ponto assinalado por um círculo preto e branco na folha 7 de Lisboa":"Contorno do terreno a preto e branco na folha 7 de Lisboa");
        const c=canvas.getContext("2d"),X=x=>400+(x-cx)*scale,Y=y=>235+(y-cy)*scale;
-       c.drawImage(img,X(0),Y(0),width*scale,height*scale);
+       if(original)c.drawImage(original,X(0),Y(0),width*scale,height*scale);
+       else{
+         msg.textContent="A abrir a folha 7 no serviço alternativo da DGT. Pode demorar cerca de 30 segundos…";
+         const crop=await lpChartImage(lpLisbonCrop(cx,cy,scale),800,470,35000);
+         if(!el.isConnected||!el.open)return;
+         c.drawImage(crop,0,0);
+       }
        c.beginPath();c.lineJoin="round";
        for(const ring of rings){
          ring.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));
@@ -4393,17 +4432,32 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        if(ctx.point||Math.max(e-w,s-n)*scale<24){c.moveTo(420,235);c.arc(400,235,20,0,Math.PI*2);}
        c.strokeStyle="#fff";c.lineWidth=9;c.stroke();c.strokeStyle="#111";c.lineWidth=4;c.stroke();
        el.insertBefore(canvas,msg);
-       if(sheet){failures?.delete(sheet.id);el.querySelector("summary").textContent=el.querySelector("summary").textContent.replace(" · Tentar de novo","");}
-       msg.textContent=sheet?"Localização aproximada a preto e branco · SNIT 2026 · 7,4 m por píxel. Confirme os limites na planta original.":"Localização aproximada a preto e branco · SNIT 2020 · 4,68 m por píxel. O marcador pode cair numa margem sem cartografia. Confirme a zona na planta em vigor.";
+       failures?.delete(key);el.querySelector("summary").textContent=el.querySelector("summary").textContent.replace(" · Tentar de novo","");
+       msg.textContent=sheet?"Localização aproximada a preto e branco · SNIT 2026 · 7,4 m por píxel. Confirme os limites na planta original.":!original?"Localização aproximada · recorte da DGT. Confirme a zona na legenda e na carta em vigor.":"Localização aproximada a preto e branco · SNIT 2020 · 4,68 m por píxel. O marcador pode cair numa margem sem cartografia. Confirme a zona na planta em vigor.";
      }catch{
        if(!el.isConnected||!el.open)return;
-       if(sheet)failures?.add(sheet.id);
+       failures?.add(key);
        msg.textContent=sheet?"Não foi possível localizar a seleção. Consulte a carta e a legenda.":"Não foi possível localizar a seleção nesta cópia. Consulte a folha e a legenda acima.";
      }finally{clearTimeout(timer);busy=false;}
    });
    return el;
  }
  const lpMarchanteName=/^(?:pu|plano de urbanizacao) (?:da )?ribeira do marchante$/;
+ const lpSesimbraOffice=["Urbanismo de Sesimbra","https://www.sesimbra.pt/viver/urbanismo/plataforma-digital"];
+ // Deliberações 177, 179 e 178 da reunião de 19 de março de 2025, edital 33, p. 3.
+ const lpSesimbraNotices=[
+   // Só a designação genérica do PDM justifica sugerir um anexo com base na caixa da folha.
+   {process:"2025/PE-POT/2",file:"18882/edital_35_pdm",label:"Edital 35/2025",text:"A planta 0.1 e os extratos 1 a 4 não acompanham o edital. Suspensão ou exceção por confirmar."},
+   {process:"2025/PE-PU/6",file:"18883/edital_36_ribeira_do_marchante",label:"Edital 36/2025",plan:lpMarchanteName,name:"Ribeira do Marchante"},
+   {process:"2025/PE-PU/5",file:"18884/edital_37__pula",label:"Edital 37/2025",plan:/^(?:pu|plano de urbanizacao) (?:da )?lagoa de albufeira$/,name:"Lagoa de Albufeira"}
+ ];
+ function lpSesimbraGap(r){
+   return {message:(r.text||r.name+" · falta no edital a planta das exceções.")+" Processo "+r.process+".",
+     link:[r.label,"https://www.sesimbra.pt/cmsesimbra/uploads/document/file/"+r.file+".pdf"]};
+ }
+ function lpSesimbraApplies(ctx,r){
+   return r.plan?lpSesimbraPlan(ctx,r.plan):ctx.zones.some(z=>amlNorm(z.p?.municipio)==="sesimbra"&&amlNorm(z.p?.designacao_no_plano)==="urbano/urbanizavel");
+ }
  function lpSesimbraPlan(ctx,name){
    return ctx.hits.some(h=>lpReportKind(h)==="instrument"&&[h.d.label,...(h.features||[]).map(f=>f.properties?.NOME)].some(n=>name.test(amlNorm(n||""))));
  }
@@ -4514,11 +4568,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(name==="oeiras"&&!ctx.hits.some(h=>lpReportIsPermit(h.d)))
        gaps.push({message:"Oeiras · loteamentos sem consulta automática. Se o mapa não abrir, peça o alvará e a planta à Câmara.",link:lpOeirasMap});
    }
-   if(ctx.zones.some(z=>amlNorm(z.p?.municipio)==="sesimbra"&&amlNorm(z.p?.designacao_no_plano)==="urbano/urbanizavel")){
-     gaps.push({message:"Faltam no edital a planta 0.1 e os extratos 1 a 4. Confirme se a suspensão ou alguma exceção abrange o terreno.",link:["Edital 35/2025","https://www.sesimbra.pt/cmsesimbra/uploads/document/file/18882/edital_35_pdm.pdf"]});
-   }
-   if(ctx.municipalities?.some(m=>amlNorm(m)==="sesimbra")&&lpSesimbraPlan(ctx,lpMarchanteName)){
-     gaps.push({message:"Ribeira do Marchante · falta a planta das exceções no PDF do edital do PU.",link:["Edital 36/2025","https://www.sesimbra.pt/cmsesimbra/uploads/document/file/18883/edital_36_ribeira_do_marchante.pdf"]});
+   if(ctx.municipalities?.some(m=>amlNorm(m)==="sesimbra")){
+     const missing=lpSesimbraNotices.filter(r=>lpSesimbraApplies(ctx,r)).map(lpSesimbraGap);
+     if(missing.length)missing[missing.length-1].related=lpSesimbraOffice;
+     gaps.push(...missing);
    }
    const palmelaOnly=ctx.municipalities?.length===1&&amlNorm(ctx.municipalities[0])==="palmela";
    const mapLink=palmelaOnly?["Palmela · consultar plantas municipais",lpMapPortals.palmela]:["SNIT · consultar planos",amlSnit];
@@ -4668,9 +4721,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const gaps=lpSelectionGaps(ctx).filter(g=>!links||!g.split176); // Na ficha, a divergência acompanha o quadro do lote.
    if(!links){lpWatchDocGaps(host,ctx);lpWatchRuleGaps(host,ctx);}
    if(links&&ctx.point&&ctx.cadGap)gaps.push(ctx.cadGap);
-   if(!links&&lpParkingMunicipality(ctx)==="lisboa"&&ctx.zones.some(z=>amlNorm(z.p?.classe_2021)==="solo urbano"&&/habitacional|atividades economicas|espaco central/.test(amlNorm(z.p?.categoria_2021)))
+   if((!links||ctx.chartFailures?.has("Lisboa7"))&&lpParkingMunicipality(ctx)==="lisboa"&&ctx.zones.some(z=>amlNorm(z.p?.classe_2021)==="solo urbano"&&/habitacional|atividades economicas|espaco central/.test(amlNorm(z.p?.categoria_2021)))
       &&!ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id)||lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d))){
-     gaps.push({message:"Estacionamento · confirme a zona na carta.",link:lpParkingSheet});
+     gaps.push({message:links?"Estacionamento · não foi possível localizar a seleção na folha 7.":"Estacionamento · confirme a zona na carta.",link:lpParkingSheet});
    }
    if(!gaps.length)return;
    if(!links&&gaps.some(g=>g.link===lpSetubalMap||g.setubalSheets)&&gaps.every(g=>g.link===lpSetubalMap||g.setubalSheets||g.general&&g.link[1]===lpMapPortals.setubal)){
@@ -4711,7 +4764,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(related){row.append(" · ");amlLink(row,...related);links?.remember(related[1]);}
      if(link===lpOeirasMap){row.append(" · ");amlLink(row,...lpOeirasContact);links?.remember(lpOeirasContact[1]);}
      if(link===lpSetubalMap){row.append(" · ");amlLink(row,"Planos municipais",lpMapPortals.setubal);links?.remember(lpMapPortals.setubal);}
-     if(link===lpParkingSheet){row.append(" · ");amlLink(row,...lpParkingKey);if(!ctx.pending)row.append(lpSheetLocator(ctx));}
+     if(link===lpParkingSheet){row.append(" · ");amlLink(row,...lpParkingKey);links?.remember(lpParkingKey[1]);if(!links&&!ctx.pending)row.append(lpSheetLocator(ctx));}
      if(link===lpSetubalMap||link===lpOdivelasOffice)lpPermitAccess(row,link===lpSetubalMap?"setubal":"odivelas",links);
      if(details.length){
        const extra=links?row:lpDetail(docs?"Plantas em falta e documentos":"Ver camadas afetadas","lp-more");

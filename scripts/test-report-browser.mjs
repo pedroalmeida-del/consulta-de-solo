@@ -111,6 +111,8 @@ const fixture=String.raw`
  const marchante={d:{label:"PU da Ribeira do Marchante"},planning:true};
  const gapsSesimbra=hits=>lpSelectionGaps({municipalities:["sesimbra"],zones:[{p:{municipio:"Sesimbra",designacao_no_plano:"Urbano/Urbanizável"}}],hits,complete:true}).map(g=>g.link[1]);
  check(gapsSesimbra([marchante]).some(url=>url.includes("edital_36_ribeira"))&&!gapsSesimbra([{d:{label:"PU da Quinta do Conde"},planning:true}]).some(url=>url.includes("edital_36_ribeira")),"Exceções do Marchante exigem correspondência do PU");
+ const lagoa={d:{label:"Plano de Urbanização da Lagoa de Albufeira"},planning:true};
+ check(gapsSesimbra([lagoa]).some(url=>url.includes("edital_37__pula"))&&!gapsSesimbra([marchante]).some(url=>url.includes("edital_37__pula")),"Distinguir as plantas da Lagoa e do Marchante");
  const marchanteSection=parkingSection("sesimbra","Habitação",[marchante],"Urbano/Urbanizável");
  check(marchanteSection.textContent.includes("zonamento e condicionantes de 2009")&&marchanteSection.querySelectorAll('a[href$="0745407461.pdf#page=8"]').length===1,"Plantas do Marchante no Diário da República");
  check(parkingTest("sesimbra","Comércio / serviços",[],"Espaços residenciais H4").includes("1 lugar por 50 m²"),"Sesimbra · designação residencial completa");
