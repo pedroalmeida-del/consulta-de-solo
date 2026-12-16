@@ -913,6 +913,19 @@ async function verifyLisbonPlans({page,select,state}){
     await closeDialogs(page);
   };
   try{
+    for(const code of ['009','099']){
+      const plan=hit(code,'Alcântara');
+      Object.assign(plan.properties,{PUBLICACAO:'DR 37, II Série, Aviso  2026/2015',DATAPUBLICACAO:'23-02-2015'});
+      state.lisbonPlans={0:[],1:[plan]};
+      await select(lisboa);
+      const n=Number(code==='009');
+      assert.equal(await page.locator('#lp-point-quick .lp-gap').filter({hasText:'64354'}).count(),n);
+      await preview(page);
+      const report=page.locator('#lp-preview-content');
+      for(const id of ['66567213','182310166'])assert.equal(await report.locator('a[href$="-'+id+'"]').count(),n);
+      assert.equal(await report.locator('.lp-gap').filter({hasText:'64354'}).count(),n);
+      await closeDialogs(page);
+    }
     state.lisbonPlans={0:[pp],1:[pu]};
     await select(lisboa);await check(true);
     await page.locator('#lp-import-file').setInputFiles({
@@ -2225,6 +2238,18 @@ async function verifyPermit220({page,state,select}){
     assert.match(text,/dois lugares à superfície/);
     assert.doesNotMatch(text,/Sem cave indicada|411 m²|m² por cave/);
     assert(await pdf.locator('a[href$="alvara_220_adt8.pdf"]').count()>0);
+    assert.equal(await page.locator('.lp-area-split').getByText(/em comum/).count(),0);
+    await closeDialogs(page);
+    // Triângulo interior ao lote 41. Só o perímetro e os serviços auxiliares são simulados.
+    const part=structuredClone(lot);
+    part.geometry.coordinates=[[[-8.91645,38.58968],[-8.91636,38.58968],[-8.91636,38.58974],[-8.91645,38.58968]]];
+    await page.locator('#lp-import-file').setInputFiles({name:'parte.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(part))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const note=/Lote 41 · .* em comum \(3,9% do lote\)/;
+    assert.match(await page.locator('.lp-area-split').innerText(),note);
+    await page.locator('#aml-export').evaluate(b=>b.click());await page.click('#lp-report-generate');await pdf.waitFor();
+    assert.match(await pdf.innerText(),note);
+    assert.equal(await pdf.locator('.lp-lot-document').count(),0);
   }finally{delete state.testZones;state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
@@ -2347,8 +2372,17 @@ async function verifyMoitaLots({page,select,state}){
       await page.getByText('Programa pretendido (opcional)',{exact:true}).click();
       await page.locator('#lp-report-dwellings').fill('46');
       assert((await form.innerText()).includes(type===1?'acima do intervalo':'abaixo do intervalo'));
+      const compatible=type===1?'10222,23 m² e 13142,85 m²':'7076,93 m² e 9200 m²';
+      const compact=t=>t.replace(/(\d)\s+(?=\d)/g,'$1');
+      assert(compact(await form.innerText()).includes(compatible));
+      await page.locator('#lp-report-dwellings').fill('1.5');
+      assert.doesNotMatch(await form.innerText(),/área de loteamento entre/);
+      await page.locator('#lp-report-dwellings').fill(type===1?'45':'50');
+      assert(compact(await form.innerText()).includes(type===1?'entre 10000 m²':'e 10000 m²'));
+      await page.locator('#lp-report-dwellings').fill('46');
       await page.locator('#lp-report-generate').click();await pdf.waitFor();
       const text=await pdf.innerText();
+      assert(compact(text).includes(compatible));
       assert(text.includes(range+' fogos em 1 ha')&&text.includes(atc+' m² de construção total'));
       assert.doesNotMatch(text,/Moita · 1 lugar por fogo|Construção por IUS/);
       assert.equal(await pdf.locator(link).count(),1);
@@ -2359,7 +2393,11 @@ async function verifyMoitaLots({page,select,state}){
         const land=page.locator('#aml-area-results');
         await land.locator('.lp-try-lot').click();
         assert.match(await form.innerText(),/do perímetro/);
+      if(!await page.locator("#lp-report-dwellings").isVisible())await page.getByText("Programa pretendido (opcional)",{exact:true}).click();
+      await page.locator('#lp-report-dwellings').fill('46');
+      assert(compact(await form.innerText()).includes(compatible));
         await page.locator('#lp-report-area').fill('10000');assert.match(await form.innerText(),/Cálculo suspenso/);
+      assert.doesNotMatch(await form.innerText(),/área de loteamento entre/);
         await closeDialogs(page);
         await page.reload({waitUntil:'domcontentloaded'});
       }else{
