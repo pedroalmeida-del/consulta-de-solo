@@ -3641,6 +3641,7 @@ async function verifyGeometricCross({page,state}){
   try{
     state.testZones=[zone];await page.reload({waitUntil:"domcontentloaded"});
     await page.locator("#lp-import-file").setInputFiles({name:"simulacao.geojson",mimeType:"application/geo+json",buffer:Buffer.from(JSON.stringify(zone))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector("#aml-message").textContent),null,{timeout:10000});
     await page.locator("#lp-open-pdf").click();
     const fill=(id,v)=>page.fill("#lp-"+id,String(v));
     await page.click("#lp-report-geometry summary");
