@@ -3631,6 +3631,37 @@ async function verifyResidual({page, state}) {
   console.log('REN simulada em Palmela. Controlo, área residual, contacto linear e geometria inválida verificados no mapa e no relatório.');
 }
 
+async function verifyVillages({page,state,select}){
+  for(const [city,designation,sourceDate,area,pattern] of [
+    ["odivelas","Aglomerado Rural","2024-09-06",2000,/400 m² com 1 piso ou 500 m² com 2.*2,4 fogos/],
+    ["moita","Solo Rústico - Aglomerados Rurais","2025-04-14",400,/200 m² de construcao total.*240 m²/]
+  ]){
+    const sample={...fixtures.find(f=>f.municipio===city),designation,sourceDate};
+    sample.row={...sample.row,classe:"Solo Rústico",categoria:"Aglomerado Rural",situacaoPdm:"Vigente"};
+    try{
+      state.testZones=[feature(sample)];
+      await select(sample);
+      await page.fill("#lp-pq-area",String(area));
+      const note=page.locator("#lp-pq-use-notice");
+      assert.match(normalize(await note.innerText()),pattern);
+      if(city==="odivelas"){
+        await page.fill("#lp-pq-area","833.33");
+        assert.match(await note.innerText(),/0,999996 fogos/);
+      }else{
+        await page.fill("#lp-pq-area","300");
+        assert.match(await note.innerText(),/180 m² de construção total/);
+      }
+      await page.fill("#lp-pq-area",String(area));
+      await page.click("#lp-pq-pdf");
+      await page.selectOption("#lp-report-operation",{label:"Loteamento"});
+      assert.doesNotMatch(normalize(await page.innerText("#lp-report-use-notice")),pattern);
+      await page.selectOption("#lp-report-operation",{label:"Construção nova"});
+      await page.click("#lp-report-generate");
+      const pdf=page.locator("#lp-preview-content .lp-use-notice").first();await pdf.waitFor();
+      assert.match(normalize(await pdf.innerText()),pattern);
+    }finally{delete state.testZones;await closeDialogs(page);}
+  }
+}
 async function verifyPalmelaMixed({page,state}){
   // Retângulos simulados, com as áreas de uma consulta real de Cabanas. Sem guardar a parcela ou o NIC.
   const source=fixtures.find(f=>f.municipio==="palmela");
@@ -3975,6 +4006,7 @@ async function run() {
     await verifyInvalidRen(harness);
     await verifyResidual(harness);
     await verifyPalmelaMixed(harness);
+    await verifyVillages(harness);
     await verifyAreaSplit(harness);
     ren.residual = {controlAvailable:true, mapBlocked:true, reportBlocked:true};
   } finally {
