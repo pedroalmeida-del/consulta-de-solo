@@ -968,6 +968,8 @@ async function verifyLisbonPlans({page,select,state}){
       await preview(page);
       const report=page.locator('#lp-preview-content');
       assert.equal(await report.locator(link).count(),1,name);
+      assert.equal(await report.locator('a[href*="am-lisboa.pt/301000/"]').count(),Number(code==="190"),name);
+      assert.equal(await report.locator('a[href*="am-lisboa.pt/documentos/"]').count(),0,name);
       if(change)assert.equal(await report.locator('a[href$="'+change+'"]').count(),1,name);
       assert((await report.innerText()).includes(correction));
       assert.equal(await report.locator('a[href*="lisboa.pt/fileadmin/portal/temas/urbanismo/planos_pormenor/"]').count(),0);
@@ -2845,10 +2847,20 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['58','396','120']);
   const publicationSearch=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
-  await scopeFilter.selectOption("por_validar");
   await publicationSearch.fill('241/CM/2014');
+  const suggestions=library.locator('.lp-library-alternatives');
+  assert.equal(await suggestions.locator('button').count(),1);
+  assert.match(await suggestions.innerText(),/5 por validar/);
+  await suggestions.locator('button').click();
+  assert.equal(await scopeFilter.inputValue(),'por_validar');
+  assert.equal(await city.inputValue(),'lisboa');
+  assert.equal(await publicationSearch.inputValue(),'241/CM/2014');
   assert.equal(await library.locator('a[href*="am-lisboa.pt/documentos/"]').count(),5);
   assert.match(await library.innerText(),/versão da Assembleia pode diferir/);
+  await publicationSearch.fill('regulamento PDM pp e pu eficazes');
+  const annex=library.locator('article').filter({hasText:'ANEXO I Regulamento PDM pp e pu eficazes'});
+  assert.match(await annex.innerText(),/Acesso recusado ao teste automático/);
+  assert.equal(await annex.getByRole('link',{name:/Tentar abrir na fonte/}).count(),1);
   await scopeFilter.selectOption("publicacao_confirmada");
   await city.selectOption({label:'Sesimbra'});
   assert.deepEqual(await values(),['16','128','2']);
@@ -2884,8 +2896,8 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['256','2718','223']);
-  await access(['1943','299','27','438','11']);
+  assert.deepEqual(await values(),['258','2716','223']);
+  await access(['1943','299','27','436','11']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['6','98','1']);
@@ -2931,7 +2943,14 @@ async function verifyHistoricalLibrary({page}){
     assert.equal(await library.locator('a[href^="https://www.cm-loures.pt/media/"][href$="'+file+'"]').count(),1);
   }
   await city.selectOption({label:'Oeiras'});
-  assert.deepEqual(await values(),['20','38','10']);
+  assert.deepEqual(await values(),['22','36','10']);
+  await scopeFilter.selectOption("publicacao_confirmada");
+  for(const [name,file] of [['Antas Sul','0025900259.pdf'],['Valejas Poente','0030800308.pdf']]){
+    await query.fill(name);
+    assert.equal(await library.locator('a[href$="'+file+'"]').count(),1);
+    assert.match(await library.innerText(),/aviso não inclui a planta/);
+  }
+  await scopeFilter.selectOption('por_validar');
   await query.fill('Quinta da Fonte');
   const carnaxide=library.locator('article').filter({hasText:'1.ª alteração'});
   assert.equal(await carnaxide.count(),1);

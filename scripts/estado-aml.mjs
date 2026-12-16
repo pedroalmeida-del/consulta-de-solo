@@ -99,6 +99,21 @@ function accessCategory(record){
   assert(accessCategories.has(status),'Estado técnico desconhecido: '+status);
   return accessCategories.get(status);
 }
+// Enviar à app só os insucessos ainda pertinentes, sem carregar a auditoria de todas as fontes.
+const failureIndex={checked:audit.generatedUtc.slice(0,10),byUrl:{}};
+const checks=new Map(audit.results.map(x=>[requestUrl(x.url),x]));
+for(const r of records){
+  if(r.legalStatus!=='por_validar'||r.alternativeUrl||r.municipalUrl||accessCategory(r)!=='failed')continue;
+  const check=checks.get(requestUrl(r.url));
+  const code=r.technicalAccess?r.technicalHttp:check?.http;
+  failureIndex.byUrl[r.url]=code===403?'denied':code===404?'missing':/timed out|timeout/i.test(check?.error||'')?'timeout':'failed';
+}
+const libraryPath='data/aml-document-library.json',catalogue=JSON.parse(read(libraryPath));
+if(writeIndex){
+  catalogue.failureIndex=failureIndex;
+  const updated=JSON.stringify(catalogue,null,2)+'\n';
+  if(read(libraryPath).replaceAll('\r\n','\n')!==updated)fs.writeFileSync(libraryPath,updated);
+}else assert.deepEqual(catalogue.failureIndex,failureIndex,'Atualizar falhas de acesso com node scripts/estado-aml.mjs --write');
 const technical=accessCounts();
 const technicalByMunicipality={};
 const technicalRows=[];
