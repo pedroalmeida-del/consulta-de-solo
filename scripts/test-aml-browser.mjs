@@ -296,6 +296,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.equal(await scope.locator('a[href*="servico_05_PMOTS_PDM_condicionantes.html"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="viewer=LxInterativa.LXi"]').count(),fixture.municipio==='lisboa'?1:0);
     assert.equal(await scope.locator('.lp-gap a[href*="oeirasinterativa.oeiras.pt/#/ig/home"]').count(),fixture.municipio==='oeiras'?1:0);
+    assert.equal(await scope.locator('.lp-gap a[href*="portalautarquico.dgal.gov.pt/pt-PT/entidades_locais/concelhos/oeiras/"]').count(),fixture.municipio==='oeiras'?1:0);
     assert.equal(await scope.locator('a[href$="edital_35_pdm.pdf"]').count(),Number(fixture.municipio==='sesimbra'));
     assert.equal(await scope.locator('a[href*="edital_36_ribeira"]').count(),0);
     for(const sheet of ['PDM1106_1312020_Or_7.jpg','pdm1106_1312020_or_7_leg.jpg'])
@@ -1369,6 +1370,31 @@ async function verifyPermit079({page,state,select}){
       assert.match(await scope.innerText(),/processo L-27\/01[\s\S]*300 m²/);
     }
   }finally{state.lotLayers=null;delete state.testZones;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
+async function verifyPalmelaFiles({page,select,state}){
+  // Identificadores municipais reais. Ponto, lote e perímetro da operação simulados.
+  const sample=fixtures.find(f=>f.municipio==='palmela');
+  const data=JSON.parse(await fs.readFile(path.join(root,'data/palmela-loteamentos-sig.json'),'utf8'));
+  const report=page.locator('#lp-preview-content');
+  try{
+    for(const id of ['088','218','268']){
+      const p=data.records.find(r=>r.numalvara===id);
+      state.lotLayers={0:[{...feature(sample),properties:p}],3:[{...feature(sample),properties:{objectid:901,n_processo:p.nprocesso,n_lote:'3'}}]};
+      await select(sample);
+      const direct=id==='268'?'268_alt2.pdf#page=2':id+'.pdf#page=1';
+      assert(await page.locator('#lp-planning a[href$="alvara_'+direct+'"]').count());
+      await preview(page);
+      assert.equal(await report.locator('a[href$="alvara_'+direct+'"]').count(),1);
+      const text=await report.innerText();
+      if(id!=='268')assert.equal(await report.locator('a[href$="alvara_'+id+'.htm"]').count(),0);
+      else assert.match(text,/Aditamento à mesma alteração/);
+      assert.doesNotMatch(text,/o índice lista duas alterações|Peça o título correto|o protocolo aponta para o ficheiro/);
+      assert.equal(await report.locator('a[href$="alvara_218_protocolo.pdf#page=2"]').count(),Number(id==='218'));
+      assert.equal(text.includes('mapas de quantidades e orçamentos'),id==='218');
+      await closeDialogs(page);
+    }
+  }finally{state.lotLayers=null;await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
 async function verifyPermit209({page,select,state}){
@@ -2624,6 +2650,7 @@ async function run() {
     await verifyPreviewUpdate(harness);
     await verifyPreviewUpdate(harness,true);
     await verifyLouresRen(harness);
+    await verifyPalmelaFiles(harness);
     await verifyPermit209(harness);
     await verifyPermit079(harness);
     await verifyLotContour(harness);

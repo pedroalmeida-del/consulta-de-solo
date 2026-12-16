@@ -1541,7 +1541,7 @@
           links:[doc("Ficha oficial do objeto SIG",x.url),...notices.map(z=>({...doc(z.label,z.url),notice:z.nota,lots:z.lotes,lotNotice:z.alertaLote}))],
           note:[...notices.map(z=>z.nota),"O perímetro do SIG não comprova o título nem a identificação do lote."].join(" ")});
       }
-      else if(path==="palmela-loteamentos-sig.json"){Object.assign(base,{type:"Objeto SIG — loteamento",category:"Loteamentos / alvarás",permits:x.numalvara?[String(x.numalvara)]:[],process:x.nprocesso||"",year:x.anoentrada||"",ref:"Objeto "+x.objectid,links:[doc("Alvará",x.docalvara),doc("Planta de síntese (PDF)",x.plantasintesepdf),doc("Planta alternativa",x.plantasintesedwf),doc("Cedências",x.cedencias)],note:"Atributos do SIG; confirmar todos os documentos e aditamentos."});}
+      else if(path==="palmela-loteamentos-sig.json"){Object.assign(base,{palmela:x,type:"Objeto SIG — loteamento",category:"Loteamentos / alvarás",permits:x.numalvara?[String(x.numalvara)]:[],process:x.nprocesso||"",year:x.anoentrada||"",ref:"Objeto "+x.objectid,links:[doc("Alvará",x.docalvara),doc("Planta de síntese (PDF)",x.plantasintesepdf),doc("Planta alternativa",x.plantasintesedwf),doc("Cedências",x.cedencias)],note:"Atributos do SIG; confirmar todos os documentos e aditamentos."});}
       else{const type=x.tipo||"Alvará de loteamento";Object.assign(base,{name:x.local||"",type,category:lpInventoryCategory(type),permits:x.alvara?[String(x.alvara)]:[],process:x.processo||"",year:x.ano||"",ref:x.id_carta!==undefined?"ID carta "+x.id_carta:"",links:[doc("Relatório municipal · página "+(x.pagina||x.pagina_pdf||x.pagina_relatorio||""),x.url)],note:"Registo de relatório municipal à data de referência; não comprova vigência atual."});}
       base.links=base.links.filter(Boolean);base.permits=base.permits.filter(x=>x.trim()&&!/^(?:null|n\/a|-)$/i.test(x));if(!base.name)base.name=base.permits.length?"Alvará "+base.permits.join(", "):base.process?"Processo "+base.process:base.type+(base.ref?" · "+base.ref:"");rows.push(base);
     }return rows;
@@ -1587,7 +1587,18 @@
     detail.append(lpEl("p","lp-note","A área de construção consta da planta. A ocupação pode variar entre pisos."));
     node.append(detail);
   }
-  function lpInventoryCard(r,showMunicipio=true){const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year?"Ano indicado: "+r.year:"",r.freguesia,r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else node.append(lpEl("p","lp-note",r.note));const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
+  function lpInventoryCard(r,showMunicipio=true){
+    if(r.palmela){
+      const files=lpPalmelaFiles(r.palmela);
+      if(files.length){
+        const id=r.palmela.numalvara;
+        const links=r.links.filter(l=>id==="268"||l.url!==r.palmela.docalvara);
+        const additions=files.map(([label,url])=>({label,url}));
+        if(id==="218")additions.push({label:"Protocolo associado · anexos por confirmar",url:lpProtocol218});
+        r={...r,links:[...additions,...links],note:id==="268"?"O aditamento corrige a mesma alteração.":id==="088"?"O índice municipal aponta para o título 066. Aqui encontra o título 088.":"O índice aponta para o protocolo do 198. A cópia associada ao 218 coincide nas datas e deliberações."};
+      }
+    }
+    const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year?"Ano indicado: "+r.year:"",r.freguesia,r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else node.append(lpEl("p","lp-note",r.note));const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
   // Na pesquisa manual, aceitar zeros à esquerda. A associação automática continua a exigir o identificador exato.
   function lpInventorySearch(r,terms){
     if(r.historical&&terms.some((t,i)=>t==="lote"&&/^\d+$/.test(terms[i+1])&&!r.historical.lots.some(l=>l.number===Number(terms[i+1]))))return false;
@@ -1726,6 +1737,28 @@
      ["Lote 15 · 3.º aditamento","adt3"]
    ].map(([label,key])=>[label,"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_079_"+key+".pdf#page=1"]);
  }
+ // Substituir índices com remissões incorretas apenas na operação conferida no SIG.
+ const lpProtocol218="https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_218_protocolo.pdf#page=2";
+ function lpPalmelaFiles(p){
+   if(!p||p.lpPermitConflict||amlNorm(p.sitproc||"")!=="emissao de alvara")return [];
+   const id=lpPalmelaIndex(p.docalvara),row=({
+     "088":[161,"L-26/82","1",[
+       ["Alvará 088 · título de 1985","088.pdf"],
+       ["Alteração · anexação dos lotes 1 e 2","088_alt1.pdf"],
+       ["Aditamento · uso do lote 1","88_adt1.PDF"]]],
+     "218":[1327,"L-24/96","3",[
+       ["Alvará 218 · título de 1999","218.pdf"],
+       ["Averbamento · áreas dos lotes e cedências","218_averb1.pdf"],
+       ["1.ª alteração · 2002","218_alt1.pdf"],
+       ["2.ª alteração · lote 21","218_alt2.pdf"],
+       ["3.ª alteração · lotes 64 e 65","218_alt3.pdf"]]],
+     "268":[1305,"L-27/97","1",[
+       ["Alteração · cedências públicas","268_alt1.pdf"],
+       ["Aditamento à mesma alteração · correção na p. 2","268_alt2.pdf",2]]]
+   })[id];
+   if(!row||p.numalvara!==id||Number(p.objectid)!==row[0]||p.nprocesso!==row[1]||String(p.alteracoes)!==row[2])return [];
+   return row[3].map(([label,file,page=1])=>[label,"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_"+file+"#page="+page]);
+ }
   function lpIndexWarning(url){
     const id=lpPalmelaIndex(url);
     return ({
@@ -1736,7 +1769,7 @@
       "223":"O índice distingue 27 alterações e sete aditamentos, numerados de 28 a 34.",
     })[id]||"";
   }
-  function lpDocLabel(k,pr){const id=lpPalmelaIndex(pr[k]);if(id)return "Alvará "+id+" · consultar título e alterações";const plan=lpPlan209(pr[k]);if(plan)return plan[0];let n=lpKey(k);if(n==="servhiperligacao")return "Diploma indicado pela DGT";if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/alterac/.test(n))return "Alterações ao instrumento";if(/desgrafico|elemgraficos/.test(n))return "Elementos gráficos";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
+  function lpDocLabel(k,pr){const id=lpPalmelaIndex(pr[k]);if(id==="088"||id==="218")return "Índice "+id+(id==="088"?" · título incorreto (066)":" · protocolo incorreto (198)");if(id)return "Alvará "+id+" · consultar título e alterações";const plan=lpPlan209(pr[k]);if(plan)return plan[0];let n=lpKey(k);if(n==="servhiperligacao")return "Diploma indicado pela DGT";if(/alvara/.test(n)){let num=lpPick(pr,"numalvara|numeroalvara|nalvara");return "Alvará"+(num?" "+num:"");}if(/plantasintese|planta/.test(n))return /pdf/.test(n)?"Planta de síntese (PDF)":/dwf/.test(n)?"Planta de síntese":"Planta oficial";if(/regul/.test(n))return "Regulamento";if(/memoria/.test(n))return "Memória descritiva";if(/cedenc/.test(n))return "Cedências";if(/alterac/.test(n))return "Alterações ao instrumento";if(/desgrafico|elemgraficos/.test(n))return "Elementos gráficos";if(/diploma|aviso|publica/.test(n))return "Diploma / publicação";if(/doc|link|url/.test(n))return "Documento oficial";return null;}
 
   function lpMetricDisplay(label,v,d){const str=String(v),n=Number(str.replace(/[\u00a0\u202f ]/g,"").replace(",","."));if(!Number.isFinite(n))return str;if(/^Índice máximo de/.test(label))return n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:3});if(["Área do lote","Área máxima de construção","Área de construção","Área de implantação","Área máxima impermeabilizada","Cedência para domínio público"].includes(label)||(["plot","plotes","pcanlotes","almAru","almAugi","almZpu","mced"].includes(d?.id)&&/^Área /.test(label)&&!label.includes("(ha)")))return str+" m²";if(["Altura máxima da edificação","Cércea","Cota de soleira"].includes(label))return str+" m";return str;}
   function lpFeature(pr,d){let el=lpEl("div","lp-feature"),fields=lpFields(pr),values=Object.fromEntries(fields);
@@ -1760,7 +1793,18 @@
 
   function amlFeatureDocs(parent,pr,d){let seen=new Set(),direct=lpEl("div","lp-docbuttons"),more=lpDetail("Referências oficiais — vigência por verificar","lp-more"),key=amlNorm(d?.group||pr.municipio);
    function add(box,label,url){if(!seen.has(url)){seen.add(url);amlLink(box,label,url);}}
-   const labelFor=k=>d?.docLabels?.[k]||lpDocLabel(k,pr);const docFields=Object.entries(pr).filter(([k,v])=>lpUrl(v)&&!/(?:alvara_|ps_)\.(?:html?|pdf)(?:$|[?#])/i.test(v)&&labelFor(k)).sort((a,b)=>{const rank=k=>/alvara/.test(lpKey(k))?0:/regul/.test(lpKey(k))?1:/plantasintese.*pdf|planta.*pdf/.test(lpKey(k))?2:/memoria/.test(lpKey(k))?3:/planta/.test(lpKey(k))?4:5;return rank(a[0])-rank(b[0]);});for(const [k,v] of docFields){add(direct,labelFor(k),v.trim());}
+   const labelFor=k=>d?.docLabels?.[k]||lpDocLabel(k,pr);const docFields=Object.entries(pr).filter(([k,v])=>lpUrl(v)&&!/(?:alvara_|ps_)\.(?:html?|pdf)(?:$|[?#])/i.test(v)&&labelFor(k)).sort((a,b)=>{const rank=k=>/alvara/.test(lpKey(k))?0:/regul/.test(lpKey(k))?1:/plantasintese.*pdf|planta.*pdf/.test(lpKey(k))?2:/memoria/.test(lpKey(k))?3:/planta/.test(lpKey(k))?4:5;return rank(a[0])-rank(b[0]);});const verified=lpPalmelaFiles(pr);
+   if(verified.length){
+     const [first,...rest]=verified;
+     if(pr.numalvara==="268")rest.unshift(first);else add(direct,...first);
+     const list=lpDetail("Atos do alvará "+pr.numalvara,"lp-more");
+     for(const link of rest)add(list,...link);
+     parent.append(list);
+   }
+   for(const [k,v] of docFields){
+     if(k==="docalvara"&&verified.length&&pr.numalvara!=="268")continue;
+     add(direct,labelFor(k),v.trim());
+   }
    let all=amlNorm(Object.values(pr).filter(v=>typeof v==="string"&&!lpUrl(v)).join(" "));
    if(key==="seixal"&&d&&["sue","suopg"].includes(d.id)){for(const [match,label,url] of amlSpecific){if(all.includes(match))add(direct,label,url);}}
    if(key==="cascais"&&d&&/execu|\bue\b/i.test(d.label)){for(const [match,label,url] of amlCascaisSpecific){if(new RegExp(match+"(?![a-z0-9])","i").test(all))add(direct,label,url);}}
@@ -3775,12 +3819,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpIncomplete125(p){
    return p?.nprocesso==="L-19/84"&&String(p.numalvara)==="125"&&lpPalmelaIndex(p.docalvara)==="125";
  }
+ function lpUnknownPalmela(p){
+   return !lpPalmelaIndex(p.docalvara)&&!String(p.numalvara??"").trim()&&amlNorm(p.sitproc)==="informacao nao disponivel"&&!!String(p.nprocesso||"").trim();
+ }
  function lpIndexGap(id){
    return ({
-     "088":"Alvará 088 · a ligação do título aponta para o ficheiro do 066. Peça o título correto.",
-     "218":"Alvará 218 · o protocolo aponta para o ficheiro do 198. Confirme qual se aplica.",
-     "252":"Alvará 252 · falta confirmar a 2.ª alteração. O índice só liga à 1.ª e à 3.ª.",
-     "268":"Alvará 268 · o índice lista duas alterações e o mapa indica uma. Confirme a versão em vigor."
+     "252":"Alvará 252 · falta confirmar a 2.ª alteração. O índice só liga à 1.ª e à 3.ª."
    })[id]||"";
  }
  const lpPalmelaOffice=["Palmela · consultar alvarás no Balcão Único","https://www.cm-palmela.pt/viver/noticias/2025/noticia/alvaras-de-loteamento-consulte-no-menu-balcao-unico"];
@@ -3971,7 +4015,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        gaps.push({message:"Setúbal · sem delimitação automática. Consulte os planos municipais e a planta de loteamentos.",link:lpSetubalMap});
      else if(Object.hasOwn(limits,name))gaps.push({general:limits[name]===manual,message:titleCase(name)+" · "+limits[name],link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]]});
      if(name==="oeiras"&&!ctx.hits.some(h=>lpReportIsPermit(h.d)))
-       gaps.push({message:"Oeiras · loteamentos sem consulta automática. O portal municipal não respondeu no teste de acesso.",link:["Oeiras Interativa · verificar loteamentos","https://oeirasinterativa.oeiras.pt/#/ig/home"]});
+       gaps.push({message:"Oeiras · loteamentos sem consulta automática. Se o mapa não abrir, peça o alvará e a planta à Câmara.",link:lpOeirasMap});
    }
    if(ctx.zones.some(z=>amlNorm(z.p?.municipio)==="sesimbra"&&amlNorm(z.p?.designacao_no_plano)==="urbano/urbanizavel")){
      gaps.push({message:"Faltam no edital a planta 0.1 e os extratos 1 a 4. Confirme se a suspensão ou alguma exceção abrange o terreno.",link:["Edital 35/2025","https://www.sesimbra.pt/cmsesimbra/uploads/document/file/18882/edital_35_pdm.pdf"]});
@@ -4007,16 +4051,25 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        }else if(id&&(!String(p.numalvara??"").trim()||String(p.numalvara).trim()===id)&&!seen.has(id)){
          seen.add(id);
          const message=lpIndexGap(id);
+         if(id==="218"&&lpPalmelaFiles(p).length)
+           gaps.push({message:"Alvará 218 · o protocolo coincide com as deliberações e a data do título. Faltam os mapas de quantidades e orçamentos citados na p. 2.",link:["Protocolo associado",lpProtocol218]});
+         if((id==="088"||id==="218")&&!lpPalmelaFiles(p).length)
+           gaps.push({message:"Alvará "+id+" · o índice remete para outro processo. Confirme a correspondência com a Câmara.",link:lpPalmelaOffice});
+         if(id==="268"&&!lpPalmelaFiles(p).length)
+           gaps.push({message:"Alvará 268 · confirme a correspondência entre o processo, a alteração e o aditamento.",link:["Índice municipal",url]});
          if(lpIncomplete125(p))gaps.push({message:"Alvará 125 · o texto da cópia pública fica interrompido entre as páginas 2 e 3. Peça o título integral e a planta aprovada do processo L-19/84.",link:["Pedir à Câmara de Palmela","https://www.cm-palmela.pt/viver/planeamento-e-gestao-urbanistica/gestao-urbanistica"]});
          if(message)gaps.push({message,link:["Consultar título e alterações",url]});
-       }else if(!id&&!String(p.numalvara??"").trim()&&amlNorm(p.sitproc)==="informacao nao disponivel"&&String(p.nprocesso||"").trim()){
+       }else if(lpUnknownPalmela(p)){
          unknown.add(String(p.nprocesso).trim());
        }
      }
    }
    if(unknown.size)gaps.push({message:(unknown.size===1?"Processo ":"Processos ")+[...unknown].sort().join(", ")+" · a Câmara não indica o estado no mapa. Confirme a relação com o terreno.",link:lpPalmelaOffice});
    const question=lpLotQuestion(ctx);
-   if(question&&!question.lot079)gaps.push(question);
+   if(question?.check252){
+     const issue=gaps.find(g=>lpPalmelaIndex(g.link?.[1])==="252");
+     if(issue)issue.related=question.link;
+   }else if(question&&!question.lot079)gaps.push(question);
    const processes=ctx.hits.filter(h=>h.d.id==="plot"&&!h.limited).flatMap(h=>h.features.map(f=>f.properties||{}));
    if(!question?.lot079&&processes.some(p=>lpActs079(p).length&&p.plantasintesepdf===lpPlan079)){
      const others=[...new Set(processes.map(p=>String(p.nprocesso||"").trim()).filter(n=>n&&n!=="L-3/80"&&!unknown.has(n)))];
@@ -4025,6 +4078,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    return gaps;
  }
+ const lpOeirasMap=["Oeiras Interativa · loteamentos","https://oeirasinterativa.oeiras.pt/#/ig/home"];
+ const lpOeirasContact=["Câmara · 214 408 300","https://portalautarquico.dgal.gov.pt/pt-PT/entidades_locais/concelhos/oeiras/"];
  function lpShowGaps(host,ctx,links=null){
    const gaps=lpSelectionGaps(ctx).filter(g=>!links||!g.split176); // Na ficha, a divergência acompanha o quadro do lote.
    if(links&&ctx.point&&ctx.cadGap)gaps.push(ctx.cadGap);
@@ -4050,16 +4105,19 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const box=lpEl("div",links?"lp-r-small lp-gaps":"lp-gaps");
    box.append(lpEl("strong","","Por confirmar"));
    const grouped=new Map();
-   for(const {message,link,detail=[]} of gaps){
+   for(const {message,link,related,detail=[]} of gaps){
      if(!grouped.has(link[1]))grouped.set(link[1],{link,messages:new Set(),details:[]});
      const group=grouped.get(link[1]);
      group.messages.add(message);
      group.details.push(...detail);
+     if(related)group.related=related;
    }
-   for(const {link,messages,details} of grouped.values()){
+   for(const {link,related,messages,details} of grouped.values()){
      const row=lpEl("div","lp-gap");
      row.append(lpEl("span","",[...messages].join(" "))," ");
      amlLink(row,...link);links?.remember(link[1]);
+     if(related){row.append(" · ");amlLink(row,...related);links?.remember(related[1]);}
+     if(link===lpOeirasMap){row.append(" · ");amlLink(row,...lpOeirasContact);links?.remember(lpOeirasContact[1]);}
      if(link===lpSetubalMap){row.append(" · ");amlLink(row,"Planos municipais",lpMapPortals.setubal);links?.remember(lpMapPortals.setubal);}
      if(link===lpParkingSheet){row.append(" · ");amlLink(row,...lpParkingKey);if(!ctx.pending)row.append(lpSheetLocator(ctx));}
      if(link===lpSetubalMap||link===lpOdivelasOffice)lpPermitAccess(row,link===lpSetubalMap?"setubal":"odivelas",links);
@@ -4241,6 +4299,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  // Referências documentais para esclarecer divergências. Não alimentam os cálculos.
  const lpLotContours={
+   3966:[[-9.0108978,38.5976167],[-9.0109638,38.5972912],[-9.0106303,38.5972495],[-9.0105658,38.597568]],
+   6175:[[-9.0118352,38.5974455],[-9.0118359,38.5974385],[-9.0118352,38.5974315],[-9.0118331,38.5974246],[-9.0118297,38.597418],[-9.011825,38.597412],[-9.0118192,38.5974066],[-9.0118123,38.597402],[-9.0118046,38.5973984],[-9.0117963,38.5973956],[-9.0117876,38.597394],[-9.0115467,38.5973639],[-9.0114782,38.5977017],[-9.0117745,38.5977452]],
    17:[[-9.0117427,38.5995072],[-9.0111271,38.5995308],[-9.0111762,38.5997478],[-9.0112992,38.6002953],[-9.0113974,38.6002645],[-9.0113883,38.6002593],[-9.0113845,38.6002536],[-9.0113182,38.5999688],[-9.0116914,38.599878],[-9.0116711,38.5997594],[-9.0117846,38.5997496]],
    22:[[-9.011384,38.5999528],[-9.0113182,38.5999688],[-9.0113845,38.6002536],[-9.0113883,38.6002593],[-9.0113974,38.6002645],[-9.011529,38.6002232],[-9.0116451,38.6001868],[-9.0115058,38.5999231]],
    23:[[-9.0111762,38.5997478],[-9.010944,38.5997738],[-9.0110568,38.6003713],[-9.0112992,38.6002953]],
@@ -4322,6 +4382,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const row=({
      22:[13,"125","L-19/84","2","1"],17:[13,"125","L-19/84","2","6"],23:[13,"125","L-19/84","2","7"],
      6235:[1313,"176","L-49/82","11","11"],11835:[1313,"176","L-49/82","11","11A"],
+      3966:[1139,"252","L-23/97","3","32"],6175:[1139,"252","L-23/97","3","35"],
      6838:[1180,"204","L-9/94","3","6"]
    })[id];
    const clean=s=>String(s||"").trim().replace(/^L-0+/,"L-");
@@ -4329,6 +4390,18 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       row[4]!==number||clean(p.n_processo)!==a.nprocesso||clean(p.id_lote)!==a.nprocesso+"_"+number||
       lpPalmelaIndex(a.docalvara)!==permit||p.numalvara!=null&&String(p.numalvara)!==permit||
       p.alteracoes!=null&&String(p.alteracoes)!==row[3]||!lpSameContour(f.geometry,lpLotContours[id]))return null;
+   if(permit==="252"){
+     const others=operations[0].features.filter(x=>x!==parent);
+     if(others.length===1){
+       const extra=others[0].properties;
+       if(extra?.objectid===378&&extra.nprocesso==="L-16/95"&&lpUnknownPalmela(extra)&&
+          (!extra.docalvara||extra.docalvara==="https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_.htm"))
+         return {...ref(id===3966?"alt3":"alt1","correspondência a confirmar.",id===3966?"Comparar lote 32 · 3.ª alteração":"Comparar lote 35 · 1.ª alteração"),check252:true};
+     }
+     if(operations[0].features.length!==1||c.lotCheck?.blocked||["area_lote","a_brt_cons","n_pisos_ab","n_pisos_ac","n_fogos","n_estacion"].some(k=>Number(p[k]??0)!==0))return null;
+     return id===3966?ref("alt3","a 3.ª alteração introduziu novos polígonos de implantação. Confirme o desenho aprovado.","Ver alteração do lote 32"):
+       ref("alt1","a 1.ª alteração mudou o polígono de implantação e a área bruta de construção de 220 para 235,72 m². Confirme a versão em vigor.","Ver alteração do lote 35");
+   }
    if(permit==="125"){
      if(id===22)return {...ref("alt1","a alteração indica 686,80 m² de lote e 347 m² de construção bruta. O mapa mede cerca de 668 m². Confirme como contabilizar os 20 m² de anexos da planta.","Ver alteração dos lotes 1 e 2"),check125:true};
      const [printed,changed,measured]=id===17?["2 293,60","2 883,60","2 518"]:["1 394","804","1 371"];
@@ -5000,13 +5073,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const index=lpPalmelaIndex(u.href);label=index?lpDocLabel("docalvara",{docalvara:u.href}):lpPlan209(u.href)?.[0]||label;const type=notice||index?"reference":lpReportDocType(label);if(seen.has(u.href))return;seen.add(u.href);docs.push({label,url:u.href,type,origin,notice});};for(const [k,url] of Object.entries(pr)){const label=d.docLabels?.[k]||(/aditament|alterac|retific/.test(lpKey(k))?"Aditamento / alteração ao alvará":lpDocLabel(k,pr));if(label)push(label,url,"SIG");}
  if(verified)push("Alvará 176 · título inicial","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_176.pdf","Índice municipal");
  for(const [label,url] of lpActs079(pr))push(label,url,"Índice municipal");
+ const files=lpPalmelaFiles(pr);
+ for(const [label,url] of files)push(label,url,"Câmara de Palmela");
  if(inventory&&typeof lpInventoryForFeature==="function"){
    for(const r of lpInventoryForFeature(inventory.rows,amlNorm(d.group||pr.municipio),pr,d,info.v)){
      if(r.category!=="Loteamentos / alvarás")continue;
      for(const doc of r.links)push(doc.label,doc.url,"Inventário",doc.notice);
    }
  }
- return docs;}
+ return files.length&&pr.numalvara!=="268"?docs.filter(doc=>doc.url!==pr.docalvara):docs;}
  function lpLotNotice(check,inventory){
    if(check?.entered==="42"&&!check.blocked&&!check.mapped&&check.docSource?.d.id==="plot"&&lpParent220(check.docSource.properties))
      return {lotNotice:"O lote 42 consta como suprimido no quadro B2. Confirme a identificação atual do prédio.",label:"Planta do alvará 220 · quadro B2 e notas",url:lpPlan220};
@@ -5546,18 +5621,27 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(parents.length!==1)return false;
      const parent=parents[0],index=lpPalmelaIndex(parent.docalvara);
      return !!index&&index===String(parent.numalvara)&&(!pr.numalvara||String(pr.numalvara)===index)&&
-       docs.some(doc=>doc.url===parent.docalvara);
+       docs.some(doc=>doc.url===parent.docalvara)?parent:null;
    }
-   const renderHits=(title,rows,risk=false)=>{report.append(lpEl("h2","",title));if(risk){const warnings=[lpRanGap(ctx),lpRenGap(ctx),lpRenLineNote(ctx)].filter(Boolean);for(const notice of warnings)report.append(lpEl("p","lp-r-small",notice));if(warnings.length&&!rows.length)return;}if(!rows.length){report.append(lpEl("p","lp-r-small",ctx.residuals?.length?"A interseção residual exige confirmação dos limites nas plantas oficiais.":ctx.missing.length||ctx.pending||ctx.totalSources===0?"Consulta incompleta. Incidências por confirmar.":"Sem incidências identificadas nas fontes consultadas."));return;}const seen=new Set(),riskSeen=new Set();if(risk&&!ctx.point)report.append(lpEl("p","lp-r-small","Áreas de incidência não são cumulativas nem equivalem a área proibida de construir."));for(const h of risk?[...rows].sort((a,b)=>(lpReportRiskAdvice(a)?.[0]||a.d.label).localeCompare(lpReportRiskAdvice(b)?.[0]||b.d.label,"pt")):rows){const group=lpEl("div","lp-r-item");const isPermit=lpReportIsPermit(h.d);group.append(lpEl("strong","",h.d.label+(Number.isFinite(h.area)?" · "+m2(h.area)+" ("+fmt(h.area/ctx.total*100)+"%)":"")+(h.limited?" · resultado parcial":"")));if(h.d.renChange)group.append(lpEl("p","lp-r-small",h.d.renChange==="Exclusao"?"Verifique a finalidade e as condições da exclusão. Não comprova edificabilidade.":"Confirme a carta em vigor e os limites da alteração."));const advice=risk&&!h.d.renChange?lpReportRiskAdvice(h):null;if(advice&&!riskSeen.has(advice[0])){riskSeen.add(advice[0]);group.append(lpEl("p","lp-r-small","A verificar: "+advice[1]));}const uniqueFeatures=new Set(),permitMissing=new Set(),permitWarnings=new Set();for(const f of h.features||[]){const pr=f.properties||{},info=lpReportHitInfo(pr,h.d),key=JSON.stringify([info.name,info.params]);if(!uniqueFeatures.has(key)){uniqueFeatures.add(key);if(info.name&&amlNorm(info.name)!==amlNorm(h.d.label))group.append(lpEl("p","",info.name));const summaryLot=ctx.exactLot||ctx.pointLot;const displayed=(ctx.lotCheck?.blocked||ctx.lotOrigin&&!ctx.lotOrigin.matched)&&h.d.scope==="lot"?info.params.filter(([k])=>!lpReportLotMetric(k)):summaryLot&&summaryLot.d.id===h.d.id&&JSON.stringify(summaryLot.properties)===JSON.stringify(pr)?info.params.filter(([k])=>!lpReportLotMetric(k)&&!["N.º do lote","Alvará n.º","Data do alvará","Ano do alvará","Processo"].includes(k)):info.params;if(h.d.renChange&&pr.lpBoundary)group.append(lpEl("p","lp-r-small","Ponto no limite da alteração. Confirme a delimitação."));if(h.d.renChange){if(pr.diploma)group.append(lpEl("p","lp-r-small",pr.diploma));}else if(displayed.length)lpReportTable(group,displayed);}
+   const renderHits=(title,rows,risk=false)=>{report.append(lpEl("h2","",title));if(risk){const warnings=[lpRanGap(ctx),lpRenGap(ctx),lpRenLineNote(ctx)].filter(Boolean);for(const notice of warnings)report.append(lpEl("p","lp-r-small",notice));if(warnings.length&&!rows.length)return;}if(!rows.length){report.append(lpEl("p","lp-r-small",ctx.residuals?.length?"A interseção residual exige confirmação dos limites nas plantas oficiais.":ctx.missing.length||ctx.pending||ctx.totalSources===0?"Consulta incompleta. Incidências por confirmar.":"Sem incidências identificadas nas fontes consultadas."));return;}const seen=new Set(),riskSeen=new Set();if(risk&&!ctx.point)report.append(lpEl("p","lp-r-small","Áreas de incidência não são cumulativas nem equivalem a área proibida de construir."));for(const h of risk?[...rows].sort((a,b)=>(lpReportRiskAdvice(a)?.[0]||a.d.label).localeCompare(lpReportRiskAdvice(b)?.[0]||b.d.label,"pt")):rows){const group=lpEl("div","lp-r-item");const isPermit=lpReportIsPermit(h.d);group.append(lpEl("strong","",h.d.label+(Number.isFinite(h.area)?" · "+m2(h.area)+" ("+fmt(h.area/ctx.total*100)+"%)":"")+(h.limited?" · resultado parcial":"")));if(h.d.renChange)group.append(lpEl("p","lp-r-small",h.d.renChange==="Exclusao"?"Verifique a finalidade e as condições da exclusão. Não comprova edificabilidade.":"Confirme a carta em vigor e os limites da alteração."));const advice=risk&&!h.d.renChange?lpReportRiskAdvice(h):null;if(advice&&!riskSeen.has(advice[0])){riskSeen.add(advice[0]);group.append(lpEl("p","lp-r-small","A verificar: "+advice[1]));}const uniqueFeatures=new Set(),permitMissing=new Set(),permitWarnings=new Set();for(const f of h.features||[]){const pr=f.properties||{},info=lpReportHitInfo(pr,h.d),key=JSON.stringify([info.name,info.params]);// O processo sem título já está em «Por confirmar». Preservar todos os dados adicionais.
+       const unresolved=h.d.id==="plot"&&lpUnknownPalmela(pr);
+       const docs=isPermit?lpReportPermitDocs(pr,h.d,inventory,info):[];
+       const inherited=isPermit&&parentSuppliesDocuments(pr,h.d,docs);
+       if(unresolved)info.params=info.params.filter(([k,v])=>!["Processo","Situação"].includes(k)&&!(k==="Uso dominante"&&amlNorm(v)==="sem informacao")&&!(k==="Observações"&&amlNorm(v)==="dados nao validados"));
+       if(!uniqueFeatures.has(key)){uniqueFeatures.add(key);if(info.name&&amlNorm(info.name)!==amlNorm(h.d.label))group.append(lpEl("p","",info.name));const summaryLot=ctx.exactLot||ctx.pointLot;const displayed=(ctx.lotCheck?.blocked||ctx.lotOrigin&&!ctx.lotOrigin.matched)&&h.d.scope==="lot"?info.params.filter(([k])=>!lpReportLotMetric(k)):summaryLot&&summaryLot.d.id===h.d.id&&JSON.stringify(summaryLot.properties)===JSON.stringify(pr)?info.params.filter(([k])=>!lpReportLotMetric(k)&&!["N.º do lote","Alvará n.º","Data do alvará","Ano do alvará","Processo"].includes(k)):info.params;if(h.d.renChange&&pr.lpBoundary)group.append(lpEl("p","lp-r-small","Ponto no limite da alteração. Confirme a delimitação."));if(h.d.renChange){if(pr.diploma)group.append(lpEl("p","lp-r-small",pr.diploma));}else if(displayed.length){
+         if(h.d.id==="plotes"&&pr.lpPermitMatched&&inherited&&ctx.lotCheck?.blocked&&pr.id_lote===pr.n_processo+"_"+pr.n_lote&&
+             displayed.every(([k])=>["N.º do lote","Alvará n.º","Data do alvará","Ano do alvará","Situação","Processo","Código / referência","Alterações ao alvará"].includes(k)))
+           group.append(lpEl("p","lp-r-small","Lote cartográfico "+pr.n_lote+" · processo "+pr.n_processo+" · alvará "+pr.numalvara+" por confirmar."));
+         else lpReportTable(group,displayed);
+       }}
        if(isPermit){
-         const docs=lpReportPermitDocs(pr,h.d,inventory,info);
-         const inherited=parentSuppliesDocuments(pr,h.d,docs);
          const index=lpPalmelaIndex(pr.docalvara),indexed=index&&index===String(pr.numalvara);
          const indexNote=lpIndexWarning(pr.docalvara),known=lpVerified176(pr)||lpActs079(pr).length>0;
          if(indexNote&&!inherited)permitWarnings.add(indexNote);
          const warning=lpPermitPlanWarning(docs,info.v["Alterações ao alvará"]??info.v["Aditamentos ao alvará"]);
          if(warning&&!inherited&&!(lotReference?.lot079&&index==="079"))permitWarnings.add(warning);
          for(const doc of docs){
+           if(inherited&&doc.url===inherited.docalvara&&["088","218"].includes(inherited.numalvara)&&lpPalmelaFiles(inherited).length)continue;
            if(doc.notice)permitWarnings.add(doc.notice);
            if(lotReference?.lot079&&/\/alvara_079_/.test(doc.url))continue;
            if(/\/ps_L-3_80_adt3\.pdf$/.test(doc.url)&&(lotReference?.lot079||report.querySelector('a[href$="ps_L-3_80_adt3.pdf"]')))continue;
@@ -5566,7 +5650,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
            if(lpIndexGap(lpPalmelaIndex(doc.url))&&[...report.querySelectorAll(".lp-gaps a[href]")].some(link=>link.href===doc.url))continue;
            if(links.add(doc.label+(doc.origin==="Inventário"?" · referência coincidente":""),doc.url,group))linkedPermits.add(doc.url);
          }
-         if(!inherited&&!(h.d.id==="slot"&&lpSeixalMissing({features:[f]}))){
+         if(!unresolved&&!inherited&&!(h.d.id==="slot"&&lpSeixalMissing({features:[f]}))){
            if(!indexed&&!docs.some(x=>x.type==="permit"))permitMissing.add("alvará");
            if(!docs.some(x=>x.type==="plan"))permitMissing.add("planta de síntese / quadro do lote");
            if(!docs.some(x=>x.type==="amendment")){
@@ -5591,7 +5675,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      for(const w of permitWarnings)group.append(lpEl("p","lp-r-small",w));}if(h.d.documentUrl)links.add("Fonte oficial — "+h.d.label,h.d.documentUrl,group);else if(h.d.url&&!group.querySelector("a[href]"))links.add("Fonte cartográfica (não substitui o título)",h.d.url.replace(/\/items$/,""),group);const signature=JSON.stringify([group.textContent,[...group.querySelectorAll("a[href]")].map(a=>a.href).sort()]);if(!seen.has(signature)){seen.add(signature);report.append(group);}}
    };
    const instruments=ctx.hits.filter(h=>lpReportKind(h)==="instrument"),restrictions=ctx.hits.filter(h=>lpReportKind(h)==="restriction"),contextHits=ctx.hits.filter(h=>["procedure","context"].includes(lpReportKind(h)));
-   const permitHits=instruments.filter(h=>lpReportIsPermit(h.d)),otherInstruments=instruments.filter(h=>!lpReportIsPermit(h.d));
+   // As fontes do processo precedem as cópias herdadas pelo lote, mesmo se o SIG dos lotes responder primeiro.
+   const permitHits=instruments.filter(h=>lpReportIsPermit(h.d)).sort((a,b)=>Number(a.d.id==="plotes")-Number(b.d.id==="plotes")),otherInstruments=instruments.filter(h=>!lpReportIsPermit(h.d));
    if(permitHits.length){renderHits("Alvarás e loteamentos incidentes",permitHits);report.append(lpEl("p","lp-r-small","Confirmar vigência do título e correspondência ao prédio."));}if(otherInstruments.length)renderHits("Outros instrumentos específicos",otherInstruments);renderHits("Condicionantes",restrictions,true);if(!ctx.point&&restrictions.filter(h=>h.clippedGeometry).length>1){let union=null;try{union=lpRestrictionUnion(await turfLoad(),ctx);}catch{}if(union){const item=lpEl("div","lp-r-item");lpReportTable(item,[["Área com incidências (união"+(union.partial?", parcial":"")+")",m2(union.area)+" ("+fmt(union.area/ctx.total*100)+"%)"],["Área sem estas incidências devolvidas",m2(union.remaining)]]);item.append(lpEl("p","lp-r-small","Não corresponde a área edificável; cada restrição exige análise do regime."));report.append(item);}}if(contextHits.length){renderHits("Enquadramento e procedimentos a acompanhar",contextHits);}
    capacity.append(lpEl("h2","","Capacidade construtiva / programa"));
    let lotMax=null;
