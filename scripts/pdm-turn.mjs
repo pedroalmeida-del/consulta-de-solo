@@ -22,7 +22,9 @@ function read(){
 function publish(previous,owner,id,base){
   const tree=git('mktree');
   const state={v:1,owner,proof:owner?digest(id):null,base,utc:new Date().toISOString()};
-  const next=git('commit-tree',tree,...(previous.rev?['-p',previous.rev]:[]),'-m',JSON.stringify(state));
+  // These empty coordination commits carry no project edits or personal identity.
+  const next=git('-c','user.name=PDM Turno','-c','user.email=turno@pdm.invalid',
+    'commit-tree',tree,...(previous.rev?['-p',previous.rev]:[]),'-m',JSON.stringify(state));
   git('push','--no-follow-tags','origin',next+':'+ref);
   assert.equal(remote(ref),next,'Reserva alterada em paralelo. Não editar.');
 }
