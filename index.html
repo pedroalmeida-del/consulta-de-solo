@@ -5282,6 +5282,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      for(const f of h.features){
        const p=f.properties||{},url=p.docalvara,id=lpPalmelaIndex(url);
        if(!id&&/^\d+$/.test(String(p.numalvara||"").trim())&&(!url||/\/alvara_\.htm$/i.test(url))){
+         const verified=lpLotDocument(ctx);
+         if(verified?.parent===Number(p.objectid)&&verified.permit===String(p.numalvara).trim())continue;
          gaps.push({message:"Alvará "+String(p.numalvara).trim()+" · identificado no mapa municipal, sem ligação ao título.",link:["Pedir certidão do alvará","https://www.cm-palmela.pt/viver/planeamento-e-gestao-urbanistica/gestao-urbanistica"]});
        }else if(id&&(!String(p.numalvara??"").trim()||String(p.numalvara).trim()===id)&&!seen.has(id)){
          seen.add(id);
@@ -5697,6 +5699,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // Títulos lidos por lote. A referência documental não resolve a identidade cartográfica.
  // Número, identificador municipal e primeira página do título. Os complementos 59-A e 69-A têm regime próprio.
  const lpLotDocuments=[
+   ["23",2085,4],["70",3881,9],
    ["54",2103,7],["55",2110,7],["56",2111,8],["57",2112,8],["58",2113,8],["59",2114,8],
    ["60",4957,8],["61",4958,8],["62",2210,8],["63",3320,8],["64",7216,8],["65",7217,8],
    ["66",7218,8],["67",4847,9],["68",2117,9],["69",2118,9]
@@ -5705,9 +5708,21 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    area:192,construction:576,floors:3,dwellings:number==="66"?null:6,basements:null,
    use:number==="66"?"Fogos por confirmar":"Habitação coletiva",
    conflict:number==="66"?"O título inicial indica 4 fogos. A 1.ª alteração retirou os 192 m² de terciário. As duas plantas municipais indicam 6 fogos. Faltam a planta e o quadro da 1.ª alteração. Peça o ato que aprovou este número e o quadro em vigor.":null,
+   ...(number==="23"?{
+     area:352,construction:null,use:"Habitação coletiva e comércio",floorLabel:"3 pisos + cave",
+     history:"A 1.ª alteração eliminou os 14 lugares em cave. A 2.ª manteve 6 fogos e destinou 30 m² a comércio e os restantes 322 m² a habitação.",
+     conflict:"O quadro indica 576 m² de STP e refere arrecadações em cave. Confirme a área total, o uso da cave e o estacionamento no processo aprovado."
+   }:number==="70"?{
+     area:240,construction:720,
+     history:"A 2.ª alteração repôs os 240 m² após os 264 m² da 1.ª. O lote 70-A é distinto."
+   }:{}),
    links:[
      ["Alvará 209 · "+(number==="66"?"pp. 8–9":number==="55"?"pp. 7–8":"p. "+page),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209.pdf#page="+page],
      ...(number==="66"?[["1.ª alteração · p. 5, ponto 41","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt1.pdf#page=5"]]:[]),
+     ...(["23","70"].includes(number)?[
+       ["1.ª alteração · ponto "+(number==="23"?"23":"42"),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt1.pdf#page="+(number==="23"?3:5)],
+       ["2.ª alteração · ponto "+(number==="23"?"2":"1"),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt2.pdf#page=1"]
+     ]:[]),
      ...lpPlans209,
      ["Alvará e quatro alterações","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209.htm"]
    ]
@@ -6026,18 +6041,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      box.append(lpEl("p","lp-r-small","8.º aditamento · a cave de estacionamento passa de 60 para 161 m². Pé-direito inferior a 2,40 m. A implantação da pérgula mudou."));
      box.append(lpEl("p","lp-r-small","Referência pela planta e pelo contorno. O SIG não indica o processo na ficha do lote. Confirme a correspondência e a versão em vigor."));
      if(!links)box.append(lpEl("p","lp-r-small",r.parking));
-   }else box.append(lpEl("p","lp-r-small",r.area+" m² de lote · "+r.construction+" m² de construção · "+r.floors+" pisos"+(r.dwellings!=null?" · "+r.dwellings+" fogos":"")+"."));
+   }else box.append(lpEl("p","lp-r-small",r.area+" m² de lote · "+(r.construction!=null?r.construction+" m² de construção · ":"")+(r.floorLabel||r.floors+" pisos")+(r.dwellings!=null?" · "+r.dwellings+" fogos":"")+"."));
+   if(r.history)box.append(lpEl("p","lp-r-small",r.history));
    if(r.conflict){
      const issue=lpEl("p","lp-rule-alert",r.conflict+" ");
-     if(r.permit==="209"&&r.number==="66"){amlLink(issue,...lpPalmelaCopies);links?.remember(lpPalmelaCopies[1]);}
+     if(r.permit==="209"){amlLink(issue,...lpPalmelaCopies);links?.remember(lpPalmelaCopies[1]);}
      box.append(issue);
    }
-   if(!r.parking)box.append(lpEl("p","lp-r-small","Sem cave indicada na planta. Estacionamento por confirmar."+(c.point&&!c.pointLot?" Lote de referência, com localização por confirmar.":"")));
+   if(!r.parking){
+     const note=[!r.floorLabel&&"Sem cave indicada na planta. Estacionamento por confirmar.",c.point&&!c.pointLot&&"Lote de referência, com localização por confirmar."].filter(Boolean).join(" ");
+     if(note)box.append(lpEl("p","lp-r-small",note));
+   }
    const issues=[];
    area=c.point?area:c.total;
    if(area>0&&Math.abs(area-r.area)>.005)issues.push(lpAreaLabel(area)+(c.point?" indicados, ":" medidos, ")+lpAreaLabel(r.area)+" no alvará");
    if(r.dwellings!=null&&dwellings>r.dwellings)issues.push("mais de "+r.dwellings+" fogos");
-   if(!r.parking&&(target>r.construction||storeys?.above>r.construction))issues.push("construção superior a "+r.construction+" m²");
+   if(!r.parking&&r.construction!=null&&(target>r.construction||storeys?.above>r.construction))issues.push("construção superior a "+r.construction+" m²");
    if(storeys?.floors>r.floors)issues.push("mais de "+r.floors+" pisos");
    if(issues.length)box.append(lpEl("p","lp-rule-alert","Divergência com o título · "+issues.join(" · ")+"."));
    const sources=links?box:lpDetail("Alvará, planta e aditamentos","lp-more");
@@ -8152,7 +8171,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const scenarios=lpMoitaType(ctx)?[]:interpretations.flatMap(x=>x.evaluation.scenarios.map(y=>({...y,source:x.evaluation.source})));
    if(scenarios.length&&!lotParams.length&&!inputs.calc){const grouped=new Map();for(const x of scenarios){const key=x.condition+" · "+x.source;const list=grouped.get(key)||[];list.push([x.label,fmt(x.value)+" "+x.unit]);grouped.set(key,list);}for(const [condition,rows] of grouped){lpReportTable(capacity,rows);capacity.append(lpEl("p","lp-r-small",condition));}}
    const dynamicNeeds=[...new Set(interpretations.flatMap(x=>x.evaluation.needs))].filter(n=>!((lotReference?.lot079||lotReference?.check175)&&/^(Levantar alturas|Medir a área elegível)/.test(n))&&!/^Resolver a incidência/.test(n)&&!(lotParams.length&&/índice|Índice|área elegível|subzona|núcleo/i.test(n))&&!(contextual&&contextual.label.startsWith("Construção —")&&n.startsWith("Medir a área elegível"))&&!(contextual&&contextual.unit==="m"&&n.startsWith("Levantar alturas")));const restrictedZones=interpretations.filter(x=>x.evaluation.modes.includes("Interdição expressa na referência"));const interdicted=review?.block||restrictedZones.length>0;if(interdicted){verdict.firstElementChild.textContent=review?.partial?"Restrição parcial · avaliar cada zona em separado":ctx.zones.length>1&&!review?.block?"Interdição de referência em "+restrictedZones.length+" de "+ctx.zones.length+" classificações · confirmar o âmbito":"Uso / operação com interdição regulamentar de referência";}
-   const priority=documented?.conflict?"Pedir a planta aprovada e o quadro de ocupação atualizado do lote 66.":documented?"Confrontar a localização e a área com a planta do lote. Confirmar a vigência do título e a articulação com o PDM.":ctx.zones.length>1?lpReportNextAction(ctx):interdicted?"Verificar o âmbito, a vigência e as exceções à interdição.":gate.reasons.includes("Área declarada diverge do perímetro analisado.")?"Confirmar a área de referência e corrigir os limites antes de calcular.":mapReview?mapReview:moitaLot?"Confirmar o perímetro do loteamento, as cedências e a dotação de estacionamento.":!lpInterpretGate(ctx,inputs,false).ok?lpReportNextAction(ctx):dynamicNeeds[0]||(!gate.ok?"Indicar a área de referência se necessária ao cálculo.":lpReportNextAction(ctx));action.textContent="Próxima ação: "+priority;
+   const priority=documented?.conflict?"Pedir a planta aprovada e o quadro de ocupação atualizado do lote "+documented.number+".":documented?"Confrontar a localização e a área com a planta do lote. Confirmar a vigência do título e a articulação com o PDM.":ctx.zones.length>1?lpReportNextAction(ctx):interdicted?"Verificar o âmbito, a vigência e as exceções à interdição.":gate.reasons.includes("Área declarada diverge do perímetro analisado.")?"Confirmar a área de referência e corrigir os limites antes de calcular.":mapReview?mapReview:moitaLot?"Confirmar o perímetro do loteamento, as cedências e a dotação de estacionamento.":!lpInterpretGate(ctx,inputs,false).ok?lpReportNextAction(ctx):dynamicNeeds[0]||(!gate.ok?"Indicar a área de referência se necessária ao cálculo.":lpReportNextAction(ctx));action.textContent="Próxima ação: "+priority;
    const extent=lpLotExtent(ctx);
    if(extent&&priority!==extent)verdict.insertBefore(lpEl("p","lp-r-small",extent),action);
    if(!inputs.calc&&capacity.dataset.legalSource){for(const node of capacity.querySelectorAll("td,p"))if(!/Simulação:|Consulta auxiliar/.test(node.textContent))lpInlineArticle(node,capacity.dataset.legalSource);}

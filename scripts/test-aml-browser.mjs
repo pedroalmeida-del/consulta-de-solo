@@ -2191,7 +2191,19 @@ async function verifyPermit209({page,select,state}){
       const pageNo=n<=55?7:n<=65?8:9;
       assert.equal(await capacity.locator('a[href$="alvara_209.pdf#page='+pageNo+'"]').count(),1);
     }
-    for(const outside of ['53','59A','69-A','70']){
+    await number.fill('70');
+    assert.match(await capacity.innerText(),/240 m² de lote · 720 m² de construção · 3 pisos · 6 fogos[\s\S]*264 m²[\s\S]*70-A/);
+    await number.fill('23');
+    assert.match(await capacity.innerText(),/352 m² de lote · 3 pisos \+ cave · 6 fogos[\s\S]*eliminou os 14[\s\S]*30 m² a comércio[\s\S]*322 m² a habitação/);
+    assert.equal(await capacity.locator('a[href$="alvara_209_alt2.pdf#page=1"]').count(),1);
+    await page.locator('#lp-pq-pdf').click();
+    assert(await page.locator('#lp-caves').isHidden());
+    await page.locator('#lp-report-generate').click();
+    await pdf.waitFor();
+    assert.match(await pdf.innerText(),/lote 23[\s\S]*576 m² de STP/);
+    assert.doesNotMatch(await pdf.innerText(),/sem ligação ao título|Sem cave indicada|lote 66|null m²|928 m²|898 m²/);
+    await closeDialogs(page);
+    for(const outside of ['53','59A','69-A','70-A']){
       await number.fill(outside);
       assert.equal(await capacity.locator('.lp-lot-document').count(),0);
     }
