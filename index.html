@@ -4749,11 +4749,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return message?{message,link:[titleCase(m)+" · consultar a planta",url]}:null;
  }
  // A carta de 2022 apenas contextualiza o traçado. Nunca decide a incidência da REN.
- function lpCasalDosReis(ctx){
+ function lpCasalDosReis(ctx,wanted=""){
    if(ctx.pending||!ctx.municipalities?.some(m=>amlNorm(m)==="loures"))return false;
    return ctx.hits.some(h=>{
      const code=h.d.id==="loRenEx"?"E141":h.d.id==="loRenIn"?"I01":null;
-     return code&&!h.limited&&h.features.some(f=>f.properties?.codigo===code&&
+     return code&&(!wanted||code===wanted)&&!h.limited&&h.features.some(f=>f.properties?.codigo===code&&
        /\b18051\/2024\/2\b/.test(f.properties.diploma)&&
        (ctx.point?f.renInterior===true:f.renOverlap>.01));
    });
@@ -4787,7 +4787,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const gaps=[...(ctx.sourceGaps||[])];
    const fire=lpFireInfo(ctx.hits.find(h=>h.d.id==="firev"));
    if(fire?.gap)gaps.push(fire.gap);
-   if(lpCasalDosReis(ctx))gaps.push({message:"Casal dos Reis · planta da REN 71293 de 2024 indisponível nesta consulta. Na carta de 2025, procure a EN250 junto à A40. A escala não permite confirmar os limites do prédio.",related:["Proposta de REN · 2021, p. 11","https://www.cm-loures.pt/media/pdf/PDF20230123154210440.pdf#page=11"],link:["Extrato do PDM · 2022","https://www.cm-loures.pt/media/pdf/PDF20230123154622343.pdf#page=1"]});
+   if(lpCasalDosReis(ctx)){
+     const areas=[];
+     if(lpCasalDosReis(ctx,"E141"))areas.push("E141 · exclusão para atividades económicas (7 666,67 m²)");
+     if(lpCasalDosReis(ctx,"I01"))areas.push("I01 · inclusão por relocalização da linha de água (6 279,32 m²)");
+     gaps.push({message:"Casal dos Reis · "+areas.join(" e ")+". Áreas totais do aviso, não da parcela. Os limites municipais foram confrontados com os vetores de 2025. Confirme a interseção com o prédio.",related:["Vetores SNIT · dez. 2025 (ZIP)","https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1107_PLANTA_TEMA_7t7oqati.zip"],link:["Extrato do PDM · 2022","https://www.cm-loures.pt/media/pdf/PDF20230123154622343.pdf#page=1"]});
+   }
    for(const z of ctx.zones){const gap=lpZoneGap(z);if(gap&&!gap.revision)gaps.push(gap);}
    // Limitações verificadas do conjunto de camadas. Nunca sugerir incidência de um plano.
    const manual="Planos municipais · sem consulta automática da delimitação.";
@@ -5091,13 +5096,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const municipalities=gaps.map(m=>m[0].toUpperCase()+m.slice(1)).join(", ");
    const title="REN · cobertura vetorial da DGT por confirmar em "+municipalities+". ";
    if(ctx.hits?.some(h=>["renv","renl"].includes(h.d.id)))return title+"Há uma ocorrência no mapa. Confirme o limite na carta em vigor.";
-   return title+"O inventário de 15/12/2026 não inclui áreas nem linhas. Verifique a carta em vigor.";
+   return title+"Na consulta automática de 15/12/2026 faltam áreas e linhas. Verifique a carta em vigor.";
  }
  function lpRenLineNote(ctx){
    const only=lpRenMunicipalities(ctx,lpRenOnlyAreas);
    if(!only.length||only.length===1&&ctx.municipalities?.length===1&&ctx.hits?.some(h=>h.d.id==="renl"&&!h.limited))return "";
    const names=only.map(m=>m==="setubal"?"Setúbal":m==="vila franca de xira"?"Vila Franca de Xira":m[0].toUpperCase()+m.slice(1));
-   return "REN · o inventário da DGT de 15/12/2026 não contém registos lineares em "+names.join(", ")+". Confirme a carta.";
+   return "REN · o inventário da DGT de 15/12/2026 não contém registos lineares em "+names.join(", ")+" na consulta automática. Confirme a carta.";
  }
  function lpRenLinks(ctx){
    const sheets={"amadora":[["Amadora · desenho 02 · mar. 2011 · 1:10 000","REN1115_2012","ren1115_2012_leg"],["Amadora · pormenor 01 · mar. 2011 · ampliação 1:2 000","REN1115_2012_porm","ren1115_2012_porm_leg"]],"loures":[["Loures · nov. 2025 · 1:25 000","REN1107_642025","ren1107_642025_leg"]],"sesimbra":[["Sesimbra · folha a).1 · out. 2019 · 1:25 000","REN1511_262020_A1","ren1511_262020_a1_leg"]]};
@@ -5120,6 +5125,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(m==="alcochete")sources.push(["Alcochete · proposta de revisão de 2026 · sem confirmação de vigência","https://bo.cm-alcochete.pt/FileUploads/municipio/camara-municipal/documentos/revisao-do-pdm-2026/proposta-regulamento-ordenamento-condicionada-condicionantes/pdma_03_pc_ren.pdf"]);
      if(m==="loures"&&!sources.some(([,url])=>url.endsWith("30872-2025-989596130")))sources.push(["Loures · Aviso 30872/2025/2","https://diariodarepublica.pt/dr/detalhe/aviso/30872-2025-989596130"]);
    }
+   if(lpRenMunicipalities(ctx,lpRenOnlyAreas).includes("sintra")&&lpRenLineNote(ctx)){
+     sources.push(["Sintra · linhas de água para conferir no SNIT (ZIP)","https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1111_REN_shp_1e0f7b8h.zip"],
+       ["Sintra · correção de 2025","https://diariodarepublica.pt/dr/detalhe/despacho/3993-2025-913037364"]);
+   }
+   if(lpRenMunicipalities(ctx,lpRenReview).includes("loures")&&!lpCasalDosReis(ctx))sources.push(["Loures · vetores SNIT para conferir (ZIP)","https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1107_PLANTA_TEMA_7t7oqati.zip"]);
    if(sources.length)sources.push(["SNIT · consultar registo e alterações da REN","https://snit-sgt.dgterritorio.gov.pt/ren"]);
    if(sources.length||lpRenLineNote(ctx)||ctx.hits?.some(h=>["renv","renl"].includes(h.d.id))){
      sources.unshift(["Geoportal SNIT · consultar carta georreferenciada","https://snit-mais.dgterritorio.gov.pt/PortalSNIT/"]);
