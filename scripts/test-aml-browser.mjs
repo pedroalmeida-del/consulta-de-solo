@@ -2244,8 +2244,8 @@ async function verifyPermit220({page,state,select}){
     const part=structuredClone(lot);
     part.geometry.coordinates=[[[-8.91645,38.58968],[-8.91636,38.58968],[-8.91636,38.58974],[-8.91645,38.58968]]];
     await page.locator('#lp-import-file').setInputFiles({name:'parte.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(part))});
-    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
     const note=/Lote 41 · .* em comum \(3,9% do lote\)/;
+    await page.locator('.lp-area-split').filter({hasText:note}).waitFor();
     assert.match(await page.locator('.lp-area-split').innerText(),note);
     await page.locator('#aml-export').evaluate(b=>b.click());await page.click('#lp-report-generate');await pdf.waitFor();
     assert.match(await pdf.innerText(),note);
