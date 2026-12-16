@@ -19,7 +19,7 @@ Mantém pensamento crítico, inclusive perante sugestões do utilizador. Adapta,
 
 ## Delegação e independência
 
-- Usa zero subagentes quando o trabalho direto bastar. Escolhe entre os [perfis](.codex/agents/) para entregas independentes. Modelo e esforço dependem do risco, da dificuldade e das fontes. O limite simultâneo é o menor entre a [configuração](.codex/config.toml), o cliente e as instruções em vigor. Não ocupes vagas por rotina.
+- Prioriza a execução em paralelo quando existam entregas independentes que acelerem a aplicação. Delega recolha, cartografia e implementação nos [perfis](.codex/agents/) adequados. O orquestrador gere prioridades, integra os resultados e resolve conflitos. Usa scripts para trabalho repetitivo e escolhe modelo e esforço pela complexidade e risco. Respeita o menor limite entre a [configuração](.codex/config.toml), o cliente e as instruções em vigor. Deixa vagas livres quando a coordenação custar mais do que o trabalho direto.
 - Evita duplicar recolhas. Dá um responsável a cada entrega e um editor por ficheiro. Se o cliente só expuser agentes genéricos, passa as instruções do perfil no pedido. Reserva a reprodução independente para o que afeta a conclusão.
 - Exige revisão de um auditor diferente do autor para conclusões críticas de cartografia, legislação, interpretação urbanística e capacidade construtiva e para alterações dos controlos de qualidade. Sem evidência suficiente, mantém a incerteza e suspende o cálculo dependente.
 - Usa ferramentas nativas e respeita acessos, segurança e privacidade. Não uses APIs ou opções com faturação adicional sem autorização.
