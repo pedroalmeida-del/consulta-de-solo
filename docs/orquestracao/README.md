@@ -13,6 +13,8 @@ Ordem de trabalho da beta da AML, revista em 16/12/2026
 
 Esta ordem orienta a escolha de trabalho elegível. Mantém a validação de cada alteração, incluindo auditoria independente nas conclusões críticas. Se uma fonte estiver bloqueada, avança primeiro noutra tarefa da mesma fase e depois na seguinte.
 
+Quando chegar uma sugestão durante a execução, associa-a à tarefa da fase adequada, acrescentando apenas o critério ou passo que faltar. Cria outro item só se a entrega for independente. Continua o trabalho em curso até à validação ou bloqueio e escolhe então a próxima tarefa por prioridade, dependências e impacto. Um pedido de estado não muda a ordem. Atende logo a correções que invalidem o trabalho atual, riscos críticos, limites de custo e instruções explícitas de paragem ou mudança de prioridade.
+
 A conversa principal coordena o desenvolvimento da aplicação nos 18 municípios da AML. Confirma `git status --short --branch` e executa `node scripts/validate-orchestration.mjs --sessao`. O resumo mostra trabalho elegível, bloqueios, última observação e próximo passo. Para consumir apenas a lista ordenada usa `--proximas`. Consulta eventos pelo ID quando for preciso esclarecer uma decisão.
 
 A [fila](fila.json) conserva o estado e os critérios de aceitação. P0 é uma falha crítica, P1 é necessário para o próximo marco e P2 é melhoria planeada. Ordena por prioridade e depois por impacto, usando a posição na fila como desempate. Uma tarefa em `aberta`, `em_curso` ou `em_revisao` só é elegível com dependências concluídas. Uma tarefa `bloqueada` identifica o impedimento e a alternativa. Procura outro método ou fonte e passa ao próximo item independente. Só retoma a tentativa inicial perante informação nova.

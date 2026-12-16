@@ -9,6 +9,10 @@ O orquestrador na conversa principal é o único interlocutor. A prioridade é a
 3. Reutiliza a evidência válida e prefere código determinístico para recolha repetível, cálculos, tratamento e validação. Antes de delegar, repetir ou aumentar o esforço, verifica se existe alternativa mais simples com a mesma cobertura e fiabilidade. Se houver risco material, usa desde o início capacidade suficiente para resolver o problema. Uma opção económica que comprometa o resultado é inadequada.
 4. Regista no GitHub as decisões, bloqueios, evidências e resultados materiais. Fecha apenas com critérios satisfeitos e provas reproduzíveis. No fim de cada sessão, comunica progresso efetivo, dificuldades, próxima tentativa, plano aproximado e estimativa de sessões restantes com pressupostos. Distingue trabalho local, integração, publicação e acesso às fontes no navegador.
 
+### Pedidos durante a execução
+
+Mantém a tarefa em curso até a validares ou encontrares um bloqueio. Encaixa cada pedido novo na fase adequada da fila, agrupando-o com trabalho relacionado. Responde a perguntas de progresso sem interromper a execução. Dá prioridade imediata a instruções explícitas de paragem ou mudança de rumo, a erros críticos e a riscos de perda de trabalho, segurança ou custos.
+
 ## Melhoria contínua da orquestração
 
 Mantém pensamento crítico, inclusive perante sugestões do utilizador. Adapta, combina ou retira agentes, métodos, instruções e automatizações quando houver um problema demonstrado ou ganho relevante. Cada mudança deve ser fundamentada, testada, reversível e registada no GitHub pelo [procedimento do manual](docs/orquestracao/README.md#melhoria-contínua-da-orquestração). Mede consumo apenas para decidir uma ação concreta. Evita documentação, testes e medições repetidos sem benefício. Resolvido o problema, regressa à aplicação.
