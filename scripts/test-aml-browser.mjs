@@ -3299,6 +3299,22 @@ async function verifyStoreys({page,select}) {
   await page.locator('#lp-report-confirm').check();
   await fill('report-ius',2);
   assert.match(await read(),/600 m² de abc potencial · limite pela implantacao/);
+  await fill('top-area',175);
+  await fill('report-cap',450);
+  assert.match(await read(),/ultimo piso nao cabe/);
+  await fill('report-cap',525);
+  assert.match(await read(),/525 m² de abc potencial/);
+  await fill('report-cap','');
+  await fill('report-imp',30);
+  assert.match(await read(),/ultimo piso nao cabe/);
+  assert.equal(await compare.innerText(),"");
+  await page.click('#lp-report-generate');
+  assert.match(await page.innerText('#lp-report-error'),/último piso não cabe/);
+  await fill('top-area','');await fill('report-imp',40);
+  await fill('report-cap',550);
+  assert.match(await read(),/550 m² de abc potencial · limite pelo teto absoluto/);
+  assert.match(await compare.innerText(),/Mesma ABC potencial/);
+  await fill('report-cap',900);
   assert.match(await compare.innerText(),/−200 m² de ABC potencial/);
   await fill('report-ius',1.3);
   assert.match(await compare.innerText(),/−50 m² de ABC potencial/);
@@ -3308,6 +3324,7 @@ async function verifyStoreys({page,select}) {
   await fill('report-imp',40);
   await fill('report-ius',.9);
   assert.match(await read(),/450 m² de abc potencial · limite pelo indice/);
+  assert.match(await page.innerText('#lp-limits-live'),/450 m²/);
   const expected=await read();
   assert.match(expected,/superior em 150 m² ao calculo por indice/);
   await page.locator('#lp-report-generate').click();
@@ -3317,11 +3334,15 @@ async function verifyStoreys({page,select}) {
   assert(text.includes(expected));
   assert.match(await preview.locator('.lp-abc-comparison').innerText(),/Mesma ABC potencial[\s\S]*800 m² · limitada a 450 m²[\s\S]*600 m² · limitada a 450 m²/);
   assert.match(await preview.locator('.lp-abc-comparison').innerText(),/Lugares por cave · 30 \/ 35 \/ 40/);
-  assert.match(text,/construcao por indice 450 m² implantacao por percentagem 200 m² referencia indicada hipotese de ensaio/);
+  assert.match(text,/construcao por indice 450 m² teto absoluto 900 m² implantacao por percentagem 200 m² referencia indicada hipotese de ensaio/);
   await page.emulateMedia({media:'print'});
   assert(normalize(await page.locator('#aml-print').innerText()).includes(expected));
   await page.pdf({path:path.join(output,'pisos-simulado.pdf'),preferCSSPageSize:true,printBackground:true});
   await page.emulateMedia({media:'screen'});
+  await page.click('#lp-preview-edit');
+  await fill('report-area',700);await fill('report-imp',35);
+  await fill('top-area',245);await fill('report-ius',2);
+  assert.match(await read(),/735 m² de abc potencial/);
   await closeDialogs(page);
   await page.locator('#lp-pq-pdf').click();
   assert.equal(await live.textContent(),'');
@@ -3681,9 +3702,19 @@ async function verifyGeometricCross({page,state}){
     await page.getByText("Programa pretendido (opcional)",{exact:true}).click();
     await fill("report-target",50);
     await page.click("#lp-report-generate");
+    await page.waitForSelector("#lp-preview-content");
+    assert.match(await page.innerText("#lp-preview-content"),/Programa por comparar/);
+    await page.click("#lp-preview-edit");
+    await page.check("#lp-target-above");
+    await page.click("#lp-report-generate");
     const pdf=page.locator("#lp-preview-content");await pdf.waitFor({timeout:5000});
     assert((await pdf.innerText()).includes(first));
     assert.match(await pdf.innerText(),/Programa excede o cenário com afastamentos/);
+    await page.click("#lp-preview-edit");
+    await fill("geo-setback","");await fill("footprint-test","");
+    await fill("report-imp",40);await fill("report-area",1000);
+    await page.click("#lp-report-generate");
+    assert.match(await page.innerText("#lp-report-error"),/Confirme a área e o perímetro/);
   }finally{delete state.testZones;await closeDialogs(page);}
 }
 async function verifyUrbanMix({page,state,select}){
