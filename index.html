@@ -542,6 +542,7 @@
 
 #lp-park-live:not(:empty){border-top:2px solid #a34f30;margin-top:12px;padding-top:6px;color:#332822;font:12px/1.45 Arial,sans-serif;overflow-wrap:anywhere}
 .lp-lx-locator{margin:8px 0 0}.lp-lx-locator canvas{display:block;width:100%;height:auto;margin:8px 0;border-radius:8px;border:1px solid #d6cec7;box-sizing:border-box}
+.lp-lx-locator .lp-chart-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.lp-lx-locator .lp-chart-links a{display:inline-flex;align-items:center;min-height:36px;margin:0}
 #lp-park-live table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
 #lp-park-live td,#lp-park-live th{text-align:right;padding:5px 3px;border-bottom:1px solid #e6ddd6}
 #lp-park-live tr>:first-child{text-align:left;width:44%}
@@ -4219,6 +4220,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    })[id]||"";
  }
  const lpPalmelaOffice=["Palmela · consultar alvarás no Balcão Único","https://www.cm-palmela.pt/viver/noticias/2025/noticia/alvaras-de-loteamento-consulte-no-menu-balcao-unico"];
+ const lpPalmelaCopies=["Pedir cópias à Câmara · consulte os custos","https://www.cm-palmela.pt/balcao-unico/servicos-online/formularios/detalhe-de-procedimento?model_id=2&procedure_id=T0JQI0UjRk5DIzI%3D"];
  const lpSetubalRequests=[
    ["Consultar processo e planta","https://www.mun-setubal.pt/central_documental/urbanismo-requerimentos-tipo-consulta-de-processo-artigo-110-o-do-rjue/"],
    ["Certidão de vigência","https://www.mun-setubal.pt/central_documental/certidao-de-alvara-de-loteamento/"]
@@ -4282,8 +4284,42 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!(x>=0&&x<2887&&y>=0&&y<2771))throw Error("Fora da folha");
    return [x,y];
  }
- function lpSheetLocator(ctx){
-   const el=lpDetail(ctx.point?"Localizar o ponto na folha 7":"Localizar o terreno na folha 7","lp-more lp-lx-locator");
+ // Ajuste visual da grelha impressa de 2500 m. O recorte do SNIT difere do TIFF municipal.
+ const lpSetubalSheets=[
+   {id:"C2.1",label:"Solo",size:57,image:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1512_1292026_Or_C2.1.jpg",
+    key:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/PDM/Ordenamento/pdm1512_1292026_or_c2.1_leg.jpg",
+    tiff:"https://www.mun-setubal.pt/wp-content/uploads/2026/10/C2.1-Classificacao-e-Qualificacao-do-Solo.tif"},
+   {id:"C3.6",label:"Infraestruturas e indústrias",size:47,image:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1512_1292026_Co_C3.6.jpg",
+    key:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/PDM/Condicionantes/pdm1512_1292026_co_c3.6_leg.jpg",
+    tiff:"https://www.mun-setubal.pt/wp-content/uploads/2026/10/C3.6-SARUP-Infraestruturas-e-Industrias.tif"}
+ ];
+ function lpSetubalPixel([e,n]){
+   const x=(e+80972.77429)/7.385666+.5,y=(n+119854.03778)/-7.386023+.5;
+   if(!(x>=0&&x<3962&&y>=0&&y<2019))throw Error("Fora da folha");
+   return [x,y];
+ }
+ function lpSetubalCharts(row,ctx,charts,links=null){
+   for(const sheet of charts){
+     if(links){
+       const line=lpEl("div");
+       amlLink(line,sheet.id+" · "+sheet.label,sheet.image);line.append(" · ");amlLink(line,"Legenda",sheet.key);
+       links.remember(sheet.image);links.remember(sheet.key);
+       if(ctx.chartFailures?.has(sheet.id))line.append(" · Não foi possível localizar a seleção nesta cópia.");
+       row.append(line);
+     }else{
+       const detail=lpSheetLocator(ctx,sheet);
+       const sources=lpEl("div","lp-note lp-chart-links");
+       amlLink(sources,"Carta",sheet.image);amlLink(sources,"Legenda",sheet.key);
+       amlLink(sources,"TIFF ("+sheet.size+" MB)",sheet.tiff);
+       detail.append(sources);row.append(detail);
+     }
+   }
+ }
+ function lpSheetLocator(ctx,sheet=null){
+   const el=lpDetail(sheet?"Ver "+(ctx.point?"ponto":"terreno")+" · "+sheet.id+" · "+sheet.label:ctx.point?"Localizar o ponto na folha 7":"Localizar o terreno na folha 7","lp-more lp-lx-locator");
+   const failures=sheet&&localView?(localView.chartFailures??=new Set()):null;
+   const width=sheet?3962:2887,height=sheet?2019:2771;
+   if(failures?.has(sheet.id))el.querySelector("summary").append(" · Tentar de novo");
    const msg=lpEl("p","lp-note","");msg.setAttribute("role","status");el.append(msg);
    let busy=false;
    el.addEventListener("toggle",async()=>{
@@ -4294,12 +4330,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      try{
        const img=new Image();
        img.referrerPolicy="no-referrer";
-       img.src=lpParkingSheet[1];
+       img.src=sheet?.image||lpParkingSheet[1];
        const [proj]=await Promise.race([Promise.all([lpProjLoad(),img.decode()]),new Promise((_,reject)=>{timer=setTimeout(reject,15000);})]);
        if(!el.isConnected||!el.open)return;
-       if(img.naturalWidth!==2887||img.naturalHeight!==2771)throw Error("Dimensões diferentes");
+       if(img.naturalWidth!==width||img.naturalHeight!==height)throw Error("Dimensões diferentes");
        const tr=proj("EPSG:4326",lpPTTM06);
-       const pixel=p=>lpSheetPixel(tr.forward(p.slice(0,2)));
+       const pixel=p=>(sheet?lpSetubalPixel:lpSheetPixel)(tr.forward(p.slice(0,2)));
        const g=ctx.geometry,polys=ctx.point?[]:g?.type==="Polygon"?[g.coordinates]:g?.type==="MultiPolygon"?g.coordinates:null;
        if(!polys||!ctx.point&&!polys.length)throw Error("Sem limite");
        const rings=polys.flatMap(poly=>poly.map(ring=>ring.map(pixel)));
@@ -4310,9 +4346,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        const cx=(w+e)/2,cy=(n+s)/2;
        const canvas=lpEl("canvas","");canvas.width=800;canvas.height=470;
        canvas.setAttribute("role","img");
-       canvas.setAttribute("aria-label",ctx.point?"Ponto assinalado por um círculo preto e branco na folha 7 de Lisboa":"Contorno do terreno a preto e branco na folha 7 de Lisboa");
+       canvas.setAttribute("aria-label",sheet?"Localização indicativa na carta "+sheet.id+" de Setúbal":ctx.point?"Ponto assinalado por um círculo preto e branco na folha 7 de Lisboa":"Contorno do terreno a preto e branco na folha 7 de Lisboa");
        const c=canvas.getContext("2d"),X=x=>400+(x-cx)*scale,Y=y=>235+(y-cy)*scale;
-       c.drawImage(img,X(0),Y(0),2887*scale,2771*scale);
+       c.drawImage(img,X(0),Y(0),width*scale,height*scale);
        c.beginPath();c.lineJoin="round";
        for(const ring of rings){
          ring.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));
@@ -4321,9 +4357,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        if(ctx.point||Math.max(e-w,s-n)*scale<24){c.moveTo(420,235);c.arc(400,235,20,0,Math.PI*2);}
        c.strokeStyle="#fff";c.lineWidth=9;c.stroke();c.strokeStyle="#111";c.lineWidth=4;c.stroke();
        el.insertBefore(canvas,msg);
-       msg.textContent="Localização aproximada a preto e branco · SNIT 2020 · 4,68 m por píxel. O marcador pode cair numa margem sem cartografia. Confirme a zona na planta em vigor.";
+       if(sheet){failures?.delete(sheet.id);el.querySelector("summary").textContent=el.querySelector("summary").textContent.replace(" · Tentar de novo","");}
+       msg.textContent=sheet?"Localização aproximada a preto e branco · SNIT 2026 · 7,4 m por píxel. Confirme os limites na planta original.":"Localização aproximada a preto e branco · SNIT 2020 · 4,68 m por píxel. O marcador pode cair numa margem sem cartografia. Confirme a zona na planta em vigor.";
      }catch{
-       msg.textContent="Não foi possível localizar a seleção nesta cópia. Consulte a folha e a legenda acima.";
+       if(!el.isConnected||!el.open)return;
+       if(sheet)failures?.add(sheet.id);
+       msg.textContent=sheet?"Não foi possível localizar a seleção. Consulte a carta e a legenda.":"Não foi possível localizar a seleção nesta cópia. Consulte a folha e a legenda acima.";
      }finally{clearTimeout(timer);busy=false;}
    });
    return el;
@@ -4416,10 +4455,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        const industry=/industria/.test(amlNorm(ctx.requestedUse||ctx.cad?.use||ctx.lotOrigin?.use||""))||
           zones.some(z=>/industria/.test(amlNorm(z.p.designacao_no_plano||"")));
        if(old||industry){
-         const base="https://www.mun-setubal.pt/wp-content/uploads/2026/10/";
-         const soil=["C2.1 · Solo (TIFF, 57 MB)",base+"C2.1-Classificacao-e-Qualificacao-do-Solo.tif"];
-         const facilities=["C3.6 · Infraestruturas e indústrias (TIFF, 47 MB)",base+"C3.6-SARUP-Infraestruturas-e-Industrias.tif"];
-         gaps.push({setubalSheets:true,message:old?"Classificação por conferir na carta de 2026.":"Servidões por conferir.",link:old?soil:facilities,related:old&&industry?facilities:null});
+         const charts=lpSetubalSheets.filter((_,i)=>i===0?old:industry);
+         gaps.push({setubalSheets:charts,message:old?"Classificação por conferir na carta de 2026.":"Servidões por conferir.",link:[charts[0].label,charts[0].image]});
        }
      }
      if(name==="cascais")gaps.push({message:"Planos e unidades de execução · confirme os limites.",link:["GeoCascais","https://geocascais.cascais.pt/"]});
@@ -4480,7 +4517,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          if(id==="268"&&!lpPalmelaFiles(p).length)
            gaps.push({message:"Alvará 268 · confirme a correspondência entre o processo, a alteração e o aditamento.",link:["Índice municipal",url]});
          if(lpIncomplete125(p))gaps.push({message:"Alvará 125 · o texto da cópia pública fica interrompido entre as páginas 2 e 3. Peça o título integral e a planta aprovada do processo L-19/84.",link:["Pedir à Câmara de Palmela","https://www.cm-palmela.pt/viver/planeamento-e-gestao-urbanistica/gestao-urbanistica"]});
-         if(message)gaps.push({message,link:["Consultar título e alterações",url]});
+         if(message)gaps.push({message,link:["Consultar título e alterações",url],copies:id==="252"});
        }else if(lpUnknownPalmela(p)){
          unknown.add(String(p.nprocesso).trim());
        }
@@ -4590,14 +4627,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(!gaps.length)return;
    if(!links&&gaps.some(g=>g.link===lpSetubalMap||g.setubalSheets)&&gaps.every(g=>g.link===lpSetubalMap||g.setubalSheets||g.general&&g.link[1]===lpMapPortals.setubal)){
-     const row=lpEl("div","lp-note lp-gap lp-manual","Conferir · ");
+     const row=lpEl("div","lp-note lp-gap lp-manual","");
      const maps=gaps.find(g=>g.setubalSheets);
-     if(maps)for(const link of [maps.link,maps.related].filter(Boolean)){
-       amlLink(row,link[0].startsWith("C2.1")?"Solo (57 MB)":"Indústrias (47 MB)",link[1]);row.lastElementChild.title=link[0];row.append(" · ");
-     }
-     amlLink(row,"Planos",lpMapPortals.setubal);
+     if(maps)lpSetubalCharts(row,ctx,maps.setubalSheets);
+     row.append("Conferir · ");amlLink(row,"Planos",lpMapPortals.setubal);
      if(gaps.some(g=>g.link===lpSetubalMap)){
-       row.append(" · ");amlLink(row,"A7",lpSetubalMap[1]);
+       row.append(" · ");amlLink(row,"Loteamentos (A7)",lpSetubalMap[1]);
        lpPermitAccess(row,"setubal",null);
      }
      host.append(row);lpLinkPlanSheets(row,ctx);
@@ -4612,18 +4647,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const box=lpEl("div",links?"lp-r-small lp-gaps":"lp-gaps");
    box.append(lpEl("strong","","Por confirmar"));
    const grouped=new Map();
-   for(const {message,link,related,detail=[],docs} of gaps){
+   for(const {message,link,related,detail=[],docs,setubalSheets,copies} of gaps){
      if(!grouped.has(link[1]))grouped.set(link[1],{link,messages:new Set(),details:[]});
      const group=grouped.get(link[1]);
      group.messages.add(message);
      group.details.push(...detail);
      if(related)group.related=related;
+     if(setubalSheets)group.setubalSheets=setubalSheets;
+     if(copies)group.copies=true;
      if(docs)group.docs=docs;
    }
-   for(const {link,related,messages,details,docs} of grouped.values()){
+   for(const {link,related,messages,details,docs,setubalSheets,copies} of grouped.values()){
      const row=lpEl("div","lp-gap");
      row.append(lpEl("span","",[...messages].join(" "))," ");
-     amlLink(row,...link);links?.remember(link[1]);
+     if(setubalSheets)lpSetubalCharts(row,ctx,setubalSheets,links);
+     else{amlLink(row,...link);links?.remember(link[1]);}
+     if(copies){row.append(" · ");amlLink(row,...lpPalmelaCopies);links?.remember(lpPalmelaCopies[1]);}
      if(related){row.append(" · ");amlLink(row,...related);links?.remember(related[1]);}
      if(link===lpOeirasMap){row.append(" · ");amlLink(row,...lpOeirasContact);links?.remember(lpOeirasContact[1]);}
      if(link===lpSetubalMap){row.append(" · ");amlLink(row,"Planos municipais",lpMapPortals.setubal);links?.remember(lpMapPortals.setubal);}
@@ -4783,7 +4822,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    city:"palmela",parent:1099,process:"L-4/84",permit:"209",amendments:"4",number,feature,
    area:192,construction:576,floors:3,dwellings:number==="66"?null:6,basements:null,
    use:number==="66"?"Fogos por confirmar":"Habitação coletiva",
-   conflict:number==="66"?"O título inicial indica 4 fogos. A 1.ª alteração retirou os 192 m² de terciário. As duas plantas municipais indicam 6 fogos. Peça o ato que aprovou este número e o quadro em vigor.":null,
+   conflict:number==="66"?"O título inicial indica 4 fogos. A 1.ª alteração retirou os 192 m² de terciário. As duas plantas municipais indicam 6 fogos. Faltam a planta e o quadro da 1.ª alteração. Peça o ato que aprovou este número e o quadro em vigor.":null,
    links:[
      ["Alvará 209 · "+(number==="66"?"pp. 8–9":number==="55"?"pp. 7–8":"p. "+page),"https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209.pdf#page="+page],
      ...(number==="66"?[["1.ª alteração · p. 5, ponto 41","https://geoportal.cm-palmela.pt/docs/gest_urb/loteamentos/alvaras/alvara_209_alt1.pdf#page=5"]]:[]),
@@ -5041,7 +5080,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      box.append(lpEl("p","lp-r-small","Referência pela planta e pelo contorno. O SIG não indica o processo na ficha do lote. Confirme a correspondência e a versão em vigor."));
      if(!links)box.append(lpEl("p","lp-r-small",r.parking));
    }else box.append(lpEl("p","lp-r-small",r.area+" m² de lote · "+r.construction+" m² de construção · "+r.floors+" pisos"+(r.dwellings!=null?" · "+r.dwellings+" fogos":"")+"."));
-   if(r.conflict)box.append(lpEl("p","lp-rule-alert",r.conflict));
+   if(r.conflict){
+     const issue=lpEl("p","lp-rule-alert",r.conflict+" ");
+     if(r.permit==="209"&&r.number==="66"){amlLink(issue,...lpPalmelaCopies);links?.remember(lpPalmelaCopies[1]);}
+     box.append(issue);
+   }
    if(!r.parking)box.append(lpEl("p","lp-r-small","Sem cave indicada na planta. Estacionamento por confirmar."+(c.point&&!c.pointLot?" Lote de referência, com localização por confirmar.":"")));
    const issues=[];
    area=c.point?area:c.total;
@@ -6163,7 +6206,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const library=await lpLoadLibrary(),planDocs=library.plans;
    const docGap=lpDocGap(ctx,library.unavailable);
    if(lpSheetCities(ctx).length)ctx={...ctx,planIssues:new Set(localView?.sheetIssues),planCatalogue:await loadPlanCatalogue().catch(()=>null)};
-   lpShowGaps(report,{...ctx,requestedUse:inputs.use,sourceGaps:docGap?[...(ctx.sourceGaps||[]),docGap]:ctx.sourceGaps},links);
+   lpShowGaps(report,{...ctx,requestedUse:inputs.use,chartFailures:new Set(localView?.chartFailures),sourceGaps:docGap?[...(ctx.sourceGaps||[]),docGap]:ctx.sourceGaps},links);
    const identity=lpEl("div","lp-r-identity"),left=lpEl("div");identity.append(left,await lpReportLocationMap(ctx));report.append(identity);
    lpReportTable(left,[["Uso / operação",inputs.use+" · "+inputs.operation],[areaLabel,ctx.point?(inputs.area?m2(inputs.area):"Não indicada"):m2(ctx.total)],...(!ctx.point&&inputs.area&&Math.abs(inputs.area-ctx.total)>.01?[["Área indicada pelo utilizador",m2(inputs.area)+" (não altera a geometria)"]]:[]),...(inputs.existing!==null?[["Construção existente (declarada)",m2(inputs.existing)]]:[]),...(inputs.target!==null?[["Construção total pretendida",m2(inputs.target)]]:[]),...(inputs.dwellings!==null?[["Fogos pretendidos",String(inputs.dwellings)]]:[])]);
    if(ctx.lotOrigin&&!specificLot)left.append(lpEl("p","lp-r-small","Limite municipal · lote "+ctx.lotOrigin.number+". Área medida pelo contorno. Confirme a correspondência com o prédio."));
