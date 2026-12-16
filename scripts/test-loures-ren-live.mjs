@@ -86,6 +86,10 @@ const results = await Promise.allSettled(samples.map(async ({layer, objectId, fi
   const cors = response.headers.get('access-control-allow-origin');
   assert(cors === origin || cors === '*', `${code}: cabeçalho CORS para ${origin}`);
   const data = await response.json();
+  if (data.error) {
+    const reason = [498, 499].includes(Number(data.error.code)) ? 'autenticação necessária' : 'consulta indisponível';
+    throw new Error(`${code} · ArcGIS ${data.error.code} · ${reason}`);
+  }
   assert.equal(data.type, 'FeatureCollection', code);
   assert.equal(data.features.length, 1, code);
   const [feature] = data.features;

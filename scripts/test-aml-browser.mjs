@@ -310,7 +310,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     for(const sheet of ['PDM1506_992025_Or_1.jpg','pdm1506_992025_or_1_leg.jpg'])
       assert.equal(await scope.locator('a[href$="'+sheet+'"]').count(),Number(fixture.municipio==='moita'),sheet);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2+(['lisboa','setubal','moita'].includes(fixture.municipio)?2:0));
-    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed?1:0);
+    assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap||renFailed||fixture.municipio==='sintra'?1:0);
+    assert.equal(await scope.locator('a[href$="1111_REN_shp_1e0f7b8h.zip"]').count(),Number(fixture.municipio==='sintra'));
     const extraRen=({alcochete:['pdma_03_pc_ren.pdf',/proposta de revisão de 2026/],barreiro:['geoportal.cm-barreiro.pt/webpdm',/versão por confirmar/],montijo:['PDM/MapServer/67',/1997 · versão por confirmar/]})[fixture.municipio];
     if(extraRen)assert.match(await scope.locator('a[href*="'+extraRen[0]+'"]').textContent(),extraRen[1]);
   }
@@ -1836,8 +1837,9 @@ async function verifyPreviewUpdate({page,state},fail=false){
     }else{
       assert.match(await report.innerText(),/I01/);
       assert.equal(await report.locator('a[href*="PDF20230123154622343"]').count(),1);
-      assert.equal(await report.locator('a[href$="PDF20230123154210440.pdf#page=11"]').count(),1);
-      assert.match(await report.innerText(),/EN250/);
+      assert.equal(await report.locator('a[href$="1107_PLANTA_TEMA_7t7oqati.zip"]').count(),1);
+      assert.match(await report.innerText(),/I01 · inclusão por relocalização da linha de água \(6 279,32 m²/);
+      assert.doesNotMatch(await report.innerText(),/E141 · exclusão|71293/);
     }
     assert.equal(await page.locator('#lp-preview-state').isVisible(),false);
   }finally{locate();release();await page.unroute(crus,defer);await closeDialogs(page);await page.unroute(service,reply);await page.setViewportSize(old);}
@@ -1892,7 +1894,7 @@ async function verifyLouresRen({page,select,state}){
     assert.match(await card.innerText(),/Exclusão C59a/);
     assert.doesNotMatch(await card.textContent(),/Área com sobreposições cartográficas/);
     assert.equal(await card.locator('a[href*="PDF20230123154622343"]').count(),0);
-    assert.equal(await card.locator('a[href*="PDF20230123154210440"]').count(),0);
+    assert.equal(await card.getByText(/Casal dos Reis/).count(),0);
     await card.locator('.lp-coverage>summary').click();
     await card.getByText('Confirmar a carta da REN',{exact:true}).click();
     const [download]=await Promise.all([page.waitForEvent('download'),card.getByText('Guardar limite para o SNIT').click()]);
@@ -1907,6 +1909,8 @@ async function verifyLouresRen({page,select,state}){
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.equal(await pdf.locator('a[href*="PDF20230123154622343"]').count(),1);
+    assert.match(await pdf.innerText(),/E141 · exclusão para atividades económicas/);
+    assert.doesNotMatch(await pdf.innerText(),/I01 · inclusão por relocalização/);
     await closeDialogs(page);
     mock[504].Publ_DR='Aviso 30872/2025/2';
     mode='failed';await upload();
@@ -2822,6 +2826,8 @@ async function verifyLouresAccess({page,select}){
     await preview(page);
     const pdf=page.locator('#lp-preview-content');
     assert.match(await pdf.innerText(),notice);
+    assert(await pdf.locator('a[href$="1107_PLANTA_TEMA_7t7oqati.zip"]').count());
+    assert.doesNotMatch(await pdf.innerText(),/7[ .\u202f]?666,67|6[ .\u202f]?279,32/);
     await closeDialogs(page);
     await page.locator('#lp-import-file').setInputFiles({name:'loures.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
