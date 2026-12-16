@@ -283,12 +283,20 @@ async function verifyIdentity(page, fixture) {
   const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
   const warning = 'REN · cobertura vetorial da DGT por confirmar';
   const sheets=({amadora:2,loures:1,sesimbra:1})[fixture.municipio]??0;
+  const ranGap=['lisboa','amadora'].includes(fixture.municipio);
   for(const scope of [page.locator('#lp-pq-findings'),report]){
+    assert.equal((await scope.innerText()).includes('RAN · cobertura por confirmar'),ranGap);
+    assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
+    assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
     assert.equal(await scope.locator('a[href*="snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/"]').count(),sheets*2);
     assert.equal(await scope.locator('a[href="https://snit-sgt.dgterritorio.gov.pt/ren"]').count(),gap?1:0);
   }
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
+  if(ranGap){
+    assert.match(details,/Viabilidade não determinada/);
+    assert.doesNotMatch(details,/Sem incidências identificadas nas fontes consultadas|Cenário base pelo índice global/);
+  }
   const parking=normalize(await report.locator('.lp-r-parking').innerText());
   if(fixture.municipio==='lisboa'){
     assert.match(parking,/abaixo de t3 e s.p. ≤ 150 m² 0,70 0,90 1 1/);
@@ -496,6 +504,33 @@ async function verifyMunicipalGap({page,select}) {
   await select(palmela);
   assert.doesNotMatch(await page.locator('#lp-point-quick').innerText(),notice);
   assert.match(await page.locator('#lp-pq-capacity').innerText(),/Cenário indicativo/);
+}
+
+async function verifyRanParcel({page,select}){
+  const sample=fixtures.find(f=>f.municipio==='lisboa');
+  await select(sample);
+  try{
+    await page.locator('#lp-import-file').setInputFiles({
+      name:'ran-simulada.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample))),
+    });
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    const results=page.locator('#aml-area-results'),warning=/RAN · cobertura por confirmar em Lisboa/;
+    assert.match(await results.locator('.lp-decision').innerText(),warning);
+    const audit=await results.locator('.lp-area-audit').textContent();
+    assert.match(audit,/RAN — área vetorial\s*Cobertura municipal por confirmar/);
+    assert.doesNotMatch(audit,/RAN — área vetorial\s*0 m²/);
+    await page.locator('#aml-export').evaluate(b=>b.click());
+    await page.locator('#lp-report-generate').click();
+    await page.locator('#lp-report-preview').waitFor();
+    assert.match(await page.locator('#lp-preview-content').innerText(),warning);
+    await page.evaluate(()=>{window.print=()=>{};});
+    await page.locator('#lp-preview-print').click();
+    await page.emulateMedia({media:'print'});
+    assert.match(await page.locator('#aml-print').innerText(),warning);
+  }finally{
+    await page.emulateMedia({media:'screen'});
+    await page.reload({waitUntil:'domcontentloaded'});
+  }
 }
 
 async function verifyLayerContrast({page,select}){
@@ -1184,6 +1219,7 @@ async function run() {
     await verifyLisbonParking(harness);
     await verifyParking(harness);
     await verifyMunicipalGap(harness);
+    await verifyRanParcel(harness);
     ren = await verifyRen(harness);
     await verifyResidual(harness);
     await verifyAreaSplit(harness);

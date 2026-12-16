@@ -158,6 +158,17 @@ for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra'])
  assert.match(env.reportNextAction(noRen),/regime da REN/);
 }
 assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,dtcc:'1502'}}]},{area:1000}).ok);
+for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
+ const ctx={...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,municipio:name,dtcc}}]};
+ for(const point of [false,true]){
+   const terrain={...ctx,point};
+   assert.match(env.interpretGate(terrain,{area:1000}).reasons.join(' '),/territorial da RAN/);
+   assert.match(env.reportDecision(terrain).status,/Viabilidade não determinada/);
+   assert.match(env.reportNextAction(terrain),/RAN/);
+   const suspension={...terrain,hits:[{d:{label:'Medidas preventivas e suspensão'}}]};
+   assert.match(env.reportNextAction(suspension),/medidas preventivas/);
+ }
+}
 const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
 const ogcStart=html.indexOf('async function ogcFeatures('),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
 assert(matchedStart>=0&&matchedEnd>matchedStart&&ogcStart>=0&&ogcEnd>ogcStart,'OGC source missing');
