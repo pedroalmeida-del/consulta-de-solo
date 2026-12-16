@@ -9,16 +9,17 @@ const script=fileURLToPath(new URL('./pdm-turn.mjs',import.meta.url));
 const dir=mkdtempSync(join(tmpdir(),'pdm-turn-'));
 const remote=join(dir,'server.git'),a=join(dir,'a'),b=join(dir,'b');
 const git=(cwd,...args)=>execFileSync('git',args,{cwd,stdio:'pipe'});
+const commit=(cwd,...args)=>git(cwd,'-c','user.name=Teste PDM','-c','user.email=test@example.invalid','commit',...args);
 const call=(cwd,...args)=>promisify(execFile)(process.execPath,[script,...args],{cwd});
 const ticket=r=>r.stdout.match(/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}/)[0];
 try{
   git(dir,'init','--bare','-b','main',remote);
   for(const path of [a,b]){
     git(dir,'clone',remote,path);
-    git(path,'config','user.name','Teste PDM');
-    git(path,'config','user.email','test@example.invalid');
+    git(path,'config','user.name','');
+    git(path,'config','user.email','');
     if(path===a){
-      git(a,'commit','--allow-empty','-m','início');
+      commit(a,'--allow-empty','-m','início');
       git(a,'push','origin','main');
     }
   }
@@ -44,7 +45,7 @@ try{
     writeFileSync(join(path,'prova.txt'),id.length+' '+name+' '+old.length);
     await assert.rejects(call(path,'finish',id));
     git(path,'add','prova.txt');
-    git(path,'commit','-m','prova');
+    commit(path,'-m','prova');
     await assert.rejects(call(path,'finish',id));
     git(path,'push','origin','main');
     await call(path,'finish',id);
