@@ -548,6 +548,53 @@ async function verifyRen(harness) {
   return ren;
 }
 
+async function verifyMissingDocuments({page,select}){
+  const paths=['aml-document-library.json','aml-document-library-supplement.json','aml-snit-reconciliation.json','aml-ue-verified-sources.json'];
+  const counts=new Map();
+  let failed=new Set([paths[0],paths[2],paths[3]]);
+  const handler=route=>{
+    const key=new URL(route.request().url()).pathname.split('/').pop();
+    if(!paths.includes(key))return route.fallback();
+    counts.set(key,1+(counts.get(key)||0));
+    if(!failed.has(key))return route.fallback();
+    if(key===paths[2])return route.fulfill({json:{candidates:[]}});
+    return route.fulfill({status:503,body:'temporariamente indisponível'});
+  };
+  const filter='**/data/aml-*.json';
+  const notice='Documentos do município';
+  const button=host=>host.getByRole('button',{name:'Voltar a carregar documentos'});
+  const check=async(host,expected=true)=>{
+    const row=host.locator('.lp-gap').filter({hasText:notice});
+    assert.equal(await row.count(),Number(expected));
+    if(expected)assert.equal(await row.locator('a[href*="dgterritorio"]').count(),1);
+  };
+  try{
+    await page.route(filter,handler);await page.reload({waitUntil:'domcontentloaded'});
+    const fixture=fixtures.find(f=>f.municipio==='palmela');
+    await select(fixture);
+    const point=page.locator('#lp-point-quick'),area=page.locator('#aml-area-results'),report=page.locator('#lp-preview-content');
+    await button(point).waitFor();await check(point);
+    await preview(page);await check(report);await closeDialogs(page);
+    failed.delete(paths[0]);
+    await button(point).click();
+    await page.waitForFunction(()=>document.querySelector('#lp-point-quick [data-docs-pending] button:not(:disabled)')?.textContent.includes('Voltar a carregar'));
+    await check(point);
+    await page.locator('#lp-import-file').setInputFiles({name:'simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(fixture)))});
+    await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+    await check(area);
+    const exportArea=async()=>{
+      await page.locator('#aml-export').evaluate(b=>b.click());await page.locator('#lp-report-generate').click();
+      await page.locator('#lp-report-preview').waitFor();
+    };
+    await exportArea();await check(report);await closeDialogs(page);
+    failed.delete(paths[2]);
+    await button(area).click();await button(area).waitFor({state:'detached'});
+    await check(area,false);
+    await exportArea();await check(report,false);await closeDialogs(page);
+    assert.deepEqual(paths.slice(0,3).map(p=>counts.get(p)),[2,1,3]);
+  }finally{await page.unroute(filter,handler);await page.reload({waitUntil:'domcontentloaded'});}
+}
+
 async function verifyLisbonPlans({page,select,state}){
   // Identificadores municipais reais. As geometrias e a sobreposição são simuladas.
   const lisboa=fixtures.find(f=>f.municipio==='lisboa');
@@ -603,6 +650,7 @@ async function verifyLisbonPlans({page,select,state}){
       assert.equal(await page.locator('#lp-point-quick .lp-gap '+link).count(),1);
       await preview(page);
       assert.equal(await page.locator('#lp-preview-content '+link).count(),1);
+      assert.equal(await page.locator('#lp-preview-content a[href$="14521-2021-168786374"]').count(),0);
       assert.equal(await page.locator('#lp-preview-content .lp-gap '+link).innerText().then(s=>s.replace(/\s*↗$/,'')),'Aviso '+act);
       await closeDialogs(page);
     }
@@ -2130,9 +2178,9 @@ async function verifyHistoricalLibrary({page}){
   assert.deepEqual(await values(),['4','89','4']);
   assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
   await city.selectOption({label:'Lisboa'});
-  assert.deepEqual(await values(),['40','412','118']);
+  assert.deepEqual(await values(),['40','413','118']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('improvável-314159');
-  assert.deepEqual(await values(),['40','412','118']);
+  assert.deepEqual(await values(),['40','413','118']);
   await city.selectOption({label:'Seixal'});
   assert.deepEqual(await values(),['19','241','3']);
   await city.selectOption({label:'Setúbal'});
@@ -2140,7 +2188,7 @@ async function verifyHistoricalLibrary({page}){
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
-  assert.deepEqual(await values(),['204','2779','218']);
+  assert.deepEqual(await values(),['204','2780','218']);
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
   assert.deepEqual(await values(),['5','106','1']);
@@ -2847,6 +2895,7 @@ async function run() {
     await verifyZoneGap(harness);
     await verifyUnreadableClassification(harness);
     await verifyLisbonPlans(harness);
+    await verifyMissingDocuments(harness);
     await verifyRanParcel(harness);
     ren = await verifyRen(harness);
     await verifyInvalidRen(harness);

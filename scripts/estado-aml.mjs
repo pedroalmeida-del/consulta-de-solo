@@ -8,16 +8,37 @@ const read=f=>fs.readFileSync(f,'utf8');
 const html=read('index.html');
 const sample=JSON.parse(read('data/aml-interpretation-review.json')).spatialSample;
 const {coverage}=JSON.parse(execFileSync(process.execPath,['scripts/validate-map.mjs'],{encoding:'utf8'}));
-const start=html.indexOf('let lpLibraryPromise='),end=html.indexOf('const lpDocTopics=',start);
+const start=html.indexOf('let lpLibraryPromise='),end=html.indexOf('function lpDocName(t)',start);
 assert(start>0&&end>start);
 const env=vm.createContext({fetch:async file=>{
   assert(/^\.\/data\/aml-[a-z0-9-]+\.json$/.test(file));
   return {ok:true,json:async()=>JSON.parse(read(file))};
 }});
-const load=html.match(/function amlNorm\(v\)\{[^\n]+/)[0]+'\n'+html.slice(start,end);
+const load=html.match(/function amlNorm\(v\)\{[^\n]+/)[0]+'\n'+(process.argv.includes('--write')?html.slice(start,end).replace(/const lpDocIndex=.+;/,'const lpDocIndex={};'):html.slice(start,end));
 const {records,unavailable}=await vm.runInContext(load+'\nlpLoadLibrary()',env);
 assert.equal(unavailable.length,0,'Ficheiros em falta na biblioteca');
+// A falha de uma fonte de outro concelho ou de outro tema não é uma lacuna da seleção.
+const scope={};
+for(const [file,part] of vm.runInContext('lpDocParts',env)){
+  const data=await part.promise,rows=data.records||data.newActs;
+  const topics={};
+  for(const record of rows){
+    const type=env.lpDocCategory(record.topic);
+    if(['PDM','RMUE'].includes(type)&&!env.lpDocVerified(record))continue;
+    const topic=['PDM','RMUE'].includes(type)?'geral':type;
+    (topics[topic]??=new Set()).add(env.amlNorm(record.municipio));
+  }
+  scope[file]={count:rows.length,topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,[...v].sort()]))};
+}
+const marker=/const lpDocIndex=.+;/;
+assert(marker.test(html));
+const generated=html.replace(marker,'const lpDocIndex='+JSON.stringify(scope)+';');
+if(process.argv.includes('--write')&&generated!==html)fs.writeFileSync('index.html',generated);
+else assert(generated===html,'Atualizar o âmbito dos índices documentais com node scripts/estado-aml.mjs --write');
 const manifest=JSON.parse(read('data/aml-supplemental-document-library.json'));
+for(const [city,url,kind] of manifest.recheckedLinks){
+  assert(records.some(r=>r.municipio===city&&r.url===url&&r.technicalAccess===kind&&r.technicalChecked===manifest.recheckedOn),url);
+}
 const copies=Object.entries(manifest.matchingPdfSha256);
 assert.equal(copies.length,112);
 for(const [url,digest] of copies){
