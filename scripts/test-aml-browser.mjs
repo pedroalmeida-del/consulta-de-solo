@@ -619,6 +619,36 @@ async function verifyPlanSheets({page,select}){
       for(const name of names)assert.ok(printed.includes(name),printed);
       await closeDialogs(page);
     }
+    for(const [pt,process,other] of [
+      [[-9.1665311,38.4971813],'2025/PE-PU/5','2025/PE-PU/6'],
+      [[-9.0479074,38.548508],'2025/PE-PU/6','2025/PE-PU/5']
+    ]){
+      await page.reload({waitUntil:'domcontentloaded'});
+      const sample={...fixtures.find(f=>f.municipio==='sesimbra'),pt};
+      const equipment={...sample,pt:[-9.1621843,38.5023999],designation:'Equipamento'};
+      if(process.endsWith('/5')){
+        await select(equipment);
+        await point.locator('.lp-nearby-sheets').waitFor();
+        assert.doesNotMatch(await point.textContent(),/2025\/PE-PU\/5|2025\/PE-POT\/2/);
+      }
+      await select(sample);
+      const verify=async(scope,printed=false)=>{
+        const sheets=scope.locator('.lp-nearby-sheets');
+        if(!printed)await sheets.locator('summary').first().click();
+        const text=await scope.innerText();
+        assert.equal(text.split(process).length,2);
+        assert.equal(text.split('2025/PE-POT/2').length,2);
+        assert.ok(!text.includes(other));
+        assert.match(await sheets.innerText(),/Se o plano abranger o terreno/);
+        assert.equal(await scope.locator('a[href$="urbanismo/plataforma-digital"]').count(),1);
+      };
+      await verify(point);await preview(page);await verify(report,true);await closeDialogs(page);
+      if(process.endsWith('/5')){
+        await page.locator('#lp-import-file').setInputFiles({name:'simulado.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
+        await area.locator('.lp-area-split').waitFor();
+        await verify(area);
+      }
+    }
     await page.reload({waitUntil:'domcontentloaded'});
     await select(fixtures.find(f=>f.municipio==='setubal'));
     const soil='a[href$="PDM1512_1292026_Or_C2.1.jpg"]',industry='a[href$="PDM1512_1292026_Co_C3.6.jpg"]';
@@ -902,6 +932,11 @@ async function verifyZoneGap({page,select}){
   }finally{await page.unroute(sheet,fail);}
   await page.locator('#lp-pq-pdf').click();
   assert.ok(await page.locator('#lp-report-parking').isVisible());
+  await page.locator('#lp-report-generate').click();
+  await page.locator('#lp-report-preview').waitFor();
+  assert.match(await report.innerText(),/não foi possível localizar a seleção na folha 7/);
+  assert.equal(await report.locator('a[href$="PDM1106_1312020_Or_7.jpg"]').count(),1);
+  assert.equal(await report.locator('.lp-lx-locator').count(),0);
   await closeDialogs(page);
 }
 

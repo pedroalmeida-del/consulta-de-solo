@@ -31,7 +31,7 @@ for(const mu of c.municipalities)for(const row of mu.rows)for(const id of row.ne
 const start=html.indexOf('const lpRulePalmela='),end=html.indexOf('\n  function render(){',start);
 assert(start>=0&&end>start,'missing rule section');
 class Node{constructor(t,k,v=''){this.tag=t;this.kind=k;this.textContent=String(v);this.children=[];this.style={};this.dataset={};}append(...n){this.children.push(...n);}get lastChild(){return this.children.at(-1);}addEventListener(){}setAttribute(){}}
-const env={amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
+const env={URL,URLSearchParams,amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),planYear:v=>{let d=new Date(v);return v&&!isNaN(d)?d:null},lpEl:(t,k,v)=>new Node(t,k,v),lpDetail:()=>new Node('details',''),amlLink:(n,t,u)=>n.append(new Node('a','',t+' '+u)),console};
 vm.createContext(env);
 vm.runInContext(html.match(/function lpRevokedPlan\(m,title\)\{[^\n]+/)[0],env);
 for(const label of ["Espargal","Moinho das Antas"]){
@@ -133,6 +133,19 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
  assert(Math.sqrt(residuals.reduce((sum,r)=>sum+r*r,0)/residuals.length)<.88);
  assert.throws(()=>env.lpSheetPixel([-9.15,38.72]),/Fora da folha/);
  assert.throws(()=>env.lpSheetPixel([NaN,NaN]),/Fora da folha/);
+ // Recorte GetMap da mesma folha. EPSG:3763, colunas para leste e linhas para sul.
+ for(const [e,n] of controls){
+   const crop=new URL(env.lpLisbonCrop(...env.lpSheetPixel([e,n]),3.4));
+   const q=crop.searchParams;
+   assert.equal(crop.hostname,"servicos.dgterritorio.pt");
+   assert.equal(q.get("LAYERS"),"Planta_de_Ordenamento_-_7_-_Acessibilidades_e_Transportes");
+   assert.equal(q.get("CRS"),"EPSG:3763");
+   const [w,s,east,north]=q.get("BBOX").split(",").map(Number);
+   assert(w<e&&s<n&&east>e&&north>n);
+   assert(Math.abs((east+w)/2-e)<.001&&Math.abs((north+s)/2-n)<.001);
+   assert(Math.abs((east-w)/800-(north-s)/470)<.0001);
+ }
+ assert.throws(()=>env.lpLisbonCrop(0,0,0),/Escala/);
  // Dez cruzes de controlo fora do ajuste, centros de píxel em cada recorte SNIT 129/2026.
  // SHA-256 C2.1 9ef4537f131ebaca721cf8d1cc5fa7d7fa89b63806c43c40311b37d83beaf879
  // SHA-256 C3.6 73650db6d20350643fa98eeb137670e5ca4254855b9933004b0df1a4ca6b4e4d
