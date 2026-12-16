@@ -2722,6 +2722,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  {"id":"mcap","group":"Montijo","label":"Perímetros de proteção de captações","source":"Câmara Municipal do Montijo · servidões","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/SERVIDOES/MapServer","ids":[23],"color":"#337ca4","min":12},
  {"id":"mnal","group":"Montijo","label":"Medidas preventivas — novo aeroporto","source":"Câmara Municipal do Montijo · confirmar eficácia temporal","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/NAL/MapServer","ids":[0],"color":"#775694","min":12},
  {"id":"mdph","group":"Montijo","label":"Domínio público hídrico","source":"Câmara Municipal do Montijo · PDM","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM/MapServer","ids":[66],"color":"#278fc5","min":12},
+ {"id":"mapl","group":"Montijo","label":"Instalação portuária da APL","source":"Município do Montijo · planta de ordenamento, confirmar limites de jurisdição","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM/MapServer","ids":[17],"color":"#075576","min":12,"outFields":"OBJECTID,CATEGORIA_ESPACO"},
+ {"id":"mcult","group":"Montijo","label":"Proteção de valores culturais","source":"Município do Montijo · consulta espacial, limites por confirmar","type":"arc","url":"https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM_SIG/MapServer","ids":[298],"color":"#8c3561","min":14,"outFields":"OBJECTID,NOME"},
  {"id":"slot","group":"Seixal","label":"Loteamentos — alvarás e aditamentos","source":"Câmara Municipal do Seixal · consulta REST confirmada","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[957],"color":"#776043","min":14},
  {"id":"saugi","group":"Seixal","label":"AUGI — reconversão e alvarás","source":"Câmara Municipal do Seixal · consulta REST confirmada","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[966],"color":"#a84b5f","min":13},
  {"id":"saru","group":"Seixal","label":"ARU","source":"Câmara Municipal do Seixal · gestão municipal","type":"arc","url":"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_MUNI_INTER/MapServer","ids":[943],"color":"#cc842b","min":12},
@@ -2890,12 +2892,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        return type!=="esriGeometryPoint"||lpGeometryCovers(g,...geom.split(",").map(Number));
      }).map(f=>{if(s.d.renChange)return lpRenProps(f,s.d,type==="esriGeometryPoint"?geom.split(",").map(Number):null);if(!s.d.fieldMap)return f;const src=f.properties||{},out={};for(const [k,v] of Object.entries(src))if(s.d.fieldMap[k])out[s.d.fieldMap[k]]=v;return {...f,properties:out};});
      // Um servidor que ignore o filtro ou omita geometrias não pode atestar ausência de incidência.
-     return {features,limited:!!s.d.renChange&&features.some(f=>!f.properties.codigo||!f.properties.diploma)||features.length!==j.features.length||!!j.exceededTransferLimit||!!j.properties?.exceededTransferLimit||j.features.length>=1000};
+     const cultural=s.d.id==="mcult"?j.features.filter(f=>!f.geometry?.type).map(f=>f.properties||{}):[];
+     return {features,cultural,limited:!!s.d.renChange&&features.some(f=>!f.properties.codigo||!f.properties.diploma)||features.length!==j.features.length||!!j.exceededTransferLimit||!!j.properties?.exceededTransferLimit||j.features.length>=1000};
    }));
    if(signal?.aborted)throw new DOMException("Cancelado","AbortError");
    const data=settled.filter(x=>x.status==="fulfilled").map(x=>x.value);
    if(!data.length)throw settled[0]?.reason||Error("Sem resposta vetorial");
-   return {features:data.flatMap(x=>x.features),limited:data.length!==ids.length||data.some(x=>x.limited)};
+   return {cultural:data.flatMap(x=>x.cultural),features:data.flatMap(x=>x.features),limited:data.length!==ids.length||data.some(x=>x.limited)};
  }
  let lpProjPromise=null;
  function lpProjLoad(){
@@ -3574,7 +3577,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       else data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));
     }
     else{if(seq===clickSeq){line.textContent=s.d.label+" — visualização apenas, incidência não verificada";partial++;}return;}
-    if(seq!==clickSeq)return;pointIssues.delete(s.d.id);pointData.set(s.d.id,data);let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":data.unreadable?"geometria inválida":"sem resultados")+(data.limited?" (parcial)":"");
+    if(seq!==clickSeq)return;pointIssues.delete(s.d.id);pointData.set(s.d.id,data);let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":data.cultural?.length?"referência sem perímetro":data.unreadable?"geometria inválida":"sem resultados")+(data.limited?" (parcial)":"");
     if(data.limited&&s.d.group==="Condicionantes vetoriais DGT")failedSources.push({s,line});
     if(s.d.id==="renv"&&lpRenGap({municipalities:currentMunicipality}))line.textContent+=" · cobertura municipal por confirmar";
     if(s.d.id==="ranv"&&lpRanGap({municipalities:currentMunicipality}))line.textContent+=" · cobertura municipal por confirmar";
@@ -3878,7 +3881,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       const contributors=s.d.scope==="lot"||["plot","lpp","lpu","firev"].includes(s.d.id)||s.d.renChange?[]:null;
       const g=clipUnion(t,parcel,data.features,contributors,!!s.d.renChange);
       const features=contributors??data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f));
-      areaData.set(s.d.id,{d:s.d,g,unreadable:data.unreadable,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&data.unreadable?"Geometria inválida · consulta parcial":!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
+      areaData.set(s.d.id,{d:s.d,g,cultural:data.cultural,unreadable:data.unreadable,limited:!!data.limited,features});if(data.limited)areaUnavailable++;const area=g?t.area(g):0;const info=!g&&data.unreadable?"Geometria inválida · consulta parcial":!g&&gap?"Cobertura municipal por confirmar":!g&&data.limited?"Consulta PARCIAL · incidência por confirmar":(area>0&&area<=.01?"Interseção residual · confirmar limite":metric(t,g,total))+(data.limited?" · PARCIAL":"")+(g?"":" · sem interseção nos dados devolvidos");
       const next=hitRow(s.d.label,info,g?features:[],s.d);if(area>0){row.remove();layers.append(next);}else row.replaceWith(next);
     }catch(e){if(seq===areaSeq){areaIssues.set(s.d.id,e?.sourceIssue);failures.add(s.d.id);answers.delete(s.d.id);areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Não verificado — "+(e.message||"fonte indisponível")));}}finally{if(seq===areaSeq){areaDone++;areaPending.textContent=areaDone+" / "+chosen.length+" camadas consultadas"+(areaUnavailable?" · "+areaUnavailable+" parcial(is) ou indisponível(is)":"");}}});}
     let i=0;await Promise.all(Array.from({length:Math.min(4,work.length)},async()=>{while(i<work.length&&seq===areaSeq){const f=work[i++];await f();}}));
@@ -4630,11 +4633,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  const lpFireSource="https://ogcapi.dgterritorio.gov.pt/collections/srup_perigosidade_inc_rural";
  function lpSourceGaps(municipalities,sources,data,issues=new Map()){
+   const linked=[];
    const names=new Set(municipalities.map(amlNorm).filter(Boolean)),groups=new Map();
    for(const {d} of sources){
      const result=data.get(d.id),name=amlNorm(d.group);
      if(result&&!result.limited||d.visualOnly||d.base||["cad","caop","cos25","orto"].includes(d.id))continue;
      const local=names.has(name);
+     if(local&&d.id==="mcult"&&result?.cultural?.length){
+       const cais=result.cultural.some(p=>Number(p.OBJECTID)===9&&amlNorm(p.NOME||"")==="cais dos vapores");
+       const names=[...new Set(result.cultural.map(p=>String(p.NOME||"").trim()).filter(Boolean))].slice(0,3);
+       const what=names.length?names.join(", "):"Valor cultural";
+       const scope=result.d?"A pesquisa na envolvente do terreno devolveu uma referência sem limites. Confirme se abrange o terreno.":"A consulta do ponto devolveu uma referência sem limites.";
+       linked.push({local,link:["Montijo · planta F4","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1507_Out_F4.jpg"],
+         message:what+" · "+scope+(cais?" Confirme com a Câmara a proteção de 50 m em redor da ocorrência e o parecer previsto.":""),
+         related:cais?["PDM · art. 66.º","https://files.diariodarepublica.pt/1s/1997/02/027b00/05440581.pdf#page=15"]:null});
+       continue;
+     }
      if(!local&&Object.hasOwn(lpMapPortals,name))continue;
      let link;
      if(local)link=[titleCase(name)+" · consultar cartografia",lpMapPortals[name]||amlSnit];
@@ -4652,7 +4666,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const issue=issues.get(d.id);
      (result?group.partial:issue==="auth"?group.auth:issue==="timeout"?group.timeout:group.failed).push(d.label+(result?.unreadable?" · geometria inválida":""));
    }
-   return [...groups].map(([key,{local,link,failed,partial,auth,timeout}])=>{
+   return linked.concat([...groups].map(([key,{local,link,failed,partial,auth,timeout}])=>{
      const lines=[],labels=[...new Set([...failed,...partial,...auth,...timeout])],detail=labels.length>3;
      if(auth.length)lines.push("O serviço pediu autenticação · "+(detail?auth.length+" camadas":[...new Set(auth)].join(", "))+".");
      if(timeout.length)lines.push("Tempo de resposta excedido · "+(detail?timeout.length+" camadas":[...new Set(timeout)].join(", "))+".");
@@ -4660,7 +4674,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(partial.length)lines.push("Resposta parcial · "+(detail?partial.length+" camadas":[...new Set(partial)].join(", "))+".");
      return {local,link,message:(local?titleCase(key.replace(/-permit$/,""))+" · ":"")+lines.join(" "),
        detail:detail?[auth.length?"Autenticação · "+[...new Set(auth)].join(", "):"",timeout.length?"Tempo excedido · "+[...new Set(timeout)].join(", "):"",failed.length?"Sem resposta · "+[...new Set(failed)].join(", "):"",partial.length?"Resposta parcial · "+[...new Set(partial)].join(", "):""].filter(Boolean):[]};
-   });
+   }));
  }
  const lpParkingSheet=["Folha 7 · Acessibilidades e Transportes · SNIT 2020","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1106_1312020_Or_7.jpg"];
  const lpParkingKey=["Legenda da folha 7","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/PDM/Ordenamento/pdm1106_1312020_or_7_leg.jpg"];
@@ -4954,6 +4968,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpSelectionGaps(ctx){
    const gaps=[...(ctx.sourceGaps||[])];
+   if(ctx.hits.some(h=>h.d.id==="mapl"))gaps.push({
+     message:"O mapa municipal assinala a área portuária da APL. Confirme a jurisdição e as regras aplicáveis ao local.",
+     link:["Montijo · planta F1","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1507_Or_F1.jpg"],
+     related:["PDM · arts. 51.º e 52.º","https://files.diariodarepublica.pt/1s/1997/02/027b00/05440581.pdf#page=13"]});
    const fire=lpFireInfo(ctx.hits.find(h=>h.d.id==="firev"));
    if(fire?.gap)gaps.push(fire.gap);
    if(lpCasalDosReis(ctx)){

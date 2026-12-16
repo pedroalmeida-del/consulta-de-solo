@@ -2913,6 +2913,38 @@ async function verifyProgramParking({page,select,state}){
   }finally{delete state.testZones;await closeDialogs(page);}
 }
 
+async function verifyMontijoCais({page,select}){
+ const sample={...fixtures.find(f=>f.municipio==="montijo"),pt:[-8.97735,38.70129]};
+ const apl="**/ORDENAMENTO/PDM/MapServer/17/query?*",culture="**/ORDENAMENTO/PDM_SIG/MapServer/298/query?*";
+ const f=feature(sample);
+ let inside=true;
+ try{
+   await page.route(apl,r=>r.fulfill({headers:cors,json:collection(inside?[{...f,properties:{OBJECTID:1,CATEGORIA_ESPACO:"Área de Instalação Portuária da APL"}}]:[])}));
+   await page.route(culture,r=>r.fulfill({headers:cors,json:collection(inside?[{type:"Feature",geometry:null,properties:{OBJECTID:9,NOME:"Cais dos Vapores"}}]:[])}));
+   await select(sample);
+   const point=page.locator("#lp-pq-findings");
+   assert.match(await point.innerText(),/Cais dos Vapores · A consulta do ponto/);
+   assert.match(await point.innerText(),/área portuária da APL/);
+   assert.equal(await page.locator('#lp-local [data-layer="here-mcult"]').count(),0);
+   await preview(page);
+   const pdf=page.locator("#lp-preview-content");
+   assert.match(await pdf.innerText(),/proteção de 50 m/);
+   assert.equal(await pdf.locator('a[href$="05440581.pdf#page=15"]').count(),1);
+   await closeDialogs(page);
+   await page.locator("#lp-import-file").setInputFiles({name:"porto-fluvial.geojson",mimeType:"application/geo+json",buffer:Buffer.from(JSON.stringify(f))});
+   await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+   assert.match(await page.locator("#aml-area-results").innerText(),/Cais dos Vapores · A pesquisa na envolvente/);
+   await page.locator('#aml-export').evaluate(b=>b.click());await page.click('#lp-report-generate');await pdf.waitFor();
+   assert.match(await pdf.innerText(),/Cais dos Vapores · A pesquisa na envolvente/);
+   await closeDialogs(page);
+   inside=false;
+   await select({...sample,pt:[-8.9753375,38.70386]});
+   assert.doesNotMatch(await point.innerText(),/Cais dos Vapores|área portuária da APL/);
+ }finally{
+   await page.unroute(apl);await page.unroute(culture);await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});
+ }
+}
+
 async function verifyLouresAccess({page,select}){
   const sample=fixtures.find(f=>f.municipio==='loures');
   const route='**/PDM_Ordenamento_2023_WFS/MapServer/61/query?*';
@@ -3820,6 +3852,7 @@ async function run() {
     await verifyCaves(harness);
     await verifyLotNumber(harness);
     await verifyHistoricalLibrary(harness);
+    await verifyMontijoCais(harness);
     await verifyLouresAccess(harness);
     await verifyStreet(harness);
     await verifyStoreys(harness);
