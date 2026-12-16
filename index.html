@@ -538,6 +538,18 @@
 
 .lp-report-dialog{max-width:480px}.lp-report-form{display:grid;gap:12px;padding:16px}.lp-report-form label{display:grid;gap:4px;font-size:12px;font-weight:600}.lp-report-form input:not([type=checkbox]),.lp-report-form select{box-sizing:border-box;width:100%;padding:8px;border:1px solid #ded5ce;border-radius:6px;background:#fff;color:#292929;font:inherit}.lp-report-form .lp-more{padding:10px}.lp-report-form .lp-more label{margin:8px 0}.lp-report-form .lp-v-check{display:flex}.lp-report-form button[type=submit]{padding:10px;border:0;border-radius:6px;background:#a34f30;color:white;font-weight:700;cursor:pointer}
 .lp-park-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.lp-park-grid input,.lp-park-grid label{min-width:0}.lp-park-grid input{width:100%;box-sizing:border-box}.lp-report-form details[hidden]{display:none}
+#lp-caves{border:1px solid #dcd5c9;border-radius:10px;background:#fcfaf7;color:#332822}
+#lp-caves summary{color:#69422f;font-size:14px}
+#lp-caves label{grid-template-columns:1fr minmax(74px,26%);align-items:center}
+#lp-cave-results{font-size:13px;line-height:1.45}
+#lp-cave-results .lp-note{margin:6px 0 0;font-size:12px}
+.lp-cave-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0}
+.lp-cave-table tr>*{padding:4px;text-align:center;border-bottom:1px solid #e6ddd4}
+.lp-cave-table tr>:first-child{text-align:left}
+.lp-cave-table th{color:#5d4434;background:#f2ebe4}
+.lp-cave-table td{font-weight:650;color:#135d57}
+.lp-cave-print{break-inside:avoid}
+
 #lp-park-live:not(:empty){border-top:2px solid #a34f30;margin-top:12px;padding-top:6px;color:#332822;font:12px/1.45 Arial,sans-serif;overflow-wrap:anywhere}
 #lp-park-live table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
 #lp-park-live td,#lp-park-live th{text-align:right;padding:5px 3px;border-bottom:1px solid #e6ddd6}
@@ -692,10 +704,17 @@
 
 
 
-<dialog id="lp-report-dialog" class="lp-library-dialog lp-report-dialog" aria-labelledby="lp-report-title"><div class="lp-dialog-header"><h2 id="lp-report-title">Ficha de pré-viabilidade</h2><button type="button" id="lp-report-close">Fechar</button></div><form id="lp-report-form" class="lp-report-form"><p id="lp-report-selection" class="lp-note"></p><label>Área do terreno / prédio (m²)<input id="lp-report-area" type="number" min="0.01" step="any" placeholder="Indicar área, se conhecida"></label><label>Uso pretendido<select id="lp-report-use"><option value="Habitação">Habitação</option><option value="Comércio / serviços">Comércio / serviços</option><option value="Indústria / logística">Indústria / logística</option><option value="Turismo">Turismo</option><option value="Outro / a definir">Outro / a definir</option></select></label><label>Operação pretendida<select id="lp-report-operation"><option>Construção nova</option><option>Ampliação / alteração</option><option>Reabilitação de edifício existente</option><option>Loteamento</option><option>Edificação de impacte relevante / semelhante a loteamento</option><option>A definir</option></select></label><p class="lp-note">Só a seleção de uma parcela ou o desenho dos limites permite analisar toda a área.</p><div id="lp-report-context-inputs" hidden></div><details id="lp-report-geometry" class="lp-more" hidden><summary>Testar implantação no terreno (opcional)</summary><p class="lp-note">Simulação com o mesmo afastamento a todo o perímetro. Se frente, tardoz e laterais forem diferentes, só introduza um afastamento uniforme escolhido para o cenário, nunca como substituto desses limites.</p><label>Afastamento uniforme (m)<input id="lp-geo-setback" type="number" min="0" step="any"></label><label>Ocupação máxima / implantação (%) — se aplicável<input id="lp-geo-coverage" type="number" min="0" max="100" step="any"></label><label>Pisos acima do solo — se confirmados<input id="lp-geo-floors" type="number" min="1" step="1"></label><label>Artigo / fundamento dos valores<input id="lp-geo-ref" type="text" maxlength="250"></label><label class="lp-v-check"><input id="lp-geo-confirm" type="checkbox">Confirmo estes pressupostos para a simulação geométrica.</label></details><details class="lp-more"><summary>Programa pretendido (opcional)</summary><label>Área de construção existente (m²)<input id="lp-report-existing" type="number" min="0" step="any"></label><label>Área de construção total pretendida (m²)<input id="lp-report-target" type="number" min="0.01" step="any"></label><label>N.º de fogos pretendidos (se aplicável)<input id="lp-report-dwellings" type="number" min="1" step="1"></label></details>
+<dialog id="lp-report-dialog" class="lp-library-dialog lp-report-dialog" aria-labelledby="lp-report-title"><div class="lp-dialog-header"><h2 id="lp-report-title">Ficha de pré-viabilidade</h2><button type="button" id="lp-report-close">Fechar</button></div><form id="lp-report-form" class="lp-report-form"><p id="lp-report-selection" class="lp-note"></p><label>Área do terreno / prédio (m²)<input id="lp-report-area" type="number" min="0.01" step="any" placeholder="Indicar área, se conhecida"></label><label>Uso pretendido<select id="lp-report-use"><option value="Habitação">Habitação</option><option value="Comércio / serviços">Comércio / serviços</option><option value="Indústria / logística">Indústria / logística</option><option value="Turismo">Turismo</option><option value="Outro / a definir">Outro / a definir</option></select></label><label>Operação pretendida<select id="lp-report-operation"><option>Construção nova</option><option>Ampliação / alteração</option><option>Reabilitação de edifício existente</option><option>Loteamento</option><option>Edificação de impacte relevante / semelhante a loteamento</option><option>A definir</option></select></label><p id="lp-report-point-help" class="lp-note">Só a seleção de uma parcela ou o desenho dos limites permite analisar toda a área.</p>
+<details id="lp-caves" class="lp-more">
+<summary>Estacionamento potencial em cave</summary>
+<label>Área por cave (% do terreno)<input id="lp-cave-percent" type="number" step="0.01" min="0.01" max="100" placeholder="%" aria-describedby="lp-cave-results"></label>
+<div id="lp-cave-results" aria-live="polite"></div>
+</details>
+<div id="lp-report-context-inputs" hidden></div><details id="lp-report-geometry" class="lp-more" hidden><summary>Testar implantação no terreno (opcional)</summary><p class="lp-note">Simulação com o mesmo afastamento a todo o perímetro. Se frente, tardoz e laterais forem diferentes, só introduza um afastamento uniforme escolhido para o cenário, nunca como substituto desses limites.</p><label>Afastamento uniforme (m)<input id="lp-geo-setback" type="number" min="0" step="any"></label><label>Ocupação máxima / implantação (%) — se aplicável<input id="lp-geo-coverage" type="number" min="0" max="100" step="any"></label><label>Pisos acima do solo — se confirmados<input id="lp-geo-floors" type="number" min="1" step="1"></label><label>Artigo / fundamento dos valores<input id="lp-geo-ref" type="text" maxlength="250"></label><label class="lp-v-check"><input id="lp-geo-confirm" type="checkbox">Confirmo estes pressupostos para a simulação geométrica.</label></details><details class="lp-more"><summary>Programa pretendido (opcional)</summary><label>Área de construção existente (m²)<input id="lp-report-existing" type="number" min="0" step="any"></label><label>Área de construção total pretendida (m²)<input id="lp-report-target" type="number" min="0.01" step="any"></label><label>N.º de fogos pretendidos (se aplicável)<input id="lp-report-dwellings" type="number" min="1" step="1"></label></details>
 <details id="lp-report-parking" class="lp-more" hidden>
 <summary>Estacionamento e fogos · Setúbal</summary>
 <p class="lp-note">Habitação coletiva comum. Ao indicar fogos, os grupos em branco contam como zero.</p>
+<p id="lp-set-rates" class="lp-note"></p>
 <div class="lp-park-grid" id="lp-park-set">
 <label>T0 e T1 · fogos<input type="number" id="lp-park-t0" min="0" max="1000000" step="1" inputmode="numeric"></label>
 <label>T2 e T3 · fogos<input type="number" id="lp-park-t1" min="0" max="1000000" step="1" inputmode="numeric"></label>
@@ -3339,6 +3358,71 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(operation==="Reabilitação de edifício existente"||operation==="Ampliação / alteração")reasons.push("Confirmar legalidade do existente e regime da intervenção");
    return {status,reasons:[...new Set(reasons)],specific,restrictions};
  }
+ // A projected basement is never an input to regulatory supply or coverage.
+ function lpCaveEstimate(area,percent){
+   if(!Number.isFinite(area)||area<=0||area>5e7||!Number.isFinite(percent)||percent<=0||percent>100)return null;
+   const floorArea=area===Math.round(area*100)/100?Math.round(area*100)*Math.round(percent*100)/1e6:area*percent/100;
+   const rates=[30,35,40],places=rates.map(rate=>Math.floor(floorArea/rate));
+   return {area,percent,floorArea,rates,places};
+ }
+ function lpCaveBasis(c){
+   if(!c||c.token!==reportContext?.token)return {stop:"Volte a abrir a ficha para atualizar o terreno."};
+   const flood=/inunda|\bcheias?\b/i;
+   if((c.hits||[]).some(h=>/flood|pocInund/i.test(h.d.id)||flood.test(h.d.label)||
+     lpReportKind(h)==="restriction"&&(h.features||[]).some(f=>Object.values(f.properties||{}).some(v=>typeof v==="string"&&flood.test(amlNorm(v))))))
+     return {stop:"Possível inundação. Confirme se são admitidas caves antes de simular.",risk:true};
+   if(lpCadMismatch(c))return {stop:"Confirme a divergência entre a área do cadastro e a do contorno."};
+   const area=reportArea.valueAsNumber;
+   if(!reportArea.validity.valid||!Number.isFinite(area)||area<=0||area>5e7)return {stop:"Indique uma área válida para simular."};
+   if(!c.point&&Math.round(c.total*100)/100!==area)return {stop:"A área indicada difere dos limites. Confirme a área antes de simular."};
+   const p=c.zones[0]?.p,city=lpParkingMunicipality(c),setubal=city==="setubal";
+   const suggest=setubal&&!c.point&&!c.pending&&!c.municipalGaps?.length&&!c.missing?.some(n=>/inunda|cheia|plano de (pormenor|urbaniza)|\b(pp|pu)\b|loteamento/i.test(n))&&c.complete&&c.zones.length===1&&c.zones[0].versionUnique&&!c.residuals?.length&&
+     !c.exactLot&&!c.hits.some(h=>h.d.scope==="lot"||["instrument","procedure"].includes(lpReportKind(h)))&&
+     !!lpLegalVersion(p||{}).date&&amlNorm(p?.classe_2021||"")==="solo urbano"&&amlNorm(p.categoria_2021||"")==="espaco habitacional"&&
+     /^solo urbano espacos habitacionais consolidados tipo ii?$/.test(amlNorm(p.designacao_no_plano||"").replace(/[–—-]/g," ").replace(/\s+/g," ").trim())&&
+     document.getElementById("lp-report-operation").value==="Construção nova";
+   return {area,point:c.point,setubal,suggest,unverified:suggest&&!lpInterpretGate(c,{area},false).ok};
+ }
+ function lpReadCaves(c){
+   const b=lpCaveBasis(c),field=document.getElementById("lp-cave-percent");
+   if(b.stop)return b.risk?b:null;
+   if(!field.dataset.edited)field.value=b.suggest?"70":"";
+   if(!field.value||!field.validity.valid)return null;
+   const result=lpCaveEstimate(b.area,field.valueAsNumber);
+   return result&&{...b,...result,auto:!field.dataset.edited};
+ }
+ function lpShowCaves(host,r,links){
+   if(!r)return;
+   const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:2}),note=s=>host.append(lpEl("p",links?"lp-r-small":"lp-note",s));
+   if(r.stop){note(r.stop);return;}
+   host.append(lpEl("strong","",fmt(r.floorArea)+" m² por cave · "+fmt(r.percent)+"% de "+fmt(r.area)+" m²"+(r.point?" indicados":" medidos")));
+   if(r.auto)note("Hipótese de 70% baseada na impermeabilização (PDM, art. 123.º, n.º 8). Não fixa a implantação nem a área de cave."+(r.unverified?" Aplicação ao terreno por confirmar. Verifique a planta em vigor e as condicionantes.":""));
+   else note("Percentagem escolhida para simulação. Sem limite regulamentar de cave confirmado.");
+   const table=lpEl("table","lp-cave-table");
+   table.setAttribute("aria-label","Lugares potenciais de ligeiros por área bruta por lugar");
+   for(const [i,row] of [["m²/lugar",...r.rates],["1 cave",...r.places],["2 caves",...r.places.map(n=>2*n)]].entries()){
+     const tr=lpEl("tr");
+     row.forEach((v,j)=>{const cell=lpEl(i&&j?"td":"th","",v);if(!i||!j)cell.scope=i?"row":"col";tr.append(cell);});
+     table.append(tr);
+   }
+   host.append(table);
+   note("Lugares potenciais de ligeiros em pisos iguais. Os rácios incluem circulação e rampas. Confirme a geometria em planta.");
+   if(r.setubal)note("Setúbal · 30 m² é o mínimo por ligeiro em estrutura. 35 e 40 m² são hipóteses. O REUMS prevê impermeabilização inferior a 70%, salvo ajustamento fundamentado e aceite. Confirme a viabilidade técnica. São proibidas caves em zonas inundáveis ou ameaçadas por cheias.");
+   else note("Confirme se são admitidas caves, o risco de cheias e os rácios locais.");
+   if(links&&r.setubal){
+     links.add("PDM de Setúbal · arts. 15.º e 123.º","https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",host);
+     links.add("REUMS · arts. 6.º e 37.º a 40.º","https://diariodarepublica.pt/dr/detalhe/aviso/15851-2025-922535813",host);
+   }
+ }
+ function lpRefreshCaves(){
+   const c=lpReportCurrent(),b=lpCaveBasis(c),field=document.getElementById("lp-cave-percent"),out=document.getElementById("lp-cave-results");
+   out.replaceChildren();
+   field.disabled=!!b.stop;
+   if(b.stop){if(!field.dataset.edited)field.value="";out.textContent=b.stop;return;}
+   const r=lpReadCaves(c);
+   if(r)lpShowCaves(out,r);
+   else out.textContent="Indique a percentagem do terreno a testar por piso, acima de 0 e até 100%.";
+ }
  function lpStoreyEstimate({area,budget,step,ground,coverage,cap}){
    if([budget,ground,coverage,cap].every(n=>n===null))return null;
    const positive=n=>Number.isFinite(n)&&n>0;
@@ -4160,6 +4244,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(!ctx.zones.length)report.append(lpEl("p","","Classificação não confirmada. Não inferir edificabilidade."));
    lpReportParking(report,ctx,inputs,links);
+   if(inputs.caves){
+     const cave=lpEl("section","lp-cave-print");
+     cave.append(lpEl("h2","","Estacionamento potencial em cave · simulação"));
+     lpShowCaves(cave,inputs.caves,links);
+     capacity.after(cave);
+   }
    if(!ctx.point)report.append(lpEl("p","lp-r-small","Áreas indicativas calculadas sobre uma esfera em coordenadas WGS84. Podem diferir das medições em PT-TM06."));
    if(ctx.residuals?.length)report.append(lpEl("p","lp-r-small",lpResidualNotice(ctx.residuals)));
    let library=null;try{library=await lpLoadLibrary();}catch{}
@@ -4313,12 +4403,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(result.unit==="m")out.append(lpEl("p","lp-note","Para estimar pisos, determine a altura disponível entre pavimentos. A altura de fachada não é transferida automaticamente."));
  }
  function lpSelectionLabel(c){
+   document.getElementById("lp-report-point-help").hidden=!c.point;
    document.getElementById("lp-report-selection").textContent=(c.point?"Ponto selecionado — ":"Terreno delimitado — ")+c.municipalities.map(titleCase).join(" / ")+(c.pending?" · consulta parcial em curso ("+c.pending+" fontes pendentes)":"");
  }
  function lpSyncContext(){
    const c=lpReportCurrent(),host=document.getElementById("lp-report-context-inputs");
    if(!c||c.token!==reportContext?.token)return;
    lpSelectionLabel(c);
+   lpRefreshCaves();
    const profile=c.zones?.length===1&&lpInterpretGate(c,{},false,{declared:true}).ok?lpContextInputs(c.zones[0].p):null;
    if((host.dataset.kind||"")!==(profile?.kind||"")){
      lpReportContextFields(c);
@@ -4371,6 +4463,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return lpParkingModel(group("t"),group("p"),read("lp-report-dwellings"));
  }
  function lpRefreshParking(){
+   const total=document.getElementById("lp-report-dwellings");
+   if(!total.dataset.manual){
+     const mix=[...document.querySelectorAll("#lp-park-set input:enabled,#lp-park-lx .lp-park-grid input:enabled")];
+     const count=mix.reduce((n,f)=>n+(f.valueAsNumber||0),0);
+     total.value=count>0&&count<=1000000&&mix.every(f=>f.validity.valid)?String(count):"";
+   }
    const host=document.getElementById("lp-park-live");
    host.replaceChildren();
    try{
@@ -4383,6 +4481,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }catch(error){host.textContent=error.message;}
  }
  reportForm.addEventListener("input",e=>{
+   if(e.target.id==="lp-report-dwellings"){if(e.target.value||e.target.validity.badInput)e.target.dataset.manual="1";else delete e.target.dataset.manual;}
+   if(e.target.id==="lp-cave-percent")e.target.dataset.edited="1";
+   if(e.target.matches("#lp-cave-percent,#lp-report-area"))lpRefreshCaves();
    if(e.target.matches("#lp-report-area,#lp-report-dwellings,#lp-report-parking input"))lpRefreshParking();
  });
  function lpToggleContextFields(){const host=document.getElementById("lp-report-context-inputs");host.hidden=!host.children.length||document.getElementById("lp-report-use").value!=="Habitação"||document.getElementById("lp-report-operation").value!=="Construção nova";
@@ -4397,6 +4498,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    group.querySelector("summary").textContent="Estacionamento e fogos · "+(lx?"Lisboa":"Setúbal");
    document.getElementById("lp-park-lx").hidden=!lx;
    document.getElementById("lp-park-set").hidden=lx;
+   const rates=document.getElementById("lp-set-rates");
+   rates.hidden=lx;
+   rates.textContent="Lugares por fogo · "+lpParkGroups.map(([k,v])=>k+" × "+(v/2).toLocaleString("pt-PT")).join(" · ")+". Acrescem 20% públicos.";
    document.getElementById("lp-park-sp-label").hidden=!publicUse;
    document.getElementById("lp-park-public").hidden=lx&&!publicUse;
    document.getElementById("lp-park-other").textContent=lx?"Outros privativos":"Outros de base";
@@ -4405,19 +4509,20 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    law.textContent=lx?"PDM de Lisboa · arts. 74.º a 76.º e anexos X e XI. Confirme a operação e os planos específicos.":law.dataset.original;
    for(const input of group.querySelectorAll("input"))input.disabled=!!input.closest("[hidden]");
    lpRefreshParking();
+   lpRefreshCaves();
  }
  document.getElementById("lp-report-use").addEventListener("change",lpToggleContextFields);document.getElementById("lp-report-operation").addEventListener("change",lpToggleContextFields);
  function lpReadContextFields(ctx){const profile=!document.getElementById("lp-report-context-inputs").hidden&&ctx?.zones?.length===1?lpContextInputs(ctx.zones[0].p):null,values={};for(const f of profile?.fields||[]){const v=document.getElementById("lp-context-"+f.id)?.value;if(v!==undefined&&v!=="")values[f.id]=f.type==="select"||f.type==="text"?v:Number(v);}return {profile,values,verified:!!document.getElementById("lp-context-verified")?.checked,survey:lpContextSurvey};}
  document.getElementById("lp-report-close").onclick=()=>reportDialog.close();
  document.getElementById("aml-export").onclick=()=>{
    const c=lpReportCurrent();if(!c){document.getElementById("lp-tools").open=true;msg.textContent="Consulte um ponto ou conclua a análise do terreno antes de gerar a ficha.";msg.scrollIntoView({block:"nearest"});return;}
-   reportContext=c;reportForm.reset();for(const panel of reportForm.querySelectorAll("details"))panel.open=false;document.getElementById("lp-report-geometry").hidden=!!c.point;lpReportContextFields(c);reportArea.value=c.point?document.getElementById("lp-pq-area").value:String(Math.round(c.total*100)/100);if(c.point||c.cad)document.getElementById("lp-report-use").value=c.cad?.use||document.getElementById("lp-pq-use").value;lpToggleContextFields();lpSelectionLabel(c);reportError.hidden=true;reportDialog.showModal();
+   reportContext=c;reportForm.reset();delete document.getElementById("lp-report-dwellings").dataset.manual;delete document.getElementById("lp-cave-percent").dataset.edited;for(const panel of reportForm.querySelectorAll("details"))panel.open=false;document.getElementById("lp-report-geometry").hidden=!!c.point;lpReportContextFields(c);reportArea.value=c.point?document.getElementById("lp-pq-area").value:String(Math.round(c.total*100)/100);if(c.point||c.cad)document.getElementById("lp-report-use").value=c.cad?.use||document.getElementById("lp-pq-use").value;lpToggleContextFields();lpSelectionLabel(c);reportError.hidden=true;document.getElementById("lp-caves").open=!!lpReadCaves(c);reportDialog.showModal();reportDialog.scrollTop=0;
  };
  reportForm.onsubmit=async e=>{e.preventDefault();const c=lpReportCurrent(),button=document.getElementById("lp-report-generate");if(!c||!reportContext||c.token!==reportContext.token){reportError.hidden=false;reportError.textContent="A seleção mudou. Feche e volte a abrir a ficha.";return;}const num=id=>{const v=document.getElementById(id).value;return v===""?null:Number(v);};const area=num("lp-report-area"),existing=num("lp-report-existing"),target=num("lp-report-target"),dwellings=num("lp-report-dwellings"),ius=num("lp-report-ius"),imp=num("lp-report-imp"),ref=document.getElementById("lp-report-ref").value.trim(),calc=lpReportArithmetic(area,ius,imp,ref,document.getElementById("lp-report-confirm").checked);if(area!==null&&(!Number.isFinite(area)||area<=0)||calc===false){reportError.hidden=false;reportError.textContent="Introduza uma área válida. A simulação exige referência legal e confirmação da aplicabilidade dos índices.";return;}button.disabled=true;reportError.hidden=true;try{const setback=num("lp-geo-setback"),geometryInput=!c.point&&!document.getElementById("lp-report-geometry").hidden&&setback!==null?{setback,coverage:num("lp-geo-coverage"),floors:num("lp-geo-floors"),reference:document.getElementById("lp-geo-ref").value.trim(),confirmed:document.getElementById("lp-geo-confirm").checked}:null;let geometric=null;if(geometryInput){if(Math.abs((area??c.total)-c.total)>Math.max(.01,Math.abs(c.total)*1e-8))throw Error("A área indicada difere dos limites desenhados; confirme a geometria antes de simular.");geometric=lpGeometryScenario(await turfLoad(),c.geometry,geometryInput);if(!geometric)throw Error("Confirme os afastamentos, a referência e a geometria para a simulação.");}
  const parking=lpReadParking();
 
  if(parking&&lpParkingMunicipality(c)!==(parking.city||"setubal"))throw Error("A identificação do município mudou. Volte a abrir a ficha.");
- await lpBuildReport(c,{area,existing,target,storeys:lpReadStoreys(c),dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));preview.showModal();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
+ await lpBuildReport(c,{area,existing,target,caves:lpReadCaves(c),storeys:lpReadStoreys(c),dwellings:parking?.count||dwellings,parking,calc,ref,geometric,context:lpReadContextFields(c),use:document.getElementById("lp-report-use").value,operation:document.getElementById("lp-report-operation").value});if(lpReportCurrent()?.token!==c.token)throw Error("A seleção mudou; volte a gerar a ficha.");reportDialog.close();const preview=document.getElementById("lp-report-preview");document.getElementById("lp-preview-content").replaceChildren(...[...document.getElementById("aml-print").children].map(n=>n.cloneNode(true)));preview.showModal();}catch(err){reportError.hidden=false;reportError.textContent="Não foi possível gerar a ficha: "+err.message;}finally{button.disabled=false;}};
  const previewDialog=document.getElementById("lp-report-preview");document.getElementById("lp-preview-close").onclick=()=>previewDialog.close();document.getElementById("lp-preview-edit").onclick=()=>{previewDialog.close();if(lpReportCurrent()?.token===reportContext?.token){lpSyncContext();lpRefreshParking();reportDialog.showModal();}else document.getElementById("aml-export").click();};document.getElementById("lp-preview-print").onclick=()=>{if(lpReportCurrent()?.token!==reportContext?.token){previewDialog.close();document.getElementById("aml-export").click();return;}previewDialog.close();window.print();};
  // LP_REPORT_END
 
