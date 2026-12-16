@@ -2762,7 +2762,7 @@ async function verifyOeirasParking({page,select}){
  await select(sample);
  await page.locator("#lp-pq-pdf").click();
  const type=page.locator("#lp-oeiras-type"),live=page.locator("#lp-palm-live"),target=page.locator("#lp-report-target");
- await target.locator("xpath=ancestor::details").locator("summary").click();
+ await target.locator("xpath=ancestor::details").locator(":scope > summary").click();
  assert(await type.isVisible());
  await target.fill("800");
  assert.equal(await live.innerText(),"");
@@ -2874,7 +2874,16 @@ async function verifyProgramParking({page,select,state}){
   const live=page.locator('#lp-palm-live'),units=page.locator('#lp-program-units'),use=page.locator('#lp-report-use');
   await page.locator('#lp-report-dwellings').fill('5');
   assert.match(normalize(await live.innerText()),/ligeiros · total 10 dos quais publicos 2,5/);
+  await page.locator('#lp-pal-supply summary').click();
+  const total=page.locator('#lp-pal-total'),pub=page.locator('#lp-pal-public');
+  await total.fill("16");assert.match(await live.innerText(),/Indique o total/);
+  for(const [t,p,max] of [[15,4,7],[16,3,6],[16,4,8],[16,0,0],[16,16,8]]){
+    await total.fill(String(t));await pub.fill(String(p));
+    assert((await live.innerText()).includes(max+" fogos no máximo"));
+  }
+  await pub.fill("17");assert.match(await live.innerText(),/não podem exceder/);
   await use.selectOption({label:'Turismo'});
+  assert(await pub.isDisabled());assert.equal(await total.inputValue(),"");
   assert.equal(await live.innerText(),'');
   await units.fill('21');
   assert.match(normalize(await live.innerText()),/pesados · total 1,05/);
@@ -3648,7 +3657,16 @@ async function verifyPalmelaMixed({page,state}){
     await page.locator("#lp-area-use").selectOption({label:"Indústria / logística"});
     assert.equal(await box.locator(".lp-part-potential").count(),0);
     await page.locator("#lp-area-use").selectOption({label:"Habitação"});
-    await page.click("#lp-open-pdf");await page.click("#lp-report-generate");
+    await page.click("#lp-open-pdf");
+    await page.getByText('Programa pretendido (opcional)',{exact:true}).click();
+    await page.locator("#lp-pal-supply summary").click({timeout:3000});
+    await page.fill("#lp-pal-total","14");await page.fill("#lp-pal-public","3");
+    await page.fill("#lp-report-dwellings","7");
+    const offer=normalize(await page.innerText("#lp-palm-live"));
+    assert.match(offer,/6 fogos no maximo/);assert.match(offer,/defice na componente publica · 0,5/);
+    await page.click("#lp-report-generate");
+    await page.waitForSelector("#lp-preview-content .lp-palm-program");
+    assert.equal(normalize(await page.innerText("#lp-preview-content .lp-palm-program")),offer);
     const pdf=page.locator("#lp-preview-content .lp-part-potential");await pdf.waitFor();
     assert.equal(normalize(await pdf.innerText()),normalize(await box.locator(".lp-part-potential").innerText()));
     assert.doesNotMatch(await pdf.innerText(),/2\s?207,25|2\s?207,26/);
