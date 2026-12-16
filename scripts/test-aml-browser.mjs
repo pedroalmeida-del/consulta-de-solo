@@ -588,6 +588,7 @@ async function verifyZoneGap({page,select}){
   const quick=page.locator('#lp-point-quick');
   await select(f);
   assert.match(await quick.innerText(),notice);
+  assert.equal(await quick.locator('.lp-lx-locator').count(),0);
   assert.equal(await quick.locator(link).count(),1);
   await page.locator('#lp-pq-pdf').click();
   assert.ok(await page.locator('#lp-report-parking').isHidden());
@@ -600,6 +601,18 @@ async function verifyZoneGap({page,select}){
   await closeDialogs(page);
   await select(lisboa);
   assert.equal(await quick.locator(link).count(),0);
+  const locator=quick.locator('.lp-lx-locator'),sheet='**/PDM1106_1312020_Or_7.jpg';
+  let calls=0;
+  const fail=route=>{calls++;return route.abort('failed');};
+  await page.route(sheet,fail);
+  try{
+    assert.equal(await locator.locator('canvas').count(),0);
+    await locator.locator('summary').click();
+    await locator.getByText(/Não foi possível localizar a seleção/).waitFor();
+    assert.equal(calls,1);
+    assert.equal(await locator.locator('canvas').count(),0);
+    assert.equal(await quick.locator('a[href$="PDM1106_1312020_Or_7.jpg"]').count(),1);
+  }finally{await page.unroute(sheet,fail);}
   await page.locator('#lp-pq-pdf').click();
   assert.ok(await page.locator('#lp-report-parking').isVisible());
   await closeDialogs(page);
