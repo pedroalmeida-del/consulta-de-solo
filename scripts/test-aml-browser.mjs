@@ -3678,6 +3678,8 @@ async function verifyVillages({page,state,select}){
       await page.fill("#lp-pq-area",String(area));
       const note=page.locator("#lp-pq-use-notice");
       assert.match(normalize(await note.innerText()),pattern);
+      const flood=page.locator('#lp-pq-findings a[href*="1116po_17riscci"]');
+      assert.equal(await flood.count(),city==="odivelas"?1:0);
       if(city==="odivelas"){
         await page.fill("#lp-pq-area","833.33");
         assert.match(await note.innerText(),/0,999996 fogos/);
@@ -3693,6 +3695,12 @@ async function verifyVillages({page,state,select}){
       await page.click("#lp-report-generate");
       const pdf=page.locator("#lp-preview-content .lp-use-notice").first();await pdf.waitFor();
       assert.match(normalize(await pdf.innerText()),pattern);
+      const source=page.locator('#lp-preview-content a[href*="1116po_17riscci"]');
+      assert.equal(await source.count(),city==="odivelas"?1:0);
+      if(city==="odivelas"){
+        assert.match(await flood.getAttribute("href"),/#page=1&zoom=100,\d+,\d+/);
+        assert.equal(await source.getAttribute("href"),await flood.getAttribute("href"));
+      }
     }finally{delete state.testZones;await closeDialogs(page);}
   }
 }

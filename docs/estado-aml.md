@@ -14,7 +14,7 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Mafra | 34 | 7 | 13 | 14 | 17/17 | 0 | — |
 | Moita | 83 | 5 | 72 | 6 | 24/25 | 0 | — |
 | Montijo | 97 | 5 | 88 | 4 | 19/21 | 9 | REN |
-| Odivelas | 222 | 7 | 212 | 3 | 16/16 | 0 | — |
+| Odivelas | 224 | 7 | 214 | 3 | 16/16 | 0 | — |
 | Oeiras | 68 | 22 | 36 | 10 | 24/24 | 0 | — |
 | Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
 | Seixal | 265 | 24 | 238 | 3 | 15/15 | 14 | — |
@@ -22,7 +22,7 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Setúbal | 300 | 11 | 287 | 2 | 38/39 | 17 | REN linear |
 | Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
 | Vila Franca de Xira | 122 | 5 | 114 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3197 | 258 | 2716 | 223 | 444/453 | 102 |  |
+| **AML** | 3199 | 258 | 2718 | 223 | 444/453 | 102 |  |
 
 ## Acesso técnico das ligações por validar
 
@@ -38,7 +38,7 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Mafra | 13 | 2 | 11 | 0 | 0 | 0 |
 | Moita | 72 | 56 | 3 | 13 | 0 | 0 |
 | Montijo | 88 | 80 | 5 | 0 | 3 | 0 |
-| Odivelas | 212 | 179 | 29 | 0 | 3 | 1 |
+| Odivelas | 214 | 181 | 29 | 0 | 3 | 1 |
 | Oeiras | 36 | 1 | 6 | 0 | 26 | 3 |
 | Palmela | 105 | 90 | 15 | 0 | 0 | 0 |
 | Seixal | 238 | 227 | 11 | 0 | 0 | 0 |
@@ -46,7 +46,7 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 | Setúbal | 287 | 270 | 7 | 9 | 0 | 1 |
 | Sintra | 23 | 11 | 9 | 0 | 1 | 2 |
 | Vila Franca de Xira | 114 | 81 | 33 | 0 | 0 | 0 |
-| **AML** | 2716 | 1943 | 299 | 27 | 436 | 11 |
+| **AML** | 2718 | 1945 | 299 | 27 | 436 | 11 |
 
 A tabela cruza os endereços da biblioteca com a [verificação técnica de 2026-12-15](../data/aml-document-access-verification.json) e com as provas de acesso da própria biblioteca. O endereço é comparado sem o fragmento que indica uma página ou secção. Para cada ligação conta a prova direta de acesso registada na biblioteca, quando disponível, ou o resultado da verificação em lote.
 
