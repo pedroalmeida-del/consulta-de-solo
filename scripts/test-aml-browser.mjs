@@ -1949,9 +1949,9 @@ async function verifyLouresRen({page,select,state}){
     const rows=mode==='all'||id===504?[{...zone,properties:mock[id]}]:[];
     return r.fulfill({headers:cors,json:collection(rows)});
   };
-  const upload=async()=>{
+  const upload=async(geometry=zone.geometry)=>{
     await page.reload({waitUntil:'domcontentloaded'});
-    await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({...zone,properties:{note:'NAO_EXPORTAR'}}))});
+    await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({...zone,geometry,properties:{note:'NAO_EXPORTAR'}}))});
     await page.locator('.lp-area-split').waitFor();
   };
   try{
@@ -1966,6 +1966,7 @@ async function verifyLouresRen({page,select,state}){
     assert.equal(await find.locator('a[href*="30872-2025-989596130"]').count(),1);
     assert.equal(await find.locator('a[href*="PDF20230123154622343"]').count(),1);
     assert.equal(await find.getByText('Guardar limite para o SNIT').count(),0);
+    assert.equal(await find.getByText(/KML para a CCDR/).count(),0);
     await page.click('#lp-pq-pdf');
     await page.click('#lp-report-generate');
     const pdf=page.locator('#lp-preview-content');
@@ -1989,6 +1990,13 @@ async function verifyLouresRen({page,select,state}){
     assert.equal(file.features.length,1);
     assert.deepEqual(file.features[0].properties,{});
     assert.deepEqual(file.features[0].geometry,zone.geometry);
+    const [kml]=await Promise.all([page.waitForEvent('download'),card.getByText(/KML para a CCDR/).click()]);
+    assert.equal(kml.suggestedFilename(),'limite-terreno.kml');
+    const xml=(await import('node:fs')).readFileSync(await kml.path(),'utf8');
+    assert.doesNotMatch(xml,/NAO_EXPORTAR|ExtendedData|NetworkLink/);
+    const rings=await page.evaluate(raw=>Array.from(new DOMParser().parseFromString(raw,'application/xml')
+      .getElementsByTagNameNS('http://www.opengis.net/kml/2.2','coordinates'),node=>node.textContent.split(' ').map(p=>p.split(',').map(Number))),xml);
+    assert.deepEqual(rings,await page.evaluate(g=>window.turf.rewind(g).coordinates,zone.geometry));
     mock[504]={OBJECTID:127,Exclusao:'E141',Publ_DR:'Aviso n.º 18051/2024/2'};
     await upload();
     assert.equal(await card.locator('a[href*="PDF20230123154622343"]').count(),1);
@@ -1996,6 +2004,7 @@ async function verifyLouresRen({page,select,state}){
     await page.locator('#lp-report-generate').click();
     await pdf.waitFor();
     assert.equal(await pdf.locator('a[href*="PDF20230123154622343"]').count(),1);
+    assert.match(await pdf.innerText(),/pagamento prévio/);
     assert.match(await pdf.innerText(),/E141 · exclusão para atividades económicas/);
     assert.doesNotMatch(await pdf.innerText(),/I01 · inclusão por relocalização/);
     await closeDialogs(page);
@@ -2003,6 +2012,21 @@ async function verifyLouresRen({page,select,state}){
     mode='failed';await upload();
     assert.match(await card.innerText(),/Loures · Não foi possível consultar agora/);
     assert.doesNotMatch(await card.innerText(),/Simular parâmetros/);
+    const [x,y]=sample.pt;
+    const square=(dx,r)=>zone.geometry.coordinates[0].map(([a,b])=>[x+dx+(a-x)*r,y+(b-y)*r]);
+    const multi={type:'MultiPolygon',coordinates:[[square(-0.000025,0.4),square(-0.000025,0.15)],[square(0.000025,0.4)]]};
+    mode='exclusion';await upload(multi);
+    await card.locator('.lp-coverage>summary').click();
+    await card.getByText('Confirmar a carta da REN',{exact:true}).click();
+    const [parts]=await Promise.all([page.waitForEvent('download'),card.getByText(/KML para a CCDR/).click()]);
+    const bytes=await fs.readFile(await parts.path());
+    assert.match(bytes.toString(),/<MultiGeometry>.*<innerBoundaryIs>/);
+    await page.locator('#lp-import-file').setInputFiles({name:'limite.kml',mimeType:'application/vnd.google-earth.kml+xml',buffer:bytes});
+    await card.locator('.lp-coverage>summary').click();
+    await card.getByText('Confirmar a carta da REN',{exact:true}).click();
+    const [back]=await Promise.all([page.waitForEvent('download'),card.getByText('Guardar limite para o SNIT').click()]);
+    assert.deepEqual(JSON.parse(await fs.readFile(await back.path(),'utf8')).features[0].geometry,
+      await page.evaluate(g=>window.turf.rewind(g),multi));
   }finally{delete state.testZones;await page.unroute(services,reply);await page.reload({waitUntil:'domcontentloaded'});}
 }
 
