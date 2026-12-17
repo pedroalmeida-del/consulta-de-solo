@@ -539,6 +539,36 @@
       "evidencias": [],
       "bloqueio": null,
       "proximo_passo": "Sem prioridade antes da beta. Partir do inventário de alvarás integrado em PDM-022."
+    },
+    {
+      "id": "PDM-026",
+      "titulo": "Falha de uma fonte secundária não pode apagar o veredicto da ficha",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": true,
+      "dependencias": [],
+      "criterios": [
+        {
+          "id": "medir",
+          "descricao": "Confirmar no site publicado, com 18 pontos reais, quantas fichas ficam «Viabilidade não determinada» só por falha das camadas AUGI (levantamento DGT) e Regime florestal de infogeo.dgterritorio.gov.pt."
+        },
+        {
+          "id": "regra",
+          "descricao": "Separar fontes essenciais (classificação, REN, RAN, planos municipais) de fontes secundárias. A falha de uma secundária fica em «Por confirmar» e limita o estado a «Potencial condicionado», sem suspender a capacidade pela regra."
+        },
+        {
+          "id": "reserva",
+          "descricao": "Cópia própria das duas camadas da DGT como reserva, quando o serviço voltar a ter certificado válido."
+        },
+        {
+          "id": "auditoria",
+          "descricao": "Revisão por auditor independente, por ser alteração de um controlo de qualidade."
+        }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Em 17/12/2026 o certificado TLS de infogeo.dgterritorio.gov.pt apareceu expirado no contentor (curl: certificate has expired) e, em três pontos reais de Setúbal, a ficha local ficou «Viabilidade não determinada» com «Não foi possível consultar agora» nas duas camadas. Ver o cálculo do estado em reportDecision (missing.length) e a lista required em index.html."
     }
   ]
 }
