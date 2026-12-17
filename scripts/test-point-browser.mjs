@@ -30,6 +30,8 @@ window.fetch=async (input,opts={})=>{
  const result={type:"FeatureCollection",features:[],links:[],layers:[],records:[],sources:[],candidates:[],rules:[],municipalities:{}};
  const polygon=(x,y)=>({type:"Polygon",coordinates:[[[x-.0005,y-.0005],[x+.0005,y-.0005],[x+.0005,y+.0005],[x-.0005,y+.0005],[x-.0005,y-.0005]]]});
  const bbox=url.searchParams.get("bbox")?.split(",").map(Number),x=bbox?(bbox[0]+bbox[2])/2:-8.9,y=bbox?(bbox[1]+bbox[3])/2:38.57;
+ // Limites dos PP e PU (SNIT): polígonos fictícios longe dos pontos de teste, no número mínimo que a app exige.
+ if(/aml-p[pu]-limites\.geojson$/.test(url.pathname))result.features=Array.from({length:100},(_,i)=>({type:"Feature",geometry:polygon(i,0),properties:{idigt:-1-i,nome:"Plano fictício"}}));
  if(url.pathname.endsWith("/collections/crus/items"))result.features=[{type:"Feature",geometry:polygon(x,y),properties:{municipio:"Palmela",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:x< -8.89?"Espaços habitacionais - tipo H1":"Espaços habitacionais - tipo H2",data_pub_origem:"2026-08-10",situacao_pdm:"Vigente"}}];
  if(x> -8.93&&x< -8.91){
   if(url.pathname.endsWith("/collections/crus/items"))result.numberMatched=2;
