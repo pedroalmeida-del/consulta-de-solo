@@ -443,10 +443,10 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     }
     assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
     assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
-    // A falta de carta vetorial fica como condição expressa. A capacidade continua suspensa.
+    // A falta de carta vetorial fica como condição expressa. Sem cenário pela regra, a capacidade continua por determinar; com cenário, a REN aparece como ressalva.
     assert.match(details,/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
-    assert.match(details,/Capacidade máxima não determinada/);
+    assert.match(details,/Capacidade máxima não determinada|Cenário pela regra · não é capacidade autorizada[\s\S]*REN por confirmar/);
     assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · sem vetor oficial/);
   }
   return item;
@@ -2640,13 +2640,14 @@ async function verifyFireClass({page,select,state}){
       fires=missing?[blank]:[low,edge];
       await page.reload({waitUntil:'domcontentloaded'});await select(f);
       assert.equal(await point.locator(gap).count(),Number(missing));
-      assert.equal(await point.locator('.lp-try-lot').count(),0);
+      // Classe por confirmar suspende a simulação. Classe baixa conhecida deixa simular, com ressalva (decisão de 17/12/2026).
+      assert.equal(await point.locator('.lp-try-lot').count(),Number(!missing));
       if(!missing)assert.match(await point.innerText(),/Incêndio rural · DGT · Muito Baixa/);
       await page.locator('#lp-pq-pdf').click();await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
-      assert.match(await page.locator('#lp-operation-live').innerText(),missing?/classe de incêndio rural está por confirmar/:/Muito Baixa/);
+      assert.match(await page.locator('#lp-operation-live').innerText(),missing?/classe de incêndio rural está por confirmar/:/Indique a área|Com ressalva · Perigosidade de incêndio rural/);
       await page.locator('#lp-report-generate').click();await report.waitFor();
       assert.equal(await report.locator(gap).count(),Number(missing));
-      assert.equal(await report.locator('.lp-moita-lot').count(),0);
+      if(missing)assert.equal(await report.locator('.lp-moita-lot').count(),0);
       if(!missing)assert.match(await report.innerText(),/Muito Baixa/);
       await closeDialogs(page);
       const land=await imported();
@@ -4454,7 +4455,8 @@ async function verifyAreaSplit({page,state}){
       const box=page.locator('.lp-area-split');
       await box.waitFor();
       assert.equal(await box.locator('meter').count(),delta?0:2);
-      assert.equal(await page.locator('.lp-land-heading h3').innerText(),'2 classificações do solo');
+      // Com cobertura completa, o título diz as classes e a área de cada uma; com falha de cobertura mantém a contagem.
+      {const h3=await page.locator('.lp-land-heading h3').innerText(),list=/^Solo Urbano · Espaço Residencial \(\d+ m²\); Solo Urbano · Outra zona de ensaio \(\d+ m²\)/;if(delta===.00001)assert.equal(h3,'2 classificações do solo');else if(!delta)assert.match(h3,list);else assert(h3==='2 classificações do solo'||list.test(h3),h3);}
       const targets=box.locator('.lp-zone-target');
       assert.equal(await targets.count(),delta?0:2);
       const overlaps=box.getByText(/REN · .* de sobreposição indicativa/);
