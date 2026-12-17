@@ -2681,6 +2681,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  function lpSubzoneAttach(host,p,lon,lat){
    const m=amlNorm(p?.municipio||""),src=lpSubzoneSources[m];
+   // O botão junto da classificação só aparece no concelho com planta integrada (as caixas dos concelhos vizinhos sobrepõem-se).
+   if(p?.municipio){lpSubzoneMap.pointM=m;const t=document.getElementById("lp-subzone-toggle");if(t)t.style.display=src?"":"none";}
    if(!host||!src||!Number.isFinite(lon)||!Number.isFinite(lat))return null;
    const box=lpEl("div","lp-subzone");host.append(box);
    const fill=features=>{
@@ -3740,7 +3742,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(v.p&&Object.values(lpSubzoneSources).some(s=>v.p.lng>=s.bbox[0]&&v.p.lng<=s.bbox[2]&&v.p.lat>=s.bbox[1]&&v.p.lat<=s.bbox[3])){
      const sub=lpLocalButton("Subzonas municipais",()=>{const t=document.getElementById("lp-subzone-layer");t.checked=!t.checked;t.dispatchEvent(new Event("change",{bubbles:true}));});
      sub.id="lp-subzone-toggle";sub.className="lp-map-item";sub.dataset.layer="here-subzonas";sub.style.setProperty("--ink","#7b3fa0");sub.setAttribute("aria-pressed",String(lpSubzoneMap.on));
-     sub.title="Mostrar ou ocultar os limites das subzonas da planta municipal";v.here.append(sub);
+     sub.title="Mostrar ou ocultar os limites das subzonas da planta municipal";if(!lpSubzoneSources[lpSubzoneMap.pointM])sub.style.display="none";v.here.append(sub);
    }
    lpEstateControl(v,hits);
    const names=["Loteamentos","Planos e operações","Condicionantes","Outras referências"];
@@ -3751,7 +3753,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const priority=groups.slice(0,3).flatMap(rows=>rows.slice(0,1));
    const rank=h=>v.estate&&["plot","plotes"].includes(h.d.id)?1:0;
    const ordered=[...priority,...groups.flat().filter(h=>!priority.includes(h))].sort((a,b)=>rank(a)-rank(b));
-   const visible=v.estate?Math.min(2,ordered.filter(h=>!rank(h)).length):3;
+   // Até seis camadas aplicáveis ficam todas à vista junto da classificação; só acima disso se recolhem.
+   const visible=v.estate?Math.min(2,ordered.filter(h=>!rank(h)).length):hits.length<=6?hits.length:3;
    const more=lpDetail("Ver mais camadas "+(v.area?"no terreno":"no ponto")+" ("+Math.max(0,hits.length-visible)+")","lp-more");
    for(const [index,h] of ordered.entries()){
      const suffix=h.d.renChange?" · "+h.features.map(f=>f.properties.codigo).filter(Boolean).slice(0,3).join(", ")+(h.features.length>3?" …":"")+(h.limited?" · parcial":""):(h.features.length>1?" · "+h.features.length:"")+(h.limited?" · parcial":"");
