@@ -2118,7 +2118,33 @@
   function lpPick(pr,keys){for(let k of keys.split("|")){let pair=Object.entries(pr).find(([key,v])=>lpKey(key)===k&&v!==null&&v!==undefined&&v!==""&&!(typeof v==="string"&&(!v.trim()||/^(?:<null>|null)$/i.test(v.trim())))&&!lpUrl(v)&&typeof v!=="object");if(pair)return pair[1];}return null;}
   function lpValue(v,kind){if(kind==="date"){let d;if(typeof v==="number"||/^\d{11,14}$/.test(String(v)))d=new Date(Number(v));else if(/^\d{4}-\d{2}-\d{2}/.test(String(v)))d=new Date(v);else return String(v);return isNaN(d.getTime())?String(v):d.toLocaleDateString("pt-PT",{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"});}
    if(kind==="number"){let raw=typeof v==="string"?v.trim():v;let n=typeof raw==="string"&&/^-?\d+,\d+$/.test(raw)?Number(raw.replace(",",".")):Number(raw);if(Number.isFinite(n))return n.toLocaleString("pt-PT",{maximumFractionDigits:2});}return String(v);}
-  function lpEmptyLotValues(pr){return !!pr.id_lote&&!!pr.n_processo&&pr.area_lote===0&&pr.a_brt_cons===0;}
+  function lpEmptyLotValues(pr){return !!pr&&!!pr.id_lote&&!!pr.n_processo&&pr.area_lote===0&&pr.a_brt_cons===0;}
+  const lpPalmelaAlv={d:null,p:null},lpPalmelaFirm=["sem alterações publicadas no geoportal","alteração lida e aplicada","alvará base; todas as alterações do alvará foram lidas e nenhuma refere este lote"];
+  function lpPalmelaAlvLoad(){return lpPalmelaAlv.d?Promise.resolve(lpPalmelaAlv.d):lpPalmelaAlv.p||(lpPalmelaAlv.p=fetch("./data/palmela-lotes-parametros.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>lpPalmelaAlv.d=d&&d.lotes&&typeof d.lotes==="object"?d.lotes:null).catch(()=>{lpPalmelaAlv.p=null;return null;}));}
+  // Valores do lote lidos no alvará de Palmela. Campo não lido nunca vale zero.
+  function lpPalmelaLotRead(pr,lotes){
+    if(!pr||!pr.id_lote||!lotes||typeof lotes!=="object")return null;
+    const r=Object.hasOwn(lotes,pr.id_lote)?lotes[pr.id_lote]:null;
+    if(!r)return {rows:[],line:"",firm:false,missing:true,note:"A app não leu os parâmetros deste lote no alvará. Se o alvará for anterior ao PDM em vigor e não fixar implantação ou área de construção, número de pisos, número de fogos e tipologias, aplicam-se as regras do PDM para a subcategoria de espaço (art. 160.º, n.º 2, alínea c), do Regulamento do PDM de Palmela). Confirmar no alvará e na planta de síntese."};
+    const num=(v,u="")=>typeof v==="number"&&Number.isFinite(v)&&v>=0?v.toLocaleString("pt-PT",{maximumFractionDigits:2})+u:"não lido";
+    const floors=Number.isInteger(r.pisos)&&r.pisos>=1&&r.pisos<=20?r.pisos+(r.cave?" + cave":""):"não lido";
+    const rows=[["Área do lote no alvará",num(r.area>0?r.area:null," m²")],["Área de construção",num(r.abc>0?r.abc:null," m²")]];
+    if(r.impl>0)rows.push(["Implantação",num(r.impl," m²")]);
+    rows.push(["Pisos",floors],["Fogos",num(r.fogos)]);
+    if(Number.isInteger(r.estac)&&r.estac>0)rows.push(["Estacionamento do alvará",num(r.estac," lugares")+" · não substitui a regra do PDM"]);
+    if(Array.isArray(r.uso)&&r.uso.length)rows.push(["Uso no alvará (indicativo)",r.uso.join("; ")]);
+    const doubt=r.estado==="OCR duvidoso",firm=!doubt&&!r.porConfirmar&&lpPalmelaFirm.includes(r.vigencia);
+    const head="Valores lidos pela app no alvará n.º "+r.alvara+" (leitura automática do documento da câmara). ";
+    const state=String(r.vigencia||"alterações por verificar").replace(/: confirmar.*$/,"").replace(/ \(leitura por modelo; confirmar valores marcados\)/,", por leitura automática ainda não conferida").replace(/ \[duvidosa\]/,""),partial=r.estado!=="conferido"&&!doubt?" Só a área do lote foi conferida.":"";
+    const note=firm?head+"Situação: "+r.vigencia+"."+partial+" Não dispensa a consulta do alvará.":head+"Confirmar no alvará em vigor: "+(doubt?"a leitura do documento é duvidosa; ":"")+state+"."+partial;
+    return {rows,line:rows.slice(0,5).filter(([k])=>k!=="Estacionamento do alvará").map(([k,v])=>k+": "+v).join(" · "),firm,missing:false,note,alvara:r.alvara};
+  }
+  function lpPalmelaLotNode(pr){
+    const box=lpEl("div","lp-alv-read"),fill=d=>{const v=lpPalmelaLotRead(pr,d);box.replaceChildren();
+      if(!v){box.append(lpEl("p","lp-note","O SIG indica zero para as áreas do lote e de construção. Parâmetros por confirmar no título."));return;}
+      if(v.line)box.append(lpEl("p","lp-note",v.line));box.append(lpEl("p","lp-note",v.note));};
+    fill(lpPalmelaAlv.d);if(!lpPalmelaAlv.d)lpPalmelaAlvLoad().then(d=>{if(d)fill(d);});return box;
+  }
   function lp247Lot(pr){
     const number=String(pr.n_lote||"").trim(),ids={"58":2954,"69":2986,"198":7226};
     if(!Object.hasOwn(ids,number)||Number(pr.objectid)!==ids[number]||pr.n_processo!=="L-030/01"||pr.id_lote!=="L-030/01_"+number)return null;
@@ -2230,7 +2256,7 @@
    if(headline)head.append(lpEl("div","lp-feature-id",headline));
    let meta=[permit&&name?name:null,lot&&permit?"Alvará n.º "+permit:null,proc?"Processo "+proc:null,permit&&values["Data do alvará"]?"Emitido em "+values["Data do alvará"]:null,permit&&values["Ano do alvará"]?"Ano "+values["Ano do alvará"]:null,values["Uso dominante"]?titleCase(values["Uso dominante"]):null].filter(Boolean).join(" · ");
    if(meta)head.append(lpEl("div","lp-feature-meta",meta));
-   if(lpEmptyLotValues(pr))head.append(lpEl("p","lp-note","O SIG indica zero para as áreas do lote e de construção. Parâmetros por confirmar no título."));
+   if(lpEmptyLotValues(pr))head.append(lpPalmelaLotNode(pr));
    if(d?.scope==="lot"&&pr.lpPermitMatched)head.append(lpEl("div","lp-feature-meta","Alvará associado ao processo de loteamento. Confirmar no título."));if(values["Situação"]){const st=lpEl("div","lp-feature-state",(["lpp","lpu"].includes(d?.id)?"No mapa municipal · ":"")+values["Situação"]);if(/revog|anulad|caduc|indefer|desfavor|arquiv|desist|substitu/i.test(values["Situação"]))st.classList.add("lp-status-negative");head.append(st);}if(d?.scope==="cession")head.append(lpEl("p","lp-note","Cartografia de cedências sem valor legal autónomo. Confirmar o alvará e todas as alterações; a área indicada não corresponde à capacidade construtiva."));if(d?.scope==="commitment")head.append(lpEl("p","lp-note","Registo publicado de compromisso urbanístico. Confirmar validade, alterações e título junto do município; não é uma autorização de construção automática."));if(d?.scope==="proposedLot")head.append(lpEl("p","lp-note","Lote previsto no plano, não comprova execução ou licenciamento."));
    if(head.children.length)el.append(head);
    const main=["Área do lote","Área máxima de construção","Área de construção","N.º máximo de fogos","N.º de fogos","N.º máximo de pisos","N.º de pisos acima da cota","N.º de pisos abaixo da cota","N.º de pisos","Altura máxima da edificação","Cércea","Índice máximo de utilização","Índice máximo de impermeabilização","Área máxima impermeabilizada","Estacionamento interior do lote","Estacionamento","Cedência para domínio público","Cota de soleira","N.º de lotes","Área da planta de síntese","Área de implantação","Área total dos lotes","Área de implantação da propriedade","Área de intervenção","Índice de utilização","Índice de implantação","Área de cedências","Área indicada no alvará (cedência)"];
@@ -3279,7 +3305,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  {id:"odpp",group:"Odivelas",label:"Planos de pormenor (PP)",source:"Câmara Municipal de Odivelas · acesso a confirmar",type:"arcDiscover",url:"https://geo.cm-odivelas.pt/arcgis/rest/services/Internet/UrbanismoINTERnet/MapServer",pattern:/^planos? de pormenor$/i,color:"#a76731",min:12},
  {id:"odpmot",group:"Odivelas",label:"PMOT — limites",source:"Câmara Municipal de Odivelas · acesso a confirmar",type:"arcDiscover",url:"https://geo.cm-odivelas.pt/arcgis/rest/services/Internet/UrbanismoINTERnet/MapServer",pattern:/^PMOTs?$/i,color:"#713dad",min:12},
  {id:"odlot",group:"Odivelas",label:"Alvarás",source:"Câmara Municipal de Odivelas · acesso a confirmar",type:"arcDiscover",url:"https://geo.cm-odivelas.pt/arcgis/rest/services/Internet/UrbanismoINTERnet/MapServer",pattern:/^alvar.s$/i,color:"#776043",min:14},
- {id:"oduopg",group:"Odivelas",label:"UOPG",source:"Câmara Municipal de Odivelas · acesso a confirmar",type:"arcDiscover",url:"https://geo.cm-odivelas.pt/arcgis/rest/services/Intranet/PDM_em_Vigor/MapServer",pattern:/UOPG|unidades operativas/i,color:"#3669bb",min:12},
+ {"id":"oduopg","group":"Odivelas","label":"UOPG","source":"Câmara Municipal de Odivelas · PDM, ficheiros depositados no SNIT/DGT, cópia de 17/12/2026","type":"local","documentUrl":"https://snit-mais.dgterritorio.gov.pt/","copia":["odivelas","uopg"],"fieldMap":{"Text":"codigo","Layer1":"designacao"},"color":"#3669bb","min":12},
+ {"id":"odcheias","group":"Odivelas","label":"Cheias — planta 17 do PDM (pacote de dez. 2025; geometria de 2024)","source":"Câmara Municipal de Odivelas · PDM, ficheiros depositados no SNIT/DGT, cópia de 17/12/2026","type":"local","documentUrl":"https://snit-mais.dgterritorio.gov.pt/","copia":["odivelas","cheias-pgri-pdm"],"fieldMap":{"designa":"codigo","perigo":"designacao"},"color":"#278fc5","min":12},
+ {"id":"odzac","group":"Odivelas","label":"Zonas ameaçadas pelas cheias — planta 17 do PDM (geometria de 2024)","source":"Câmara Municipal de Odivelas · PDM, ficheiros depositados no SNIT/DGT, cópia de 17/12/2026","type":"local","documentUrl":"https://snit-mais.dgterritorio.gov.pt/","copia":["odivelas","zonas-ameacadas-cheias-ord17"],"fieldMap":{"Num_ZAC_":"codigo","Ecossistem":"designacao"},"color":"#278fc5","min":12},
+ {"id":"odimov","group":"Odivelas","label":"Imóveis classificados","source":"Câmara Municipal de Odivelas · PDM, ficheiros depositados no SNIT/DGT, cópia de 17/12/2026","type":"local","documentUrl":"https://snit-mais.dgterritorio.gov.pt/","copia":["odivelas","imoveis-classificados-cond"],"fieldMap":{"ID":"codigo","DESIGNACAO":"designacao","ENQ_LEGAL":"observacoes"},"color":"#a43b3b","min":13},
+ {"id":"odzp","group":"Odivelas","label":"Zonas de proteção de imóveis classificados","source":"Câmara Municipal de Odivelas · PDM, ficheiros depositados no SNIT/DGT, cópia de 17/12/2026","type":"local","documentUrl":"https://snit-mais.dgterritorio.gov.pt/","copia":["odivelas","zonas-geral-protecao"],"fieldMap":{"ID":"codigo","IMOV_PROTE":"designacao","TIPO":"tipo"},"color":"#a43b3b","min":13},
+ {"id":"odsobro","group":"Odivelas","label":"Povoamentos de sobreiro","source":"Câmara Municipal de Odivelas · PDM, ficheiros depositados no SNIT/DGT, cópia de 17/12/2026","type":"local","documentUrl":"https://snit-mais.dgterritorio.gov.pt/","copia":["odivelas","sobreiro"],"fieldMap":{"Povoam":"designacao"},"color":"#547d3b","min":13},
  {"group":"Almada","source":"Câmara Municipal de Almada · WFS público; confirmar vigência","type":"wfs","url":"https://dadosabertos.cm-almada.pt/WFSDADOSABERTOSURBANISMO/service.svc/get","min":13,"id":"almAru","label":"ARU — delimitações municipais","typeName":"gmgml:URB_ARU_Vigor","color":"#cc842b","docLabels":{"DR":"Diploma legal"}},
  {"group":"Almada","source":"Câmara Municipal de Almada · WFS público; confirmar vigência","type":"wfs","url":"https://dadosabertos.cm-almada.pt/WFSDADOSABERTOSURBANISMO/service.svc/get","min":13,"id":"almAugi","label":"AUGI — loteamentos, alvarás e reconversão","typeName":"gmgml:URB_AUGI_Loteamentos","color":"#a84b5f","scope":"operation","docLabels":{"Link_Alvara":"Alvará","Link_PlantaAlvara":"Planta do alvará","Link_ficha":"Ficha municipal"}},
  {"group":"Almada","source":"Câmara Municipal de Almada · WFS público; confirmar vigência","type":"wfs","url":"https://dadosabertos.cm-almada.pt/WFSDADOSABERTOSURBANISMO/service.svc/get","min":13,"id":"almZpu","label":"Zonas de pressão urbanística","typeName":"gmgml:URB_Zonas_Pressao_urbanistica","color":"#b48c49","docLabels":{"linkDiplomaLegal":"Diploma legal"}},
@@ -3621,6 +3652,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  async function ogcFeatures(s,bbox,signal,munis){return lpOgcSource(s,bbox,signal,munis,()=>ogcRead(s,bbox,signal));}
  async function ogcRead(s,bbox,signal){
+   if(s.d.type==="local"&&s.d.copia){
+     // Camada cuja única fonte é a cópia própria (ficheiros oficiais sem serviço público acessível).
+     const j=await lpMirrorRead({c:s.d.copia[0],s:s.d.copia[1]},bbox,"esriGeometryEnvelope",signal),map=s.d.fieldMap;
+     return {features:map?j.features.map(f=>{const out={};for(const [k,v] of Object.entries(f.properties||{}))if(map[k])out[map[k]]=v;return {...f,properties:out};}):j.features,limited:false};
+   }
    if(s.d.type==="local"){if(!s.cache){let d=await json(s.d.url,signal);const fs=lpCheckPolygonData(d,s.d.remote);if(s.d.minFeatures&&fs.length<s.d.minFeatures)throw Object.assign(Error("Ficheiro incompleto"),{unreadable:true});s.cache=fs;}let b=bbox.split(",").map(Number);let features=s.cache.filter(f=>{let g=f.geometry;if(!g)return false;let pts=g.coordinates.flat(Infinity);let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(let i=0;i<pts.length;i+=2){x0=Math.min(x0,pts[i]);x1=Math.max(x1,pts[i]);y0=Math.min(y0,pts[i+1]);y1=Math.max(y1,pts[i+1]);}return x1>=b[0]&&x0<=b[2]&&y1>=b[1]&&y0<=b[3];});return {features,limited:false};}
    const features=[];
    const srupAreas=s.d.group==="Condicionantes vetoriais DGT"&&!s.d.linear;
@@ -4415,6 +4451,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        if(base&&lpSplitReady(ctx)){
          quick.append(lpEl("strong","",lpAreaLabel(base.construction)+" · hipótese pelo índice global"),
            lpEl("p","lp-note","Área medida × "+base.index.toLocaleString("pt-PT")+". Confirme a faixa junto à via e a área elegível no PDM de Palmela."));
+         {const cv=lpCaveatNote(lpCaveats(ctx));if(cv)quick.append(lpEl("p","lp-note",cv));}
        }else if(!review?.block)lpOfferMoitaLot(quick,ctx,use.value,ctx.total);
        lpUaeDisplay();
      };
@@ -4700,7 +4737,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
           try{const cut=clipUnion(t,parcel,[f]);return cut&&t.area(cut)>=total*.999;}catch{return false;}
         });
         operation.covering=covering.map(f=>Number(f.properties?.objectid));
-        exactLot.properties=lpJoinPalmelaLots([exactLot],covering)[0].properties;
+        exactLot.properties=lpJoinPalmelaLots([exactLot],covering)[0].properties;if(lpEmptyLotValues(exactLot.properties))await lpPalmelaAlvLoad();
       }
       const requestedUse=(previous?.parcel===parcel&&previous.use)||cad?.use||lotOrigin?.use||"";
       lpAreaSnapshot={seq,copyNote:areaNote(),requestedUse,total,lotOverlap,cad,lotOrigin,crusFailed,crusUnreadable,crusPartial:!!crusData?.limited,sourceGaps,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:lpDedupPlans([...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,covering:x.covering,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)}))),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(chosen),sourceIds:chosen.map(x=>x.d.id)};
@@ -6370,7 +6407,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(![...ctx.municipalities||[],...(ctx.zones||[]).map(z=>z.p?.municipio)].some(m=>amlNorm(m||"")==="odivelas"))return false;
    const pos=lpFloodSheetPosition(ctx),box=links?lpEl("div","lp-r-item"):lpDetail("Cheias · confirmar na planta 17 de Odivelas","lp-more");
    const add=(label,url)=>links?links.add(label,url,box):amlLink(box,label,url);
-   box.append(lpEl("p",links?"lp-r-small":"lp-note","Odivelas · falta cruzar a carta de cheias. Compare a REN e a perigosidade de inundação. Se os regimes coincidirem, prevalece o mais restritivo."+
+   box.append(lpEl("p",links?"lp-r-small":"lp-note","Odivelas · a app consulta as zonas de cheia da planta 17 com a geometria de 2024 depositada no SNIT. Falta confirmar na planta em vigor se a alteração mais recente do PDM as mudou. Compare a REN e a perigosidade de inundação. Se os regimes coincidirem, prevalece o mais restritivo."+
      (pos?" Localização aproximada na folha a partir da esquerda e do topo · "+pos.left+"% e "+pos.top+"%.":"")));
    add("Planta 17 · PDF 12,6 MB","https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/11916/1116po_17riscci.pdf"+(pos?.zoom||""));
    add("Regulamento · arts. 44.º e 44.º-A","https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/11915/reg_adapt_fev2026.pdf#page=37");
@@ -6529,7 +6566,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // «É preciso reunião na câmara?» em três níveis (especificação de 17/12/2026, auditada duas vezes fora do repositório).
  // Sim: a ficha não consegue dizer o que se pode construir por uma dúvida que só a câmara esclarece. Recomendada: há resposta, mas depende de apreciação da câmara.
  // Não é preciso: a regra é fixa, mesmo que dê zero. Pareceres de outras entidades não sobem o nível: vão para os documentos. Uma falha de fonte também não.
- const lpMeetingLevels={sim:["Sim","Marque atendimento técnico na Câmara antes de comprar ou projetar e, se avançar, peça informação prévia (PIP)."],recomendada:["Recomendada","A resposta depende de apreciação da Câmara: confirme num atendimento técnico ou com um pedido de informação prévia (PIP)."],nao:["Não é preciso","As regras aplicáveis dão uma resposta fixa. Bastam os documentos indicados."]};
+ const lpMeetingLevels={sim:["Sim","Marque atendimento técnico na Câmara antes de comprar ou projetar e, se avançar, peça informação prévia (PIP)."],recomendada:["Recomendada","A resposta depende de apreciação da Câmara: confirme num atendimento técnico ou com um pedido de informação prévia (PIP)."],nao:["Não é preciso","As regras aplicáveis dão uma resposta fixa. Bastam os documentos indicados."],parecer:["Não é preciso","A Câmara não tem margem de decisão aqui, mas a ficha depende dos pareceres ou confirmações indicados nas condicionantes."],confirmar:["Por confirmar","A consulta não respondeu por completo. Repita-a ou confirme na Câmara antes de decidir."]};
  const lpMeetingDocs=[[/\bren\b/,"CCDR LVT","REN: delimitação à escala do terreno e, se aplicável, comunicação prévia ou autorização"],[/\bran\b/,"Entidade Regional da RAN","Parecer prévio para uso não agrícola"],
    [/inunda|cheia|galgamento|erosao|dominio publico hidrico|^poc|capta[cç]|albufeira|arriba/,"APA (ARH)","Parecer ou título de utilização dos recursos hídricos"],[/natura|\bzpe\b|\bzec\b|areas protegidas|sobreir|sobro|regime florestal|arvores de interesse/,"ICNF","Parecer (área protegida, Rede Natura, regime florestal, sobreiro ou árvore de interesse público)"],
    [/patrimonio|imoveis classificados|zonas? especia(?:l|is) de protecao/,"Património Cultural, I. P.","Parecer em zona de proteção de imóvel classificado"],[/rede rodoviaria|rede ferroviaria/,"Infraestruturas de Portugal","Parecer ou autorização na zona de servidão de estrada ou ferrovia"],
@@ -6544,8 +6581,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(munis.size>1)sim.push("O terreno fica em dois concelhos.");
    if(H.top==="mp"){sim.push("Há medidas preventivas ou suspensão de plano na área.");doc("Câmara Municipal","Aviso das medidas preventivas, planta, prazo e informação sobre a pretensão");}
    if(H.top==="alvara?"){sim.push("O terreno pode pertencer a um loteamento e o lote não está confirmado.");doc("Câmara Municipal","Alvará de loteamento, aditamentos e planta de síntese");}
-   if(H.top==="alvara")doc("Câmara Municipal","Certidão do alvará, aditamentos e planta de síntese");
-   if(H.top==="pp"||H.top==="pu")doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");
+   if(H.top==="alvara"){doc("Câmara Municipal","Certidão do alvará, aditamentos e planta de síntese");if((c.hits||[]).some(h=>h.d.scope==="lot"&&h.features.some(f=>lpEmptyLotValues(f.properties||{}))))rec.push("O lote não tem parâmetros publicados: confirmar no alvará o que vale para o lote.");}
+   if(H.top==="pp"||H.top==="pu"){doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");if(lpPlanBare(c).length)rec.push("Há um plano de pormenor ou de urbanização em vigor cujas regras a app ainda não tem.");}
    if(c.zones.some(z=>z.versionUnique===false))sim.push("As plantas oficiais não coincidem neste terreno.");
    if(c.zones.some(lpZoneGap)||(decision?.reasons||[]).includes("Qualificação funcional insuficiente")){sim.push("Falta saber a subcategoria que fixa os parâmetros.");doc("Câmara Municipal","Extrato da planta de ordenamento com a subcategoria do terreno");}
    for(const h of hits){
@@ -6555,13 +6592,18 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      else if(/uopg|\bunop\b|unidades? de execucao/.test(l)&&H.top==="pdm"){rec.push("Dentro de unidade operativa ou de execução: confirmar os termos de referência e a programação.");doc("Câmara Municipal","Ficha ou termos de referência da unidade (UOPG ou unidade de execução)");}
      if(lpReportKind(h)!=="restriction"||h.d.renChange||lpRenExcluded(h))continue;
      const reserve=/\bren\b|\bran\b/.test(l),flood=/inunda|cheia/.test(l)&&!/1\.?000/.test(l);
+     if((reserve||flood)&&!urban&&c.zones.some(z=>z.p?.classe_2021==="Solo Urbano"||/^solo urbano/i.test(z.p?.designacao_no_plano||"")))rec.push((reserve?"REN ou RAN":"Zona inundável")+" no terreno: falta localizá-la face à parte urbana.");
      if((reserve||flood)&&urban)(most(h)?sim:rec).push(reserve?(most(h)?"REN ou RAN na maior parte do solo urbano: confirmar a exclusão ou o uso admitido.":"REN ou RAN em parte do terreno: confirmar a área livre."):(most(h)?"Zona inundável em mais de metade do terreno.":"Zona inundável em parte do terreno."));
    }
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
    if(!c.point&&munis.size===1&&c.zones.length>1){const areas=c.zones.map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20)rec.push("O terreno tem zonas com regras diferentes.");}
-   if(lpRenGap(c)||lpRanGap(c)){rec.push((lpRenGap(c)?"REN":"RAN")+" por confirmar: o concelho não tem carta vetorial publicada.");doc("Câmara Municipal",(lpRenGap(c)?"REN":"RAN")+": delimitação à escala do terreno");}
-   const level=sim.length?"sim":rec.length?"recomendada":"nao",reasons=[...new Set([...sim,...rec])].slice(0,3);
-   return {level,label:lpMeetingLevels[level][0],text:lpMeetingLevels[level][1],reasons,docs:[...docs.values()]};
+   if(lpRenGap(c)||lpRanGap(c)){const w=[lpRenGap(c)&&"REN",lpRanGap(c)&&"RAN"].filter(Boolean).join(" e ");rec.push(w+" por confirmar: o concelho não tem carta vetorial publicada.");doc("Câmara Municipal",w+": delimitação à escala do terreno");}
+   // Fontes em falta não sobem o nível, mas impedem um «não é preciso».
+   const gaps=[...new Set([...(c.missing||[]),...(c.hits||[]).filter(h=>h.limited&&lpReportKind(h)!=="omit").map(h=>h.d.label)])];
+   let level=sim.length?"sim":rec.length?"recomendada":"nao",kind=level;const reasons=[...new Set([...sim,...rec])].slice(0,3);
+   if(level==="nao"&&gaps.length){kind="confirmar";reasons.push("Sem resposta completa: "+gaps.slice(0,3).join("; ")+(gaps.length>3?" e mais "+(gaps.length-3):"")+".");}
+   else if(level==="nao"&&!lpInterpretGate(c).ok)kind="parecer";
+   return {level:kind==="confirmar"?"confirmar":level,label:lpMeetingLevels[kind][0],text:lpMeetingLevels[kind][1],reasons,docs:[...docs.values()]};
  }
  function lpMeetingLine(m){return "Reunião na Câmara: "+m.label+". "+(m.reasons.length?m.reasons.join(" ")+" ":"")+m.text;}
  function lpMeetingDocList(m){const by=new Map();for(const [who,what] of m.docs){if(!by.has(who))by.set(who,[]);by.get(who).push(what);}return [...by].map(([who,list])=>who+": "+list.join("; ")+".");}
@@ -7159,7 +7201,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // null = condicionante que pode proibir o uso ou reduzir a área e que suspende o cenário: REN, RAN, cheias, domínio hídrico, orla costeira, área protegida,
  // sobreiro (DL 169/2001), regime florestal, servidão militar, captações (DL 382/99), estradas e ferrovia (zonas non aedificandi), incêndio alto ou sem classe.
  // Em solo rústico só a servidão aeronáutica e a zona de proteção do património ficam como ressalva (auditoria de 17/12/2026).
- const lpParecerTable=[[/aeronau|aeroporto/,"da ANAC ou da Força Aérea (aeródromos militares)",true],[/patrimonio|imoveis classificados|zonas? especia(?:l|is) de protecao/,"da Património Cultural, I. P., ou da Câmara (a zona de proteção pode impedir construção)",true],[/natura|\bzpe\b|\bzec\b/,"do ICNF",false],[/marcos? geodesic/,"da DGT",true]];
+ const lpParecerTable=[[/aeronau|aeroporto/,"da ANAC ou da Força Aérea (aeródromos militares)",true],[/zonas? (?:gera(?:l|is)|especia(?:l|is)) de protecao|zonas? de protecao de imoveis|patrimonio.*zonas? de protecao/,"da Património Cultural, I. P., ou da Câmara (a zona de proteção pode impedir construção)",true],[/natura|\bzpe\b|\bzec\b/,"do ICNF",false],[/marcos? geodesic/,"da DGT",true]];
  function lpAllUrban(c){const z=c?.zones||[];return z.length>0&&z.every(x=>/^solo urbano/.test(amlNorm(x.p?.classe_2021||"")));}
  function lpParecer(h,urban=false){const n=amlNorm(h?.d?.label||"");if(h?.d?.linear||/medidas preventivas|suspens|\bren\b|\bran\b|inunda|cheia|galgamento|erosao|dominio publico|^poc|albufeira|arriba|areas protegidas/.test(n))return null;
    if(h.d.id==="firev"){const o=lpRiskOrder(h);return urban&&(o===2||o===5)?"":null;}if(/incendio/.test(n))return null;
@@ -7187,7 +7229,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const done=id=>ids.has(id)&&!(c.missing||[]).includes(byId.get(id)?.label),hit=id=>(c.hits||[]).some(h=>h.d.id===id),floods=["flood20","flood100f","flood100c","flood1000"];
    if(floods.every(done)&&!floods.some(hit))out.noData.push("cheias fora das zonas de risco cartografadas pela APA");
    if(done("augiDgt")&&!hit("augiDgt"))out.noData.push("AUGI (o levantamento da DGT é parcial)");
-   {const srup=["aero","militar","arvores","agua","road","rail","elec"].filter(done);if(srup.length&&!srup.some(hit))out.noData.push("servidões da DGT (inventário não exaustivo)");}
+   {const srup=["aero","militar","arvores","agua","road","rail","elec"].filter(done);if(srup.some(id=>!hit(id)))out.noData.push("servidões da DGT (inventário não exaustivo)");}
    return out;
  }
  function lpCoverageLines(v){const l=[];if(v.noData.length)l.push("Sem dados oficiais completos · "+v.noData.join("; ")+". Não ter resultado não prova que não existe.");if(v.unqueried.length)l.push("Sem consulta automática · "+v.unqueried.join("; ")+". Veja no mapa ou confirme na Câmara.");return l;}
@@ -7498,7 +7540,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(lpLegalVersion(p).date!==review.date||amlNorm(p.situacao_pdm||"")!=="vigente")return null;
    // Só a lacuna de cobertura REN admite a ilustração. Uma incidência conhecida mantém o bloqueio.
    const gate=lpInterpretGate(c,{area});
-   if(gate.reasons.some(reason=>reason!=="Cobertura territorial da REN por confirmar."))return null;
+   if(gate.reasons.some(reason=>reason!=="Cobertura territorial da REN por confirmar.")||(gate.caveats||[]).some(x=>!/^REN por confirmar/.test(x)))return null;
    const base=c.point?area:c.total;
    if(!Number.isFinite(base)||base<=0||!Number.isFinite(base*8))return null;
    return {base,volume:base*8,footprint:base*review.pct/100,paving:base*.25,green:base*.10,ren:!!lpRenGap(c)};
@@ -8037,7 +8079,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(lpUseSelect.value!=="Habitação"||lpOpSelect.value!=="Construção nova")return null;
    const estimate=floors*lpFloorMetres;
    const result={estimate};
-   if(!c||!lpInterpretGate(c,{},false,{declared:true}).ok)return result;
+   const gate=c?lpInterpretGate(c,{},false,{declared:true}):null;
+   // Uma servidão aeronáutica pode limitar a altura: sem parecer, não se compara com a altura da regra.
+   if(!gate?.ok||(gate.caveats||[]).some(x=>/aeron|aeroporto/i.test(x)))return result;
    const p=c.zones[0].p,rule=lpRuleMatch(p);
    if(rule)return {...result,meters:rule.height,floors:rule.floors,source:"Palmela · "+rule.code+" · art. 62.º"};
    const data=lpReadContextFields(c);
@@ -9235,7 +9279,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(lot&&!documented&&!specificLot){
      const evidence=lp247Evidence(lot);
      if(evidence){capacity.append(lpEl("p","lp-r-small",evidence.text));for(const [label,url] of evidence.links)links.add(label,url,capacity);}
-     if(lpEmptyLotValues(lot.properties))capacity.append(lpEl("p","lp-r-small","Áreas e parâmetros a zero no SIG. Confirmar os valores no título antes de calcular."));
+     if(lpEmptyLotValues(lot.properties)){const read=lpPalmelaLotRead(lot.properties,lpPalmelaAlv.d);
+       if(read){if(read.rows.length){capacity.append(lpEl("strong","","Lote · valores lidos no alvará"));lpReportTable(capacity,read.rows);}capacity.append(lpEl("p","lp-r-small",read.note));}
+       else capacity.append(lpEl("p","lp-r-small","Áreas e parâmetros a zero no SIG. Confirmar os valores no título antes de calcular."));}
      const id=lotInfo.v,identity=[id["N.º do lote"]?"Lote "+id["N.º do lote"]:"",id["Alvará n.º"]?"Alvará n.º "+id["Alvará n.º"]:"",id["Data do alvará"]||id["Ano do alvará"]||"",id["Processo"]?"Processo "+id["Processo"]:""].filter(Boolean).join(" · ");if(identity)capacity.append(lpEl("strong","",identity));}
    else if(!specificLot&&!lotReference?.check175&&!documented&&permitHits.length)capacity.append(lpEl("p","lp-r-small","Loteamento incidente: não foi identificado um lote individual inequívoco. Não atribuir os parâmetros do perímetro ao prédio."));
    if(lotParams.length){capacity.append(lpEl("p","lp-r-small",ctx.point?"Parâmetros do lote individual que contém o ponto — confirmar se corresponde ao prédio.":"Parâmetros do lote individual — correspondência geométrica quase integral (≥ 99,9% nos dois sentidos)."));lpReportTable(capacity,lotParams.sort((a,b)=>lpReportMetricRank(a[0])-lpReportMetricRank(b[0])));capacity.append(lpEl("p","lp-r-small","Valores do SIG; vigência e aplicabilidade do título por confirmar."));const n=lpPick(lot.properties,"areaedif");if(!ctx.point&&n!==null&&/^(?:\d+(?:[.,]\d+)?)$/.test(String(n).trim()))lotMax=Number(String(n).replace(",","."));}

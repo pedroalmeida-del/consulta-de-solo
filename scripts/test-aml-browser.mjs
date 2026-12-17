@@ -144,6 +144,8 @@ async function installRoutes(context, state, vendor) {
     if (url.origin === origin) {
       if (url.pathname === '/') return route.fulfill({body: html, contentType: 'text/html; charset=utf-8'});
       // Os percursos simulam os serviços oficiais. A cartografia própria tem provas próprias em validate-map.
+      // As camadas de Odivelas só existem na cópia própria: aqui respondem sem elementos.
+      if (/^\/data\/cartografia\/odivelas\/[^/]+\/index\.json$/.test(url.pathname)) return route.fulfill({json: {tile_graus: 0.04, niveis: 4, calc: []}});
       if (url.pathname.startsWith('/data/cartografia/')) return route.fulfill({status: 404});
       // Os pontos de teste são fictícios: os limites reais dos PP e PU (SNIT) são trocados por polígonos fictícios longe dos pontos. A lógica dos planos é provada em validate-map.
       if (/^\/data\/aml-p[pu]-limites\.geojson$/.test(url.pathname)) return route.fulfill({json: {type: 'FeatureCollection', features: Array.from({length: 100}, (_, i) => ({type: 'Feature', properties: {idigt: -1 - i, nome: 'Plano fictício fora de Portugal'}, geometry: {type: 'Polygon', coordinates: [[[i, 0], [i + .001, 0], [i + .001, .001], [i, .001], [i, 0]]]}}))}});
