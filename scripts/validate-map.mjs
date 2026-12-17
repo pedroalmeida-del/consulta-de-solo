@@ -24,7 +24,7 @@ for(const f of fs.readdirSync('data').filter(n=>n.endsWith('.json')))read('data/
 const b=read('data/aml-snit-reconciliation.json'),r=read('data/aml-pdm-parameter-rules.json'),c=read('data/aml-crus-designation-coverage.json'),m=read('data/aml-document-coverage-manifest.json');
 assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
 // Envolvente declarada: só regras sem cálculo automático, com fundamento no artigo da própria regra.
-{const flagged=r.rules.filter(x=>x&&x.envolvente);assert.equal(flagged.length,5);
+{const flagged=r.rules.filter(x=>x&&x.envolvente);assert.equal(flagged.length,10);
  for(const x of flagged){assert.equal(x.automaticCapacity,false,x.id);assert.match(x.envolvente.basis,/^Art\. \d+\.º/u);assert(x.article.includes(x.envolvente.basis.match(/\d+\.º/u)[0])||/–/u.test(x.article),x.id);
   if('maxFloors' in x.envolvente)assert(Number.isInteger(x.envolvente.maxFloors)&&x.envolvente.maxFloors>0);}}
 const {records:sheets,instrumentIndex}=read('data/aml-plan-catalog.json');
