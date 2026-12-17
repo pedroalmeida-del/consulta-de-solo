@@ -1456,6 +1456,10 @@
   amlDocs.sintra.push(["UE — serviço de cartografia municipal (acesso direto requer autenticação)","https://sig.cm-sintra.pt/MuniSIG/REST/sites/INTER_PlanosOnline/map/mapservices/104"]);
   amlDocs.oeiras.push(["PP — catálogo oficial e GeoJSON","https://dados.gov.pt/pt/datasets/instrumentos-gestao-territorial-planos-de-pormenor/"],["PU — catálogo oficial e GeoJSON","https://dados.gov.pt/pt/datasets/instrumentos-gestao-territorial-planos-de-urbanizacao/"],["UE — catálogo oficial e GeoJSON","https://dados.gov.pt/pt/datasets/instrumentos-de-gestao-do-territorio-unidades-de-execucao/"],["ARU — catálogo WFS oficial","https://dados.gov.pt/pt/datasets/instrumentos-gestao-territorial-areas-de-reabilitacao-urbana-aru/"]);
   amlDocs.amadora.push(["PU / PP — visualizador municipal","https://geoportal.cm-amadora.pt/files_geoportal/servico_06_PMOTS_PU_PP.html"]);
+  amlDocs.amadora.push(["PDM integrado — arts. 41.º a 53.º · conferir alterações, incluindo o art. 52.º","https://geoportal.cm-amadora.pt/files_site_internet/PDM_site_regulamento_integrado/mainPDM.html#041"]);
+  amlDocs.almada.push(["Ordenamento — esquema das 14 UNOP · orientação sem delimitação da parcela","https://www.cm-almada.pt/sites/default/files/2026-12/PDM_Orde2_2026.pdf"]);
+  amlDocs.mafra.push(["PDM — núcleos de nível I, II e III por nome · anexo I, pp. 458–460","https://files.diariodarepublica.pt/2s/2023/03/051000000/0033900490.pdf#page=120"]);
+  amlDocs.alcochete.push(["Proposta de revisão de 2026 — plantas de ordenamento · confirmar o PDM eficaz","https://www.cm-alcochete.pt/ListaDocumentos/n5-plantas-de-ordenamento"]);
   amlDocs.barreiro.push(["Novo geoportal municipal (novembro de 2026)","https://geoportal.cm-barreiro.pt/"]);
   amlDocs.sesimbra.push(["GeoSesimbra — informação geográfica","https://geosesimbra.cm-sesimbra.pt/"]);
   amlDocs.setubal.push(["Geoportal de Setúbal — alvarás e instrumentos","https://sig.mun-setubal.pt/websigsetubal"]);
@@ -2682,11 +2686,46 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const states=new Set(main.map(y=>y.situacao));
    return {rows,found,mismatch,code:found?main[0].subzona:null,level,state:found&&states.size===1?main[0].situacao||null:null};
  }
+ // O serviço devolve atributos sem limites. Referência exclusiva do ponto, sem alimentar regras.
+ let lpMontijoLast;
+ function lpMontijoReference(host,lon,lat){
+   const base="https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM_SIG/MapServer";
+   const geometry=lon+","+lat;
+   const box=lpEl("div","lp-montijo-reference lp-note");host.append(box);
+   const show=text=>{
+     box.textContent=text+" ";
+     const a=lpEl("a","","PDM municipal do Montijo");a.href=base;a.target="_blank";a.rel="noopener noreferrer";box.append(a);
+   };
+   show("Subzona do ponto por confirmar.");
+   if(lpMontijoLast?.geometry!==geometry||Date.now()-lpMontijoLast.time>120000){
+     const params=new URLSearchParams({where:"1=1",geometry,geometryType:"esriGeometryPoint",inSR:"4326",spatialRel:"esriSpatialRelIntersects",returnGeometry:"false",outFields:"*",f:"json"});
+     const request=Promise.allSettled([303,304,305,307,308].map(async id=>{
+       const response=await fetch(base+"/"+id+"/query?"+params,{signal:AbortSignal.timeout(8500)});
+       if(!response.ok)throw Error();
+       const data=await response.json();
+       if(data.error||data.exceededTransferLimit||!Array.isArray(data.features))throw Error();
+       return data.features.map(({attributes:a})=>{
+         if(!a?.["CÓDIGO"]||!a["DESCRIÇÃO"])throw Error();
+         return a["CÓDIGO"]+" · "+a["DESCRIÇÃO"]+" (camada "+id+")";
+       });
+     })).then(results=>{
+       const rows=[...new Set(results.flatMap(r=>r.value||[]))];
+       const partial=results.some(r=>r.status==="rejected");
+       if(!rows.length)return partial?"Consulta de subzonas incompleta. Confirme na planta.":"Sem correspondência nas cinco camadas consultadas. Confirme na planta.";
+       return "Referência apenas no ponto · "+rows.join(" / ")+". "+(partial?"Consulta incompleta. ":"")+(rows.length>1?"Sobreposição a confirmar. ":"")+"Confirme o nível e os limites na planta antes de calcular.";
+     });
+     lpMontijoLast={geometry,time:Date.now(),request};
+   }
+   lpMontijoLast.request.then(show);
+   return box;
+ }
  function lpSubzoneAttach(host,p,lon,lat){
    const m=amlNorm(p?.municipio||""),src=lpSubzoneSources[m];
    // O botão junto da classificação só aparece no concelho com planta integrada (as caixas dos concelhos vizinhos sobrepõem-se).
    if(p?.municipio){lpSubzoneMap.pointM=m;const t=document.getElementById("lp-subzone-toggle");if(t)t.style.display=src?"":"none";}
-   if(!host||!src||!Number.isFinite(lon)||!Number.isFinite(lat))return null;
+   if(!host||!Number.isFinite(lon)||!Number.isFinite(lat))return null;
+   if(m==="montijo")return lpMontijoReference(host,lon,lat);
+   if(!src)return null;
    const box=lpEl("div","lp-subzone");host.append(box);
    const fill=features=>{
      const {rows,found,mismatch,code,state,level}=lpSubzoneRows(m,features,lon,lat,p.designacao_no_plano);box.replaceChildren();

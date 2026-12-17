@@ -19,6 +19,8 @@ Mantém a tarefa em curso até a validares ou encontrares um bloqueio. Encaixa c
 
 ### Registo de lacunas para o utilizador
 
+Codex e Claude editam só os CSV de bloqueios e histórico em docs/registo-lacunas*.csv. Preserva «Registado por» ao mover uma linha e distingue a obtenção do documento da validação urbanística. Em fontes_url guarda um objeto JSON com as ligações HTTPS das colunas D (fontes), E (resultado), K (nota) e O (método no histórico). Com Python e XlsxWriter 3.3.5 executa `python scripts/registo-lacunas.py` e depois `python scripts/registo-lacunas.py --check`. Publica [o Excel](docs/registo-lacunas.xlsx) com os CSV no mesmo commit.
+
 O registo de lacunas (`docs/registo-lacunas.csv`) é comum ao Codex e ao Claude Code e contém apenas bloqueios efetivos: casos já tentados várias vezes, por métodos diferentes, sem sucesso, em que a intervenção do utilizador pode desbloquear o trabalho ou em que a dificuldade continua significativa depois de esgotadas as alternativas razoáveis. Tarefas por fazer, documentos por ler, ficheiros por descarregar, pesquisas incompletas e problemas ainda resolúveis autonomamente ficam na [fila](docs/orquestracao/fila.json). Cada linha indica o que falta, as fontes e métodos tentados, a dificuldade de 0 a 100 %, o impacto na aplicação e, numa coluna própria, o que o utilizador precisa de fazer. Ordena por impacto e, dentro do mesmo impacto, por dificuldade decrescente. Quando uma lacuna for resolvida, retira-a da lista ativa e preserva o histórico no repositório, com a data, o método e quem a resolveu: Codex, Claude ou utilizador e, no caso dos dois primeiros, o modelo e o esforço usados.
 
 ## Melhoria contínua da orquestração
