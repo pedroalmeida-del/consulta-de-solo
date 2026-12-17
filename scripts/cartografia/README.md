@@ -1,0 +1,19 @@
+# Cartografia própria
+
+Cópias datadas das camadas oficiais que a ficha consulta por ArcGIS, em quadrículas estáticas (`data/cartografia/<conjunto>/<camada>/calc/<nível>_<tx>_<ty>.geojson`). A app lê `data/cartografia/indice.json` para saber que camadas têm cópia.
+
+- **Reserva** (DGT, APA, Lisboa, Mafra, Montijo, Palmela): o serviço oficial tem 4 s para responder por inteiro. Se falhar ou demorar, serve a cópia.
+- **Corrida** (Loures, Seixal): a cópia é pedida ao mesmo tempo e o oficial tem 1,5 s. Se o oficial responder, prevalece e confirma a cópia.
+- Uma divergência entre a cópia e o oficial deixa a camada «por confirmar» e, até recarregar a página, essa camada usa só o oficial.
+- A ficha e o PDF dizem, numa linha, quantas camadas vieram da cópia, de que entidade e com que data.
+
+## Atualizar
+
+1. `python3 scripts/cartografia/mirror_arcgis.py scripts/cartografia/mirror_sources_<conjunto>.json <pasta>/<conjunto>` recolhe e valida cada camada (campos, número de elementos, área e extensão dentro de ±2 %).
+2. `node scripts/cartografia/importar-copia.mjs <pasta>` copia só as camadas que a app usa. Camadas com o mesmo conteúdo guardam-se uma vez. Uma camada que não traga todos os elementos da fonte (por exemplo, registos sem geometria) fica só no oficial.
+3. `node scripts/cartografia/build-indice.mjs` refaz o índice.
+4. `node scripts/validate-map.mjs` confere índice, quadrículas e regras. `node scripts/test-cartografia-live.mjs` prova no navegador, com rede real, a sinalização de divergências.
+
+Os conjuntos nacionais estão recortados à AML (`bbox` no ficheiro de fontes). Fora do recorte a cópia não responde.
+
+A cópia da DGT (AUGI e regime florestal) foi recolhida em 17/12/2026 com o certificado do servidor expirado e validada em conteúdo. O manifesto regista-o em `tls_verificado`. A recolha normal usa sempre verificação TLS.
