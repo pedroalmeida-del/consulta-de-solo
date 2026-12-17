@@ -29,6 +29,7 @@ assert.deepEqual(
   coverage.municipalities.map((entry) => entry.municipio).sort(),
 );
 
+const theoryShown = new Set();
 const fixtures = spatialSample.results.flatMap((sample) => {
   assert.equal(sample.status, 'classe_verificada', sample.municipio);
   assert(sample.pt.length === 2 && sample.pt.every(Number.isFinite), sample.municipio);
@@ -286,8 +287,13 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   }
   if(['almada','amadora'].includes(fixture.municipio)&&/consolidad|^espaço urbano$/iu.test(fixture.designation))assert(asked,'Pergunta da envolvente em '+fixture.municipio);
   if(['oeiras','lisboa','seixal'].includes(fixture.municipio))assert(!asked,'Sem pergunta da envolvente em '+fixture.municipio);
+  // Cenário pela regra: só com área indicada e só em regras com valores conferidos; nunca como capacidade autorizada.
+  const theory=page.locator('#lp-point-quick .lp-theory'),hasTheory=await theory.count()>0;
+  if(hasTheory){const t=await theory.first().innerText();assert.match(t,/Cenário pela regra · não é capacidade autorizada/u);assert.match(t,/Área indicada\s+1\s?000 m²/u);assert.match(t,/O que limita: /u);assert.match(t,/Art\. \d+\.º/u);assert.equal(await theory.first().locator('.lp-metric').count(),0);theoryShown.add(fixture.municipio);}
+  if(['lisboa','oeiras','almada','amadora','barreiro'].includes(fixture.municipio))assert(!hasTheory,'Sem cenário pela regra em '+fixture.municipio);
   await preview(page);
   const report = page.locator('#lp-preview-content');
+  if(hasTheory)assert.match(await report.innerText(),/Cenário pela regra · não é capacidade autorizada[\s\S]*O que limita: /u);else assert.doesNotMatch(await report.innerText(),/Cenário pela regra/u);
   if(asked)assert.match(await report.innerText(),/Estimativa pela envolvente, a confirmar com a câmara · prédios vizinhos declarados com 3 pisos/u);
   else assert.doesNotMatch(await report.innerText(),/Estimativa pela envolvente/u);
   const identity = report.locator(':scope > p').first();
@@ -4718,6 +4724,7 @@ async function run() {
     observations: evidence, ren, problems,
   }, null, 2));
   console.log(limits);
+  for(const m of ['loures','odivelas','alcochete','moita'])assert(theoryShown.has(m),'Cenário pela regra em falta em '+m);
   console.log(`${new Set(evidence.map(({municipio}) => municipio)).size}/18 municípios e ${evidence.length}/${fixtures.length} variantes chegaram à ficha e ao relatório.`);
   assert.equal(problems.length, 0, problems.join('\n'));
 }
