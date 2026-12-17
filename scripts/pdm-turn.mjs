@@ -5,7 +5,7 @@ import {existsSync,readFileSync,writeFileSync,unlinkSync} from 'node:fs';
 
 // A cooperative mutex across clones. No checkout, reset or forced update.
 // A reserva caduca sem sinal de vida: `check` renova-o; passado o prazo, o outro orquestrador pode reservar.
-const ttlMin=Number(process.env.PDM_TURN_TTL_MIN)>0?Number(process.env.PDM_TURN_TTL_MIN):90,beatMin=Math.min(10,ttlMin/3);
+const ttlMin=Number(process.env.PDM_TURN_TTL_MIN)>0?Number(process.env.PDM_TURN_TTL_MIN):10,beatMin=Math.min(10,ttlMin/3);
 const ageMin=state=>(Date.now()-Date.parse(state.seen||state.utc))/60000;
 const expired=state=>!!state.owner&&!(ageMin(state)<ttlMin);
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',input:'',stdio:['pipe','pipe','pipe']}).trim();
