@@ -275,8 +275,21 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   const quickText = normalize(await zone.innerText());
   assert(quickText.includes(fixture.municipio), `Concelho na ficha rápida: ${quickText}`);
   assert(quickText.includes(normalize(fixture.designation)), `Designação na ficha rápida: ${quickText}`);
+  // Pergunta opcional da envolvente: só nas regras marcadas; a estimativa nunca entra nas linhas de parâmetros.
+  const neighbour=page.locator('.lp-neighbour:visible').first(),asked=await neighbour.count()>0;
+  if(asked){
+    assert.equal(await neighbour.locator('.lp-neighbour-out').innerText(),'','Sem estimativa antes de responder');
+    await neighbour.locator('input').fill('3');
+    const estimate=await neighbour.locator('.lp-neighbour-out').innerText();
+    assert.match(estimate,/Estimativa, a confirmar com a câmara/u);assert.match(estimate,/Pisos de referência\s+[1-3] pisos?/u);
+    assert.equal(await neighbour.locator('.lp-metric').count(),0,'Estimativa fora das linhas de parâmetros');
+  }
+  if(['almada','amadora'].includes(fixture.municipio)&&/consolidad|^espaço urbano$/iu.test(fixture.designation))assert(asked,'Pergunta da envolvente em '+fixture.municipio);
+  if(['oeiras','lisboa','seixal'].includes(fixture.municipio))assert(!asked,'Sem pergunta da envolvente em '+fixture.municipio);
   await preview(page);
   const report = page.locator('#lp-preview-content');
+  if(asked)assert.match(await report.innerText(),/Estimativa pela envolvente, a confirmar com a câmara · prédios vizinhos declarados com 3 pisos/u);
+  else assert.doesNotMatch(await report.innerText(),/Estimativa pela envolvente/u);
   const identity = report.locator(':scope > p').first();
   assert(normalize(await identity.innerText()).startsWith(fixture.municipio + ' · ponto '),
     `Localização do relatório: ${await identity.innerText()}`);
