@@ -30,7 +30,8 @@ async function request(url){
   return j;
 }
 function query(d,json,geometry,type='esriGeometryPoint'){
-  const ctx=vm.createContext({params,json});
+  // Esta auditoria mede o serviço oficial: a cartografia própria fica desligada.
+  const ctx=vm.createContext({params,json,get:async()=>{throw Error('Cópia desligada');}});
   vm.runInContext(src,ctx);
   return ctx.arcFeatures({d},geometry,type);
 }
