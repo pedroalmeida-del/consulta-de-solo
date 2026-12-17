@@ -337,12 +337,12 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   }
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
   const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
-  const warning = 'REN · cobertura vetorial da DGT por confirmar';
+  const warning = 'REN · sem vetor oficial';
   // O ponto 18153 fica fora da janela da peça 828. Em 18224 testamos as duas folhas.
   const sheets=({amadora:1,loures:1,sesimbra:1})[fixture.municipio]??0;
   const ranGap=['lisboa','amadora'].includes(fixture.municipio);
   for(const scope of [page.locator('#lp-pq-findings'),report]){
-    assert.equal((await scope.innerText()).includes('RAN · cobertura por confirmar'),ranGap);
+    assert.equal((await scope.innerText()).includes('RAN · sem vetor oficial'),ranGap);
     assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href$="/localizacao-predio-face-a-ran/"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
@@ -425,7 +425,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.match(details,/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
     assert.match(details,/Capacidade máxima não determinada/);
-    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · cobertura vetorial da DGT por confirmar/);
+    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · sem vetor oficial/);
   }
   return item;
 }
@@ -645,7 +645,7 @@ async function verifyReserveSheet({page,select}){
     await preview(page);
     assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
     assert.equal((await pdf.innerText()).includes("Não foi possível abrir a imagem agora."),failed);
-    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · cobertura vetorial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
+    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem vetor oficial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
     assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado/);
     await closeDialogs(page);
   };
@@ -1371,10 +1371,10 @@ async function verifyRanParcel({page,select}){
       name:'ran-simulada.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample))),
     });
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
-    const results=page.locator('#aml-area-results'),warning=/RAN · cobertura por confirmar em Lisboa/;
+    const results=page.locator('#aml-area-results'),warning=/RAN · sem vetor oficial em Lisboa/;
     assert.match(await results.locator('.lp-decision').innerText(),warning);
     const audit=await results.locator('.lp-area-audit').textContent();
-    assert.match(audit,/RAN — área vetorial\s*Cobertura municipal por confirmar/);
+    assert.match(audit,/RAN — área vetorial\s*Sem vetor oficial · peça a delimitação/);
     assert.doesNotMatch(audit,/RAN — área vetorial\s*0 m²/);
     await page.locator('#aml-export').evaluate(b=>b.click());
     await page.locator('#lp-report-generate').click();

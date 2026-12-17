@@ -527,7 +527,7 @@ for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra'])
  assert(!env.interpretGate({...noRen,point:true},{area:1000}).ok);
  // Sem carta vetorial publicada, a capacidade fica suspensa, mas a ficha mantém o que o PDM diz e indica a REN por confirmar.
  assert.match(env.reportDecision(noRen).status,/Potencial condicionado/);
- assert.match(env.reportDecision(noRen).reasons.join(' '),/REN · cobertura vetorial/);
+ assert.match(env.reportDecision(noRen).reasons.join(' '),/REN · sem vetor oficial/);
  assert.match(env.reportDecision({...noRen,missing:['REN']}).status,/Viabilidade não determinada/);
  assert.match(env.reportDecision({...noRen,pending:1}).status,/Viabilidade não determinada/);
  assert.match(env.reportDecision({...noRen,residuals:['CRUS · outra classificação']}).status,/Viabilidade não determinada/);
@@ -591,11 +591,44 @@ for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
    const terrain={...ctx,point};
    assert.match(env.interpretGate(terrain,{area:1000}).reasons.join(' '),/territorial da RAN/);
    assert.match(env.reportDecision(terrain).status,/Potencial condicionado/);
-   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · cobertura por confirmar/);
+   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · sem vetor oficial em (Lisboa|Amadora)\. Peça a delimitação\./);
    assert.match(env.reportNextAction(terrain),/RAN/);
    const suspension={...terrain,hits:[{d:{label:'Medidas preventivas e suspensão'}}]};
    assert.match(env.reportNextAction(suspension),/medidas preventivas/);
  }
+}
+// REN da DGT: «Áreas de exclusão» não são REN, a carta é datada e uma REN anterior ao PDM em solo urbano fica por confirmar.
+{
+ const feat=(tipologia,serv_data,serv_lei,extra={})=>({type:'Feature',geometry:{type:'Polygon',coordinates:[]},properties:{tipologia,serv_data,serv_lei,...(tipologia==='Áreas de exclusão'?{lpExclusao:true}:{}),...extra}});
+ const hit=(...features)=>({d:{id:'renv',label:'REN — área vetorial'},features});
+ const zone=(date,municipio='Cascais')=>({...gateBase.zones[0],p:{...gateBase.zones[0].p,municipio,classe_2021:'Solo Urbano',data_pub_origem:date}});
+ const ren=feat('Reserva Ecológica Nacional','2016-01-18T00:00:00+00:00','PORTARIA 3/2016'),exc=feat('Áreas de exclusão','2024-06-20T00:00:00+00:00','AVISO 12668/2024/2');
+ // Exclusão sozinha é contexto; com REN conta a REN.
+ assert.equal(env.reportKind(hit(exc)),'context');
+ assert.equal(env.reportKind(hit(ren)),'restriction');
+ assert.equal(env.reportKind(hit(ren,exc)),'restriction');
+ const alone=env.reportDecision({...gateBase,municipalities:['cascais'],hits:[hit(exc)]});
+ assert.equal(alone.restrictions.length,0);
+ assert.ok(env.interpretGate({...gateBase,municipalities:['cascais'],hits:[hit(exc)]},{area:1000}).reasons.every(r=>!/condicionante/.test(r)));
+ assert.equal(env.reportDecision({...gateBase,municipalities:['cascais'],hits:[hit(ren,exc)]}).restrictions.length,1);
+ // REN de 2016 anterior ao PDM de 2020 em solo urbano: motivo datado e capacidade não determinada.
+ const old=(date,hits)=>({...gateBase,zones:[zone(date)],municipalities:['cascais'],hits});
+ const d=env.reportDecision(old('2020-03-02',[hit(ren)]));
+ assert.ok(d.reasons.includes('REN de 2016 anterior ao PDM de 2020 em solo urbano: confirmar a delimitação em vigor'),d.reasons.join('|'));
+ assert.match(d.status,/Potencial condicionado/);
+ assert.ok(!env.interpretGate(old('2020-03-02',[hit(ren)]),{area:1000}).ok);
+ // Sem as duas datas, REN posterior ao PDM, solo rústico ou só exclusão: sem motivo novo.
+ const noNew=r=>!/anterior ao PDM/.test(r.reasons.join('|'));
+ assert.ok(noNew(env.reportDecision(old('2010-03-02',[hit(ren)]))));
+ assert.ok(noNew(env.reportDecision(old('',[hit(ren)]))));
+ assert.ok(noNew(env.reportDecision(old('2020-03-02',[hit({...ren,properties:{...ren.properties,serv_data:''}})]))));
+ assert.ok(noNew(env.reportDecision(old('2020-03-02',[hit(exc)]))));
+ assert.ok(noNew(env.reportDecision({...old('2020-03-02',[hit(ren)]),zones:[{...zone('2020-03-02'),p:{...zone('2020-03-02').p,classe_2021:'Solo Rústico'}}]})));
+ // Carta datada, uma só vez por camada.
+ const carta=new Function(html.slice(html.indexOf(' function lpSrupCarta('),html.indexOf(' const lpRenExcluded='))+'return lpSrupCarta;')();
+ assert.equal(carta({id:'renv'},[feat('Reserva Ecológica Nacional','2024-06-20T00:00:00+00:00','AVISO 12668/2024/2'),feat('Reserva Ecológica Nacional','2024-06-20T00:00:00+00:00','AVISO 12668/2024/2')]),'carta de 20/06/2024 (Aviso 12668/2024/2)');
+ assert.equal(carta({id:'ranv'},[feat('x','1997-02-01','RCM 15/97')]),'carta de 01/02/1997 (RCM 15/97)');
+ assert.equal(carta({id:'cad'},[ren]),'');assert.equal(carta({id:'renv'},[feat('x','','')]),'');
 }
 const matchedStart=html.indexOf('function lpOgcMatchedCount('),matchedEnd=html.indexOf('var amlQuerySeq=',matchedStart);
 const ogcStart=html.indexOf('let lpNextDgtRetry='),ogcEnd=html.indexOf('async function wmsMeta(',ogcStart);
@@ -604,7 +637,7 @@ const sourceDGT='https://ogcapi.dgterritorio.gov.pt/collections/';
 const descriptor={d:{url:sourceDGT+'crus/items'}};
 const zoneFeatures=[{id:1},{id:2}];
 const next=[{rel:'next',href:'?offset=1'}];
-const runOgc=new Function('json','params','sourceDGT',html.slice(matchedStart,matchedEnd)+html.slice(ogcStart,ogcEnd)+'return ogcFeatures;');
+const runOgc=(json,params,sourceDGT)=>new Function('json','params','sourceDGT','lpOgcSource',html.slice(matchedStart,matchedEnd)+html.slice(ogcStart,ogcEnd)+'return ogcFeatures;')(json,params,sourceDGT,(s,b,sig,m,official)=>official());
 {
  const ok={type:'Feature',properties:{municipio:'Montijo'},geometry:{type:'Polygon',coordinates:[[[-9,38],[-8,38],[-8,39],[-9,38]]]}};
  const mixed=geometry=>({type:'FeatureCollection',features:[ok,{...ok,geometry}]});
@@ -1059,10 +1092,10 @@ for(const mu of c.municipalities){
  assert.ok(bytes<400e6,'cartografia própria acima do orçamento');
  assert.ok(!Object.keys(indice).some(k=>/SIG\/MapServer\/298$|MapServer\/298$/.test(k)&&/montijo/.test(k)),'mcult só no oficial');
  const calls=[];
- const c=vm.createContext({console:{warn(){}},setTimeout:(f,ms,...a)=>setTimeout(f,ms/50,...a),clearTimeout,Promise,Symbol,
+ const c=vm.createContext({amlNorm:env.amlNorm,console:{warn(){}},setTimeout:(f,ms,...a)=>setTimeout(f,ms/50,...a),clearTimeout,Promise,Symbol,
   get:async(url)=>{calls.push(url);return read(url);},setStatus(){}});
  const cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
- vm.runInContext(cut('  function lpRingPosition(','  // A margem recupera candidatos')+cut(' const lpMirrorBase=',' async function arcFeatures(')+';globalThis.api={lpMirrorRead,lpMirrorKeys,lpArcSource,lpMirrorLine,lpMirrorLog,lpMirrorDiverged,lpBoxTouches};',c);
+ vm.runInContext(cut('  function lpRingPosition(','  // A margem recupera candidatos')+cut(' const lpMirrorBase=',' async function arcFeatures(')+';globalThis.api={lpMirrorRead,lpMirrorKeys,lpArcSource,lpMirrorLine,lpMirrorLog,lpMirrorDiverged,lpBoxTouches,lpOgcSource};',c);
  const augiUrl='https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/dgt_augi/FeatureServer',augi=indice[augiUrl+'/0'];
  assert.equal(augi.modo,'reserva');
  // Ponto interior de uma AUGI da cópia (Quinta de São João das Areias, Loures) e ponto sem AUGI (Baixa de Lisboa).
@@ -1137,5 +1170,59 @@ for(const mu of c.municipalities){
  assert.equal(c.api.lpBoxTouches({type:'LineString',coordinates:[[0,0],[2,2]]},[.9,.9,1.1,1.1]),true);
  assert.equal(c.api.lpBoxTouches({type:'Point',coordinates:[5,5]},[0,0,1,1]),false);
  assert.match(c.api.lpMirrorLine(new Map([['AUGI — levantamento DGT 2024',augi]])),/cópia própria de 17\/12\/2026.*1 camada da DGT/);
+ // REN e RAN nacionais da DGT (OGC): cópia em reserva, só dentro da AML. A chave é o URL da coleção.
+ const srupBase='https://ogcapi.dgterritorio.gov.pt/collections/',renUrl=srupBase+'srup_ren_areal',renMirror=indice[renUrl];
+ assert.equal(renMirror.c,'nacional-dgt-srup');assert.equal(renMirror.modo,'reserva');
+ assert.ok(indice[srupBase+'srup_ren_linear']&&indice[srupBase+'srup_ran']);
+ const rs={d:{id:'renv',mirror:true,group:'Condicionantes vetoriais DGT',url:renUrl+'/items'}},rbox='-9.4888,38.7288,-9.4878,38.7298',aml=['cascais'];
+ const okOfficial=async()=>({features:[],limited:false});
+ // Ponto real em REN de Cascais (AVISO 12668/2024/2) e em área de exclusão de Cascais.
+ const renHere=await c.api.lpMirrorRead(renMirror,rbox,'esriGeometryEnvelope');
+ assert.ok(renHere.features.length&&renHere.features.every(f=>f.properties.municipio==='CASCAIS'&&f.properties.serv_data&&!('_fid' in f.properties)));
+ const asOfficial=()=>renHere.features.map((f,i)=>({...f,properties:{...f.properties}}));
+ // Oficial a falhar, parcial ou ilegível: responde a cópia, com a marca para a linha «cópia de <data>».
+ for(const official of [async()=>{throw Error('HTTP 503');},async()=>({features:[],limited:true}),async()=>({features:[],limited:false,unreadable:true})]){
+   const r=await c.api.lpOgcSource(rs,rbox,undefined,aml,official);
+   assert.equal(r.limited,false);assert.equal(r.mirror?.s,'ren-areal');assert.equal(r.features.length,renHere.features.length);
+   assert.match(c.api.lpMirrorLine(new Map([['REN',r.mirror]])),/cópia própria de 17\/12\/2026.*1 camada da DGT/);
+ }
+ // Oficial lento (mais de 4 s, escala 1/50): serve a cópia e a confirmação chega depois.
+ const slowOk=()=>new Promise(r=>setTimeout(r,120,{features:asOfficial(),limited:false}));
+ const lateRen=await c.api.lpOgcSource(rs,rbox,undefined,aml,slowOk);
+ assert.equal(lateRen.mirror?.s,'ren-areal');assert.equal(await lateRen.confirm,true);
+ // Oficial completo e igual: prevalece, sem marca de cópia.
+ const sameRen=await c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>({features:asOfficial(),limited:false}));
+ assert.equal(sameRen.mirror,undefined);assert.equal(sameRen.features.length,renHere.features.length);
+ await new Promise(r=>setTimeout(r,30));assert.equal(c.api.lpMirrorDiverged.has(renUrl),false);
+ // Sem seleção na AML (ou município desconhecido) a cópia não responde.
+ for(const munis of [undefined,[],['cascais','benavente'],['coimbra']])
+   await assert.rejects(c.api.lpOgcSource(rs,rbox,undefined,munis,async()=>{throw Error('sem cópia');}),/sem cópia/);
+ await assert.rejects(c.api.lpOgcSource({d:{...rs.d,mirror:false}},rbox,undefined,aml,async()=>{throw Error('sem sinal');}),/sem sinal/);
+ // Polígono real grande (REN de Cascais, em fragmentos de várias quadrículas) lido só da cópia.
+ const inland=await c.api.lpOgcSource(rs,'-9.41801,38.74399,-9.41799,38.74401',undefined,aml,async()=>{throw Error('oficial');});
+ assert.equal(inland.features.length,1);assert.equal(inland.features[0].properties.serv_lei,'AVISO 12668/2024/2');
+ // Exclusão sozinha, REN com exclusão e carta datada.
+ const exclusion=await c.api.lpOgcSource(rs,'-9.3925,38.7510,-9.3924,38.7511',undefined,aml,async()=>{throw Error('oficial');});
+ assert.ok(exclusion.features.length&&exclusion.features.every(f=>f.properties.tipologia==='Áreas de exclusão'&&f.properties.lpExclusao===true));
+ assert.ok(renHere.features.every(f=>f.properties.tipologia==='Reserva Ecológica Nacional'));
+ const renOnly=(await c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>{throw Error('oficial');})).features;
+ assert.ok(renOnly.length&&renOnly.every(f=>!f.properties.lpExclusao));
+ // Divergência (mesmo número, outros identificadores): a camada passa a só oficial e fica registada.
+ const diffRen=await c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>({features:asOfficial().map(f=>({...f,properties:{...f.properties,fid:-1}})),limited:false}));
+ assert.equal(diffRen.mirror,undefined);
+ await new Promise(r=>setTimeout(r,30));
+ assert.equal(c.api.lpMirrorDiverged.has(renUrl),true);
+ await assert.rejects(c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>{throw Error('só oficial');}),/só oficial/);
+ // Divergência tardia: o oficial lento difere da cópia servida.
+ c.api.lpMirrorDiverged.delete(renUrl);
+ const lateDiffRen=await c.api.lpOgcSource(rs,rbox,undefined,aml,()=>new Promise(r=>setTimeout(r,120,{features:[],limited:false})));
+ assert.equal(lateDiffRen.mirror?.s,"ren-areal");assert.equal(await lateDiffRen.confirm,false);
+ c.api.lpMirrorDiverged.delete(renUrl);
+ // REN linear: a cópia devolve as linhas que tocam a mesma caixa que o perímetro usa.
+ const linUrl=srupBase+'srup_ren_linear',lin=indice[linUrl],ls2={d:{id:'renl',linear:true,mirror:true,group:'Condicionantes vetoriais DGT',url:linUrl+'/items'}};
+ const lt=read(base+lin.c+'/'+lin.s+'/calc/'+read(base+lin.c+'/'+lin.s+'/index.json').calc.find(k=>read(base+lin.c+'/'+lin.s+'/calc/'+k+'.geojson').features.some(f=>f.properties.municipio==='CASCAIS'))+'.geojson').features.find(f=>f.properties.municipio==='CASCAIS');
+ const lp0=(lt.geometry.type==='LineString'?lt.geometry.coordinates:lt.geometry.coordinates[0])[0],lbox=[lp0[0]-1e-5,lp0[1]-1e-5,lp0[0]+1e-5,lp0[1]+1e-5].join(',');
+ const lr=await c.api.lpOgcSource(ls2,lbox,undefined,[env.amlNorm(lt.properties.municipio)],async()=>{throw Error('oficial');});
+ assert.ok(lr.features.length&&lr.features.every(f=>/LineString/.test(f.geometry.type)));
 }
 console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,manualMunicipalityChecks:review.municipalities.length,realDocumentCases:review.realDocumentCases.length,inventoryRecords:inventory.length,coverage:out},null,2));
