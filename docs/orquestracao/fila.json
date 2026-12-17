@@ -415,6 +415,130 @@
       "evidencias": [],
       "bloqueio": null,
       "proximo_passo": "Começar pelas linhas de impacto alto: regras de Loures e textos de Sintra (Declaração 99/2020 e Aviso 21777/2021)."
+    },
+    {
+      "id": "PDM-022",
+      "titulo": "Integrar na aplicação toda a documentação recolhida pelo agente documental",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": [],
+      "criterios": [
+        {
+          "id": "alvaras",
+          "descricao": "Os 567 alvarás do Diário da República (loteamentos/aml-loteamentos-dr-inventario.json) ficam consultáveis por concelho como texto de apoio, sem geolocalização presumida, ou a exclusão fica justificada."
+        },
+        {
+          "id": "estacionamento",
+          "descricao": "As dotações de estacionamento dos RMUE do Montijo, Loures, Palmela e Alcochete (documentacao/estacionamento-dotacoes-rmue.json) ficam conferidas com o texto e aplicadas na ficha e no PDF."
+        },
+        {
+          "id": "medidas",
+          "descricao": "As medidas preventivas em vigor (documentacao/medidas-preventivas-em-vigor.json) aparecem na ficha dos terrenos abrangidos, com vigência confirmada, incluindo a de Almada e o falso «regime restritivo»."
+        },
+        {
+          "id": "aru",
+          "descricao": "A geometria das ARU de Lisboa (cartografia/aru/lisboa-aru.geojson) fica validada e ligada à ficha."
+        },
+        {
+          "id": "recolha",
+          "descricao": "A recolha anterior (património classificado, zonas inundáveis, Seveso, servidões por concelho e 723 atos do DR; RELATORIO-RECOLHA.md e integracao/NOTA-INTEGRACAO.md) fica integrada ou com exclusão justificada, item a item."
+        },
+        {
+          "id": "simplicidade",
+          "descricao": "A ficha mantém uma linha por assunto. O pormenor fica recolhido."
+        }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Ler NOTA-INTEGRACAO-LOTEAMENTOS.md, NOTA-INTEGRACAO-BLOCO2.md, NOTA-INTEGRACAO-BLOCO3.md e integracao/NOTA-INTEGRACAO.md em /mnt/project-files. Começar pelas medidas preventivas e pelo estacionamento dos RMUE, que mudam respostas da ficha. Fundir as 3 linhas de lacunas propostas sem duplicar «Vários concelhos». Não repetir a investigação."
+    },
+    {
+      "id": "PDM-023",
+      "titulo": "Integrar a cartografia própria quando o thread de cartografia a entregar",
+      "prioridade": "P1",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": [],
+      "criterios": [
+        {
+          "id": "piloto",
+          "descricao": "O piloto mede tempo até à ficha e taxa de falhas, antes e depois, num concelho."
+        },
+        {
+          "id": "integracao",
+          "descricao": "As camadas próprias entram na consulta do ponto com data e fonte por camada, e os serviços oficiais ficam como reserva."
+        },
+        {
+          "id": "setubal",
+          "descricao": "Avaliar os 13 polígonos de espaço canal e as eliminações de ferrovia prevista da carta C2.1 de 2026 de Setúbal, que a CRUS não traz."
+        }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "A construção decorre fora do repositório em /mnt/project-files/cartografia/. Integrar com a nota de integração que esse trabalho entregar. Rever também Cascais (112 feições do GeoCascais), Odivelas (planta 17) e Loures (WMS públicos) à luz de docs/autorizacao-reutilizacao-dados.md."
+    },
+    {
+      "id": "PDM-024",
+      "titulo": "Ficha mais dinâmica: resposta imediata, uso na hora e comparação de terrenos",
+      "prioridade": "P2",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": [
+        "PDM-023"
+      ],
+      "criterios": [
+        {
+          "id": "imediata",
+          "descricao": "Ao tocar num ponto aparece logo uma linha com a classe do solo e o essencial."
+        },
+        {
+          "id": "uso",
+          "descricao": "Ao mudar o uso, os m², os fogos e o estacionamento atualizam-se sem novo pedido."
+        },
+        {
+          "id": "comparar",
+          "descricao": "É possível comparar dois terrenos lado a lado."
+        },
+        {
+          "id": "simplicidade",
+          "descricao": "Nenhuma destas funções acrescenta texto permanente à ficha."
+        }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Só depois do piloto da cartografia própria."
+    },
+    {
+      "id": "PDM-025",
+      "titulo": "Depois da beta: aproveitar alvarás e licenças para enriquecer a análise do terreno",
+      "prioridade": "P2",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": [
+        "PDM-022"
+      ],
+      "criterios": [
+        {
+          "id": "cruzamento",
+          "descricao": "Cruzar localização, títulos, alterações, plantas e parâmetros aprovados."
+        },
+        {
+          "id": "confianca",
+          "descricao": "Distinguir sempre associação confirmada de possível correspondência."
+        },
+        {
+          "id": "utilidade",
+          "descricao": "Privilegiar informação útil para a decisão imobiliária sem sobrecarregar a interface."
+        }
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Sem prioridade antes da beta. Partir do inventário de alvarás integrado em PDM-022."
     }
   ]
 }

@@ -125,3 +125,9 @@ Fonte municipal: [Câmara Municipal de Lisboa, Planta de Ordenamento 07](https:/
 Fonte do segundo limite: [Direção-Geral do Território (DGT), CAOP 2025](https://ogcapi.dgterritorio.gov.pt/collections/municipios?f=json), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O gerador cruza os limites, une polígonos por zona e converte para WGS84. Só se consulta a área comum. Não extrapolar para fora dela.
 
 Reprodução em [lisboa-folha7.py](../scripts/lisboa-folha7.py). O resultado é conferido por SHA-256 na aplicação. Executar `node scripts/test-lisboa-folha7.mjs` e `node scripts/test-aml-browser.mjs`. Os 6 m de cautela e a margem de um ponto percentual acima de 50% são salvaguardas técnicas. Só se destaca um mínimo de cenário quando uma única zona cobre o perímetro e a sua envolvente de 6 m e não há bloqueio de planos.
+
+Revisão do Claude em 17/12/2026: os vetores foram sobrepostos à [imagem oficial da folha 7 no SNIT](https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1106_1312020_Or_7.jpg) e coincidem nas zonas A, B e C. A planta deixa uma faixa de cerca de 50 m sem trama entre os círculos A e a zona C (cerca de 45 ha no centro histórico), onde o art. 74.º, n.º 1, b), descreve a coroa B. Nessa faixa a ficha deixa de indicar D e mostra «zona por confirmar».
+
+### Setúbal · carta C2.1 de 2026
+
+A [carta vetorial da 2.ª alteração](https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1512_PO_VET_vqfegknx.zip), depositada no SNIT (DGT), foi comparada com a CRUS de 2025 em todo o concelho. A qualificação só difere em quatro manchas, 8,6 ha no total. A aplicação aplica aí a qualificação de 2026 e deixa de avisar de cartografia antiga no resto de Setúbal. A menos de 6 m do novo limite da mancha verde 202569 pede a carta. Os espaços canal da carta não estão integrados. Reprodução em [setubal-c21-compare.py](../scripts/setubal-c21-compare.py).

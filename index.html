@@ -1400,8 +1400,7 @@
         received=true;
         if(!fs.length){render_error(t().none);lpMunicipalityFallback(lat,lon,seq,crusController.signal);return;}
         const distinct=new Map();for(const f of fs){const p=f.properties||{},k=JSON.stringify([p.municipio,p.classe_2021,p.categoria_2021,p.designacao_no_plano,lpCrusVersion(p)]);if(distinct.has(k))continue;
-          const change=fs.length===1&&lpChange2026(f);
-          distinct.set(k,change&&lpGeometryCovers(f.geometry,lon,lat,true)?lpMarkedZone(p,[change]):p);
+          distinct.set(k,lpSetubalPoint2026(f,lon,lat));
         }const zones=[...distinct.values()];last = { features:fs,p: zones[0], lat:lat, lon:lon, extra: zones.length-1,alternatives:zones.slice(1) };
         if(last.extra===0)highlightZone(last.p);
         updateZoneFallback();
@@ -2272,7 +2271,7 @@
   const lpLegalLinks={moita:"https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343",seixal:"https://www.cm-seixal.pt/regulamento-do-plano-diretor-municipal-do-seixal",palmela:"https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513",montijo:"https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305",setubal:"https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",barreiro:"https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934"};
   const lpLatest={palmela:"2026-08-10",setubal:"2026-09-30",seixal:"2025-09-04",barreiro:"2024-12-23",moita:"2025-04-14"};
   function lpCrusVersion(p={}){return JSON.stringify([p.dtcc,p.data_pub_origem,p.registo_ou_deposito,p.situacao_pdm]);}
-  function lpLegalVersion(p){const m=amlNorm(p.municipio),d=planYear(p.data_pub_origem);return {m,date:d?d.toISOString().slice(0,10):"",latest:lpLatest[m]||""};}
+  function lpLegalVersion(p){const m=amlNorm(p.municipio),d=planYear(p.data_pub_origem);return {m,date:d?d.toISOString().slice(0,10):"",latest:m==="setubal"&&lpSetubalCrus2025(p)&&!p[lpChangeKey]?"":lpLatest[m]||""};}
   function lpRuleMatch(p){const v=lpLegalVersion(p),d=amlNorm(p.designacao_no_plano),c=amlNorm(p.classe_2021);
    if(v.m==="palmela"&&v.date==="2026-08-10"&&c==="solo urbano"){let x=d.match(/espacos? habitaciona(?:l|is)\s*(?:-|–|—)?\s*(?:do\s+)?tipo\s*h?([123])\b/);if(!x&&/habitacion/.test(d))x=d.match(/\bh([123])\b/);if(x)return {code:"H"+x[1],...lpRulePalmela["H"+x[1]]};}return null;}
   // Arts. 144.º a 147.º: em solo urbano (salvo baixa densidade, turístico e verde de proteção privado) o proprietário tem 0,43 m² de Ac por m² de terreno.
@@ -2520,7 +2519,7 @@
   }
 
   const lpSetubal2026References=[{"label":"Solo Rústico-Aglomerados rurais","article":"110–111","metrics":[]},{"label":"Solo Rústico - Espaços Agrícolas de Produção","article":"87–89","metrics":[["Iu máximo (regime do art. 89.º, n.º 5)","0,03"],["Área mínima do prédio para esse regime","4 ha"]]},{"label":"Solo Rústico - Outros Espaços Agrícolas","article":"90","metrics":[]},{"label":"Solo Rústico - Outros espaços agrícolas - Quintas","article":"91","metrics":[]},{"label":"Solo Rústico - Espaços Florestais Mistos","article":"96","metrics":[["Iu máximo (n.º 4, mantendo ou aumentando a área florestada)","0,03"],["Área mínima","4 ha"],["Área de construção máxima","2.500 m², salvo justificação técnico-económica"]]},{"label":"Solo Rústico - Espaços Florestais de Conservação","article":"95","metrics":[]},{"label":"Solo Rústico - Espaços Florestais de Produção","article":"94","metrics":[["Iu máximo (n.º 4, mantendo ou aumentando a área florestada)","0,03"],["Área mínima","4 ha"],["Área de construção máxima","2.500 m², salvo justificação técnico-económica"]]},{"label":"Solo Rústico - Espaços Naturais e Paisagísticos","article":"103–105","metrics":[]},{"label":"Solo Rústico - Espaços de Atividades Industriais","article":"101–102","metrics":[]},{"label":"Solo Rústico - Espaços destinados a Equipamentos","article":"108","metrics":[]},{"label":"Solo Rústico - Espaços destinados a Infraestruturas","article":"109","metrics":[]},{"label":"Solo Rústico - Espaços de Exploração de Recursos Energéticos e Geológicos","article":"97–100","metrics":[]},{"label":"Solo Rústico - Espaços de Ocupação Turística","article":"106–107","metrics":[]},{"label":"Solo Rústico - Áreas de Edificação Dispersa — Tipo I","article":"112–113","metrics":[]},{"label":"Solo Rústico - Áreas de Edificação Dispersa — Tipo II","article":"112–113","metrics":[]},{"label":"Solo Urbano - Espaços Centrais Consolidados","article":"120","metrics":[["Altura máxima da fachada","28 m","Altura máxima da fachada (n.º 3)"],["Impermeabilização máxima","70%","Impermeabilização máxima (n.º 3; exceções no n.º 6)"],["Iu no quadro geral","Não fixado; ver n.º 4","Iu no quadro geral (n.º 3)"],["Altura efetiva da fachada (art. 120.º, n.º 1)","Limite do edifício mais alto no contexto urbano relevante; na ausência, frentes contíguas"],["Alinhamento","Alinhamentos marginais existentes; garantir integração","Alinhamento (n.º 1, alínea a)"],["Profundidade das empenas","Garantir exposição, insolação e ventilação","Profundidade das empenas (n.º 2)"],["Caves","Admitidas se tecnicamente possíveis e sem risco de cheias/inundações","Caves (n.º 7)"],["Estacionamento","Aplicar dotações regulamentares","Estacionamento (art. 143.º)"],["Cedências / compensações","Loteamento ou impacte relevante/semelhante","Cedências / compensações (n.º 9)"],["Iu condicional (art. 120.º, n.º 4)","1,5 se a edificação se prolongar para além da faixa marginal ao arruamento"]]},{"label":"Solo Urbano - Espaços Centrais a Consolidar","article":"120","metrics":[["Altura máxima da fachada","28 m","Altura máxima da fachada (n.º 3)"],["Impermeabilização máxima","70%","Impermeabilização máxima (n.º 3; exceções no n.º 6)"],["Iu máximo (loteamento/impacte relevante ou semelhante)","1,5","Iu máximo (loteamento/impacte relevante ou semelhante; n.º 3)"],["Altura efetiva da fachada (art. 120.º, n.º 1)","Limite do edifício mais alto no contexto urbano relevante; na ausência, frentes contíguas"],["Alinhamento","Alinhamentos marginais existentes; garantir integração","Alinhamento (n.º 1, alínea a)"],["Profundidade das empenas","Garantir exposição, insolação e ventilação","Profundidade das empenas (n.º 2)"],["Caves","Admitidas se tecnicamente possíveis e sem risco de cheias/inundações","Caves (n.º 7)"],["Estacionamento","Aplicar dotações regulamentares","Estacionamento (art. 143.º)"],["Cedências / compensações","Loteamento ou impacte relevante/semelhante","Cedências / compensações (n.º 9)"]]},{"label":"Solo Urbano - Espaços Centrais — Centro Histórico","article":"117–119","metrics":[["Habitação permanente","Mín. 50% das unidades/frações; ver regulamentação municipal"]]},{"label":"Solo Urbano - Espaços Habitacionais - Espaços a Reestruturar","article":"121–123","metrics":[]},{"label":"Solo Urbano - Espaços Habitacionais Consolidados — Tipo I","article":"123","metrics":[["Teto regulamentar da altura da fachada","12,5 m","Teto regulamentar da altura da fachada (n.º 8)"],["Impermeabilização máxima","70%","Impermeabilização máxima (n.º 8; exceções no n.º 12)"],["Iu no quadro geral","Sem índice geral; ver condição do n.º 9","Iu no quadro geral (n.º 8)"],["Uso dominante (art. 122.º)","Habitação","Uso dominante (art. 122.º, n.º 1)"],["Altura efetiva da fachada (art. 123.º, n.º 4)","Média da envolvente da mesma subcategoria, sem exceder o edifício mais alto do contexto urbano relevante"],["Iu condicional (art. 123.º, n.º 9)","0,5 se a edificação se prolongar para além da faixa marginal ao arruamento"],["Alinhamento frontal (n.º 3)","Predominante na frente de rua","Alinhamento frontal (n.º 3, alínea a)"],["Edificação isolada (n.º 3)","Afastamentos laterais ≥ 3 m, salvo situações existentes; plano de 45° definido a partir dos edifícios envolventes","Edificação isolada (n.º 3, alínea b)"],["Caves (art. 123.º, n.º 15)","Admitidas se tecnicamente viáveis e sem risco decorrente de cheias ou inundações"],["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo, mais estacionamento público; verificar exceções"],["Cedências e compensações (art. 123.º, n.º 17)","Em loteamentos e operações de impacte relevante ou semelhante"],["Majoração (art. 123.º, n.º 11)","Até 20% quando aplicável Iu, exclusivamente para varandas ou espaços exteriores cobertos elegíveis; não é automática"],["Usos complementares (art. 122.º)","Comércio, serviços, equipamentos, turismo e indústria compatível, em edifício exclusivo ou piso térreo de edifício habitacional","Usos complementares (art. 122.º, n.os 2 e 5)"]]},{"label":"Solo Urbano - Espaços Habitacionais Consolidados — Tipo II","article":"123","metrics":[["Teto regulamentar da altura da fachada","28 m","Teto regulamentar da altura da fachada (n.º 8)"],["Impermeabilização máxima","70%","Impermeabilização máxima (n.º 8; exceções no n.º 12)"],["Iu no quadro geral","Sem índice geral; ver condição do n.º 9","Iu no quadro geral (n.º 8)"],["Uso dominante (art. 122.º)","Habitação","Uso dominante (art. 122.º, n.º 1)"],["Altura efetiva da fachada (art. 123.º, n.º 6–7)","Não exceder o edifício mais alto da frente edificada de referência; na ausência, frentes contíguas"],["Iu condicional (art. 123.º, n.º 9)","1,5 se a edificação se prolongar para além da faixa marginal ao arruamento"],["Alinhamento (n.º 6)","Manter alinhamentos marginais existentes; profundidade das empenas deve garantir exposição, insolação e ventilação"],["Caves (art. 123.º, n.º 15)","Admitidas se tecnicamente viáveis e sem risco decorrente de cheias ou inundações"],["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo, mais estacionamento público; verificar exceções"],["Cedências e compensações (art. 123.º, n.º 17)","Em loteamentos e operações de impacte relevante ou semelhante"],["Majoração (art. 123.º, n.º 11)","Até 20% quando aplicável Iu, exclusivamente para varandas ou espaços exteriores cobertos elegíveis; não é automática"],["Usos complementares (art. 122.º)","Comércio, serviços, equipamentos, turismo e indústria compatível, em edifício exclusivo ou pisos térreo e primeiro de edifício habitacional","Usos complementares (art. 122.º, n.os 2 e 6)"]]},{"label":"Solo Urbano - Espaços Habitacionais a Consolidar -Tipo I","article":"123","metrics":[["Teto regulamentar da altura da fachada","12,5 m","Teto regulamentar da altura da fachada (n.º 8)"],["Impermeabilização máxima","70%","Impermeabilização máxima (n.º 8; exceções no n.º 12)"],["Iu máximo (loteamento/impacte relevante ou semelhante)","0,5","Iu máximo (loteamento/impacte relevante ou semelhante; n.º 8)"],["Uso dominante (art. 122.º)","Habitação","Uso dominante (art. 122.º, n.º 1)"],["Altura efetiva da fachada (art. 123.º, n.º 4)","Média da envolvente da mesma subcategoria, sem exceder o edifício mais alto do contexto urbano relevante"],["Tipologia (n.º 5)","Adotar a tipologia da envolvente da categoria correspondente"],["Caves (art. 123.º, n.º 15)","Admitidas se tecnicamente viáveis e sem risco decorrente de cheias ou inundações"],["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo, mais estacionamento público; verificar exceções"],["Cedências e compensações (art. 123.º, n.º 17)","Em loteamentos e operações de impacte relevante ou semelhante"],["Majoração (art. 123.º, n.º 11)","Até 20% quando aplicável Iu, exclusivamente para varandas ou espaços exteriores cobertos elegíveis; não é automática"],["Usos complementares (art. 122.º)","Comércio, serviços, equipamentos, turismo e indústria compatível, em edifício exclusivo ou piso térreo de edifício habitacional","Usos complementares (art. 122.º, n.os 2 e 5)"]]},{"label":"Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II","article":"123","metrics":[["Teto regulamentar da altura da fachada","28 m","Teto regulamentar da altura da fachada (n.º 8)"],["Impermeabilização máxima","70%","Impermeabilização máxima (n.º 8; exceções no n.º 12)"],["Iu máximo (loteamento/impacte relevante ou semelhante)","1,5","Iu máximo (loteamento/impacte relevante ou semelhante; n.º 8)"],["Uso dominante (art. 122.º)","Habitação","Uso dominante (art. 122.º, n.º 1)"],["Altura efetiva da fachada (art. 123.º, n.º 6–7)","Não exceder o edifício mais alto da frente edificada de referência; na ausência, frentes contíguas"],["Tipologia (n.º 7)","Adotar a tipologia da envolvente da categoria correspondente"],["Caves (art. 123.º, n.º 15)","Admitidas se tecnicamente viáveis e sem risco decorrente de cheias ou inundações"],["Estacionamento (art. 143.º)","Dotação por tipologia e área do fogo, mais estacionamento público; verificar exceções"],["Cedências e compensações (art. 123.º, n.º 17)","Em loteamentos e operações de impacte relevante ou semelhante"],["Majoração (art. 123.º, n.º 11)","Até 20% quando aplicável Iu, exclusivamente para varandas ou espaços exteriores cobertos elegíveis; não é automática"],["Usos complementares (art. 122.º)","Comércio, serviços, equipamentos, turismo e indústria compatível, em edifício exclusivo ou pisos térreo e primeiro de edifício habitacional","Usos complementares (art. 122.º, n.os 2 e 6)"]]},{"label":"Solo Urbano - Espaços Habitacionais — Centro Histórico","article":"117–118, 123","metrics":[]},{"label":"Solo Urbano - Espaços Urbanos de Baixa Densidade Consolidados","article":"127–129","metrics":[["Iu máximo (habitação)","0,3"],["Altura máxima da fachada (habitação)","6,5 m"],["Impermeabilização máxima (habitação)","45%"],["Área mínima de lote/parcela (habitação)","500 m²"]]},{"label":"Solo Urbano - Espaços Urbanos de Baixa Densidade a Consolidar","article":"127–129","metrics":[["Iu máximo (habitação)","0,3"],["Altura máxima da fachada (habitação)","6,5 m"],["Impermeabilização máxima (habitação)","45%"],["Área mínima de lote/parcela (habitação)","500 m²"]]},{"label":"Solo Urbano - Espaços Verdes de Proteção e Enquadramento","article":"136","metrics":[]},{"label":"Solo Urbano - Espaços Verdes de Recreio e Lazer","article":"135","metrics":[["Iu máximo (equipamentos e comércio complementares)","0,05"],["Área de construção máxima (esses usos)","1.500 m²"]]},{"label":"Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Industriais Consolidados","article":"124–126","metrics":[["Altura máxima da fachada","11 m"],["Impermeabilização máxima","80%"],["Iu no quadro geral","Não fixado; ver exceções"]]},{"label":"Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Industriais a Consolidar","article":"124–126","metrics":[["Altura máxima da fachada","11 m"],["Impermeabilização máxima","80%"],["Iu máximo (loteamento/impacte relevante ou semelhante)","0,5"]]},{"label":"Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Portuárias Consolidados","article":"124–126","metrics":[["Altura máxima da fachada","11 m"]]},{"label":"Solo Urbano - Espaços de Atividades Económicas - Espaços de Terciário Consolidados","article":"124–126","metrics":[["Altura máxima da fachada","11 m"],["Impermeabilização máxima","80%"],["Iu no quadro geral","Não fixado; ver exceções"]]},{"label":"Solo Urbano - Espaços de Atividades Económicas - Espaços de Terciário a Consolidar","article":"124–126","metrics":[["Altura máxima da fachada","11 m"],["Impermeabilização máxima","80%"],["Iu máximo (loteamento/impacte relevante ou semelhante)","0,5"]]},{"label":"Solo Urbano - Espaços de Uso Especial - Espaços Turísticos Consolidados","article":"130–132","metrics":[["Altura máxima da fachada (operações privadas sem utilidade pública)","12 m"],["Impermeabilização máxima (mesmas operações)","70%"]]},{"label":"Solo Urbano - Espaços de Uso Especial - Espaços Turísticos a Consolidar","article":"130–132","metrics":[["Altura máxima da fachada (operações privadas sem utilidade pública)","12 m"],["Impermeabilização máxima (mesmas operações)","70%"],["Iu máximo (loteamento/impacte relevante ou semelhante; mesmas operações)","0,5"]]},{"label":"Solo Urbano - Espaços de Uso Especial - Espaços de Equipamentos Consolidados","article":"130–132","metrics":[["Altura máxima da fachada (operações privadas sem utilidade pública)","9 m"],["Impermeabilização máxima (mesmas operações)","70%"]]},{"label":"Solo Urbano - Espaços de Uso Especial - Espaços de Equipamentos a Consolidar","article":"130–132","metrics":[["Altura máxima da fachada (operações privadas sem utilidade pública)","9 m"],["Impermeabilização máxima (mesmas operações)","70%"],["Iu máximo (loteamento/impacte relevante ou semelhante; mesmas operações)","0,5"]]},{"label":"Solo Urbano - Espaços de Uso Especial - Espaços de Infraestruturas Estruturantes","article":"130–132","metrics":[]}];
-  function lpSetubal2026Box(p,box){const r=lpSetubal2026References.find(x=>lpRuleAlias(x.label)===lpRuleAlias(p.designacao_no_plano));if(!r)return false;const v=lpLegalVersion(p);const scopedArticle=lpSingleArticle(r.article);if(scopedArticle)box.dataset.legalArticle=scopedArticle;box.append(lpEl("p","lp-rule-ref","PDM de Setúbal · art. "+lpFormatBareArticles(r.article)+" · Aviso 24171/2026/2"));if(!v.date||v.date<"2026-09-30"){box.append(lpEl("p","lp-rule-alert","Classificação cartográfica anterior à republicação de 30/09/2026. As regras seguintes são condicionais à confirmação da categoria na planta eficaz; não tratar cenários aritméticos como capacidade autorizada."));}if(r.metrics.length){const grid=lpEl("div","lp-metrics");for(const [k,val,label] of r.metrics){const cell=lpEl("div","lp-metric");if(label)cell.dataset.metricKey=k;cell.append(lpEl("span","",label||k),lpEl("b","",val));grid.append(cell);}box.append(grid);}else box.append(lpEl("p","lp-note lp-rule-context","Referência de enquadramento; parâmetros específicos ainda por extrair integralmente."));box.append(lpEl("p","lp-note","Confirmar a planta eficaz, exceções, UOPG/SUOPG e condicionantes da operação. Os parâmetros não confirmam a capacidade do prédio."));if(/espacos habitacionais (consolidados|a consolidar) tipo ii?$/.test(amlNorm(p.designacao_no_plano).replace(/[–—-]/g," ").replace(/\s+/g," ").trim())){
+  function lpSetubal2026Box(p,box){const r=lpSetubal2026References.find(x=>lpRuleAlias(x.label)===lpRuleAlias(p.designacao_no_plano));if(!r)return false;const v=lpLegalVersion(p);const scopedArticle=lpSingleArticle(r.article);if(scopedArticle)box.dataset.legalArticle=scopedArticle;box.append(lpEl("p","lp-rule-ref","PDM de Setúbal · art. "+lpFormatBareArticles(r.article)+" · Aviso 24171/2026/2"));if(v.latest&&(!v.date||v.date<v.latest)){box.append(lpEl("p","lp-rule-alert","Classificação cartográfica anterior à republicação de 30/09/2026. As regras seguintes são condicionais à confirmação da categoria na planta eficaz; não tratar cenários aritméticos como capacidade autorizada."));}if(r.metrics.length){const grid=lpEl("div","lp-metrics");for(const [k,val,label] of r.metrics){const cell=lpEl("div","lp-metric");if(label)cell.dataset.metricKey=k;cell.append(lpEl("span","",label||k),lpEl("b","",val));grid.append(cell);}box.append(grid);}else box.append(lpEl("p","lp-note lp-rule-context","Referência de enquadramento; parâmetros específicos ainda por extrair integralmente."));box.append(lpEl("p","lp-note","Confirmar a planta eficaz, exceções, UOPG/SUOPG e condicionantes da operação. Os parâmetros não confirmam a capacidade do prédio."));if(/espacos habitacionais (consolidados|a consolidar) tipo ii?$/.test(amlNorm(p.designacao_no_plano).replace(/[–—-]/g," ").replace(/\s+/g," ").trim())){
     box.append(lpEl("p","lp-note","Impermeabilização · O REUMS exige menos de 70% do terreno, salvo ajuste tecnicamente justificado e aceite. Não corresponde à implantação."));
     amlLink(box,"REUMS · drenagem e impermeabilização","https://diariodarepublica.pt/dr/detalhe/aviso/15851-2025-922535813");
    }
@@ -2671,21 +2670,59 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     lpPromoteLegalSource(box,source);return box;
   }
 // LP_ARTICLE_LINKS_END
- // CRUS 20/2025 → alterações 9–12 do depósito 129/2026. A correspondência
- // identifica a mancha anterior, nunca a qualificação atual do prédio.
- const lpChangeKey=Symbol("Setúbal C2.1");
+ // CRUS 20/2025 → alterações 9–12 do depósito 129/2026 (carta C2.1 vetorial, SNIT/DGT).
+ // Comparação integral em 17/12/2026: 792 polígonos da CRUS contra 1 376 da carta de 2026.
+ // Só estas quatro manchas mudam de qualificação. As restantes diferenças são inferiores a 100 m².
+ const lpChangeKey=Symbol("Setúbal C2.1"),lpUpdateKey=Symbol("Setúbal C2.1 aplicada");
+ const lpSetubalDeposit="https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1512_PO_VET_vqfegknx.zip";
+ const lpCentralC=["Espaço Central","Solo Urbano - Espaços Centrais Consolidados"];
  const lpOldZones=new Map([
-   [202502,[0.86835,"Espaço Habitacional","Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II","espaço habitacional consolidado de tipo II"]],
-   [202528,[3.00497,"Espaço Habitacional","Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II","espaço central consolidado"]],
-   [202569,[2.58543,"Espaço Verde","Solo Urbano - Espaços Verdes de Recreio e Lazer","parcial"]],
-   [202460,[3.14663,"Espaço de Atividades Económicas","Solo Urbano - Espaços de Atividades Económicas - Espaços de Terciário a Consolidar","espaço habitacional a consolidar de tipo II"]]
+   [202502,[0.86835,"Espaço Habitacional","Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II",["Espaço Habitacional","Solo Urbano - Espaços Habitacionais Consolidados — Tipo II"]]],
+   [202528,[3.00497,"Espaço Habitacional","Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II",lpCentralC]],
+   [202569,[2.58543,"Espaço Verde","Solo Urbano - Espaços Verdes de Recreio e Lazer",null]],
+   [202460,[3.14663,"Espaço de Atividades Económicas","Solo Urbano - Espaços de Atividades Económicas - Espaços de Terciário a Consolidar",["Espaço Habitacional","Solo Urbano - Espaços Habitacionais a Consolidar — Tipo II"]]]
  ]);
+ // Parte da mancha verde 202569 que passou a espaço central consolidado (1,58 ha). O resto mantém-se verde.
+ const lpSetubalCentralPart={"type":"Polygon","coordinates":[[[-8.8694289,38.5329578],[-8.8695061,38.5328937],[-8.869508,38.5328921],[-8.869588,38.5328111],[-8.8696731,38.5327291],[-8.8696801,38.5327229],[-8.8697361,38.5326734],[-8.8698736,38.5325632],[-8.8700818,38.5324044],[-8.8701879,38.53232],[-8.8702445,38.5322751],[-8.8703697,38.5321765],[-8.8703906,38.5321587],[-8.8704234,38.5321293],[-8.8704657,38.5320815],[-8.870465,38.5320237],[-8.8704915,38.5320229],[-8.8705245,38.5320219],[-8.870636,38.5320244],[-8.870675,38.5320335],[-8.8706996,38.5320393],[-8.8707793,38.5320312],[-8.8708203,38.5320292],[-8.8708677,38.5320268],[-8.8711629,38.5320332],[-8.8713258,38.5320466],[-8.8718292,38.5320848],[-8.8721027,38.5320828],[-8.8721106,38.5320828],[-8.8721889,38.5320822],[-8.8721697,38.5323889],[-8.8697081,38.5331935],[-8.8694639,38.5330047],[-8.8694171,38.5329677],[-8.8694179,38.5329671],[-8.8694289,38.5329578]]]};
+ // Novo limite interior entre a parte central e a parte verde.
+ const lpSetubalNewLimit={type:"Polygon",coordinates:[[[-8.8695115,38.5328885],[-8.869588,38.5328111],[-8.8696731,38.5327291],[-8.8696801,38.5327229],[-8.8697361,38.5326734],[-8.8698736,38.5325632],[-8.8700818,38.5324044],[-8.8701879,38.53232],[-8.8702445,38.5322751],[-8.8703697,38.5321765],[-8.8703906,38.5321587],[-8.8704234,38.5321293],[-8.8704657,38.5320815],[-8.8704651,38.5320282]]]};
+ function lpSetubalCrus2025(p){return p.dtcc==="1512"&&p.registo_ou_deposito==="03.15.12/PDM/03/2025/20"&&p.data_pub_origem==="2025-01-28T00:00:00";}
  function lpChange2026(f){
    const p=f.properties||{},record=lpOldZones.get(p.fid);
-   if(!record||f.id!==p.fid||p.dtcc!=="1512"||amlNorm(p.municipio)!=="setubal"||
-      p.registo_ou_deposito!=="03.15.12/PDM/03/2025/20"||p.data_pub_origem!=="2025-01-28T00:00:00"||
+   if(!record||p[lpUpdateKey]||f.id!==p.fid||amlNorm(p.municipio)!=="setubal"||!lpSetubalCrus2025(p)||
       p.classe_2021!=="Solo Urbano"||p.area_ha!==record[0]||p.categoria_2021!==record[1]||p.designacao_no_plano!==record[2])return null;
-   return record[3];
+   return record;
+ }
+ function lpUpdatedZone(p,[categoria_2021,designacao_no_plano]=[p.categoria_2021,p.designacao_no_plano]){
+   return {...p,categoria_2021,designacao_no_plano,[lpUpdateKey]:designacao_no_plano!==p.designacao_no_plano?"nova":"igual"};
+ }
+ function lpNearEdge(g,x,y,limit){
+   // Distâncias locais aproximadas à latitude da AML.
+   const polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+   for(const poly of polys)for(const ring of poly)for(let i=1;i<ring.length;i++){
+     const a=ring[i-1],b=ring[i],u=(a[0]-x)*86800,v=(a[1]-y)*111000,dx=(b[0]-a[0])*86800,dy=(b[1]-a[1])*111000;
+     const t=Math.max(0,Math.min(1,-(u*dx+v*dy)/(dx*dx+dy*dy||1)));
+     if(Math.hypot(u+t*dx,v+t*dy)<=limit)return true;
+   }
+   return false;
+ }
+ // Ponto: aplica a qualificação de 2026. A menos de 6 m do novo limite pede a carta.
+ function lpSetubalPoint2026(f,x,y){
+   const p=f.properties||{},record=lpChange2026(f);
+   if(!record||!lpGeometryCovers(f.geometry,x,y,true))return p;
+   if(record[3])return lpUpdatedZone(p,record[3]);
+   if(lpNearEdge(lpSetubalNewLimit,x,y,6))return lpMarkedZone(p,["parcial"]);
+   return lpGeometryCovers(lpSetubalCentralPart,x,y,true)?lpUpdatedZone(p,lpCentralC):lpUpdatedZone(p);
+ }
+ // Perímetro: substitui a mancha de 2025 pela qualificação de 2026 e divide a mancha verde.
+ function lpSetubalFeatures2026(f,t){
+   const record=lpChange2026(f);
+   if(!record)return [f];
+   if(record[3])return [{...f,properties:lpUpdatedZone(f.properties,record[3])}];
+   const pair=t.featureCollection([t.feature(f.geometry),t.feature(lpSetubalCentralPart)]),inside=t.intersect(pair),outside=t.difference(pair);
+   // Lascas inferiores a 1 m² resultam do recorte e não são zonas.
+   const keep=g=>g&&t.area(g)>1;
+   return [keep(inside)&&{...f,geometry:inside.geometry,properties:lpUpdatedZone(f.properties,lpCentralC)},keep(outside)&&{...f,geometry:outside.geometry,properties:lpUpdatedZone(f.properties)}].filter(Boolean);
  }
  // Subzonas que a CRUS não distingue. Cópia local de vetores oficiais municipais, só para localizar o ponto.
  const lpSubzoneSources={
@@ -2920,7 +2957,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  function lpMarkedZone(p,changes){
    return changes.length?{...p,[lpChangeKey]:changes}:p;
  }
- function lpRegulatoryBox(p,area,hasGapNotice){if(p?.[lpChangeKey])return null;const box=lpRegulatoryBoxRaw(p,area,hasGapNotice);return box?lpLinkLegalBlock(box,lpLegalSource(box)):box;}
+ function lpRegulatoryBox(p,area,hasGapNotice){if(p?.[lpChangeKey])return null;const box=lpRegulatoryBoxRaw(p,area,hasGapNotice);if(box&&p?.[lpUpdateKey]==="nova"){const note=lpEl("p","lp-note","Qualificação da carta de 2026. O mapa nacional ainda mostra a de 2025. ");amlLink(note,"Carta C2.1","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1512_1292026_Or_C2.1.jpg");box.append(note);}return box?lpLinkLegalBlock(box,lpLegalSource(box)):box;}
   function lpRegulatoryBoxRaw(p,area,hasGapNotice=false){const v=lpLegalVersion(p),rule=lpRuleMatch(p),box=lpEl("section","lp-rule-card"),fmt=n=>Number(n).toLocaleString("pt-PT",{maximumFractionDigits:2});box.append(lpEl("h3","","Regime de edificabilidade"));let legalAlert=false;if(amlNorm(p.classe_2021).includes("urbanizavel")){legalAlert=true;box.append(lpEl("p","lp-rule-alert","Solo urbanizável transitório: confirmar se existe suspensão de normas, reclassificação ou exceção ao abrigo do artigo 199.º do RJIGT. A classificação CRUS não prova edificabilidade atual."));amlLink(box,"RJIGT — artigo 199.º","https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2015-105297982");}if(["alcochete","montijo","palmela"].includes(v.m)){legalAlert=true;box.append(lpEl("p","lp-rule-alert","Novo aeroporto: existem medidas preventivas publicadas em 2026 que abrangem partes deste município. Confirmar o perímetro, o regime aplicável e eventual parecer vinculativo; não se presume incidência nesta parcela."));amlLink(box,"RCM 30/2026 — medidas preventivas","https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/30-2026-1055043918");}
    const label=lpRuleAlias(p.designacao_no_plano),unclassified=lpRuleAlias(p.categoria_2021)==="nao atribuida"&&["indefinida","indefinido","espaco nao qualificado funcionalmente pelo pdm","estuario"].includes(label),special=(v.m==="barreiro"&&label==="rio tejo")||(v.m==="montijo"&&label==="area de instalacao portuaria particular");if(unclassified||special){if(hasGapNotice){if(special||v.m==="lisboa"&&label==="estuario")box.append(lpEl("p","lp-note","Verifique se há domínio público ou jurisdição portuária neste local."));}else{box.append(lpEl("p","lp-rule-alert",unclassified?"A cartografia harmonizada não identifica uma qualificação funcional aplicável.":"A correspondência regulamentar exata desta designação ainda não foi confirmada."));box.append(lpEl("p","lp-note","Sem parâmetros automáticos. Confirmar a planta eficaz, o domínio público ou portuário quando aplicável e as entidades competentes. Não interpretar como capacidade construtiva nula."));}const sources={lisboa:"https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233",cascais:"https://www.cascais.pt/pdm-compilacao-dos-elementos-constituintes-em-vigor",montijo:"https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305"};if(lpLegalLinks[v.m]||sources[v.m])amlLink(box,"Consultar fonte oficial",lpLegalLinks[v.m]||sources[v.m]);if(lpAdditionalMunicipalities.has(v.m))return lpAdditionalRegulatoryBox(p,box);return box;}
    if(v.m==="seixal"&&(!v.date||v.date<v.latest)){
@@ -4352,7 +4389,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     let crusFailed=false,crusUnreadable=false;let work=[async()=>{try{
        if(crusError)throw crusError;
        const data=crusData;
-       const groups=new Map();for(const f of polyFeatures(data.features)){const p=f.properties||{};let k=[p.municipio||"",p.classe_2021||"Classe não indicada",p.categoria_2021||"Categoria não indicada",p.designacao_no_plano||""].filter(Boolean).join(" · ");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}let sumArea=0;
+       const groups=new Map();for(const f of polyFeatures(data.features).flatMap(f=>lpSetubalFeatures2026(f,t))){const p=f.properties||{};let k=[p.municipio||"",p.classe_2021||"Classe não indicada",p.categoria_2021||"Categoria não indicada",p.designacao_no_plano||""].filter(Boolean).join(" · ");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}let sumArea=0;
        if(seq!==areaSeq)return;const box=hitRow("PDM / CRUS",data.limited?"Resposta parcial da fonte CRUS":"Classificação, qualificação e designação no plano");
        for(const [k,fs] of groups){const g=clipUnion(t,parcel,fs),area=g?t.area(g):0;if(area>0&&area<=.01){residuals.push("CRUS · "+k);continue;}if(area>.01){
          const changes=[],versions=new Set(fs.map(f=>lpCrusVersion(f.properties||{})));
@@ -5274,6 +5311,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // PDM de Lisboa, art. 74.º. A zona D é residual dentro da cobertura validada.
  const lpLxSheetUrl="https://www.lisboa.pt/temas/urbanismo/plano-diretor-municipal/pdm-em-vigor";
  let lpLxData,lpLxLast;
+ const lpLxBandText="Zona por confirmar · faixa sem trama entre as zonas A e C na folha 7.";
  function lpLxLoad(){
    if(!lpLxData)lpLxData=(async()=>{
      const r=await fetch("data/lisboa-folha7.json",{signal:AbortSignal.timeout(9000)});
@@ -5289,20 +5327,22 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return lpParkingMunicipality(ctx)==="lisboa"&&!ctx.classificationPending&&!ctx.zones.some(lpZoneGap)&&
      !ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id)||lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d));
  }
+ // A folha 7 deixa uma faixa de cerca de 45 m sem trama entre os círculos A e a zona C.
+ // O art. 74.º, n.º 1, b), descreve aí a coroa B. Não se atribui D por omissão nessa faixa.
+ function lpLxBand(data,points){
+   const by=k=>points.some(([x,y])=>lpGeometryCovers(data[k],x,y,true)||lpNearEdge(data[k],x,y,60));
+   return by("A")&&by("C");
+ }
  function lpLxPosition(data,p){
    const [x,y]=p,inside=[];
    if(!Number.isFinite(x)||!Number.isFinite(y)||!lpGeometryCovers(data.limite,x,y,true))return null;
-   // Margem indicativa de 6 m nas fronteiras, com distâncias locais aproximadas em Lisboa.
+   // Margem indicativa de 6 m nas fronteiras.
    for(const k of ["limite","A","B","C"]){
-     const g=data[k],polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
-     for(const poly of polys)for(const ring of poly)for(let i=1;i<ring.length;i++){
-       const a=ring[i-1],b=ring[i],u=(a[0]-x)*86800,v=(a[1]-y)*111000,dx=(b[0]-a[0])*86800,dy=(b[1]-a[1])*111000;
-       const t=Math.max(0,Math.min(1,-(u*dx+v*dy)/(dx*dx+dy*dy||1)));
-       if(Math.hypot(u+t*dx,v+t*dy)<=6)return null;
-     }
-     if(k!=="limite"&&lpGeometryCovers(g,x,y,true))inside.push(k);
+     if(lpNearEdge(data[k],x,y,6))return null;
+     if(k!=="limite"&&lpGeometryCovers(data[k],x,y,true))inside.push(k);
    }
-   return inside.length>1?null:inside[0]||"D";
+   if(inside.length>1)return null;
+   return inside[0]||(lpLxBand(data,[p])?"faixa":"D");
  }
  function lpLxParts(data,geometry,t){
    if(!["Polygon","MultiPolygon"].includes(geometry?.type))return null;
@@ -5326,13 +5366,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const data=await lpLxLoad();
      if(ctx.point){
        const zone=lpLxPosition(data,ctx.center);
-       return {text:zone?"Zona "+zone+" no ponto · confirme com o limite do lote.":"Zona por confirmar · junto ao limite ou fora da cobertura."};
+       return {text:zone==="faixa"?lpLxBandText:zone?"Zona "+zone+" no ponto · confirme com o limite do lote.":"Zona por confirmar · junto ao limite ou fora da cobertura."};
      }
      if(!ctx.complete||ctx.overlap>.01||ctx.residuals?.length||!ctx.geometry)return unknown;
      if(lpLxLast?.g!==ctx.geometry)lpLxLast={g:ctx.geometry,parts:lpLxParts(data,ctx.geometry,await turfLoad())};
      const parts=lpLxLast.parts;
      if(!parts)return unknown;
      const rows=Object.entries(parts).filter(([,v])=>v>.00001).sort((a,b)=>b[1]-a[1]);
+     const g=ctx.geometry,outer=(g.type==="Polygon"?[g.coordinates]:g.coordinates).flatMap(poly=>poly[0]);
+     if(parts.D>.00001&&lpLxBand(data,outer))return {text:lpLxBandText};
      // Margem operacional, não regulamentar. Não destacar uma dotação se o resultado for sensível ao limite.
      const zone=rows[0][1]>.51?rows[0][0]:null;
      const detail=rows.length>1?" · "+rows.map(([k,v])=>k+" "+(100*v).toLocaleString("pt-PT",{maximumFractionDigits:2})+"%").join(" / "):"";
@@ -5577,12 +5619,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // Registos CRUS sem correspondência regulamentar segura. Não generalizar por palavra-chave.
  function lpZoneRevised(z){return !!z.p?.[lpChangeKey];}
  function lpRevisionText(zones){
-   const changes=[...new Set(zones.flatMap(z=>z.p?.[lpChangeKey]||[]))];
-   if(!changes.length)return "";
-   const partial=changes.includes("parcial");
-   const main=changes.filter(s=>s!=="parcial");
-   const text=main.length===1?"A carta de 2026 assinala uma alteração para "+main[0]+". Confirme se abrange a seleção.":main.length?"A carta de 2026 altera várias zonas da CRUS de 2025.":"";
-   return [text,partial?"Em 2026, só parte da zona verde passou a espaço central consolidado. A seleção pode continuar em espaço verde.":""].filter(Boolean).join(" ");
+   return zones.some(lpZoneRevised)?"Em 2026, parte desta zona verde passou a espaço central consolidado. O ponto está junto ao novo limite. Confirme na carta.":"";
  }
  function lpZoneGap({p={}}){
    if(p[lpChangeKey])return {revision:true,message:lpRevisionText([{p}]),link:["Carta C2.1",lpSetubalSheets[0].image]};
