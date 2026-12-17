@@ -28,7 +28,7 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
  for(const x of flagged){assert.equal(x.automaticCapacity,false,x.id);assert.match(x.envolvente.basis,/^Art\. \d+\.º/u);assert(x.article.includes(x.envolvente.basis.match(/\d+\.º/u)[0])||/–/u.test(x.article),x.id);
   if('maxFloors' in x.envolvente)assert(Number.isInteger(x.envolvente.maxFloors)&&x.envolvente.maxFloors>0);}}
 // Cenário pela regra: só valores conferidos regra a regra, que também constam do que a ficha mostra.
-{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,52);
+{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,54);
  for(const x of withScenario){const c=x.cenario,shown=x.metrics.map(m=>m.join(' ')).join(' · '),has=n=>shown.includes(String(n).replace('.',','));
   assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id);assert.equal(typeof c.loteamento,'boolean',x.id);
   assert(c.indice||c.ocupacao&&c.pisos,x.id);
