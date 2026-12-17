@@ -28,10 +28,10 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
  for(const x of flagged){assert.equal(x.automaticCapacity,false,x.id);assert.match(x.envolvente.basis,/^Art\. \d+\.º/u);assert(x.article.includes(x.envolvente.basis.match(/\d+\.º/u)[0])||/–/u.test(x.article),x.id);
   if('maxFloors' in x.envolvente)assert(Number.isInteger(x.envolvente.maxFloors)&&x.envolvente.maxFloors>0);}}
 // Cenário pela regra: só valores conferidos regra a regra, que também constam do que a ficha mostra.
-{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,54);
+{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,58);
  for(const x of withScenario){const c=x.cenario,shown=x.metrics.map(m=>m.join(' ')).join(' · '),has=n=>shown.includes(String(n).replace('.',','));
   assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id);assert.equal(typeof c.loteamento,'boolean',x.id);
-  assert(c.indice||c.ocupacao&&c.pisos,x.id);
+  assert(c.indice||c.ocupacao&&c.pisos||c.areaMax,x.id);if('areaMax' in c)assert(c.areaMax>=30&&has(c.areaMax),x.id+' teto');
   if(c.indice){assert(c.indice[1]>0&&c.indice[1]<=5,x.id);assert(has(c.indice[1])||has(c.indice[1].toFixed(2))||has(c.indice[1].toFixed(1)),x.id+' índice fora das métricas');}
   if('ocupacao' in c)assert(c.ocupacao>0&&c.ocupacao<=1&&(has(Math.round(c.ocupacao*100)+'%')||has(c.ocupacao)||has(c.ocupacao.toFixed(2))),x.id+' ocupação');
   if('pisos' in c)assert(Number.isInteger(c.pisos)&&has(c.pisos),x.id+' pisos');
@@ -149,7 +149,7 @@ assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===ex
 const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
 vm.runInContext(fields,env);
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;this.hierarchy=lpHierarchy;this.planAnswer=lpPlanAnswer;this.dedupPlans=lpDedupPlans;this.planRules=lpPlanRules;this.planRuleRows=lpPlanRuleRows;this.planRuleNote=lpPlanRuleNote;this.ruleTheoryGate=lpRuleTheoryGate;this.parecer=lpParecer;this.coverage=lpCoverage;this.coverageLines=lpCoverageLines;this.zoneList=lpZoneList;this.planEdge=lpPlanEdge;this.planBare=lpPlanBare;this.meeting=lpMeeting;this.meetingLine=lpMeetingLine;this.meetingDocs=lpMeetingDocList;this.capacityReason=lpCapacityReason;this.caveatNote=lpCaveatNote;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.prohibition=lpProhibition;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;this.hierarchy=lpHierarchy;this.planAnswer=lpPlanAnswer;this.dedupPlans=lpDedupPlans;this.planRules=lpPlanRules;this.planRuleRows=lpPlanRuleRows;this.planRuleNote=lpPlanRuleNote;this.ruleTheoryGate=lpRuleTheoryGate;this.parecer=lpParecer;this.coverage=lpCoverage;this.coverageLines=lpCoverageLines;this.zoneList=lpZoneList;this.planEdge=lpPlanEdge;this.planBare=lpPlanBare;this.meeting=lpMeeting;this.meetingLine=lpMeetingLine;this.meetingDocs=lpMeetingDocList;this.capacityReason=lpCapacityReason;this.caveatNote=lpCaveatNote;',env);
 vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
 vm.runInContext(html.match(/const lpAmlMunis=new Set\([^\n]*/)[0],env);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
@@ -176,7 +176,7 @@ const h=(id,label,area,extra={})=>({d:{id,label,...extra},features:[{properties:
 let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Não é preciso\./);
 m=M({hits:[h('aero','Servidões aeronáuticas',1000),h('zec','Rede Natura — ZEC',1000),h('elec','Rede elétrica de alta tensão — zona de servidão',50)]});assert.equal(m.level,'nao');assert.equal(m.docs.length,4);assert.match(env.meetingDocs(m).join(' '),/ANAC ou Força Aérea.*ICNF.*REN ou E-Redes/);
 // Auditoria de 17/12/2026: fonte sem resposta nunca dá «não é preciso»; bloqueio por parecer muda o texto.
-assert.match(m.text,/Câmara não tem margem de decisão/);
+assert.match(m.text,/não depende de apreciação da Câmara, mas faltam os pareceres/);
 m=M({missing:['REN — área vetorial']});assert.equal(m.level,'confirmar');assert.match(env.meetingLine(m),/^Reunião na Câmara: Por confirmar\./);assert.match(m.reasons.join(' '),/Sem resposta completa: REN — área vetorial/);
 m=M({hits:[{...h('aero','Servidões aeronáuticas',1000),limited:true}]});assert.equal(m.level,'confirmar');
 m=M({missing:['REN — área vetorial'],hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');
@@ -191,7 +191,15 @@ m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
 m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);
-m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons[0],/REN por confirmar/);
+// Auditoria final de 17/12/2026: sem carta vetorial da REN, terreno todo urbano fica «Por confirmar» com pedido do extrato; com solo rústico é «recomendada»; em espaço verde não conta.
+m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502'})]});assert.equal(m.level,'confirmar');assert.match(m.reasons[0],/REN por confirmar/);assert.match(m.text,/extrato da planta de condicionantes/);assert.match(env.meetingDocs(m).join(' '),/REN: extrato/);
+m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço rural agrícola'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/REN.*por confirmar: o concelho não tem carta vetorial/);
+m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',designacao_no_plano:'Espaço Verde de Recreio e Lazer'})]});assert.notEqual(m.level,'confirmar');assert(!m.reasons.some(x=>/REN/.test(x)));
+// REN ou cheia medem-se sobre o solo edificável: verde não conta; área desconhecida pede localização e não dá «sim».
+m=M({zones:[z({designacao_no_plano:'Espaço Verde'})],hits:[h('flood100f','Cheia 100 anos fluvial (APA)',900)]});assert.equal(m.level,'nao');
+m=M({total:1000,zones:[z({},500),z({designacao_no_plano:'Espaço Verde'},500)],hits:[h('renv','REN — área vetorial',500)]});assert(!m.reasons.some(x=>/REN ou RAN/.test(x)));
+m=M({total:1000,zones:[z({},500),z({designacao_no_plano:'Espaço Verde'},500)],hits:[h('renv','REN — área vetorial',800)]});assert.equal(m.level,'sim');
+m=M({hits:[h('renv','REN — área vetorial',undefined)]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/confirmar onde fica/);
 m=M({zones:[z({categoria_2021:'Espaço de Uso Especial',designacao_no_plano:'Espaço de equipamento'})]});assert.equal(m.level,'sim');
 m=M({hits:[h('flood100f','Inundação fluvial — 100 anos',800)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/APA \(ARH\)/);
 assert.equal(M({pending:2}),null);assert.equal(M({complete:false}),null);assert.equal(M({zones:[]}),null);
@@ -848,6 +856,15 @@ assert(!env.interpretGate({...gateBase,classificationPending:true},{area:1000}).
 assert.equal(env.reportArithmetic(1e308,1e308,null,'Teste',true),false);
 assert.equal(env.interpretRule({rows:[["Construção nova","Regra de não edificação"],["Estacionamento total habitacional","2 lugares/fogo"]],operation:"Construção nova",use:"Habitação",dwellings:4,source:"Teste"}).scenarios.length,0);
 assert.equal(env.interpretRule({rows:[["Estacionamento total habitacional","2 lugares/fogo"]],operation:"Construção nova",use:"Habitação",dwellings:1.5,source:"Teste"}).scenarios.length,0);
+// Regra que proíbe: só responde «0 m²» para o uso abrangido e, havendo área mínima, só abaixo dela e com área conhecida.
+{const ban={usos:["habitacao"],areaMin:20000,texto:"Habitação só em parcela com 20 000 m² ou mais (art. X.º).",admite:"apoios agrícolas"};
+ assert.equal(env.prohibition(ban,"Habitação",1200).value,"0 m² · 0 fogos");assert.match(env.prohibition(ban,"Habitação",1200).text,/art\. X\.º.*1.?200 m².*conta a área do prédio.*admite apoios agrícolas\./);
+ assert.equal(env.prohibition(ban,"Habitação",20000),null);assert.equal(env.prohibition(ban,"Habitação",null),null);assert.equal(env.prohibition(ban,"Turismo",1200),null);
+ assert.equal(env.prohibition({usos:["outro / a definir"],salvo:"ampliação",texto:"T."},"Outro / a definir",0).value,"0 m² · salvo ampliação");assert.equal(env.prohibition({usos:"todos",texto:"T."},"Habitação",10),null);
+ assert.equal(env.prohibition({usos:["habitacao"]},"Habitação",10),null);assert.equal(env.prohibition(null,"Habitação",10),null);
+ const banned=r.rules.filter(x=>x&&x.proibicao);assert.equal(banned.length,13);
+ for(const x of banned){const b=x.proibicao;assert(Array.isArray(b.usos)&&b.usos.length&&b.usos.every(u=>["habitacao","comercio / servicos","industria / logistica","turismo","outro / a definir"].includes(u)),x.id);assert(/art\. \d|arts\. \d/.test(b.texto),x.id);assert(!x.cenario||!b.usos.some(u=>x.cenario.usos.includes(u))||b.areaMin>0,x.id+": cenário e proibição para o mesmo uso");assert(b.areaMin===undefined||b.areaMin>=1000,x.id);}
+ for(const [m,re,b] of vm.runInContext("("+html.slice(html.indexOf("const lpHardProhibitions=")+25,html.indexOf("];",html.indexOf("const lpHardProhibitions="))+1)+")",vm.createContext({}))){assert(re instanceof RegExp||typeof re.test==="function",m);assert(/art\. \d|arts\. \d/.test(b.texto),m);}}
 
 const operationCases=["Construção nova","Loteamento","Edificação de impacte relevante / semelhante a loteamento","Ampliação / alteração"];
 // 2 900 m² × 100 fogos/ha são 29 fogos exatos. A divisão prévia por 10 000 dava 28,999… em vírgula flutuante.
@@ -1098,9 +1115,11 @@ vm.runInContext(html.slice(html.indexOf('function lpRingPosition('),html.indexOf
  assert.equal(env.lpPalmelaLotRead({id_lote:'A_1'},null),null);assert.equal(env.lpPalmelaLotRead({},lotes),null);
  const firm=read('A_1');assert.equal(firm.firm,true);assert(/alvará n\.º 209/.test(firm.note)&&!/Confirmar no alvará em vigor/.test(firm.note));
  assert.deepEqual(JSON.parse(JSON.stringify(firm.rows.map(r=>r[1]))),['300 m²','120,5 m²','2 + cave','1','2 lugares · não substitui a regra do PDM','habitação unifamiliar']);
- const pending=read('A_2');assert.equal(pending.firm,false);assert(/Confirmar no alvará em vigor: valores do alvará base; o alvará tem 9/.test(pending.note));
+ // Só a vigência firme com área de construção lida passa a capacidade do lote.
+ assert.equal(firm.cap,true);assert.equal(firm.rows[1][0],'Área de construção máxima');assert.match(firm.line,/Área de construção máxima: 120,5 m²/);
+ const pending=read('A_2');assert.equal(pending.firm,false);assert.equal(pending.cap,false);assert(/Confirmar no alvará em vigor: valores do alvará base; o alvará tem 9/.test(pending.note));
  assert.deepEqual(JSON.parse(JSON.stringify(pending.rows)),[['Área do lote no alvará','300 m²'],['Área de construção','não lido'],['Pisos','não lido'],['Fogos','0']]);
- const doubt=read('A_3');assert.equal(doubt.firm,false);assert(/leitura do documento é duvidosa/.test(doubt.note));assert.equal(doubt.rows[2][1],'não lido');
+ const doubt=read('A_3');assert.equal(doubt.firm,false);assert.equal(doubt.cap,false);assert.equal(doubt.rows[1][0],'Área de construção');assert(/leitura do documento é duvidosa/.test(doubt.note));assert.equal(doubt.rows[2][1],'não lido');
  const none=read('Z_9');assert(none.missing&&!none.rows.length&&/art\. 160\.º, n\.º 2, alínea c\)/.test(none.note));
  let firmCount=0;for(const id of Object.keys(real)){const v=env.lpPalmelaLotRead({id_lote:id},real);assert(v&&!v.missing&&v.rows.length>=4&&!v.rows.some(r=>/^0 m²|NaN|undefined|null/.test(r[1])),id);firmCount+=v.firm;}
  assert(firmCount>2500&&firmCount<Object.keys(real).length,'Vigência dos lotes de Palmela inesperada: '+firmCount);
