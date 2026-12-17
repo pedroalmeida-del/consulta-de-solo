@@ -1942,7 +1942,7 @@ async function verifyAdjacentLots({page,state}){
 
 async function verifyPreviewUpdate({page,state},fail=false){
   const sample=fixtures.find(f=>f.municipio==='loures');
-  const service='**/PDM_Condicionantes_2025_wfs/MapServer/515/query?*';
+  const service='**/PDM_Condicionantes_2025_WMS/MapServer/515/query?*';
   let release;
   const wait=new Promise(resolve=>release=resolve);
   const reply=async r=>{
@@ -2009,7 +2009,7 @@ async function verifyPreviewUpdate({page,state},fail=false){
 async function verifyLouresRen({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='loures');
   const zone=feature(sample),find=page.locator('#lp-pq-findings');
-  const services='**/PDM_Condicionantes_2025_wfs/MapServer/*/query?*';
+  const services='**/PDM_Condicionantes_2025_WMS/MapServer/*/query?*';
   const mock={
     504:{OBJECTID:509,Exclusao:'C59a',Publ_DR:'Portaria 49/2016; Aviso 30872/2025/2'},
     515:{OBJECTID:1,Inclusa:' I01',Publ_DR:'Aviso 18051/2024/2'},
@@ -3235,7 +3235,7 @@ async function verifyMontijoCais({page,select}){
 
 async function verifyLouresAccess({page,select,state}){
   const sample=fixtures.find(f=>f.municipio==='loures');
-  const route='**/PDM_Ordenamento_2023_WFS/MapServer/61/query?*';
+  const route='**/PDM_Ordenamento_2023_WMS/MapServer/61/query?*';
   const notice=/O serviço pediu autenticação/;
   try{
     let blockedCalls=0;
