@@ -1,0 +1,1362 @@
+{
+ "geradoEm": "2026-12-17",
+ "autor": "Claude Opus 5.5 (leitura jurídica); recolha por script",
+ "fonte": "API pública do SNIT (GetInstrumentsAsync, estado 1, tipos PDM/PU/PP/MP) e PDF dos atos",
+ "metodo": "Para cada PDM compara-se a versão usada pela app com a dinâmica oficial do SNIT e leem-se só os atos posteriores, cruzando-os com os artigos que mudam a ficha.",
+ "estados": {
+  "em_vigor_conferido": "Nenhum ato posterior altera o artigo.",
+  "em_vigor_conferido_com_ressalva": "Em vigor, com nota a mostrar.",
+  "alterado_a_atualizar": "Ato posterior altera ou acrescenta regra que a app deve integrar.",
+  "suspenso_ou_revogado_parcial": "Suspenso ou revogado numa parte do território ou numa classe."
+ },
+ "limites": [
+  "O SNIT pode atrasar-se em relação ao DR; a vigilância diária do DR cobre esse intervalo.",
+  "Os regimes do art. 199.º e das medidas preventivas dependem de plantas que não foram vetorizadas.",
+  "Os atos posteriores lidos foram os registados no SNIT até 17/12/2026."
+ ],
+ "municipios": {
+  "Alcochete": {
+   "versaoApp": "RCM 141/97 com Avisos 17956/2018, 14820/2020 e 15747/2024/2",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "DL 117/2024 (art. 199.º)",
+    "Decl. 39/2025/2 (exceção à suspensão, com planta)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática. Alcochete publicou declaração de exceção (Decl. 39/2025/2) com planta das áreas que adquiriram características de solo urbano.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2039_2025_2.pdf",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "Medidas preventivas do novo aeroporto (RCM 30/2026, até ~21/02/2028) já tratadas na app.",
+   "snitIdigt": 226,
+   "dinamicaSnit": [
+    {
+     "data": "1997-08-22",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "RCM 141/97",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 141_1997.pdf"
+    },
+    {
+     "data": "2018-12-04",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "AVISO 17956/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 17956_2018.pdf"
+    },
+    {
+     "data": "2020-09-28",
+     "tipo": "2ª ALTERAÇÃO",
+     "ato": "AVISO 14820/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 14820_2020.pdf"
+    },
+    {
+     "data": "2024-07-30",
+     "tipo": "3ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 15747/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15747_2024_2.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    },
+    {
+     "data": "2025-03-20",
+     "tipo": "EXCEÇÃO À SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DECL 39/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 39_2025_2.pdf"
+    }
+   ]
+  },
+  "Almada": {
+   "versaoApp": "RCM 5/97 com Decl. 78/2021",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Aviso 22754/2024/2 (medidas preventivas, suspende art. 91.º n.º 1 no limite de 320 m²/lote em urbanizável habitacional de baixa densidade)",
+    "Aviso 23693/2024/2 e Aviso 30327/2026/2 (alterações simplificadas, só planta: espaço-canal)",
+    "DL 117/2024 (art. 199.º)",
+    "Decl. 21/2025/2 (exceção à suspensão, plantas folhas 1-4)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "91.º, n.º 1 (320 m² por lote)",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Medidas preventivas de 2024 por 2 anos (até ~16/10/2026). O SNIT marca o ato como não vigente (estado 2) e não há prorrogação publicada no DR; a proposta de prorrogação de 16/11/2026 não é ato eficaz. Leitura: o limite de 320 m² volta a aplicar-se, salvo prorrogação publicada. Prazo: 2 anos a contar da publicação (15/10/2024); efeitos cessaram a 16/10/2026. Prorrogação única de 1 ano possível (RJIGT, art. 141.º, n.º 1), não publicada até 17/12/2026.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%2022754_2024_2.pdf"
+    },
+    {
+     "artigos": "91.º–94.º e restantes regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática. Almada delimitou em planta as áreas excecionadas (Decl. 21/2025/2); nas restantes considerou-as suspensas em fevereiro de 2025, antes da Lei 53-A/2025.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2021_2025_2.pdf",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "As plantas da 1.ª e 2.ª alteração simplificada mudam o uso em espaços-canal caducados: conferir cartografia.",
+   "snitIdigt": 227,
+   "dinamicaSnit": [
+    {
+     "data": "1997-01-14",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "RCM 5/97",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 5_1997.pdf"
+    },
+    {
+     "data": "1998-08-04",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "RCM 100/98",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 100_1998.pdf"
+    },
+    {
+     "data": "2012-02-08",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 1922/2012 ",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1922_2012.pdf"
+    },
+    {
+     "data": "2014-07-21",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO - PRORROGAÇÃO",
+     "ato": "AVISO 8427/2014",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 8427_2014.pdf"
+    },
+    {
+     "data": "2017-07-20",
+     "tipo": "2ª ALTERAÇÃO",
+     "ato": "EDITAL 511/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/EDITAL 511_2017.pdf"
+    },
+    {
+     "data": "2017-12-21",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 15415/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15415_2017.pdf"
+    },
+    {
+     "data": "2019-08-08",
+     "tipo": "3ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 50/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 50_2019.pdf"
+    },
+    {
+     "data": "2021-07-23",
+     "tipo": "4ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 78/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 78_2021.pdf"
+    },
+    {
+     "data": "2024-10-15",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 22754/2024/2",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 22754_2024_2.pdf"
+    },
+    {
+     "data": "2024-10-24",
+     "tipo": "5ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 23693/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 23693_2024_2.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    },
+    {
+     "data": "2025-02-24",
+     "tipo": "EXCEÇÃO À SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DECL 21/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 21_2025_2.pdf"
+    },
+    {
+     "data": "2026-12-10",
+     "tipo": "6ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 30327/2026/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 30327_2026_2.pdf"
+    }
+   ]
+  },
+  "Amadora": {
+   "versaoApp": "RCM 44/94 (quadro do art. 32.º); estacionamento pelo art. 43.º alterado em 2003",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Decl. 312/2002 e 85/2003 (arts. 41.º–53.º)",
+    "Decl. 64/2004 e 78/2006 (art. 9.º; art. 52.º n.º 4)",
+    "RCM 12/2004 (suspende art. 36.º no Casal de São Mamede/Fonte Santa até PP)",
+    "Avisos 1299/2017 e 7056/2018 (espaço-canal; art. 57.º regularização)",
+    "Normas provisórias: Aviso 18485/2024/2 (Quinta do Estado) e Aviso 31586/2025/2 (Zona Nascente, 2 anos)",
+    "DL 117/2024 (art. 199.º)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "36.º",
+     "estado": "suspenso_ou_revogado_parcial",
+     "motivo": "Suspenso na área do Casal de São Mamede/Fonte Santa (RCM 12/2004) até à entrada em vigor do PP dessa unidade; o SNIT mantém a suspensão em vigor e não lista esse PP. A app não trata esta área.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/RCM%2012_2004.pdf"
+    },
+    {
+     "artigos": "31.º–35.º",
+     "estado": "em_vigor_conferido",
+     "motivo": "Nenhum ato posterior altera estes artigos (lidos os 11 atos da dinâmica).",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/RCM%2044_1994.pdf"
+    },
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática.",
+     "fonte": "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2025-914316314",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "Normas provisórias em vigor em duas áreas: a app já filtra 'encosta do sol|zona nascente'; confirmar a geometria da Quinta do Estado.",
+   "snitIdigt": 169,
+   "dinamicaSnit": [
+    {
+     "data": "1994-06-22",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "RCM 44/94",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 44_1994.pdf"
+    },
+    {
+     "data": "2001-01-03",
+     "tipo": "1ª ALTERAÇÃO REGIME SIMPLIFICADO",
+     "ato": "DECL 3/2001",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 3_2001.pdf"
+    },
+    {
+     "data": "2002-10-11",
+     "tipo": "2ª ALTERAÇÃO REGIME SIMPLIFICADO",
+     "ato": "DECL 312/2002",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 312_2002.pdf"
+    },
+    {
+     "data": "2003-03-03",
+     "tipo": "1ª RETIFICAÇÃO",
+     "ato": "DECL 85/2003",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 85_2003.pdf"
+    },
+    {
+     "data": "2004-02-18",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO GOVERNO",
+     "ato": "RCM 12/2004",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 12_2004.pdf"
+    },
+    {
+     "data": "2004-03-23",
+     "tipo": "3ª ALTERAÇÃO REGIME SIMPLIFICADO",
+     "ato": "DECL 64/2004",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 64_2004.pdf"
+    },
+    {
+     "data": "2006-05-17",
+     "tipo": "4ª ALTERAÇÃO REGIME SIMPLIFICADO",
+     "ato": "DECL 78/2006",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 78_2006.pdf"
+    },
+    {
+     "data": "2017-02-02",
+     "tipo": "5ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 1299/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1299_2017.pdf"
+    },
+    {
+     "data": "2017-12-07",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 14755/2017",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 14755_2017.pdf"
+    },
+    {
+     "data": "2018-05-24",
+     "tipo": "6ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 7056/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 7056_2018.pdf"
+    },
+    {
+     "data": "2020-03-10",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO - PRORROGAÇÃO",
+     "ato": "AVISO 4163/2020",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 4163_2020.pdf"
+    },
+    {
+     "data": "2024-08-23",
+     "tipo": "NORMAS PROVISÓRIAS",
+     "ato": "AVISO 18485/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 18485_2024_2.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    },
+    {
+     "data": "2025-12-30",
+     "tipo": "NORMAS PROVISÓRIAS",
+     "ato": "AVISO 31586/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 31586_2025_2.pdf"
+    }
+   ]
+  },
+  "Barreiro": {
+   "versaoApp": "Delib. 1648/2024 (adaptação)",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "DL 117/2024 (art. 199.º)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática.",
+     "fonte": "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2025-914316314",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "",
+   "snitIdigt": 228,
+   "dinamicaSnit": [
+    {
+     "data": "1994-05-04",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "RCM 26/94",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 26_1994.pdf"
+    },
+    {
+     "data": "2024-12-23",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DELIB 1648/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DELIB 1648_2024.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    }
+   ]
+  },
+  "Cascais": {
+   "versaoApp": "Aviso 20120/2023",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Aviso 15687/2024/2 (correção material: art. 126.º-G iii, SUBUOPG 7.3 Marina; plantas de qualificação, estrutura ecológica, PNSC, RAN e infraestruturas)"
+   ],
+   "artigosAfetados": [],
+   "notas": "Artigos usados (63.º–77.º, 122.º) não tocados. A correção redesenha a RAN e a qualificação: conferir se a cartografia usada é a corrigida.",
+   "snitIdigt": 2729,
+   "dinamicaSnit": [
+    {
+     "data": "2015-06-29",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 7212-B/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 7212-B_2015.pdf"
+    },
+    {
+     "data": "2017-03-28",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "AVISO 3234/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 3234_2017.pdf"
+    },
+    {
+     "data": "2017-06-07",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 6459/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 6459_2017.pdf"
+    },
+    {
+     "data": "2019-08-16",
+     "tipo": "2ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "AVISO 13041/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 13041_2019.pdf"
+    },
+    {
+     "data": "2019-11-27",
+     "tipo": "1ª CORREÇÃO MATERIAL - INVALIDADE PARCIAL DO ATO",
+     "ato": "AVISO 19004/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 19004_2019.pdf"
+    },
+    {
+     "data": "2020-08-19",
+     "tipo": "3ª ALTERAÇÃO",
+     "ato": "AVISO 12064/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 12064_2020.pdf"
+    },
+    {
+     "data": "2023-10-20",
+     "tipo": "4ª ALTERAÇÃO",
+     "ato": "AVISO 20120/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 20120_2023-RCM 118_2023.pdf"
+    },
+    {
+     "data": "2024-07-29",
+     "tipo": "2ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 15687/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15687_2024_2.pdf"
+    }
+   ]
+  },
+  "Lisboa": {
+   "versaoApp": "Aviso 11622/2012 republicado pela Decl. 70/2020 e Decl. Ret. 703/2020",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Aviso 20431/2020 (Cabeço da Bola → espaço central e habitacional)",
+    "Aviso 7816/2023 (Hospital Militar da Estrela)",
+    "Aviso 18942/2023 (Bairro de São João de Brito)"
+   ],
+   "artigosAfetados": [],
+   "notas": "As três alterações só mudam a planta de qualificação em locais pontuais; nenhum artigo do regulamento é alterado. Conferir a carta nesses três locais.",
+   "snitIdigt": 1815,
+   "dinamicaSnit": [
+    {
+     "data": "2012-08-30",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 11622/2012",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 11622_2012.pdf"
+    },
+    {
+     "data": "2014-05-08",
+     "tipo": "1ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 5804/2014",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 5804_2014.pdf"
+    },
+    {
+     "data": "2015-04-01",
+     "tipo": "1ª RETIFICAÇÃO",
+     "ato": "DECL 67/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 67_2015.pdf"
+    },
+    {
+     "data": "2015-04-01",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "DECL 68/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 68_2015.pdf"
+    },
+    {
+     "data": "2017-02-24",
+     "tipo": "2ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 2099/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 2099_2017.pdf"
+    },
+    {
+     "data": "2017-07-20",
+     "tipo": "2ª CORREÇÃO MATERIAL",
+     "ato": "DECL 50/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 50_2017.pdf"
+    },
+    {
+     "data": "2017-08-17",
+     "tipo": "3ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 9444/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 9444_2017.pdf"
+    },
+    {
+     "data": "2018-04-19",
+     "tipo": "3ª CORREÇÃO MATERIAL",
+     "ato": "DECL 13/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 13_2018.pdf"
+    },
+    {
+     "data": "2019-10-08",
+     "tipo": "4ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 15928/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15928_2019.pdf"
+    },
+    {
+     "data": "2019-11-22",
+     "tipo": "4ª CORREÇÃO MATERIAL",
+     "ato": "DECL 95/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 95_2019.pdf"
+    },
+    {
+     "data": "2020-09-04",
+     "tipo": "5ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 70/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 70_2020.pdf"
+    },
+    {
+     "data": "2020-10-16",
+     "tipo": "5ª ALTERAÇÃO POR ADAPTAÇÃO - RETIFICAÇÃO DO ATO",
+     "ato": "DECL RET 703/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 703_2020.pdf"
+    },
+    {
+     "data": "2020-12-18",
+     "tipo": "6ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 20431/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 20431_2020.pdf"
+    },
+    {
+     "data": "2023-04-17",
+     "tipo": "7ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 7816/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 7816_2023.pdf"
+    },
+    {
+     "data": "2023-10-02",
+     "tipo": "8ª ALTERAÇÃO",
+     "ato": "AVISO 18942/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 18942_2023.pdf"
+    }
+   ]
+  },
+  "Loures": {
+   "versaoApp": "Aviso 17542/2023 (4.ª alteração)",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Aviso 17413/2024/2 (planta: Quintas da Torre, Gradil e Santa Rosa)",
+    "Decl. 57/2025/2 (arts. 3.º e 169.º alterados; arts. 178.º-A a 178.º-E aditados: ARPSI)",
+    "Aviso 5506/2026/2 (art. 19.º, n.º 6: recursos geológicos)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "178.º-A a 178.º-E (novos)",
+     "estado": "alterado_a_atualizar",
+     "motivo": "Regime das áreas de risco potencial significativo de inundação aditado em 2025, com nova carta de riscos III. Influi nos usos admitidos em zona inundável; integrar na condicionante de cheias.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2057_2025_2.pdf"
+    }
+   ],
+   "notas": "Os 51 artigos de parâmetros (22.º–129.º) não foram tocados. Está em curso uma 8.ª alteração (Aviso 11058/2026/2, proposta).",
+   "snitIdigt": 2723,
+   "dinamicaSnit": [
+    {
+     "data": "2015-06-18",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 6808/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 6808_2015.pdf"
+    },
+    {
+     "data": "2018-02-06",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "AVISO 1676/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1676_2018.pdf"
+    },
+    {
+     "data": "2019-11-08",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 17753/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 17753_2019.pdf"
+    },
+    {
+     "data": "2022-03-07",
+     "tipo": "2ª ALTERAÇÃO",
+     "ato": "REGULAMENTO 230/2022",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/REGULAMENTO 230_2022.pdf"
+    },
+    {
+     "data": "2023-01-19",
+     "tipo": "3ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 1372/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1372_2023.pdf"
+    },
+    {
+     "data": "2023-09-11",
+     "tipo": "4ª ALTERAÇÃO",
+     "ato": "AVISO 17542/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 17542_2023.pdf"
+    },
+    {
+     "data": "2024-08-14",
+     "tipo": "5ª ALTERAÇÃO SIMPLIFICADA",
+     "ato": "AVISO 17413/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 17413_2024_2.pdf"
+    },
+    {
+     "data": "2025-04-01",
+     "tipo": "6ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 57/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 57_2025_2.pdf"
+    },
+    {
+     "data": "2026-03-12",
+     "tipo": "7ª ALTERAÇÃO",
+     "ato": "AVISO 5506/2026/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 5506_2026_2.pdf"
+    }
+   ]
+  },
+  "Mafra": {
+   "versaoApp": "Aviso 5280/2023 com Decl. Ret. 418/2023",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Decl. 67/2023 (correções às plantas)",
+    "Decl. 37/2026/2 (arts. 4.º, 8.º e 78.º: fogos rurais, PSA-AML)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "78.º",
+     "estado": "alterado_a_atualizar",
+     "motivo": "Regras de edificação face à perigosidade de incêndio adaptadas ao PSA-AML em 15/06/2026; rever o texto da condicionante de incêndio de Mafra.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2037_2026_2.pdf"
+    }
+   ],
+   "notas": "Retificação 418/2023 já incorporada nas regras (arts. 20.º e 56.º).",
+   "snitIdigt": 2722,
+   "dinamicaSnit": [
+    {
+     "data": "2015-06-15",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 6614/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 6614_2015.pdf"
+    },
+    {
+     "data": "2017-09-18",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 74/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 74_2017.pdf"
+    },
+    {
+     "data": "2017-11-24",
+     "tipo": "1ª RETIFICAÇÃO",
+     "ato": "DECL RET 819/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 819_2017.pdf"
+    },
+    {
+     "data": "2018-05-28",
+     "tipo": "2ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 20/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 20_2018.pdf"
+    },
+    {
+     "data": "2018-06-12",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "DECL 26/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 26_2018.pdf"
+    },
+    {
+     "data": "2018-10-23",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 15291/2018",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15291_2018.pdf"
+    },
+    {
+     "data": "2019-08-13",
+     "tipo": "3ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 54/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 54_2019.pdf"
+    },
+    {
+     "data": "2021-06-15",
+     "tipo": "4ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 55/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 55_2021.pdf"
+    },
+    {
+     "data": "2021-06-21",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 11453/2021",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 11453_2021.pdf"
+    },
+    {
+     "data": "2021-07-09",
+     "tipo": "5ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 61/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 61_2021.pdf"
+    },
+    {
+     "data": "2023-03-13",
+     "tipo": "6ª ALTERAÇÃO",
+     "ato": "AVISO 5280/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 5280_2023.pdf"
+    },
+    {
+     "data": "2023-05-31",
+     "tipo": "6ª ALTERAÇÃO - RETIFICAÇÃO DO ATO",
+     "ato": "DECL RET 418/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 418_2023.pdf"
+    },
+    {
+     "data": "2023-08-07",
+     "tipo": "2ª CORREÇÃO MATERIAL",
+     "ato": "DECL 67/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 67_2023.pdf"
+    },
+    {
+     "data": "2026-06-15",
+     "tipo": "7ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 37/2026/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 37_2026_2.pdf"
+    }
+   ]
+  },
+  "Moita": {
+   "versaoApp": "Aviso 10087/2025/2",
+   "estado": "em_vigor_conferido",
+   "posteriores": [],
+   "artigosAfetados": [],
+   "notas": "Última versão no SNIT.",
+   "snitIdigt": 230,
+   "dinamicaSnit": [
+    {
+     "data": "2010-05-26",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 10488/2010",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 10488_2010.pdf"
+    },
+    {
+     "data": "2010-07-23",
+     "tipo": "1ª RETIFICAÇÃO",
+     "ato": "DECL RECT 1478/2010",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RECT 1478_2010.pdf"
+    },
+    {
+     "data": "2014-11-24",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "DECL RET 1199/2014",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL_RET 1199_2014.pdf"
+    },
+    {
+     "data": "2015-07-03",
+     "tipo": "2ª RETIFICAÇÃO",
+     "ato": "DECL RET 581/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 581_2015.pdf"
+    },
+    {
+     "data": "2019-03-04",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "AVISO 3439/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 3439_2019.pdf"
+    },
+    {
+     "data": "2024-08-26",
+     "tipo": "2ª ALTERAÇÃO",
+     "ato": "AVISO 18693/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 18693_2024_2.pdf"
+    },
+    {
+     "data": "2024-09-06",
+     "tipo": "3ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 69/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 69_2024_2.pdf"
+    },
+    {
+     "data": "2025-04-14",
+     "tipo": "4ª ALTERAÇÃO",
+     "ato": "AVISO 10087/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 10087_2025_2.pdf"
+    }
+   ]
+  },
+  "Montijo": {
+   "versaoApp": "RCM 15/97 com Aviso 1076/2015 e Decl. Ret. 253/2015",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "DL 117/2024 (art. 199.º)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática.",
+     "fonte": "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2025-914316314",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "Medidas preventivas do novo aeroporto (RCM 30/2026) já tratadas.",
+   "snitIdigt": 231,
+   "dinamicaSnit": [
+    {
+     "data": "1997-02-01",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "RCM 15/97",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 15_1997.pdf"
+    },
+    {
+     "data": "2015-01-29",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "AVISO 1076/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1076_2015.pdf"
+    },
+    {
+     "data": "2015-04-08",
+     "tipo": "1ª RETIFICAÇÃO",
+     "ato": "DECL RET 253/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 253_2015.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    }
+   ]
+  },
+  "Odivelas": {
+   "versaoApp": "Aviso 19978/2024/2",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Aviso 7497/2025/2 (correção material: art. 64.º IMU, anexo I, anexo VII estacionamento)",
+    "Aviso 3273/2026/2 (art. 44.º-A e anexo XI aditados: ARPSI)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "51.º e anexo VII",
+     "estado": "em_vigor_conferido",
+     "motivo": "A correção repõe parte omitida do quadro. As dotações de habitação multifamiliar da app (1; 1,5; 2; 2,5; 3 lugares por tipologia; +20 % público) coincidem com o quadro corrigido. Citar também o Aviso 7497/2025/2. A habitação unifamiliar tem linha própria por área (1/2/3 lugares) que a app não aplica.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%207497_2025_2.pdf"
+    },
+    {
+     "artigos": "44.º-A (novo)",
+     "estado": "alterado_a_atualizar",
+     "motivo": "Regime de ARPSI aditado em 13/02/2026; integrar na condicionante de cheias.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%203273_2026_2.pdf"
+    }
+   ],
+   "notas": "",
+   "snitIdigt": 2758,
+   "dinamicaSnit": [
+    {
+     "data": "2015-09-02",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "AVISO 10014/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 10014_2015.pdf"
+    },
+    {
+     "data": "2024-09-06",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "AVISO 19978/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 19978_2024_2.pdf"
+    },
+    {
+     "data": "2025-03-20",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 7497/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 7497_2025_2.pdf"
+    },
+    {
+     "data": "2026-02-13",
+     "tipo": "2ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "AVISO 3273/2026/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 3273_2026_2.pdf"
+    }
+   ]
+  },
+  "Oeiras": {
+   "versaoApp": "Aviso 19629/2022",
+   "estado": "em_vigor_conferido",
+   "posteriores": [],
+   "artigosAfetados": [],
+   "notas": "Última versão no SNIT.",
+   "snitIdigt": 2763,
+   "dinamicaSnit": [
+    {
+     "data": "2015-09-14",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 10445/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 10445_2015.pdf"
+    },
+    {
+     "data": "2017-12-15",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 15118/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15118_2017.pdf"
+    },
+    {
+     "data": "2018-08-10",
+     "tipo": "1ª CORREÇÃO MATERIAL - RETIFICAÇÃO DO ATO",
+     "ato": "DECL RET 565/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 565_2018.pdf"
+    },
+    {
+     "data": "2022-10-13",
+     "tipo": "1ª ALTERAÇÃO",
+     "ato": "AVISO 19629/2022",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 19629_2022.pdf"
+    }
+   ]
+  },
+  "Palmela": {
+   "versaoApp": "Aviso 19743/2026/2 (revisão)",
+   "estado": "em_vigor_conferido",
+   "posteriores": [],
+   "artigosAfetados": [],
+   "notas": "Última versão no SNIT.",
+   "snitIdigt": 4203,
+   "dinamicaSnit": [
+    {
+     "data": "2026-08-10",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 19743/2026/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 19743_2026_2.pdf"
+    }
+   ]
+  },
+  "Seixal": {
+   "versaoApp": "Aviso 2388/2015 com Decl. 131/2025/2",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "Suspensões parciais UOPG 60 Quinta Carlos Costa e Vale de Chícharos (Avisos 1466/2024, 3882/2024, 17227/2024/2) prorrogadas pelos Avisos 26938/2025/2 e 27722/2025/2",
+    "DL 117/2024 (art. 199.º)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "PDM nas áreas UOPG 60 e Vale de Chícharos",
+     "estado": "suspenso_ou_revogado_parcial",
+     "motivo": "Suspensão parcial em vigor no SNIT após prorrogação (out./nov. 2025). A app já cita os atos.",
+     "fonte": "https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%2026938_2025_2.pdf"
+    },
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática.",
+     "fonte": "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2025-914316314",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "",
+   "snitIdigt": 2707,
+   "dinamicaSnit": [
+    {
+     "data": "2015-03-04",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 2388/2015",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 2388_2015.pdf"
+    },
+    {
+     "data": "2018-07-05",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 9183/2018",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 9183_2018.pdf"
+    },
+    {
+     "data": "2021-06-30",
+     "tipo": "2ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 12219/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 12219_2021.pdf"
+    },
+    {
+     "data": "2024-01-19",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 1466/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1466_2024.pdf"
+    },
+    {
+     "data": "2024-02-19",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 3882/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 3882_2024.pdf"
+    },
+    {
+     "data": "2024-08-13",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO - CORREÇÃO MATERIAL",
+     "ato": "AVISO 17227/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 17227_2024_2.pdf"
+    },
+    {
+     "data": "2024-08-20",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 58/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 58_2024_2.pdf"
+    },
+    {
+     "data": "2024-09-16",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO - RETIFICAÇÃO DO ATO",
+     "ato": "DECL RET 760/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL RET 760_2024_2.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    },
+    {
+     "data": "2025-09-04",
+     "tipo": "2ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 131/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 131_2025_2.pdf"
+    },
+    {
+     "data": "2025-10-27",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO - PRORROGAÇÃO",
+     "ato": "AVISO 26938/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 26938_2025_2.pdf"
+    },
+    {
+     "data": "2025-11-05",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO - PRORROGAÇÃO",
+     "ato": "AVISO 27722/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 27722_2025_2.pdf"
+    }
+   ]
+  },
+  "Sesimbra": {
+   "versaoApp": "Decl. 9/2023",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "DL 117/2024 (art. 199.º)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática.",
+     "fonte": "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2025-914316314",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "",
+   "snitIdigt": 235,
+   "dinamicaSnit": [
+    {
+     "data": "1998-02-02",
+     "tipo": "1ª PUBLICAÇÃO",
+     "ato": "RCM 15/98",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 15_1998.pdf"
+    },
+    {
+     "data": "1999-01-06",
+     "tipo": "1ª ALTERAÇÃO DE PORMENOR",
+     "ato": "DECL 1/1999",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 1_1999.pdf"
+    },
+    {
+     "data": "1999-09-24",
+     "tipo": "2ª ALTERAÇÃO DE PORMENOR",
+     "ato": "DECL 307/1999",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 307_1999.pdf"
+    },
+    {
+     "data": "2001-09-11",
+     "tipo": "3ª ALTERAÇÃO REGIME SIMPLIFICADO",
+     "ato": "DECL 271/2001",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 271_2001.pdf"
+    },
+    {
+     "data": "2004-02-06",
+     "tipo": "4ª ALTERAÇÃO REGIME SIMPLIFICADO",
+     "ato": "DECL 23/2004",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 23_2004.pdf"
+    },
+    {
+     "data": "2019-05-09",
+     "tipo": "5ª ALTERAÇÃO",
+     "ato": "AVISO 8069/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 8069_2019.pdf"
+    },
+    {
+     "data": "2019-10-17",
+     "tipo": "6ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "AVISO 16637/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 16637_2019.pdf"
+    },
+    {
+     "data": "2021-07-21",
+     "tipo": "7ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 76/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 76_2021.pdf"
+    },
+    {
+     "data": "2023-01-23",
+     "tipo": "8ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 9/2023",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 9_2023.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    }
+   ]
+  },
+  "Setúbal": {
+   "versaoApp": "Aviso 24171/2026/2",
+   "estado": "em_vigor_conferido",
+   "posteriores": [],
+   "artigosAfetados": [],
+   "notas": "Última versão no SNIT.",
+   "snitIdigt": 4124,
+   "dinamicaSnit": [
+    {
+     "data": "2025-01-28",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 2639/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 2639_2025_2-RCM 22_2024.pdf"
+    },
+    {
+     "data": "2025-06-25",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "AVISO 15696/2025/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 15696_2025_2.pdf"
+    },
+    {
+     "data": "2026-09-30",
+     "tipo": "2ª ALTERAÇÃO",
+     "ato": "AVISO 24171/2026/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 24171_2026_2.pdf"
+    }
+   ]
+  },
+  "Sintra": {
+   "versaoApp": "RCM 7-B/2020 com Decl. 99/2020 e Aviso 21777/2021",
+   "estado": "em_vigor_conferido",
+   "posteriores": [],
+   "artigosAfetados": [],
+   "notas": "Última versão no SNIT.",
+   "snitIdigt": 2990,
+   "dinamicaSnit": [
+    {
+     "data": "2020-02-20",
+     "tipo": "REVISÃO",
+     "ato": "RCM 7-B/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 7_B_2020.pdf"
+    },
+    {
+     "data": "2020-11-11",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 99/2020",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 99_2020.pdf"
+    },
+    {
+     "data": "2021-11-18",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "AVISO 21777/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 21777_2021.pdf"
+    }
+   ]
+  },
+  "Vila Franca De Xira": {
+   "versaoApp": "Decl. 106/2024/2",
+   "estado": "em_vigor_conferido",
+   "posteriores": [
+    "DL 117/2024 (art. 199.º)"
+   ],
+   "artigosAfetados": [
+    {
+     "artigos": "regras do solo urbanizável",
+     "estado": "em_vigor_conferido_com_ressalva",
+     "motivo": "Regime do art. 199.º do RJIGT: o DL 117/2024 suspendeu automaticamente, a 31/12/2024, as normas das áreas urbanizáveis (é o que o SNIT ainda regista). A Lei 53-A/2025 (em vigor a ~14/04/2025) passou a exigir que a suspensão seja decretada pela CCDR após audição do município (n.º 7) e revogou o n.º 5. A FAQ da CCDR-LVT (atualizada a 12/11/2026) diz que estas normas se mantêm em vigor até a CCDR decretar a suspensão. Não localizámos decreto da CCDR-LVT. Leitura: parâmetros do solo urbanizável aplicáveis, com ressalva visível: confirmar na câmara se a CCDR-LVT decretou a suspensão e se o local está numa área excecionada. Atos praticados entre 31/12/2024 e abril de 2025 caíram no período de suspensão automática.",
+     "fonte": "https://diariodarepublica.pt/dr/detalhe/lei/53-a-2025-914316314",
+     "fonteOrientacao": "https://www.ccdr-lvt.pt/faqs/faq-ordenamento-territorio/instrumentos-gestao-territorial-faq/"
+    }
+   ],
+   "notas": "",
+   "snitIdigt": 168,
+   "dinamicaSnit": [
+    {
+     "data": "2009-11-18",
+     "tipo": "REVISÃO",
+     "ato": "AVISO 20905/2009",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 20905_2009.pdf"
+    },
+    {
+     "data": "2010-07-23",
+     "tipo": "1ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "AVISO 14674/2010",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 14674_2010.pdf"
+    },
+    {
+     "data": "2010-08-11",
+     "tipo": "1ª RETIFICAÇÃO",
+     "ato": "AVISO 16081/2010",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 16081_2010.pdf"
+    },
+    {
+     "data": "2013-08-08",
+     "tipo": "1ª CORREÇÃO MATERIAL",
+     "ato": "DECL 173/2013",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 173_2013.pdf"
+    },
+    {
+     "data": "2013-08-16",
+     "tipo": "2ª ALTERAÇÃO",
+     "ato": "AVISO 10348/2013",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 10348_2013.pdf"
+    },
+    {
+     "data": "2017-03-08",
+     "tipo": "3ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 14/2017",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 14_2017.pdf"
+    },
+    {
+     "data": "2019-08-12",
+     "tipo": "4ª ALTERAÇÃO",
+     "ato": "AVISO 12851/2019",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 12851_2019.pdf"
+    },
+    {
+     "data": "2021-02-09",
+     "tipo": "5ª ALTERAÇÃO",
+     "ato": "AVISO 2537/2021",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 2537_2021.pdf"
+    },
+    {
+     "data": "2022-08-12",
+     "tipo": "6ª ALTERAÇÃO",
+     "ato": "AVISO 16109/2022",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 16109_2022.pdf"
+    },
+    {
+     "data": "2022-08-25",
+     "tipo": "SUSPENSÃO DA INICIATIVA DO MUNICÍPIO",
+     "ato": "AVISO 16658/2022",
+     "estadoSnit": 2,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 16658_2022.pdf"
+    },
+    {
+     "data": "2024-11-28",
+     "tipo": "7ª ALTERAÇÃO POR ADAPTAÇÃO",
+     "ato": "DECL 106/2024/2",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 106_2024_2.pdf"
+    },
+    {
+     "data": "2024-12-30",
+     "tipo": "SUSPENSÃO NOS TERMOS DO RJIGT - N.º 3 DO ART.º 199.º",
+     "ato": "DL 117/2024",
+     "estadoSnit": 1,
+     "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DL 117_2024.pdf"
+    }
+   ]
+  }
+ },
+ "auditoria": {
+  "data": "2026-12-17",
+  "auditor": "agente auditoria (Claude Opus 5.5), independente do autor",
+  "resultado": "Pontos Almada MP, Amadora RCM 12/2004 e Odivelas anexo VII confirmados; art. 199.º corrigido: normas do urbanizável em vigor até decreto da CCDR (FAQ CCDR-LVT 12/11/2026)."
+ }
+}
