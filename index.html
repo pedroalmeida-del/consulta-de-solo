@@ -2707,6 +2707,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        box.append(grid,why);box.dataset.rule=rule.code;
      }
      const tag=lpEl("p","lp-note lp-subzone-src","Planta municipal · cópia de "+src.date+" · limites indicativos · ");amlLink(tag,"fonte",src.url);box.append(tag);box.dataset.subzone=found?"found":mismatch?"mismatch":"none";
+     // Na ficha, a subzona identificada passa para o topo e as notas gerais ficam recolhidas. A nota que diz
+     // que a carta não distingue ER 1, 2 e 3 deixa de ser verdadeira neste ponto.
+     if(found&&host.classList.contains("lp-rule-card"))setTimeout(()=>{
+       const h=host.querySelector(":scope > h3");if(h)h.after(box);
+       const notes=[...host.children].filter(x=>x.matches("p.lp-note"));
+       for(const x of notes)if(m==="seixal"&&/não distingue ER/.test(x.textContent))x.remove();
+       const rest=notes.filter(x=>x.isConnected);if(!rest.length)return;
+       let more=host.querySelector(":scope > details.lp-more");if(!more){more=lpDetail("Condições e exceções de aplicação","lp-more");host.append(more);}
+       for(const x of rest)more.append(x);
+     },0);
      const show=lpEl("button","lp-subzone-show",lpSubzoneMap.on?"Ocultar subzonas no mapa":"Ver subzonas no mapa");show.type="button";
      show.onclick=()=>{const t=document.getElementById("lp-subzone-layer");if(!t)return;t.checked=!t.checked;t.dispatchEvent(new Event("change",{bubbles:true}));};box.append(show);
    };
@@ -8266,7 +8276,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    for(const z of ctx.zones){const gap=lpZoneGap(z),p=z.p,m=amlNorm(p.municipio),item=lpEl("div","lp-r-item lp-r-zone");item.append(lpEl("strong","",lpReportZoneLabel(p)));const d=lpLegalVersion(p);item.append(lpEl("p","lp-r-small",(ctx.municipalities.length>1?titleCase(m)+" · ":"")+(d.date?"Cartografia: "+d.date:"Data cartográfica por confirmar")+(ctx.zones.length>1&&Number.isFinite(z.area)&&ctx.total>0?" · "+m2(z.area)+(splitReady?" ("+lpReportShare(z.area/ctx.total*100)+")":""):"")));let box=z.versionUnique===false?null:lpRegulatoryBox(p,null,!!gap);
      // Mafra: com o nível do núcleo já localizado, o relatório fica só com os parâmetros desse nível.
      let coreLevel=null;
-     if(ctx.point&&Array.isArray(ctx.center)){lpSubzoneAttach(item,p,ctx.center[0],ctx.center[1]);if(lpSubzoneData.has(m))coreLevel=lpSubzoneRows(m,lpSubzoneData.get(m),ctx.center[0],ctx.center[1],p.designacao_no_plano).level;}
+     if(ctx.point&&Array.isArray(ctx.center)){lpSubzoneAttach(item,p,ctx.center[0],ctx.center[1]);if(lpSubzoneData.has(m)){const sub=lpSubzoneRows(m,lpSubzoneData.get(m),ctx.center[0],ctx.center[1],p.designacao_no_plano);coreLevel=sub.level;if(box&&m==="seixal"&&sub.found)for(const x of box.querySelectorAll(".lp-note"))if(/não distingue ER/.test(x.textContent))x.remove();}}
      if(splitReady&&z.reserves)item.append(lpEl("p","lp-r-small",z.reserves.join(" · ")));
      if(inputs.campus&&m==="lisboa"&&ctx.zones.length===1&&!gap&&!lpZoneRevised(z)){
        item.append(lpEl("p","lp-r-small","Verifique o regime do plano de pormenor antes de aplicar os índices gerais do PDM."));
