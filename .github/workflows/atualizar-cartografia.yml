@@ -45,7 +45,7 @@ jobs:
           node scripts/cartografia/build-indice.mjs >> relatorio.txt 2>&1 || rc=2
           node scripts/validate-map.mjs > /dev/null 2>> relatorio.txt || rc=2
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
-          if git diff --quiet -- data/cartografia; then echo "mudou=0" >> "$GITHUB_OUTPUT"; else echo "mudou=1" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$(git status --porcelain -- data/cartografia)" ]; then echo "mudou=0" >> "$GITHUB_OUTPUT"; else echo "mudou=1" >> "$GITHUB_OUTPUT"; fi
           tail -n 60 relatorio.txt
       - name: Abrir pull request (validado e com alterações)
         if: steps.recolha.outputs.rc == '0' && steps.recolha.outputs.mudou == '1'

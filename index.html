@@ -3420,12 +3420,23 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }).filter(f=>point?lpGeometryCovers(f.geometry,n[0],n[1]):lpBoxTouches(f.geometry,box));
    return {type:"FeatureCollection",features,lpMirror:m};
  }
+ // Atributos comuns ao oficial e à cópia (sem _fid, datas nem objetos). Valores normalizados; não compara geometria.
+ function lpMirrorAttrsSame(a,b){
+   const keys=x=>{const k=new Set();for(const f of x)for(const key in f.properties||{})if(key!=="_fid")k.add(key);return k;};
+   const kb=keys(b),common=[...keys(a)].filter(k=>kb.has(k)).sort();
+   const date=v=>typeof v==="number"&&Math.abs(v)>=1e11||typeof v==="string"&&/^\d{4}-\d\d-\d\d|^\d{1,2}\/\d{1,2}\/\d{4}/.test(v.trim());
+   const use=common.filter(k=>![...a,...b].some(f=>{const v=f.properties?.[k];return v&&typeof v==="object"||date(v);}));
+   if(!use.length)return true;
+   const norm=v=>{if(v==null)return "";if(typeof v==="boolean")return String(v);const t=String(v).trim();if(t==="")return "";const n=Number(t);return Number.isFinite(n)?String(+n.toPrecision(9)):t.replace(/\s+/g," ");};
+   const sig=x=>x.map(f=>use.map(k=>norm(f.properties?.[k])).join("\u0001")).sort().join("\u0002");
+   return sig(a)===sig(b);
+ }
  // Devolve true quando a cópia e o oficial dão os mesmos elementos. Se diferirem, a camada passa a usar só o oficial.
  function lpMirrorCompare(s,key,official,copy){
    const id=f=>f.properties?.OBJECTID??f.properties?.objectid??f.properties?.FID??f.properties?.fid;
    const a=official.features.filter(f=>f?.geometry?.type),b=copy.features;
    const ids=x=>x.map(id).sort().join(","),named=x=>x.length&&x.every(f=>id(f)!=null);
-   if(a.length===b.length&&(!named(a)||!named(b)||ids(a)===ids(b)))return true;
+   if(a.length===b.length&&(!named(a)||!named(b)||ids(a)===ids(b))&&lpMirrorAttrsSame(a,b))return true;
    lpMirrorDiverged.add(key);
    lpMirrorLog.push({camada:s.d.id,fonte:key,oficial:a.length,copia:b.length,data:copy.lpMirror.data});
    console.warn("Cópia própria difere do serviço oficial",key,a.length,b.length);
@@ -4559,7 +4570,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         failures.add("crus");answers.delete("crus");
         crusRow.replaceWith(hitRow("PDM / CRUS",crusUnreadable?"Não foi possível interpretar os dados recebidos.":"Não verificado — fonte indisponível"));
       }}];
-    const layers=lpDetail("Incidências no terreno","lp-land-detail lp-land-hits");areaOut.append(layers);const areaAudit=lpDetail("Camadas sem interseção ou não verificadas","lp-audit lp-area-audit"),areaCopyNote=lpEl("p","lp-note"),areaCopies=new Map();areaCopyNote.hidden=true;areaOut.append(areaAudit,areaCopyNote);const areaPending=lpEl("p","lp-note","A consultar "+chosen.length+" camadas adicionais…");areaOut.insertBefore(areaPending,areaAudit);let areaDone=0,areaUnavailable=0;for(const s of chosen){const row=hitRow(s.d.label,"A consultar…");areaAudit.append(row);work.push(async()=>{try{
+    const layers=lpDetail("Incidências no terreno","lp-land-detail lp-land-hits");areaOut.append(layers);const areaAudit=lpDetail("Camadas sem interseção ou não verificadas","lp-audit lp-area-audit"),areaCopyNote=lpEl("p","lp-note"),areaCopies=new Map(),areaDiv=new Set(),areaNote=()=>lpMirrorLine(areaCopies)+[...areaDiv].join("");areaCopyNote.hidden=true;areaOut.append(areaAudit,areaCopyNote);const areaPending=lpEl("p","lp-note","A consultar "+chosen.length+" camadas adicionais…");areaOut.insertBefore(areaPending,areaAudit);let areaDone=0,areaUnavailable=0;for(const s of chosen){const row=hitRow(s.d.label,"A consultar…");areaAudit.append(row);work.push(async()=>{try{
       let data;if(s.d.type==="wfs")data=await readLayer(s.d.id,()=>wfsFeatures(s,bb,signal));else if(["ogc","local"].includes(s.d.type))data=await readLayer(s.d.id,()=>ogcFeatures(s,s.d.linear?lpLineQueryBox(bb):bb,signal));else if(s.d.type==="arc"||s.d.type==="arcDiscover")data=await readLayer(s.d.id,()=>arcFeatures(s,bb,"esriGeometryEnvelope",signal));else{if(seq===areaSeq)row.replaceWith(hitRow(s.d.label,"Visualização apenas — sem geometria vetorial para calcular área."));return;}
       if(seq!==areaSeq)return;
       // Cópia servida antes do oficial: o perímetro espera até 8 s pela confirmação. Se o oficial a desmentir, a camada é lida de novo só no oficial.
@@ -4573,15 +4584,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
           answers.delete(s.d.id);failures.add(s.d.id);
           const entry=areaData.get(s.d.id);if(entry)entry.limited=true;
           const text=" «"+s.d.label+"»: a cópia difere do serviço oficial. Repita a análise para confirmar.";
-          areaCopyNote.textContent=lpMirrorLine(areaCopies)+text;
+          areaDiv.add(text);areaCopyNote.textContent=areaNote();areaCopyNote.hidden=false;
+          const rowEl=[...areaOut.querySelectorAll("strong")].find(x=>x.textContent===s.d.label)?.closest("details,.aml-hit");
+          if(rowEl&&!rowEl.querySelector(".lp-mirror-mark"))(rowEl.querySelector("summary>div")||rowEl).append(lpEl("span","lp-context-empty lp-mirror-mark","PARCIAL · por confirmar"));
           if(lpAreaSnapshot?.seq===seq){
             if(!lpAreaSnapshot.missing.includes(s.d.label))lpAreaSnapshot.missing.push(s.d.label);
             for(const hit of lpAreaSnapshot.hits)if(hit.d===s.d)hit.limited=true;
-            lpAreaSnapshot.copyNote=lpMirrorLine(areaCopies)+text;lpQuickRefresh();
+            lpAreaSnapshot.copyNote=areaNote();lpQuickRefresh();
           }
         });
       }
-      if(data.mirror){areaCopies.set(s.d.label,data.mirror);areaCopyNote.textContent=lpMirrorLine(areaCopies);areaCopyNote.hidden=false;}
+      if(data.mirror){areaCopies.set(s.d.label,data.mirror);areaCopyNote.textContent=areaNote();areaCopyNote.hidden=false;}
       const coverage={municipalities:[...munis]};
       const gap=s.d.id==="ranv"?lpRanGap(coverage):s.d.id==="renv"?lpRenGap(coverage):s.d.id==="renl"&&(lpRenGap(coverage)||lpRenLineNote(coverage));
       if(s.d.linear){
@@ -4634,7 +4647,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         exactLot.properties=lpJoinPalmelaLots([exactLot],covering)[0].properties;
       }
       const requestedUse=(previous?.parcel===parcel&&previous.use)||cad?.use||lotOrigin?.use||"";
-      lpAreaSnapshot={seq,copyNote:lpMirrorLine(areaCopies),requestedUse,total,lotOverlap,cad,lotOrigin,crusFailed,crusUnreadable,crusPartial:!!crusData?.limited,sourceGaps,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,covering:x.covering,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(chosen)};
+      lpAreaSnapshot={seq,copyNote:areaNote(),requestedUse,total,lotOverlap,cad,lotOrigin,crusFailed,crusUnreadable,crusPartial:!!crusData?.limited,sourceGaps,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,covering:x.covering,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(chosen)};
       lpZoneReserves(t,lpAreaSnapshot);
       if(lotOrigin){
         lotOrigin.matched=!!exactLot&&!exactLot.properties.lpPermitConflict&&lpLotKey(exactLot,lpAreaSnapshot)===lotOrigin.key&&!lpMissingLots(lpAreaSnapshot);
