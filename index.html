@@ -5274,6 +5274,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // PDM de Lisboa, art. 74.º. A zona D é residual dentro da cobertura validada.
  const lpLxSheetUrl="https://www.lisboa.pt/temas/urbanismo/plano-diretor-municipal/pdm-em-vigor";
  let lpLxData,lpLxLast;
+ const lpLxBandText="Zona por confirmar · faixa sem trama entre as zonas A e C na folha 7.";
  function lpLxLoad(){
    if(!lpLxData)lpLxData=(async()=>{
      const r=await fetch("data/lisboa-folha7.json",{signal:AbortSignal.timeout(9000)});
@@ -5289,20 +5290,32 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return lpParkingMunicipality(ctx)==="lisboa"&&!ctx.classificationPending&&!ctx.zones.some(lpZoneGap)&&
      !ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id)||lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d));
  }
+ function lpLxNear(g,x,y,limit){
+   // Distâncias locais aproximadas em Lisboa.
+   const polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+   for(const poly of polys)for(const ring of poly)for(let i=1;i<ring.length;i++){
+     const a=ring[i-1],b=ring[i],u=(a[0]-x)*86800,v=(a[1]-y)*111000,dx=(b[0]-a[0])*86800,dy=(b[1]-a[1])*111000;
+     const t=Math.max(0,Math.min(1,-(u*dx+v*dy)/(dx*dx+dy*dy||1)));
+     if(Math.hypot(u+t*dx,v+t*dy)<=limit)return true;
+   }
+   return false;
+ }
+ // A folha 7 deixa uma faixa de cerca de 45 m sem trama entre os círculos A e a zona C.
+ // O art. 74.º, n.º 1, b), descreve aí a coroa B. Não se atribui D por omissão nessa faixa.
+ function lpLxBand(data,points){
+   const by=k=>points.some(([x,y])=>lpGeometryCovers(data[k],x,y,true)||lpLxNear(data[k],x,y,60));
+   return by("A")&&by("C");
+ }
  function lpLxPosition(data,p){
    const [x,y]=p,inside=[];
    if(!Number.isFinite(x)||!Number.isFinite(y)||!lpGeometryCovers(data.limite,x,y,true))return null;
-   // Margem indicativa de 6 m nas fronteiras, com distâncias locais aproximadas em Lisboa.
+   // Margem indicativa de 6 m nas fronteiras.
    for(const k of ["limite","A","B","C"]){
-     const g=data[k],polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
-     for(const poly of polys)for(const ring of poly)for(let i=1;i<ring.length;i++){
-       const a=ring[i-1],b=ring[i],u=(a[0]-x)*86800,v=(a[1]-y)*111000,dx=(b[0]-a[0])*86800,dy=(b[1]-a[1])*111000;
-       const t=Math.max(0,Math.min(1,-(u*dx+v*dy)/(dx*dx+dy*dy||1)));
-       if(Math.hypot(u+t*dx,v+t*dy)<=6)return null;
-     }
-     if(k!=="limite"&&lpGeometryCovers(g,x,y,true))inside.push(k);
+     if(lpLxNear(data[k],x,y,6))return null;
+     if(k!=="limite"&&lpGeometryCovers(data[k],x,y,true))inside.push(k);
    }
-   return inside.length>1?null:inside[0]||"D";
+   if(inside.length>1)return null;
+   return inside[0]||(lpLxBand(data,[p])?"faixa":"D");
  }
  function lpLxParts(data,geometry,t){
    if(!["Polygon","MultiPolygon"].includes(geometry?.type))return null;
@@ -5326,13 +5339,15 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const data=await lpLxLoad();
      if(ctx.point){
        const zone=lpLxPosition(data,ctx.center);
-       return {text:zone?"Zona "+zone+" no ponto · confirme com o limite do lote.":"Zona por confirmar · junto ao limite ou fora da cobertura."};
+       return {text:zone==="faixa"?lpLxBandText:zone?"Zona "+zone+" no ponto · confirme com o limite do lote.":"Zona por confirmar · junto ao limite ou fora da cobertura."};
      }
      if(!ctx.complete||ctx.overlap>.01||ctx.residuals?.length||!ctx.geometry)return unknown;
      if(lpLxLast?.g!==ctx.geometry)lpLxLast={g:ctx.geometry,parts:lpLxParts(data,ctx.geometry,await turfLoad())};
      const parts=lpLxLast.parts;
      if(!parts)return unknown;
      const rows=Object.entries(parts).filter(([,v])=>v>.00001).sort((a,b)=>b[1]-a[1]);
+     const g=ctx.geometry,outer=(g.type==="Polygon"?[g.coordinates]:g.coordinates).flatMap(poly=>poly[0]);
+     if(parts.D>.00001&&lpLxBand(data,outer))return {text:lpLxBandText};
      // Margem operacional, não regulamentar. Não destacar uma dotação se o resultado for sensível ao limite.
      const zone=rows[0][1]>.51?rows[0][0]:null;
      const detail=rows.length>1?" · "+rows.map(([k,v])=>k+" "+(100*v).toLocaleString("pt-PT",{maximumFractionDigits:2})+"%").join(" / "):"";
