@@ -1,0 +1,48 @@
+name: Vigiar legislação
+# Sem IA e sem custos. Compara a dinâmica dos planos da AML no SNIT com data/legislacao/vigilancia-estado.json
+# e lê o sumário do dia do Diário da República (1.ª e 2.ª séries). Corre todos os dias úteis porque o sumário do DR
+# só mostra o próprio dia; o SNIT, mais lento, apanha o que escapar. Só abre ou comenta um aviso quando há atos novos,
+# e nunca repete um ato já comunicado no aviso aberto.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 20 * * 1-5"
+permissions:
+  contents: read
+  issues: write
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          title="Legislação: atos novos a rever"
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "map(select(.title==\"$title\"))[0].number // empty")
+          : > visto.txt
+          if [ -n "$number" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$number" --jq .body >> visto.txt
+            gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" --jq '.[].body' >> visto.txt
+          fi
+          node scripts/vigiar-legislacao.mjs --visto visto.txt > relatorio.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          cat relatorio.txt >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.check.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${{ steps.check.outputs.number }}" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/${{ steps.check.outputs.number }}/comments" -F body=@relatorio.txt --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Legislação: atos novos a rever" -F body=@relatorio.txt --silent
+          fi
+      - if: steps.check.outputs.code != '0' && steps.check.outputs.code != '2'
+        run: exit 1
