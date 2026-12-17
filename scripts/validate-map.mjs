@@ -482,9 +482,11 @@ assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBa
  // Onde a CRUS traz código ou localidade, a família sozinha não basta.
  for(const [m,z,d,ok] of [['alcochete','UAE2','Espaço Urbano de Atividades Económicas - UAE1',false],['alcochete','UAE2','Espaço Urbano de Atividades Económicas - UAE2',true],['alcochete','UCA','Espaço urbano consolidado -  Alcochete',false],['alcochete','UCA','Espaço urbano consolidado - Núcleo antigo de Alcochete',true],['alcochete','UC3','Espaço urbano consolidado -  São Francisco',true],['alcochete','UR3','Espaço urbano a reestruturar - Maçãs e Terroal/Fonte da Senhora',true],['alcochete','UR1','Espaço urbano a reestruturar - Maçãs e Terroal',false],['seixal','EN1','Solo Rural - Espaço Natural - Estuário',false],['seixal','EN2','Solo Rural - Espaço Natural - Estuário',true],['seixal','EN1','Espaço Natural',true],['seixal','ERG','Espaço Residencial',false],['seixal','EV','Espaço Verde',true]])assert.equal(c.fits(m,{subzona:z},d),ok,z+' / '+d);
  assert.equal(c.fits('mafra',{subzona:'nivel_II',tipo:'AE'},'Solo urbano - Espaços habitacionais - Áreas consolidadas'),false);
- // Mafra: a frase «aplique a linha» só aparece nas duas categorias cujo quadro tem linhas por núcleo.
- assert.match(at('mafra',one('mafra').pt,'Solo urbano - Espaços habitacionais - Áreas consolidadas').rows[0][1],/aplique a linha «Núcleo II»/);
- assert.doesNotMatch(at('mafra',one('mafra').pt,'Solo urbano - Espaços verdes').rows[0][1],/aplique a linha/);
+ // Mafra: o nível só filtra os parâmetros nas duas categorias cujo quadro tem linhas por núcleo.
+ assert.equal(at('mafra',one('mafra').pt,'Solo urbano - Espaços habitacionais - Áreas consolidadas').level,'II');
+ assert.equal(at('mafra',one('mafra').pt,'Solo urbano - Espaços habitacionais - Áreas a estruturar').level,'II');
+ assert.equal(at('mafra',one('mafra').pt,'Solo urbano - Espaços verdes').level,null);
+ assert.equal(at('mafra',one('mafra').pt,'Solo urbano - Espaços habitacionais - Áreas consolidadas de valor patrimonial').level,null);
  assert(at('mafra',one('mafra').pt,'Solo rústico - Espaços agrícolas de produção').mismatch);
  // Alcochete: a CRUS não numera a expansão; a planta do SNIT numera. Pontos conferidos com a CRUS em 17/12/2026.
  const ue=at('alcochete',[-8.9656,38.735296],'Espaço urbanizável de expansão - São Francisco/Alcochete');

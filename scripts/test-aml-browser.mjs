@@ -288,6 +288,9 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     const found=scope.locator('.lp-subzone[data-subzone="found"]');
     if(subzone){await found.first().waitFor({state:'attached'});assert.match(await found.first().textContent(),subzone);}
     else assert.equal(await scope.locator('.lp-subzone').count(),0,'Sem subzona fora dos municípios integrados');
+    if(fixture.municipio==='seixal'&&fixture.row.classe!=='Solo Urbano'&&subzone){assert.equal(await found.first().getAttribute('data-rule'),null);assert.match(await found.first().textContent(),/por confirmar: a planta municipal e a CRUS não coincidem/u);}
+    if(fixture.municipio==='mafra'&&/Áreas consolidadas$/u.test(fixture.designation)){await page.waitForTimeout(50);const shown=scope===report?[...(await report.innerText()).matchAll(/Núcleo I{1,3}(?![IV])/gu)].map(x=>x[0]):await scope.locator('.lp-metric:not([hidden]) > span').allTextContents();assert(shown.includes('Núcleo II')&&!shown.includes('Núcleo I')&&!shown.includes('Núcleo III'),'Mafra: só o nível do núcleo · '+(scope===report?'relatório':'ficha')+' · '+shown.join(', '));}
+    if(fixture.municipio==='seixal'&&fixture.row.classe==='Solo Urbano'){const t=await found.first().textContent();assert.equal(await found.first().getAttribute('data-rule'),'ER 3');assert.match(t,/Uso dominante\s*Residencial/u);assert.match(t,/O PDM não fixa\. Em quarteirão ou banda, alinhamento e altura pelos edifícios da rua, salvo PU, PP ou alvará \(art\. 41\.º\)/u);assert.equal((t.match(/altura máxima/giu)||[]).length,1,'Altura sem repetição');}
   }
   if(fixture.municipio==='seixal'){
     // Camada opcional: limites desenhados, legenda com a zona do ponto, e remoção ao desligar.
