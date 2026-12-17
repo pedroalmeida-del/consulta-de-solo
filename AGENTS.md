@@ -17,6 +17,10 @@ Estas instruções são comuns ao Codex e ao Claude Code. A fila, os eventos e o
 
 Mantém a tarefa em curso até a validares ou encontrares um bloqueio. Encaixa cada pedido novo na fase adequada da fila, agrupando-o com trabalho relacionado. Responde a perguntas de progresso sem interromper a execução. Dá prioridade imediata a instruções explícitas de paragem ou mudança de rumo, a erros críticos e a riscos de perda de trabalho, segurança ou custos.
 
+### Registo de lacunas para o utilizador
+
+O registo de lacunas (`docs/registo-lacunas.csv`) é comum ao Codex e ao Claude Code e contém apenas bloqueios efetivos: casos já tentados várias vezes, por métodos diferentes, sem sucesso, em que a intervenção do utilizador pode desbloquear o trabalho ou em que a dificuldade continua significativa depois de esgotadas as alternativas razoáveis. Tarefas por fazer, documentos por ler, ficheiros por descarregar, pesquisas incompletas e problemas ainda resolúveis autonomamente ficam na [fila](docs/orquestracao/fila.json). Cada linha indica o que falta, as fontes e métodos tentados, a dificuldade de 0 a 100 %, o impacto na aplicação e, numa coluna própria, o que o utilizador precisa de fazer. Ordena por impacto e, dentro do mesmo impacto, por dificuldade decrescente. Quando uma lacuna for resolvida, retira-a da lista ativa e preserva o histórico no repositório, com a data, o método e quem a resolveu: Codex, Claude ou utilizador e, no caso dos dois primeiros, o modelo e o esforço usados.
+
 ## Melhoria contínua da orquestração
 
 Mantém pensamento crítico, inclusive perante sugestões do utilizador. Adapta, combina ou retira agentes, métodos, instruções e automatizações quando houver um problema demonstrado ou ganho relevante. Cada mudança deve ser fundamentada, testada, reversível e registada no GitHub pelo [procedimento do manual](docs/orquestracao/README.md#melhoria-contínua-da-orquestração). Mede consumo apenas para decidir uma ação concreta. Evita documentação, testes e medições repetidos sem benefício. Resolvido o problema, regressa à aplicação.
