@@ -318,7 +318,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
   if(ranGap){
-    assert.match(details,/Viabilidade não determinada/);
+    assert.match(details,/Potencial condicionado — não confirmado/);
+    assert.doesNotMatch(details,/Viabilidade não determinada/);
     assert.doesNotMatch(details,/Sem incidências identificadas nas fontes consultadas|Cenário base pelo índice global/);
   }
   const parking=normalize(await report.locator('.lp-r-parking').innerText());
@@ -367,7 +368,11 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     }
     assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
     assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
-    assert.match(details,/Viabilidade não determinada/);
+    // A falta de carta vetorial fica como condição expressa. A capacidade continua suspensa.
+    assert.match(details,/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
+    assert.doesNotMatch(details,/Viabilidade não determinada/);
+    assert.match(details,/Capacidade máxima não determinada/);
+    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · cobertura vetorial da DGT por confirmar/);
   }
   return item;
 }
@@ -588,7 +593,7 @@ async function verifyReserveSheet({page,select}){
     assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
     assert.equal((await pdf.innerText()).includes("Não foi possível abrir a imagem agora."),failed);
     assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · cobertura vetorial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
-    assert.match(await pdf.innerText(),/Viabilidade não determinada/);
+    assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado/);
     await closeDialogs(page);
   };
   try{
@@ -634,7 +639,7 @@ async function verifyRioSheet({page,select}){
   assert.equal(await quick.locator('.lp-lx-locator').count(),2);
   await preview(page);
   await check(pdf,true);
-  assert.match(await pdf.innerText(),/Viabilidade não determinada/);
+  assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
   await closeDialogs(page);
   await page.locator('#lp-import-file').setInputFiles({name:'rio.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
   const card=page.locator('#aml-area-results .lp-decision');

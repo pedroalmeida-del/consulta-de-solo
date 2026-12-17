@@ -5732,6 +5732,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(c.point)return "O ponto não mostra que parte do terreno admite construção. Selecione a parcela ou desenhe os limites.";
    return "Confirme com o município os parâmetros para a operação pretendida.";
  }
+ // Só designações que nomeiam um espaço urbano, urbanizável ou equivalente dispensam a categoria harmonizada.
+ // Transição, espaços culturais, áreas a reestruturar e valores genéricos continuam por qualificar.
+ function lpPlanDesignationQualifies(d){return /^(?:espaco )?(?:urban|a urbanizar|urbanizac)/.test(d)&&!/indefinid|nao qualificado|nao atribuid|reestrutur|nao consolidado|cultural/.test(d);}
  function lpReportDecision({cad,lotOrigin,total,zones,missing,hits,complete,point,operation,pending=0,residuals=[],municipalities=[]}) {
    const names=zones.map(z=>amlNorm([z.p.classe_2021,z.p.categoria_2021,z.p.designacao_no_plano].join(" ")));
    const specific=hits.filter(x=>lpReportKind(x)==="instrument");
@@ -5751,13 +5754,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const versionConflict=zones.some(z=>{const v=lpLegalVersion(z.p||{});return v.latest&&(!v.date||v.date<v.latest);});
    if(versionConflict&&!zones.some(lpZoneRevised))reasons.push("Cartografia anterior ao diploma de referência ou sem data confirmada");
    const restricted=names.some(n=>/solo rustico|urbanizavel|espaco urbano verde|espacos? (?:natural|verde|agricola|florestal|militar)/.test(n));
-   const zoneGap=zones.some(lpZoneGap),unknown=zoneGap||names.some(n=>/indefinid|nao qualificado|estuario|espacos nao classificados|nao atribuid[ao]/.test(n));
+   // Nos PDM anteriores a 2015 a CRUS deixa a categoria harmonizada por atribuir, mas a designação do plano identifica o regime.
+   const qualified=zones.map(z=>{const c=amlNorm(z.p.categoria_2021||""),d=amlNorm(z.p.designacao_no_plano||"");return amlNorm([z.p.classe_2021,c==="nao atribuida"&&lpPlanDesignationQualifies(d)?"":z.p.categoria_2021,z.p.designacao_no_plano].join(" "));});
+   const zoneGap=zones.some(lpZoneGap),unknown=zoneGap||qualified.some(n=>/indefinid|nao qualificado|estuario|espacos nao classificados|nao atribuid[ao]/.test(n));
    const urban=names.length>0&&names.every(n=>n.includes("solo urbano")&&!n.includes("urbanizavel"));
    if(restricted&&!zoneGap)reasons.push("Categoria com regime específico ou restritivo; confirmar admissibilidade do uso e operação");
    if(unknown&&!zoneGap)reasons.push("Qualificação funcional insuficiente");
    const interrupted=hits.some(h=>h.d.id==="plot"&&h.features?.some(f=>lpIncomplete125(f.properties)));
    const inconsistent=hits.some(h=>h.d.id==="plot"&&h.features?.some(f=>lpParent175(f.properties)||lpActs079(f.properties||{}).length&&f.properties.plantasintesepdf===lpPlan079));
-   let status=interrupted||inconsistent||lotOrigin&&!lotOrigin.matched||mismatch||!complete||renGap||ranGap||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
+   // Falhas de consulta e classificação incerta suspendem a conclusão. A falta permanente de carta vetorial da REN ou da RAN
+   // não se resolve repetindo a consulta: fica como condição expressa, com o documento a pedir, sem apagar o que o PDM já diz.
+   let status=interrupted||inconsistent||lotOrigin&&!lotOrigin.matched||mismatch||!complete||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":renGap||ranGap||versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
    if(operation==="Reabilitação de edifício existente"||operation==="Ampliação / alteração")reasons.push("Confirmar legalidade do existente e regime da intervenção");
    return {status,reasons:[...new Set(reasons)],specific,restrictions};
  }
@@ -8057,7 +8064,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const catalog=lpRuleCities(ctx).length?await lpLoadAdditionalRules():null;
    if(catalog)ctx={...ctx,sourceGaps:[...(ctx.sourceGaps||[]),...lpRuleGaps(ctx,catalog)]};
    const mapReview=lpMapReview(ctx);
-   ctx={...ctx,missing:ctx.missing.filter(n=>!/cadastro predial|municipios — caop|cos 2025|ortofotografia/i.test(amlNorm(n)))};const gate=lpInterpretGate(ctx,inputs),decision=lpReportDecision({...ctx,operation:inputs.operation});const verdict=lpEl("div","lp-r-verdict");verdict.append(lpEl("strong","",mapReview&&decision.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":decision.status));const keyReasons=decision.reasons.filter(x=>!(mapReview&&x.startsWith("Cartografia anterior"))&&!(ctx.zones.length>1&&/Mais de uma classificação|Categoria com regime|Qualificação funcional insuficiente/.test(x))&&/Categoria com regime|legalidade do existente|Cartografia anterior|Mais de uma classificação|Qualificação funcional insuficiente/.test(x));if(keyReasons.length)verdict.append(lpEl("p","",keyReasons.map(x=>x==="Qualificação funcional insuficiente"?"Confirme na planta municipal a categoria aplicável ao uso pretendido":x).join(". ")+ "."));const action=lpEl("p","lp-r-action");verdict.append(action);report.append(verdict);
+   ctx={...ctx,missing:ctx.missing.filter(n=>!/cadastro predial|municipios — caop|cos 2025|ortofotografia/i.test(amlNorm(n)))};const gate=lpInterpretGate(ctx,inputs),decision=lpReportDecision({...ctx,operation:inputs.operation});const verdict=lpEl("div","lp-r-verdict");verdict.append(lpEl("strong","",mapReview&&decision.status.startsWith("Potencial condicionado")?"Área de construção por confirmar":decision.status));const keyReasons=decision.reasons.filter(x=>!(mapReview&&x.startsWith("Cartografia anterior"))&&!(ctx.zones.length>1&&/Mais de uma classificação|Categoria com regime|Qualificação funcional insuficiente/.test(x))&&/Categoria com regime|legalidade do existente|Cartografia anterior|Mais de uma classificação|Qualificação funcional insuficiente|^RE?[NA]N? · cobertura/.test(x));if(keyReasons.length)verdict.append(lpEl("p","",keyReasons.map(x=>x==="Qualificação funcional insuficiente"?"Confirme na planta municipal a categoria aplicável ao uso pretendido":/^R[EA]N · cobertura/.test(x)?x.split(". ")[0]:x).join(". ")+ "."));const action=lpEl("p","lp-r-action");verdict.append(action);report.append(verdict);
    if(ctx.pending||ctx.classificationPending)report.append(lpEl("p","lp-rule-alert lp-snapshot-warning","Ficha gerada antes do fim da consulta. "+(ctx.pending===1?"Faltava uma fonte.":ctx.pending?"Faltavam "+ctx.pending+" fontes.":"Classificação em consulta.")+" Atualize a ficha antes de usar os resultados."));
    const review=lpUseReview(ctx,inputs.use,inputs.operation,inputs.area);
    if(review?.ruralLimit!=null&&inputs.dwellings>2)review.excessDwellings=true;
