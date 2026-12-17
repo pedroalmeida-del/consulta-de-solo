@@ -54,7 +54,25 @@ try{
     old=id;
   }
   assert.match((await call(b,'status')).stdout,/Livre/);
-  console.log('Turnos OK · corrida, ID inválido, alterações locais, commit pendente, clone atrasado e duas direções.');
+  // Sessão que morre com a reserva: caduca sem sinal de vida e o outro orquestrador pode reservar.
+  const env=min=>({cwd:undefined,env:{...process.env,PDM_TURN_TTL_MIN:String(min)}});
+  const callTtl=(cwd,min,...args)=>promisify(execFile)(process.execPath,[script,...args],{...env(min),cwd});
+  const dead=ticket(await call(b,'start','claude'));
+  await assert.rejects(call(a,'start','codex'));
+  assert.match((await call(a,'status')).stdout,/Ocupado por claude/);
+  await new Promise(r=>setTimeout(r,1300));
+  assert.match((await callTtl(a,.02,'status')).stdout,/caducada/);
+  // Antes de ser substituída, a sessão original ainda pode renovar.
+  await callTtl(b,.02,'check',dead);
+  await assert.rejects(callTtl(a,.02,'start','codex'));
+  await new Promise(r=>setTimeout(r,1300));
+  const taken=ticket(await callTtl(a,.02,'start','codex'));
+  await assert.rejects(call(b,'check',dead));
+  await assert.rejects(call(b,'finish',dead));
+  await call(a,'check',taken);
+  await call(a,'finish',taken);
+  assert.match((await call(b,'status')).stdout,/Livre/);
+  console.log('Turnos OK · caducidade e renovação, corrida, ID inválido, alterações locais, commit pendente, clone atrasado e duas direções.');
 }finally{
   rmSync(dir,{recursive:true,force:true});
 }

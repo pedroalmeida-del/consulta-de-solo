@@ -1,0 +1,41 @@
+name: Verificar fontes oficiais
+# Sem IA. Compara as fontes com data/monitor-fontes.json e só abre um aviso quando algo muda.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: read
+  issues: write
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        run: |
+          set +e
+          node scripts/monitor-fontes.mjs > relatorio.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat relatorio.txt >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.check.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Fontes oficiais alteradas: rever e integrar"
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "map(select(.title==\"$title\"))[0].number // empty")
+          {
+            cat relatorio.txt
+            printf '\n\nDepois de rever e integrar, atualizar a referência com `node scripts/monitor-fontes.mjs --write` e fechar este aviso.\n'
+          } > corpo.txt
+          if [ -n "$number" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -F body=@corpo.txt --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@corpo.txt --silent
+          fi
+      - if: steps.check.outputs.code != '0' && steps.check.outputs.code != '2'
+        run: exit 1

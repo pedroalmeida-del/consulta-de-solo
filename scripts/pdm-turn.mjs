@@ -3,7 +3,11 @@ import {randomUUID,createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,writeFileSync,unlinkSync} from 'node:fs';
 
-// A cooperative mutex across clones. No checkout, reset, forced update or expiry.
+// A cooperative mutex across clones. No checkout, reset or forced update.
+// A reserva caduca sem sinal de vida: `check` renova-o; passado o prazo, o outro orquestrador pode reservar.
+const ttlMin=Number(process.env.PDM_TURN_TTL_MIN)>0?Number(process.env.PDM_TURN_TTL_MIN):90,beatMin=Math.min(10,ttlMin/3);
+const ageMin=state=>(Date.now()-Date.parse(state.seen||state.utc))/60000;
+const expired=state=>!!state.owner&&!(ageMin(state)<ttlMin);
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',input:'',stdio:['pipe','pipe','pipe']}).trim();
 const ref='refs/heads/codex/pdm-turno', main='refs/heads/main';
 const digest=id=>createHash('sha256').update(id).digest('hex');
@@ -19,9 +23,9 @@ function read(){
   assert.ok(state.v===1 && [null,'codex','claude'].includes(state.owner));
   return {...state,rev};
 }
-function publish(previous,owner,id,base){
-  const tree=git('mktree');
-  const state={v:1,owner,proof:owner?digest(id):null,base,utc:new Date().toISOString()};
+function publish(previous,owner,id,base,beat=null){
+  const tree=git('mktree'),now=new Date().toISOString();
+  const state=beat?{v:1,owner,proof:beat.proof,base,utc:beat.utc,seen:now}:{v:1,owner,proof:owner?digest(id):null,base,utc:now,seen:now};
   // These empty coordination commits carry no project edits or personal identity.
   const next=git('-c','user.name=PDM Turno','-c','user.email=turno@pdm.invalid',
     'commit-tree',tree,...(previous.rev?['-p',previous.rev]:[]),'-m',JSON.stringify(state));
@@ -44,12 +48,13 @@ function run(){
   assert.ok(!url.includes('\n')&&url===git('remote','get-url','--push','--all','origin'),'Verifica os destinos de leitura e escrita de origin.');
   const current=read();
   if(cmd==='status'){
-    console.log(current.owner?'Ocupado por '+current.owner+' desde '+current.utc:'Livre',current.base||'');
+    console.log(!current.owner?'Livre':expired(current)?'Reserva de '+current.owner+' caducada (sem sinal há '+Math.round(ageMin(current))+' min). Pode ser substituída com start.':'Ocupado por '+current.owner+' desde '+current.utc+' · último sinal há '+Math.round(ageMin(current))+' min',current.base||'');
     return;
   }
   if(cmd==='start'){
     assert.ok(['codex','claude'].includes(arg),'Indica codex ou claude.');
-    assert.equal(current.owner,null,'Ocupado. Mantém apenas leitura.');
+    assert.ok(!current.owner||expired(current),'Ocupado. Mantém apenas leitura.');
+    if(current.owner)console.log('Reserva anterior de '+current.owner+' caducada e substituída.');
     const base=cleanMain(),id=randomUUID();
     const secret=randomUUID();
     writeFileSync(key(id),secret,{flag:'wx',mode:0o600});
@@ -68,7 +73,11 @@ function run(){
     publish(current,null,null,cleanMain());
     unlinkSync(key(arg));
     console.log('Turno livre.');
-  }else console.log('Reserva confirmada para '+current.owner);
+  }else{
+    // Sinal de vida: no máximo um registo de coordenação por intervalo.
+    if(!(ageMin(current)<beatMin))publish(current,current.owner,null,current.base,current);
+    console.log('Reserva confirmada para '+current.owner);
+  }
 }
 try{run();}catch(e){
   console.error(e.code==='ERR_ASSERTION'?e.message:'Falhou o acesso Git ou a validação do turno. Verifica origin, permissões e status. Só leitura.');
