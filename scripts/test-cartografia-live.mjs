@@ -22,45 +22,108 @@ const lng=-9.172908861034411,lat=38.80937015457006,d=.0002,label='Perigosidade d
 const square=[[lng-d,lat-d],[lng+d,lat-d],[lng+d,lat+d],[lng-d,lat+d],[lng-d,lat-d]];
 const extra={type:'FeatureCollection',features:[{type:'Feature',properties:{OBJECTID:999999,Classe:'Muito Alta'},geometry:{type:'Polygon',coordinates:[square]}}]};
 const fire=/cm-loures\.pt\/.*PDM_Condicionantes_2025_WMS\/MapServer\/106\/query/;
+const other=/cm-loures\.pt\/.*PDM_Ordenamento_2023_WMS\/MapServer\/61\/query/;
+const cors={'access-control-allow-origin':'*'};
 
-async function open(delay){
-  const context=await browser.newContext({ignoreHTTPSErrors:!!proxy}),page=await context.newPage();
-  let officialCalls=0;
-  await page.route(fire,async route=>{officialCalls++;await new Promise(r=>setTimeout(r,officialCalls===1?delay:0));await route.fulfill({json:extra,headers:{'access-control-allow-origin':'*'}}).catch(()=>{});});
+// Um elemento real da cópia (e um ponto no seu interior) para simular um oficial igual ou com um atributo alterado.
+const mdir=path.join(process.cwd(),'data/cartografia/loures/incendio-rural');
+const inside=(ring,x,y)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++)if((ring[i][1]>y)!==(ring[j][1]>y)&&x<(ring[j][0]-ring[i][0])*(y-ring[i][1])/(ring[j][1]-ring[i][1])+ring[i][0])c=!c;return c;};
+function realFeature(){
+  for(const key of JSON.parse(fs.readFileSync(path.join(mdir,'index.json'))).calc){
+    for(const f of JSON.parse(fs.readFileSync(path.join(mdir,'calc',key+'.geojson'))).features){
+      const ring=f.geometry?.type==='Polygon'?f.geometry.coordinates[0]:null;if(!ring||ring.length<5||ring.length>60||f.properties.OBJECTID==null)continue;
+      const xs=ring.map(c=>c[0]),ys=ring.map(c=>c[1]),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
+      if(!inside(ring,x,y))continue;
+      const {_fid,...properties}=f.properties;return {feature:{type:'Feature',properties,geometry:f.geometry},x,y};
+    }
+  }
+  throw Error('sem elemento de teste na cópia');
+}
+const real=realFeature(),rs=.00002;
+const tiny=[[real.x-rs,real.y-rs],[real.x+rs,real.y-rs],[real.x+rs,real.y+rs],[real.x-rs,real.y+rs],[real.x-rs,real.y-rs]];
+const same={type:'FeatureCollection',features:[real.feature]};
+const changed={type:'FeatureCollection',features:[{...real.feature,properties:{...real.feature.properties,Classe:'ATRIBUTO-ALTERADO'}}]};
+const file=ring=>({name:'terreno.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[ring]}}))});
+
+// plan: (url, n-ésima chamada à camada) => {delay,body} ou {hang:true}; sem plano para a camada, passa ao serviço real.
+async function open(plan){
+  const context=await browser.newContext({ignoreHTTPSErrors:!!proxy}),page=await context.newPage(),calls={},done={};
+  for(const [name,re] of [['106',fire],['61',other]])await page.route(re,async route=>{
+    const n=calls[name]=(calls[name]||0)+1,p=plan[name]?.(n);
+    if(!p){await route.continue();return;}
+    if(p.hang){await new Promise(r=>setTimeout(r,60000));await route.abort().catch(()=>{});return;}
+    await new Promise(r=>setTimeout(r,p.delay||0));done[name]=(done[name]||0)+1;
+    await route.fulfill({json:p.body,headers:cors}).catch(()=>{});
+  });
   await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#aml-coord',{state:'attached'});
-  return {context,page,calls:()=>officialCalls};
+  return {context,page,calls:()=>calls,done:()=>done};
 }
 const auditLine=page=>page.locator('.lp-audit li').filter({hasText:label});
+const results=page=>page.locator('#aml-area-results');
+const finished=page=>results(page).getByText('Simular e gerar PDF').first().waitFor({state:'attached',timeout:150000});
+const note=page=>results(page).locator('p.lp-note').filter({hasText:/Lido da cópia própria|a cópia difere/});
 
 // 1. Ponto: a cópia responde primeiro; o oficial chega 3 s depois com um elemento que a cópia não tem.
 {
-  const {context,page}=await open(3000);
+  const {context,page}=await open({'106':n=>({delay:n===1?3000:0,body:extra})});
   await page.evaluate(v=>{document.getElementById('aml-coord').value=v;document.getElementById('aml-search').requestSubmit();},lat+', '+lng);
   await auditLine(page).filter({hasText:/cópia de \d\d\/\d\d\/\d{4}/}).waitFor({state:'attached',timeout:60000});
   await auditLine(page).filter({hasText:'a cópia difere do serviço oficial, por confirmar'}).waitFor({state:'attached',timeout:20000});
   console.log('Ponto: divergência tardia sinalizada ·',(await auditLine(page).textContent()).trim());
   await context.close();
 }
-// 2. Perímetro: o oficial desmente a cópia dentro do prazo de confirmação; a camada é lida de novo no oficial.
+// 2. Perímetro, oficial bloqueado: a camada só pode vir da cópia.
 {
-  const {context,page,calls}=await open(3000);
-  await page.locator('#lp-import-file').setInputFiles({name:'terreno.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[square]}}))});
-  const result=page.locator('#aml-area-results');
-  await result.getByText(/Análise|Incidências no terreno/).first().waitFor({state:'attached',timeout:60000});
-  await result.locator('.lp-land-hits').getByText(label).first().waitFor({state:'attached',timeout:90000});
-  assert.ok(calls()>=2,'a camada devia ter sido lida de novo no serviço oficial');
-  assert.doesNotMatch(await result.locator('.lp-area-audit + p.lp-note').innerText().catch(()=>''),/incêndio/i);
-  console.log('Perímetro: oficial desmentiu a cópia e a incidência oficial entrou na ficha · pedidos ao oficial:',calls());
+  const {context,page,calls,done}=await open({'106':()=>({hang:true})});
+  await page.locator('#lp-import-file').setInputFiles(file(tiny));
+  await results(page).locator('.lp-land-hits').getByText(label).first().waitFor({state:'attached',timeout:120000});
+  assert.ok(calls()['106']>=1&&!done()['106'],'o oficial devia estar bloqueado');
+  const text=await note(page).first().textContent();
+  assert.match(text,/Lido da cópia própria de \d\d\/\d\d\/\d{4}/);
+  assert.doesNotMatch(text,/difere/);
+  console.log('Perímetro: camada servida pela cópia com o oficial bloqueado ·',text.trim());
   await context.close();
 }
-// 3. Perímetro: o oficial só chega depois do prazo; a camada fica por confirmar e o aviso aparece.
+// 3. Perímetro: o oficial desmente a cópia dentro do prazo; a camada é lida de novo no oficial e não fica marcada como cópia.
 {
-  const {context,page}=await open(11000);
-  await page.locator('#lp-import-file').setInputFiles({name:'terreno.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[square]}}))});
-  const note=page.locator('#aml-area-results p.lp-note').filter({hasText:'a cópia difere do serviço oficial'});
-  await note.waitFor({state:'attached',timeout:120000});
-  console.log('Perímetro: divergência depois do prazo sinalizada ·',(await note.textContent()).trim());
+  const {context,page,calls}=await open({'106':n=>({delay:n===1?3000:0,body:extra})});
+  await page.locator('#lp-import-file').setInputFiles(file(square));
+  await finished(page);
+  assert.ok(calls()['106']>=2,'a camada devia ter sido lida de novo no serviço oficial');
+  assert.equal(await note(page).count(),0,'a nota de cópia não devia aparecer');
+  console.log('Perímetro: oficial desmentiu a cópia no prazo · pedidos ao oficial:',calls()['106']);
+  await context.close();
+}
+// 4. Perímetro: o oficial devolve o mesmo OBJECTID com um atributo alterado, depois do prazo. A nota persiste e a linha fica marcada.
+{
+  const {context,page}=await open({'106':n=>n===1?{delay:11000,body:changed}:{body:changed}});
+  await page.locator('#lp-import-file').setInputFiles(file(tiny));
+  await note(page).filter({hasText:'a cópia difere do serviço oficial'}).waitFor({state:'attached',timeout:120000});
+  await finished(page);
+  const text=await note(page).first().textContent();
+  assert.match(text,/Lido da cópia própria/);assert.match(text,/«[^»]*incêndio[^»]*»: a cópia difere/i);
+  const mark=results(page).locator('.lp-land-hits .lp-mirror-mark');
+  assert.ok(await mark.count()>=1,'a linha da camada devia ter a marca «PARCIAL · por confirmar»');
+  assert.match(await mark.first().textContent(),/PARCIAL · por confirmar/);
+  const area=await results(page).textContent();
+  const summary=await page.locator('body').textContent();
+  assert.match(summary,/Fontes incompletas/);assert.match(summary,/Repetir só as consultas em falta/);
+  assert.match(area,new RegExp(label.slice(0,20)));
+  console.log('Perímetro: divergência de atributo depois do prazo, nota persistente e linha marcada ·',text.trim().slice(0,200));
+  await context.close();
+}
+// 5. Duas divergências tardias em camadas diferentes: ambas constam, a segunda não substitui a primeira.
+{
+  const {context,page,calls}=await open({'106':n=>n===1?{delay:11000,body:changed}:{body:changed},'61':n=>n===1?{delay:13000,body:extra}:{body:extra}});
+  await page.locator('#lp-import-file').setInputFiles(file(tiny));
+  await finished(page);
+  await page.waitForFunction(()=>(document.querySelector('#aml-area-results')?.textContent.match(/a cópia difere do serviço oficial/g)||[]).length>=2,null,{timeout:60000}).catch(()=>{});
+  const text=await note(page).first().textContent();
+  const n=(text.match(/a cópia difere do serviço oficial/g)||[]).length;
+  assert.ok(calls()['61'],'a camada 61 não foi consultada neste ponto');
+  assert.equal(n,2,'as duas divergências deviam constar: '+text);
+  console.log('Perímetro: duas divergências tardias registadas ·',text.trim().slice(0,300));
   await context.close();
 }
 await browser.close();server.close();
