@@ -282,6 +282,27 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     `Localização do relatório: ${await identity.innerText()}`);
   const item = report.locator('.lp-r-item').filter({hasText: fixture.designation}).first();
   assert(await item.isVisible(), 'Designação CRUS no relatório');
+  // Subzona municipal: Seixal, Mafra e Alcochete têm cópia vetorial. Na amostra de Alcochete a planta e a CRUS divergem e nada é mostrado.
+  const subzone=({seixal:/ER 3 - altura máxima 8 m/u,mafra:/Núcleo urbano de nível II/u})[fixture.municipio];
+  for(const scope of [page.locator('#out'),report]){
+    const found=scope.locator('.lp-subzone[data-subzone="found"]');
+    if(subzone){await found.first().waitFor({state:'attached'});assert.match(await found.first().textContent(),subzone);}
+    else assert.equal(await scope.locator('.lp-subzone').count(),0,'Sem subzona fora dos municípios integrados');
+  }
+  if(fixture.municipio==='seixal'){
+    // Camada opcional: limites desenhados, legenda com a zona do ponto, e remoção ao desligar.
+    const toggle=on=>page.locator('#lp-subzone-layer').evaluate((box,on)=>{box.checked=on;box.dispatchEvent(new Event('change',{bubbles:true}));},on);
+    await toggle(true);
+    await page.waitForFunction(()=>/zona do ponto/.test(document.querySelector('#lp-subzone-legend')?.textContent||''));
+    const legend=await page.locator('#lp-subzone-legend').textContent();
+    assert.match(legend,/Seixal/u);assert.match(legend,/ER 3 · zona do ponto/u);assert.match(legend,/Confirme na planta oficial/u);
+    assert(await page.locator('#legend').isVisible()||await page.locator('#lp-report-preview').isVisible());
+    assert.equal(await page.locator('#out .lp-subzone-show').first().textContent(),'Ocultar subzonas no mapa');
+    const drawn=await page.locator('.leaflet-amlOverlay-pane path').count();assert(drawn>10,'Subzonas desenhadas: '+drawn);
+    await toggle(false);
+    assert(await page.locator('#lp-subzone-legend').isHidden());
+    assert(await page.locator('.leaflet-amlOverlay-pane path').count()<drawn);
+  }
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
   const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
   const warning = 'REN · cobertura vetorial da DGT por confirmar';

@@ -464,10 +464,51 @@ for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra'])
  assert.match(env.reportNextAction(noRen),/regime da REN/);
 }
 assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,dtcc:'1502'}}]},{area:1000}).ok);
+// Subzonas por ponto em cópias de vetores municipais, cruzadas com a designação CRUS.
+{
+ const c=vm.createContext({amlNorm:x=>String(x).normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()});
+ const cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+ vm.runInContext(cut('  function lpRingPosition(','  function lpGeometryCovers(')+cut('  function lpGeometryCovers(','  // A margem recupera candidatos')+cut(' const lpSubzoneFamilies=',' function lpSubzoneAttach(')+';globalThis.rows=lpSubzoneRows;globalThis.fits=lpSubzoneCompatible',c);
+ const sample=read('data/aml-interpretation-review.json').spatialSample.results,one=m=>sample.find(x=>x.municipio===m);
+ const at=(m,pt,d)=>c.rows(m,read('data/subzonas/'+m+'.geojson').features,pt[0],pt[1],d);
+ const sx=at('seixal',one('seixal').pt,one('seixal').designation),mf=at('mafra',one('mafra').pt,one('mafra').designation);
+ assert(sx.found&&/^ER 3 - altura máxima 8 m/.test(sx.rows[0][1])&&sx.rows.some(r=>r[0]==='UOPG'&&/UOPG41/.test(r[1])),'Seixal: subzona da amostra');
+ assert(mf.found&&/Núcleo urbano de nível II/.test(mf.rows[0][1]),'Mafra: nível do núcleo da amostra');
+ assert.equal(at('seixal',[-8.5,38.6],'Espaço Residencial').found,false);
+ // A planta municipal e a CRUS divergem: não escolher subzona.
+ const off=at('seixal',one('seixal').pt,'Espaço Verde');
+ assert(!off.found&&off.mismatch&&/não coincidem/.test(off.rows[0][1]));
+ assert(off.rows.some(r=>r[0]==='UOPG'&&/UOPG41/.test(r[1])),'A UOPG mantém-se quando a subzona diverge');
+ // Onde a CRUS traz código ou localidade, a família sozinha não basta.
+ for(const [m,z,d,ok] of [['alcochete','UAE2','Espaço Urbano de Atividades Económicas - UAE1',false],['alcochete','UAE2','Espaço Urbano de Atividades Económicas - UAE2',true],['alcochete','UCA','Espaço urbano consolidado -  Alcochete',false],['alcochete','UCA','Espaço urbano consolidado - Núcleo antigo de Alcochete',true],['alcochete','UC3','Espaço urbano consolidado -  São Francisco',true],['alcochete','UR3','Espaço urbano a reestruturar - Maçãs e Terroal/Fonte da Senhora',true],['alcochete','UR1','Espaço urbano a reestruturar - Maçãs e Terroal',false],['seixal','EN1','Solo Rural - Espaço Natural - Estuário',false],['seixal','EN2','Solo Rural - Espaço Natural - Estuário',true],['seixal','EN1','Espaço Natural',true],['seixal','ERG','Espaço Residencial',false],['seixal','EV','Espaço Verde',true]])assert.equal(c.fits(m,{subzona:z},d),ok,z+' / '+d);
+ assert.equal(c.fits('mafra',{subzona:'nivel_II',tipo:'AE'},'Solo urbano - Espaços habitacionais - Áreas consolidadas'),false);
+ // Mafra: a frase «aplique a linha» só aparece nas duas categorias cujo quadro tem linhas por núcleo.
+ assert.match(at('mafra',one('mafra').pt,'Solo urbano - Espaços habitacionais - Áreas consolidadas').rows[0][1],/aplique a linha «Núcleo II»/);
+ assert.doesNotMatch(at('mafra',one('mafra').pt,'Solo urbano - Espaços verdes').rows[0][1],/aplique a linha/);
+ assert(at('mafra',one('mafra').pt,'Solo rústico - Espaços agrícolas de produção').mismatch);
+ // Alcochete: a CRUS não numera a expansão; a planta do SNIT numera. Pontos conferidos com a CRUS em 17/12/2026.
+ const ue=at('alcochete',[-8.9656,38.735296],'Espaço urbanizável de expansão - São Francisco/Alcochete');
+ assert(ue.found&&/^UE3 · /.test(ue.rows[0][1]),'Alcochete: UE3');
+ assert(/^UI2 · /.test(at('alcochete',[-8.943386,38.744264],'Espaço urbanizável industrial').rows[0][1]));
+ assert(at('alcochete',[-8.9656,38.735296],'Espaço rural agrícola').mismatch);
+ // Na amostra, a planta do SNIT dá rural onde a CRUS dá UC3: nada é acrescentado.
+ const al=at('alcochete',one('alcochete').pt,one('alcochete').designation);
+ assert(!al.found&&!al.rows.length,'Alcochete: sem subzona compatível não há linha');
+ assert.deepEqual(Object.keys(read('data/subzonas/manifest.json')).sort(),['alcochete','mafra','seixal']);
+ for(const m of ['seixal','mafra'])for(const f of read('data/subzonas/'+m+'.geojson').features)assert(f.properties.camada&&f.properties.subzona&&/Polygon$/.test(f.geometry.type),m);
+ for(const f of read('data/subzonas/alcochete.geojson').features)assert(f.properties.camada&&/Polygon$/.test(f.geometry.type));
+}
 // PDM antigos: a categoria harmonizada fica por atribuir. Só uma designação de espaço urbano dispensa essa categoria.
 {
  const old=(designacao_no_plano,classe_2021="Solo Urbano")=>env.reportDecision({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,classe_2021,categoria_2021:"Não Atribuída",designacao_no_plano}}]});
  for(const d of ["Espaço urbano consolidado - São Francisco","Espaço urbano","Urbano/Urbanizável","Espaço urbano e urbanizável - Espaço urbano - Área consolidada"])assert.doesNotMatch(old(d).status,/não determinada/,d);
+ // Nome de classe com «urbanizável» não é regime restritivo; a subcategoria urbanizável ou verde continua a sê-lo.
+ for(const d of ["Espaço urbano e urbanizável - Espaço urbano - Área consolidada","Espaço urbano e urbanizável - Espaço urbano Núcleo histórico e Área consolidada"])assert.doesNotMatch(old(d).status,/Regime restritivo|não determinada/,d);
+ for(const d of ["Espaço urbano e urbanizável - Espaço urbanizável - Habitação programada de média densidade","Espaço urbano e urbanizável - Espaço verde de recreio e lazer existente","Espaço urbanizável de expansão - Samouco"])assert.match(old(d).status,/Regime restritivo/,d);
+ for(const d of ["Equipamento previsto programado","Espaço de vocação turística previsto não programado","Espaço de investigação e desenvolvimento previsto programado","Espaço terciário previsto programado","Espaço industrial  previsto não programado"])assert.match(old("Espaço urbano e urbanizável - "+d).status,/Regime restritivo/,d);
+ for(const d of ["Equipamento existente","Espaço industrial existente"])assert.doesNotMatch(old("Espaço urbano e urbanizável - "+d).status,/Regime restritivo/,d);
+ {const r=old("Urbano/Urbanizável");assert.match(r.status,/Potencial condicionado/);assert.match(r.reasons.join(" "),/junta solo urbano e urbanizável.*art\. 115\.º, n\.º 1/);}
+ assert.match(old("Urbano/Urbanizável","Solo Rústico").status,/Regime restritivo/);
  for(const d of ["Indefinida","Estuário","Transição","Espaço cultural - Barroca d'Alva","Espaço urbano a reestruturar","Espaço urbano não consolidado","Outros","-",""]){assert.match(old(d).status,/Viabilidade não determinada/,d);assert.match(old(d).reasons.join(" "),/Qualificação funcional insuficiente/,d);}
 }
 for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
