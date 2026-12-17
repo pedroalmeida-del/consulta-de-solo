@@ -1226,4 +1226,54 @@ for(const mu of c.municipalities){
  const lr=await c.api.lpOgcSource(ls2,lbox,undefined,[env.amlNorm(lt.properties.municipio)],async()=>{throw Error('oficial');});
  assert.ok(lr.features.length&&lr.features.every(f=>/LineString/.test(f.geometry.type)));
 }
+// Ponto no limite de duas classes (A), UOPG do Barreiro (B) e possível alvará próximo (C).
+{
+ const sl=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>0&&j>i,a);return html.slice(i,j);};
+ const c=vm.createContext({amlNorm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),lpCrusVersion:(p={})=>JSON.stringify([p.dtcc,p.data_pub_origem,p.registo_ou_deposito,p.situacao_pdm]),Math,Number,Set,JSON,Promise,fetch:async()=>{throw Error('sem rede')},lpEl:()=>({})});
+ vm.runInContext(sl('function lpRingPosition(','// A margem recupera')+sl('  const lpUopg={','  function lpBarreiroRule(')+sl('  function lpUopgRef(','  async function lpUopgParcel(')+sl('  function lpAlvNear(','  function lpShowGaps(')+'this.api={lpEdgePair,lpEdgeText,lpUopgPoint,lpUopgRef,lpUopgDist,lpAlvNear,lpUopg};',c);
+ const api=c.api,sq=(x,y,s)=>({type:'Polygon',coordinates:[[[x,y],[x+s,y],[x+s,y+s],[x,y+s],[x,y]]]});
+ // A: dois polígonos que se tocam no ponto, mesma versão; versões diferentes; ponto no interior.
+ const base={municipio:'X',data_pub_origem:'2020',registo_ou_deposito:'1',situacao_pdm:'Vigente'};
+ const pa={...base,designacao_no_plano:'Espaço central'},pb={...base,designacao_no_plano:'Espaço verde'};
+ const ga={geometry:sq(0,0,1)},gb={geometry:sq(1,0,1)};
+ const edge=(p,alts,lon,lat,features=[ga,gb])=>api.lpEdgePair({p,alternatives:alts,lon,lat,features});
+ assert.deepEqual(Array.from(edge(pa,[pb],1,.5)),['Espaço central','Espaço verde']);
+ assert.equal(api.lpEdgeText(['A','B']),'O ponto está no limite entre «A» e «B».');
+ assert.equal(api.lpEdgeText(['A','B','C']),'O ponto está no limite entre «A», «B» e «C».');
+ assert.equal(edge(pa,[pb],.5,.5),null,'ponto no interior de um polígono');
+ assert.equal(edge(pa,[{...pb,data_pub_origem:'2024'}],1,.5),null,'versões diferentes');
+ assert.equal(edge(pa,[{...pb,municipio:'Y'}],1,.5),null,'concelhos diferentes');
+ assert.equal(edge(pa,[],1,.5),null);
+ // B: dados reais.
+ const uopg=read('data/barreiro-uopg.geojson');assert.equal(uopg.features.length,166);
+ const cen=f=>{const r=f.geometry.type==='Polygon'?f.geometry.coordinates[0]:f.geometry.coordinates[0][0];return r;};
+ const U=new Map(uopg.features.map(f=>[f.properties.u,f]));
+ const deep=(f,min)=>{const r=cen(f),xs=r.map(p=>p[0]),ys=r.map(p=>p[1]);let best=null;for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){const x=Math.min(...xs)+(Math.max(...xs)-Math.min(...xs))*i/40,y=Math.min(...ys)+(Math.max(...ys)-Math.min(...ys))*j/40;if(!c.lpGeometryCovers?.(f.geometry,x,y))continue;const d=api.lpUopgDist(f.geometry,x,y);if(d>min&&(!best||d>best.d))best={x,y,d};}return best;};
+ vm.runInContext('this.api.cov=lpGeometryCovers',c);c.lpGeometryCovers=api.cov;
+ api.lpUopg.f=uopg.features;
+ const withPar=uopg.features.find(f=>f.properties.par?.ib&&f.properties.est==='validada'&&!f.properties.crus_div&&deep(f,30));
+ const pin=deep(withPar,30),one=api.lpUopgPoint(pin.x,pin.y);
+ assert.equal(one.units.length,1);const t1=api.lpUopgRef(one);
+ assert.match(t1,new RegExp('^UOPG '+withPar.properties.u+' · .+ · Anexo I, ficha n\\.º '+withPar.properties.u+' · índice bruto '));assert.doesNotMatch(t1,/confirmar na planta|perto do limite/);
+ // a menos de 15 m do limite: duas unidades (se houver vizinha) ou aviso de proximidade.
+ const r0=cen(withPar),[ax,ay]=[r0[0][0],r0[0][1]],[bx,by]=[r0[1][0],r0[1][1]];
+ const near=api.lpUopgPoint((ax+bx)/2,(ay+by)/2);assert.ok(near);
+ const tn=api.lpUopgRef(near);assert.match(tn,near.units.length>1?/UOPG \d+ ou \d+: confirmar na planta/:/perto do limite/);
+ const pair=uopg.features.flatMap(f=>{const r=cen(f);const m=api.lpUopgPoint((r[0][0]+r[1][0])/2,(r[0][1]+r[1][1])/2);return m&&m.units.length>1?[m]:[];})[0];
+ if(pair)assert.match(api.lpUopgRef(pair),/^UOPG \d+ ou \d+(?: ou \d+)*: confirmar na planta$/);
+ // provável ou categoria divergente: aviso; fora de qualquer unidade: nada.
+ for(const f of uopg.features.filter(f=>f.properties.est==='provavel'||f.properties.crus_div).slice(0,3)){const q=deep(f,0.1)||{x:cen(f)[0][0],y:cen(f)[0][1]};const m=api.lpUopgPoint(q.x,q.y);if(m?.units.length===1)assert.match(api.lpUopgRef(m),/confirmar na planta de UOPG/);}
+ assert.equal(api.lpUopgPoint(-9.2,38.6),null);assert.equal(api.lpUopgRef(null),'');
+ // C: alvarás.
+ const al=read('data/aml-alvara-pontos.json');assert.equal(al.pontos.length,132);api.lpAlv=null;vm.runInContext('lpAlv.d=null',c);
+ const pt=al.pontos.find(p=>p[2]==='sintra'),dlat=m=>m/110540,dlon=(m,lat)=>m/(111320*Math.cos(lat*Math.PI/180));
+ vm.runInContext('this.setAlv=d=>{lpAlv.d=d}',c);c.setAlv(al.pontos);
+ const ctx=(lon,lat,town)=>({point:true,center:[lon,lat],zones:[{p:{municipio:town}}]});
+ const hit=api.lpAlvNear(ctx(pt[0]+dlon(100,pt[1]),pt[1],'Sintra'));assert.ok(hit&&hit.alvara===pt[3]&&hit.url===pt[6]);
+ assert.equal(api.lpAlvNear(ctx(pt[0]+dlon(200,pt[1]),pt[1],'Sintra')),null);
+ assert.equal(api.lpAlvNear(ctx(pt[0],pt[1],'Cascais')),null,'outro concelho');
+ assert.equal(api.lpAlvNear({point:true,center:[pt[0],pt[1]],zones:[]}),null);
+ assert.equal(api.lpAlvNear({point:false,geometry:sq(pt[0]-dlon(120,pt[1]),pt[1]-dlat(20),dlon(100,pt[1])),zones:[{p:{municipio:'sintra'}}]})?.alvara,pt[3],'perímetro a ≤150 m');
+ assert.ok(al.pontos.every(p=>/^https:\/\/diariodarepublica\.pt\//.test(p[6])));
+}
 console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,manualMunicipalityChecks:review.municipalities.length,realDocumentCases:review.realDocumentCases.length,inventoryRecords:inventory.length,coverage:out},null,2));
