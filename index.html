@@ -1461,6 +1461,11 @@
   var amlCascaisSpecific=[["bairro marechal carmona","UE Bairro Marechal Carmona — delimitação e documentos","https://www.cascais.pt/delimitacao-da-unidade-de-execucao-do-bairro-marechal-carmona"],["entrada nascente de cascais ii","UE Entrada Nascente de Cascais II — documentos","https://www.cascais.pt/proposta-de-delimitacao-da-unidade-de-execucao-da-entrada-nascente-de-cascais-ii"],["quinta de rana","UE Quinta de Rana — página municipal indicada","https://www.cascais.pt/proposta-de-delimitacao-da-unidade-de-execucao-da-quinta-de-rana"],["entrada nascente de cascais iii","UE Entrada Nascente de Cascais III — página municipal indicada","https://www.cascais.pt/proposta-de-delimitacao-da-unidade-de-execucao-da-entrada-nascente-de-cascais-iii-ueenciii-ate-19-de"],["alcabideche poente","UE Alcabideche Poente — proposta em elaboração","https://www.cascais.pt/proposta-de-delimitacao-da-unidade-de-execucao-de-alcabideche-poente-ueap"]];
   amlDocs.cascais.push(["UE — Bairro Marechal Carmona",amlCascaisSpecific[0][2]],["UE — Entrada Nascente de Cascais II",amlCascaisSpecific[1][2]],["UE — Quinta de Rana (página indicada pelo município)",amlCascaisSpecific[2][2]],["UE — Entrada Nascente de Cascais III (página indicada pelo município)",amlCascaisSpecific[3][2]],["UE — Alcabideche Poente (proposta)",amlCascaisSpecific[4][2]],["Dados abertos municipais — cartografia","https://dadosabertos.cascais.pt/dataset/"]);
   amlDocs.mafra.push(["UE — Paço d’Ilhas","https://www.cm-mafra.pt/p/unidadeexecucao"],["GeoMafra — acesso ao SIG municipal","https://www.cm-mafra.pt/pages/812"]);
+  // Medidas preventivas publicadas desde 2024. O prazo de dois anos só se dá por prorrogado com ato publicado.
+  amlDocs.loures.push(["Medidas preventivas de 2024 — PP da Quinta do Correio Mor · prorrogação por confirmar","https://diariodarepublica.pt/dr/detalhe/aviso/22785-2024-890875890"]);
+  amlDocs.seixal.push(["Medidas preventivas de 2024 — UOPG 60, Quinta Carlos Costa · prorrogação por confirmar","https://diariodarepublica.pt/dr/detalhe/aviso/1466-2024-838136021"],["Medidas preventivas de 2024 — Vale de Chícharos · prorrogação por confirmar","https://diariodarepublica.pt/dr/detalhe/aviso/3882-2024-852993740"]);
+  amlDocs.setubal.push(["Medidas preventivas de 2024 — Poçoilos e Mitrena · prorrogação por confirmar","https://diariodarepublica.pt/dr/detalhe/aviso/13524-2024-870572881"]);
+  amlDocs.sintra.push(["Medidas preventivas de 2024 — Área Central do Cacém · prorrogação por confirmar","https://diariodarepublica.pt/dr/detalhe/aviso/14845-2024-872471947"]);
   amlDocs.almada.push(["PDM em vigor — alterações e medidas preventivas","https://www.cm-almada.pt/planeamento-urbanistico/plano-diretor-municipal-almada/pdm-em-vigor"],["Catálogo de dados geográficos municipais","https://www.cm-almada.pt/informacao-territorial"]);
   amlDocs.amadora.push(["PDM — regulamento e plantas","https://cm-amadora.pt/pt/territorio/urbanismo/plano-diretor-municipal/647-plano-diretor-municipal.html"]);amlDocs.almada.push(["Informação territorial municipal","https://www.cm-almada.pt/informacaoterritorial"]);amlDocs.setubal.push(["Planeamento e instrumentos territoriais — município","https://www.mun-setubal.pt/atividade-municipal/urbanismo/"]); 
   amlDocs.setubal.unshift(["PDM — 2.ª alteração, 30/09/2026","https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087"]);amlDocs.barreiro.unshift(["PDM — republicação de 23/12/2024","https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934"],["UOPG 17 — consulta pública de alteração (17/03/2026; não equivale a aprovação)","https://diariodarepublica.pt/dr/detalhe/aviso/5942-2026-1073086861"]);amlDocs.mafra.unshift(["PDM — alteração de 2023","https://www.cm-mafra.pt/pages/2392"]);amlDocs.montijo.push(["ARU — serviço cartográfico municipal","https://mtgeo.mun-montijo.pt/arcgis/rest/services/INFOEXTRA/ARU/MapServer"]); 
@@ -1881,7 +1886,7 @@
   // LP_INVENTORY_START — separate source records; never infer legal identity or spatial coverage.
  const lpOdivelasOffice=["Odivelas · mapas e alvarás","https://www.cm-odivelas.pt/areas-de-intervencao/urbanismo/mapas-interativos-e-alvaras-de-loteamento"];
  const lpSetubalMap=["Planta A7 · 2024","https://www.mun-setubal.pt/wp-content/uploads/2024/11/A7-Compromissos-Urbanisticos.pdf"];
-  const lpInventoryFiles=["aml-augi-inventory.json","aml-loteamentos-inventory.json","seixal-loteamentos-sig.json","palmela-compromissos-urbanisticos.json","palmela-loteamentos-sig.json","setubal-loteamentos-compromissos.json","odivelas-compromissos-urbanisticos.json"];
+  const lpInventoryFiles=["aml-augi-inventory.json","aml-loteamentos-inventory.json","seixal-loteamentos-sig.json","palmela-compromissos-urbanisticos.json","palmela-loteamentos-sig.json","setubal-loteamentos-compromissos.json","odivelas-compromissos-urbanisticos.json","aml-loteamentos-dr-inventario.json"];
   function lpInventoryCategory(t){const n=amlNorm(t);if(/unidade de execucao|^ue$/.test(n))return "UE";if(/augi|genese ilegal/.test(n))return "AUGI";if(/plano de pormenor|plano de urbanizacao/.test(n))return "PP / PU";if(/loteament|alvara/.test(n))return "Loteamentos / alvarás";if(/^pip$/.test(n))return "PIP";return "Outros compromissos";}
   function lpInventoryNormId(x){return String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/\s+/g,"").trim();}
   function lpInventoryExact(rows,m,process,permit){
@@ -1917,6 +1922,7 @@
       if(!m)continue;
       if(path==="aml-augi-inventory.json"){Object.assign(base,{name:x.designacao_e_freguesia,type:"AUGI reportada à DGT",category:"AUGI",ref:"SID "+x.sid,links:[doc("Quadro oficial · página "+x.pagina,x.url)],note:"Levantamento AUGI 2025; não confirma delimitação atual ou reconversão."});}
       else if(path==="aml-loteamentos-inventory.json"){Object.assign(base,{historical:m==="odivelas"&&x.historical?.sources?.length===2&&x.historical.sources.every(f=>x.documents?.some(t=>t.url===f.url))?x.historical:null,name:x.name||"Dossier municipal",type:x.tipo,category:lpInventoryCategory(x.tipo),permits:(x.alvaras||[]).map(String),links:[doc("Dossier municipal",x.url),...(x.documents||[]).map(z=>doc(z.tipo+" — "+z.titulo,z.url))],note:"Pasta municipal; confirmar título, aditamentos e versão de cada documento."});}
+      else if(path==="aml-loteamentos-dr-inventario.json"){Object.assign(base,{name:"Alvará "+x.alvaras.join(", ")+(x.local?" · "+x.local:""),type:"Alvará com ato no Diário da República",category:"Loteamentos / alvarás",permits:x.alvaras.map(String),source:"https://diariodarepublica.pt/",links:(x.documents||[]).map(z=>doc(z.titulo,z.url)),note:"Alvará referido em ato publicado. Local indicativo, sem limites. Confirme a vigência, as alterações e se é o mesmo loteamento."});}
       else if(path==="seixal-loteamentos-sig.json"){
         const notices=(x.documentacao||[]).filter(z=>z.nota&&z.label&&safe(z.url));
         Object.assign(base,{type:"Objeto SIG — loteamento",category:"Loteamentos / alvarás",
@@ -5236,8 +5242,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    ["Consultar processo e planta","https://www.mun-setubal.pt/central_documental/urbanismo-requerimentos-tipo-consulta-de-processo-artigo-110-o-do-rjue/"],
    ["Certidão de vigência","https://www.mun-setubal.pt/central_documental/certidao-de-alvara-de-loteamento/"]
  ];
+ // Concelhos sem mapa de alvarás, com atos de loteamento publicados no Diário da República.
+ const lpDrPermitTowns=["amadora","barreiro","cascais","lisboa","loures","mafra","moita","montijo","sesimbra","sintra","vila franca de xira"];
  function lpPermitAccess(row,town,links,plans=false){
-   const file=town==="setubal"?"setubal-loteamentos-compromissos.json":"aml-loteamentos-inventory.json";
+   const file=town==="setubal"?"setubal-loteamentos-compromissos.json":lpDrPermitTowns.includes(town)?"aml-loteamentos-dr-inventario.json":"aml-loteamentos-inventory.json";
    const note=lpEl("span",""," A lista local de alvarás não abriu.");
    note.dataset.permitFile=file;
    note.hidden=!lpInventoryParts.get(file)?.failed;
@@ -5743,6 +5751,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      else if(Object.hasOwn(limits,name))gaps.push({general:limits[name]===manual,message:titleCase(name)+" · "+limits[name],link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]]});
      if(name==="oeiras"&&!ctx.hits.some(h=>lpReportIsPermit(h.d)))
        gaps.push({message:"Oeiras · loteamentos sem consulta automática. Se o mapa não abrir, peça o alvará e a planta à Câmara.",link:lpOeirasMap});
+     if((lpDrPermitTowns.includes(name)||name==="almada"||name==="alcochete")&&
+        ctx.zones.some(({p})=>amlNorm(p?.municipio)===name&&amlNorm(p?.classe_2021).startsWith("solo urbano"))&&
+        !ctx.hits.some(h=>amlNorm(h.d.group)===name&&lpReportIsPermit(h.d))){
+       const listed=lpDrPermitTowns.includes(name);
+       gaps.push({permitTown:listed?name:null,
+         message:listed?"Loteamentos · sem mapa de alvarás. Veja os que têm ato no Diário da República e peça à Câmara a certidão e a planta.":"Loteamentos · sem lista pública de alvarás. Se existir alvará, peça à Câmara a certidão e a planta.",
+         link:[titleCase(name)+" · consultar cartografia",lpMapPortals[name]||amlSnit]});
+     }
      if(name==="oeiras"&&lpOeirasTransport(ctx))gaps.push({
        message:"Interface de transporte próximo. Falta confirmar o raio na Planta de Acessibilidades e Transportes. Se abranger o terreno, o estacionamento exige estudo de tráfego.",
        link:["PDM · arts. 6.º e 68.º","https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163"],
@@ -5937,7 +5953,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const box=lpEl("div",links?"lp-r-small lp-gaps":"lp-gaps");
    box.append(lpEl("strong","","Por confirmar"));
    const grouped=new Map();
-   for(const {message,link,related,detail=[],docs,setubalSheets,copies} of gaps){
+   for(const {message,link,related,detail=[],docs,setubalSheets,copies,permitTown} of gaps){
      if(!grouped.has(link[1]))grouped.set(link[1],{link,messages:new Set(),details:[]});
      const group=grouped.get(link[1]);
      group.messages.add(message);
@@ -5945,9 +5961,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(related)group.related=related;
      if(setubalSheets)group.setubalSheets=setubalSheets;
      if(copies)group.copies=true;
+     if(permitTown)group.permitTown=permitTown;
      if(docs)group.docs=docs;
    }
-   for(const {link,related,messages,details,docs,setubalSheets,copies} of grouped.values()){
+   for(const {link,related,messages,details,docs,setubalSheets,copies,permitTown} of grouped.values()){
      const row=lpEl("div","lp-gap");
      const message=lpEl("span","",[...messages].join(" "));
      row.append(message," ");
@@ -5966,6 +5983,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      if(link===lpSetubalMap){row.append(" · ");amlLink(row,"Planos municipais",lpMapPortals.setubal);links?.remember(lpMapPortals.setubal);}
      if(link===lpParkingSheet){row.append(" · ");amlLink(row,...lpParkingKey);links?.remember(lpParkingKey[1]);if(!links&&!ctx.pending)row.append(lpSheetLocator(ctx));}
      if(link===lpSetubalMap||link===lpOdivelasOffice)lpPermitAccess(row,link===lpSetubalMap?"setubal":"odivelas",links);
+     if(permitTown&&!links)lpPermitAccess(row,permitTown,links);
      if(details.length){
        const extra=links?row:lpDetail(docs?"Plantas em falta e documentos":"Ver camadas afetadas","lp-more");
        const defer=appendix&&!docs&&details.every(t=>/^(Sem resposta|Resposta parcial|Autenticação|Tempo excedido) · /.test(t));
