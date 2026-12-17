@@ -339,6 +339,51 @@ assert.match(env.reportDecision({...base,zones:[...base.zones,...base.zones]}).s
 assert.match(env.reportDecision({...base,zones:[{p:{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'}}]}).status,/restritivo/);
 assert.match(env.reportDecision({...base,hits:[{planning:true,d:{label:'Unidade de execução'}}]}).status,/condicionado/);
 assert.match(env.reportDecision({...base,missing:['REN']}).status,/Viabilidade não determinada/);
+// PDM-026: a falha de uma fonte secundária fica «por confirmar» e não apaga o veredicto; a de uma essencial continua a suspendê-lo.
+{
+  const sec=['Regime florestal','AUGI — levantamento DGT 2024'];
+  const soft=env.reportDecision({...base,missing:sec,secondary:sec});
+  assert.match(soft.status,/^Potencial condicionado/);
+  assert(soft.reasons.some(r=>/^Por confirmar · Regime florestal, AUGI/.test(r)));
+  assert(!soft.reasons.includes('Existem fontes sem verificação completa'));
+  assert.match(env.reportNextAction({...base,missing:sec,secondary:sec}),/fonte oficial: Regime florestal/);
+  // Sem a lista de secundárias, ou com uma essencial em falta, mantém-se a suspensão.
+  assert.match(env.reportDecision({...base,missing:sec}).status,/Viabilidade não determinada/);
+  assert.match(env.reportDecision({...base,missing:[...sec,'REN — área vetorial'],secondary:sec}).status,/Viabilidade não determinada/);
+  assert.match(env.reportDecision({...base,missing:sec,secondary:sec,pending:1}).status,/Viabilidade não determinada/);
+  assert.match(env.reportDecision({...base,missing:sec,secondary:sec,complete:false}).status,/Viabilidade não determinada/);
+  // Resposta parcial: secundária com incidência condiciona; municipal suspende.
+  const hit=(id,label,group)=>({d:{id,label,group},features:[{properties:{}}],limited:true});
+  assert.match(env.reportDecision({...base,hits:[hit('forestDgt','Regime florestal','Condicionantes nacionais')]}).status,/^Potencial condicionado/);
+  assert.match(env.reportDecision({...base,hits:[hit('mx','Zonas inundáveis','Setúbal')]}).status,/Viabilidade não determinada/);
+  // Em solo rústico a falha secundária não melhora o regime restritivo.
+  const rural={...base,zones:[{p:{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Agrícola'}}]};
+  assert.match(env.reportDecision({...rural,missing:sec,secondary:sec}).status,/^Regime restritivo/);
+  // A falha nunca melhora o estado: zona que não é urbana nem restritiva continua por determinar.
+  const other={...base,zones:[{p:{classe_2021:'Outra',categoria_2021:'Equipamento',designacao_no_plano:'Equipamento'}}]};
+  assert.match(env.reportDecision(other).status,/Viabilidade não determinada/);
+  assert.match(env.reportDecision({...other,missing:sec,secondary:sec}).status,/Viabilidade não determinada/);
+  // Forma real dos dados: a resposta parcial vem em missing e em hits ao mesmo tempo.
+  const both=env.reportDecision({...base,missing:['Regime florestal'],secondary:sec,hits:[hit('forestDgt','Regime florestal','Condicionantes nacionais')]});
+  assert.match(both.status,/^Potencial condicionado/);assert.equal(both.unconfirmed.length,1);
+  // A lista é fechada: ids existentes, de âmbito nacional, sem REN, RAN nem traçados, com etiqueta única.
+  {
+    const ids=[...html.match(/const lpSecondaryIds=new Set\((\[[^\]]+\])\)/)[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(ids.length,22);
+    const labels=new Set();
+    for(const id of ids){
+      const line=html.split('\n').find(l=>l.includes('{"id":"'+id+'","group":'));
+      assert(line,'camada secundária inexistente: '+id);
+      const d=JSON.parse(line.trim().replace(/,$/,''));
+      assert(/^(?:Condicionantes (?:APA|nacionais|vetoriais DGT)|Instrumentos nacionais)$/.test(d.group),id);
+      assert(!d.linear&&!/^(?:renv|renl|ranv)$/.test(id),id);
+      assert(!labels.has(d.label));labels.add(d.label);
+    }
+  }
+  assert(html.includes('secondary:lpSecondaryLabels(active)')&&html.split('secondary:lpSecondaryLabels(chosen)').length===3);
+  // O cálculo estrito continua suspenso enquanto houver qualquer fonte por confirmar.
+  assert(!env.interpretGate({...base,total:1000,totalSources:5,missing:sec,secondary:sec},{area:1000}).ok);
+}
 assert.match(env.reportDecision({...base,hits:[{d:{linear:true,label:'REN — elementos lineares'}}]}).status,/Viabilidade não determinada/);
 assert(env.reportDecision({...base,point:true}).reasons.some(x=>x.includes('Consulta pontual')));
 assert.equal(env.reportArithmetic(1000,.6,40,'art. 1',true).construction,600);
