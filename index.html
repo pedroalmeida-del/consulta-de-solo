@@ -463,6 +463,17 @@
 .lp-area-class span{font-size:12px;font-weight:650;text-align:right}
 .lp-opacity{display:flex;align-items:center;gap:8px;font-size:11px;color:#6b625b;padding:8px 0}
 .lp-opacity input{min-width:0;flex:1;accent-color:#c67a5e}
+.lp-subzone{margin:8px 0;padding:8px 10px;border-left:3px solid #00847e;background:#f3f8f7;border-radius:4px}
+.lp-subzone dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0 0 4px}
+.lp-subzone dt{font-weight:600}.lp-subzone dd{margin:0}
+.lp-subzone-toggle{padding:6px 0;font-size:12px}.lp-subzone-toggle label{display:flex;align-items:center;gap:6px;cursor:pointer}
+#lp-subzone-legend{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:11px;line-height:1.45;max-width:300px;max-height:38vh;overflow:auto}
+.lp-subzone-show{margin-top:6px;font:inherit;font-size:12px;padding:5px 10px;border:1px solid #00847e;border-radius:6px;background:#fff;color:#00625e;cursor:pointer}
+@media print{.lp-subzone-show{display:none}}
+#lp-subzone-legend ul{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 8px}
+#lp-subzone-legend li{display:flex;align-items:center;gap:5px;min-width:0}
+#lp-subzone-legend i{flex:none;width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.35)}
+#lp-subzone-legend li.sel{font-weight:700}
 .lp-map-status{position:absolute;z-index:600;left:50%;bottom:28px;transform:translateX(-50%);padding:8px 12px;border-radius:7px;background:#292929;color:#fff;font-size:12px;max-width:80%;text-align:center;pointer-events:none;box-shadow:0 2px 6px #0002}
 .lp-map-status[hidden]{display:none}
 .lp-quick button[aria-pressed="true"],#aml-draw[aria-pressed="true"]{background:#a34f30;color:#fff;border-color:#a34f30}
@@ -728,7 +739,7 @@
   <div id="map" style="position:relative">
     <div class="hint" id="hint"></div>
     <button class="ztoggle" id="btZones" aria-pressed="true"></button>
-    <details class="legend" id="legend" open><summary>Legenda</summary><div id="lp-local-legend"></div><div id="zone-key"></div></details>
+    <details class="legend" id="legend" open><summary>Legenda</summary><div id="lp-local-legend"></div><div id="zone-key"></div><div id="lp-subzone-legend" aria-live="polite" hidden></div></details>
   </div>
 
   <aside class="panel">
@@ -746,7 +757,7 @@
       <form class="aml-inline" id="aml-search"><input type="text" id="aml-coord" placeholder="Latitude, longitude" aria-label="Coordenadas"><button>Localizar</button></form>
       <details id="aml-plan-search"><summary>Catálogo de PU e PP (DGT / SNIG)</summary><div class="aml-inline"><button type="button" id="aml-find-plans">Abrir catálogo</button><button type="button" id="aml-remove-plan">Retirar plano</button></div><div id="aml-plan-status" class="aml-note">Catálogo de serviços oficiais; não comprova incidência ou vigência.</div><div id="aml-plan-results"></div></details>
       <details id="lp-near-tools" hidden><summary>Pesquisar camadas por raio</summary></details>
-      <details id="aml-layers"><summary>Camadas de informação</summary><input type="text" class="lp-layer-filter" id="lp-layer-filter" placeholder="Filtrar camadas (ex.: UE, REN)" aria-label="Filtrar camadas"><div class="lp-opacity"><label for="lp-opacity">Transparência</label><input id="lp-opacity" type="range" min="0" max="100" value="65"><span id="lp-opacity-label">65%</span></div><div id="aml-layer-list"></div><p class="aml-note">Ative apenas as camadas necessárias. A ausência de informação não prova a ausência de condicionantes. Fontes indicadas por camada.</p></details>
+      <details id="aml-layers"><summary>Camadas de informação</summary><input type="text" class="lp-layer-filter" id="lp-layer-filter" placeholder="Filtrar camadas (ex.: UE, REN)" aria-label="Filtrar camadas"><div class="lp-opacity"><label for="lp-opacity">Transparência</label><input id="lp-opacity" type="range" min="0" max="100" value="65"><span id="lp-opacity-label">65%</span></div><div class="lp-subzone-toggle"><label><input type="checkbox" id="lp-subzone-layer"> Subzonas municipais (Seixal, Mafra, Alcochete)</label></div><div id="aml-layer-list"></div><p class="aml-note">Ative apenas as camadas necessárias. A ausência de informação não prova a ausência de condicionantes. Fontes indicadas por camada.</p></details>
       <div class="aml-inline aml-draw"><button type="button" id="aml-draw" aria-pressed="false">Desenhar terreno</button><button type="button" id="aml-finish" hidden>Concluir</button><button type="button" id="aml-parcel">Selecionar cadastro</button><button type="button" id="aml-clear" hidden>Limpar</button></div><div class="aml-note" id="aml-message" aria-live="polite"></div><details class="lp-import"><summary>Importar ou medir</summary><p class="lp-tool-note">Importar um terreno em KML ou GeoJSON (WGS84), com um polígono ou multipolígono.</p><input type="file" id="lp-import-file" accept=".kml,.geojson,.json" aria-label="Importar limites do terreno"><div class="aml-inline"><button type="button" id="lp-measure">Medir distância</button><button type="button" id="lp-measure-stop" hidden>Terminar</button></div><div id="lp-measure-value" class="lp-tool-note"></div></details><div class="aml-inline"><button type="button" id="aml-export">Ficha urbanística (PDF)</button><button type="button" id="aml-share">Copiar localização</button><button type="button" id="aml-geojson">GeoJSON</button></div>
     </section></details>
     </div>
@@ -1207,7 +1218,7 @@
     updateZoneFallback();
     var lg = $("zone-key");
     $("legend").querySelector("summary").textContent=lang==="en"?"Legend":"Legenda";
-    $("legend").hidden = !zonesWanted && !$("lp-local-legend").childElementCount;
+    $("legend").hidden = !zonesWanted && !$("lp-local-legend").childElementCount && $("lp-subzone-legend").hidden;
     if(!zonesWanted){ lg.replaceChildren(); return; }
     lg.innerHTML =
       '<div class="lt">' + esc(L_.legend) + '</div>' +
@@ -2621,6 +2632,130 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       p.classe_2021!=="Solo Urbano"||p.area_ha!==record[0]||p.categoria_2021!==record[1]||p.designacao_no_plano!==record[2])return null;
    return record[3];
  }
+ // Subzonas que a CRUS não distingue. Cópia local de vetores oficiais municipais, só para localizar o ponto.
+ const lpSubzoneSources={
+   seixal:{file:"data/subzonas/seixal.geojson",date:"17/12/2026",name:"planta de ordenamento PO1 da Câmara Municipal do Seixal",url:"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/501",legend:"Planta de ordenamento PO1 do serviço da câmara."},
+   mafra:{file:"data/subzonas/mafra.geojson",date:"17/12/2026",name:"carta 1.A — sistema urbano da Câmara Municipal de Mafra",url:"https://services6.arcgis.com/6QrJnrdzuaUY7qqJ/ArcGIS/rest/services/Carta_1A_Classifica%C3%A7%C3%A3o_e_Qualifica%C3%A7%C3%A3o_do_Solo/FeatureServer/49",legend:"Carta 1.A da câmara (níveis dos núcleos urbanos)."},
+   alcochete:{file:"data/subzonas/alcochete.geojson",date:"17/12/2026",name:"planta de ordenamento do PDM de Alcochete depositada no SNIT (DGT)",url:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/shp_ft4yc756.zip",quiet:true,legend:"Planta de ordenamento do PDM de 1997, com alterações até 2024, depositada no SNIT. Limites com desvios face à CRUS em alguns pontos."}
+ };
+ const lpSubzoneData=new Map(),lpSubzoneLoads=new Map();
+ function lpSubzoneLoad(m){
+   if(!lpSubzoneLoads.has(m))lpSubzoneLoads.set(m,fetch(lpSubzoneSources[m].file).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json();}).then(d=>{if(!Array.isArray(d?.features)||!d.features.length)throw Error("vazio");lpSubzoneData.set(m,d.features);return d.features;}).catch(e=>{lpSubzoneLoads.delete(m);throw e;}));
+   return lpSubzoneLoads.get(m);
+ }
+ // A cópia municipal e a CRUS têm limites ligeiramente diferentes. A subzona só é aceite quando
+ // corresponde à designação devolvida pela CRUS no ponto, pelo código ou localidade quando a CRUS os traz.
+ const lpSubzoneFamilies={
+   seixal:[[/^ER\d$/,/residencial/],[/^EAE\d$/,/a[c]?tividades economicas/],[/^EUE\d$/,/uso especial/],[/^EUBD$/,/baixa densidade/],[/^EN1$/,/natural(?!.*estuario)/],[/^EN2$/,/estuario/],[/^EV$/,/espaco verde/],[/^EAF$/,/agricola ou florestal/],[/^EOT$/,/turistic/],[/^ERG$/,/recursos geologicos/]],
+   alcochete:[[/^UE\d$/,/urbanizavel de expansao/],[/^UI\d$/,/urbanizavel industrial/],[/^UCA$/,/consolidado.*nucleo antigo/],[/^UC1$/,/consolidado[\s-]+alcochete/],[/^UC2$/,/consolidado[\s-]+samouco/],[/^UC3$/,/consolidado[\s-]+sao francisco/],[/^UR1$/,/reestruturar.*passil/],[/^UR2$/,/reestruturar.*macas/],[/^UR3$/,/reestruturar.*fonte da senhora/],[/^UN$/,/nao consolidado/],[/^UAE1$/,/uae1/],[/^UAE2$/,/uae2/],[/^RL1$/,/recreio e lazer[\s-]+alcochete/],[/^RL2$/,/recreio e lazer[\s-]+samouco/]]
+ };
+ function lpSubzoneCompatible(m,x,designation){
+   const d=amlNorm(designation||"");
+   if(m==="mafra")return x.tipo==="AE"?/^solo urbano.*atividades economicas/.test(d):/^solo urbano/.test(d);
+   const row=(lpSubzoneFamilies[m]||[]).find(r=>r[0].test(String(x.subzona||"")));
+   return !!row&&row[1].test(d);
+ }
+ function lpSubzoneRows(m,features,lon,lat,designation){
+   const hits=features.filter(f=>lpGeometryCovers(f.geometry,lon,lat)).map(f=>f.properties),rows=[],tail=s=>String(s||"").split("|").at(-1).trim();
+   const all=hits.filter(x=>["qualificacao","nivel_nucleo"].includes(x.camada)&&x.subzona),main=all.filter(x=>lpSubzoneCompatible(m,x,designation));
+   const names=list=>[...new Set(list.map(x=>x.rotulo||x.classe_2024||x.subzona))].join("; ");
+   let found=false,mismatch=false;
+   // Divergência com a CRUS ou mais de uma subzona no ponto: não escolher.
+   if(all.length&&!main.length){mismatch=true;rows.push(["Subzona","A planta municipal e a CRUS não coincidem neste ponto ("+names(all)+" na planta municipal). Confirme na planta oficial."]);}
+   else if(new Set(main.map(x=>x.subzona)).size>1)rows.push(["Subzona","Ponto no limite entre "+names(main).replace(/; /g," e ")+". Confirme na planta oficial."]);
+   else if(main.length){
+     const x=main[0];found=true;
+     if(m==="seixal"){const state=new Set(main.map(y=>y.situacao));rows.push(["Subzona",x.rotulo+(state.size!==1?"":x.situacao==="urbanizado"?" · solo urbanizado":x.situacao==="urbanizavel"?" · solo urbanizável":"")]);}
+     else if(m==="alcochete")rows.push(["Subzona",x.subzona+" · "+x.rotulo]);
+     else if(m==="mafra")rows.push(["Subzona",x.tipo==="nucleo"?"Núcleo urbano de nível "+x.nivel+(x.nome?" · "+x.nome:"")+(/espacos habitacionais - areas (?:consolidadas|a estruturar)$/.test(amlNorm(designation||""))?". Nos parâmetros, aplique a linha «Núcleo "+x.nivel+"».":". Os parâmetros do regulamento podem depender deste nível."):(x.classe_2024||"Espaço de atividades económicas")+(x.nome?" · "+x.nome:"")]);
+   }
+   // Unidades e núcleo antigo são delimitações próprias: mostram-se mesmo quando a subzona fica por confirmar.
+   for(const x of hits)if(x.camada==="uopg")rows.push(["UOPG",tail(x.rotulo)+" · parâmetros próprios"]);
+     else if(x.camada==="ue")rows.push(["Unidade de execução",tail(x.rotulo)]);
+     else if(x.camada==="nua")rows.push(["Núcleo urbano antigo","Dentro do limite"]);
+     else if(x.camada==="uop"&&x.subzona)rows.push(["Unidade operativa",x.subzona+" · confirme o plano ou programa da unidade"]);
+   return {rows,found,mismatch,code:found?main[0].subzona:null};
+ }
+ function lpSubzoneAttach(host,p,lon,lat){
+   const m=amlNorm(p?.municipio||""),src=lpSubzoneSources[m];
+   if(!host||!src||!Number.isFinite(lon)||!Number.isFinite(lat))return null;
+   const box=lpEl("div","lp-subzone");host.append(box);
+   const fill=features=>{
+     const {rows,found,mismatch,code}=lpSubzoneRows(m,features,lon,lat,p.designacao_no_plano);box.replaceChildren();
+     lpSubzoneMap.selected={m,lon,lat,code};lpSubzoneMapRefresh();
+     if(mismatch&&src.quiet)rows.shift();
+     if(!rows.length&&(src.quiet||m==="mafra"&&!/^solo urbano/.test(amlNorm(p.designacao_no_plano||"")))){box.remove();return;}
+     if(!found&&!rows.length)box.append(lpEl("p","lp-note",m==="mafra"?"Fora dos núcleos urbanos com nível na carta municipal.":"Subzona não identificada neste ponto. Confirme na planta de ordenamento."));
+     else{const list=lpEl("dl","");for(const [k,v] of rows)list.append(lpEl("dt","",k),lpEl("dd","",v));box.append(list);}
+     const tag=lpEl("p","lp-note lp-subzone-src","Planta municipal · cópia de "+src.date+" · limites indicativos · ");amlLink(tag,"fonte",src.url);box.append(tag);box.dataset.subzone=found?"found":mismatch?"mismatch":"none";
+     const show=lpEl("button","lp-subzone-show",lpSubzoneMap.on?"Ocultar subzonas no mapa":"Ver subzonas no mapa");show.type="button";
+     show.onclick=()=>{const t=document.getElementById("lp-subzone-layer");if(!t)return;t.checked=!t.checked;t.dispatchEvent(new Event("change",{bubbles:true}));};box.append(show);
+   };
+   const fail=()=>{box.replaceChildren(lpEl("p","lp-note","Subzona · não foi possível abrir a cópia da planta municipal. Confirme na fonte."));amlLink(box,"fonte",src.url);box.dataset.subzone="failed";};
+   if(lpSubzoneData.has(m))fill(lpSubzoneData.get(m));
+   else{box.append(lpEl("p","lp-note","A localizar a subzona na planta municipal…"));lpSubzoneLoad(m).then(f=>{if(box.isConnected||box.parentNode)fill(f);},fail);}
+   return box;
+ }
+ // Camada opcional com os limites das subzonas. Só desenha; não altera a consulta nem o cálculo.
+ const lpSubzoneMap={layers:new Map(),on:false,selected:null,boxes:new Map()};
+ const lpSubzonePalette=["#1f77b4","#ff7f0e","#2ca02c","#d62728","#9467bd","#8c564b","#e377c2","#7f7f7f","#bcbd22","#17becf","#393b79","#ad494a","#637939","#e7969c","#8c6d31","#5254a3"];
+ const lpSubzoneMain=x=>["qualificacao","nivel_nucleo"].includes(x.camada)&&!!x.subzona;
+ function lpSubzoneColor(m,code){
+   const codes=[...new Set((lpSubzoneData.get(m)||[]).map(f=>f.properties).filter(lpSubzoneMain).map(x=>x.subzona))].sort();
+   return lpSubzonePalette[Math.max(0,codes.indexOf(code))%lpSubzonePalette.length];
+ }
+ function lpSubzoneShort(m,x){return m==="mafra"?"Núcleo de nível "+String(x.subzona).replace("nivel_",""):m==="seixal"?String(x.rotulo||x.subzona).split(" - ")[0]:x.subzona;}
+ function lpSubzoneIsSelected(m,f){
+   const s=lpSubzoneMap.selected;
+   return !!s&&s.m===m&&!!s.code&&f.properties.subzona===s.code&&lpSubzoneMain(f.properties)&&lpGeometryCovers(f.geometry,s.lon,s.lat);
+ }
+ function lpSubzoneStyle(m,f){
+   const x=f.properties;
+   if(!lpSubzoneMain(x))return x.subzona||x.camada!=="qualificacao"?{color:"#1d2b36",weight:1.5,dashArray:"6 4",fill:false}:{stroke:false,fill:false};
+   const c=lpSubzoneColor(m,x.subzona),sel=lpSubzoneIsSelected(m,f);
+   return {color:sel?"#111":c,weight:sel?4:1,fillColor:c,fillOpacity:sel?.5:.28};
+ }
+ function lpSubzoneBox(f){
+   let w=180,s=90,e=-180,n=-90;const walk=a=>{if(typeof a[0]==="number"){w=Math.min(w,a[0]);e=Math.max(e,a[0]);s=Math.min(s,a[1]);n=Math.max(n,a[1]);}else a.forEach(walk);};
+   walk(f.geometry.coordinates);return [w,s,e,n];
+ }
+ function lpSubzoneLegend(){
+   const host=document.getElementById("lp-subzone-legend");if(!host)return;
+   host.hidden=!lpSubzoneMap.on;if(!lpSubzoneMap.on)return;host.replaceChildren();document.getElementById("legend").hidden=false;host.append(lpEl("div","legend-title","Subzonas municipais"));
+   const b=map.getBounds(),view=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],sel=lpSubzoneMap.selected;let any=false;
+   for(const [m,src] of Object.entries(lpSubzoneSources)){
+     const features=lpSubzoneData.get(m);if(!features)continue;
+     const seen=new Map();
+     for(const f of features){if(!lpSubzoneMain(f.properties))continue;let box=lpSubzoneMap.boxes.get(f);if(!box){box=lpSubzoneBox(f);lpSubzoneMap.boxes.set(f,box);}
+       if(box[0]<=view[2]&&box[2]>=view[0]&&box[1]<=view[3]&&box[3]>=view[1]&&!seen.has(f.properties.subzona))seen.set(f.properties.subzona,f.properties);}
+     if(!seen.size)continue;any=true;
+     host.append(lpEl("strong","",titleCase(m)));
+     const list=lpEl("ul","");
+     for(const [code,x] of [...seen].sort((a,b)=>a[0].localeCompare(b[0],"pt",{numeric:true}))){const li=lpEl("li",sel&&sel.m===m&&sel.code===code?"sel":""),sw=lpEl("i","");sw.style.background=lpSubzoneColor(m,code);li.append(sw,lpEl("span","",lpSubzoneShort(m,x)+(li.className?" · zona do ponto":"")));list.append(li);}
+     host.append(list,lpEl("p","lp-note",src.legend+" Cópia de "+src.date+". Tracejado: unidades de planeamento ou execução."));
+   }
+   if(!any)host.append(lpEl("p","lp-note","Sem subzonas municipais nesta vista. Disponível em Seixal, Mafra e Alcochete."));
+   else host.append(lpEl("p","lp-note","Os limites são indicativos e podem diferir da CRUS. Confirme na planta oficial."));
+ }
+ function lpSubzoneMapRefresh(){
+   if(!lpSubzoneMap.on)return;
+   for(const [m,layer] of lpSubzoneMap.layers)layer.setStyle(f=>lpSubzoneStyle(m,f));
+   lpSubzoneLegend();
+ }
+ async function lpSubzoneMapToggle(on){
+   lpSubzoneMap.on=on;for(const b of document.querySelectorAll(".lp-subzone-show"))b.textContent=on?"Ocultar subzonas no mapa":"Ver subzonas no mapa";const host=document.getElementById("lp-subzone-legend");
+   if(!on){for(const layer of lpSubzoneMap.layers.values())map.removeLayer(layer);map.off("moveend",lpSubzoneLegend);if(host)host.hidden=true;return;}
+   if(host){host.hidden=false;host.replaceChildren(lpEl("p","lp-note","A carregar as subzonas…"));}
+   const failed=[];
+   await Promise.all(Object.keys(lpSubzoneSources).map(m=>lpSubzoneLoad(m).then(features=>{
+     if(!lpSubzoneMap.layers.has(m))lpSubzoneMap.layers.set(m,L.geoJSON(features,{pane:"amlOverlay",interactive:false,style:f=>lpSubzoneStyle(m,f)}));
+   },()=>failed.push(titleCase(m)))));
+   if(!lpSubzoneMap.on)return;
+   for(const layer of lpSubzoneMap.layers.values())layer.addTo(map);
+   map.off("moveend",lpSubzoneLegend);map.on("moveend",lpSubzoneLegend);lpSubzoneMapRefresh();
+   if(failed.length&&host)host.append(lpEl("p","lp-note","Não foi possível abrir a planta de "+failed.join(", ")+"."));
+ }
+ if(typeof document!=="undefined")document.getElementById("lp-subzone-layer")?.addEventListener("change",e=>{lpSubzoneMapToggle(e.target.checked);});
  function lpMarkedZone(p,changes){
    return changes.length?{...p,[lpChangeKey]:changes}:p;
  }
@@ -2744,7 +2879,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
     if(retainedCheck)pad.append(retainedCheck);if(retainedNotice)pad.append(retainedNotice);if(retainedPlanning)pad.append(retainedPlanning);
     const extra=lpDetail("Fontes e detalhes do PDM","lp-more");
     for(const node of [...pad.querySelectorAll(".rows,.caveat")])extra.append(node);
-    if(last.extra){const warning=lpEl("div","lp-point-warning");warning.append(lpEl("strong","","Limite ou sobreposição de classificações"),lpEl("p","","O ponto pertence a mais de uma classificação devolvida pela CRUS. Não é calculada edificabilidade automática para este ponto."));for(const q of last.alternatives||[])warning.append(lpEl("p","",[q.municipio,q.classe_2021,q.categoria_2021,q.designacao_no_plano].filter(Boolean).join(" · ")));pad.append(warning);}let legalBox=last.extra?null:lpRegulatoryBox(p,null);if(!legalBox&&!last.extra){legalBox=lpEl("section","lp-rule-card");legalBox.append(lpEl("h3","","Parâmetros urbanísticos"),lpEl("p","lp-context-empty","Parâmetros não apurados automaticamente nesta classificação. Consultar o regulamento e os instrumentos específicos."));const key=amlNorm(p.municipio),url=lpLegalLinks[key];if(url)amlLink(legalBox,"Consultar regulamento de referência",url);else{const entry=(amlDocs[key]||[]).find(([label])=>/^PDM|^Revisão do PDM/i.test(label));if(entry)amlLink(legalBox,entry[0],entry[1]);}}if(legalBox){legalBox.id="lp-parameters";const h=legalBox.querySelector("h3");if(h)h.textContent="Parâmetros do PDM · referência";if(legalBox.querySelector(".lp-metrics")){const notes=[...legalBox.children].filter(x=>x.classList.contains("lp-note"));if(notes.length>1){const conditions=lpDetail("Condições e exceções de aplicação","lp-more");notes.forEach(x=>conditions.append(x));legalBox.append(conditions);}}pad.append(legalBox);}
+    if(last.extra){const warning=lpEl("div","lp-point-warning");warning.append(lpEl("strong","","Limite ou sobreposição de classificações"),lpEl("p","","O ponto pertence a mais de uma classificação devolvida pela CRUS. Não é calculada edificabilidade automática para este ponto."));for(const q of last.alternatives||[])warning.append(lpEl("p","",[q.municipio,q.classe_2021,q.categoria_2021,q.designacao_no_plano].filter(Boolean).join(" · ")));pad.append(warning);}let legalBox=last.extra?null:lpRegulatoryBox(p,null);if(!legalBox&&!last.extra){legalBox=lpEl("section","lp-rule-card");legalBox.append(lpEl("h3","","Parâmetros urbanísticos"),lpEl("p","lp-context-empty","Parâmetros não apurados automaticamente nesta classificação. Consultar o regulamento e os instrumentos específicos."));const key=amlNorm(p.municipio),url=lpLegalLinks[key];if(url)amlLink(legalBox,"Consultar regulamento de referência",url);else{const entry=(amlDocs[key]||[]).find(([label])=>/^PDM|^Revisão do PDM/i.test(label));if(entry)amlLink(legalBox,entry[0],entry[1]);}}if(legalBox){legalBox.id="lp-parameters";lpSubzoneAttach(legalBox,p,last.lon,last.lat);const h=legalBox.querySelector("h3");if(h)h.textContent="Parâmetros do PDM · referência";if(legalBox.querySelector(".lp-metrics")){const notes=[...legalBox.children].filter(x=>x.classList.contains("lp-note"));if(notes.length>1){const conditions=lpDetail("Condições e exceções de aplicação","lp-more");notes.forEach(x=>conditions.append(x));legalBox.append(conditions);}}pad.append(legalBox);}
     extra.append(amlDocumentBox(p));if(age!=null&&age>=10)extra.append(lpEl("p","lp-note","Data do plano original: "+fmtDate(pd)+". Confirmar alterações em vigor."));pad.append(extra);
 
   }
@@ -5753,18 +5888,24 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(point)reasons.push("Consulta pontual: não confirma a totalidade do prédio");
    const versionConflict=zones.some(z=>{const v=lpLegalVersion(z.p||{});return v.latest&&(!v.date||v.date<v.latest);});
    if(versionConflict&&!zones.some(lpZoneRevised))reasons.push("Cartografia anterior ao diploma de referência ou sem data confirmada");
-   const restricted=names.some(n=>/solo rustico|urbanizavel|espaco urbano verde|espacos? (?:natural|verde|agricola|florestal|militar)/.test(n));
+   // «Espaço urbano e urbanizável» (Almada) e «Urbano/Urbanizável» (Sesimbra) são nomes de classe dos PDM antigos,
+   // não um regime restritivo. Em Almada conta a subcategoria que vem a seguir. Em Sesimbra a designação não separa
+   // os dois regimes: fica como condição expressa, sem afirmar restrição nem dispensar a confirmação.
+   const regime=names.map(n=>n.replace(/espaco urbano e urbanizavel|urbano\/urbanizavel/g," "));
+   const mixedUrban=names.some(n=>/urbano\/urbanizavel/.test(n));
+   if(mixedUrban)reasons.push("A designação junta solo urbano e urbanizável: fora de loteamento com alvará, confirmar as três condições cumulativas do art. 115.º, n.º 1, e o estudo de conjunto");
+   const restricted=regime.some(n=>/solo rustico|urbanizavel|espaco urbano verde|espacos? (?:natural|verde|agricola|florestal|militar)|previst[oa]/.test(n));
    // Nos PDM anteriores a 2015 a CRUS deixa a categoria harmonizada por atribuir, mas a designação do plano identifica o regime.
    const qualified=zones.map(z=>{const c=amlNorm(z.p.categoria_2021||""),d=amlNorm(z.p.designacao_no_plano||"");return amlNorm([z.p.classe_2021,c==="nao atribuida"&&lpPlanDesignationQualifies(d)?"":z.p.categoria_2021,z.p.designacao_no_plano].join(" "));});
    const zoneGap=zones.some(lpZoneGap),unknown=zoneGap||qualified.some(n=>/indefinid|nao qualificado|estuario|espacos nao classificados|nao atribuid[ao]/.test(n));
-   const urban=names.length>0&&names.every(n=>n.includes("solo urbano")&&!n.includes("urbanizavel"));
+   const urban=regime.length>0&&regime.every(n=>n.includes("solo urbano")&&!n.includes("urbanizavel"));
    if(restricted&&!zoneGap)reasons.push("Categoria com regime específico ou restritivo; confirmar admissibilidade do uso e operação");
    if(unknown&&!zoneGap)reasons.push("Qualificação funcional insuficiente");
    const interrupted=hits.some(h=>h.d.id==="plot"&&h.features?.some(f=>lpIncomplete125(f.properties)));
    const inconsistent=hits.some(h=>h.d.id==="plot"&&h.features?.some(f=>lpParent175(f.properties)||lpActs079(f.properties||{}).length&&f.properties.plantasintesepdf===lpPlan079));
    // Falhas de consulta e classificação incerta suspendem a conclusão. A falta permanente de carta vetorial da REN ou da RAN
    // não se resolve repetindo a consulta: fica como condição expressa, com o documento a pedir, sem apagar o que o PDM já diz.
-   let status=interrupted||inconsistent||lotOrigin&&!lotOrigin.matched||mismatch||!complete||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":renGap||ranGap||versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
+   let status=interrupted||inconsistent||lotOrigin&&!lotOrigin.matched||mismatch||!complete||pending||missing.length||hits.some(h=>h.d.linear||h.limited&&lpReportKind(h)!=="omit")||residuals.length||!zones.length||unknown||zones.length>1||zones.some(z=>z.versionUnique===false)?"Viabilidade não determinada":restricted?"Regime restritivo — admissibilidade por confirmar":mixedUrban||renGap||ranGap||versionConflict||specific.length||restrictions.length||procedures.length?"Potencial condicionado — não confirmado":urban?"Potencial a verificar — não constitui autorização":"Viabilidade não determinada";
    if(operation==="Reabilitação de edifício existente"||operation==="Ampliação / alteração")reasons.push("Confirmar legalidade do existente e regime da intervenção");
    return {status,reasons:[...new Set(reasons)],specific,restrictions};
  }
@@ -8104,6 +8245,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const operationScenario=gate.ok&&!inputs.calc?lpSetubalOperationScenario(ctx.zones[0]?.p,gate.area,inputs.use,inputs.operation):null;const interpretations=[];
    const airportNotice=new Set();
    for(const z of ctx.zones){const gap=lpZoneGap(z),p=z.p,m=amlNorm(p.municipio),item=lpEl("div","lp-r-item lp-r-zone");item.append(lpEl("strong","",lpReportZoneLabel(p)));const d=lpLegalVersion(p);item.append(lpEl("p","lp-r-small",(ctx.municipalities.length>1?titleCase(m)+" · ":"")+(d.date?"Cartografia: "+d.date:"Data cartográfica por confirmar")+(ctx.zones.length>1&&Number.isFinite(z.area)&&ctx.total>0?" · "+m2(z.area)+(splitReady?" ("+lpReportShare(z.area/ctx.total*100)+")":""):"")));let box=z.versionUnique===false?null:lpRegulatoryBox(p,null,!!gap);
+     if(ctx.point&&Array.isArray(ctx.center))lpSubzoneAttach(item,p,ctx.center[0],ctx.center[1]);
      if(splitReady&&z.reserves)item.append(lpEl("p","lp-r-small",z.reserves.join(" · ")));
      if(inputs.campus&&m==="lisboa"&&ctx.zones.length===1&&!gap&&!lpZoneRevised(z)){
        item.append(lpEl("p","lp-r-small","Verifique o regime do plano de pormenor antes de aplicar os índices gerais do PDM."));
