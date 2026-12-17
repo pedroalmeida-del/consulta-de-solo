@@ -865,6 +865,7 @@
 <label>T5 ou superior · fogos<input type="number" id="lp-park-c3" min="0" max="1000000" step="1" inputmode="numeric" disabled></label>
 </div>
 <div id="lp-park-lx" hidden>
+<p class="lp-note" id="lp-lx-zone"></p>
 <p class="lp-note">Use a superfície de pavimento de cada unidade.</p>
 <div id="lp-lx-houses" class="lp-park-grid" hidden>
 <label>Até 150 m² · 1 lugar<input type="number" id="lp-park-h0" min="0" max="1000000" step="1" inputmode="numeric" placeholder="Moradias"></label>
@@ -5265,8 +5266,91 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  const lpParkingSheet=["Folha 7 · Acessibilidades e Transportes · SNIT 2020","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/AcessoSimples_SNIT/PDM1106_1312020_Or_7.jpg"];
  const lpParkingKey=["Legenda da folha 7","https://snit-sgt.dgterritorio.gov.pt/SNIT/Imagens/PDM/Ordenamento/pdm1106_1312020_or_7_leg.jpg"];
- // Folha 7 do depósito 131/2020. PT-TM06 em metros, origem no centro do primeiro píxel.
- // Só para localização visual. Nunca decidir a zona ou a dotação pela cor da imagem.
+ // PDM de Lisboa, art. 74.º. A zona D é residual dentro da cobertura validada.
+ const lpLxSheetUrl="https://www.lisboa.pt/temas/urbanismo/plano-diretor-municipal/pdm-em-vigor";
+ let lpLxData,lpLxLast;
+ function lpLxLoad(){
+   if(!lpLxData)lpLxData=(async()=>{
+     const r=await fetch("data/lisboa-folha7.json",{signal:AbortSignal.timeout(9000)});
+     if(!r.ok)throw Error();
+     const text=(await r.text()).replace(/\r\n/g,"\n");
+     const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+     if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("")!=="ff368897d255ad3202ecf340d93730f8c46054dfbb851dc8ee4ebe2691084b24")throw Error();
+     return JSON.parse(text);
+   })().catch(e=>{lpLxData=null;throw e;});
+   return lpLxData;
+ }
+ function lpLxCheck(ctx){
+   return lpParkingMunicipality(ctx)==="lisboa"&&!ctx.classificationPending&&!ctx.zones.some(lpZoneGap)&&
+     !ctx.hits.some(h=>["lpp","lpu"].includes(h.d.id)||lpReportKind(h)==="instrument"&&lpRegimeSensitive(h.d));
+ }
+ function lpLxPosition(data,p){
+   const [x,y]=p,inside=[];
+   if(!Number.isFinite(x)||!Number.isFinite(y)||!lpGeometryCovers(data.limite,x,y,true))return null;
+   // Margem indicativa de 6 m nas fronteiras, com distâncias locais aproximadas em Lisboa.
+   for(const k of ["limite","A","B","C"]){
+     const g=data[k],polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+     for(const poly of polys)for(const ring of poly)for(let i=1;i<ring.length;i++){
+       const a=ring[i-1],b=ring[i],u=(a[0]-x)*86800,v=(a[1]-y)*111000,dx=(b[0]-a[0])*86800,dy=(b[1]-a[1])*111000;
+       const t=Math.max(0,Math.min(1,-(u*dx+v*dy)/(dx*dx+dy*dy||1)));
+       if(Math.hypot(u+t*dx,v+t*dy)<=6)return null;
+     }
+     if(k!=="limite"&&lpGeometryCovers(g,x,y,true))inside.push(k);
+   }
+   return inside.length>1?null:inside[0]||"D";
+ }
+ function lpLxParts(data,geometry,t){
+   if(!["Polygon","MultiPolygon"].includes(geometry?.type))return null;
+   const parcel=t.feature(geometry),total=t.area(parcel);
+   if(!(total>0)||!t.booleanValid(parcel)||t.difference(t.featureCollection([parcel,t.feature(data.limite)])))return null;
+   const fractions={};let sum=0;
+   for(const zone of ["A","B","C"]){
+     const cut=t.intersect(t.featureCollection([parcel,t.feature(data[zone])]));
+     fractions[zone]=cut?t.area(cut)/total:0;
+     sum+=fractions[zone];
+   }
+   if(!Number.isFinite(sum)||sum>1.00001)return null;
+   fractions.D=Math.max(0,1-sum);
+   return fractions;
+ }
+ async function lpLxResult(ctx){
+   const unknown={text:"Zona por confirmar · consulte a folha 7."};
+   if(!lpLxCheck(ctx))return null;
+   if(ctx.crusPartial||ctx.crusFailed||ctx.crusUnreadable)return unknown;
+   try{
+     const data=await lpLxLoad();
+     if(ctx.point){
+       const zone=lpLxPosition(data,ctx.center);
+       return {text:zone?"Zona "+zone+" no ponto · confirme com o limite do lote.":"Zona por confirmar · junto ao limite ou fora da cobertura."};
+     }
+     if(!ctx.complete||ctx.overlap>.01||ctx.residuals?.length||!ctx.geometry)return unknown;
+     if(lpLxLast?.g!==ctx.geometry)lpLxLast={g:ctx.geometry,parts:lpLxParts(data,ctx.geometry,await turfLoad())};
+     const parts=lpLxLast.parts;
+     if(!parts)return unknown;
+     const rows=Object.entries(parts).filter(([,v])=>v>.00001).sort((a,b)=>b[1]-a[1]);
+     // Margem operacional, não regulamentar. Não destacar uma dotação se o resultado for sensível ao limite.
+     const zone=rows[0][1]>.51?rows[0][0]:null;
+     const detail=rows.length>1?" · "+rows.map(([k,v])=>k+" "+(100*v).toLocaleString("pt-PT",{maximumFractionDigits:2})+"%").join(" / "):"";
+     const candidate=zone&&rows.length===1&&!lpLisbonParkingBlock(ctx);
+     let stable=false;
+     if(candidate){
+       const t=await turfLoad(),expanded=t.buffer(t.feature(ctx.geometry),6,{units:"meters"});
+       const around=expanded&&lpLxParts(data,expanded.geometry,t);
+       stable=around?.[zone]>.99999;
+     }
+     return {zone:stable?zone:null,text:(zone?"Zona "+zone+" indicativa no perímetro":"Sem maioria inequívoca · confirme a zona")+detail+". Confirme o lote integral."};
+   }catch{return unknown;}
+ }
+ function lpLxShow(node,ctx){
+   node.textContent="A verificar a zona…";
+   const current=Symbol();node.lxRequest=current;
+   lpLxResult(ctx).then(r=>{
+     if(node.lxRequest!==current)return;
+     node.textContent=r?"Estacionamento · "+r.text+(lpLisbonParkingBlock(ctx)?" Verifique o plano aplicável.":""):"Confirme o regime específico de estacionamento.";
+     if(r)node.title="Câmara Municipal de Lisboa · folha 7. Limites cruzados com CAOP 2025, Direção-Geral do Território (DGT), CC BY 4.0.";
+   });
+ }
+ // Depósito 131/2020. Ajuste apenas para orientação visual, sem classificar pela cor.
  function lpSheetPixel([e,n]){
    const x=(e+96223.650806)/4.677834833+.5,y=(n+96247.369278)/-4.677734311+.5;
    if(!(x>=0&&x<2887&&y>=0&&y<2771))throw Error("Fora da folha");
@@ -5375,6 +5459,13 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const reserve=sheet?.reserve;
    const el=lpDetail(reserve?"Localizar "+(ctx.point?"ponto":"terreno")+" · "+sheet.label:sheet?"Ver "+(ctx.point?"ponto":"terreno")+" · "+sheet.id+" · "+sheet.label:ctx.point?"Localizar o ponto na folha 7":"Localizar o terreno na folha 7","lp-more lp-lx-locator");
    const key=sheet?.id||"Lisboa7",failures=localView?(localView.chartFailures??=new Map()):null;
+   if(!sheet){
+     const source=lpEl("p","lp-note","Art. 74.º · D é a área de Lisboa fora de A, B e C. O lote pode abranger várias zonas. ");
+     amlLink(source,"Folha 7 · Câmara Municipal de Lisboa",lpLxSheetUrl);
+     source.append(" · Limite cruzado com CAOP 2025, Direção-Geral do Território (DGT), ");
+     amlLink(source,"CC BY 4.0","https://creativecommons.org/licenses/by/4.0/");
+     el.append(source);
+   }
    const width=sheet?3962:2887,height=sheet?2019:2771;
    if(failures?.has(key))el.querySelector("summary").append(" · Tentar de novo");
    const msg=lpEl("p","lp-note","");msg.setAttribute("role","status");el.append(msg);
@@ -5816,7 +5907,11 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    for(const {link,related,messages,details,docs,setubalSheets,copies} of grouped.values()){
      const row=lpEl("div","lp-gap");
-     row.append(lpEl("span","",[...messages].join(" "))," ");
+     const message=lpEl("span","",[...messages].join(" "));
+     row.append(message," ");
+     if(!links&&link===lpParkingSheet&&!ctx.pending&&lpLxCheck(ctx)){
+       message.className="lp-lx-result";lpLxShow(message,ctx);
+     }
      if(setubalSheets)lpSetubalCharts(row,ctx,setubalSheets,links);
      else{amlLink(row,...link);links?.remember(link[1]);}
      if(copies){row.append(" · ");amlLink(row,...lpPalmelaCopies);links?.remember(lpPalmelaCopies[1]);}
@@ -7659,7 +7754,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const residential=amlNorm(z.classe_2021||"")==="solo urbano"&&amlNorm(z.categoria_2021||"")==="espaco habitacional"&&/espaco central e habitacional/.test(amlNorm(z.designacao_no_plano||""));
    if(lpRanGap(ctx)&&(p.first!=null||inputs.caves&&!inputs.caves.auto))note("Confirme a carta da RAN antes de avaliar a implantação das caves.");
    const reason=lpInterpretGate(ctx,inputs,false,{declared:true}).reasons[0]||(!residential?"Confirme a classificação e a admissibilidade habitacional.":"");
-   section.append(lpEl("strong","",p.houses?"Moradias · estacionamento privado igual nas zonas A–D":"Simulação de habitação coletiva · zona por confirmar"));
+   section.append(lpEl("strong","",p.houses?"Moradias · estacionamento privado igual nas zonas A–D":"Simulação de habitação coletiva · "+(ctx.lx?.zone?"comparação A–D":"zona por confirmar")));
    if(reason)note("Comparação de capacidade suspensa. "+reason+" Apenas procura aritmética do programa.");
    if(!p.houses&&p.program>300)note("Mais de 300 fogos em habitação coletiva. É necessário estudo de impacte de tráfego e transportes.");
    if(!p.count&&p.program){
@@ -7685,7 +7780,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        options.forEach(([label],i)=>note(label+" · "+(p.zones[0].gaps[i]?"em falta "+p.zones[0].gaps[i]:"mínimo coberto em número")));
      }else{
        const min=p.zones[0].required,max=p.zones[3].required;
-       section.append(lpEl("strong","",min===max?"Mínimo privado · "+min+" em todas as zonas":"Mínimos privados · "+min+" a "+max+" lugares conforme a zona"));
+       const indicative=p.zones.find(r=>r.zone===ctx.lx?.zone);
+       section.append(lpEl("strong","",indicative?"Cenário "+indicative.zone+" · mínimo privado de "+indicative.required+" lugares":min===max?"Mínimo privado · "+min+" em todas as zonas":"Mínimos privados · "+min+" a "+max+" lugares conforme a zona"));
        grid(["Zona","Mín. privado",...options.map(([label])=>"Faltam · "+label)],p.zones.map(r=>[r.zone,r.required,...r.gaps.slice(0,options.length)]));
      }
      if(!reason)lpCaveDemand(section,inputs);
@@ -8200,8 +8296,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        note("Confirme as regras de estacionamento dos planos identificados antes de usar os rácios gerais do PDM.");
        return;
      }
+     if(ctx.lx){
+       section.append(lpEl("strong","lp-lx-result",ctx.lx.text));
+       note("PDM, art. 74.º · prevalece a área maioritária do lote. D é a parte de Lisboa fora de A, B e C. Confirme a planta e os regimes específicos.");
+       cite("Câmara Municipal de Lisboa · vetores da folha 7",lpLxSheetUrl);
+       cite("Limite cruzado com CAOP 2025 · Direção-Geral do Território (DGT) · CC BY 4.0","https://creativecommons.org/licenses/by/4.0/");
+     }
      if(inputs.parking?.city==="lisboa")lpLisbonComparison(section,ctx,inputs);
-     if(!inputs.parking?.houses||inputs.parking.withPublic)note("Confirme manualmente a zona de estacionamento na folha 7. Se houver várias, verifique qual ocupa a maior área do lote ou parcela.");
+     if(!ctx.lx&&(!inputs.parking?.houses||inputs.parking.withPublic))note("Confirme manualmente a zona de estacionamento na folha 7. Se houver várias, verifique qual ocupa a maior área do lote ou parcela.");
      if(housing||commerce){
        const table=lpEl("table","lp-r-table");
        function row(values,tag="td"){
@@ -8490,7 +8592,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      report.append(item);
    }
    if(!ctx.zones.length)report.append(lpEl("p","","Classificação não confirmada. Não inferir edificabilidade."));
-   lpReportParking(report,ctx,inputs,links);
+   const lx=lpParkingMunicipality(ctx)==="lisboa"?await lpLxResult(ctx):null;
+   lpReportParking(report,lx?{...ctx,lx}:ctx,inputs,links);
    if(inputs.caves){
      const cave=lpEl("section","lp-cave-print");
      cave.append(lpEl("h2","","Estacionamento potencial em cave · simulação"));
@@ -9256,6 +9359,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      (lx&&(op==="Construção nova"||publicUse)||rate||cas||moita||city==="setubal"&&op==="Construção nova"));
    group.querySelector("summary").textContent="Estacionamento e fogos · "+(rate?titleCase(city):cas?"Cascais":lx?"Lisboa":moita?"Moita":"Setúbal");
    document.getElementById("lp-park-lx").hidden=!lx;
+   if(lx)lpLxShow(document.getElementById("lp-lx-zone"),reportContext);
    const house=document.getElementById("lp-lx-type").value==="moradia";
    document.getElementById("lp-lx-type").closest("label").hidden=!(lx||moita);
    document.querySelector("#lp-park-intro span").hidden=lx||moita;

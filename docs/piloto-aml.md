@@ -115,3 +115,13 @@ Em 15/12/2026, a página pública serviu a versão `e96494e` do projeto. No pont
 Com `node scripts/test-aml-browser.mjs`, o navegador simula a falha sem contactar os serviços bloqueados. Verifica o aviso, a lista de camadas e a ligação documental no ponto, no perímetro e na impressão. Uma nova consulta com os serviços simulados repostos recupera o cenário de controlo. O revisor independente `auditoria_lote` verificou a lógica de suspensão e a separação entre falha e ausência de resultados.
 
 A ficha indica as camadas municipais sem confirmação. Para falhas de informação dos lotes de Palmela disponibiliza as [instruções da Câmara para consultar os alvarás](https://www.cm-palmela.pt/viver/noticias/2025/noticia/alvaras-de-loteamento-consulte-no-menu-balcao-unico). Não se republicaram polígonos do SIG nem se introduziram intermediários de terceiros. O acesso direto àquelas camadas no ambiente observado continua pendente.
+
+### Lisboa · estacionamento da folha 7
+
+O [art. 74.º, n.os 1 e 3](https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233) define D como o território municipal fora de A, B e C. O ponto orienta a consulta. O lote ou parcela exige a verificação da área maioritária e dos regimes específicos.
+
+Fonte municipal: [Câmara Municipal de Lisboa, Planta de Ordenamento 07](https://www.lisboa.pt/temas/urbanismo/plano-diretor-municipal/pdm-em-vigor), formato vetorial, ficheiros 1106_PO_07_ZONES e 1106_LC. Os metadados de ambos assinalam «Sem restrições». A data dos registos não certifica vigência. Conferir com a [planta de 2020](https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/PDM_planta_ordenamento_acessibilidades_transportes.pdf), sobretudo junto aos limites. O recorte visual não decide a zona.
+
+Fonte do segundo limite: [Direção-Geral do Território (DGT), CAOP 2025](https://ogcapi.dgterritorio.gov.pt/collections/municipios?f=json), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O gerador cruza os limites, une polígonos por zona e converte para WGS84. Só se consulta a área comum. Não extrapolar para fora dela.
+
+Reprodução em [lisboa-folha7.py](../scripts/lisboa-folha7.py). O resultado é conferido por SHA-256 na aplicação. Executar `node scripts/test-lisboa-folha7.mjs` e `node scripts/test-aml-browser.mjs`. Os 6 m de cautela e a margem de um ponto percentual acima de 50% são salvaguardas técnicas. Só se destaca um mínimo de cenário quando uma única zona cobre o perímetro e a sua envolvente de 6 m e não há bloqueio de planos.

@@ -1156,6 +1156,31 @@ async function verifyUnreadableClassification({page,select}){
   assert.doesNotMatch(await quick.innerText(),/não foi possível consultar agora.*SNIT/);
 }
 
+async function verifyLisbonSheet({page,select}){
+  // Coordenadas reais, vetores da CML; CRUS e restantes consultas simuladas.
+  const sample=fixtures.find(f=>f.municipio==='lisboa');
+  const result=page.locator('#lp-point-quick .lp-lx-result');
+  for(const [zone,x,y] of [['A',-9.099,38.768],['B',-9.098789,38.769731],['C',-9.128747,38.731566],['D',-9.14,38.73]]){
+    await select({...sample,pt:[x,y]});
+    await result.filter({hasText:'Zona '+zone+' no ponto'}).waitFor({state:'attached',timeout:6000});
+  }
+  await preview(page);
+  const pdf=page.locator('#lp-preview-content .lp-lx-result');
+  assert.match(await pdf.textContent(),/Zona D no ponto/);
+  await closeDialogs(page);
+  const area=feature({...sample,pt:[-9.14,38.73]});
+  await page.locator('#lp-import-file').setInputFiles({name:'lx.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(area))});
+  await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
+  const summary=page.locator('#aml-area-results .lp-lx-result');
+  await summary.filter({hasText:'Zona D indicativa'}).waitFor({state:'attached',timeout:6000});
+  await page.locator('#aml-export').evaluate(b=>b.click());
+  await page.click('#lp-report-generate');
+  await page.locator('#lp-report-preview').waitFor();
+  assert.equal(await summary.textContent(),'Estacionamento · '+await pdf.textContent());
+  await closeDialogs(page);
+  await page.reload({waitUntil:'domcontentloaded'});
+}
+
 async function verifyZoneGap({page,select}){
   // Atributos do catálogo, geometrias e sobreposições simuladas.
   const lisboa=fixtures.find(f=>f.municipio==='lisboa');
@@ -4706,6 +4731,7 @@ async function run() {
     await verifyMunicipalGap(harness);
     await verifyPermitLookup(harness);
     await verifyZoneGap(harness);
+    await verifyLisbonSheet(harness);
     await verifyUnreadableClassification(harness);
     await verifyLisbonPlans(harness);
     await verifyMissingDocuments(harness);
