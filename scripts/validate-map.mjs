@@ -453,16 +453,30 @@ for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra'])
  const noRen={...gateBase,municipalities:['palmela',m]};
  assert(!env.interpretGate(noRen,{area:1000}).ok);
  assert(!env.interpretGate({...noRen,point:true},{area:1000}).ok);
- assert.match(env.reportDecision(noRen).status,/Viabilidade não determinada/);
+ // Sem carta vetorial publicada, a capacidade fica suspensa, mas a ficha mantém o que o PDM diz e indica a REN por confirmar.
+ assert.match(env.reportDecision(noRen).status,/Potencial condicionado/);
+ assert.match(env.reportDecision(noRen).reasons.join(' '),/REN · cobertura vetorial/);
+ assert.match(env.reportDecision({...noRen,missing:['REN']}).status,/Viabilidade não determinada/);
+ assert.match(env.reportDecision({...noRen,pending:1}).status,/Viabilidade não determinada/);
+ assert.match(env.reportDecision({...noRen,residuals:['CRUS · outra classificação']}).status,/Viabilidade não determinada/);
+ assert.match(env.reportDecision({...noRen,hits:[{d:{label:'REN'},limited:true}]}).status,/Viabilidade não determinada/);
+ assert.match(env.reportDecision({...noRen,hits:[{d:{label:'REN — linhas',linear:true}}]}).status,/Viabilidade não determinada/);
  assert.match(env.reportNextAction(noRen),/regime da REN/);
 }
 assert(!env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,dtcc:'1502'}}]},{area:1000}).ok);
+// PDM antigos: a categoria harmonizada fica por atribuir. Só uma designação de espaço urbano dispensa essa categoria.
+{
+ const old=(designacao_no_plano,classe_2021="Solo Urbano")=>env.reportDecision({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,classe_2021,categoria_2021:"Não Atribuída",designacao_no_plano}}]});
+ for(const d of ["Espaço urbano consolidado - São Francisco","Espaço urbano","Urbano/Urbanizável","Espaço urbano e urbanizável - Espaço urbano - Área consolidada"])assert.doesNotMatch(old(d).status,/não determinada/,d);
+ for(const d of ["Indefinida","Estuário","Transição","Espaço cultural - Barroca d'Alva","Espaço urbano a reestruturar","Espaço urbano não consolidado","Outros","-",""]){assert.match(old(d).status,/Viabilidade não determinada/,d);assert.match(old(d).reasons.join(" "),/Qualificação funcional insuficiente/,d);}
+}
 for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
  const ctx={...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,municipio:name,dtcc}}]};
  for(const point of [false,true]){
    const terrain={...ctx,point};
    assert.match(env.interpretGate(terrain,{area:1000}).reasons.join(' '),/territorial da RAN/);
-   assert.match(env.reportDecision(terrain).status,/Viabilidade não determinada/);
+   assert.match(env.reportDecision(terrain).status,/Potencial condicionado/);
+   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · cobertura por confirmar/);
    assert.match(env.reportNextAction(terrain),/RAN/);
    const suspension={...terrain,hits:[{d:{label:'Medidas preventivas e suspensão'}}]};
    assert.match(env.reportNextAction(suspension),/medidas preventivas/);
