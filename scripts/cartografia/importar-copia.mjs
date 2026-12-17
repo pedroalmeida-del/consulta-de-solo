@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Importa para data/cartografia as quadrículas «calc» das camadas que a app consulta por ArcGIS.
+// Importa para data/cartografia as quadrículas «calc» das camadas que a app consulta por ArcGIS ou OGC API (com «mirror»).
 // Origem: pasta produzida por scripts/cartografia/mirror_arcgis.py (um diretório por conjunto, com manifest.json).
 // Só entram camadas cuja fonte coincide com uma camada da app. Camadas com o mesmo conteúdo (sha256) guardam-se uma vez.
 // Uso: node scripts/cartografia/importar-copia.mjs <pasta-de-origem>
@@ -19,7 +19,11 @@ function appArcSources(html){
   const context=vm.createContext({});
   vm.runInContext(html.slice(from,end+4)+";globalThis.out=layers;",context);
   const urls=new Set();
-  for(const d of context.out)if(["arc","arcDiscover"].includes(d.type))for(const id of d.ids||[])urls.add(d.url+"/"+id);
+  for(const d of context.out){
+    if(["arc","arcDiscover"].includes(d.type))for(const id of d.ids||[])urls.add(d.url+"/"+id);
+    // OGC API com cópia (flag «mirror»): a chave é o URL da coleção, como no leitor da app.
+    else if(d.type==="ogc"&&d.mirror)urls.add(d.url.replace(/\/items$/,""));
+  }
   return urls;
 }
 const wanted=appArcSources(html),dest=path.join(root,"data/cartografia");

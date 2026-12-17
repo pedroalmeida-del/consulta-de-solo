@@ -44,6 +44,26 @@ const fixtures = spatialSample.results.flatMap((sample) => {
 });
 
 const digest = (body) => createHash('sha512').update(body).digest('base64');
+// Painel do ponto: a área manual deixou de estar no ecrã principal (é pedida na ficha PDF) e o uso só aparece quando muda a resposta.
+// Estes atalhos escrevem no estado do painel quando o campo está oculto e abrem «Definir o terreno» antes de clicar nas ações secundárias.
+const quickFallbacks={area:0,use:0,define:0};
+function pq(page,selector){
+  const target=page.locator(selector);
+  return new Proxy(target,{get(t,prop){
+    if(selector==='#lp-pq-area'&&prop==='fill')return async value=>{quickFallbacks.area++;await t.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},String(value));};
+    if(selector==='#lp-pq-use'&&prop==='selectOption')return async option=>{
+      if(await t.isVisible())return t.selectOption(option);
+      quickFallbacks.use++;
+      await t.evaluate((el,label)=>{const o=[...el.options].find(x=>x.label===label||x.value===label);el.value=o.value;el.dispatchEvent(new Event('change',{bubbles:true}));},option.label);
+    };
+    if((selector==='#lp-pq-cad'||selector==='#lp-pq-draw')&&prop==='click')return async(...a)=>{
+      if(!await t.isVisible()){quickFallbacks.define++;await page.locator('#lp-pq-define>summary').click();}
+      return t.click(...a);
+    };
+    const v=Reflect.get(t,prop);return typeof v==='function'?v.bind(t):v;
+  }});
+}
+
 async function loadVendor() {
   const existingCaches = (await fs.readdir(temp, {withFileTypes: true}))
     .filter((entry) => entry.isDirectory() && entry.name.startsWith('laplace-point-'))
@@ -256,7 +276,7 @@ async function selectPoint(page, state, fixture, failRen = false) {
   );
   assert(state.crusRequests > 0, 'O ponto deve passar pela consulta CRUS da aplicação');
   // Num lote de alvará com quadro conhecido a ficha não pede área nem uso.
-  if(await page.locator('#lp-pq-area').isVisible())await page.locator('#lp-pq-area').fill(area);
+  if(!await page.locator('#lp-point-quick').evaluate(e=>e.classList.contains('lp-lot-mode')))await pq(page,'#lp-pq-area').fill(area);
   await page.waitForFunction(() => {
     const capacity = document.querySelector('#lp-pq-capacity');
     return capacity?.textContent && !capacity.textContent.startsWith('A interpretar');
@@ -337,12 +357,12 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   }
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
   const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
-  const warning = 'REN · cobertura vetorial da DGT por confirmar';
+  const warning = 'REN · sem vetor oficial';
   // O ponto 18153 fica fora da janela da peça 828. Em 18224 testamos as duas folhas.
   const sheets=({amadora:1,loures:1,sesimbra:1})[fixture.municipio]??0;
   const ranGap=['lisboa','amadora'].includes(fixture.municipio);
   for(const scope of [page.locator('#lp-pq-findings'),report]){
-    assert.equal((await scope.innerText()).includes('RAN · cobertura por confirmar'),ranGap);
+    assert.equal((await scope.innerText()).includes('RAN · sem vetor oficial'),ranGap);
     assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href$="/localizacao-predio-face-a-ran/"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
@@ -425,7 +445,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.match(details,/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
     assert.match(details,/Capacidade máxima não determinada/);
-    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · cobertura vetorial da DGT por confirmar/);
+    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · sem vetor oficial/);
   }
   return item;
 }
@@ -645,7 +665,7 @@ async function verifyReserveSheet({page,select}){
     await preview(page);
     assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
     assert.equal((await pdf.innerText()).includes("Não foi possível abrir a imagem agora."),failed);
-    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · cobertura vetorial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
+    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem vetor oficial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
     assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado/);
     await closeDialogs(page);
   };
@@ -733,11 +753,11 @@ async function verifyPlanSheets({page,select}){
     assert.equal(calls.length,2);
     assert.equal(calls[0].get('REQUEST'),'GetMap');
     assert.equal(calls[0].get('LAYERS'),'Planta_de_Implantacao');
-    await page.locator('#lp-pq-area').fill('1400');
+    await pq(page,'#lp-pq-area').fill('1400');
     await point.getByText('Cartografia a conferir (1)').waitFor();
     assert.equal(await button.getAttribute('aria-pressed'),'true');
     assert.ok(await button.isVisible(),'Manter a lista aberta ao atualizar a análise');
-    await page.locator('#lp-pq-area').fill('1000');
+    await pq(page,'#lp-pq-area').fill('1000');
     await button.click();assert.equal(await button.getAttribute('aria-pressed'),'false');
     await point.getByText('Documentos deste plano',{exact:true}).click();
     await point.getByText(/50% de estacionamento no interior dos lotes/).waitFor();
@@ -828,7 +848,7 @@ async function verifyPlanSheets({page,select}){
     const soil='a[href$="PDM1512_1292026_Or_C2.1.jpg"]',industry='a[href$="PDM1512_1292026_Co_C3.6.jpg"]';
     await point.locator(soil).waitFor({state:'attached'});
     assert.equal(await point.locator(industry).count(),0);
-    await page.locator('#lp-pq-use').selectOption({label:'Indústria / logística'});
+    await pq(page,'#lp-pq-use').selectOption({label:'Indústria / logística'});
     await point.locator(industry).waitFor({state:'attached'});
     const frame=point.locator('details').filter({has:page.locator(soil)}).filter({hasText:'Ver ponto · C2.1'}).last();
     const sheet='**/PDM1512_1292026_Or_C2.1.jpg';
@@ -887,7 +907,7 @@ async function verifyRuleFailure({page,state,select}){
   try{
     await page.reload({waitUntil:'domcontentloaded'});
     await select(uae);
-    await page.locator('#lp-pq-use').selectOption({label:'Indústria / logística'});
+    await pq(page,'#lp-pq-use').selectOption({label:'Indústria / logística'});
     await retry(point).waitFor();
     assert.match(await notice(point).innerText(),/Não foi possível carregar as regras/);
     const count=state.crusRequests;
@@ -1119,7 +1139,7 @@ async function verifyUnreadableClassification({page,select}){
     },f.pt);
     await quick.getByText(message).waitFor();
     assert.doesNotMatch(await quick.innerText(),/não foi possível consultar agora|Cenário indicativo/);
-    await page.locator('#lp-pq-area').fill(area);
+    await pq(page,'#lp-pq-area').fill(area);
     await preview(page);
     assert.match(await report.innerText(),message);
     assert.doesNotMatch(await report.innerText(),/Cenário (base )?pelo índice global/);
@@ -1149,12 +1169,12 @@ async function verifyUnreadableClassification({page,select}){
       form.requestSubmit();
     },f.pt);
     await retry.waitFor({timeout:8000});
-    await page.locator('#lp-pq-area').fill('1234');
+    await pq(page,'#lp-pq-area').fill('1234');
   }finally{await page.unroute(url,unavailable);}
   await retry.click();
   await page.locator('#lp-pq-zone b').waitFor({timeout:8000});
   assert.equal(await retry.count(),0);
-  assert.equal(await page.locator('#lp-pq-area').inputValue(),'1234');
+  assert.equal(await pq(page,'#lp-pq-area').inputValue(),'1234');
   assert.doesNotMatch(await quick.innerText(),/não foi possível consultar agora.*SNIT/);
 }
 
@@ -1371,10 +1391,10 @@ async function verifyRanParcel({page,select}){
       name:'ran-simulada.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample))),
     });
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
-    const results=page.locator('#aml-area-results'),warning=/RAN · cobertura por confirmar em Lisboa/;
+    const results=page.locator('#aml-area-results'),warning=/RAN · sem vetor oficial em Lisboa/;
     assert.match(await results.locator('.lp-decision').innerText(),warning);
     const audit=await results.locator('.lp-area-audit').textContent();
-    assert.match(audit,/RAN — área vetorial\s*Cobertura municipal por confirmar/);
+    assert.match(audit,/RAN — área vetorial\s*Sem vetor oficial · peça a delimitação/);
     assert.doesNotMatch(audit,/RAN — área vetorial\s*0 m²/);
     await page.locator('#aml-export').evaluate(b=>b.click());
     await page.locator('#lp-report-generate').click();
@@ -1456,7 +1476,7 @@ async function verifyCaves({page,select,state}){
     delete state.testZones;
     await page.reload({waitUntil:'domcontentloaded'});
     await select(sample);
-    await page.locator('#lp-pq-area').fill('1699.03');
+    await pq(page,'#lp-pq-area').fill('1699.03');
     await page.locator('#lp-pq-pdf').click();
     assert.equal(await field.inputValue(),'');
     await page.locator('#lp-caves summary').click();
@@ -1579,7 +1599,7 @@ async function verifyOfferPosition({page,state}){
       await offer.getByText('Só o ponto').click();
       assert(await offer.isHidden());
       assert((await page.locator('#lp-pq-status').boundingBox()).y<viewport.height/2);
-      await page.locator('#lp-pq-cad').click();
+      await pq(page,'#lp-pq-cad').click();
       await offer.waitFor({timeout:4000});
       assert((await offer.boundingBox()).y>=0,'A pesquisa manual deve voltar a mostrar o cartão no topo');
     }finally{
@@ -1767,7 +1787,7 @@ async function verifyStalledBody({page,select}){
     await preview(page);
     assert.match(await page.locator('#lp-preview-content').innerText(),/cadastro.*tempo|tempo.*cadastro/i);
     await closeDialogs(page);
-    await page.locator('#lp-pq-cad').click();
+    await pq(page,'#lp-pq-cad').click();
     await notice.getByText(/não devolveu uma parcela/).waitFor();
     assert.doesNotMatch(await notice.innerText(),/tempo/i);
   }finally{await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});}
@@ -1790,17 +1810,17 @@ async function verifyCadastre({page,select}){
     await offer.waitFor();
     assert.equal(calls,1,'A confirmação CRUS não deve repetir o pedido ao cadastro');
     assert.match(await offer.innerText(),/Cadastro DGT · 125 m²/);
-    assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+    assert.equal(await pq(page,'#lp-pq-area').inputValue(),area);
     await preview(page);
     assert.match(await page.locator('#lp-preview-content').innerText(),/Área indicada \(não delimitada\)/);
     assert.doesNotMatch(await page.locator('#lp-preview-content').innerText(),/contorno escolhido pelo utilizador/);
     await closeDialogs(page);
     await offer.getByText('Só o ponto').click();
     assert(await offer.isHidden());
-    assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
-    await page.locator('#lp-pq-cad').click();
+    assert.equal(await pq(page,'#lp-pq-area').inputValue(),area);
+    await pq(page,'#lp-pq-cad').click();
     await offer.waitFor();
-    await page.locator('#lp-pq-use').selectOption({label:'Comércio / serviços'});
+    await pq(page,'#lp-pq-use').selectOption({label:'Comércio / serviços'});
     await offer.getByText('Analisar terreno').click();
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
     assert(await offer.isHidden());
@@ -1823,7 +1843,7 @@ async function verifyCadastre({page,select}){
     assert.equal(await previewGap.count(),1);
     await closeDialogs(page);
     data=collection([parcel]);
-    await page.locator('#lp-pq-cad').click();await offer.waitFor();
+    await pq(page,'#lp-pq-cad').click();await offer.waitFor();
     assert.equal(await notice.innerText(),'');
     await preview(page);assert.equal(await previewGap.count(),0);await closeDialogs(page);
     const edge=feature({...sample,pt:[x+.00005,y]});
@@ -1848,7 +1868,7 @@ async function verifyCadastre({page,select}){
     await select(fixtures.find(f=>f.municipio==='moita'));
     assert(await offer.isHidden());
     assert.equal(await notice.locator(dgt).count(),0,'Sem pedido explícito uma consulta vazia não é uma falha');
-    await page.locator('#lp-pq-cad').click();
+    await pq(page,'#lp-pq-cad').click();
     await notice.filter({hasText:'não devolveu'}).waitFor();
     assert(await offer.isHidden());
     await preview(page);
@@ -2157,7 +2177,7 @@ async function verifyPermit079({page,state,select}){
     state.lotLayers={0:[parent],3:[lot]};
     await select(sample);
     await verify(page.locator('#lp-point-quick'));
-    const input=page.locator('#lp-pq-area'),box=page.locator('#lp-point-quick .lp-079');
+    const input=pq(page,'#lp-pq-area'),box=page.locator('#lp-point-quick .lp-079');
     assert.match(await box.innerText(),/1\s?000 m² indicados/);
     await input.fill('396');
     assert.doesNotMatch(await box.innerText(),/difere da planta/);
@@ -2249,7 +2269,7 @@ async function verifyPermit209({page,select,state}){
     await page.reload({waitUntil:'domcontentloaded'});
     state.lotLayers={0:[op,refused],3:[]};
     await select(sample);
-    await page.locator('#lp-pq-area').fill('196');
+    await pq(page,'#lp-pq-area').fill('196');
     await number.fill('65');
     assert(await page.locator('#lp-analyse-lot').isHidden());
     assert.match(await capacity.innerText(),/192 m² de lote · 576 m² de construção · 3 pisos · 6 fogos/);
@@ -2408,9 +2428,9 @@ async function verifyLotContour({page,state,select}){
       assert.match(await analyse.innerText(),/limite municipal do lote 65/);
       // Unidade proposta: o lote do alvará substitui a pergunta do cadastro e a ficha deixa de pedir a área.
       {const unit=page.locator('#lp-unit-lot');assert(await unit.isVisible(),'Lote proposto como unidade');assert.match(await unit.innerText(),/Lote 65[\s\S]*Analisar este lote[\s\S]*Não é este/u);assert(await page.locator('#lp-cad-offer').isHidden(),'Sem pergunta do cadastro enquanto o lote é proposto');
-       if(await page.locator('#lp-point-quick').evaluate(e=>e.classList.contains('lp-lot-mode')))assert(await page.locator('#lp-pq-area').isHidden(),'Sem pedido de área num lote com quadro');
+       if(await page.locator('#lp-point-quick').evaluate(e=>e.classList.contains('lp-lot-mode')))assert(await pq(page,'#lp-pq-area').isHidden(),'Sem pedido de área num lote com quadro');
        if(changed==='lot'){await unit.getByText('Não é este').click();assert(await unit.isHidden(),'Lote recusado');}}
-      await page.locator('#lp-pq-use').selectOption({label:'Comércio / serviços'});
+      await pq(page,'#lp-pq-use').selectOption({label:'Comércio / serviços'});
       if(changed==='lot')state.lotLayers[3]=[lot(66)];
       if(changed==='empty')state.lotLayers={0:[],3:[]};
       if(changed==='amendment')state.lotLayers[0]=[refused,{...op,properties:{...op.properties,alteracoes:'5'}}];
@@ -2555,7 +2575,7 @@ async function verifyRuralHousing({page,select}){
   const base=fixtures.find(f=>f.municipio==='alcochete');
   const sample={...base,designation:'Espaço rural agrícola',sourceDate:'2024-07-30',
     row:{...base.row,classe:'Solo Rústico',categoria:'Espaço Agrícola',situacaoPdm:'Vigente'}};
-  const field=page.locator('#lp-pq-area'),notice=page.locator('#lp-pq-use-notice');
+  const field=pq(page,'#lp-pq-area'),notice=page.locator('#lp-pq-use-notice');
   await page.reload({waitUntil:'domcontentloaded'});
   await select(sample);
   await field.fill('29999.99');
@@ -2774,7 +2794,7 @@ async function verifyUse({page,select,state}){
   const pdf=page.locator('#lp-preview-content');
   const residential=scenario('setubal','Solo Urbano - Espaços Habitacionais Consolidados — Tipo I','2025-01-28','Espaço Habitacional');
   await select(residential);
-  await page.locator('#lp-pq-use').selectOption({label:ind});
+  await pq(page,'#lp-pq-use').selectOption({label:ind});
   assert.match(await page.locator('#lp-pq-use-notice').innerText(),/Indústria em zona habitacional/);
   await page.locator('#lp-pq-pdf').click();
   assert.match(await notice.innerText(),/art. 122.º/);
@@ -2808,10 +2828,10 @@ async function verifyUse({page,select,state}){
         const reference=page.locator('#out .lp-uae-area');
         await reference.waitFor();
         assert.match(await reference.innerText(),/500 m² de projeção/);
-        await page.locator('#lp-pq-area').fill('1200');
+        await pq(page,'#lp-pq-area').fill('1200');
         assert.match(await reference.innerText(),/600 m² de projeção/);
-        await page.locator('#lp-pq-area').fill('1000');
-        await page.locator('#lp-pq-use').selectOption({label:ind});
+        await pq(page,'#lp-pq-area').fill('1000');
+        await pq(page,'#lp-pq-use').selectOption({label:ind});
         await page.locator('#lp-pq-pdf').click();
         const example=page.locator('#lp-uae-example');
         assert.match(await example.innerText(),/1000 m² × 50% = 500 m².*1 piso = 500 m²/);
@@ -2825,7 +2845,7 @@ async function verifyUse({page,select,state}){
         assert.match(await pdf.innerText(),/ABC com 1 piso = 500 m²/);
         assert.match(await pdf.innerText(),/8000 m³.*20 m.*400 m²/);
         await closeDialogs(page);
-        await page.locator('#lp-pq-use').selectOption({label:home});
+        await pq(page,'#lp-pq-use').selectOption({label:home});
       }
       await page.locator('#lp-cad-offer').getByText('Analisar terreno').click();
       await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
@@ -2989,7 +3009,7 @@ async function verifyLotNumber({page,state,select,preview}){
       assert.doesNotMatch(body,/224|N.º máximo de fogos/);
     }
     await closeDialogs(page);
-    const areaField=page.locator('#lp-pq-area');
+    const areaField=pq(page,'#lp-pq-area');
     await areaField.fill('');
     await capacity.locator('.lp-pq-area-suggest').click();
     assert.equal(await areaField.inputValue(),'452');
@@ -3043,7 +3063,7 @@ async function verifyLotNumber({page,state,select,preview}){
     await select(seixal);
     await number.fill('27');
     await panel.locator('a[href*="aviso_aditamento_10_2024.pdf"]').waitFor();
-    await page.locator('#lp-pq-area').fill(area);
+    await pq(page,'#lp-pq-area').fill(area);
     await preview();
     for(const node of [panel,report]){
       assert.match(await node.textContent(),/uniu os lotes 26 e 27 num único lote com o número 26/);
@@ -4311,19 +4331,19 @@ async function verifyVillages({page,state,select}){
     try{
       state.testZones=[feature(sample)];
       await select(sample);
-      await page.fill("#lp-pq-area",String(area));
+      await pq(page,'#lp-pq-area').fill(String(area));
       const note=page.locator("#lp-pq-use-notice");
       assert.match(normalize(await note.innerText()),pattern);
       const flood=page.locator('#lp-pq-findings a[href*="1116po_17riscci"]');
       assert.equal(await flood.count(),city==="odivelas"?1:0);
       if(city==="odivelas"){
-        await page.fill("#lp-pq-area","833.33");
+        await pq(page,'#lp-pq-area').fill("833.33");
         assert.match(await note.innerText(),/0,999996 fogos/);
       }else{
-        await page.fill("#lp-pq-area","300");
+        await pq(page,'#lp-pq-area').fill("300");
         assert.match(await note.innerText(),/180 m² de construção total/);
       }
-      await page.fill("#lp-pq-area",String(area));
+      await pq(page,'#lp-pq-area').fill(String(area));
       await page.click("#lp-pq-pdf");
       await page.selectOption("#lp-report-operation",{label:"Loteamento"});
       assert.doesNotMatch(normalize(await page.innerText("#lp-report-use-notice")),pattern);
@@ -4494,7 +4514,7 @@ async function verifyNic({page,state}){
     await search('https://snic.dgterritorio.gov.pt/visualizadorCadastro/?nic='+nic);
     await results.getByText(/não confirmou um prédio atual/).waitFor();
     assert(await offer.isHidden());
-    const retry=page.locator('#lp-pq-cad'),source='a[href$="?nic='+nic+'"]';
+    const retry=pq(page,'#lp-pq-cad'),source='a[href$="?nic='+nic+'"]';
     assert.equal(await results.locator(source).count(),1);
     await page.locator('#map').click({position:{x:183,y:142}});
     await results.locator(source).waitFor({state:'detached'});
@@ -4506,7 +4526,7 @@ async function verifyNic({page,state}){
     await retry.click();
     await results.getByText(/não confirmou o mesmo NIC/).waitFor();
     assert(await offer.isHidden(),'Uma repetição tem de preservar o NIC original');
-    await page.locator('#lp-pq-area').fill(area);
+    await pq(page,'#lp-pq-area').fill(area);
     await preview(page);
     assert.equal(await page.locator('#lp-preview-content .lp-gap '+source).count(),1);
     await closeDialogs(page);
@@ -4600,7 +4620,7 @@ async function verifyPointNavigation({page,select}){
       await page.locator('#lp-open-layers').click();
       assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
       assert(await local.locator('#lp-zone-toggle').isVisible());
-      const area=await page.locator('#lp-pq-area').inputValue();
+      const area=await pq(page,'#lp-pq-area').inputValue();
       assert.match(await page.locator('#lp-pq-next').innerText(),/Próximo passo/);
       for(const id of ['lp-conditions','lp-audit']){
         await page.selectOption('#lp-section-choice',id);
@@ -4615,16 +4635,16 @@ async function verifyPointNavigation({page,select}){
       assert(width<=viewport.width,`A ficha ocupa ${width} px num ecrã de ${viewport.width} px`);
       await nav.locator('[data-jump="map"]').click();
       assert(await page.locator('#aml-address').evaluate(e=>e.getBoundingClientRect().top>=0));
-      assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+      assert.equal(await pq(page,'#lp-pq-area').inputValue(),area);
       if(viewport.width===390){
-        const map=page.locator('#map'),draw=page.locator('#lp-pq-draw');
+        const map=page.locator('#map'),draw=pq(page,'#lp-pq-draw');
         const actions=page.locator('.lp-map-draw-actions');
         await draw.click();
         assert.equal(await page.evaluate(()=>scrollY),0);
         assert.equal(await page.locator('#legend').isVisible(),false);
         await map.click({position:{x:120,y:105}});
         await actions.getByText('Cancelar').click();
-        assert.equal(await page.locator('#lp-pq-area').inputValue(),area);
+        assert.equal(await pq(page,'#lp-pq-area').inputValue(),area);
         await draw.click();
         for(const [x,y] of [[120,105],[250,180],[250,105],[120,180]])await map.click({position:{x,y}});
         await actions.getByText('Concluir').click();
@@ -4771,6 +4791,7 @@ async function run() {
   for(const m of ['loures','odivelas','alcochete','moita'])assert(theoryShown.has(m),'Cenário pela regra em falta em '+m);
   console.log(`${new Set(evidence.map(({municipio}) => municipio)).size}/18 municípios e ${evidence.length}/${fixtures.length} variantes chegaram à ficha e ao relatório.`);
   assert.equal(problems.length, 0, problems.join('\n'));
+  console.log(`Painel do ponto: ${quickFallbacks.area} áreas escritas no estado oculto, ${quickFallbacks.use} usos alterados com o seletor oculto, ${quickFallbacks.define} aberturas de «Definir o terreno».`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();

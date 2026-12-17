@@ -125,7 +125,7 @@ const fixture=String.raw`
  check(fallback.textContent.includes("Fotografia aérea DGT indisponível"),"falha de fotografia aérea explícita");
  const loures={...ctx,total:2000,municipalities:["loures"],exactLot:null,hits:[],zones:[{p:{municipio:"loures",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Habitacional de teste"},area:2000,versionUnique:true}],covered:2000};
  await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Loteamento"});
- check(root.textContent.includes("REN · cobertura vetorial da DGT por confirmar em Loures"),"lacuna vetorial identificada");
+ check(root.textContent.includes("REN · sem vetor oficial em Loures. Verifique a carta em vigor."),"lacuna vetorial identificada");
  check(!root.textContent.includes("Construção por IUS máximo (loteamento)"),"suspender cálculo com REN por confirmar");
  check(!root.textContent.includes("Sem incidências identificadas"),"não excluir REN por consulta vazia");
  // Isolate the arithmetic regression using a fictitious district with the same test table.

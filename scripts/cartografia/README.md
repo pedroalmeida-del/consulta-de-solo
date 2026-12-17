@@ -2,6 +2,7 @@
 
 Cópias datadas das camadas oficiais que a ficha consulta por ArcGIS, em quadrículas estáticas (`data/cartografia/<conjunto>/<camada>/calc/<nível>_<tx>_<ty>.geojson`). A app lê `data/cartografia/indice.json` para saber que camadas têm cópia.
 
+- **REN e RAN da DGT (OGC API, `nacional-dgt-srup`)**: camadas `renv`, `renl` e `ranv`, com chave igual ao URL da coleção e modo reserva. Só respondem se a seleção estiver inteira nos 18 concelhos da AML.
 - **Reserva** (DGT, APA, Lisboa, Mafra, Montijo, Palmela): o serviço oficial tem 4 s para responder por inteiro. Se falhar ou demorar, serve a cópia.
 - **Corrida** (Loures, Seixal): a cópia é pedida ao mesmo tempo e o oficial tem 1,5 s. Se o oficial responder, prevalece e confirma a cópia.
 - A cópia e o oficial comparam-se por número de elementos, identificadores e atributos comuns (normalizados; sem geometria, datas nem objetos). Uma divergência deixa a camada «por confirmar» e, até recarregar a página, essa camada usa só o oficial. No perímetro, a nota do ecrã e do PDF acumula todas as divergências tardias e a linha da camada fica marcada «PARCIAL · por confirmar».

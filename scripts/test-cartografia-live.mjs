@@ -126,5 +126,71 @@ const note=page=>results(page).locator('p.lp-note').filter({hasText:/Lido da có
   console.log('Perímetro: duas divergências tardias registadas ·',text.trim().slice(0,300));
   await context.close();
 }
+// 6. REN e RAN nacionais (OGC da DGT) num ponto: cópia como reserva, carta datada, exclusão e concelho sem vetor.
+async function srupPoint(lat,lng,{block=false}={}){
+  const context=await browser.newContext({ignoreHTTPSErrors:!!proxy}),page=await context.newPage();
+  if(block)await page.route(/ogcapi\.dgterritorio\.gov\.pt\/collections\/srup_(ren|ran)/,r=>r.abort());
+  await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#aml-coord',{state:'attached'});
+  await page.evaluate(v=>{document.getElementById('aml-coord').value=v;document.getElementById('aml-search').requestSubmit();},lat+', '+lng);
+  await page.locator('.lp-audit li').filter({hasText:/^REN — área vetorial — (?!a consultar)/}).waitFor({state:'attached',timeout:90000});
+  await page.locator('.lp-audit li').filter({hasText:/^RAN — área vetorial — (?!a consultar)/}).waitFor({state:'attached',timeout:90000});
+  const text=sel=>page.locator(sel).allInnerTexts().then(t=>t.join('\n'));
+  const out={audit:await page.evaluate(()=>[...document.querySelectorAll('.lp-audit li')].map(e=>e.textContent.trim()).filter(t=>/^(REN|RAN) —/.test(t)).join('\n')),
+    preview:await page.evaluate(()=>[...document.querySelectorAll('.lp-hit-preview')].map(e=>e.textContent.trim()).join('\n')),quick:await text('#lp-point-quick')};
+  await context.close();return out;
+}
+{
+  const ren=[38.744,-9.418],cartaRe=/carta de 20\/06\/2024 \(Aviso 12668\/2024\/2\)/;
+  const blocked=await srupPoint(...ren,{block:true});
+  assert.match(blocked.audit,/REN — área vetorial — 1 ocorrência\(s\) · cópia de \d\d\/\d\d\/\d{4}/);assert.match(blocked.preview,cartaRe);
+  const live=await srupPoint(...ren);
+  assert.match(live.audit,/REN — área vetorial — 1 ocorrência\(s\)$/m);assert.doesNotMatch(live.audit,/REN — área vetorial[^\n]*cópia de/);assert.match(live.preview,cartaRe);
+  console.log('REN (Cascais) · oficial bloqueado:',blocked.audit.split('\n')[0],'|',blocked.preview.trim());
+  console.log('REN (Cascais) · oficial ativo:',live.audit.split('\n')[0]);
+  const exc=await srupPoint(38.75144,-9.39241);
+  assert.match(exc.preview,/área excluída da REN \(confirmar a finalidade da exclusão\)/);
+  console.log('Área de exclusão (Cascais):',exc.preview.trim());
+  for(const [name,lat,lng] of [['Barreiro',38.6633,-9.0722],['Montijo',38.7063,-8.9735]]){
+    const r=await srupPoint(lat,lng);
+    assert.match(r.audit,/REN — área vetorial — sem resultados · sem vetor oficial: peça a delimitação/);assert.match(r.quick,/REN · sem vetor oficial/);
+    console.log(name+':',r.audit.split('\n')[0],'|',r.quick.split('\n').find(l=>/sem vetor oficial/.test(l)));
+  }
+}
+// 7. Perímetro de ~1 ha que toca a REN de Cascais: a área com o oficial bloqueado (cópia) e ativo tem de coincidir (< 1 m²).
+async function srupPerimeter(block){
+  const context=await browser.newContext({ignoreHTTPSErrors:!!proxy}),page=await context.newPage();
+  if(block)await page.route(/ogcapi\.dgterritorio\.gov\.pt\/collections\/srup_(ren|ran)/,r=>r.abort());
+  await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#aml-coord',{state:'attached'});
+  const [la,ln,dy,dx]=[38.744,-9.418,.00045,.000575],ring=[[ln-dx,la-dy],[ln+dx,la-dy],[ln+dx,la+dy],[ln-dx,la+dy],[ln-dx,la-dy]];
+  await page.locator('#lp-import-file').setInputFiles(file(ring));
+  await finished(page);
+  const row=results(page).locator('.lp-land-hits .lp-hit-detail,.lp-land-hits .aml-hit').filter({hasText:/^\s*REN — área vetorial/});
+  await row.first().waitFor({state:'attached',timeout:30000});
+  const t=(await row.first().textContent()).replace(/\s+/g,' ');// textContent junta o título e a área
+  const m=t.match(/\)\s*([\d\s.,]+) m²/)||t.match(/REN — área vetorial\s*([\d\s.,]+) m²/);assert.ok(m,'sem área de REN: '+t.slice(0,200));
+  const area=parseFloat(m[1].replace(/\s/g,'').replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));
+  await context.close();return {area,t:t.slice(0,160)};
+}
+{
+  const blocked=await srupPerimeter(true),live=await srupPerimeter(false);
+  assert.ok(blocked.area>0,'REN sem área');
+  assert.ok(Math.abs(blocked.area-live.area)<1,'áreas diferentes: '+blocked.area+' vs '+live.area);
+  console.log('Perímetro de ~1 ha em REN (Cascais) · cópia:',blocked.area,'m² · oficial:',live.area,'m² ·',live.t);
+}
+// 8. Perímetro só em área de exclusão: diz «Área excluída da REN», nunca «REN — área vetorial».
+{
+  const context=await browser.newContext({ignoreHTTPSErrors:!!proxy}),page=await context.newPage();
+  await page.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#aml-coord',{state:'attached'});
+  const [la,ln,e]=[38.75144,-9.39241,.00002];
+  await page.locator('#lp-import-file').setInputFiles(file([[ln-e,la-e],[ln+e,la-e],[ln+e,la+e],[ln-e,la+e],[ln-e,la-e]]));
+  await finished(page);
+  const hits=(await results(page).locator('.lp-land-hits').textContent()).replace(/\s+/g,' ');
+  assert.match(hits,/Área excluída da REN[^·]*·.*\d+ m²/);assert.doesNotMatch(hits,/REN — área vetorial/);
+  console.log('Perímetro só em exclusão ·',hits.match(/Área excluída da REN.{0,120}/)[0]);
+  await context.close();
+}
 await browser.close();server.close();
 console.log('Cartografia própria: prova com rede real concluída.');

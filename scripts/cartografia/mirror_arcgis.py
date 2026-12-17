@@ -25,21 +25,35 @@ def stats(feats):
     return {"area":u.area,"bbox":list(u.bounds),"invalidas":sum(not g.is_valid for g in gs),"campos":sorted(feats[0]["properties"].keys())}
 def xy(c):
     return [xy(x) for x in c] if isinstance(c[0],list) else c[:2]
-def fetch_ogc(base,param,values,limit=500):
-    """OGC API Features (DGT): um pedido paginado por valor do filtro (ex.: municipio)."""
+def fetch_ogc(base,param,values,limit=200):
+    """OGC API Features (DGT): um pedido paginado por valor do filtro (ex.: municipio, ou bbox da AML).
+    A API devolve no máximo 200 por página: pagina até página vazia ou offset>=numberMatched (nunca pelo limit pedido).
+    Com param=bbox o filtro é espacial e completo; o filtro municipio subestima e depende da coleção."""
     feats=[]
     for v in values:
         off=0
         while True:
             d=q(base,{"f":"json",param:v,"limit":limit,"offset":off},path="/items")
-            fs=d.get("features",[]); 
+            fs=d.get("features",[])
             for f in fs:
                 if f.get("geometry") and f["geometry"].get("coordinates"): f["geometry"]["coordinates"]=xy(f["geometry"]["coordinates"])
                 f["properties"]["_filtro"]=v
-            feats+=fs
-            if len(fs)<limit: break
-            off+=limit
+            feats+=fs; off+=len(fs)
+            if not fs or off>=d.get("numberMatched",off): break
     return feats
+def aviso_ogc(l,feats,bbox):
+    """Cruza a recolha por municipio com a consulta espacial à caixa da AML (numberMatched e ids).
+    Elementos cujo bbox próprio fica fora da caixa (ex.: linha de OEIRAS a norte) são descontados.
+    É AVISO e não falha: a caixa apanha também concelhos vizinhos, por isso só os ids dos concelhos pedidos entram na comparação."""
+    from shapely.geometry import box
+    cx=",".join(map(str,bbox)); B=box(*bbox)
+    n=q(l["ogcapi"],{"f":"json","bbox":cx,"limit":1},path="/items").get("numberMatched")
+    na=lambda t:str(t or "").strip().upper()
+    pedidos={na(v) for v in l["valores"]}
+    dentro={f.get("id") for f in feats if f.get("geometry") and shape(f["geometry"]).envelope.intersects(B)}
+    espacial={f.get("id") for f in fetch_ogc(l["ogcapi"],"bbox",[cx]) if na(f["properties"].get("municipio")) in pedidos}
+    if dentro==espacial: return None
+    return f'{l["slug"]}: por municipio {len(dentro)} dentro da caixa ({len(feats)-len(dentro)} fora), por caixa {len(espacial)} dos mesmos concelhos (numberMatched {n}); só município {sorted(map(str,dentro-espacial))[:5]}, só caixa {sorted(map(str,espacial-dentro))[:5]}'
 def fetch(url,bbox=None):
     sp={"geometry":",".join(map(str,bbox)),"geometryType":"esriGeometryEnvelope","inSR":4326,"spatialRel":"esriSpatialRelIntersects"} if bbox else {}
     n=q(url,{"where":"1=1","returnCountOnly":"true","f":"json",**sp})["count"]; feats=[];off=0
@@ -147,6 +161,11 @@ def main(src,out,tol=0.02):
             feats=[dict(f,geometry=dict(f["geometry"],coordinates=xy(f["geometry"]["coordinates"]))) if f.get("geometry") else f for f in json.load(urllib.request.urlopen(l["geojson_url"],timeout=120,context=CTX))["features"]] if l.get("geojson_url") else json.load(open(os.path.join(os.path.dirname(os.path.abspath(src)),l["geojson"])))["features"] if l.get("geojson") else fetch_ogc(l["ogcapi"],l["param"],l["valores"]) if l.get("ogcapi") else fetch(url,l.get("bbox") or cfg.get("bbox")); st=stats(feats); st["n"]=len(feats)
         except Exception as e:
             falhas[s]=["pedido falhou: "+str(e)[:150]]; continue
+        if l.get("ogcapi") and l.get("param")=="municipio" and cfg.get("bbox"):
+            try:
+                av=aviso_ogc(l,feats,cfg["bbox"])
+                if av: print("AVISO",av)
+            except Exception as e: print("AVISO",s,"validação por caixa indisponível:",str(e)[:100])
         err=check(man.get(s),st,tol)
         if err: falhas[s]=err; continue
         calc=dump(feats,7); h=hashlib.sha256(calc).hexdigest(); tl=man.get(s,{}).get("indice"); nt=man.get(s,{}).get("n_tiles")

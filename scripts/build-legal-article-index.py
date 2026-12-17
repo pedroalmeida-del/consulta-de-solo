@@ -54,6 +54,21 @@ REPUBLICATION_TITLES={
     "19978-2024-887067893":"Âmbito",
     "19629-2022-202198163":"Objeto e âmbito territorial",
 }
+def republication_start(all_sections,lines):
+    # Index (in lines) of the Article 1 that opens a full republication: followed
+    # by Articles 2-4 and at least 15 distinct articles. None if not identified.
+    start=None
+    for j,(i,a) in enumerate(all_sections):
+        if a!="1": continue
+        if {"2","3","4"}.issubset({x for _,x in all_sections[j+1:j+20]}) and len({x for _,x in all_sections[j:]})>=15: start=i
+    return start
+def pick_variant(variants,starts,rep_start):
+    # Same article number with different texts: an amendment (usually with "[...]")
+    # followed by the republication. Take the variant that starts after the
+    # republication and has no "[...]"; None when this is not unambiguous.
+    if rep_start is None: return None
+    ok=[v for v,s in zip(variants,starts) if s>=rep_start and not any("[...]" in x for x in v)]
+    return ok[0] if ok and all(v==ok[0] for v in ok) else None
 def index_document(html, document_id=None):
     lines,full=blocks(html)
     all_sections=[]
@@ -97,20 +112,25 @@ def index_document(html, document_id=None):
                     if len({a for _,a in selected})>=15:candidates.append(j)
         if len(set(candidates))==1:
             sections=all_sections[candidates[0]:]; scope="republication"
-    grouped=collections.defaultdict(list)
+    grouped=collections.defaultdict(list); starts=collections.defaultdict(list)
+    rep_start=sections[0][0] if scope=="republication" else republication_start(all_sections,lines)
     for k,(start,a) in enumerate(sections):
         end=sections[k+1][0] if k+1<len(sections) else len(lines)
         sec=lines[start:end]
         for j,t in enumerate(sec[1:],1):
             if re.fullmatch(r'(?:ANEXO|ANEXOS)\s+(?:[IVXLCDM]+|\d+)(?:\s*[-–—].*)?',t,re.I):
                 sec=sec[:j];break
-        grouped[a].append(sec)
+        grouped[a].append(sec); starts[a].append(start)
     result={}; local={}; excerpt={}; ambiguous=[]; duplicate=[]
     for a,variants in grouped.items():
         if len(variants)>1:
             duplicate.append(a)
             if any(v!=variants[0] for v in variants[1:]):
-                ambiguous.append(a); continue
+                chosen=pick_variant(variants,starts[a],rep_start)
+                if chosen is None:
+                    print(f"AVISO: artigo {a} de {document_id or 'documento'} repetido com textos diferentes e sem decisão possível pela republicação; descartado",file=sys.stderr)
+                    ambiguous.append(a); continue
+                variants=[chosen]
         sec=variants[0]
         if len(sec)<2 or all(re.fullmatch(r'[.\[\]\s;:()«»]+',x) for x in sec[1:]): continue
         # The local excerpt is a transcription, not a consolidated legal opinion.
@@ -201,6 +221,12 @@ def selftest():
     html="""<html><body><p>Artigo 10.º</p><p>Condições urbanísticas específicas da zona de teste</p><p>1 - Requisito completamente singular da primeira parcela nesta simulação.</p><p>a) Condição singular para uma autorização na parcela de teste.</p><p>Artigo 11.º</p><p>Primeira redação do artigo repetido</p><p>Artigo 11.º</p><p>Segunda redação do artigo repetido</p></body></html>"""
     d,a,local,excerpt=index_document(html)
     assert "10" in d and "10/1" in d and "10/1/a" in d and "11" not in d and "11" in a["ambiguous_articles"], (d,a)
+    # Amendment with "[...]" followed by the republication: keep the republished text.
+    pad="".join(f"<p>Artigo {n}.º</p><p>Epígrafe {n}</p><p>1 - Texto do artigo {n} na republicação.</p>" for n in range(1,20))
+    html2=("<html><body><p>Artigo 3.º</p><p>Epígrafe</p><p>1 - [...]</p><p>2 - Novo número.</p><p>Artigo 102.º</p><p>Alteração</p><p>[...]</p>"
+           "<p>Republicação</p>"+pad+"<p>Artigo 102.º</p><p>Zonas inundáveis</p><p>1 - Texto republicado completo do artigo.</p></body></html>")
+    d2,a2,l2,e2=index_document(html2,"selftest")
+    assert "102" in e2 and e2["102"]["lines"][1]=="Zonas inundáveis" and "102" not in a2["ambiguous_articles"], a2
     print("Legal index self-test OK")
 def main():
     if sys.argv[1:2]==['--needs-refresh']:
