@@ -469,7 +469,7 @@
 .lp-subzone dt{font-weight:600}.lp-subzone dd{margin:0}
 .lp-subzone-toggle{padding:6px 0;font-size:12px}.lp-subzone-toggle label{display:flex;align-items:center;gap:6px;cursor:pointer}
 #lp-subzone-legend{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:11px;line-height:1.45;max-width:300px;max-height:38vh;overflow:auto}
-.lp-subzone-show{margin-top:6px;font:inherit;font-size:12px;padding:5px 10px;border:1px solid #00847e;border-radius:6px;background:#fff;color:#00625e;cursor:pointer}
+.lp-subzone-show,.lp-montijo-toggle{margin-top:6px;font:inherit;font-size:12px;padding:5px 10px;border:1px solid #00847e;border-radius:6px;background:#fff;color:#00625e;cursor:pointer}
 @media print{.lp-subzone-show{display:none}}
 #lp-subzone-legend ul{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 8px}
 #lp-subzone-legend li{display:flex;align-items:center;gap:5px;min-width:0}
@@ -2732,8 +2732,43 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const states=new Set(main.map(y=>y.situacao));
    return {rows,found,mismatch,code:found?main[0].subzona:null,level,state:found&&states.size===1?main[0].situacao||null:null};
  }
- // O serviço devolve atributos sem limites. Referência exclusiva do ponto, sem alimentar regras.
- let lpMontijoLast;
+ // Query só fornece atributos. Identify fornece os anéis da mesma entidade para visualização.
+ let lpMontijoLast,lpMontijoOutline;
+ function lpMontijoClear(){
+   lpMontijoOutline?.remove();lpMontijoOutline=null;
+ }
+ function lpMontijoButton(box,base,lon,lat,hit){
+   const what=[330,331].includes(hit.id)?"limite da camada":"limite da subzona";
+   const label="Ver "+what,btn=lpEl("button","lp-montijo-toggle",label);
+   btn.type="button";btn.setAttribute("aria-pressed","false");box.append(lpEl("br"),btn);
+   btn.onclick=async()=>{
+     if(lpMontijoOutline){lpMontijoClear();btn.textContent=label;btn.setAttribute("aria-pressed","false");return;}
+     btn.disabled=true;btn.textContent="A consultar a planta…";
+     const params=new URLSearchParams({geometry:lon+","+lat,geometryType:"esriGeometryPoint",sr:"4326",layers:"all:"+hit.id,tolerance:"0",
+       mapExtent:[lon-.015,lat-.015,lon+.015,lat+.015].join(","),imageDisplay:"1000,1000,96",returnGeometry:"true",f:"json"});
+     try{
+       const data=await lpFetchPointJson(base+"/identify?"+params);
+       if(!btn.isConnected)return;
+       const row=data.results?.[0],g=row?.geometry,rings=g?.rings;
+       if(data.error||data.exceededTransferLimit||data.results?.length!==1||row?.layerId!==hit.id||
+          String(row.attributes?.OBJECTID)!==String(hit.oid)||row.attributes?.["CÓDIGO"]!==hit.code||
+          g?.spatialReference?.wkid!==4326||!Array.isArray(rings)||!rings.length)throw Error();
+       // Regra par/ímpar para ilhas e vazios, sem converter uma fronteira em pertença.
+       let inside=false;
+       for(const ring of rings){
+         if(!Array.isArray(ring)||ring.length<4||!ring.every(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>-10&&p[0]<-8&&p[1]>38&&p[1]<40)||
+            ring[0][0]!==ring.at(-1)[0]||ring[0][1]!==ring.at(-1)[1])throw Error();
+         const pos=lpRingPosition(ring,lon,lat);
+         if(pos===2)throw Error();
+         if(pos===1)inside=!inside;
+       }
+       if(!inside)throw Error();
+       lpMontijoOutline=L.polygon(rings.map(r=>r.map(([x,y])=>[y,x])),{pane:"amlOverlay",interactive:false,color:"#7030a0",weight:3,fillOpacity:.09,fillRule:"evenodd",className:"lp-montijo-outline"}).addTo(map);
+       btn.setAttribute("aria-pressed","true");btn.textContent="Ocultar "+what;
+     }catch{btn.textContent="Limite por confirmar · repetir";}
+     finally{btn.disabled=false;}
+   };
+ }
  function lpMontijoReference(host,lon,lat){
    const base="https://mtgeo.mun-montijo.pt/arcgis/rest/services/ORDENAMENTO/PDM_SIG/MapServer";
    const geometry=lon+","+lat;
@@ -2745,24 +2780,30 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    show("Subzona do ponto por confirmar.");
    if(lpMontijoLast?.geometry!==geometry||Date.now()-lpMontijoLast.time>120000){
      const params=new URLSearchParams({where:"1=1",geometry,geometryType:"esriGeometryPoint",inSR:"4326",spatialRel:"esriSpatialRelIntersects",returnGeometry:"false",outFields:"*",f:"json"});
-     const request=Promise.allSettled([303,304,305,307,308].map(async id=>{
+     // Só encaminha a consulta entre os dois grupos de cartas. Não atribui subzona pela longitude.
+     const ids=lon < -8.8?[303,304,305,307,308]:[330,331,351,363,365];
+     const request=Promise.allSettled(ids.map(async id=>{
        const response=await fetch(base+"/"+id+"/query?"+params,{signal:AbortSignal.timeout(8500)});
        if(!response.ok)throw Error();
        const data=await response.json();
        if(data.error||data.exceededTransferLimit||!Array.isArray(data.features))throw Error();
        return data.features.map(({attributes:a})=>{
          if(!a?.["CÓDIGO"]||!a["DESCRIÇÃO"])throw Error();
-         return a["CÓDIGO"]+" · "+a["DESCRIÇÃO"]+" (camada "+id+")";
+         return {id,oid:a.OBJECTID,code:a["CÓDIGO"],label:a["CÓDIGO"]+" · "+a["DESCRIÇÃO"]+" (camada "+id+")"};
        });
      })).then(results=>{
-       const rows=[...new Set(results.flatMap(r=>r.value||[]))];
+       const hits=results.flatMap(r=>r.value||[]),rows=hits.map(h=>h.label);
        const partial=results.some(r=>r.status==="rejected");
        if(!rows.length)return partial?"Consulta de subzonas incompleta. Confirme na planta.":"Sem correspondência nas cinco camadas consultadas. Confirme na planta.";
-       return "Referência apenas no ponto · "+rows.join(" / ")+". "+(partial?"Consulta incompleta. ":"")+(rows.length>1?"Sobreposição a confirmar. ":"")+"Confirme o nível e os limites na planta antes de calcular.";
+       const canha=hits.some(h=>h.id===330||h.id===331);
+       return {text:"Referência apenas no ponto · "+rows.join(" / ")+". "+(partial?"Consulta incompleta. ":"")+(rows.length>1?"Sobreposição a confirmar. ":"")+(canha?"Canha · código genérico. Confirme a subzona na planta. ":"")+"Confirme o nível e os limites na planta antes de calcular.",hit:!partial&&hits.length===1?hits[0]:null};
      });
      lpMontijoLast={geometry,time:Date.now(),request};
    }
-   lpMontijoLast.request.then(show);
+   lpMontijoLast.request.then(result=>{
+     show(result.text||result);
+     if(host.id==="lp-parameters"&&result.hit?.oid!=null)lpMontijoButton(box,base,lon,lat,result.hit);
+   });
    return box;
  }
  function lpSubzoneAttach(host,p,lon,lat){
@@ -3469,6 +3510,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!toolsPanel.open)nearTools.open=false;
  });
  function lpClearLocal(){
+   lpMontijoClear();
    lpResetZoneFocus();
    if(activePlantButton?.dataset.scope==="selection")lpRemoveSheet();
    const v=localView;
