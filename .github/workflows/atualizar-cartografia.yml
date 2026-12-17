@@ -1,0 +1,70 @@
+# Atualização semanal da cartografia própria (data/cartografia).
+# Garantias: recolhe com verificação TLS; valida cada camada contra a versão publicada (campos, número de elementos,
+# área e extensão dentro de ±2 %); um conjunto com falhas mantém a versão anterior; nunca faz merge.
+# Se algo mudar e tudo validar, abre um pull request. Se uma validação falhar, abre uma issue com o relatório.
+name: Atualizar cartografia própria
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: atualizar-cartografia
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install shapely==2.0.6
+      - name: Recolher e validar
+        id: recolha
+        run: |
+          rc=0; : > relatorio.txt; T="$RUNNER_TEMP/espelho"
+          # A DGT (infogeo) é opcional enquanto o certificado do servidor estiver expirado: a falha não abre issue.
+          for m in lisboa loures mafra montijo palmela seixal nacional_apa nacional_dgt; do
+            c=${m//_/-}; mkdir -p "$T/$c"
+            [ -f "data/cartografia/$c/manifest.json" ] && cp "data/cartografia/$c/manifest.json" "$T/$c/manifest.json"
+            echo "== $c" >> relatorio.txt
+            python3 scripts/cartografia/mirror_arcgis.py "scripts/cartografia/mirror_sources_$m.json" "$T/$c" >> relatorio.txt 2>&1 || {
+              [ -f "$T/$c/FALHAS.json" ] && cat "$T/$c/FALHAS.json" >> relatorio.txt
+              if [ "$m" = nacional_dgt ]; then echo "(opcional: DGT indisponível; mantém-se a cópia publicada)" >> relatorio.txt; touch "$T/$c/FALHAS.json"; else rc=2; fi
+            }
+            if [ -f "scripts/cartografia/regressao_$c.json" ] && [ ! -f "$T/$c/FALHAS.json" ]; then
+              (cd scripts/cartografia && python3 regressao.py testar "$c" "$T/$c") >> relatorio.txt 2>&1 || rc=2
+            fi
+          done
+          node scripts/cartografia/importar-copia.mjs "$T" >> relatorio.txt 2>&1 || rc=2
+          node scripts/cartografia/build-indice.mjs >> relatorio.txt 2>&1 || rc=2
+          node scripts/validate-map.mjs > /dev/null 2>> relatorio.txt || rc=2
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if git diff --quiet -- data/cartografia; then echo "mudou=0" >> "$GITHUB_OUTPUT"; else echo "mudou=1" >> "$GITHUB_OUTPUT"; fi
+          tail -n 60 relatorio.txt
+      - name: Abrir pull request (validado e com alterações)
+        if: steps.recolha.outputs.rc == '0' && steps.recolha.outputs.mudou == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ramo="bot/cartografia-$(date +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$ramo"
+          git add data/cartografia
+          git commit -m "Atualizar cartografia própria ($(date +%F))"
+          git push origin "$ramo"
+          gh pr create --base main --head "$ramo" --title "Atualizar cartografia própria ($(date +%F))" \
+            --body "A fonte oficial mudou. Validado camada a camada (campos, número de elementos, área e extensão dentro de ±2 %), regressão de pontos fixos e validate-map. Rever os manifestos e fazer o merge à mão."
+      - name: Abrir issue (validação falhou)
+        if: steps.recolha.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git checkout -- data/cartografia || true
+          gh issue create --title "Atualização da cartografia própria falhou a validação ($(date +%F))" --body-file relatorio.txt

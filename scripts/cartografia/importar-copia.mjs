@@ -27,11 +27,14 @@ let copied=0,bytes=0;
 for(const conjunto of fs.readdirSync(origem).sort()){
   const file=path.join(origem,conjunto,"manifest.json");
   if(!fs.existsSync(file))continue;
-  const manifest=JSON.parse(fs.readFileSync(file,"utf8")),out={},bySha=new Map();
+  // Recolha com falhas: o conjunto mantém a versão publicada por inteiro.
+  if(fs.existsSync(path.join(origem,conjunto,"FALHAS.json"))){console.warn(`Mantida a versão anterior: ${conjunto} tem falhas de recolha`);continue;}
+  const manifest=JSON.parse(fs.readFileSync(file,"utf8")),out={},bySha=new Map();let incompleto=false;
   for(const [slug,m] of Object.entries(manifest)){
     if(!wanted.has(m.fonte))continue;
     const indexFile=path.join(origem,conjunto,slug,"index.json");
-    if(!fs.existsSync(indexFile)||!m.sha256)continue;
+    if(!m.sha256)continue;
+    if(!fs.existsSync(indexFile)){incompleto=true;break;}
     const {n_tiles,indice,mirror,...entry}=m;
     if(bySha.has(m.sha256)){out[slug]={...entry,dados:bySha.get(m.sha256)};continue;}
     bySha.set(m.sha256,slug);
@@ -45,6 +48,7 @@ for(const conjunto of fs.readdirSync(origem).sort()){
     fs.writeFileSync(path.join(target,"index.json"),JSON.stringify({tile_graus:index.tile_graus,niveis:index.niveis,calc:index.calc}));
     out[slug]={...entry,dados:slug};copied++;
   }
+  if(incompleto){console.warn(`Mantida a versão anterior: ${conjunto} sem quadrículas novas para todas as camadas`);continue;}
   if(!Object.keys(out).length)continue;
   // Retira camadas que deixaram de ser usadas.
   const dir=path.join(dest,conjunto);

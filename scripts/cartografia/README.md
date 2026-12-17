@@ -17,3 +17,9 @@ Cópias datadas das camadas oficiais que a ficha consulta por ArcGIS, em quadrí
 Os conjuntos nacionais estão recortados à AML (`bbox` no ficheiro de fontes). Fora do recorte a cópia não responde.
 
 A cópia da DGT (AUGI e regime florestal) foi recolhida em 17/12/2026 com o certificado do servidor expirado e validada em conteúdo. O manifesto regista-o em `tls_verificado`. A recolha normal usa sempre verificação TLS.
+
+## Atualização semanal
+
+`.github/workflows/atualizar-cartografia.yml` corre à segunda-feira (04:00 UTC) e pode ser lançada à mão. Recolhe para uma pasta temporária, valida cada camada contra a versão publicada, corre a regressão de pontos fixos, importa, refaz o índice e corre o validate-map. Se algo mudou e tudo validou, abre um pull request para revisão; nunca faz merge. Se uma validação falhar, abre uma issue com o relatório e não altera nada. Um conjunto com falhas de recolha mantém a versão publicada por inteiro. A DGT (infogeo) é opcional enquanto o certificado do servidor estiver expirado.
+
+Para a Action poder abrir o pull request, o repositório tem de permitir «Allow GitHub Actions to create and approve pull requests» (Settings → Actions → General). Sem isso, o passo falha e a cópia publicada mantém-se.
