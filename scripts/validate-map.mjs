@@ -175,6 +175,12 @@ const C=(o={})=>({zones:[z()],hits:[],missing:[],complete:true,point:false,total
 const h=(id,label,area,extra={})=>({d:{id,label,...extra},features:[{properties:{}}],area});
 let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Não é preciso\./);
 m=M({hits:[h('aero','Servidões aeronáuticas',1000),h('zec','Rede Natura — ZEC',1000),h('elec','Rede elétrica de alta tensão — zona de servidão',50)]});assert.equal(m.level,'nao');assert.equal(m.docs.length,4);assert.match(env.meetingDocs(m).join(' '),/ANAC ou Força Aérea.*ICNF.*REN ou E-Redes/);
+// Auditoria de 17/12/2026: fonte sem resposta nunca dá «não é preciso»; bloqueio por parecer muda o texto.
+assert.match(m.text,/Câmara não tem margem de decisão/);
+m=M({missing:['REN — área vetorial']});assert.equal(m.level,'confirmar');assert.match(env.meetingLine(m),/^Reunião na Câmara: Por confirmar\./);assert.match(m.reasons.join(' '),/Sem resposta completa: REN — área vetorial/);
+m=M({hits:[{...h('aero','Servidões aeronáuticas',1000),limited:true}]});assert.equal(m.level,'confirmar');
+m=M({missing:['REN — área vetorial'],hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');
+m=M({zones:[z(),z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'})],hits:[h('renv','REN — área vetorial',300)]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/falta localizá-la face à parte urbana/);
 m=M({hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/CCDR LVT/);
 m=M({hits:[h('renv','REN — área vetorial',200)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Agrícola'})],hits:[h('renv','REN — área vetorial',1000)]});assert.equal(m.level,'nao');
@@ -640,9 +646,9 @@ assert(env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBas
 // Tudo o que pode proibir ou retirar área continua a suspender (auditoria de 17/12/2026).
 {const h=(id,label,extra={},props={})=>({d:{id,label,...extra},features:[{properties:props}]});
 const rustic={...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'}}]};
-let g=env.interpretGate({...gateBase,hits:[h('aero','Servidões aeronáuticas'),h('zec','Rede Natura — ZEC'),h('patrimonio','Imóveis classificados — património')]},{area:1000});
+let g=env.interpretGate({...gateBase,hits:[h('aero','Servidões aeronáuticas'),h('zec','Rede Natura — ZEC'),h('odzp','Zonas de proteção de imóveis classificados')]},{area:1000});
 assert(g.ok);assert.equal(g.caveats.length,3);assert.match(g.caveats.join(' '),/autorização da ANAC ou da Força Aérea/);assert.match(g.caveats.join(' '),/do ICNF/);
-for(const x of [h('renv','REN — área vetorial'),h('ranv','RAN — área vetorial'),h('flood100f','Inundação fluvial — 100 anos'),h('apv','Áreas protegidas'),h('mdph','Domínio público hídrico'),h('mnal','Medidas preventivas — novo aeroporto'),h('sfire','Risco de incêndio alto/muito alto'),h('pocEros','POC — salvaguarda à erosão costeira'),h('x','Camada desconhecida'),
+for(const x of [h('renv','REN — área vetorial'),h('ranv','RAN — área vetorial'),h('flood100f','Inundação fluvial — 100 anos'),h('apv','Áreas protegidas'),h('mdph','Domínio público hídrico'),h('mnal','Medidas preventivas — novo aeroporto'),h('sfire','Risco de incêndio alto/muito alto'),h('pocEros','POC — salvaguarda à erosão costeira'),h('x','Camada desconhecida'),h('patrimonio','Imóveis classificados — património'),h('odimov','Imóveis classificados'),
  h('loSobro','Povoamentos de sobreiro'),h('msobro','Montado de sobro'),h('forestDgt','Regime florestal'),h('militar','Defesa militar — zonas'),h('mcap','Perímetros de proteção de captações'),h('agua','Captações de águas subterrâneas'),h('elec','Rede elétrica — traçado'),h('road','Rede rodoviária nacional — traçado'),h('rail','Rede ferroviária — traçado'),h('pphist','Centro histórico de Palmela'),h('mcult','Proteção de valores culturais'),h('renl','REN — linhas',{linear:true})]){
  assert.equal(env.parecer(x,true),null,x.d.label);assert(!env.interpretGate({...gateBase,hits:[x]},{area:1000}).ok,x.d.label);}
 // Solo rústico: Rede Natura e incêndio de classe baixa suspendem; REN ou RAN por confirmar também.
@@ -1078,6 +1084,26 @@ const joinEnd=html.indexOf('function hitRow(',joinStart);
 assert(joinStart>0&&joinEnd>joinStart);
 vm.runInContext(html.slice(joinStart,joinEnd),env);
 vm.runInContext(html.slice(html.indexOf('function lpRingPosition('),html.indexOf('function lpOgcMatchedCount(')),env);
+{
+ // Lotes de Palmela: valores lidos no alvará, com a vigência a decidir a ressalva.
+ const a=html.indexOf('const lpPalmelaAlv={'),b=html.indexOf('function lpPalmelaLotNode(',a);assert(a>0&&b>a,'Leitura dos lotes de Palmela em falta');
+ if(vm.runInContext('typeof lpPalmelaLotRead',env)!=='function')vm.runInContext(html.slice(a,b),env);
+ vm.runInContext('this.lpPalmelaLotRead=lpPalmelaLotRead;',env);
+ const real=JSON.parse(fs.readFileSync('data/palmela-lotes-parametros.json','utf8')).lotes;
+ const lotes={A_1:{alvara:'209',lote:'1',area:300,abc:120.5,pisos:2,cave:true,fogos:1,estac:2,uso:['habitação unifamiliar'],estado:'conferido',vigencia:'sem alterações publicadas no geoportal'},
+  A_2:{alvara:'089',lote:'2',area:300,fogos:0,estado:'conferido',vigencia:'valores do alvará base; o alvará tem 9 alteração(ões) por aplicar: confirmar versão em vigor',porConfirmar:true},
+  A_3:{alvara:'010',lote:'3',area:250,abc:90,pisos:83,estado:'OCR duvidoso',vigencia:'alteração lida e aplicada'}};
+ const read=id=>env.lpPalmelaLotRead({id_lote:id},lotes);
+ assert.equal(env.lpPalmelaLotRead({id_lote:'A_1'},null),null);assert.equal(env.lpPalmelaLotRead({},lotes),null);
+ const firm=read('A_1');assert.equal(firm.firm,true);assert(/alvará n\.º 209/.test(firm.note)&&!/Confirmar no alvará em vigor/.test(firm.note));
+ assert.deepEqual(JSON.parse(JSON.stringify(firm.rows.map(r=>r[1]))),['300 m²','120,5 m²','2 + cave','1','2 lugares · não substitui a regra do PDM','habitação unifamiliar']);
+ const pending=read('A_2');assert.equal(pending.firm,false);assert(/Confirmar no alvará em vigor: valores do alvará base; o alvará tem 9/.test(pending.note));
+ assert.deepEqual(JSON.parse(JSON.stringify(pending.rows)),[['Área do lote no alvará','300 m²'],['Área de construção','não lido'],['Pisos','não lido'],['Fogos','0']]);
+ const doubt=read('A_3');assert.equal(doubt.firm,false);assert(/leitura do documento é duvidosa/.test(doubt.note));assert.equal(doubt.rows[2][1],'não lido');
+ const none=read('Z_9');assert(none.missing&&!none.rows.length&&/art\. 160\.º, n\.º 2, alínea c\)/.test(none.note));
+ let firmCount=0;for(const id of Object.keys(real)){const v=env.lpPalmelaLotRead({id_lote:id},real);assert(v&&!v.missing&&v.rows.length>=4&&!v.rows.some(r=>/^0 m²|NaN|undefined|null/.test(r[1])),id);firmCount+=v.firm;}
+ assert(firmCount>2500&&firmCount<Object.keys(real).length,'Vigência dos lotes de Palmela inesperada: '+firmCount);
+}
 {
  const shell=[[0,0],[6,0],[6,6],[0,6],[0,0]],hole=[[2,2],[4,2],[4,4],[2,4],[2,2]];
  const parcel={type:'Polygon',coordinates:[shell,hole]};
