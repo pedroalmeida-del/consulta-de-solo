@@ -284,6 +284,9 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   assert(await item.isVisible(), 'Designação CRUS no relatório');
   // Subzona municipal: Seixal, Mafra e Alcochete têm cópia vetorial. Na amostra de Alcochete a planta e a CRUS divergem e nada é mostrado.
   const subzone=({seixal:/ER 3 - altura máxima 8 m/u,mafra:/Núcleo urbano de nível II/u})[fixture.municipio];
+  if(await page.locator('#out #lp-parameters .lp-rule-conditions').count()){assert.equal(await page.locator('#out #lp-parameters .lp-additional-rule > p.lp-note').count(),0,'Condições recolhidas na ficha');assert.equal(await page.locator('#out #lp-parameters .lp-rule-conditions').first().getAttribute('open'),null,'Condições fechadas por omissão');}
+  if(['almada','oeiras','odivelas'].includes(fixture.municipio))assert(await page.locator('#out #lp-parameters .lp-rule-conditions').count()>0,'Valores primeiro, condições recolhidas');
+  if(!['seixal','mafra','alcochete'].includes(fixture.municipio))assert.equal(await page.locator('#lp-subzone-toggle:visible').count(),0,'Sem botão de subzonas fora dos concelhos com planta integrada');
   for(const scope of [page.locator('#out'),report]){
     const found=scope.locator('.lp-subzone[data-subzone="found"]');
     if(subzone){await found.first().waitFor({state:'attached'});assert.match(await found.first().textContent(),subzone);}
