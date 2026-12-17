@@ -399,6 +399,22 @@
       ],
       "bloqueio": "Claude Code não localizado nesta instalação. Teste de Git e ficheiros não comprova funcionamento do cliente.",
       "proximo_passo": "No primeiro turno Claude seguir o manual, verificar importação, ferramentas, aliases e esforços reais. Confirmar a mesma fila após regresso ao Codex. Enquanto isso continuar a AML."
+    },
+    {
+      "id": "PDM-021",
+      "titulo": "Resolver a fila interna de lacunas documentais",
+      "prioridade": "P2",
+      "estado": "aberta",
+      "responsavel": "orquestrador",
+      "critica": false,
+      "dependencias": ["PDM-014"],
+      "criterios": [
+        {"id":"fila","descricao":"Cada linha de docs/orquestracao/lacunas-internas.csv fica resolvida e integrada, ou passa para docs/registo-lacunas.csv depois de várias tentativas por métodos diferentes sem sucesso."},
+        {"id":"registo","descricao":"docs/registo-lacunas.csv só com bloqueios efetivos, ordenado por impacto e dificuldade; resolvidos em docs/registo-lacunas-historico.csv com autor, modelo e esforço."}
+      ],
+      "evidencias": [],
+      "bloqueio": null,
+      "proximo_passo": "Começar pelas linhas de impacto alto: regras de Loures e textos de Sintra (Declaração 99/2020 e Aviso 21777/2021)."
     }
   ]
 }
