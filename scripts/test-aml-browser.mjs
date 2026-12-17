@@ -3184,6 +3184,8 @@ async function verifyProgramParking({page,select,state}){
 }
 
 async function verifyMontijoCais({page,select}){
+ const zones=/\/PDM_SIG\/MapServer\/(303|304|305|307|308)\/query\?/;
+ await page.route(zones,r=>r.fulfill({headers:cors,json:{features:r.request().url().includes("/308/")?[{attributes:{"CÓDIGO":"UMP","DESCRIÇÃO":"Teste municipal"}}]:[]}}));
  const sample={...fixtures.find(f=>f.municipio==="montijo"),pt:[-8.97735,38.70129]};
  const apl="**/ORDENAMENTO/PDM/MapServer/17/query?*",culture="**/ORDENAMENTO/PDM_SIG/MapServer/298/query?*";
  const f=feature(sample);
@@ -3195,10 +3197,12 @@ async function verifyMontijoCais({page,select}){
    const point=page.locator("#lp-pq-findings");
    assert.match(await point.innerText(),/Cais dos Vapores · A consulta do ponto/);
    assert.match(await point.innerText(),/área portuária da APL/);
+   await page.locator("#lp-parameters .lp-montijo-reference").filter({hasText:"UMP · Teste municipal (camada 308)"}).waitFor({state:"attached"});
    assert.equal(await page.locator('#lp-local [data-layer="here-mcult"]').count(),0);
    await preview(page);
    const pdf=page.locator("#lp-preview-content");
    assert.match(await pdf.innerText(),/proteção de 50 m/);
+   assert.match(await pdf.textContent(),/UMP · Teste municipal/);
    assert.equal(await pdf.locator('a[href$="05440581.pdf#page=15"]').count(),1);
    await closeDialogs(page);
    await page.locator("#lp-import-file").setInputFiles({name:"porto-fluvial.geojson",mimeType:"application/geo+json",buffer:Buffer.from(JSON.stringify(f))});
@@ -3206,12 +3210,13 @@ async function verifyMontijoCais({page,select}){
    assert.match(await page.locator("#aml-area-results").innerText(),/Cais dos Vapores · A pesquisa na envolvente/);
    await page.locator('#aml-export').evaluate(b=>b.click());await page.click('#lp-report-generate');await pdf.waitFor();
    assert.match(await pdf.innerText(),/Cais dos Vapores · A pesquisa na envolvente/);
+   assert.equal(await pdf.locator(".lp-montijo-reference").count(),0);
    await closeDialogs(page);
    inside=false;
    await select({...sample,pt:[-8.9753375,38.70386]});
    assert.doesNotMatch(await point.innerText(),/Cais dos Vapores|área portuária da APL/);
  }finally{
-   await page.unroute(apl);await page.unroute(culture);await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});
+   await page.unroute(zones);await page.unroute(apl);await page.unroute(culture);await closeDialogs(page);await page.reload({waitUntil:'domcontentloaded'});
  }
 }
 
