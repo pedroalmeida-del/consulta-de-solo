@@ -253,7 +253,8 @@ async function selectPoint(page, state, fixture, failRen = false) {
     `${lat.toFixed(6)}, ${lon.toFixed(6)}`,
   );
   assert(state.crusRequests > 0, 'O ponto deve passar pela consulta CRUS da aplicação');
-  await page.locator('#lp-pq-area').fill(area);
+  // Num lote de alvará com quadro conhecido a ficha não pede área nem uso.
+  if(await page.locator('#lp-pq-area').isVisible())await page.locator('#lp-pq-area').fill(area);
   await page.waitForFunction(() => {
     const capacity = document.querySelector('#lp-pq-capacity');
     return capacity?.textContent && !capacity.textContent.startsWith('A interpretar');
@@ -2379,6 +2380,10 @@ async function verifyLotContour({page,state,select}){
       assert(await analyse.isHidden());
       await number.fill('');
       assert.match(await analyse.innerText(),/limite municipal do lote 65/);
+      // Unidade proposta: o lote do alvará substitui a pergunta do cadastro e a ficha deixa de pedir a área.
+      {const unit=page.locator('#lp-unit-lot');assert(await unit.isVisible(),'Lote proposto como unidade');assert.match(await unit.innerText(),/Lote 65[\s\S]*Analisar este lote[\s\S]*Não é este/u);assert(await page.locator('#lp-cad-offer').isHidden(),'Sem pergunta do cadastro enquanto o lote é proposto');
+       if(await page.locator('#lp-point-quick').evaluate(e=>e.classList.contains('lp-lot-mode')))assert(await page.locator('#lp-pq-area').isHidden(),'Sem pedido de área num lote com quadro');
+       if(changed==='lot'){await unit.getByText('Não é este').click();assert(await unit.isHidden(),'Lote recusado');}}
       await page.locator('#lp-pq-use').selectOption({label:'Comércio / serviços'});
       if(changed==='lot')state.lotLayers[3]=[lot(66)];
       if(changed==='empty')state.lotLayers={0:[],3:[]};
