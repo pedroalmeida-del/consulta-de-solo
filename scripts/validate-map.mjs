@@ -628,6 +628,16 @@ const operationCases=["Construção nova","Loteamento","Edificação de impacte 
 {
  const density=(rows,area)=>env.interpretRule({rows,notes:["Operações de loteamento habitacional"],scope:"Operações de loteamento",area,use:"Habitação",operation:"Loteamento",source:"Teste",complete:true}).scenarios.filter(x=>x.unit==="fogos").map(x=>x.value);
  assert.equal(density([["Densidade máxima","100 fogos/ha"]],2900).join(),"29");
+ // Almada, art. 91.º (quadro conferido no Diário da República): cada densidade tem a sua regra e só há cenário em loteamento.
+ for(const [id,index,fogos,pisos] of [["hab-baixa","0,35",25,"2"],["hab-media","0,50",50,"4"],["hab-alta","0,70",60,"6"]]){
+   const rule=r.rules.find(x=>x.municipio==="almada"&&x.id===id),get=k=>rule.metrics.find(m=>m[0]===k)?.[1];
+   assert.equal(get("Índice de utilização (loteamento)"),index);assert.equal(get("Densidade máxima"),fogos+" fogos/ha");assert.equal(get("Número máximo de pisos"),pisos);
+   const run=operation=>env.interpretRule({rows:rule.metrics,notes:[rule.conditions],scope:rule.scope,area:10000,use:"Habitação",operation,source:rule.source,complete:true}).scenarios;
+   const lot=run("Loteamento");
+   assert.equal(lot.find(x=>x.unit==="fogos")?.value,fogos,id);assert.equal(Math.round(lot.find(x=>x.unit==="m²"&&/Índice/.test(x.label))?.value),Math.round(Number(index.replace(",","."))*10000),id);
+   assert.equal(run("Construção nova").length,0,id+": sem cenário em construção avulsa");
+ }
+ assert(!r.rules.find(x=>x.municipio==="almada"&&x.id==="hab-urbanizavel").aliases.some(a=>/densidade/i.test(a)));
  assert.equal(density([["Densidade máxima","100 fogos/ha"]],2950).join(),"29");
  assert.equal(density([["Densidade","30–100 fogos/ha"]],2900).join(),"29");
 }
