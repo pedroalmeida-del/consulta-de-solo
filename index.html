@@ -2635,9 +2635,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  // Subzonas que a CRUS não distingue. Cópia local de vetores oficiais municipais, só para localizar o ponto.
  const lpSubzoneSources={
-   seixal:{file:"data/subzonas/seixal.geojson",date:"17/12/2026",name:"planta de ordenamento PO1 da Câmara Municipal do Seixal",url:"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/501",legend:"Planta de ordenamento PO1 do serviço da câmara."},
-   mafra:{file:"data/subzonas/mafra.geojson",date:"17/12/2026",name:"carta 1.A — sistema urbano da Câmara Municipal de Mafra",url:"https://services6.arcgis.com/6QrJnrdzuaUY7qqJ/ArcGIS/rest/services/Carta_1A_Classifica%C3%A7%C3%A3o_e_Qualifica%C3%A7%C3%A3o_do_Solo/FeatureServer/49",legend:"Carta 1.A da câmara (níveis dos núcleos urbanos)."},
-   alcochete:{file:"data/subzonas/alcochete.geojson",date:"17/12/2026",name:"planta de ordenamento do PDM de Alcochete depositada no SNIT (DGT)",url:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/shp_ft4yc756.zip",quiet:true,legend:"Planta de ordenamento do PDM de 1997, com alterações até 2024, depositada no SNIT. Limites com desvios face à CRUS em alguns pontos."}
+   seixal:{bbox:[-9.179,38.54,-9.047,38.657],file:"data/subzonas/seixal.geojson",date:"17/12/2026",name:"planta de ordenamento PO1 da Câmara Municipal do Seixal",url:"https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer/501",legend:"Planta de ordenamento PO1 do serviço da câmara."},
+   mafra:{bbox:[-9.426,38.87,-9.167,39.062],file:"data/subzonas/mafra.geojson",date:"17/12/2026",name:"carta 1.A — sistema urbano da Câmara Municipal de Mafra",url:"https://services6.arcgis.com/6QrJnrdzuaUY7qqJ/ArcGIS/rest/services/Carta_1A_Classifica%C3%A7%C3%A3o_e_Qualifica%C3%A7%C3%A3o_do_Solo/FeatureServer/49",legend:"Carta 1.A da câmara (níveis dos núcleos urbanos)."},
+   alcochete:{bbox:[-9.025,38.67,-8.809,38.763],file:"data/subzonas/alcochete.geojson",date:"17/12/2026",name:"planta de ordenamento do PDM de Alcochete depositada no SNIT (DGT)",url:"https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/shp_ft4yc756.zip",quiet:true,legend:"Planta de ordenamento do PDM de 1997, com alterações até 2024, depositada no SNIT. Limites com desvios face à CRUS em alguns pontos."}
  };
  const lpSubzoneData=new Map(),lpSubzoneLoads=new Map();
  function lpSubzoneLoad(m){
@@ -2706,7 +2706,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        const why=lpDetail("Fundamentos","lp-subzone-why");why.append(lpEl("p","lp-note","Art. "+rule.article+". "+rule.note));
        box.append(grid,why);box.dataset.rule=rule.code;
      }
-     const tag=lpEl("p","lp-note lp-subzone-src","Planta municipal · cópia de "+src.date+" · limites indicativos · ");amlLink(tag,"fonte",src.url);box.append(tag);box.dataset.subzone=found?"found":mismatch?"mismatch":"none";
+     const tag=lpEl("p","lp-note lp-subzone-src","Planta municipal · limites indicativos · ");amlLink(tag,"fonte",src.url);box.append(tag);box.dataset.subzone=found?"found":mismatch?"mismatch":"none";
      // Na ficha, a subzona identificada passa para o topo e as notas gerais ficam recolhidas. A nota que diz
      // que a carta não distingue ER 1, 2 e 3 deixa de ser verdadeira neste ponto.
      if(found&&host.classList.contains("lp-rule-card"))setTimeout(()=>{
@@ -2761,7 +2761,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      host.append(lpEl("strong","",titleCase(m)));
      const list=lpEl("ul","");
      for(const [code,x] of [...seen].sort((a,b)=>a[0].localeCompare(b[0],"pt",{numeric:true}))){const li=lpEl("li",sel&&sel.m===m&&sel.code===code?"sel":""),sw=lpEl("i","");sw.style.background=lpSubzoneColor(m,code);li.append(sw,lpEl("span","",lpSubzoneShort(m,x)+(li.className?" · zona do ponto":"")));list.append(li);}
-     host.append(list,lpEl("p","lp-note",src.legend+" Cópia de "+src.date+". Tracejado: unidades de planeamento ou execução."));
+     host.append(list,lpEl("p","lp-note",src.legend+" Tracejado: unidades de planeamento ou execução."));
    }
    if(!any)host.append(lpEl("p","lp-note","Sem subzonas municipais nesta vista. Disponível em Seixal, Mafra e Alcochete."));
    else host.append(lpEl("p","lp-note","Os limites são indicativos e podem diferir da CRUS. Confirme na planta oficial."));
@@ -2772,7 +2772,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    lpSubzoneLegend();
  }
  async function lpSubzoneMapToggle(on){
-   lpSubzoneMap.on=on;for(const b of document.querySelectorAll(".lp-subzone-show"))b.textContent=on?"Ocultar subzonas no mapa":"Ver subzonas no mapa";const host=document.getElementById("lp-subzone-legend");
+   lpSubzoneMap.on=on;for(const b of document.querySelectorAll(".lp-subzone-show"))b.textContent=on?"Ocultar subzonas no mapa":"Ver subzonas no mapa";document.getElementById("lp-subzone-toggle")?.setAttribute("aria-pressed",String(on));const host=document.getElementById("lp-subzone-legend");
    if(!on){for(const layer of lpSubzoneMap.layers.values())map.removeLayer(layer);map.off("moveend",lpSubzoneLegend);if(host)host.hidden=true;return;}
    if(host){host.hidden=false;host.replaceChildren(lpEl("p","lp-note","A carregar as subzonas…"));}
    const failed=[];
@@ -3736,6 +3736,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    base.title="Mostrar ou ocultar as cores da classificação do solo no mapa";
    base.append(lpEl("span","lp-key-zones"));
    v.here.append(base);
+   // Subzonas municipais: sempre junto da classificação quando o ponto está num concelho com planta integrada.
+   if(v.p&&Object.values(lpSubzoneSources).some(s=>v.p.lng>=s.bbox[0]&&v.p.lng<=s.bbox[2]&&v.p.lat>=s.bbox[1]&&v.p.lat<=s.bbox[3])){
+     const sub=lpLocalButton("Subzonas municipais",()=>{const t=document.getElementById("lp-subzone-layer");t.checked=!t.checked;t.dispatchEvent(new Event("change",{bubbles:true}));});
+     sub.id="lp-subzone-toggle";sub.className="lp-map-item";sub.dataset.layer="here-subzonas";sub.style.setProperty("--ink","#7b3fa0");sub.setAttribute("aria-pressed",String(lpSubzoneMap.on));
+     sub.title="Mostrar ou ocultar os limites das subzonas da planta municipal";v.here.append(sub);
+   }
    lpEstateControl(v,hits);
    const names=["Loteamentos","Planos e operações","Condicionantes","Outras referências"];
    const groupOf=h=>lpReportIsPermit(h.d)?0:lpReportKind(h)==="instrument"?1:lpReportKind(h)==="restriction"?2:3;

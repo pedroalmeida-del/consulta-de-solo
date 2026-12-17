@@ -303,6 +303,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.match(legend,/Seixal/u);assert.match(legend,/ER 3 · zona do ponto/u);assert.match(legend,/Confirme na planta oficial/u);
     assert(await page.locator('#legend').isVisible()||await page.locator('#lp-report-preview').isVisible());
     assert.equal(await page.locator('#out .lp-subzone-show').first().textContent(),'Ocultar subzonas no mapa');
+    assert.equal(await page.locator('#lp-subzone-toggle').getAttribute('aria-pressed'),'true','Subzonas junto da classificação do solo');
+    assert.doesNotMatch(await page.locator('#out .lp-subzone').first().textContent(),/\d{2}\/\d{2}\/\d{4}/u,'Sem datas na subzona');
     const drawn=await page.locator('.leaflet-amlOverlay-pane path').count();assert(drawn>10,'Subzonas desenhadas: '+drawn);
     await toggle(false);
     assert(await page.locator('#lp-subzone-legend').isHidden());
