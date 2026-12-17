@@ -591,7 +591,7 @@ for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
    const terrain={...ctx,point};
    assert.match(env.interpretGate(terrain,{area:1000}).reasons.join(' '),/territorial da RAN/);
    assert.match(env.reportDecision(terrain).status,/Potencial condicionado/);
-   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · sem vetor oficial em (Lisboa|Amadora)\. Peça a delimitação\./);
+   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · sem vetor oficial em (Lisboa|Amadora)\. Confirme o limite na planta municipal em vigor\./);
    assert.match(env.reportNextAction(terrain),/RAN/);
    const suspension={...terrain,hits:[{d:{label:'Medidas preventivas e suspensão'}}]};
    assert.match(env.reportNextAction(suspension),/medidas preventivas/);
@@ -611,19 +611,13 @@ for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
  assert.equal(alone.restrictions.length,0);
  assert.ok(env.interpretGate({...gateBase,municipalities:['cascais'],hits:[hit(exc)]},{area:1000}).reasons.every(r=>!/condicionante/.test(r)));
  assert.equal(env.reportDecision({...gateBase,municipalities:['cascais'],hits:[hit(ren,exc)]}).restrictions.length,1);
- // REN de 2016 anterior ao PDM de 2020 em solo urbano: motivo datado e capacidade não determinada.
+ // REN (não exclusão) em solo urbano impede a capacidade e dá «Potencial condicionado», sem motivo por datas.
  const old=(date,hits)=>({...gateBase,zones:[zone(date)],municipalities:['cascais'],hits});
  const d=env.reportDecision(old('2020-03-02',[hit(ren)]));
- assert.ok(d.reasons.includes('REN de 2016 anterior ao PDM de 2020 em solo urbano: confirmar a delimitação em vigor'),d.reasons.join('|'));
  assert.match(d.status,/Potencial condicionado/);
+ assert.ok(d.reasons.some(r=>/Condicionantes com incidência/.test(r)),d.reasons.join('|'));
+ assert.ok(!d.reasons.some(r=>/anterior ao PDM/.test(r)));
  assert.ok(!env.interpretGate(old('2020-03-02',[hit(ren)]),{area:1000}).ok);
- // Sem as duas datas, REN posterior ao PDM, solo rústico ou só exclusão: sem motivo novo.
- const noNew=r=>!/anterior ao PDM/.test(r.reasons.join('|'));
- assert.ok(noNew(env.reportDecision(old('2010-03-02',[hit(ren)]))));
- assert.ok(noNew(env.reportDecision(old('',[hit(ren)]))));
- assert.ok(noNew(env.reportDecision(old('2020-03-02',[hit({...ren,properties:{...ren.properties,serv_data:''}})]))));
- assert.ok(noNew(env.reportDecision(old('2020-03-02',[hit(exc)]))));
- assert.ok(noNew(env.reportDecision({...old('2020-03-02',[hit(ren)]),zones:[{...zone('2020-03-02'),p:{...zone('2020-03-02').p,classe_2021:'Solo Rústico'}}]})));
  // Carta datada, uma só vez por camada.
  const carta=new Function(html.slice(html.indexOf(' function lpSrupCarta('),html.indexOf(' const lpRenExcluded='))+'return lpSrupCarta;')();
  assert.equal(carta({id:'renv'},[feat('Reserva Ecológica Nacional','2024-06-20T00:00:00+00:00','AVISO 12668/2024/2'),feat('Reserva Ecológica Nacional','2024-06-20T00:00:00+00:00','AVISO 12668/2024/2')]),'carta de 20/06/2024 (Aviso 12668/2024/2)');
@@ -1207,16 +1201,23 @@ for(const mu of c.municipalities){
  assert.ok(renHere.features.every(f=>f.properties.tipologia==='Reserva Ecológica Nacional'));
  const renOnly=(await c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>{throw Error('oficial');})).features;
  assert.ok(renOnly.length&&renOnly.every(f=>!f.properties.lpExclusao));
- // Divergência (mesmo número, outros identificadores): a camada passa a só oficial e fica registada.
+ // Reserva pura: com o oficial a responder a tempo, a cópia nem é pedida (sem comparação, sem divergência).
  const diffRen=await c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>({features:asOfficial().map(f=>({...f,properties:{...f.properties,fid:-1}})),limited:false}));
  assert.equal(diffRen.mirror,undefined);
  await new Promise(r=>setTimeout(r,30));
- assert.equal(c.api.lpMirrorDiverged.has(renUrl),true);
+ assert.equal(c.api.lpMirrorDiverged.has(renUrl),false);
+ // Camada marcada como divergente (pela confirmação tardia): só oficial.
+ c.api.lpMirrorDiverged.add(renUrl);
  await assert.rejects(c.api.lpOgcSource(rs,rbox,undefined,aml,async()=>{throw Error('só oficial');}),/só oficial/);
  // Divergência tardia: o oficial lento difere da cópia servida.
  c.api.lpMirrorDiverged.delete(renUrl);
  const lateDiffRen=await c.api.lpOgcSource(rs,rbox,undefined,aml,()=>new Promise(r=>setTimeout(r,120,{features:[],limited:false})));
  assert.equal(lateDiffRen.mirror?.s,"ren-areal");assert.equal(await lateDiffRen.confirm,false);
+ // A confirmação tardia compara com uma cópia do vetor: alterar d.features (como o código do ponto) não a afeta.
+ c.api.lpMirrorDiverged.delete(renUrl);
+ const lateSame=await c.api.lpOgcSource(rs,rbox,undefined,aml,slowOk);
+ lateSame.features=lateSame.features.filter(()=>false);
+ assert.equal(await lateSame.confirm,true);
  c.api.lpMirrorDiverged.delete(renUrl);
  // REN linear: a cópia devolve as linhas que tocam a mesma caixa que o perímetro usa.
  const linUrl=srupBase+'srup_ren_linear',lin=indice[linUrl],ls2={d:{id:'renl',linear:true,mirror:true,group:'Condicionantes vetoriais DGT',url:linUrl+'/items'}};

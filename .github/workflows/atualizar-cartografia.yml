@@ -29,7 +29,7 @@ jobs:
         run: |
           rc=0; : > relatorio.txt; T="$RUNNER_TEMP/espelho"
           # A DGT (infogeo) é opcional enquanto o certificado do servidor estiver expirado: a falha não abre issue.
-          for m in lisboa loures mafra montijo palmela seixal nacional_apa nacional_dgt; do
+          for m in lisboa loures mafra montijo palmela seixal nacional_apa nacional_dgt nacional_dgt_srup; do
             c=${m//_/-}; mkdir -p "$T/$c"
             [ -f "data/cartografia/$c/manifest.json" ] && cp "data/cartografia/$c/manifest.json" "$T/$c/manifest.json"
             echo "== $c" >> relatorio.txt
