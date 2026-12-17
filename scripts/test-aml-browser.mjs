@@ -123,6 +123,8 @@ async function installRoutes(context, state, vendor) {
     }
     if (url.origin === origin) {
       if (url.pathname === '/') return route.fulfill({body: html, contentType: 'text/html; charset=utf-8'});
+      // Os percursos simulam os serviços oficiais. A cartografia própria tem provas próprias em validate-map.
+      if (url.pathname.startsWith('/data/cartografia/')) return route.fulfill({status: 404});
       const contentType = localTypes[path.extname(url.pathname)];
       if ((url.pathname === '/legal.html' || /^\/data\/[\w./-]+$/.test(url.pathname)) && contentType) {
         const body = await read(url.pathname.slice(1)).catch(() => null);

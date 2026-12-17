@@ -3346,13 +3346,145 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const lpBoundary=!!point&&!lpGeometryCovers(f.geometry,...point,true);
    return {...f,renInterior:!!point&&!lpBoundary,properties:{codigo,diploma,...(lpBoundary?{lpBoundary:true}:{})}};
  }
+ // Cartografia própria: cópia datada das fontes oficiais, em quadrículas estáticas (data/cartografia).
+ // «reserva»: responde quando o serviço oficial falha ou demora. «corrida»: pedida em paralelo; a primeira resposta completa serve.
+ const lpMirrorBase="data/cartografia/",lpMirrorTileIndex=new Map(),lpMirrorDiverged=new Set(),lpMirrorLog=[];
+ let lpMirrorIndexPromise=null;
+ function lpMirrorIndex(){
+   if(!lpMirrorIndexPromise)lpMirrorIndexPromise=get(lpMirrorBase+"indice.json",null,"json").catch(()=>{lpMirrorIndexPromise=null;return {};});
+   return lpMirrorIndexPromise;
+ }
+ function lpMirrorKeys(index,box){
+   const have=new Set(index.calc),out=[],t=index.tile_graus,max=Math.max(0,...index.calc.map(k=>Number(k.split("_")[0])));
+   const visit=(n,tx,ty)=>{
+     const key=n+"_"+tx+"_"+ty;
+     if(have.has(key)){out.push(key);return;}
+     if(n>=max)return;
+     const size=t/2**(n+1);
+     for(const cx of [tx*2,tx*2+1])for(const cy of [ty*2,ty*2+1])
+       if(cx*size<=box[2]&&(cx+1)*size>=box[0]&&cy*size<=box[3]&&(cy+1)*size>=box[1])visit(n+1,cx,cy);
+   };
+   for(let x=Math.floor(box[0]/t);x<=Math.floor(box[2]/t);x++)for(let y=Math.floor(box[1]/t);y<=Math.floor(box[3]/t);y++)visit(0,x,y);
+   return out;
+ }
+ function lpBoxTouches(g,b){
+   const inside=p=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3];
+   const cross=(a,c)=>{
+     let t0=0,t1=1;const dx=c[0]-a[0],dy=c[1]-a[1];
+     for(const [p,q] of [[-dx,a[0]-b[0]],[dx,b[2]-a[0]],[-dy,a[1]-b[1]],[dy,b[3]-a[1]]]){
+       if(p===0){if(q<0)return false;continue;}
+       const r=q/p;
+       if(p<0){if(r>t1)return false;if(r>t0)t0=r;}else{if(r<t0)return false;if(r<t1)t1=r;}
+     }
+     return true;
+   };
+   const path=line=>line.length===1?inside(line[0]):line.some((p,i)=>i&&cross(line[i-1],p));
+   const c=g.coordinates;
+   if(g.type==="Point")return inside(c);
+   if(g.type==="MultiPoint")return c.some(inside);
+   if(g.type==="LineString")return path(c);
+   if(g.type==="MultiLineString")return c.some(path);
+   const polys=g.type==="Polygon"?[c]:g.type==="MultiPolygon"?c:null;
+   if(!polys)return true;
+   return polys.some(poly=>poly.some(path))||lpGeometryCovers(g,b[0],b[1]);
+ }
+ async function lpMirrorRead(m,geom,type,signal){
+   const n=geom.split(",").map(Number),point=type==="esriGeometryPoint",e=1e-9;
+   if(n.length!==(point?2:4)||!n.every(Number.isFinite))throw Error("Consulta sem cópia própria");
+   const box=point?[n[0],n[1],n[0],n[1]]:n,dir=lpMirrorBase+m.c+"/"+m.s+"/";
+   if(m.area&&!(box[0]>=m.area[0]&&box[1]>=m.area[1]&&box[2]<=m.area[2]&&box[3]<=m.area[3]))throw Error("Fora da área coberta pela cópia própria");
+   if(!lpMirrorTileIndex.has(dir))lpMirrorTileIndex.set(dir,get(dir+"index.json",null,"json").catch(err=>{lpMirrorTileIndex.delete(dir);throw err;}));
+   const index=await lpMirrorTileIndex.get(dir);
+   if(!(index?.tile_graus>0)||!Array.isArray(index.calc))throw Error("Índice da cópia inválido");
+   const keys=lpMirrorKeys(index,[box[0]-e,box[1]-e,box[2]+e,box[3]+e]);
+   if(keys.length>24)throw Error("Área demasiado grande para a cópia própria");
+   const tiles=await Promise.all(keys.map(k=>get(dir+"calc/"+k+".geojson",signal,"json")));
+   // Um elemento cortado pela quadrícula volta a ser um só, identificado por _fid.
+   const parts=new Map();
+   for(const tile of tiles){
+     if(tile?.type!=="FeatureCollection"||!Array.isArray(tile.features))throw Error("Quadrícula inválida");
+     for(const f of tile.features){
+       const g=f?.geometry,polys=g?.type==="Polygon"?[g.coordinates]:g?.type==="MultiPolygon"?g.coordinates:null,id=f?.properties?._fid;
+       const lines=g?.type==="LineString"?[g.coordinates]:g?.type==="MultiLineString"?g.coordinates:null;
+       if(!g)continue;
+       const prev=(polys||lines)&&id!=null?parts.get(id):null;
+       if(prev?.polys&&polys)prev.polys.push(...polys);else if(prev?.lines&&lines)prev.lines.push(...lines);
+       else parts.set((polys||lines)&&id!=null&&!prev?id:Symbol(),{f,polys:polys&&[...polys],lines:lines&&[...lines]});
+     }
+   }
+   const features=[...parts.values()].map(({f,polys,lines})=>{
+     const {_fid,...properties}=f.properties||{};
+     const geometry=polys?polys.length===1?{type:"Polygon",coordinates:polys[0]}:{type:"MultiPolygon",coordinates:polys}
+       :lines?lines.length===1?{type:"LineString",coordinates:lines[0]}:{type:"MultiLineString",coordinates:lines}:f.geometry;
+     return {type:"Feature",properties,geometry};
+   }).filter(f=>point?lpGeometryCovers(f.geometry,n[0],n[1]):lpBoxTouches(f.geometry,box));
+   return {type:"FeatureCollection",features,lpMirror:m};
+ }
+ // Devolve true quando a cópia e o oficial dão os mesmos elementos. Se diferirem, a camada passa a usar só o oficial.
+ function lpMirrorCompare(s,key,official,copy){
+   const id=f=>f.properties?.OBJECTID??f.properties?.objectid??f.properties?.FID??f.properties?.fid;
+   const a=official.features.filter(f=>f?.geometry?.type),b=copy.features;
+   const ids=x=>x.map(id).sort().join(","),named=x=>x.length&&x.every(f=>id(f)!=null);
+   if(a.length===b.length&&(!named(a)||!named(b)||ids(a)===ids(b)))return true;
+   lpMirrorDiverged.add(key);
+   lpMirrorLog.push({camada:s.d.id,fonte:key,oficial:a.length,copia:b.length,data:copy.lpMirror.data});
+   console.warn("Cópia própria difere do serviço oficial",key,a.length,b.length);
+   return false;
+ }
+ function lpMirrorDate(m){return String(m?.data||"").split("-").reverse().join("/");}
+ function lpMirrorLine(used){
+   if(!used.size)return "";
+   const groups=new Map();
+   for(const m of used.values()){const k=lpMirrorDate(m);if(!groups.has(k))groups.set(k,new Map());const g=groups.get(k);g.set(m.ent,(g.get(m.ent)||0)+1);}
+   const article=e=>/^Câmara|^Agência|^DGT/.test(e)?"da "+e:/^Instituto|^ICNF/.test(e)?"do "+e:"de "+e;
+   return [...groups].map(([date,g])=>"Lido da cópia própria de "+date+", porque o serviço oficial não respondeu ou foi mais lento: "+[...g].map(([e,n])=>n+" camada"+(n===1?"":"s")+" "+article(e)).join(", ")+".").join(" ");
+ }
+ // O filtro do serviço oficial é repetido sobre a cópia. Um filtro que a app não saiba repetir fica sem cópia.
+ function lpMirrorFilter(d){
+   if(d.arcTitle)return Object.assign(f=>f.properties?.TI===d.arcTitle,{field:"TI"});
+   if(!d.where)return ()=>true;
+   const m=String(d.where).match(/^\s*(\w+)\s*(=|<>)\s*'((?:[^']|'')*)'\s*$/);
+   if(!m)return null;
+   const value=m[3].replaceAll("''","'"),loose=v=>String(v).trim().toLowerCase();
+   return Object.assign(f=>{
+     const v=f.properties[m[1]];
+     // O SQL do serviço pode ignorar maiúsculas e espaços. Se o valor só coincidir assim, a cópia não responde.
+     if(v!=null&&(typeof v!=="string"||v!==value&&loose(v)===loose(value)))throw Error("Filtro não reproduzível na cópia");
+     return m[2]==="="?v===value:v!=null&&v!==value;
+   },{field:m[1]});
+ }
+ async function lpArcSource(s,id,official,geom,type,signal){
+   const key=s.d.url+"/"+id,keep=lpMirrorFilter(s.d),off=official();
+   off.catch(()=>{});
+   const m=!keep||lpMirrorDiverged.has(key)?null:(await lpMirrorIndex())[key];
+   if(!m)return off;
+   const whole=j=>{if(j?.type!=="FeatureCollection"||!Array.isArray(j.features)||j.exceededTransferLimit||j.properties?.exceededTransferLimit||j.features.length>=1000)throw Error("Resposta parcial");return j;};
+   const full=off.then(whole),copy=async()=>{
+     const j=await lpMirrorRead(m,geom,type,signal);
+     if(keep.field&&j.features.some(f=>!(keep.field in (f.properties||{}))))throw Error("Campo do filtro ausente na cópia");
+     return {...j,features:j.features.filter(keep)};
+   };
+   full.catch(()=>{});
+   // O oficial tem um prazo curto para responder por inteiro: 1,5 s em corrida (a cópia é pedida ao mesmo tempo), 4 s em reserva.
+   const racing=m.modo==="corrida",ahead=racing?copy():null;
+   ahead?.catch(()=>{});
+   let timer;
+   const first=await Promise.race([full.then(j=>({j}),()=>null),new Promise(r=>{timer=setTimeout(r,racing?1500:4000,null);})]);
+   clearTimeout(timer);
+   if(first){ahead?.then(c=>lpMirrorCompare(s,key,first.j,c)).catch(()=>{});return first.j;}
+   if(signal?.aborted)return off;
+   let j;try{j=await (ahead||copy());}catch{return off;}
+   // A cópia serve já; se o oficial ainda responder por inteiro, confirma-a ou desmente-a.
+   j.lpConfirm=full.then(a=>lpMirrorCompare(s,key,a,j),()=>null);
+   return j;
+ }
  async function arcFeatures(s,geom,type,signal){
    const ids=await arcIds(s,signal);
    const settled=await Promise.allSettled(ids.map(async id=>{
      const title=s.d.arcTitle;
      const where=title?"TI='"+title.replaceAll("'","''")+"'":s.d.where||"1=1";
      const base=s.d.url+"/"+id+"/query?",q={where,geometry:geom,geometryType:type,inSR:4326,outSR:4326,spatialRel:"esriSpatialRelIntersects",outFields:s.d.outFields??"*",returnGeometry:"true",f:"geojson"};
-     let j;try{j=await json(base+params(s.d.noPagination?q:{...q,resultRecordCount:1000}),signal);}catch(e){if(signal?.aborted||!/pagination|pagin|resultrecordcount/i.test(e.message||""))throw e;j=await json(base+params(q),signal);}
+     const j=await lpArcSource(s,id,async()=>{try{return await json(base+params(s.d.noPagination?q:{...q,resultRecordCount:1000}),signal);}catch(e){if(signal?.aborted||!/pagination|pagin|resultrecordcount/i.test(e.message||""))throw e;return json(base+params(q),signal);}},geom,type,signal);
      if(j.type!=="FeatureCollection"||!Array.isArray(j.features))throw Error("Resposta não vetorial");
      const features=j.features.filter(f=>{
        if(!f?.geometry?.type)return false;
@@ -3366,12 +3498,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }).map(f=>{if(s.d.renChange)return lpRenProps(f,s.d,type==="esriGeometryPoint"?geom.split(",").map(Number):null);if(!s.d.fieldMap)return f;const src=f.properties||{},out={};for(const [k,v] of Object.entries(src))if(s.d.fieldMap[k])out[s.d.fieldMap[k]]=v;return {...f,properties:out};});
      // Um servidor que ignore o filtro ou omita geometrias não pode atestar ausência de incidência.
      const cultural=s.d.id==="mcult"?j.features.filter(f=>!f.geometry?.type).map(f=>f.properties||{}):[];
-     return {features,cultural,limited:!!s.d.renChange&&features.some(f=>!f.properties.codigo||!f.properties.diploma)||features.length!==j.features.length||!!j.exceededTransferLimit||!!j.properties?.exceededTransferLimit||j.features.length>=1000};
+     return {features,cultural,mirror:j.lpMirror||null,confirm:j.lpConfirm,limited:!!s.d.renChange&&features.some(f=>!f.properties.codigo||!f.properties.diploma)||features.length!==j.features.length||!!j.exceededTransferLimit||!!j.properties?.exceededTransferLimit||!j.lpMirror&&j.features.length>=1000};
    }));
    if(signal?.aborted)throw new DOMException("Cancelado","AbortError");
    const data=settled.filter(x=>x.status==="fulfilled").map(x=>x.value);
    if(!data.length)throw settled[0]?.reason||Error("Sem resposta vetorial");
-   return {cultural:data.flatMap(x=>x.cultural),features:data.flatMap(x=>x.features),limited:data.length!==ids.length||data.some(x=>x.limited)};
+   return {cultural:data.flatMap(x=>x.cultural),features:data.flatMap(x=>x.features),mirror:data.find(x=>x.mirror)?.mirror||null,confirm:data.some(x=>x.confirm)?Promise.all(data.map(x=>x.confirm)).then(v=>!v.includes(false)):null,limited:data.length!==ids.length||data.some(x=>x.limited)};
  }
  let lpProjPromise=null;
  function lpProjLoad(){
@@ -3987,7 +4119,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
   function section(node,title){let h=lpEl("div","lp-sec-head");h.append(lpEl("h3","",title));let count=lpEl("span","","");h.append(count);node.append(h);return count;}
   let pc=section(planning,"Instrumentos com incidência"),cc=section(conditions,"Condicionantes com incidência");
   let pList=lpEl("div"),cList=lpEl("div");planning.append(pList);conditions.append(cList);
-  let progress=lpEl("p","lp-note","A consultar fontes oficiais…"),audit=lpDetail("Fontes consultadas e cobertura","lp-audit"),auditList=lpEl("ul");audit.append(auditList);
+  let progress=lpEl("p","lp-note","A consultar fontes oficiais…"),audit=lpDetail("Fontes consultadas e cobertura","lp-audit"),auditList=lpEl("ul"),copyNote=lpEl("p","lp-note");const copies=new Map();copyNote.hidden=true;audit.append(auditList,copyNote);
   auditSection.append(progress,audit,lpEl("p","lp-note","Consulta indicativa. A ausência de resultados não confirma ausência de condicionantes. "+p.lat.toFixed(6)+", "+p.lng.toFixed(6)));
   results.append(planning,conditions,auditSection);
    function placePlanning(){const pad=document.querySelector("#out .pad");if(!pad||!last||Math.abs(last.lat-p.lat)>1e-8||Math.abs(last.lon-p.lng)>1e-8)return;if(planning.parentElement!==pad)pad.insertBefore(planning,pad.querySelector(".lp-rule-card")||pad.querySelector(":scope > .lp-more")||null);}
@@ -4015,7 +4147,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const law=pad.querySelector(".lp-rule-card h3");if(law)law.textContent="Parâmetros do PDM · referência";
      progress.title="Cobertura municipal: "+localTested+"/"+local.length+" fontes automáticas configuradas com resposta completa; universo não exaustivo.";
    }
-   function lpPublishPoint(){if(seq!==clickSeq)return;window.lpNeighbourPoint=p.lat+","+p.lng;const hits=[...pointData].filter(([id,data])=>data.features?.length).map(([id,data])=>({d:state[id].d,features:id==="plotes"&&pointData.has("plot")&&!pointData.get("plot").limited?lpJoinPalmelaLots(data.features,pointData.get("plot").features,p):data.features,limited:!!data.limited,planning:isPlan(state[id])}));const sourceGaps=done===active.length?lpSourceGaps(currentMunicipality,active,pointData,pointIssues):[];lpPointSnapshot={seq,p,sourceGaps,municipalGaps:sourceGaps.filter(g=>g.local),municipalities:currentMunicipality.slice(),total:active.length,hits,missing:active.filter(x=>!pointData.has(x.d.id)||pointData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(active),pending:Math.max(0,active.length-done),lotPending:active.filter(x=>lpLotSource(x.d)&&!finished.has(x.d.id)).length,classificationPending:!currentMunicipality.length&&!lpPointLookupFailed};lpQuickRefresh();}
+   function lpPublishPoint(){if(seq!==clickSeq)return;window.lpNeighbourPoint=p.lat+","+p.lng;const hits=[...pointData].filter(([id,data])=>data.features?.length).map(([id,data])=>({d:state[id].d,features:id==="plotes"&&pointData.has("plot")&&!pointData.get("plot").limited?lpJoinPalmelaLots(data.features,pointData.get("plot").features,p):data.features,limited:!!data.limited,planning:isPlan(state[id])}));const sourceGaps=done===active.length?lpSourceGaps(currentMunicipality,active,pointData,pointIssues):[];lpPointSnapshot={seq,p,copyNote:lpMirrorLine(copies),sourceGaps,municipalGaps:sourceGaps.filter(g=>g.local),municipalities:currentMunicipality.slice(),total:active.length,hits,missing:active.filter(x=>!pointData.has(x.d.id)||pointData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(active),pending:Math.max(0,active.length-done),lotPending:active.filter(x=>lpLotSource(x.d)&&!finished.has(x.d.id)).length,classificationPending:!currentMunicipality.length&&!lpPointLookupFailed};lpQuickRefresh();}
    document.getElementById("lp-retry-point")?.remove();
    if(!active.length){pointReady=!!currentMunicipality.length;update();return;}
   const finished=new Set();
@@ -4061,7 +4193,12 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       else data.features=data.features.filter(f=>contains(f.geometry,p.lng,p.lat));
     }
     else{if(seq===clickSeq){line.textContent=s.d.label+" — visualização apenas, incidência não verificada";partial++;}return;}
-    if(seq!==clickSeq)return;pointIssues.delete(s.d.id);pointData.set(s.d.id,data);let n=data.features.length;if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":data.cultural?.length?"referência sem perímetro":data.unreadable?"geometria inválida":"sem resultados")+(data.limited?" (parcial)":"");
+    if(seq!==clickSeq)return;pointIssues.delete(s.d.id);pointData.set(s.d.id,data);let n=data.features.length;if(data.mirror){copies.set(s.d.label,data.mirror);copyNote.textContent=lpMirrorLine(copies);copyNote.hidden=false;}
+    data.confirm?.then(ok=>{
+      if(ok!==false||seq!==clickSeq||pointData.get(s.d.id)!==data||data.limited)return;
+      data.limited=true;partial++;line.textContent=s.d.label+" — a cópia difere do serviço oficial, por confirmar";
+      failedSources.push({s,line});retryButton.hidden=done<active.length;update();
+    });if(data.limited)partial++;line.textContent=s.d.label+" — "+(n?n+" ocorrência(s)":data.cultural?.length?"referência sem perímetro":data.unreadable?"geometria inválida":"sem resultados")+(data.limited?" (parcial)":"")+(data.mirror?" · cópia de "+lpMirrorDate(data.mirror):"");
     if(data.limited&&s.d.group==="Condicionantes vetoriais DGT")failedSources.push({s,line});
     if(s.d.id==="renv"&&lpRenGap({municipalities:currentMunicipality}))line.textContent+=" · cobertura municipal por confirmar";
     if(s.d.id==="ranv"&&lpRanGap({municipalities:currentMunicipality}))line.textContent+=" · cobertura municipal por confirmar";
@@ -4422,9 +4559,29 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         failures.add("crus");answers.delete("crus");
         crusRow.replaceWith(hitRow("PDM / CRUS",crusUnreadable?"Não foi possível interpretar os dados recebidos.":"Não verificado — fonte indisponível"));
       }}];
-    const layers=lpDetail("Incidências no terreno","lp-land-detail lp-land-hits");areaOut.append(layers);const areaAudit=lpDetail("Camadas sem interseção ou não verificadas","lp-audit lp-area-audit");areaOut.append(areaAudit);const areaPending=lpEl("p","lp-note","A consultar "+chosen.length+" camadas adicionais…");areaOut.insertBefore(areaPending,areaAudit);let areaDone=0,areaUnavailable=0;for(const s of chosen){const row=hitRow(s.d.label,"A consultar…");areaAudit.append(row);work.push(async()=>{try{
+    const layers=lpDetail("Incidências no terreno","lp-land-detail lp-land-hits");areaOut.append(layers);const areaAudit=lpDetail("Camadas sem interseção ou não verificadas","lp-audit lp-area-audit"),areaCopyNote=lpEl("p","lp-note"),areaCopies=new Map();areaCopyNote.hidden=true;areaOut.append(areaAudit,areaCopyNote);const areaPending=lpEl("p","lp-note","A consultar "+chosen.length+" camadas adicionais…");areaOut.insertBefore(areaPending,areaAudit);let areaDone=0,areaUnavailable=0;for(const s of chosen){const row=hitRow(s.d.label,"A consultar…");areaAudit.append(row);work.push(async()=>{try{
       let data;if(s.d.type==="wfs")data=await readLayer(s.d.id,()=>wfsFeatures(s,bb,signal));else if(["ogc","local"].includes(s.d.type))data=await readLayer(s.d.id,()=>ogcFeatures(s,s.d.linear?lpLineQueryBox(bb):bb,signal));else if(s.d.type==="arc"||s.d.type==="arcDiscover")data=await readLayer(s.d.id,()=>arcFeatures(s,bb,"esriGeometryEnvelope",signal));else{if(seq===areaSeq)row.replaceWith(hitRow(s.d.label,"Visualização apenas — sem geometria vetorial para calcular área."));return;}
       if(seq!==areaSeq)return;
+      // Cópia servida antes do oficial: o perímetro espera até 8 s pela confirmação. Se o oficial a desmentir, a camada é lida de novo só no oficial.
+      if(data.confirm){
+        const copied=data,ok=await Promise.race([copied.confirm,new Promise(r=>setTimeout(r,8000,null))]);
+        if(seq!==areaSeq)return;
+        if(ok===false){answers.delete(s.d.id);data=await readLayer(s.d.id,()=>arcFeatures(s,bb,"esriGeometryEnvelope",signal));if(seq!==areaSeq)return;}
+        else copied.confirm.then(late=>{
+          if(late!==false||seq!==areaSeq)return;
+          // Divergência depois do prazo: a camada fica por confirmar no resumo e no PDF.
+          answers.delete(s.d.id);failures.add(s.d.id);
+          const entry=areaData.get(s.d.id);if(entry)entry.limited=true;
+          const text=" «"+s.d.label+"»: a cópia difere do serviço oficial. Repita a análise para confirmar.";
+          areaCopyNote.textContent=lpMirrorLine(areaCopies)+text;
+          if(lpAreaSnapshot?.seq===seq){
+            if(!lpAreaSnapshot.missing.includes(s.d.label))lpAreaSnapshot.missing.push(s.d.label);
+            for(const hit of lpAreaSnapshot.hits)if(hit.d===s.d)hit.limited=true;
+            lpAreaSnapshot.copyNote=lpMirrorLine(areaCopies)+text;lpQuickRefresh();
+          }
+        });
+      }
+      if(data.mirror){areaCopies.set(s.d.label,data.mirror);areaCopyNote.textContent=lpMirrorLine(areaCopies);areaCopyNote.hidden=false;}
       const coverage={municipalities:[...munis]};
       const gap=s.d.id==="ranv"?lpRanGap(coverage):s.d.id==="renv"?lpRenGap(coverage):s.d.id==="renl"&&(lpRenGap(coverage)||lpRenLineNote(coverage));
       if(s.d.linear){
@@ -4477,7 +4634,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         exactLot.properties=lpJoinPalmelaLots([exactLot],covering)[0].properties;
       }
       const requestedUse=(previous?.parcel===parcel&&previous.use)||cad?.use||lotOrigin?.use||"";
-      lpAreaSnapshot={seq,requestedUse,total,lotOverlap,cad,lotOrigin,crusFailed,crusUnreadable,crusPartial:!!crusData?.limited,sourceGaps,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,covering:x.covering,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(chosen)};
+      lpAreaSnapshot={seq,copyNote:lpMirrorLine(areaCopies),requestedUse,total,lotOverlap,cad,lotOrigin,crusFailed,crusUnreadable,crusPartial:!!crusData?.limited,sourceGaps,municipalGaps,residuals,exactLot,municipalities:[...munis],zones:zoneRules,complete:crusComplete,covered:zoneCoverage,overlap:zoneOverlap,center:t.centroid(parcel).geometry.coordinates,totalSources:chosen.length,hits:[...areaData.values()].filter(x=>x.linearHit||x.g&&t.area(x.g)>.01).map(x=>({d:x.d,features:x.features,covering:x.covering,area:x.g?t.area(x.g):null,clippedGeometry:x.g?.geometry,limited:x.limited,planning:lpRegimeSensitive(x.d)&&!/medidas preventivas|suspens/i.test(x.d.label)})),missing:chosen.filter(x=>!areaData.has(x.d.id)||areaData.get(x.d.id).limited).map(x=>x.d.label),secondary:lpSecondaryLabels(chosen)};
       lpZoneReserves(t,lpAreaSnapshot);
       if(lotOrigin){
         lotOrigin.matched=!!exactLot&&!exactLot.properties.lpPermitConflict&&lpLotKey(exactLot,lpAreaSnapshot)===lotOrigin.key&&!lpMissingLots(lpAreaSnapshot);
@@ -8851,6 +9008,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(layerDetails.childElementCount){layerDetails.prepend(lpEl("h2","","Camadas sem verificação completa"));report.append(layerDetails);}
    links.render(report);
    if(report.querySelector('[data-legal-level="verified-local"]'))report.append(lpEl("p","lp-r-note","Algumas ligações abrem a disposição indexada, com acesso à publicação oficial."));
+   if(ctx.copyNote)report.append(lpEl("p","lp-r-small",ctx.copyNote));
    report.append(lpEl("p","lp-r-note","Triagem preliminar, não vinculativa. A ausência de incidências não exclui condicionantes nem comprova direitos de construção."));
  }
 

@@ -1035,4 +1035,107 @@ for(const mu of c.municipalities){
  }
  out.push({municipio:mu.municipio,observed:mu.rows.length,matched,interpreted,contextOnly:context,partial:!mu.completePages,unmatched});
 }
+// Cartografia própria: índice, quadrículas e regras de reserva e corrida.
+{
+ const base='data/cartografia/',indice=read(base+'indice.json');
+ const expected=JSON.stringify(indice,null,1)+'\n';
+ assert.equal(fs.readFileSync(base+'indice.json','utf8'),expected);
+ let bytes=0;
+ for(const [fonte,m] of Object.entries(indice)){
+  const manifest=Object.values(read(base+m.c+'/manifest.json')).find(x=>x.fonte===fonte),index=read(base+m.c+'/'+m.s+'/index.json'),have=new Set(index.calc);
+  assert.equal(manifest.fonte,fonte);assert.equal(manifest.recolhido,m.data);assert.ok(['reserva','corrida'].includes(m.modo));
+  const fids=new Set();
+  for(const key of index.calc){
+   const file=base+m.c+'/'+m.s+'/calc/'+key+'.geojson',size=fs.statSync(file).size;bytes+=size;
+   for(const f of read(file).features)fids.add(f.properties._fid);
+   assert.ok(size<50e6,fonte+' '+key);
+   // Uma quadrícula subdividida nunca coexiste com a quadrícula-mãe.
+   let [n,x,y]=key.split('_').map(Number);
+   while(n>0){n--;x=Math.floor(x/2);y=Math.floor(y/2);assert.ok(!have.has(n+'_'+x+'_'+y),fonte+' '+key);}
+  }
+  // A cópia tem todos os elementos da fonte. Uma camada com registos sem geometria fica só no oficial.
+  assert.equal(fids.size,manifest.elementos,fonte);
+ }
+ assert.ok(bytes<400e6,'cartografia própria acima do orçamento');
+ assert.ok(!Object.keys(indice).some(k=>/SIG\/MapServer\/298$|MapServer\/298$/.test(k)&&/montijo/.test(k)),'mcult só no oficial');
+ const calls=[];
+ const c=vm.createContext({console:{warn(){}},setTimeout:(f,ms,...a)=>setTimeout(f,ms/50,...a),clearTimeout,Promise,Symbol,
+  get:async(url)=>{calls.push(url);return read(url);},setStatus(){}});
+ const cut=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
+ vm.runInContext(cut('  function lpRingPosition(','  // A margem recupera candidatos')+cut(' const lpMirrorBase=',' async function arcFeatures(')+';globalThis.api={lpMirrorRead,lpMirrorKeys,lpArcSource,lpMirrorLine,lpMirrorLog,lpMirrorDiverged,lpBoxTouches};',c);
+ const augiUrl='https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/dgt_augi/FeatureServer',augi=indice[augiUrl+'/0'];
+ assert.equal(augi.modo,'reserva');
+ // Ponto interior de uma AUGI da cópia (Quinta de São João das Areias, Loures) e ponto sem AUGI (Baixa de Lisboa).
+ const tile=read(base+'nacional-dgt/augi/calc/0_-228_969.geojson'),sample=tile.features.find(f=>f.properties.nome==='QUINTA DE SÃO JOÃO DAS AREIAS 1');
+ const ring=sample.geometry.coordinates[0],cx=ring.reduce((s,p)=>s+p[0],0)/ring.length,cy=ring.reduce((s,p)=>s+p[1],0)/ring.length;
+ const inside=await c.api.lpMirrorRead(augi,cx+','+cy,'esriGeometryPoint');
+ assert.ok(inside.features.some(f=>f.properties.nome===sample.properties.nome&&!('_fid' in f.properties)));
+ assert.equal((await c.api.lpMirrorRead(augi,'-9.1393,38.7103','esriGeometryPoint')).features.length,0);
+ // Um elemento cortado por várias quadrículas volta inteiro e uma só vez.
+ const fire=indice['https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer/106'];
+ assert.equal(fire.modo,'corrida');
+ const wide=await c.api.lpMirrorRead(fire,'-9.125,38.86,-9.075,38.9','esriGeometryEnvelope');
+ const ids=wide.features.map(f=>f.properties.OBJECTID);
+ assert.ok(ids.length>10&&new Set(ids).size===ids.length);
+ assert.ok(wide.features.some(f=>f.geometry.type==='MultiPolygon'));
+ const sq={type:'Polygon',coordinates:[[[0,0],[2,0],[2,2],[0,2],[0,0]]]};
+ assert.equal(c.api.lpBoxTouches(sq,[3,3,4,4]),false);
+ assert.equal(c.api.lpBoxTouches(sq,[.5,.5,1,1]),true);
+ assert.equal(c.api.lpBoxTouches(sq,[1.5,1.5,3,3]),true);
+ assert.equal(c.api.lpBoxTouches(sq,[-1,-1,3,3]),true);
+ await assert.rejects(c.api.lpMirrorRead(fire,'-9.5,38.4,-8.6,39.1','esriGeometryEnvelope'),/demasiado grande/);
+ // Cópia nacional recortada à AML: fora do recorte (leste do Montijo, Alentejo) não responde.
+ assert.deepEqual(augi.area,[-9.55,38.35,-8.55,39.1]);
+ await assert.rejects(c.api.lpMirrorRead(augi,'-8.52,38.75','esriGeometryPoint'),/Fora da área/);
+ await assert.rejects(c.api.lpMirrorRead(augi,'-8.6,38.7,-8.5,38.8','esriGeometryEnvelope'),/Fora da área/);
+ // Reserva: o oficial que responde por inteiro prevalece; se falhar ou vier parcial, serve a cópia.
+ const s={d:{id:'augiDgt',url:augiUrl}},pt=cx+','+cy,fc=features=>({type:'FeatureCollection',features});
+ assert.equal((await c.api.lpArcSource(s,0,async()=>fc([]),pt,'esriGeometryPoint')).lpMirror,undefined);
+ assert.equal((await c.api.lpArcSource(s,0,async()=>{throw Error('certificado');},pt,'esriGeometryPoint')).lpMirror?.s,augi.s);
+ assert.equal((await c.api.lpArcSource(s,0,async()=>({...fc([]),exceededTransferLimit:true}),pt,'esriGeometryPoint')).lpMirror?.s,augi.s);
+ await assert.rejects(c.api.lpArcSource(s,9,async()=>{throw Error('sem cópia');},pt,'esriGeometryPoint'),/sem cópia/);
+ await assert.rejects(c.api.lpArcSource({d:{...s.d,where:"x=1 OR y=2"}},0,async()=>{throw Error('filtro');},pt,'esriGeometryPoint'),/filtro/);
+ // O filtro do serviço repete-se sobre a cópia; um campo que a cópia não tenha deixa a camada sem cópia.
+ const filtered=w=>c.api.lpArcSource({d:{...s.d,where:w}},0,async()=>{throw Error('oficial');},pt,'esriGeometryPoint');
+ assert.equal((await filtered("municipio = 'Loures'")).features.length,inside.features.length);
+ assert.equal((await filtered("municipio <> 'Loures'")).features.length,0);
+ await assert.rejects(filtered("MUNICIPIO = 'Loures'"),/oficial/);
+ // Seixal: várias camadas do serviço partilham os mesmos elementos, distinguidos pelo título (TI).
+ const sx='https://sig.cm-seixal.pt/arcgis/rest/services/SERV_GEST_TERRITORIO_INTER/MapServer',ren=indice[sx+'/641'];
+ assert.equal(ren.s,indice[sx+'/643'].s);
+ const sbox='-9.12,38.6,-9.09,38.63',failing=async()=>{throw Error('oficial');};
+ const titled=await c.api.lpArcSource({d:{id:'sren',url:sx,arcTitle:'Reserva Ecológica Nacional'}},641,failing,sbox,'esriGeometryEnvelope');
+ const ranTitled=await c.api.lpArcSource({d:{id:'sran',url:sx,arcTitle:'Reserva Agrícola Nacional'}},643,failing,sbox,'esriGeometryEnvelope');
+ assert.ok(titled.features.length&&ranTitled.features.every(f=>f.properties.TI==='Reserva Agrícola Nacional'));
+ assert.ok(titled.features.every(f=>f.properties.TI==='Reserva Ecológica Nacional'));
+ // Prazos encurtados 50 vezes neste teste: corrida 30 ms, reserva 80 ms.
+ // Reserva com o oficial lento: serve a cópia e a confirmação chega depois.
+ const slow=(v,ms=120)=>()=>new Promise(r=>setTimeout(r,ms,v));
+ const late=await c.api.lpArcSource(s,0,slow(fc(inside.features.map(f=>({...f})))),pt,'esriGeometryPoint');
+ assert.equal(late.lpMirror?.s,augi.s);assert.equal(await late.lpConfirm,true);
+ const lateDiff=await c.api.lpArcSource({d:{id:'forestDgt',url:'https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/Regime_florestal/FeatureServer'}},1562,slow(fc([{geometry:{type:'Polygon'},properties:{fid:1}}])),'-9.1393,38.7103','esriGeometryPoint');
+ assert.equal(lateDiff.features.length,0);assert.equal(await lateDiff.lpConfirm,false);
+ assert.equal(c.api.lpMirrorLog.length,1);
+ // Corrida: o oficial que responde dentro do prazo prevalece e confirma a cópia; se demorar ou falhar, serve a cópia.
+ const ls={d:{id:'loFire',url:'https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer'}},lp='-9.1,38.88';
+ const here=(await c.api.lpMirrorRead(fire,lp,'esriGeometryPoint')).features;
+ assert.equal((await c.api.lpArcSource(ls,106,async()=>fc(here),lp,'esriGeometryPoint')).lpMirror,undefined);
+ const raced=await c.api.lpArcSource(ls,106,slow(fc(here),60),lp,'esriGeometryPoint');
+ assert.equal(raced.lpMirror?.s,fire.s);assert.equal(await raced.lpConfirm,true);
+ assert.equal((await c.api.lpArcSource(ls,106,async()=>{throw Error('fora de serviço');},lp,'esriGeometryPoint')).lpMirror?.s,fire.s);
+ assert.equal(c.api.lpMirrorLog.length,1);
+ // Mesmo número de elementos com identificadores diferentes também é divergência.
+ const other=here.length?here.map(f=>({...f,properties:{...f.properties,OBJECTID:-1}})):[{geometry:{type:'Polygon'},properties:{}}];
+ const disputed=await c.api.lpArcSource(ls,106,async()=>fc(other),lp,'esriGeometryPoint');
+ assert.equal(disputed.lpMirror,undefined);
+ await new Promise(r=>setTimeout(r,30));
+ assert.equal(c.api.lpMirrorLog.length,2);
+ // Depois da divergência, a camada usa só o oficial nesta sessão.
+ await assert.rejects(c.api.lpArcSource(ls,106,async()=>{throw Error('só oficial');},lp,'esriGeometryPoint'),/só oficial/);
+ // Linhas e pontos também são filtrados pela caixa.
+ assert.equal(c.api.lpBoxTouches({type:'LineString',coordinates:[[0,0],[2,2]]},[3,0,4,1]),false);
+ assert.equal(c.api.lpBoxTouches({type:'LineString',coordinates:[[0,0],[2,2]]},[.9,.9,1.1,1.1]),true);
+ assert.equal(c.api.lpBoxTouches({type:'Point',coordinates:[5,5]},[0,0,1,1]),false);
+ assert.match(c.api.lpMirrorLine(new Map([['AUGI — levantamento DGT 2024',augi]])),/cópia própria de 17\/12\/2026.*1 camada da DGT/);
+}
 console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,manualMunicipalityChecks:review.municipalities.length,realDocumentCases:review.realDocumentCases.length,inventoryRecords:inventory.length,coverage:out},null,2));
