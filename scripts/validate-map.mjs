@@ -27,6 +27,17 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
 {const flagged=r.rules.filter(x=>x&&x.envolvente);assert.equal(flagged.length,14);
  for(const x of flagged){assert.equal(x.automaticCapacity,false,x.id);assert.match(x.envolvente.basis,/^Art\. \d+\.º/u);assert(x.article.includes(x.envolvente.basis.match(/\d+\.º/u)[0])||/–/u.test(x.article),x.id);
   if('maxFloors' in x.envolvente)assert(Number.isInteger(x.envolvente.maxFloors)&&x.envolvente.maxFloors>0);}}
+// Cenário pela regra: só valores conferidos regra a regra, que também constam do que a ficha mostra.
+{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,52);
+ for(const x of withScenario){const c=x.cenario,shown=x.metrics.map(m=>m.join(' ')).join(' · '),has=n=>shown.includes(String(n).replace('.',','));
+  assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id);assert.equal(typeof c.loteamento,'boolean',x.id);
+  assert(c.indice||c.ocupacao&&c.pisos,x.id);
+  if(c.indice){assert(c.indice[1]>0&&c.indice[1]<=5,x.id);assert(has(c.indice[1])||has(c.indice[1].toFixed(2))||has(c.indice[1].toFixed(1)),x.id+' índice fora das métricas');}
+  if('ocupacao' in c)assert(c.ocupacao>0&&c.ocupacao<=1&&(has(Math.round(c.ocupacao*100)+'%')||has(c.ocupacao)||has(c.ocupacao.toFixed(2))),x.id+' ocupação');
+  if('pisos' in c)assert(Number.isInteger(c.pisos)&&has(c.pisos),x.id+' pisos');
+  if('densidade' in c)assert(c.densidade>0&&has(c.densidade),x.id+' densidade');
+  assert(Array.isArray(c.usos)&&c.usos.length&&c.usos.every(u=>['habitacao','comercio / servicos','industria / logistica','turismo','outro / a definir'].includes(u)),x.id+' usos');
+  if('base' in c)assert(['bruta','lote','categoria'].includes(c.base),x.id);}}
 const {records:sheets,instrumentIndex}=read('data/aml-plan-catalog.json');
 assert.equal(instrumentIndex.source,'https://snit-sgt.dgterritorio.gov.pt/api/Instrument/GetInstrumentsAsync');
 assert.equal(new Set(instrumentIndex.regionsMunicipalitiesSelected).size,18);
