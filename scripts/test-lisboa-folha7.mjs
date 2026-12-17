@@ -8,6 +8,7 @@ const env=vm.createContext({crypto,TextEncoder,AbortSignal,turfLoad:async()=>tur
   lpParkingMunicipality:()=>'lisboa',lpZoneGap:()=>false,lpLisbonParkingBlock:c=>c.block});
 const end=html.indexOf('\n  }',html.indexOf('function lpOnSegment'))+4;
 vm.runInContext(html.slice(html.indexOf('function lpRingPosition'),end),env);
+vm.runInContext(html.slice(html.indexOf('function lpNearEdge'),html.indexOf(' // Ponto: aplica a qualificação de 2026')),env);
 vm.runInContext(html.slice(html.indexOf('let lpLxData'),html.indexOf('function lpLxShow')),env);
 const d=await env.lpLxLoad();
 for(const [x,y,z] of [[-9.099,38.768,'A'],[-9.098789,38.769731,'B'],[-9.128747,38.731566,'C'],[-9.14,38.73,'D'],[-9.145319,38.717546,'faixa'],[-9.099266,38.775237,null],[...d.A.coordinates[0][0][0],null]]){

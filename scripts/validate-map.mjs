@@ -244,7 +244,7 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
    data_pub_origem:"2025-01-28T00:00:00",registo_ou_deposito:"03.15.12/PDM/03/2025/20",
    categoria_2021:"Espaço Verde",designacao_no_plano:"Solo Urbano - Espaços Verdes de Recreio e Lazer"};
  const change=(override,id=old.fid)=>env.lpChange2026({id,properties:{...old,...override}});
- assert.equal(change({}),"parcial");
+ assert.equal(change({})[3],null);
  for(const key of Object.keys(old))assert.equal(change({[key]:null}),null,key);
  assert.equal(change({},202528),null);
  assert.equal(change({area_ha:2.58544}),null);
@@ -252,8 +252,20 @@ const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitac
  const marked=env.lpMarkedZone(old,["parcial"]);
  assert.equal(env.lpZoneGap({p:old}),null);
  assert.equal(env.testRule(marked,null),null);
- assert.match(env.lpZoneGap({p:marked}).message,/só parte da zona verde/);
+ assert.match(env.lpZoneGap({p:marked}).message,/parte desta zona verde/);
  assert.equal(env.reportDecision({...base,zones:[{p:marked}]}).status,"Viabilidade não determinada");
+ // Carta C2.1 de 2026 comparada com a CRUS de 2025: sem aviso de versão fora do limite alterado.
+ assert.equal(env.lpLegalVersion(old).latest,"");
+ assert.equal(env.lpLegalVersion(marked).latest,"2026-09-30");
+ assert.equal(env.lpLegalVersion({...old,registo_ou_deposito:"03.15.12/PDM/01/2024/1"}).latest,"2026-09-30");
+ vm.runInContext(html.slice(html.indexOf('function lpRingPosition('),html.indexOf('function lpOgcMatchedCount(')),env);
+ const square={type:"Polygon",coordinates:[[[-8.873,38.531],[-8.868,38.531],[-8.868,38.534],[-8.873,38.534],[-8.873,38.531]]]};
+ const at=(x,y)=>env.lpSetubalPoint2026({id:old.fid,geometry:square,properties:old},x,y);
+ assert.equal(at(-8.8707249,38.5324418).designacao_no_plano,"Solo Urbano - Espaços Centrais Consolidados");
+ assert.equal(at(-8.8695927,38.5323143).designacao_no_plano,old.designacao_no_plano);
+ assert.equal(env.lpZoneRevised({p:at(-8.8695927,38.5323143)}),false);
+ assert.equal(env.lpZoneRevised({p:at(-8.8700066,38.5324618)}),true);
+ assert.equal(at(-8.9,38.5),old);
 }
 {
   // Registos do SIG municipal. Só a sobreposição é simulada neste teste.
