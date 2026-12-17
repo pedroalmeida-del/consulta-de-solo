@@ -181,6 +181,7 @@ m=M({missing:['REN — área vetorial']});assert.equal(m.level,'confirmar');asse
 m=M({hits:[{...h('aero','Servidões aeronáuticas',1000),limited:true}]});assert.equal(m.level,'confirmar');
 m=M({missing:['REN — área vetorial'],hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');
 m=M({zones:[z(),z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'})],hits:[h('renv','REN — área vetorial',300)]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/falta localizá-la face à parte urbana/);
+m=M({complete:false,zones:[z(),z({municipio:'SINTRA'})]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);assert.equal(M({complete:false}),null);
 m=M({hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/CCDR LVT/);
 m=M({hits:[h('renv','REN — área vetorial',200)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Agrícola'})],hits:[h('renv','REN — área vetorial',1000)]});assert.equal(m.level,'nao');
