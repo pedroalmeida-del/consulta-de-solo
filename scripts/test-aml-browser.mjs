@@ -1962,8 +1962,15 @@ async function verifyAdjacentLots({page,state}){
     state.lotLayers[3]=[{...parcel,properties:{...parcel.properties,id_lote:'L-004/84_66'}}];
     await analyse();
     assert.equal(await card.locator('.lp-lot-document').count(),0);
+    // Sobreposição residual com o vizinho (até 0,01 m²), como no serviço real de Palmela: continua a ser um só lote.
+    const sliver=structuredClone(lots[0]);
+    for(const a of sliver.geometry.coordinates[0])a[0]+=.00000001;
+    state.lotLayers[3]=[sliver,parcel];
+    await analyse();
+    assert.equal(await card.locator('.lp-lot-document').count(),1);
+    assert.doesNotMatch(await card.innerText(),/O limite cruza vários lotes no mapa/);
     const overlap=structuredClone(lots[0]);
-    for(const a of overlap.geometry.coordinates[0])a[0]+=.00000001;
+    for(const a of overlap.geometry.coordinates[0])a[0]+=.000002;
     state.lotLayers[3]=[overlap,parcel];
     await analyse();
     assert.equal(await card.locator('.lp-lot-document').count(),0);
