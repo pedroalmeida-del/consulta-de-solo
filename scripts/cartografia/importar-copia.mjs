@@ -2,14 +2,18 @@
 // Importa para data/cartografia as quadrículas «calc» das camadas que a app consulta por ArcGIS ou OGC API (com «mirror»).
 // Origem: pasta produzida por scripts/cartografia/mirror_arcgis.py (um diretório por conjunto, com manifest.json).
 // Só entram camadas cuja fonte coincide com uma camada da app. Camadas com o mesmo conteúdo (sha256) guardam-se uma vez.
-// Uso: node scripts/cartografia/importar-copia.mjs <pasta-de-origem>
+// «Cópia pura»: --todas importa todas as camadas de todos os conjuntos da origem; --conjuntos a,b importa todas as camadas só desses conjuntos
+// (camadas que a app ainda não consulta por serviço). Nos restantes conjuntos só entram camadas que a app usa.
+// Nunca apaga: o que já está publicado e não vem na origem (conjuntos, camadas, quadrículas) fica como está.
+// Uso: node scripts/cartografia/importar-copia.mjs <pasta-de-origem> [--todas | --conjuntos=a,b]
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import {fileURLToPath} from "node:url";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const origem=process.argv[2];
+const args=process.argv.slice(2),origem=args.find(a=>!a.startsWith("--"));
+const todas=args.includes("--todas"),puros=new Set((args.find(a=>a.startsWith("--conjuntos="))||"").slice(12).split(",").filter(Boolean));
 if(!origem||!fs.existsSync(origem)){console.error("Indicar a pasta de origem das cópias.");process.exit(2);}
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 function appArcSources(html){
@@ -32,13 +36,20 @@ for(const conjunto of fs.readdirSync(origem).sort()){
   const file=path.join(origem,conjunto,"manifest.json");
   if(!fs.existsSync(file))continue;
   // Recolha com falhas: o conjunto mantém a versão publicada por inteiro.
-  if(fs.existsSync(path.join(origem,conjunto,"FALHAS.json"))){console.warn(`Mantida a versão anterior: ${conjunto} tem falhas de recolha`);continue;}
+  const pura=todas||puros.has(conjunto);
+  // Em «cópia pura» só as camadas listadas em FALHAS.json ficam de fora; as restantes (e as já publicadas) não são afetadas.
+  const falhadas=new Set();
+  if(fs.existsSync(path.join(origem,conjunto,"FALHAS.json"))){
+    const f=JSON.parse(fs.readFileSync(path.join(origem,conjunto,"FALHAS.json"),"utf8"));
+    if(!pura||!f||typeof f!=="object"||Array.isArray(f)||!Object.keys(f).length){console.warn(`Mantida a versão anterior: ${conjunto} tem falhas de recolha`);continue;}
+    for(const k of Object.keys(f)){falhadas.add(k);console.warn(`Não importada: ${conjunto}/${k} falhou na recolha`);}
+  }
   const manifest=JSON.parse(fs.readFileSync(file,"utf8")),out={},bySha=new Map(),writes=[],dir=path.join(dest,conjunto);
   const publicado=fs.existsSync(path.join(dir,"manifest.json"))?JSON.parse(fs.readFileSync(path.join(dir,"manifest.json"),"utf8")):{};
   let falha="";
   // 1.ª fase: validar todas as camadas do conjunto sem escrever nada no destino.
   for(const [slug,m] of Object.entries(manifest)){
-    if(!wanted.has(m.fonte))continue;
+    if(falhadas.has(slug)||!pura&&!wanted.has(m.fonte))continue;
     const indexFile=path.join(origem,conjunto,slug,"index.json");
     if(!m.sha256)continue;
     if(!fs.existsSync(indexFile)){falha=`${conjunto}/${slug} sem quadrículas novas`;break;}
@@ -53,13 +64,19 @@ for(const conjunto of fs.readdirSync(origem).sort()){
     if(fids.size!==m.elementos){
       // Camada já publicada que muda de contagem é falha: não se apaga a cópia publicada.
       if(publicado[slug]){falha=`${conjunto}/${slug} publicada tem ${publicado[slug].elementos} elementos e a recolha nova ${fids.size} de ${m.elementos}`;break;}
-      console.warn(`Fica só no oficial: ${conjunto}/${slug} tem ${fids.size} de ${m.elementos} elementos na cópia`);continue;
+      console.warn(`${pura?"Não importada":"Fica só no oficial"}: ${conjunto}/${slug} tem ${fids.size} de ${m.elementos} elementos na cópia`);continue;
     }
     bySha.set(m.sha256,slug);
     writes.push({slug,index,tiles});out[slug]={...entry,dados:slug};
   }
   if(falha){console.error(`ERRO, mantida a versão anterior: ${falha}`);erros.push(falha);continue;}
   if(!Object.keys(out).length)continue;
+  // Uma camada publicada que partilha quadrículas (dados) com outra que vai mudar não pode ficar com dados diferentes dos seus.
+  for(const {slug} of writes){
+    const sha=out[slug].sha256,dependente=Object.entries(publicado).find(([k,p])=>!out[k]&&p.dados===slug&&p.sha256!==sha);
+    if(dependente){falha=`${conjunto}/${slug} é partilhada pela camada publicada ${dependente[0]}, que não vem na origem`;break;}
+  }
+  if(falha){console.error(`ERRO, mantida a versão anterior: ${falha}`);erros.push(falha);continue;}
   // 2.ª fase: escrever.
   for(const {slug,index,tiles} of writes){
     const target=path.join(dir,slug);
@@ -68,9 +85,9 @@ for(const conjunto of fs.readdirSync(origem).sort()){
     fs.writeFileSync(path.join(target,"index.json"),JSON.stringify({tile_graus:index.tile_graus,niveis:index.niveis,calc:index.calc}));
     copied++;
   }
-  // Retira camadas que deixaram de ser usadas.
-  for(const name of fs.existsSync(dir)?fs.readdirSync(dir):[])if(name!=="manifest.json"&&!Object.values(out).some(m=>m.dados===name))fs.rmSync(path.join(dir,name),{recursive:true,force:true});
-  fs.writeFileSync(path.join(dir,"manifest.json"),JSON.stringify(out,null,1)+"\n");
+  // Nunca se apaga nada: as camadas publicadas que não vêm na origem mantêm-se no manifesto e em disco.
+  fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,"manifest.json"),JSON.stringify({...publicado,...out},null,1)+"\n");
 }
 console.log("Camadas copiadas:",copied,"·",(bytes/1e6).toFixed(1),"MB");
 if(erros.length){console.error(`Importação com ${erros.length} conjunto(s) mantido(s) na versão anterior.`);process.exit(1);}

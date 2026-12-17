@@ -2647,7 +2647,7 @@ async function verifyFireClass({page,select,state}){
       assert.match(await page.locator('#lp-operation-live').innerText(),missing?/classe de incêndio rural está por confirmar/:/Indique a área|Com ressalva · Perigosidade de incêndio rural/);
       await page.locator('#lp-report-generate').click();await report.waitFor();
       assert.equal(await report.locator(gap).count(),Number(missing));
-      if(missing)assert.equal(await report.locator('.lp-moita-lot').count(),0);
+      if(missing)assert.equal(await report.locator('.lp-moita-lot').count(),0);else if(await report.locator('.lp-moita-lot').count())assert.match(await report.innerText(),/Com ressalva · Perigosidade de incêndio rural/);
       if(!missing)assert.match(await report.innerText(),/Muito Baixa/);
       await closeDialogs(page);
       const land=await imported();

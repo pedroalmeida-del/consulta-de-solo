@@ -1,0 +1,133 @@
+{
+ "entidade": "DGT (SRUP: servidões e restrições de utilidade pública, OGC API Features oficial)",
+ "licenca": "Reutilização declarada pelo utilizador em 2026-12-17 (docs/autorizacao-reutilizacao-dados.md); manter atribuição à DGT. Ato e data por elemento em serv_lei e serv_data.",
+ "bbox": [
+  -9.6,
+  38.3,
+  -8.4,
+  39.1
+ ],
+ "nota": "Usar o filtro bbox da AML em vez de municipio: o filtro municipio subestima (ZEC, áreas protegidas de Cascais e Sintra davam 0) e depende da coleção (maiúsculas ou Título). A API devolve no máximo 200 por página: fetch_ogc de mirror_arcgis.py tem limit=500 e pára quando uma página traz menos de 500, por isso truncava aos primeiros 200. Correção: limit=200, ou parar só com página vazia / offset>=numberMatched.",
+ "layers": [
+  {
+   "slug": "areas-protegidas",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_areas_protegidas",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "zec",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_zec",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "zpe",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_zpe",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "aeronautica",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_aeronautica",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "albufeiras",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_albufeiras",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "aquiferos",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_aquiferos",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "arvores-areal",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_arvores_areal",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "arvores-point",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_arvores_point",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "defesa-militar",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_defesa_militar",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "defesa-militar-zonas",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_defesa_militar_zonas",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "rede-eletrica",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_rede_eletrica",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "rede-ferroviaria",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_rede_ferroviaria",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "rede-ferroviaria-estacoes",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_rede_ferroviaria_estacoes",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "rede-viaria",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_rede_viaria",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  },
+  {
+   "slug": "marcos-geod",
+   "ogcapi": "https://ogcapi.dgterritorio.gov.pt/collections/srup_marcos_geod",
+   "param": "bbox",
+   "valores": [
+    "-9.60,38.30,-8.40,39.10"
+   ]
+  }
+ ]
+}

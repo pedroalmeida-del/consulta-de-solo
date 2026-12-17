@@ -149,7 +149,7 @@ assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===ex
 const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
 vm.runInContext(fields,env);
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;this.hierarchy=lpHierarchy;this.planAnswer=lpPlanAnswer;this.dedupPlans=lpDedupPlans;this.planRules=lpPlanRules;this.planRuleRows=lpPlanRuleRows;this.planRuleNote=lpPlanRuleNote;this.ruleTheoryGate=lpRuleTheoryGate;this.parecer=lpParecer;this.coverage=lpCoverage;this.coverageLines=lpCoverageLines;this.zoneList=lpZoneList;this.planEdge=lpPlanEdge;this.capacityReason=lpCapacityReason;this.caveatNote=lpCaveatNote;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;this.hierarchy=lpHierarchy;this.planAnswer=lpPlanAnswer;this.dedupPlans=lpDedupPlans;this.planRules=lpPlanRules;this.planRuleRows=lpPlanRuleRows;this.planRuleNote=lpPlanRuleNote;this.ruleTheoryGate=lpRuleTheoryGate;this.parecer=lpParecer;this.coverage=lpCoverage;this.coverageLines=lpCoverageLines;this.zoneList=lpZoneList;this.planEdge=lpPlanEdge;this.planBare=lpPlanBare;this.meeting=lpMeeting;this.meetingLine=lpMeetingLine;this.meetingDocs=lpMeetingDocList;this.capacityReason=lpCapacityReason;this.caveatNote=lpCaveatNote;',env);
 vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
 vm.runInContext(html.match(/const lpAmlMunis=new Set\([^\n]*/)[0],env);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
@@ -165,6 +165,30 @@ v=env.coverage({municipalities:['loures','oeiras'],sourceIds:all.filter(x=>x!=='
 assert(v.unqueried.includes('REN'));assert(v.unqueried.includes('Loures · Zonas de proteção de imóveis classificados'));assert(!v.unqueried.some(x=>/Planos de pormenor/.test(x)));assert.equal(v.noData.length,0);
 assert.equal(env.coverage({municipalities:['palmela'],sourceIds:all,missing:[],hits:[],pending:2},defs).unqueried.length,0);
 assert.equal(env.coverageLines({unqueried:[],noData:[]}).length,0);
+// Plano em vigor sem regras lidas: a ficha diz o nome e dá a ligação ao diploma; nunca inventa regras.
+{const pd={"732":{nome:"Plano X",diploma:"DR · 1998",diplomaUrl:"https://snit-mais.dgterritorio.gov.pt/x.pdf",vigencia:"incerto",nota:"O SNIT regista revisão."},"1":{nome:"Y",zonas:[{zona:"A"}]}},c={hits:[{d:{id:"snitpp"},features:[{properties:{idigt:732}},{properties:{idigt:1}}]}]};
+const b=env.planBare(c,pd);assert.equal(b.length,1);assert.match(b[0].text,/^Plano X: plano em vigor segundo o SNIT\..*Vigência por confirmar na Câmara: O SNIT regista revisão\./);assert.equal(b[0].url,pd["732"].diplomaUrl);assert.equal(env.planBare(c,null).length,0);
+assert.match(env.planRuleNote({versao:"v",auditado:false,vigencia:"suspensão parcial (a confirmar)",nota:"Parcelas P4 a P7 suspensas.",confianca:"baixa",confirmarArt199:true}),/Vigência por confirmar na Câmara: Parcelas P4 a P7 suspensas\..*confiança baixa.*art\. 199/);}
+// «É preciso reunião na câmara?»: três níveis; pareceres de entidades vão para os documentos e não sobem o nível.
+{const z=(extra={},area=1000)=>({area,versionUnique:true,p:{municipio:'PALMELA',classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1',...extra}});
+const C=(o={})=>({zones:[z()],hits:[],missing:[],complete:true,point:false,total:1000,municipalities:['palmela'],...o}),M=o=>{const c=C(o);return env.meeting(c,env.reportDecision({...c,operation:'Construção nova'}));};
+const h=(id,label,area,extra={})=>({d:{id,label,...extra},features:[{properties:{}}],area});
+let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Não é preciso\./);
+m=M({hits:[h('aero','Servidões aeronáuticas',1000),h('zec','Rede Natura — ZEC',1000),h('elec','Rede elétrica de alta tensão — zona de servidão',50)]});assert.equal(m.level,'nao');assert.equal(m.docs.length,4);assert.match(env.meetingDocs(m).join(' '),/ANAC ou Força Aérea.*ICNF.*REN ou E-Redes/);
+m=M({hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/CCDR LVT/);
+m=M({hits:[h('renv','REN — área vetorial',200)]});assert.equal(m.level,'recomendada');
+m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Agrícola'})],hits:[h('renv','REN — área vetorial',1000)]});assert.equal(m.level,'nao');
+m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.equal(m.level,'sim');
+m=M({hits:[h('laugi','AUGI — delimitação municipal',1000)]});assert.equal(m.level,'sim');
+m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'recomendada');
+m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
+m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
+m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);
+m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons[0],/REN por confirmar/);
+m=M({zones:[z({categoria_2021:'Espaço de Uso Especial',designacao_no_plano:'Espaço de equipamento'})]});assert.equal(m.level,'sim');
+m=M({hits:[h('flood100f','Inundação fluvial — 100 anos',800)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/APA \(ARH\)/);
+assert.equal(M({pending:2}),null);assert.equal(M({complete:false}),null);assert.equal(M({zones:[]}),null);
+assert(M({hits:[h('renv','REN — área vetorial',700),h('laugi','AUGI — delimitação municipal',1000),h('mnal','Medidas preventivas — novo aeroporto',1000),h('flood100f','Inundação fluvial — 100 anos',800)]}).reasons.length<=3);}
 // Terreno em duas classificações: a ficha diz quais e quanto mede cada uma.
 const zl=env.zoneList({zones:[{area:599.4,p:{municipio:'AMADORA',classe_2021:'Solo Urbano',designacao_no_plano:'Espaço urbanizável'}},{area:1185,p:{municipio:'SINTRA',classe_2021:'Solo Rústico',designacao_no_plano:'Espaço verde'}}],overlap:498});
 assert.match(zl,/^Amadora · Solo Urbano · Espaço urbanizável \(599 m²\); Sintra · Solo Rústico · Espaço verde \(1[\s. ]?185 m²\) · áreas sobrepostas na fonte$/);
@@ -193,7 +217,12 @@ assert.equal(env.planAnswer({municipalities:['moita'],sourceIds:['snitpp'],missi
 assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpp','PP indicados como eficazes pela Câmara')]).length,1);
 assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpu','PU indicados como eficazes pela Câmara')]).length,2);
  {const pd=JSON.parse(fs.readFileSync('data/aml-planos-parametros.json','utf8')).planos,ids=new Set(['pp','pu'].flatMap(k=>JSON.parse(fs.readFileSync('data/aml-'+k+'-limites.geojson','utf8')).features.map(f=>String(f.properties.idigt))));
-  assert.equal(ids.size,165);assert.equal(Object.keys(pd).length,15);for(const id of Object.keys(pd))assert(ids.has(id),'plano sem limite: '+id);
+  assert.equal(ids.size,165);assert.equal(Object.keys(pd).length,165);for(const id of Object.keys(pd))assert(ids.has(id),'plano sem limite: '+id);for(const id of ids)assert(pd[id],'limite sem entrada: '+id);
+  const withZ=Object.entries(pd).filter(([,p])=>Array.isArray(p.zonas)&&p.zonas.length);assert.equal(withZ.length,37);assert.equal(withZ.filter(([,p])=>p.auditado).length,11);assert.equal(withZ.filter(([,p])=>p.confianca==='baixa').length,6);
+  assert(withZ.every(([,p])=>p.confianca==='baixa'||p.confianca==='média'));assert.equal(Object.values(pd).filter(p=>!p.zonas?.length&&p.diplomaUrl).length,128);
+  for(const p of Object.values(pd))if(p.diplomaUrl)assert(/^https:\/\/[^\s]+$/.test(p.diplomaUrl),'diplomaUrl inválido');
+  assert.equal(pd['2700'].vigencia!=='em vigor'&&pd['794'].vigencia!=='em vigor',true);assert.equal(pd['535'].municipio,'Sesimbra');assert.equal(pd['1054'].municipio,'Sesimbra');assert.equal(pd['2787'].municipio,'Sintra');
+  assert.equal(env.planRules({hits:[hit('snitpp','x',{planKind:'pp'},[{properties:{idigt:732,nome:'PP mínimo'}}])]},pd).length,0);
   const kept=env.dedupPlans([hit('snitpp','x',{planKind:'pp'},[{properties:{idigt:2916,nome:'PP Bacelos'}}]),hit('pbaclim','PP Bacelos — limite cartográfico')]);assert.equal(kept.length,1);
   const rules=env.planRules({hits:kept},pd);assert.equal(rules.length,1);assert.equal(rules[0].id,'2916');
   const rows=env.planRuleRows(rules[0]);assert.equal(rows.length,pd['2916'].zonas.length);assert(rows.every(r=>r[0]&&r[1].length<4000));
@@ -437,10 +466,10 @@ assert.match(env.reportDecision({...base,missing:['REN']}).status,/Viabilidade n
   // Forma real dos dados: a resposta parcial vem em missing e em hits ao mesmo tempo.
   const both=env.reportDecision({...base,missing:['Regime florestal'],secondary:sec,hits:[hit('forestDgt','Regime florestal','Condicionantes nacionais')]});
   assert.match(both.status,/^Potencial condicionado/);assert.equal(both.unconfirmed.length,1);
-  // A lista é fechada: ids existentes, de âmbito nacional, sem REN, RAN nem traçados, com etiqueta única.
+  // A lista é fechada: ids existentes, de âmbito nacional, sem REN nem RAN (as zonas de servidão de estradas, ferrovia e alta tensão entraram em 17/12/2026), com etiqueta única.
   {
     const ids=[...html.match(/const lpSecondaryIds=new Set\((\[[^\]]+\])\)/)[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);
-    assert.equal(ids.length,22);
+    assert.equal(ids.length,25);
     const labels=new Set();
     for(const id of ids){
       const line=html.split('\n').find(l=>l.includes('{"id":"'+id+'","group":'));
@@ -607,17 +636,25 @@ for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra'])
  assert.match(env.reportNextAction(noRen),/regime da REN/);
 }
 assert(env.interpretGate({...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,dtcc:'1502'}}]},{area:1000}).caveats.some(x=>/REN por confirmar/.test(x)));
-// Servidões que só pedem parecer não suspendem o cenário: ficam como ressalva com a entidade. REN, RAN, cheias, área protegida e incêndio alto continuam a suspender.
-{const h=(id,label,extra={})=>({d:{id,label,...extra},features:[{properties:{}}]});
-let g=env.interpretGate({...gateBase,hits:[h('aero','Servidões aeronáuticas'),h('militar','Defesa militar — zonas'),h('zec','Rede Natura — ZEC')]},{area:1000});
-assert(g.ok);assert.equal(g.caveats.length,3);assert.match(g.caveats.join(' '),/parecer a ANAC/);assert.match(g.caveats.join(' '),/Defesa Nacional/);assert.match(g.caveats.join(' '),/ICNF/);
-for(const x of [h('renv','REN — área vetorial'),h('ranv','RAN — área vetorial'),h('flood100f','Inundação fluvial — 100 anos'),h('apv','Áreas protegidas'),h('mdph','Domínio público hídrico'),h('mnal','Medidas preventivas — novo aeroporto'),h('sfire','Risco de incêndio alto/muito alto'),h('pocEros','POC — salvaguarda à erosão costeira'),h('x','Camada desconhecida')]){
- assert.equal(env.parecer(x),null,x.d.label);assert(!env.interpretGate({...gateBase,hits:[x]},{area:1000}).ok,x.d.label);}
-assert.equal(env.parecer(h('patrimonio','Imóveis classificados — património')),'Património Cultural, I. P.');
-assert.equal(env.parecer(h('elec','Rede elétrica — traçado')),'operador da rede elétrica (REN ou E-Redes)');
-assert.equal(env.parecer(h('renl','REN — linhas',{linear:true})),null);
-const d=env.reportDecision({...gateBase,hits:[h('aero','Servidões aeronáuticas')]});assert.match(d.status,/Potencial condicionado/);
-assert.match(env.capacityReason({...gateBase,hits:[h('aero','Servidões aeronáuticas')]},d),/Falta o parecer de ANAC/);
+// Em solo urbano, a servidão aeronáutica, a zona de proteção do património, a Rede Natura e o incêndio de classe baixa ficam como ressalva.
+// Tudo o que pode proibir ou retirar área continua a suspender (auditoria de 17/12/2026).
+{const h=(id,label,extra={},props={})=>({d:{id,label,...extra},features:[{properties:props}]});
+const rustic={...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'}}]};
+let g=env.interpretGate({...gateBase,hits:[h('aero','Servidões aeronáuticas'),h('zec','Rede Natura — ZEC'),h('patrimonio','Imóveis classificados — património')]},{area:1000});
+assert(g.ok);assert.equal(g.caveats.length,3);assert.match(g.caveats.join(' '),/autorização da ANAC ou da Força Aérea/);assert.match(g.caveats.join(' '),/do ICNF/);
+for(const x of [h('renv','REN — área vetorial'),h('ranv','RAN — área vetorial'),h('flood100f','Inundação fluvial — 100 anos'),h('apv','Áreas protegidas'),h('mdph','Domínio público hídrico'),h('mnal','Medidas preventivas — novo aeroporto'),h('sfire','Risco de incêndio alto/muito alto'),h('pocEros','POC — salvaguarda à erosão costeira'),h('x','Camada desconhecida'),
+ h('loSobro','Povoamentos de sobreiro'),h('msobro','Montado de sobro'),h('forestDgt','Regime florestal'),h('militar','Defesa militar — zonas'),h('mcap','Perímetros de proteção de captações'),h('agua','Captações de águas subterrâneas'),h('elec','Rede elétrica — traçado'),h('road','Rede rodoviária nacional — traçado'),h('rail','Rede ferroviária — traçado'),h('pphist','Centro histórico de Palmela'),h('mcult','Proteção de valores culturais'),h('renl','REN — linhas',{linear:true})]){
+ assert.equal(env.parecer(x,true),null,x.d.label);assert(!env.interpretGate({...gateBase,hits:[x]},{area:1000}).ok,x.d.label);}
+// Solo rústico: Rede Natura e incêndio de classe baixa suspendem; REN ou RAN por confirmar também.
+assert(!env.interpretGate({...rustic,hits:[h('zec','Rede Natura — ZEC')]},{area:1000}).ok);
+assert(env.interpretGate({...rustic,hits:[h('aero','Servidões aeronáuticas')]},{area:1000}).ok);
+const low=h('firev','Perigosidade de incêndio rural',{},{tipologia:'Baixa'});
+assert.equal(env.parecer(low,true),'');assert.equal(env.parecer(low,false),null);assert.equal(env.parecer(h('firev','Perigosidade de incêndio rural',{},{tipologia:'Alta'}),true),null);assert.equal(env.parecer(h('firev','Perigosidade de incêndio rural',{},{tipologia:null}),true),null);
+assert(!env.interpretGate({...rustic,hits:[low]},{area:1000}).ok);assert(env.interpretGate({...gateBase,hits:[low]},{area:1000}).ok);
+for(const m of ['Alcochete','Loures','Montijo','Sesimbra']){const r=env.interpretGate({...rustic,municipalities:[m]},{area:1000});assert(!r.ok,m);assert.match(r.reasons.join(' '),/territorial da REN/);assert(!r.caveats.some(x=>/REN/.test(x)));assert.equal(env.ruleTheoryGate({...rustic,municipalities:[m]},1000,false).some(x=>/REN/.test(x)),true);}
+const d=env.reportDecision({...gateBase,hits:[h('aero','Servidões aeronáuticas'),low]});assert.match(d.status,/Potencial condicionado/);
+assert.match(env.capacityReason({...gateBase,hits:[h('aero','Servidões aeronáuticas'),low]},d),/Falta o parecer ou a autorização da ANAC ou da Força Aérea.*perigosidade de incêndio/);
+assert.match(env.interpretGate({...gateBase,planEdge:['x']},{area:1000}).caveats.join(' '),/Limite de um plano a menos de 2 m/);
 assert.match(env.caveatNote(g.caveats),/^Com ressalva · /);assert.equal(env.caveatNote([]),'');}
 // Subzonas por ponto em cópias de vetores municipais, cruzadas com a designação CRUS.
 {
@@ -672,7 +709,7 @@ for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
  const ctx={...gateBase,zones:[{...gateBase.zones[0],p:{...gateBase.zones[0].p,municipio:name,dtcc}}]};
  for(const point of [false,true]){
    const terrain={...ctx,point};
-   assert.match(env.interpretGate(terrain,{area:1000}).caveats.join(' '),/territorial da RAN/);
+   assert.match(env.interpretGate(terrain,{area:1000}).caveats.join(' '),/RAN por confirmar/);
    assert.match(env.reportDecision(terrain).status,/Potencial condicionado/);
    assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · sem vetor oficial em (Lisboa|Amadora)\. Confirme o limite na planta municipal em vigor\./);
    assert.match(env.reportNextAction(terrain),/RAN/);

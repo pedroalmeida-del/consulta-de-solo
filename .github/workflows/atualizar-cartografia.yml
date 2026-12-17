@@ -29,7 +29,7 @@ jobs:
         run: |
           rc=0; : > relatorio.txt; T="$RUNNER_TEMP/espelho"
           # A DGT (infogeo) é opcional enquanto o certificado do servidor estiver expirado: a falha não abre issue.
-          for m in lisboa loures mafra montijo palmela seixal nacional_apa nacional_dgt nacional_dgt_srup; do
+          for m in lisboa loures mafra montijo palmela seixal nacional_apa nacional_dgt nacional_dgt_srup nacional_dgt_srup_outros; do
             c=${m//_/-}; mkdir -p "$T/$c"
             [ -f "data/cartografia/$c/manifest.json" ] && cp "data/cartografia/$c/manifest.json" "$T/$c/manifest.json"
             echo "== $c" >> relatorio.txt
@@ -41,7 +41,7 @@ jobs:
               (cd scripts/cartografia && python3 regressao.py testar "$c" "$T/$c") >> relatorio.txt 2>&1 || rc=2
             fi
           done
-          node scripts/cartografia/importar-copia.mjs "$T" >> relatorio.txt 2>&1 || rc=2
+          node scripts/cartografia/importar-copia.mjs "$T" --conjuntos=nacional-dgt-srup-outros >> relatorio.txt 2>&1 || rc=2
           node scripts/cartografia/build-indice.mjs >> relatorio.txt 2>&1 || rc=2
           node scripts/validate-map.mjs > /dev/null 2>> relatorio.txt || rc=2
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
