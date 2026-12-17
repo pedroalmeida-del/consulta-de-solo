@@ -54,6 +54,9 @@ const actions=String.raw`
  click(38.57,-8.90);
  await wait(()=>!$("lp-point-quick").hidden&&$("lp-pq-zone").textContent.includes("H1"),"point classification");
  await wait(()=>$("lp-pq-status").textContent.includes("Potencial"),"point summary");
+ check($("lp-pq-area").hidden&&!$("lp-point-quick").textContent.includes("Área em m²"),"manual area is not on the main panel");
+ check(!$("lp-point-quick").textContent.includes("Análise só do ponto.")||$("lp-pq-define").querySelector(".lp-pq-point-note"),"point-only note lives in the secondary action");
+ check([...$("lp-point-quick").querySelectorAll(".lp-pq-actions>button,.lp-pq-actions>details>summary")].length===2,"one primary and one secondary action");
  $("lp-pq-area").value="1000";$("lp-pq-area").dispatchEvent(new Event("input",{bubbles:true}));
  await wait(()=>$("lp-pq-capacity").textContent.includes("500 m²"),"live area scenario");
  check(!document.querySelector(".panel").classList.contains("lp-parcel-mode"),"must not require drawing");
