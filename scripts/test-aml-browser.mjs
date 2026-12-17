@@ -3232,11 +3232,11 @@ async function verifyHistoricalLibrary({page}){
     await audit.locator('.lp-access-summary b').first().waitFor();
     assert.deepEqual(await audit.locator('.lp-access-summary b').allTextContents(),expected);
   };
-  assert.deepEqual(await values(),['5','88','4']);
-  assert.match(await audit.locator('summary').first().innerText(),/97 referências/);
+  assert.deepEqual(await values(),['16','88','6']);
+  assert.match(await audit.locator('summary').first().innerText(),/110 referências/);
   await city.selectOption({label:'Lisboa'});
   await access(['1','392','3']);
-  assert.deepEqual(await values(),['58','396','120']);
+  assert.deepEqual(await values(),['63','396','130']);
   const publicationSearch=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   const scopeFilter=library.getByRole('combobox',{name:'Estado documental'});
   await publicationSearch.fill('241/CM/2014');
@@ -3255,7 +3255,7 @@ async function verifyHistoricalLibrary({page}){
   assert.equal(await annex.getByRole('link',{name:/Tentar abrir na fonte/}).count(),1);
   await scopeFilter.selectOption("publicacao_confirmada");
   await city.selectOption({label:'Sesimbra'});
-  assert.deepEqual(await values(),['16','128','2']);
+  assert.deepEqual(await values(),['39','128','3']);
   await publicationSearch.fill('96/2021');
   const north=library.locator('article').filter({hasText:'Declaração 96/2021'});
   assert.equal(await north.locator('a[href*="/0050200565.pdf#page=61"]').count(),1);
@@ -3268,7 +3268,7 @@ async function verifyHistoricalLibrary({page}){
   await publicationSearch.fill('7341/2025');
   assert.equal(await library.locator('a[href$="7341-2025-911479270"]').count(),0);
   await publicationSearch.fill('improvável-314159');
-  assert.deepEqual(await values(),['58','396','120']);
+  assert.deepEqual(await values(),['63','396','130']);
   await city.selectOption({label:'Cascais'});
   await publicationSearch.fill('Talaíde P03');
   await library.getByText('Consultar parcelas de Talaíde').click();
@@ -3285,7 +3285,7 @@ async function verifyHistoricalLibrary({page}){
   assert.equal(await summary.locator('a[href$="0029200316.pdf#page=23"]').count(),1);
   await publicationSearch.fill('');
   await city.selectOption({label:'Seixal'});
-  assert.deepEqual(await values(),['24','238','3']);
+  assert.deepEqual(await values(),['40','238','10']);
   await publicationSearch.fill('Arrentela lote 4');
   await library.getByText('Consultar lotes · planta de 1992').click();
   const choice=library.getByLabel('Lote na planta de Arrentela');
@@ -3299,7 +3299,7 @@ async function verifyHistoricalLibrary({page}){
   assert.doesNotMatch(await historic.innerText(),/937,50|875,00|Estacionamento ·/);
   await publicationSearch.fill('');
   await city.selectOption({label:'Setúbal'});
-  assert.deepEqual(await values(),['11','287','2']);
+  assert.deepEqual(await values(),['35','287','7']);
   await library.getByRole('searchbox',{name:'Pesquisar documentos'}).fill('23810');
   await library.locator('a[href$="888-2026-1182082156"]').waitFor();
   await city.selectOption({value:''});
@@ -3311,7 +3311,7 @@ async function verifyHistoricalLibrary({page}){
   await access(totals[1].slice(1));
   const query=library.getByRole('searchbox',{name:'Pesquisar documentos'});
   await city.selectOption({label:'Amadora'});
-  assert.deepEqual(await values(),['6','98','1']);
+  assert.deepEqual(await values(),['15','98','3']);
   await access(['88','10']);
   await query.fill('Alto da Mira');
   const plan=library.locator('article').filter({hasText:'Alto da Mira'});
@@ -3354,7 +3354,7 @@ async function verifyHistoricalLibrary({page}){
     assert.equal(await library.locator('a[href^="https://www.cm-loures.pt/media/"][href$="'+file+'"]').count(),1);
   }
   await city.selectOption({label:'Oeiras'});
-  assert.deepEqual(await values(),['22','36','10']);
+  assert.deepEqual(await values(),['41','36','13']);
   await scopeFilter.selectOption("publicacao_confirmada");
   for(const [name,file] of [['Antas Sul','0025900259.pdf'],['Valejas Poente','0030800308.pdf']]){
     await query.fill(name);

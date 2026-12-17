@@ -4,25 +4,25 @@ Nenhum concelho tem validação integral demonstrada. Não existe uma lista exau
 
 | Município | Ligações | Publicação identificada | Por validar | Arquivo e procedimentos | CRUS com referência | Só enquadramento | Lacunas DGT |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Alcochete | 70 | 9 | 38 | 23 | 30/30 | 0 | REN |
-| Almada | 314 | 7 | 305 | 2 | 33/34 | 1 | — |
-| Amadora | 105 | 6 | 98 | 1 | 7/7 | 0 | REN, RAN |
-| Barreiro | 43 | 2 | 40 | 1 | 12/13 | 4 | REN |
-| Cascais | 338 | 22 | 300 | 16 | 24/25 | 12 | — |
-| Lisboa | 574 | 58 | 396 | 120 | 18/19 | 4 | REN linear, RAN |
-| Loures | 236 | 9 | 223 | 4 | 52/52 | 4 | REN |
-| Mafra | 34 | 7 | 13 | 14 | 17/17 | 0 | — |
-| Moita | 83 | 5 | 72 | 6 | 24/25 | 0 | — |
-| Montijo | 97 | 5 | 88 | 4 | 19/21 | 9 | REN |
-| Odivelas | 224 | 7 | 214 | 3 | 16/16 | 0 | — |
-| Oeiras | 68 | 22 | 36 | 10 | 24/24 | 0 | — |
-| Palmela | 134 | 22 | 105 | 7 | 49/49 | 24 | REN linear |
-| Seixal | 265 | 24 | 238 | 3 | 15/15 | 11 | — |
-| Sesimbra | 146 | 16 | 128 | 2 | 13/14 | 13 | REN |
-| Setúbal | 300 | 11 | 287 | 2 | 38/39 | 17 | REN linear |
-| Sintra | 46 | 21 | 23 | 2 | 20/20 | 0 | REN linear |
-| Vila Franca de Xira | 122 | 5 | 114 | 3 | 33/33 | 0 | REN linear |
-| **AML** | 3199 | 258 | 2718 | 223 | 444/453 | 99 |  |
+| Alcochete | 85 | 22 | 38 | 25 | 30/30 | 0 | REN |
+| Almada | 345 | 33 | 305 | 7 | 33/34 | 1 | — |
+| Amadora | 116 | 15 | 98 | 3 | 7/7 | 0 | REN, RAN |
+| Barreiro | 56 | 14 | 40 | 2 | 12/13 | 4 | REN |
+| Cascais | 381 | 52 | 300 | 29 | 24/25 | 12 | — |
+| Lisboa | 589 | 63 | 396 | 130 | 18/19 | 4 | REN linear, RAN |
+| Loures | 290 | 37 | 223 | 30 | 52/52 | 4 | REN |
+| Mafra | 73 | 37 | 13 | 23 | 17/17 | 0 | — |
+| Moita | 94 | 13 | 72 | 9 | 24/25 | 0 | — |
+| Montijo | 110 | 16 | 88 | 6 | 19/21 | 9 | REN |
+| Odivelas | 269 | 29 | 214 | 26 | 16/16 | 0 | — |
+| Oeiras | 90 | 41 | 36 | 13 | 24/24 | 0 | — |
+| Palmela | 162 | 42 | 105 | 15 | 49/49 | 24 | REN linear |
+| Seixal | 288 | 40 | 238 | 10 | 15/15 | 11 | — |
+| Sesimbra | 170 | 39 | 128 | 3 | 13/14 | 13 | REN |
+| Setúbal | 329 | 35 | 287 | 7 | 38/39 | 17 | REN linear |
+| Sintra | 80 | 42 | 23 | 15 | 20/20 | 0 | REN linear |
+| Vila Franca de Xira | 146 | 18 | 114 | 14 | 33/33 | 0 | REN linear |
+| **AML** | 3673 | 588 | 2718 | 367 | 444/453 | 99 |  |
 
 ## Acesso técnico das ligações por validar
 
