@@ -6572,7 +6572,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    [/patrimonio|imoveis classificados|zonas? especia(?:l|is) de protecao/,"Património Cultural, I. P.","Parecer em zona de proteção de imóvel classificado"],[/rede rodoviaria|rede ferroviaria/,"Infraestruturas de Portugal","Parecer ou autorização na zona de servidão de estrada ou ferrovia"],
    [/aeronau|aeroporto/,"ANAC ou Força Aérea","Parecer sobre a altura admitida na servidão aeronáutica"],[/rede eletrica/,"REN ou E-Redes","Distâncias de segurança à linha de alta tensão"],[/defesa militar/,"Ministério da Defesa Nacional","Parecer ou licença em servidão militar"],[/portuaria/,"Administração portuária (APL ou APSS)","Parecer em área de jurisdição portuária"]];
  function lpMeeting(c,decision){
-   if(!c||c.pending||c.classificationPending||!(c.zones||[]).length||!c.complete)return null;
+   if(!c||c.pending||c.classificationPending||!(c.zones||[]).length)return null;
+   // Terreno em dois concelhos: a resposta é «sim» mesmo com a classificação por fechar.
+   if(!c.complete){if(new Set(c.zones.map(z=>amlNorm(z.p?.municipio)).filter(Boolean)).size<2)return null;
+     return {level:"sim",label:lpMeetingLevels.sim[0],text:lpMeetingLevels.sim[1],reasons:["O terreno fica em dois concelhos."],docs:[["Câmara Municipal","Planta de localização e extratos das plantas de ordenamento e de condicionantes de cada concelho"]]};}
    const H=decision?.hierarchy||lpHierarchy(c),hits=(c.hits||[]).filter(h=>!["omit","context"].includes(lpReportKind(h))),n=h=>amlNorm(h.d.label),urban=lpAllUrban(c),total=c.point?null:c.total;
    const sim=[],rec=[],docs=new Map(),doc=(who,what)=>{const k=who+"|"+what;if(!docs.has(k))docs.set(k,[who,what]);};
    const share=h=>total>0&&Number.isFinite(h.area)?h.area/total:c.point?1:null,most=h=>{const s=share(h);return s===null||s>=.5;};
