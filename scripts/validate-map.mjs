@@ -149,9 +149,60 @@ assert(!env.inventoryExact(inventory,'palmela','30A82','8/88').some(x=>x.id===ex
 const fields=html.slice(html.indexOf('function lpKey(k)'),html.indexOf('function lpFeature(pr,d)'));
 vm.runInContext(fields,env);
 const reportStart=html.indexOf('// LP_REPORT_START'),reportEnd=html.indexOf('// LP_REPORT_PURE_END');assert(reportStart>=0&&reportEnd>reportStart);
-vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;',env);
+vm.runInContext(html.slice(reportStart,reportEnd)+'\nthis.reportDecision=lpReportDecision;this.reportArithmetic=lpReportArithmetic;this.reportNextAction=lpReportNextAction;this.reportCompare=lpReportCompare;this.reportMetricRank=lpReportMetricRank;this.reportKind=lpReportKind;this.reportRiskAdvice=lpReportRiskAdvice;this.interpretRule=lpInterpretRule;this.contextScenario=lpContextScenario;this.surroundingBuildings=lpSurroundingBuildings;this.interpretGate=lpInterpretGate;this.reportZoneLabel=lpReportZoneLabel;this.setubalOperation=lpSetubalOperationScenario;this.permitPlanWarning=lpPermitPlanWarning;this.permitPlanVersion=lpPermitPlanVersion;this.hierarchy=lpHierarchy;this.planAnswer=lpPlanAnswer;this.dedupPlans=lpDedupPlans;this.planRules=lpPlanRules;this.planRuleRows=lpPlanRuleRows;this.planRuleNote=lpPlanRuleNote;this.ruleTheoryGate=lpRuleTheoryGate;',env);
 vm.runInContext(html.match(/function lpRegimeSensitive\(d\)[^\n]*/)[0],env);
+vm.runInContext(html.match(/const lpAmlMunis=new Set\([^\n]*/)[0],env);
 const base={zones:[{p:{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1'}}],missing:[],hits:[],complete:true,point:false,operation:'Construção nova'};
+// Ordem de leitura entre medidas preventivas, alvará, PP, PU e PDM (auditoria jurídica de 17/12/2026).
+{const hit=(id,label,extra={},features=[{properties:{}}])=>({d:{id,label,...extra},features});
+const T=new Date('2026-12-17');
+let r=env.hierarchy({hits:[hit('x','PP X — suspensão parcial e medidas preventivas')]},T);assert.equal(r.top,'mp');assert(r.suppressPdm);
+r=env.hierarchy({hits:[hit('snSusp','PP Área Central do Cacém — suspensão parcial e medidas preventivas',{ended:'18/07/2026'})]},T);assert.equal(r.top,'pdm');assert.match(r.notes[0],/prazo inicial terminou em 18\/07\/2026/);
+r=env.hierarchy({hits:[hit('mnal','Medidas preventivas — novo aeroporto'),hit('plot','Loteamentos com alvará',{scope:'lot'})]},T);assert.equal(r.top,'mp');assert.match(r.line,/também podem ficar sujeitas/);
+r=env.hierarchy({hits:[hit('plot','Lotes com alvará',{scope:'lot'})]},T);assert.equal(r.top,'alvara');
+r=env.hierarchy({lotOrigin:{matched:false},hits:[]},T);assert.equal(r.top,'alvara?');
+r=env.hierarchy({hits:[hit('pcanue','PP Quinta do Canastra / Terrim — unidades de execução')]},T);assert.equal(r.top,'pp');
+r=env.hierarchy({hits:[hit('lpu','PU indicados como eficazes pela Câmara'),hit('lpp','PP indicados como eficazes pela Câmara',{}, [{properties:{NOME:'Plano de Pormenor X'}}])]},T);assert.equal(r.top,'pp');assert.match(r.line,/Manda: Plano de Pormenor X/);assert.match(r.line,/plano de urbanização/);
+r=env.hierarchy({hits:[hit('snppPrep','PP em elaboração — não eficazes')]},T);assert.equal(r.top,'pdm');assert.equal(r.notes.length,1);
+r=env.hierarchy({hits:[hit('snitpu','Planos de urbanização em vigor (SNIT)',{planKind:'pu'},[{properties:{nome:'Plano de Urbanização do Alto do Lumiar',suspensao:'AVISO 16589/2012 · 2012-12-11'}}])]},T);assert.equal(r.top,'pu');assert.match(r.notes[0],/possivelmente caducada/);
+r=env.hierarchy({hits:[hit('snitpp','Planos de pormenor em vigor (SNIT)',{planKind:'pp'},[{properties:{nome:'Plano de Pormenor da Quinta do Correio Mor',suspensao:'AVISO 26073/2026/2 · 2026-10-21'}}])]},T);assert.equal(r.top,'mp');
+r=env.hierarchy({hits:[hit('renv','REN'),hit('pbacced','PP Bacelos — lotes propostos',{scope:'proposedLot'})]},T);assert.equal(r.top,'pdm');
+assert.equal(env.planAnswer({municipalities:['moita'],sourceIds:['snitpp','snitpu'],missing:[],hits:[],point:true}),'Nenhum plano de pormenor ou de urbanização em vigor neste ponto (cópia do SNIT de 17/12/2026).');
+assert.equal(env.planAnswer({municipalities:['moita'],sourceIds:['snitpp','snitpu'],missing:['Planos de pormenor em vigor (SNIT)'],hits:[]}),null);
+assert.equal(env.planAnswer({municipalities:['moita'],sourceIds:['snitpp'],missing:[],hits:[]}),null);
+assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpp','PP indicados como eficazes pela Câmara')]).length,1);
+assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpu','PU indicados como eficazes pela Câmara')]).length,2);
+ {const pd=JSON.parse(fs.readFileSync('data/aml-planos-parametros.json','utf8')).planos,ids=new Set(['pp','pu'].flatMap(k=>JSON.parse(fs.readFileSync('data/aml-'+k+'-limites.geojson','utf8')).features.map(f=>String(f.properties.idigt))));
+  assert.equal(ids.size,165);assert.equal(Object.keys(pd).length,15);for(const id of Object.keys(pd))assert(ids.has(id),'plano sem limite: '+id);
+  const kept=env.dedupPlans([hit('snitpp','x',{planKind:'pp'},[{properties:{idigt:2916,nome:'PP Bacelos'}}]),hit('pbaclim','PP Bacelos — limite cartográfico')]);assert.equal(kept.length,1);
+  const rules=env.planRules({hits:kept},pd);assert.equal(rules.length,1);assert.equal(rules[0].id,'2916');
+  const rows=env.planRuleRows(rules[0]);assert.equal(rows.length,pd['2916'].zonas.length);assert(rows.every(r=>r[0]&&r[1].length<4000));
+  assert.match(env.planRuleNote(rules[0]),/só substitui o PDM em parte/);assert.match(env.planRuleNote({...pd['725']}),/Vigência por confirmar/);}
+ // Achados da auditoria ao código (17/12/2026).
+ assert.equal(env.planAnswer({municipalities:['coimbra'],sourceIds:['snitpp','snitpu'],missing:[],hits:[],point:true}),null);
+ assert.equal(env.planAnswer({municipalities:['moita','coimbra'],sourceIds:['snitpp','snitpu'],missing:[],hits:[]}),null);
+ assert.equal(env.planAnswer({municipalities:['moita'],sourceIds:['snitpp','snitpu'],missing:[],hits:[],pending:1}),null);
+ assert.equal(env.planAnswer({municipalities:['lisboa'],sourceIds:['snitpp','snitpu'],missing:[],hits:[hit('lpp','PP indicados como eficazes pela Câmara')]}),null);
+ {const d=env.dedupPlans([hit('snitpp','x',{planKind:'pp'},[{properties:{idigt:752,nome:'Plano de Pormenor da Área Central do Cacém',suspensao:'AVISO 14845/2024/2 · 2024-07-18'}}]),hit('snpp','PP em vigor — limites publicados')]);
+  assert.equal(d.length,1);assert.equal(d[0].d.id,'snpp');assert.equal(d[0].snit.length,1);
+  r=env.hierarchy({hits:d},T);assert.equal(r.top,'pp');assert.match(r.notes[0],/possivelmente caducada/);
+  d[0].snit[0].properties.suspensao='AVISO 1/2026 · 2026-01-10';r=env.hierarchy({hits:d},T);assert.equal(r.top,'mp');assert.match(r.line,/pode ser parcial/);}
+ r=env.hierarchy({hits:[hit('pcanlotes','PP Quinta do Canastra / Terrim — parâmetros máximos dos lotes',{scope:'lot'})]},T);assert.equal(r.top,'pp');
+ r=env.hierarchy({hits:[hit('saugi','AUGI — reconversão e alvarás')]},T);assert.equal(r.top,'pdm');
+ r=env.hierarchy({hits:[hit('mced','Áreas de cedência — processos e alvarás',{scope:'cession'})]},T);assert.equal(r.top,'pdm');
+ r=env.hierarchy({total:1200,hits:[{...hit('snitpp','Planos de pormenor em vigor (SNIT)',{planKind:'pp'},[{properties:{nome:'Plano de Pormenor X'}}]),area:14}]},T);assert.equal(r.top,'pdm');assert.match(r.notes[0],/toca o terreno em cerca de 14 m²/);
+ r=env.hierarchy({total:1200,hits:[{...hit('snitpp','Planos de pormenor em vigor (SNIT)',{planKind:'pp'},[{properties:{nome:'Plano de Pormenor X'}}]),area:432}]},T);assert.equal(r.top,'pp');assert.match(r.line,/cerca de 36 % do terreno/);
+ r=env.hierarchy({hits:[hit('lplanHist','PU / PP — elaboração, alteração ou revogados')]},T);assert.equal(r.top,'pdm');assert.match(r.notes[0],/^Procedimento de plano registado/);
+ r=env.hierarchy({hits:[hit('lpp','PP indicados como eficazes pela Câmara',{},[{properties:{NOME:'A'}},{properties:{NOME:'B'}}])]},T);assert.match(r.line,/2 planos neste local \(A; B\)/);
+ {const free={...base,municipalities:['moita']};assert.notEqual(env.ruleTheoryGate(free,1000,false),null,'controlo: sem medidas preventivas o cenário não é suprimido');}
+ const mpCtx={...base,hits:[{d:{id:'mnal',label:'Medidas preventivas — novo aeroporto'},features:[{properties:{}}]}]};
+ assert.equal(env.reportDecision(mpCtx).status,'Regime restritivo — admissibilidade por confirmar');
+ assert.equal(env.ruleTheoryGate({...mpCtx,municipalities:['montijo']},1000,false),null);
+ assert.match(env.reportNextAction({...mpCtx,municipalities:['montijo']}),/medidas preventivas/);
+ const ppCtx={...base,hits:[{d:{id:'snitpp',label:'Planos de pormenor em vigor (SNIT)',planKind:'pp'},planning:true,features:[{properties:{nome:'Plano de Pormenor X'}}]}]};
+ assert(env.reportDecision(ppCtx).reasons.some(x=>/^Manda: Plano de Pormenor X/.test(x)));
+ assert.match(env.reportNextAction({...ppCtx,municipalities:['lisboa']}),/regulamento e a planta/);
+}
 {
  // Grelha de 1500 m da folha 7, depósito 131/2020. Os 11 pontos de controlo não entraram no ajuste.
  // SHA-256 do JPEG SNIT 2887 × 2771 observado em 16/12/2026
