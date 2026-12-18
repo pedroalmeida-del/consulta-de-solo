@@ -7594,7 +7594,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      const idx=Array.isArray(c.indice)&&c.indice[1]>0?{key:c.indice[0],value:c.indice[1]}:null,iMax=Array.isArray(c.indiceMax)&&c.indiceMax[1]>0?{key:c.indiceMax[0],value:c.indiceMax[1],why:c.indiceMax[2]||""}:null,occ=occOf(c,A),floors=Number.isInteger(c.pisos)&&c.pisos>0?c.pisos:null,dens=c.densidade>0?c.densidade:null,cap=c.areaMax>0?c.areaMax:null,vol=c.volumetrico>0?c.volumetrico:null,implMax=c.implMax>0?c.implMax:null,fogosMax=Number.isInteger(c.fogosMax)&&c.fogosMax>0?c.fogosMax:null;
      // Regra que remete a altura para a envolvente e não fixa índice nem pisos: pisos pela envolvente lida no LiDAR (assumido), limitados pela altura máxima da regra a 3 m por piso.
      // Sem percentagem de implantação, a impermeabilização máxima é o teto da implantação (a implantação nunca a pode passar).
-     const env=c.pisosPelaEnvolvente&&!floors&&!idx&&geo.env&&Number.isInteger(geo.env.pisos)&&geo.env.pisos>0?geo.env:null,envFloors=env?Math.min(env.pisos,c.alturaMax>0?Math.max(1,Math.floor(c.alturaMax/3)):Infinity):null;
+     const env=c.pisosPelaEnvolvente&&!floors&&!idx&&geo.env&&Number.isInteger(geo.env.pisos)&&geo.env.pisos>0?geo.env:null,hCap=c.alturaMax>0?Math.max(1,Math.floor(c.alturaMax/3)):Infinity,envFloors=env?Math.min(env.pisos,hCap):null;
+     // Intervalo da envolvente: dominante (mediana) a alto (percentil 90). O cenário alto só conta quando a regra admite ir até ao edifício mais alto; senão é informação.
+     const envTop=env?Math.min(Math.max(env.pisos,Number.isInteger(env.pisosMax)?env.pisosMax:env.pisos),hCap):null,envHigh=envFloors&&c.pisosAteMaisAlto&&envTop>envFloors?envTop:null;
      const byImper=c.pisosPelaEnvolvente&&!occ&&implMax===null&&c.implPelaImpermeabilizacao&&c.impermeabilizacao>0&&c.impermeabilizacao<=1?A*c.impermeabilizacao:null;
      const impl0=occ?Math.min(A*occ,implMax??Infinity):implMax===null?byImper:Math.min(implMax,A),util=c.afastamento>0&&Number.isFinite(geo.util)&&geo.util>=0?geo.util:null,cut=util!==null&&util>0&&impl0!==null&&util<impl0,impl=cut?util:impl0,rec=!!c.recomendacao,byIndex=idx?A*idx.value:null,byVolume=impl!==null&&(floors||envFloors)?impl*(floors||envFloors):null,volume=vol?A*vol:null;
      if(byIndex===null&&byVolume===null&&cap===null&&impl===null&&volume===null)return null;
@@ -7606,7 +7608,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      if(cut)out.push(["Implantação dentro dos afastamentos de "+fmt(c.afastamento)+" m aos limites",m2(util)]);
      else if(util===0)out.push(["Implantação dentro dos afastamentos de "+fmt(c.afastamento)+" m aos limites","0 m², salvo as exceções de geminação ou de alinhamento que a regra admita; não entra no cálculo"]);
      if(floors)out.push(["Pisos máximos",String(floors)]);
-     if(envFloors)out.push(["Pisos pela envolvente (assumido)",envFloors+(envFloors<env.pisos?" (teto da regra: "+fmt(c.alturaMax)+" m a 3 m por piso)":"")+" · cércea mediana de "+fmt(Math.round(env.h*2)/2)+" m em "+env.cells+" células de 50 m do LiDAR 2024 num raio de 150 m, sem separar subcategoria nem lado da rua (limiar de arvoredo não calibrado); pode ser "+Math.max(1,envFloors-1)+" a "+(envFloors+1)+(c.pisosAteMaisAlto?"; a regra admite até ao edifício mais alto da frente ou do quarteirão":"")]);
+     if(envFloors){const top0=Math.max(env.pisos,Number.isInteger(env.pisosMax)?env.pisosMax:env.pisos),span=top0>env.pisos?env.pisos+" a "+top0:String(env.pisos);out.push(["Pisos pela envolvente (assumido)",envFloors+" (os dominantes)"+(top0>envTop||envFloors<env.pisos?"; teto da regra: "+fmt(c.alturaMax)+" m, "+Math.floor(c.alturaMax/3)+" pisos a 3 m por piso":"")+" · observado na envolvente: "+span+" pisos (cércea mediana de "+fmt(Math.round(env.h*2)/2)+" m"+(env.hMax>env.h?", alta de "+fmt(Math.round(env.hMax*2)/2)+" m":"")+") em "+env.cells+" células de 50 m do LiDAR 2024 num raio de 150 m, sem separar subcategoria nem lado da rua (limiar de arvoredo não calibrado)"+(envHigh?"; a regra admite até ao edifício mais alto da frente ou do quarteirão, escolhido pela Câmara pela melhor integração: cenário alto ao lado":c.alturaMedia&&envTop>envFloors?"; a regra remete para a média da envolvente: o cálculo usa os dominantes":"")]);}
      else if(c.pisosPelaEnvolvente&&!floors&&!idx)out.push(["Pisos pela envolvente","Envolvente LiDAR não lida: sem pisos, a regra não dá área de construção"]);
      if(c.alinhamento&&impl!==null)out.push(["Alinhamento e afastamentos",typeof c.alinhamento==="string"?c.alinhamento:"Pode não ser possível usar toda a implantação: o alinhamento à frente de rua e os afastamentos dependem dos edifícios vizinhos"]);
      if(byVolume!==null)out.push(["Construção por implantação × pisos"+(envFloors?" (teto teórico, assumido)":""),m2(byVolume)]);
@@ -7618,6 +7620,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      if(cap!==null)out.push(["Teto de construção fixado na regra",m2(cap)]);
      const limit=byMax!==null&&total===byMax&&byMax<byRule0?"o "+iMax.key+(iMax.why?" ("+iMax.why+")":""):total===null?(impl!==null?"a implantação"+(volume!==null?" e o volume":"")+" (a regra não fixa índice nem número de pisos; a área de construção depende do projeto)":"o volume (a regra não fixa índice nem implantação)"):cap!==null&&total===cap&&(byRule===null||cap<byRule)?"o teto de construção fixado na regra":byIndex!==null&&byVolume!==null?(byIndex<=byVolume?"o índice":"a implantação"+(cut?" que sobra dos afastamentos":"")+" e os pisos"):byIndex!==null?"o índice"+(cap===null?" (único limite de área que a regra fixa em número)":""):"a implantação"+(cut?" que sobra dos afastamentos":"")+" e os pisos (a regra não fixa índice)";
      if([byIndex,byVolume,cap,byMax].filter(x=>x!==null).length>1)out.push(["Construção — menor dos limites",m2(total)]);
+     // Cenário alto pela envolvente: os mesmos limites com os pisos do percentil 90 (só quando a regra admite ir até ao mais alto).
+     let alto=null;if(envHigh&&impl!==null&&total!==null){const v=impl*envHigh,r=byMax!==null?Math.min(v,byMax):v,t=cap===null?r:Math.min(r,cap);if(t>total+.5){alto={pisos:envHigh,total:t};out.push(["Cenário alto · "+envHigh+" pisos, os altos na envolvente (percentil 90 do LiDAR, assumido; a referência legal é o edifício mais alto da frente ou do quarteirão, a confirmar na Câmara)",m2(t)+(t<v-.5?" (limitado pelo teto da regra)":"")]);}}
      // indiceAlternativo: o índice que vale no outro ramo da pergunta (ex.: Setúbal art. 123.º, n.º 9, para lá da faixa marginal), calculado ao lado.
      const alt=Array.isArray(c.indiceAlternativo)&&c.indiceAlternativo[1]>0?{key:c.indiceAlternativo[0],value:c.indiceAlternativo[1]}:null;
      if(Q&&alt&&total===null)out.push([Q.se.replace(/^Se /,"Se não: ").replace(/^Se não: a construção ficar só na faixa marginal à rua$/,"Se a construção for para o interior da parcela"),m2(A*alt.value)+" ("+alt.key+" "+fmt(alt.value)+" × área)"]);
@@ -7628,7 +7632,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        if(fogosMax!==null){fogos=fogos===null?fogosMax:Math.min(fogos,fogosMax);out.push(["Fogos máximos fixados na regra",String(fogosMax)]);}
      }
      const base={bruta:"O índice aplica-se à área bruta da operação.",lote:"A regra aplica-se ao lote ou parcela.",categoria:"A regra aplica-se à área do terreno dentro desta categoria."}[c.base]||"O regulamento não indica aqui a base de área; confirme-a.";
-     return {rows:out,total,assumido:!!envFloors,alternativa:Q&&alt&&total!==null?{texto:Q.nao,total:A*alt.value,key:alt.key}:null,comReconversao:!!c.comReconversao,implantacao:impl,pisos:floors,volume,fogos,limit,recomendacao:rec,loteamento:!!c.loteamento,porLote:!!(c.ocupacaoPorArea||implMax),condicao:COND[c.condicaoBase]?.se||null,note:(COND[c.condicaoBase]?COND[c.condicaoBase].se+": só nesse caso valem estes números. ":"")+c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+(c.recomendacao?"O regulamento apresenta estes valores como recomendação, não como limite vinculativo. ":"")+base.replace(/^A regra/,idx?"O índice":"A regra")+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
+     return {rows:out,total,assumido:!!envFloors,envolvente:envFloors?{dominante:envFloors,alto:envTop,usa:envHigh||envFloors}:null,alto,alternativa:Q&&alt&&total!==null?{texto:Q.nao,total:A*alt.value,key:alt.key}:null,comReconversao:!!c.comReconversao,implantacao:impl,pisos:floors,volume,fogos,limit,recomendacao:rec,loteamento:!!c.loteamento,porLote:!!(c.ocupacaoPorArea||implMax),condicao:COND[c.condicaoBase]?.se||null,note:(COND[c.condicaoBase]?COND[c.condicaoBase].se+": só nesse caso valem estes números. ":"")+c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+(c.recomendacao?"O regulamento apresenta estes valores como recomendação, não como limite vinculativo. ":"")+base.replace(/^A regra/,idx?"O índice":"A regra")+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
    }
    // Cenário provável pela envolvente: pisos declarados dos vizinhos, nunca acima do teto de pisos da regra. Só dá área quando a regra fixa a implantação.
    function provavel(c,area,pisosVizinhos,maxFloors){
@@ -7884,13 +7888,13 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const n=x=>Math.round(x).toLocaleString("pt-PT"),u=/^Outro/.test(use||"")?"":" para "+String(use||"Habitação").toLowerCase();
    if(host.lpBan?.all)return "Pela regra do PDM, este terreno não admite construção nova"+u+".";
    const th=host.lpTheory,z=host.lpZonal;let t=null;
-   if(th&&th.total>0&&!th.recomendacao)t={total:th.total,pisos:th.pisos,fogos:th.fogos,lot:th.loteamento,cond:th.condicao,assumido:th.assumido,alt:th.alternativa};
+   if(th&&th.total>0&&!th.recomendacao)t={total:th.total,pisos:th.pisos,fogos:th.fogos,lot:th.loteamento,cond:th.condicao,assumido:th.assumido,alt:th.alternativa,env:th.envolvente,alto:th.alto};
    else if(z&&z.complete&&z.total>0)t={total:z.total,pisos:z.pisos,fogos:z.fogos};
    if(t){
      let s=(t.cond?t.cond+", pode construir até ":t.lot?"Se lotear, pode construir até ":"Pela regra, pode construir até ")+n(t.total)+" m² de área de construção";
      const extra=[];if(t.pisos>0)extra.push(t.pisos+(t.pisos>1?" pisos":" piso")+" no máximo");if(t.fogos>0)extra.push("até "+t.fogos+(t.fogos>1?" fogos":" fogo"));
      if(extra.length)s+=", com "+extra.join(" e ");
-     if(t.assumido)s+=" (pisos estimados pela envolvente, assumido)";
+     if(t.assumido)s+=t.env?" ("+t.env.dominante+(t.env.dominante>1?" pisos":" piso")+", os dominantes na envolvente, assumido"+(t.alto?"; até "+n(t.alto.total)+" m² com "+t.alto.pisos+" pisos, os altos na envolvente":"")+")":" (pisos estimados pela envolvente, assumido)";
      if(t.alt)s+="; se se prolongar para o interior, "+n(t.alt.total)+" m² ("+t.alt.key+")";
      return s+"."+(host.lpBan?" Parte do terreno não admite construção nova.":"");
    }
@@ -7960,10 +7964,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const abc=implArea!==null&&pisos>0?Math.min(base.abcMax,implArea*pisos):base.abcMax;
    const run=t=>lpMotor.programa({abc,mix:{[t]:1},areas:lpSimAreas,eficiencia:.82,tipo:"coletiva",fogosDensidade:Number.isInteger(base.fogosMax)?base.fogosMax:undefined,implantacao:implArea??undefined,caves:pick.caves>0?pick.caves:undefined,m2Lugar:30,conc,loteamento:!!base.lot});
    const p=run(pick.t);if(!p)return null;
-   return {abc,implArea,reduced:abc<base.abcMax-.5,p,min:run("T4")?.fogos??null,max:run("T1")?.fogos??null};
+   return {abc,implArea,reduced:abc<(base.abcRegra??base.abcMax)-.5,p,min:run("T4")?.fogos??null,max:run("T1")?.fogos??null};
  }
  function lpSimRows(r,pick,base){
-   const m2=n=>Math.round(n).toLocaleString("pt-PT")+" m²",e=r.p.estacionamento,rows=[["Área de construção do cenário",m2(r.abc)+(r.reduced?" (abaixo do teto de "+m2(base.abcMax)+")":base.lot?" (o teto da regra em loteamento)":" (o teto da regra)")],["Fogos "+pick.t+" de "+lpSimAreas[pick.t]+" m²",String(r.p.fogos)],["Pisos acima do solo",String(pick.pisos)+(base.pisosMax?" (máximo da regra: "+base.pisosMax+")":" (assumido)")]];
+   const m2=n=>Math.round(n).toLocaleString("pt-PT")+" m²",e=r.p.estacionamento,rows=[["Área de construção do cenário",m2(r.abc)+(base.envRegra?" (implantação × pisos pela envolvente, assumido; teto com os pisos dominantes: "+m2(base.abcRegra)+")":r.reduced?" (abaixo do teto de "+m2(base.abcRegra??base.abcMax)+")":base.lot?" (o teto da regra em loteamento)":" (o teto da regra)")],["Fogos "+pick.t+" de "+lpSimAreas[pick.t]+" m²",String(r.p.fogos)],["Pisos acima do solo",String(pick.pisos)+" ("+lpSimPisosMark(pick.pisos,base)+(base.pisosMax&&pick.pisos!==base.pisosMax?"; máximo da regra: "+base.pisosMax:"")+")"]];
    if(e&&!r.p.estacionamentoPorDeterminar)rows.push(["Lugares exigidos",e.privados+(e.privadosMax>e.privados?" a "+e.privadosMax:"")+" privados"+(e.publicos?" e "+e.publicos+" públicos":"")+(e.artigos?.length?" ("+e.artigos.join("; ")+")":"")]);
    else rows.push(["Lugares exigidos",lpSimParkWhy(base)]);
    if(r.p.lugaresPossiveis!==null)rows.push(["Lugares que cabem em "+pick.caves+(pick.caves===1?" cave":" caves"),String(r.p.lugaresPossiveis)+" (30 m² por lugar, assumido)"]);
@@ -7972,13 +7976,19 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  function lpSimParkWhy(base){
    return base.parkWhy==="falha"?"Por confirmar: não foi possível ler a tabela do estacionamento agora":base.parkWhy==="varios"?"Por confirmar: o terreno toca mais de um concelho":"Por determinar: a tabela do estacionamento não tem regra para esta tipologia";
  }
+ // Como se chama o número de pisos escolhido: dominante ou alto na envolvente, máximo da regra, ou assumido.
+ function lpSimPisosMark(n,b){
+   const e=b.envRange;if(e&&n===e[0])return "dominantes na envolvente (LiDAR, assumido)"+(e[1]>e[0]?"; vão até "+e[1]:"");
+   if(e&&b.envRegra&&n===e[1])return "altos na envolvente (percentil 90 do LiDAR, assumido; confirmar na Câmara)";
+   if(b.pisosMax&&n===b.pisosMax)return "máximo da regra";return "assumido";
+ }
  function lpSimLimit(r,pick){
    const other=Math.min(...r.p.limites.filter(x=>!/estacionamento/.test(x[0])).map(x=>x[1])),e=r.p.estacionamento;
    if(/estacionamento/.test(r.p.limite))return "o estacionamento. Sem o estacionamento caberiam "+other+" fogos, mas só há lugar para os carros de "+r.p.fogos+". Experimente mais uma cave ou menos pisos (confirme se a regra admite caves e se há lugares à superfície ou dispensa).";
    return r.p.limite+(pick&&!(pick.caves>0)?"; sem caves, os lugares teriam de caber à superfície, o que não é simulado":!e||r.p.estacionamentoPorDeterminar||r.p.lugaresPossiveis===null?"; o estacionamento não foi verificado":"")+".";
  }
  function lpSimAssumed(r,pick,base){
-   return (base.lot?"A regra dá este teto para loteamento ou operação equiparada; numa construção isolada, confirme na câmara se se aplica. ":"")+"Assumido: tipologia "+pick.t+" com "+lpSimAreas[pick.t]+" m² por fogo; 82% da construção em fogos (o resto são escadas, elevadores e átrios); "+(base.pisosMax?"":pick.pisos+" pisos; ")+(base.implRegra>0?"":"implantação de "+Math.round(pick.impl*100)+"% do terreno; ")+pick.caves+(pick.caves===1?" cave":" caves")+" com a área da implantação e 30 m² por lugar. É uma simulação, não o número de fogos autorizado.";
+   return (base.lot?"A regra dá este teto para loteamento ou operação equiparada; numa construção isolada, confirme na câmara se se aplica. ":"")+"Assumido: tipologia "+pick.t+" com "+lpSimAreas[pick.t]+" m² por fogo; 82% da construção em fogos (o resto são escadas, elevadores e átrios); "+(base.pisosMax&&pick.pisos===base.pisosMax?"":pick.pisos+" pisos"+(base.envRange&&pick.pisos===base.envRange[0]?" (os dominantes na envolvente pelo LiDAR de 2024)":"")+"; ")+(base.implRegra>0?"":"implantação de "+Math.round(pick.impl*100)+"% do terreno; ")+pick.caves+(pick.caves===1?" cave":" caves")+" com a área da implantação e 30 m² por lugar. É uma simulação, não o número de fogos autorizado.";
  }
  function lpSimRender(){
    const box=document.getElementById("lp-sim"),b=lpSim.base;box.replaceChildren();lpSim.result=null;
@@ -7993,15 +8003,15 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    };
    const left=lpEl("div","lp-sim-controls"),right=lpEl("div","lp-sim-out");
    left.append(lpEl("strong","lp-kicker","O seu cenário"),group("Tipologia",Object.keys(lpSimAreas).map(t=>[t,t]),"t","assumido"));
-   left.append(group("Pisos",Array.from({length:b.pisosMax||6},(_,i)=>[i+1,String(i+1)]),"pisos",b.pisosMax?"máximo da regra":"assumido"));
+   left.append(group("Pisos",Array.from({length:b.pisosOpts[1]-b.pisosOpts[0]+1},(_,i)=>[b.pisosOpts[0]+i,String(b.pisosOpts[0]+i)]),"pisos",lpSimPisosMark(pick.pisos,b)));
    left.append(group("Caves",[[0,"0"],[1,"1"],[2,"2"]],"caves","assumido"));
    if(!(b.implRegra>0))left.append(group("Implantação",[[.2,"20%"],[.3,"30%"],[.4,"40%"]],"impl","assumido"));
    right.append(lpEl("strong","lp-kicker","O que vai na ficha"),lead());
    if(!r){right.append(lpEl("p","lp-note","Não foi possível simular com estes valores."));box.append(left,right);return;}
    const e=r.p.estacionamento,grid=lpEl("div","lp-sim-grid"),cell=(k,v,s)=>{const c=lpEl("div","lp-sim-cell");c.append(lpEl("span","",k),lpEl("b","",v),lpEl("small","",s));grid.append(c);};
-   cell("Construção",Math.round(r.abc).toLocaleString("pt-PT")+" m²",!r.reduced?(b.lot?"pela regra, em loteamento":"pela regra"):lpSim.touched?.has("pisos")||lpSim.touched?.has("impl")?"cenário seu":"limitada pela implantação assumida");
+   cell("Construção",Math.round(r.abc).toLocaleString("pt-PT")+" m²",b.envRegra&&!r.reduced&&!(r.abc<r.implArea*pick.pisos-.5)?"implantação × pisos (assumido)":!r.reduced?(b.lot?"pela regra, em loteamento":"pela regra"):lpSim.touched?.has("pisos")||lpSim.touched?.has("impl")?"cenário seu":"limitada pela implantação assumida");
    cell("Fogos",String(r.p.fogos),pick.t+" de "+lpSimAreas[pick.t]+" m²");
-   cell("Pisos",String(pick.pisos),b.pisosMax&&pick.pisos===b.pisosMax?"máximo da regra":lpSim.touched?.has("pisos")?"escolhido por si":"assumido");
+   cell("Pisos",String(pick.pisos),lpSim.touched?.has("pisos")?"escolhido por si":lpSimPisosMark(pick.pisos,b));
    cell("Lugares",e&&!r.p.estacionamentoPorDeterminar?String(e.total)+(e.totalMax>e.total?" a "+e.totalMax:""):"—",e&&!r.p.estacionamentoPorDeterminar?"exigidos"+(r.p.lugaresPossiveis!==null?" · cabem "+r.p.lugaresPossiveis+" em cave":""):b.parkWhy?"por confirmar":"regra por determinar");
    right.append(grid);
    if(r.min!==null&&r.max!==null)right.append(lpEl("p","lp-sim-range","De "+r.min+" fogos T4 a "+r.max+" fogos T1, com os mesmos pisos e caves."));
@@ -8029,14 +8039,18 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    else if(inputs.calc)base={none:"Com valores seus na simulação aritmética das opções avançadas, a ficha usa esses valores e não há simulação de fogos."};
    else if(c.pending||c.classificationPending||pend.some(x=>/Consulta territorial incompleta/.test(x)))base={none:"A consulta do terreno ainda não está completa: pode existir plano, alvará ou condicionante por ler. Por isso não há simulação de fogos; repita a consulta."};
    else if(host.lpBan&&(host.lpBan.all||!z))base={none:"A regra não admite construção nova para habitação neste terreno, ou só a admite em parte. Por isso não há simulação de fogos."};
-   else if(th&&th.total>0&&!th.recomendacao)base={abcMax:th.total,implRegra:th.implantacao>0?th.implantacao:null,pisosMax:th.pisos||null,fogosMax:th.fogos,area,lot:!!th.loteamento};
+   else if(th&&th.total>0&&!th.recomendacao)base={abcMax:th.alto?.total>th.total?th.alto.total:th.total,abcRegra:th.total,implRegra:th.implantacao>0?th.implantacao:null,pisosMax:th.pisos||null,fogosMax:th.fogos,area,lot:!!th.loteamento,envRegra:th.envolvente||null};
    else if(z&&z.complete&&z.total>0&&z.fogos===undefined)base={none:"Só algumas zonas do terreno fixam um máximo de fogos. Por isso não há simulação de fogos: veja o teto zona a zona na ficha."};
    else if(z&&z.complete&&z.total>0)base={abcMax:z.total,implRegra:null,pisosMax:z.pisos||null,fogosMax:z.fogos,area};
    else base={none:(host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent||"A regra não dá, por si só, uma área de construção para este terreno.")+" Por isso não há simulação de fogos: a ficha diz o que falta e a quem pedir."};
    if(!base.none){
      const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;
      base.parkWhy=!table?"falha":!m?"varios":base.conc?"":"sem-regra";base.pending=pend;base.key=lpSimKey(inputs);
-     if(!lpSim.pisos||base.pisosMax&&lpSim.pisos>base.pisosMax)lpSim.pisos=base.pisosMax||2;
+     // Pisos da envolvente (LiDAR) só quando a regra do PDM remete a altura para a envolvente: por defeito os dominantes, seletor até ao mais alto que a regra admite.
+     // Quando a regra fixa pisos ou índice, vale a regra e a envolvente não entra no cálculo.
+     if(base.envRegra)base.envRange=[base.envRegra.dominante,base.envRegra.usa];
+     const lo=1,hi=base.envRange?base.envRange[1]:base.pisosMax||6;base.pisosOpts=[lo,hi];
+     if(!lpSim.touched?.has("pisos")||!lpSim.pisos||lpSim.pisos<lo||lpSim.pisos>hi)lpSim.pisos=base.envRange?base.envRange[0]:base.pisosMax||2;
    }
    if(host){base.sentence=lpSentence(host,inputs?.use);base.state=host.querySelector(".lp-r-verdict strong")?.textContent.trim()||"";}
    lpSim.base=base;lpSimRender();
@@ -8088,7 +8102,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const st=lpSlopeStats(cells);if(st)st.single=single;return st;
  }
  // Cércea da envolvente pela grelha de 50 m do LiDAR (MDS − MDT de 2 m, 2024) em data/cartografia/lidar-alturas: células a menos de 150 m do terreno e fora dele,
- // com 30 % ou mais de construído e rugosidade até 3 m (telhados, não arvoredo); cércea = mediana dos p90; pisos ≈ cércea / 3,8 m (validação: diferença mediana de 1,3 m entre o p90 da célula e o p75 do edifício; o corte da rugosidade não está calibrado).
+ // com 30 % ou mais de construído e rugosidade até 3 m (telhados, não arvoredo); cércea dominante = mediana dos p90 e cércea alta = percentil 90 das células (o mais alto sem o edifício isolado); pisos ≈ cércea / 3,8 m (validação: diferença mediana de 1,3 m entre o p90 da célula e o p75 do edifício; o corte da rugosidade não está calibrado).
  // É uma estimativa marcada «assumido», nunca pisos legais. Sem células suficientes devolve null.
  const lpEnvFiles=new Map(),lpEnvCache=new Map();
  function lpEnvFile(key){
@@ -8111,7 +8125,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      if(!bytes.has(a.tile)){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);bytes.set(a.tile,u);}
      const u=bytes.get(a.tile),built=u[a.i],p90=u[a.i+2]/4,rough=u[a.i+3]/20;if(built>=30&&rough<=3&&p90>=2.5)hs.push(p90);}
    let out=null;
-   if(hs.length>=3){hs.sort((p,q)=>p-q);const m=hs.length>>1,h=hs.length%2?hs[m]:(hs[m-1]+hs[m])/2;out={h,pisos:Math.max(1,Math.round(h/3.8)),cells:hs.length,asked:pts.length};}
+   if(hs.length>=3){hs.sort((p,q)=>p-q);const m=hs.length>>1,h=hs.length%2?hs[m]:(hs[m-1]+hs[m])/2,hMax=hs[Math.floor(.9*(hs.length-1))],pisos=Math.max(1,Math.round(h/3.8));out={h,pisos,hMax,pisosMax:Math.max(pisos,Math.round(hMax/3.8)),cells:hs.length,asked:pts.length};}
    lpEnvCache.set(key,out);return out;
  }
  function lpSlopeBlock(s){
@@ -8157,7 +8171,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    ["palmela",/espacos de atividades economicas espacos industriais$/,{indice:["Índice de construção",.5],impermeabilizacao:.7,loteamento:false,base:"categoria",basis:"Art. 56.º, n.os 2 e 4",faixa:{indice:.6,profundidade:60},nota:"A edificabilidade é a maior de duas: 0,5 × parte do prédio nesta categoria (valor usado) ou 0,6 × faixa marginal à via pública infraestruturada até 60 m de profundidade. Fachada até 9 m; faixa de proteção acústica de 10 m junto a espaços habitacionais (n.º 7). Usos: indústria, logística de apoio à indústria, serviços, restauração, equipamentos e gestão de resíduos; o comércio a retalho não está entre os usos admitidos. Aplica-se a perequação (art. 144.º, n.º 3, alínea a)).",usos:["industria / logistica","comercio / servicos"]}],
    // Setúbal, espaços habitacionais consolidados (art. 123.º, quadro do n.º 8 conferido na imagem a 18/12/2026): sem índice geral; altura pela média da envolvente da mesma subcategoria (n.º 4), com teto de 12,5 m (Tipo I) ou 28 m (Tipo II); impermeabilização 70 %.
    // O teto teórico usa a impermeabilização como limite da implantação e os pisos lidos no LiDAR (assumidos). O índice do n.º 9 só vale para o interior da parcela (ficha própria).
-   ["setubal",/espacos habitacionais consolidados tipo i$/,{impermeabilizacao:.7,implPelaImpermeabilizacao:true,pisosPelaEnvolvente:true,alturaMax:12.5,condicaoBase:"faixa_marginal",indiceAlternativo:["índice do n.º 9",.5],alinhamento:"Alinhamento predominante na frente de rua; edifício isolado com afastamentos laterais de 3 m e plano de 45° a partir dos edifícios envolventes (n.º 3): pode não ser possível usar os 70 %",loteamento:false,base:"lote",basis:"Art. 123.º, n.os 3, 4, 8 e 9",nota:"O PDM não fixa índice geral nem percentagem de implantação nesta subcategoria: a altura é a média da envolvente da mesma subcategoria (até 12,5 m). Teto teórico: implantação até à impermeabilização de 70 % × pisos estimados pela envolvente. Se a construção for para o interior da parcela, vale o índice 0,5 do n.º 9 sobre a área (calculado ao lado). O PDM não define a profundidade da faixa marginal: confirmar na Câmara. A majoração de até 20 % do n.º 11 (varandas e espaços exteriores cobertos não encerrados) fica fora do total. A impermeabilização pode ter exceções em regulamento municipal (n.º 12).",usos:["habitacao"]}],
+   ["setubal",/espacos habitacionais consolidados tipo i$/,{impermeabilizacao:.7,implPelaImpermeabilizacao:true,pisosPelaEnvolvente:true,alturaMedia:true,alturaMax:12.5,condicaoBase:"faixa_marginal",indiceAlternativo:["índice do n.º 9",.5],alinhamento:"Alinhamento predominante na frente de rua; edifício isolado com afastamentos laterais de 3 m e plano de 45° a partir dos edifícios envolventes (n.º 3): pode não ser possível usar os 70 %",loteamento:false,base:"lote",basis:"Art. 123.º, n.os 3, 4, 8 e 9",nota:"O PDM não fixa índice geral nem percentagem de implantação nesta subcategoria: a altura é a média da envolvente da mesma subcategoria (até 12,5 m). Teto teórico: implantação até à impermeabilização de 70 % × pisos estimados pela envolvente. Se a construção for para o interior da parcela, vale o índice 0,5 do n.º 9 sobre a área (calculado ao lado). O PDM não define a profundidade da faixa marginal: confirmar na Câmara. A majoração de até 20 % do n.º 11 (varandas e espaços exteriores cobertos não encerrados) fica fora do total. A impermeabilização pode ter exceções em regulamento municipal (n.º 12).",usos:["habitacao"]}],
    ["setubal",/espacos habitacionais consolidados tipo ii$/,{impermeabilizacao:.7,implPelaImpermeabilizacao:true,pisosPelaEnvolvente:true,alturaMax:28,pisosAteMaisAlto:true,condicaoBase:"faixa_marginal",indiceAlternativo:["índice do n.º 9",1.5],alinhamento:"Mantêm-se os alinhamentos existentes marginais aos arruamentos (n.º 6): pode não ser possível usar os 70 %",loteamento:false,base:"lote",basis:"Art. 123.º, n.os 6, 8 e 9",nota:"O PDM não fixa índice geral nem percentagem de implantação nesta subcategoria: a fachada não pode passar a do edifício mais alto da frente ou do quarteirão, com o teto de 28 m. Teto teórico: implantação até à impermeabilização de 70 % × pisos estimados pela envolvente. Se a construção for para o interior da parcela, vale o índice 1,5 do n.º 9 sobre a área (calculado ao lado). O PDM não define a profundidade da faixa marginal: confirmar na Câmara. A majoração de até 20 % do n.º 11 (varandas e espaços exteriores cobertos não encerrados) fica fora do total. A impermeabilização pode ter exceções em regulamento municipal (n.º 12).",usos:["habitacao"]}],
    ["setubal",/espacos centrais consolidados$/,{impermeabilizacao:.7,implPelaImpermeabilizacao:true,pisosPelaEnvolvente:true,alturaMax:28,pisosAteMaisAlto:true,condicaoBase:"faixa_marginal",indiceAlternativo:["Iu do art. 120.º, n.º 4",1.5],alinhamento:"Mantêm-se os alinhamentos existentes (art. 120.º, n.º 1, alínea a)): pode não ser possível usar os 70 %",loteamento:false,base:"lote",basis:"Art. 120.º, n.os 1, 3, 4 e 6",nota:"O PDM não fixa índice geral nesta categoria: a fachada não pode passar a do edifício mais alto da frente ou do quarteirão, com o teto de 28 m; impermeabilização até 70 %. Teto teórico: implantação até à impermeabilização × pisos estimados pela envolvente. Se a construção for para o interior da parcela, vale o Iu 1,5 do n.º 4 sobre a área (calculado ao lado). O PDM não define a profundidade da faixa marginal: confirmar na Câmara.",usos:["habitacao"]}],
    ["setubal",/areas de edificacao dispersa tipo i$/,{indice:["Índice de utilização do solo",.2],pisos:2,fogosMax:2,areaMax:300,impermeabilizacao:.3,loteamento:false,base:"categoria",basis:"Art. 113.º, n.º 5, alíneas a), b), c), e), g) e h)",nota:"Habitação: no máximo 2 fogos por parcela e 300 m², 2 pisos acima da soleira e fachada até 6,5 m. O estacionamento obrigatório não conta para a área de construção (art. 6.º, n.º 2). Implantação nucleada (n.º 8). Outros usos (equipamentos, turismo, recreio, terciário, indústria compatível) têm parâmetros próprios: índice 0,35 até 2 500 m². Só no Tipo I; o Tipo II não admite edificação nova.",usos:["habitacao"]}]
