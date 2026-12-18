@@ -1156,6 +1156,9 @@
     maxZoom:19, attribution:'&copy; OpenStreetMap'
   }).addTo(map);
   map.setMaxBounds([[33.5,-13.5],[44.5,-3.0]]);
+  // own pane above the orthophoto (220), so the soil classes stay visible over "Satélite"
+  map.createPane("lpZones").style.zIndex = 230;
+  map.getPane("lpZones").style.pointerEvents = "none";
 
   if(isTouch){
     var mapEl = document.getElementById("map");
@@ -1180,13 +1183,21 @@
     "Solo Urbano":  { fill:"#C67A5E", line:"#A4431F" },
     "Solo Rústico": { fill:"#7E9B7E", line:"#4F6B50" }
   };
-  var hiFid = null;
+  var hiFid = null, zoneSat = false;
   function zoneStyle(props){
     var c = ZCOL[props.classe_2021] || { fill:"#9A9A93", line:"#6E6E66" };
+    // over the orthophoto the wash and the boundary need more weight to be read
+    if(zoneSat) return { weight:2, color:c.fill, opacity:1,
+             fill:true, fillColor:c.fill, fillOpacity:.32 };
     // light wash so the map stays readable; the boundary is what carries the meaning
     return { weight:1.2, color:c.line, opacity:.85,
              fill:true, fillColor:c.fill, fillOpacity:.18 };
   }
+  window.lpZoneSat = function(on){
+    if(zoneSat === !!on) return;
+    zoneSat = !!on; hiFid = null;
+    if(zoneLayer && zoneLayer.redraw) zoneLayer.redraw();
+  };
   function zoneHighlight(props){
     var c = ZCOL[props.classe_2021] || { fill:"#9A9A93", line:"#6E6E66" };
     return { weight:3, color:c.line, opacity:1,
@@ -1205,7 +1216,7 @@
   function buildZones(){
     if(typeof L.vectorGrid === "undefined") return;      // plugin blocked: map still works
     zoneLayer = L.vectorGrid.protobuf(TILES, {
-      rendererFactory: L.canvas.tile,
+      rendererFactory: L.canvas.tile, pane: "lpZones",
       minZoom: ZONE_MIN_ZOOM, maxNativeZoom: 16, maxZoom: 19,
       interactive: false, attribution: "",
       getFeatureId: function(f){ return f.properties && f.properties.fid; },
@@ -3715,7 +3726,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    setStatus(s,"A consultar…");try{const data=s.d.type==="wfs"?await wfsFeatures(s,boundsString(),ctrl.signal):["ogc","local"].includes(s.d.type)?await ogcFeatures(s,boundsString(),ctrl.signal):await arcFeatures(s,boundsString(),"esriGeometryEnvelope",ctrl.signal);if(!s.active||ctrl!==s.ctrl)return;let next=vectorLayer(data.features,layerInk(s.d.id),{pane:"amlOverlay",attribution:s.d.source});if(s.layer)map.removeLayer(s.layer);s.layer=next.addTo(map);lpUpdateKey();setStatus(s,data.limited?"Parcial":data.features.length+" elementos");}catch(e){if(s.active&&ctrl===s.ctrl){if(s.layer)map.removeLayer(s.layer);s.layer=null;lpUpdateKey();setStatus(s,"Fonte indisponível");}}}
  let group="";layers.forEach(d=>{if(group!==d.group){group=d.group;groupTitle(group);}const row=document.createElement("label");row.className="aml-layer";const box=document.createElement("input");box.type="checkbox";const sw=["arcImage","wms"].includes(d.type)?lpEl("span","swatch"):layerSample(layerInk(d.id));sw.style.color=d.color;const lab=document.createElement("span");lab.className="lab";lab.textContent=d.label;const small=document.createElement("small");small.textContent=d.source;lab.append(small);const status=document.createElement("span");status.className="aml-state";status.textContent="Desligada";row.append(box,sw,lab,status);currentGroup.append(row);const s=state[d.id]={d,active:false,status,layer:null,box};box.onchange=()=>{s.active=box.checked;if(s.active)activate(s);else{if(s.ctrl)s.ctrl.abort();if(s.layer)map.removeLayer(s.layer);s.layer=null;lpUpdateKey();setStatus(s,"Desligada");}if(selected)inspect(selected);if(selectedParcel)analyseParcel(selectedParcel);};});
  // Botão do mapa principal: alterna entre o mapa base e a ortofotografia da DGT (a mesma camada da lista, sem chave nem custo).
- if(state.orto){const C=L.Control.extend({options:{position:"topleft"},onAdd(){const b=L.DomUtil.create("button","lp-sat-toggle");b.type="button";b.id="lp-sat-toggle";const sync=()=>{const on=state.orto.box.checked;b.textContent=on?"Mapa":"Satélite";b.setAttribute("aria-pressed",String(on));b.title=on?"Voltar ao mapa base":"Ver a ortofotografia da DGT de 2025";};b.style.cssText="padding:6px 10px;border:1px solid #9aa5a3;border-radius:6px;background:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)";L.DomEvent.disableClickPropagation(b);b.addEventListener("click",()=>{state.orto.box.checked=!state.orto.box.checked;state.orto.box.dispatchEvent(new Event("change",{bubbles:true}));sync();});state.orto.box.addEventListener("change",sync);sync();return b;}});map.addControl(new C());}
+ if(state.orto){const C=L.Control.extend({options:{position:"topleft"},onAdd(){const b=L.DomUtil.create("button","lp-sat-toggle");b.type="button";b.id="lp-sat-toggle";const sync=()=>{const on=state.orto.box.checked;b.textContent=on?"Mapa":"Satélite";b.setAttribute("aria-pressed",String(on));b.title=on?"Voltar ao mapa base":"Ver a ortofotografia da DGT de 2025";window.lpZoneSat?.(on);};b.style.cssText="padding:6px 10px;border:1px solid #9aa5a3;border-radius:6px;background:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)";L.DomEvent.disableClickPropagation(b);b.addEventListener("click",()=>{state.orto.box.checked=!state.orto.box.checked;state.orto.box.dispatchEvent(new Event("change",{bubbles:true}));sync();});state.orto.box.addEventListener("change",sync);sync();return b;}});map.addControl(new C());}
  groupTitle("Cobertura municipal adicional");
  const note=document.createElement("p");note.className="aml-note";note.textContent="AML: 18 concelhos com consulta CRUS e documentação municipal. A cobertura vetorial é desigual. Palmela, Seixal, Lisboa e Loures incluem serviços públicos com consultas testadas; em Loures, as cartas municipais disponíveis não asseguram cobertura integral da REN. Almada tem WFS vetorial testado em EPSG:3763 e Sintra limites atualizados de PP/PU. Odivelas e Oeiras têm fontes a validar. Nenhuma lista é uma confirmação de cobertura urbanística integral.";currentGroup.append(note);
  const lpMunicipalAudit={"alcochete":"Instrumentos municipais identificados; REST exige autenticação. Incidência automática por confirmar.","almada":"ARU e zona de pressão urbanística testadas no navegador; AUGI/loteamentos confirmados na fonte, validação visual a concluir.","amadora":"Catálogo e documentação identificados; serviço vetorial municipal não confirmado.","barreiro":"Documentação municipal e SNIG; serviço municipal sem resposta na verificação.","cascais":"AUGI em dados abertos; outros instrumentos têm lacunas de cobertura vetorial.","lisboa":"Camadas municipais de planos e operações urbanísticas; confirmar cobertura e vigência por instrumento.","loures":"Camadas municipais de planeamento identificadas; cobertura não exaustiva.","mafra":"Serviço municipal com PDM e POC identificado; unidades de execução por confirmar geometricamente.","moita":"Metadados SNIG de PDM, REN e CRUS; não identificámos PU/PP no catálogo consultado.","montijo":"ARU e cedências: consulta de atributos confirmada, incluindo processos e referências documentais; validação visual a concluir.","odivelas":"Documentação identificada; serviço municipal sem resposta na verificação.","oeiras":"Fontes GeoJSON indisponíveis (HTTP 517 na verificação); consulta manual disponível.","palmela":"Loteamentos e lotes testados; PIP e licenças de construção em consulta opcional, validade a confirmar.","seixal":"UE e UOPG com designação e código confirmados; camadas de loteamentos e AUGI configuradas.","sesimbra":"Documentação identificada; serviço vetorial municipal não confirmado.","setubal":"Documentação e catálogo identificados; geoportal sem resposta utilizável na verificação.","sintra":"Fontes públicas de PP/PU e suspensão parcial configuradas; serviço UE exige autenticação.","vila franca de xira":"Catálogo documental municipal; serviço vetorial específico ainda não confirmado."};
