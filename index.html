@@ -731,6 +731,8 @@ body.lp-hdr-tools .hdr .sp{flex:1 1 0}
 .lp-hdr-search #aml-address-search>button:hover{background:#B0674C}
 .lp-hdr-search #aml-address-results:not(:empty){position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:3000;background:#fff;color:#1E1E1E;border:1px solid #e3ded8;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:8px;max-height:60vh;overflow:auto}
 .lp-quick.lp-quick-hdr{display:flex;gap:4px;margin:0;flex:0 0 auto}
+/* «Desenhar» já está na escolha Ponto / Prédio / Desenhar do mapa: o botão da barra fica escondido mas continua a servir a escolha (revisão n.º 13). */
+body:has(.lp-mode) .lp-quick #lp-open-draw{display:none}
 .lp-quick.lp-quick-hdr button{flex:0 0 auto;flex-direction:row;gap:6px;min-height:36px;padding:0 10px;background:transparent;border:0;border-radius:8px;color:#E9E4DE;font-size:13px;font-weight:600}
 .lp-quick.lp-quick-hdr button:hover,.lp-quick.lp-quick-hdr button[aria-pressed="true"]{background:#3A3A3A;color:#fff}
 .lp-quick.lp-quick-hdr svg{width:17px;height:17px;stroke:currentColor;fill:none}
@@ -795,6 +797,8 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
 #aml-area-results .lp-cond .lp-chip{flex:0 0 auto;min-width:92px;box-sizing:border-box;align-self:flex-start;text-align:center;font-size:12px;line-height:1.3;font-weight:800;border-radius:6px;padding:4px 8px;border:1px solid #1E1E1E;color:#1E1E1E;background:#fff}
 #aml-area-results .lp-cond .lp-chip-block{background:#1E1E1E;color:#fff}
 #aml-area-results .lp-cond .lp-chip-open{border-style:dashed}
+#aml-area-results .lp-cond .lp-chip-check{border-color:#8a8a8a;color:#555;font-weight:700}
+#aml-area-results .lp-cond .lp-chip-ok{border-color:#2f6b3a;color:#2f6b3a}
 #aml-area-results .lp-cond b{font-size:15px}
 #aml-area-results .lp-land-detail{border-top:1px solid #E6E2DC;font-size:14px}
 #aml-area-results .lp-land-detail>summary{list-style:none;display:flex;align-items:center;min-height:44px;padding:4px 0;font-size:15px;font-weight:700;color:#1E1E1E}
@@ -832,7 +836,13 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
 .lp-mode button{height:40px;padding:0 14px;border:0;background:#fff;color:#1E1E1E;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .lp-mode button+button{border-left:1px solid #E6E2DC}
 .lp-mode button[aria-pressed=true]{background:#1E1E1E;color:#fff}
-@media(max-width:860px){.lp-mode{left:auto;right:10px;bottom:auto;top:62px;transform:none}.lp-mode button{height:34px;padding:0 9px;font-size:12.5px}}
+.leaflet-layer.lp-osm{filter:grayscale(1) contrast(.92) brightness(1.06)}
+/* Telemóvel: resumo fixo em baixo enquanto a resposta não está à vista (revisão n.º 16). Não mexe na ordem do painel. */
+#lp-mob-sum{position:fixed;left:8px;right:8px;bottom:8px;z-index:1200;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#1E1E1E;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:13px;line-height:1.3}
+#lp-mob-sum[hidden]{display:none}#lp-mob-sum b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#lp-mob-sum button{flex:0 0 auto;border:0;border-radius:8px;background:#fff;color:#1E1E1E;font:inherit;font-weight:800;padding:8px 10px}
+@media(min-width:861px){#lp-mob-sum{display:none!important}}
+@media(max-width:860px){.lp-mode{left:auto;right:10px;bottom:26px;top:auto;transform:none}.lp-mode button{height:34px;padding:0 9px;font-size:12.5px}}
 #lp-local .lp-map-item{border-radius:22px}
 #lp-local .lp-map-item[aria-pressed=true]{border-color:#1E1E1E}
 #lp-report-dialog{background:#F6F4F1}#lp-report-dialog>.lp-dialog-header{background:#F6F4F1}
@@ -1135,11 +1145,11 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
       title:"Consulta de Solo",
       own:"Sou proprietário", pro:"Sou profissional",
       emptyH:"O que pode construir neste terreno?",
-      emptyP:"Pesquise uma morada ou NIC, ou toque no mapa. Em segundos a ficha responde, com ligação à regra:",
+      emptyP:"Pesquise uma morada ou NIC, ou "+((window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches)?"clique":"toque")+" no mapa. Em segundos a ficha responde, com ligação à regra:",
       heroItems:[["Classe do solo e regras","zona do PDM até à subzona, com os artigos"],["Área e fogos","potencial máximo pela regra e o que o limita"],["Condicionantes","REN, RAN, cheias, servidões e o que pode impedir"],["Planos e loteamentos","PP, PU e alvarás que mandam no terreno"],["Reunião na câmara","se é precisa e que documentos pedir"]],
       heroEx:"Experimente:",
       loc:"Usar a minha localização",
-      hint:"Toque no mapa",
+      hint:(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches)?"Clique no mapa":"Toque no mapa",
       zonesOn:"Ocultar zonas", zonesOff:"Mostrar zonas",
       legend:"Classificação do solo",
       urbano:"Solo Urbano", rustico:"Solo Rústico", outro:"Outra classe",
@@ -1202,11 +1212,11 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
       title:"Land Lookup",
       own:"I own land", pro:"I'm a professional",
       emptyH:"What can be built on this plot?",
-      emptyP:"Search an address or NIC, or tap the map. In seconds the sheet answers, linked to the rule:",
+      emptyP:"Search an address or NIC, or "+((window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches)?"click":"tap")+" the map. In seconds the sheet answers, linked to the rule:",
       heroItems:[["Land class and rules","PDM zone down to the sub-zone, with the articles"],["Floor area and dwellings","maximum potential under the rule and what limits it"],["Constraints","REN, RAN, floods, easements and what may prevent building"],["Plans and subdivisions","detailed and urbanisation plans and permits that govern the plot"],["Meeting at the council","whether it is needed and which documents to request"]],
       heroEx:"Try:",
       loc:"Use my location",
-      hint:"Tap the map",
+      hint:(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches)?"Click the map":"Tap the map",
       zonesOn:"Hide zones", zonesOff:"Show zones",
       legend:"Land classification",
       urbano:"Urban land", rustico:"Rural land", outro:"Other class",
@@ -1376,8 +1386,9 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
                tap: false
              })
              .setView([38.7067, -8.9739], 13);
+  // Mapa base em cinzento (mesmo OpenStreetMap, sem fornecedor novo): as cores do PDM passam a ser as únicas cores fortes (pedido do PA, 18/12/2026).
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom:19, attribution:'&copy; OpenStreetMap'
+    maxZoom:19, attribution:'&copy; OpenStreetMap', className:"lp-osm"
   }).addTo(map);
   map.setMaxBounds([[33.5,-13.5],[44.5,-3.0]]);
   // own pane above the orthophoto (220), so the soil classes stay visible over "Satélite"
@@ -1404,18 +1415,19 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
   var marker = null, zoneLayer = null, zonesWanted = true;
 
   var ZCOL = {
-    "Solo Urbano":  { fill:"#C67A5E", line:"#A4431F" },
-    "Solo Rústico": { fill:"#7E9B7E", line:"#4F6B50" }
+    "Solo Urbano":  { fill:"#D2603F", line:"#8E2F1C", sat:"#FF8A5C" },
+    "Solo Rústico": { fill:"#6DB04A", line:"#2E6B1F", sat:"#A8F07E" }
   };
   var hiFid = null, zoneSat = false;
   function zoneStyle(props){
     var c = ZCOL[props.classe_2021] || { fill:"#9A9A93", line:"#6E6E66" };
     // over the orthophoto the wash and the boundary need more weight to be read
-    if(zoneSat) return { weight:2, color:c.fill, opacity:1,
-             fill:true, fillColor:c.fill, fillOpacity:.32 };
-    // light wash so the map stays readable; the boundary is what carries the meaning
-    return { weight:1.2, color:c.line, opacity:.85,
-             fill:true, fillColor:c.fill, fillOpacity:.18 };
+    // over the orthophoto: bright boundary and a stronger wash, so both classes read on dark and green ground
+    if(zoneSat) return { weight:2.4, color:c.sat||c.fill, opacity:1,
+             fill:true, fillColor:c.sat||c.fill, fillOpacity:.38 };
+    // over the grey base map: saturated wash and a firm boundary
+    return { weight:1.6, color:c.line, opacity:1,
+             fill:true, fillColor:c.fill, fillOpacity:.34 };
   }
   window.lpZoneSat = function(on){
     if(zoneSat === !!on) return;
@@ -1475,8 +1487,8 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
     if(!zonesWanted){ lg.replaceChildren(); return; }
     lg.innerHTML =
       '<div class="lt">' + esc(L_.legend) + '</div>' +
-      '<div class="li"><span class="sw" style="background:#C67A5E"></span>' + esc(L_.urbano) + '</div>' +
-      '<div class="li"><span class="sw" style="background:#7E9B7E"></span>' + esc(L_.rustico) + '</div>' +
+      '<div class="li"><span class="sw" style="background:#D2603F"></span>' + esc(L_.urbano) + '</div>' +
+      '<div class="li"><span class="sw" style="background:#6DB04A"></span>' + esc(L_.rustico) + '</div>' +
       (far ? '<div class="zoomnote">' + esc(L_.zoomIn) + '</div>' : '');
   }
 
@@ -4695,6 +4707,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(ctx.zones.some(z=>/urbanizavel/.test(amlNorm(z.p.classe_2021||""))))alerts.push("Solo urbanizável com regime transitório");
    if(ctx.zones.some(z=>["alcochete","palmela","montijo"].includes(amlNorm(z.p.municipio||"")))&&!ctx.hits.some(h=>/medidas preventivas/i.test(h.d.label)))alerts.push("Novo aeroporto · verificar perímetro das medidas preventivas");
    if(alerts.length)next.append(lpEl("small","",alerts.join(" · ")));
+   // Faixas de outra zona abaixo de 5 % e 100 m² (lpMinorZones): o ecrã usa a zona dominante, como a ficha, e diz quanto ficou de fora.
+   if(ctx.minorZones?.length)next.append(lpEl("p","lp-note lp-minor-zones",lpMinorText(ctx)));
    if(documented||lpLotQuestion(ctx)?.lot079)lpShowLotDocument(top,ctx,{area:ctx.total});
    lpCampusBox(top,ctx);
    top.append(next);
@@ -4704,7 +4718,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      const bar=lpEl("div","lp-land-actions"),use=document.getElementById("lp-pq-use").cloneNode(true);
      use.id="lp-area-use";use.setAttribute("aria-label","Uso no terreno");
      use.value=ctx.requestedUse||"Habitação";
-     const open=lpEl("button","","Simular e gerar PDF");open.type="button";open.onclick=()=>document.getElementById("aml-export").click();
+     const open=lpEl("button","","Ver ficha completa e PDF");open.type="button";open.onclick=()=>document.getElementById("aml-export").click();
      const notice=lpEl("div","lp-use-notice"),quick=lpEl("div","lp-land-quick"),observer=lpEl("span");
      const update=()=>{
        const review=lpUseReview(ctx,use.value,"Construção nova",ctx.total);
@@ -4733,6 +4747,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        lpUaeDisplay();
      };
      use.onchange=update;bar.append(use,open);top.append(bar,notice,quick,observer);update();
+     if(ctx.defaultUse)bar.after(lpEl("p","lp-note lp-default-use","A ficha abre no uso dominante desta categoria («"+ctx.requestedUse+"»). Escolha «Habitação» para ver se é admitida."));
      if(lpRulesPending(ctx)&&lpRuleCities(ctx).length===1)lpObserveRules(observer,lpRuleCities(ctx)[0],update);
    }else if(ctx.requestedUse||lpRuralCategory(ctx)){
      const notice=lpEl("div","lp-use-notice");
@@ -5035,7 +5050,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       };
       refreshGaps();
       if(exactLot)lpShow247(decision,exactLot);
-      lpAreaOverview(lpAreaSnapshot,decision,hero,method);areaReady=true;lpPdfWaiting(false);window.lpUnitSync?.();lpParcelLayers(lpAreaSnapshot,restore);lpUaeDisplay();msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";lpFinishLandDetails(decision,law,layers,areaPending,areaAudit,foot);lpPageOne(decision,lpAreaSnapshot,()=>seq===areaSeq&&selectedParcel===parcel,gapHost);
+      if(!lpAreaSnapshot.requestedUse){const u=lpDefaultUse(lpMinorZones(lpAreaSnapshot));if(u){lpAreaSnapshot.requestedUse=u;lpAreaSnapshot.defaultUse=true;}}const lpView=lpMinorZones(lpAreaSnapshot);lpAreaOverview(lpView,decision,hero,method);areaReady=true;lpPdfWaiting(false);window.lpUnitSync?.();lpParcelLayers(lpAreaSnapshot,restore);lpUaeDisplay();msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";lpFinishLandDetails(decision,law,layers,areaPending,areaAudit,foot);lpPageOne(decision,lpAreaSnapshot,()=>seq===areaSeq&&selectedParcel===parcel,gapHost);
       const use=decision.querySelector("#lp-area-use");
       use?.addEventListener("change",()=>{
         if(seq!==areaSeq||selectedParcel!==parcel)return;
@@ -5093,7 +5108,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  document.getElementById("lp-measure").onclick=()=>{clear();measuring=true;document.getElementById("lp-measure-stop").hidden=false;document.getElementById("lp-measure-value").textContent="Clique no mapa para definir os pontos.";mapStatus.textContent="Medição · clique nos pontos";mapStatus.hidden=false;};
  document.getElementById("lp-measure-stop").onclick=()=>stopMeasure(false);
  function importGeometry(raw,filename){if(/\.kml$/i.test(filename)){let xml=new DOMParser().parseFromString(raw,"application/xml");if(xml.getElementsByTagName("parsererror").length)throw Error("KML inválido.");let polys=Array.from(xml.getElementsByTagNameNS("*","Polygon"));if(!polys.length)throw Error("O KML não contém polígonos.");let ring=node=>{let co=node.getElementsByTagNameNS("*","coordinates")[0];if(!co)throw Error("Coordenadas em falta.");return co.textContent.trim().split(/\s+/).map(v=>v.split(",").slice(0,2).map(Number));};let coords=polys.map(p=>{let out=p.getElementsByTagNameNS("*","outerBoundaryIs")[0];if(!out)throw Error("Limite exterior em falta.");return [ring(out),...Array.from(p.getElementsByTagNameNS("*","innerBoundaryIs")).map(ring)];});return {type:"Feature",properties:{},geometry:coords.length===1?{type:"Polygon",coordinates:coords[0]}:{type:"MultiPolygon",coordinates:coords}};}let d=JSON.parse(raw);if(d.crs&& !/4326|CRS84/i.test(JSON.stringify(d.crs)))throw Error("O ficheiro deve estar em WGS84 (EPSG:4326).");if(d.type==="FeatureCollection"){if(d.features?.length!==1)throw Error("Importe uma única entidade poligonal.");d=d.features[0];}if(d.type!=="Feature")d={type:"Feature",properties:{},geometry:d};return {type:"Feature",properties:{},geometry:d.geometry};}
- document.getElementById("lp-import-file").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>10000000)throw Error("Limite de 10 MB.");const parcel=importGeometry(await f.text(),f.name),g=parcel.geometry;if(!g||!["Polygon","MultiPolygon"].includes(g.type))throw Error("Importe apenas Polygon ou MultiPolygon.");let coords=g.coordinates.flat(Infinity);if(coords.length>200000||coords.some(x=>typeof x!=="number"||!Number.isFinite(x)))throw Error("Coordenadas inválidas ou demasiado numerosas.");const t=await turfLoad();const bb=t.bbox(parcel);if(bb[0]<-9.79||bb[2]>-6||bb[1]<36.96||bb[3]>42.11)throw Error("Coordenadas fora de Portugal continental. Confirme WGS84.");if(!t.booleanValid(parcel)||t.kinks(parcel).features.length)throw Error("Não foi possível validar o contorno. Confirme se os limites se cruzam ou se tocam e corrija o ficheiro.");if(t.area(parcel)<1||t.area(parcel)>50000000)throw Error("A área de análise deve estar entre 1 m² e 50 km².");clear();shape=L.geoJSON(parcel,{style:{color:"#b28b26",weight:3,fillOpacity:.13},interactive:false}).addTo(map);map.fitBounds(shape.getBounds(),{maxZoom:19});document.getElementById("aml-clear").hidden=false;msg.textContent="Limites importados; análise em curso.";analyseParcel(parcel);}catch(err){msg.textContent="Importação: "+err.message;}finally{e.target.value="";}};
+ document.getElementById("lp-import-file").onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>10000000)throw Error("Limite de 10 MB.");const parcel=importGeometry(await f.text(),f.name),g=parcel.geometry;if(!g||!["Polygon","MultiPolygon"].includes(g.type))throw Error("Importe apenas Polygon ou MultiPolygon.");let coords=g.coordinates.flat(Infinity);if(coords.length>200000||coords.some(x=>typeof x!=="number"||!Number.isFinite(x)))throw Error("Coordenadas inválidas ou demasiado numerosas.");const t=await turfLoad();const bb=t.bbox(parcel);if(bb[0]<-9.79||bb[2]>-6||bb[1]<36.96||bb[3]>42.11)throw Error("Coordenadas fora de Portugal continental. Confirme WGS84.");if(!t.booleanValid(parcel)||t.kinks(parcel).features.length)throw Error("Não foi possível validar o contorno. Confirme se os limites se cruzam ou se tocam e corrija o ficheiro.");window.lpPolyShown=true;window.lpModeSync?.();if(t.area(parcel)<1||t.area(parcel)>50000000)throw Error("A área de análise deve estar entre 1 m² e 50 km².");clear();shape=L.geoJSON(parcel,{style:{color:"#b28b26",weight:3,fillOpacity:.13},interactive:false}).addTo(map);map.fitBounds(shape.getBounds(),{maxZoom:19});document.getElementById("aml-clear").hidden=false;msg.textContent="Limites importados; análise em curso.";analyseParcel(parcel);}catch(err){msg.textContent="Importação: "+err.message;}finally{e.target.value="";}};
  function drawParcel(){const coords=pts.map(p=>[p.lng,p.lat]);coords.push(coords[0]);return {type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:[coords]}};}
  // A consulta do ponto pode repetir-se enquanto chega a CRUS. Reutilizar o mesmo candidato.
  const cadBox=document.getElementById("lp-cad-offer"),cadButton=document.getElementById("lp-pq-cad");
@@ -5269,7 +5284,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    map.getContainer().focus({preventScroll:true});
  };
  document.getElementById("aml-clear").onclick=()=>{clear();if(selected)lpQuickRefresh();};
- document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;syncDrawing();mapStatus.hidden=true;msg.textContent="Terreno desenhado. A analisar interseções…";analyseParcel(drawParcel());};
+ document.getElementById("aml-finish").onclick=()=>{if(pts.length<3){msg.textContent="Selecione pelo menos 3 vértices.";return;}drawing=false;window.lpPolyShown=true;syncDrawing();mapStatus.hidden=true;msg.textContent="Terreno desenhado. A analisar interseções…";analyseParcel(drawParcel());};
  map.on("click",e=>{if(measuring){measurePts.push(e.latlng);L.circleMarker(e.latlng,{radius:3,color:"#292929",fillOpacity:1,interactive:false}).addTo(measureMarks);if(measureLine)map.removeLayer(measureLine);measureLine=L.polyline(measurePts,{color:"#292929",weight:3,dashArray:"5 5",interactive:false}).addTo(map);let meters=measurePts.slice(1).reduce((a,p,i)=>a+map.distance(measurePts[i],p),0);let label=meters>=1000?(meters/1000).toLocaleString("pt-PT",{maximumFractionDigits:3})+" km":meters.toLocaleString("pt-PT",{maximumFractionDigits:1})+" m";document.getElementById("lp-measure-value").textContent=label;mapStatus.textContent="Distância · "+label;return;}if(pickParcel){pickParcel=false;query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");chooseParcel(e.latlng,true);return;}if(drawing){pts.push(e.latlng);renderOutline();}else {if(selectedParcel)clear();currentMunicipality=[];query(e.latlng.lat,e.latlng.lng);inspect(e.latlng,"");}});
 
 
@@ -7646,7 +7661,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        if(fogosMax!==null){fogos=fogos===null?fogosMax:Math.min(fogos,fogosMax);out.push(["Fogos máximos fixados na regra",String(fogosMax)]);}
      }
      const base={bruta:"O índice aplica-se à área bruta da operação.",lote:"A regra aplica-se ao lote ou parcela.",categoria:"A regra aplica-se à área do terreno dentro desta categoria."}[c.base]||"O regulamento não indica aqui a base de área; confirme-a.";
-     return {rows:out,total,impermeabilizacao:c.impermeabilizacao>0&&c.impermeabilizacao<=1?A*c.impermeabilizacao:null,assumido:!!envFloors,envolvente:envFloors?{dominante:envFloors,alto:envTop,usa:envHigh||envFloors}:null,alto,implantacaoLivre:livre,cedencia:ce?{area:A,deducao:ce.deducao>0&&A>ce.deducao?ce.deducao:0,ref:ce.ref,q:ce.q}:null,alternativa:Q&&alt&&total!==null?{texto:Q.nao,total:A*alt.value,key:alt.key}:null,comReconversao:!!c.comReconversao,cartaMunicipal:!!c.cartaMunicipal,implantacao:impl,pisos:floors,volume,fogos,limit,recomendacao:rec,loteamento:!!c.loteamento,porLote:!!(c.ocupacaoPorArea||implMax),condicao:COND[c.condicaoBase]?.se||null,note:(COND[c.condicaoBase]?COND[c.condicaoBase].se+": só nesse caso valem estes números. ":"")+c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+(c.recomendacao?"O regulamento apresenta estes valores como recomendação, não como limite vinculativo. ":"")+base.replace(/^A regra/,idx?"O índice":"A regra")+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
+     return {rows:out,total,impermeabilizacao:c.impermeabilizacao>0&&c.impermeabilizacao<=1?A*c.impermeabilizacao:null,assumido:!!envFloors,envolvente:envFloors?{dominante:envFloors,alto:envTop,usa:envHigh||envFloors}:null,alto,implantacaoLivre:livre,cedencia:ce?{area:A,deducao:ce.deducao>0&&A>ce.deducao?ce.deducao:0,ref:ce.ref,q:ce.q}:null,alternativa:Q&&alt&&total!==null?{texto:Q.nao,total:A*alt.value,key:alt.key}:null,comReconversao:!!c.comReconversao,cartaMunicipal:!!c.cartaMunicipal,subzona:c.subzona||null,implantacao:impl,pisos:floors,volume,fogos,limit,recomendacao:rec,loteamento:!!c.loteamento,porLote:!!(c.ocupacaoPorArea||implMax),condicao:COND[c.condicaoBase]?.se||null,note:(COND[c.condicaoBase]?COND[c.condicaoBase].se+": só nesse caso valem estes números. ":"")+c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+(c.recomendacao?"O regulamento apresenta estes valores como recomendação, não como limite vinculativo. ":"")+base.replace(/^A regra/,idx?"O índice":"A regra")+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
    }
    // Cenário provável pela envolvente: pisos declarados dos vizinhos, nunca acima do teto de pisos da regra. Só dá área quando a regra fixa a implantação.
    function provavel(c,area,pisosVizinhos,maxFloors){
@@ -7768,6 +7783,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  function lpFrame(ctx){
    const box=lpEl("section","lp-frame");box.append(lpEl("strong","lp-kicker","Enquadramento no PDM"));
+   ctx=lpMinorZones(ctx);// faixas abaixo de 5 % e 100 m² contam como a zona principal, como na ficha
    const zones=[...ctx.zones].sort((a,b)=>(b.area||0)-(a.area||0)),split=lpSplitReady(ctx);
    if(!zones.length)box.append(lpEl("p","lp-frame-row","Classificação do solo por confirmar: a carta do regime de uso do solo não respondeu para este terreno."));
    else if(zones.length===1){
@@ -7815,7 +7831,12 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    for(const old of card.querySelectorAll(".lp-frame-ref"))old.remove();
    const one=frame.querySelector("[data-zone]");if(one&&refs.has(one.dataset.zone))one.append(refs.get(one.dataset.zone));
    for(const row of card.querySelectorAll(".lp-zone-row")){const t=row.querySelector(".lp-zone-target")?.textContent||"",k=[...refs.keys()].find(k=>t===k||t.endsWith(" · "+k));if(k)row.append(refs.get(k).cloneNode(true));}
-   const h=lpHierarchy(ctx),items=lpEcraItems(host,/^(Outros instrumentos específicos|Enquadramento e procedimentos a acompanhar)$/).filter(r=>!r.open||r.a);
+   // Subcategoria lida pelo cenário (p. ex. ER 2 · até 13 m no Seixal) na mesma linha da zona.
+   const sub=host?.lpTheory?.subzona;if(one&&sub&&!one.querySelector(".lp-frame-sub")){const path=one.querySelector(".lp-frame-path");if(path)path.append(lpEl("i","","›"),lpEl("b","lp-frame-sub",sub));}
+   const h=lpHierarchy(ctx),all=lpEcraItems(host,/^(Outros instrumentos específicos|Enquadramento e procedimentos a acompanhar)$/).filter(r=>!r.open||r.a);
+   // Área excluída da REN ou da RAN não é um plano que se sobrepõe: é boa notícia e vai para as condicionantes como «Fora» (revisão da interface, 18/12/2026).
+   const outside=r=>/exclu/i.test(r.name)&&/\b(ren|ran)\b/i.test(amlNorm(r.name)),items=all.filter(r=>!outside(r));
+   card.lpOutside=all.filter(outside);
    const rows=items.length?items:(ctx.hits||[]).filter(x=>["instrument","procedure"].includes(lpReportKind(x))).map(x=>({name:x.d.label,share:Number.isFinite(x.area)&&ctx.total>0?lpReportShare(100*x.area/ctx.total):""}));
    if(h.top!=="pdm"&&!rows.some(r=>amlNorm(r.name).includes(amlNorm(h.label).slice(0,18))))rows.unshift({name:h.label});
    for(const r of rows){
@@ -7839,7 +7860,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      for(const tr of tb.rows){const [k,v]=tr.children;if(k&&v&&!/^Área indicada$/.test(k.textContent.trim()))rows.push([k,v,basis]);}
    }
    const title=cap.querySelector(":scope > strong"),lead=cap.querySelector(":scope > .lp-cap-lead");
-   if(title&&rows.length)pot.append(lpEl("p","lp-pot-kind",title.textContent.replace(/ · não é capacidade autorizada$/,"")));
+   // Um só título: o tipo de cenário substitui «Potencial máximo pela regra» (revisão da interface, n.º 7).
+   if(title&&rows.length)pot.querySelector(".lp-kicker").textContent=title.textContent.replace(/ · não é capacidade autorizada$/,"");
    const park=rows.length?host.querySelector(".lp-r-parking"):null,pt=park?.querySelector("table");
    if(pt){
      const k=lpEl("td","","Estacionamento · "+(pt.previousElementSibling?.textContent.trim().split(" · ").pop()||"lugares")),v=lpEl("td","",[...pt.rows].slice(0,4).filter(r=>r.cells.length>1).map(r=>r.cells[0].textContent.trim()+": "+r.cells[1].textContent.trim()).join(" · "));
@@ -7872,13 +7894,25 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      // Um aviso de REN ou RAN por confirmar que o resumo já dá, na mesma frase, não se repete aqui.
      if(r.open&&(word&&new RegExp("\\b"+word+"\\b[^.]*(?:sem |confirm|carta|parcial|incomplet)|(?:sem |confirm|carta)[^.]*\\b"+word+"\\b").test(above)||above.includes(key.slice(0,18))||gaps.includes(key)))continue;
      const strong=!r.open&&/militar/.test(amlNorm(r.name)),row=lpEl("div","lp-cond"),text=lpEl("div","lp-cond-text");
-     row.append(lpEl("span","lp-chip "+(r.open?"lp-chip-open":strong?"lp-chip-block":"lp-chip-cond"),r.open?"Por confirmar":strong?"Pode impedir":"Condiciona"));
+     // Servidões de parecer que cobrem cidades inteiras (aeronáutica) e perigosidade de incêndio sem classe ou em classe baixa: «Verificar», não «Condiciona».
+     // «Condiciona» fica para o que muda o projeto (revisão da interface, 18/12/2026, n.º 9).
+     const nn=amlNorm(r.name+" "+(r.detail||"")),soft=!r.open&&!strong&&!/medidas preventivas|suspens/.test(nn)&&(/aeronautic|aeroport|aerodrom/.test(nn)||/perigosidade/.test(nn)&&/incendio/.test(nn)&&(!/classe/.test(nn)||/classes? (muito baixa|baixa)\b/.test(nn)&&!/media|alta|elevad|moderad|sem classe/.test(nn)));
+     row.dataset.rank=strong?0:r.open?2:soft?3:1;
+     row.append(lpEl("span","lp-chip "+(r.open?"lp-chip-open":strong?"lp-chip-block":soft?"lp-chip-check":"lp-chip-cond"),r.open?"Por confirmar":strong?"Pode impedir":soft?"Verificar":"Condiciona"));
      const head=lpEl("b","",r.open?r.name:r.name+(r.detail&&amlNorm(r.detail)!==amlNorm(r.name)?" · "+lpEcraName(r.detail):""));
      text.append(head);if(r.share)text.append(lpEl("span","lp-cond-share",r.share+" do terreno"));
      if(r.todo)text.append(lpEl("p","",strong?"Sem o parecer da entidade a ficha não dá número: a servidão pode proibir a construção. "+r.todo:r.todo));
      const l=lpEcraLink(r.a);if(l)text.append(l);
      row.append(text);list.append(row);n++;
    }
+   for(const r of card.lpOutside||[]){
+     const row=lpEl("div","lp-cond"),text=lpEl("div","lp-cond-text");row.dataset.rank=4;
+     row.append(lpEl("span","lp-chip lp-chip-ok","Fora"));text.append(lpEl("b","",r.name));
+     if(r.share)text.append(lpEl("span","lp-cond-share",r.share+" do terreno"));
+     text.append(lpEl("p","","Área excluída da reserva: boa notícia, mas não prova edificabilidade. Confirme a finalidade e as condições da exclusão."));
+     const l=lpEcraLink(r.a);if(l)text.append(l);row.append(text);list.append(row);
+   }
+   list.append(...[...list.children].sort((a,b)=>a.dataset.rank-b.dataset.rank));
    // A linha «Incidências» do resumo só sai quando tudo o que ela nomeia está nas condicionantes ou no enquadramento.
    const risks=card.querySelector(".lp-land-risks")?.textContent||"";
    card.classList.toggle("lp-has-conds",n>0&&(!/Instrumento específico|Procedimento/.test(risks)||overlays>0));
@@ -7932,9 +7966,47 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  function lpFillHeadline(card,conds,host){
    const box=card.querySelector(".lp-head");if(!box)return;
-   const n=conds.querySelectorAll(".lp-cond").length,worst=conds.querySelector(".lp-chip-block")?"pode impedir":"",hint=box.querySelector(".lp-state-hint");
+   const n=conds.querySelectorAll(".lp-cond:not([data-rank=\"4\"])").length,worst=conds.querySelector(".lp-chip-block")?"pode impedir":"",hint=box.querySelector(".lp-state-hint");
    hint.hidden=!n;hint.textContent=worst?"Ver o que pode impedir":"Ver condicionantes ("+n+")";
    const p=box.querySelector(".lp-sentence"),s=lpSentence(host,card.querySelector("#lp-area-use")?.value);p.textContent=s;p.hidden=!s;
+   // A frase principal não se repete no quadro do potencial (revisão n.º 7).
+   const lead=card.querySelector(".lp-potential .lp-pot-lead");
+   if(s&&lead&&lead.textContent.startsWith(s)){const rest=lead.textContent.slice(s.length).trim();if(rest)lead.textContent=rest;else lead.remove();}
+   {const pot=card.querySelector(".lp-potential");if(pot)pot.hidden=pot.children.length<=1;}
+   const chip=box.querySelector(".lp-state"),st=lpStateLabel(host,chip.dataset.status||(chip.dataset.status=chip.textContent),card.querySelector("#lp-area-use")?.value);
+   chip.textContent=st[0];chip.className="lp-state lp-state-"+st[1];chip.title=st[0]===chip.dataset.status?"":"Estado da ficha: "+chip.dataset.status;
+   lpMobileSummary(card,st[0],s);
+ }
+ // Telemóvel: barra fixa com o estado e o número principal até a resposta entrar no ecrã.
+ let lpMobObs=null;
+ function lpMobileSummary(card,state,sentence){
+   let bar=document.getElementById("lp-mob-sum");
+   if(!bar){bar=lpEl("div");bar.id="lp-mob-sum";bar.hidden=true;bar.setAttribute("role","status");const go=lpEl("button","","Ver resposta");go.type="button";bar.append(lpEl("b"),go);document.body.append(bar);}
+   const num=String(sentence||"").match(/até ([\d\s.]+ m²)/)?.[1];
+   bar.querySelector("b").textContent=state+(num?" · até "+num:"");
+   bar.querySelector("button").onclick=()=>card.querySelector(".lp-head")?.scrollIntoView({behavior:"smooth",block:"start"});
+   lpMobObs?.disconnect();const head=card.querySelector(".lp-head");if(!head||!window.IntersectionObserver){bar.hidden=true;return;}
+   let seen=false;
+   lpMobObs=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting||e.boundingClientRect.top<0)seen=true;bar.hidden=!card.isConnected||seen||e.isIntersecting||e.boundingClientRect.top<0;}});
+   lpMobObs.observe(head);
+ }
+ // Selo específico em vez de «Potencial condicionado — não confirmado» em quase todos os terrenos (revisão da interface, 18/12/2026, n.º 8).
+ // Só lê o que a ficha já decidiu (proibição, reunião, teto, condição, envolvente). Suspensões («Viabilidade não determinada») e regimes restritivos mantêm o título da ficha.
+ function lpStateLabel(host,status,use){
+   const kind=lpStateKind(status);
+   if(!host||/^Viabilidade não determinada|^Regime restritivo/.test(status))return [status,kind];
+   const th=host.lpTheory,z=host.lpZonal,m=host.lpMeeting,num=th&&th.total>0||z&&z.complete&&z.total>0;
+   if(host.lpBan?.all){const u=String(use||"Habitação").toLowerCase(),salvo=(host.lpBan.rows||[]).some(r=>/salvo|exce/i.test(r.join?.(" ")||String(r)))||/salvo|exce/i.test((host.lpBan.notes||[]).join(" "));return [(/^outro/.test(u)?"Não admite construção nova":"Não admite "+u.replace(/ \/ .*/,"")+" nova")+(salvo?" · com exceções":""),"cam"];}
+   if(m?.level==="sim")return ["Reunião necessária","cam"];
+   if(th?.condicao&&th.total>0)return ["Depende de uma condição","cond"];
+   if(th?.cedencia&&th.total>0)return ["Depende da cedência","cond"];
+   if(th?.recomendacao&&th.total>0)return ["Referência do PDM, não teto","cond"];
+   if(th?.assumido&&th.total>0)return ["Estimado pela envolvente","cond"];
+   if(th?.implantacaoLivre)return ["Depende da implantação","cond"];
+   if(num)return [host.lpBan?"Teto pela regra · parte proibida":"Teto pela regra · a confirmar","cond"];
+   const lead=host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent||"";
+   if(/^Potencial/.test(status)&&/edifícios vizinhos|envolvente/i.test(lead))return ["Depende da envolvente","cond"];
+   return [status,kind];
  }
  function lpPageOne(card,ctx,alive,gapHost){
    const split=card.querySelector(".lp-area-split"),hero=card.querySelector(".lp-area-hero"),next=split?.querySelector(":scope > .lp-area-next");
@@ -7948,7 +8020,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const heading=[...split.children].find(e=>e.tagName==="STRONG"&&/zonas · selecione para ver no mapa$/.test(e.textContent));
    if(heading){heading.className="lp-kicker";heading.textContent="Classificação do solo · "+ctx.zones.length+" zonas";heading.after(lpEl("p","lp-note lp-zone-hint","Selecione uma zona para a ver no mapa."));}
    const bar=card.querySelector(".lp-land-actions");
-   if(bar){const b=bar.querySelector("button");if(b)b.textContent="Simular e gerar a ficha PDF";}
+   if(bar){const b=bar.querySelector("button");if(b)b.textContent="Ver ficha completa e PDF";}
    const dialogs=["lp-report-dialog","lp-report-preview"].map(id=>document.getElementById(id)),stop=new AbortController();
    const run=async()=>{
      if(!card.isConnected||!alive()){stop.abort();return;}
@@ -8226,7 +8298,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // Dentro de unidade de execução delimitada ou de outra UOPG valem os termos próprios (Anexo I): sem cenário genérico.
    if(sit!=="urbanizado"||uopg===undefined||ue===undefined||ue||uopg&&uopg!=="UOPG62")return null;
    const u62=uopg==="UOPG62";
-   return {cartaMunicipal:true,pisosPelaEnvolvente:true,alturaMax:h,implantacaoLivre:"O PDM não fixa percentagem de implantação nem índice: a implantação depende dos afastamentos, do logradouro (nas moradias, 25 % permeável, art. 41.º, n.º 5; na habitação multifamiliar não se edifica no logradouro nem no interior do quarteirão, n.º 4) e dos condicionamentos que a Câmara pode impor (art. 13.º, n.º 2)",
+   return {cartaMunicipal:true,subzona:sub+" · até "+h+" m",pisosPelaEnvolvente:true,alturaMax:h,implantacaoLivre:"O PDM não fixa percentagem de implantação nem índice: a implantação depende dos afastamentos, do logradouro (nas moradias, 25 % permeável, art. 41.º, n.º 5; na habitação multifamiliar não se edifica no logradouro nem no interior do quarteirão, n.º 4) e dos condicionamentos que a Câmara pode impor (art. 13.º, n.º 2)",
      ...(u62&&n===2?{alinhamento:"Moradias: afastamentos laterais de 3 m e tardoz de 5 m (Anexo I, UOPG 62, n.º 11)"}:{alinhamento:"Alinhamento e altura pelos edifícios do troço do arruamento (art. 41.º, n.º 3)"}),
      ...(u62?{cedenciaEspecie:{limiar:5000,deducao:2000,ref:"Anexo I, UOPG 62, n.os 13 a 19",q:"Prédio com 5 000 m² ou mais, sem título de reconversão (Lei 91/95): na discussão pública da unidade de execução, algum proprietário de áreas de utilização coletiva pediu que a sua propriedade compense a operação (n.º 14)?",nao:"sem pedido, cumprem-se as cedências para espaços verdes e equipamentos do art. 77.º (n.º 17), que a ficha não desconta",simB:"com uma parcela edificável de 2 000 m² integrada no domínio municipal dentro do terreno (n.º 18, b))",simA:"com uma parcela de 5 000 m² ou mais noutro ponto da UOPG (n.º 18, a))"}}:{}),
      loteamento:u62,base:"lote",basis:"Arts. 41.º, n.º 3, 43.º, n.º 2, e 44.º, n.º 1"+(u62?"; Anexo I, UOPG 62, n.os 3, 10, 11 e 13 a 18":""),
@@ -8988,6 +9060,16 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const cls=z=>/^solo rustico/.test(amlNorm(z.p?.classe_2021||""))?"r":"u",risky=z=>/verde|ecologic|equipament|canal|protec|infraestrutur|nao classificad|reserva/.test(amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" ")))||!!z.p?.[lpChangeKey]||typeof lpZoneProhibition==="function"&&!!lpZoneProhibition(z.p,lpRuleData);
    if(!minor.length||!major.length||new Set(zs.map(z=>amlNorm(z.p?.municipio))).size>1||minor.some(z=>z.versionUnique===false||risky(z)||!major.some(m=>cls(m)===cls(z))))return ctx;
    return {...ctx,zones:major,minorZones:minor};
+ }
+ // Uso com que a ficha abre: o dominante da categoria quando todas as zonas são de atividades económicas, indústria ou turismo (revisão n.º 5).
+ // Abrir em «Habitação» nessas zonas dava «Habitação nova proibida» como resposta principal. O utilizador pode mudar o uso.
+ function lpDefaultUse(ctx){
+   const zs=ctx?.zones||[];if(!zs.length)return "";
+   const kind=z=>{const t=amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" "));return /habita|residencia|centra|misto|mista|urbaniza/.test(amlNorm(z.p?.designacao_no_plano||""))?"":/industri|logistic|armazen/.test(t)?"Indústria / logística":/atividades economicas|actividades economicas|empresaria|terciari/.test(t)?"Comércio / serviços":/turistic|turismo/.test(t)?"Turismo":"";};
+   const ks=new Set(zs.map(kind));return ks.size===1?[...ks][0]:"";
+ }
+ function lpMinorText(ctx){
+   return "Uma faixa de "+Math.round(ctx.minorZones.reduce((a,z)=>a+z.area,0)).toLocaleString("pt-PT")+" m² de "+[...new Set(ctx.minorZones.map(z=>String(z.p?.designacao_no_plano||z.p?.categoria_2021||"outra zona").trim()))].join("; ")+" (menos de 5 % do terreno) é tratada como acerto de limites entre a planta e o desenho e conta com as regras da zona principal: confirme na planta de ordenamento.";
  }
  function lpReportCurrent(){
    if(drawing)return null;
@@ -10096,7 +10178,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const coords=ctx.center.map(x=>Number(x).toFixed(6));const loc=ctx.municipalities.map(m=>amlNorm(m)==="setubal"?"Setúbal":amlNorm(m)==="vila franca de xira"?"Vila Franca de Xira":titleCase(m)).join(" / ")||"Concelho por confirmar";const areaLabel=ctx.point?"Área indicada (não delimitada)":"Área medida no mapa";
    report.append(lpEl("p","lp-r-small",loc+" · "+(ctx.point?"Ponto":"Centro indicativo do terreno")+" "+coords[1]+", "+coords[0]+" · "+new Date().toLocaleDateString("pt-PT")));
    const catalog=lpRuleCities(ctx).length?await lpLoadAdditionalRules():null;
-   if(ctx.minorZones?.length)report.append(lpEl("p","lp-r-small lp-minor-zones","Uma faixa de "+Math.round(ctx.minorZones.reduce((a,z)=>a+z.area,0)).toLocaleString("pt-PT")+" m² de "+[...new Set(ctx.minorZones.map(z=>String(z.p?.designacao_no_plano||z.p?.categoria_2021||"outra zona").trim()))].join("; ")+" (menos de 5 % do terreno) é tratada como acerto de limites entre a planta e o desenho e conta com as regras da zona principal: confirme na planta de ordenamento."));
+   if(ctx.minorZones?.length)report.append(lpEl("p","lp-r-small lp-minor-zones",lpMinorText(ctx)));
    // Envolvente pelo LiDAR: lida uma vez por terreno (no máximo 4 s); só entra nas regras que remetem os pisos para a envolvente.
    if(!ctx.point&&(ctx.municipalities||[]).some(m=>amlNorm(m)==="seixal"))await lpSubzoneLoad("seixal").catch(()=>null);
    if(!ctx.point&&typeof lpEnvRead==="function"&&!lpEnvCache.has(lpEnvKey(ctx)))try{await Promise.race([lpEnvRead(ctx),new Promise(r=>setTimeout(r,4000))]);}catch{}
@@ -11185,21 +11267,24 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
 // Prédio = analisa logo o prédio do cadastro da DGT quando existe; Desenhar = abre o desenho dos limites. Guarda-se no navegador.
 (function(){
   const host=document.getElementById("map");if(!host)return;
+  const lpTapWord=window.matchMedia?.("(hover:hover) and (pointer:fine)").matches?"Clique":"Toque";
   let saved="ponto";try{saved=localStorage.getItem("lp-modo")==="predio"?"predio":"ponto";}catch{}
   window.lpMode=saved;
   const box=document.createElement("div");box.className="lp-mode";box.setAttribute("role","group");box.setAttribute("aria-label","O que analisar");
   const opts=[["ponto","Ponto"],["predio","Prédio"],["desenhar","Desenhar"]];
   for(const [k,t] of opts){const b=document.createElement("button");b.type="button";b.dataset.mode=k;b.textContent=t;
-    b.title=k==="ponto"?"Toque no mapa para analisar o ponto; o prédio do cadastro é proposto":k==="predio"?"Toque no mapa para analisar logo o prédio do cadastro":"Desenhe os limites do terreno no mapa";
+    b.title=k==="ponto"?(lpTapWord+" no mapa para analisar o ponto; o prédio do cadastro é proposto"):k==="predio"?lpTapWord+" no mapa para analisar logo o prédio do cadastro":"Desenhe os limites do terreno no mapa";
     b.onclick=e=>{e.stopPropagation();const draw=document.getElementById("lp-open-draw"),drawing=draw?.getAttribute("aria-pressed")==="true";
-      if(k==="desenhar"){if(!drawing)draw?.click();return;}
+      if(k==="desenhar"){draw?.click();return;}
       if(drawing)draw?.click();
-      window.lpMode=k;try{localStorage.setItem("lp-modo",k);}catch{}sync();};
+      window.lpPolyShown=false;window.lpMode=k;try{localStorage.setItem("lp-modo",k);}catch{}sync();};
     box.append(b);}
   for(const ev of ["click","dblclick","mousedown","touchstart","pointerdown","wheel"])box.addEventListener(ev,e=>e.stopPropagation());
   host.append(box);
   function sync(){const drawing=document.getElementById("lp-open-draw")?.getAttribute("aria-pressed")==="true";
-    for(const b of box.children)b.setAttribute("aria-pressed",String(drawing?b.dataset.mode==="desenhar":b.dataset.mode===window.lpMode));}
+    const poly=drawing||window.lpPolyShown;for(const b of box.children)b.setAttribute("aria-pressed",String(poly?b.dataset.mode==="desenhar":b.dataset.mode===window.lpMode));}
+  // Um toque no mapa em modo Ponto ou Prédio volta a mostrar esse modo (o terreno desenhado deixa de ser o analisado).
+  document.getElementById("map").addEventListener("click",()=>{if(window.lpPolyShown&&document.getElementById("lp-open-draw")?.getAttribute("aria-pressed")!=="true"){window.lpPolyShown=false;sync();}});
   window.lpModeSync=sync;sync();
 })();
 </script>

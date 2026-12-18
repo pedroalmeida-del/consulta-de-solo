@@ -61,7 +61,7 @@ async function open(plan){
 }
 const auditLine=page=>page.locator('.lp-audit li').filter({hasText:label});
 const results=page=>page.locator('#aml-area-results');
-const finished=page=>results(page).getByText('Simular e gerar a ficha PDF').first().waitFor({state:'attached',timeout:150000});
+const finished=page=>results(page).getByText('Ver ficha completa e PDF').first().waitFor({state:'attached',timeout:150000});
 const note=page=>results(page).locator('p.lp-note').filter({hasText:/Lido da cópia própria|a cópia difere/});
 
 // 1. Ponto: a cópia responde primeiro; o oficial chega 3 s depois com um elemento que a cópia não tem.

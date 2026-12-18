@@ -1703,7 +1703,7 @@ async function verifyLandSummary({page,state}){
     assert.match(await card.locator('.lp-potential').innerText(),/POTENCIAL MÁXIMO PELA REGRA/i);
     assert.match(await card.locator('.lp-conds').innerText(),/CONDICIONANTES/i);
     assert.match(await card.locator('.lp-meet > summary').innerText(),/^Reunião na câmara: (sim|recomendada|não é preciso|por confirmar)/);
-    assert.equal(await card.locator('.lp-land-actions button').innerText(),'Simular e gerar a ficha PDF');
+    assert.equal(await card.locator('.lp-land-actions button').innerText(),'Ver ficha completa e PDF');
     assert.equal(await page.locator('#lp-report-dialog').evaluate(d=>d.open),false);
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:844});
@@ -2938,6 +2938,9 @@ async function verifyUse({page,select,state}){
         name:'limite.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(uae))),
       });
       await page.locator('.lp-area-split').waitFor();
+      // A ficha abre no uso dominante (Comércio / serviços nas UAE); este ensaio verifica a habitação.
+      if(!mixed){assert.equal(await page.locator('#lp-area-use').inputValue(),'Comércio / serviços');assert.match(await page.locator('.lp-default-use').innerText(),/uso dominante/);}
+      if(await page.locator('#lp-area-use').inputValue()!=='Habitação')await page.selectOption('#lp-area-use','Habitação');
       await page.click('#lp-open-pdf');
       assert(await page.locator('#lp-storeys').isHidden());
       await page.click('#lp-report-generate');
