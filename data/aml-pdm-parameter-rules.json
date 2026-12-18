@@ -1258,6 +1258,7 @@
       "id": "estruturar",
       "title": "Habitacionais — áreas a estruturar",
       "article": "48.º",
+      "cenarioPorNivel": {"I": {"indice": ["IUS", 0.5], "pisos": 4, "densidade": 50, "loteamento": false, "base": "bruta", "basis": "Art. 48.º, n.º 2, al. a) (núcleo de nível I)", "nota": "Até existir plano de urbanização, plano de pormenor ou unidade de execução eficaz. Fachada até 15,5 m. Depois do plano (n.º 5): 1,0, 5 pisos, 60 fogos/ha e 18,5 m. Em espaços intersticiais com menos de 2 000 m², a Câmara pode aplicar o art. 46.º em vez destes parâmetros (n.º 4). As caves de estacionamento, arrumos e zonas técnicas abaixo da soleira não contam (art. 4.º, n.º 3, alínea a)).", "usos": ["habitacao"]}, "II": {"indice": ["IUS", 0.3], "pisos": 3, "densidade": 40, "loteamento": false, "base": "bruta", "basis": "Art. 48.º, n.º 2, al. b) (núcleo de nível II)", "nota": "Até existir plano de urbanização, plano de pormenor ou unidade de execução eficaz. Fachada até 9,5 m. Depois do plano (n.º 5): 0,80, 3 pisos, 50 fogos/ha e 12,5 m. Em espaços intersticiais com menos de 2 000 m², a Câmara pode aplicar o art. 46.º em vez destes parâmetros (n.º 4). As caves de estacionamento, arrumos e zonas técnicas abaixo da soleira não contam (art. 4.º, n.º 3, alínea a)).", "usos": ["habitacao"]}, "III": {"indice": ["IUS", 0.3], "pisos": 2, "densidade": 30, "loteamento": false, "base": "bruta", "basis": "Art. 48.º, n.º 2, al. c) (núcleo de nível III)", "nota": "Até existir plano de urbanização, plano de pormenor ou unidade de execução eficaz. Fachada até 6,5 m. Depois do plano (n.º 5): 0,50, 2 pisos, 30 fogos/ha e 6,5 m. Em espaços intersticiais com menos de 2 000 m², a Câmara pode aplicar o art. 46.º em vez destes parâmetros (n.º 4). As caves de estacionamento, arrumos e zonas técnicas abaixo da soleira não contam (art. 4.º, n.º 3, alínea a)).", "usos": ["habitacao"]}},
       "aliases": [
         "Áreas a estruturar dos espaços habitacionais",
         "Espaços habitacionais - áreas a estruturar",
@@ -3179,6 +3180,7 @@
       "id": "verde",
       "title": "Espaços verdes",
       "article": "28.º",
+      "proibicao": {"usos": ["habitacao", "industria / logistica", "turismo"], "salvo": "legalização ou alteração de construções existentes para habitação própria à data do PDM de Loures de 1994 e ampliação até 10 % da área legalizada, para condições mínimas de habitabilidade (art. 28.º, n.os 3 e 4)", "texto": "Nos espaços verdes só se admite edificação de apoio (art. 28.º, n.º 2). No Anexo IV são incompatíveis a habitação multifamiliar, os empreendimentos turísticos, as oficinas, os armazéns e a indústria; a habitação unifamiliar só nos termos do art. 28.º, n.º 3.", "admite": "instalações de apoio (cafés, restaurantes, quiosques, esplanadas) com fachada até 4 m e impermeabilização até 2,5 % da parcela. Nas zonas de risco de inundação acrescem as interdições do art. 44.º-A (Aviso 3273/2026/2)"},
       "aliases": [
         "Espaço Verde",
         "Espaços Verdes"
@@ -4557,6 +4559,7 @@
       "id": "verde-protecao",
       "title": "Verde de proteção e enquadramento",
       "article": "36.º",
+      "proibicao": {"usos": ["habitacao", "comercio / servicos", "industria / logistica", "turismo"], "salvo": "plano de pormenor eficaz que abranja a parcela (art. 36.º)", "texto": "Sem plano de pormenor eficaz não é possível qualquer intervenção nos espaços verdes de proteção e enquadramento (art. 36.º). O PDM orienta estes espaços especialmente para equipamentos destinados à população urbana. Há áreas com regime próprio: a suspensa pela RCM 12/2004 (Casal de São Mamede e Fonte Santa), a das normas provisórias do Aviso 31586/2025/2 e as que têm plano de urbanização ou de pormenor eficaz.", "admite": "mediante plano de pormenor, intervenções destinadas especialmente a equipamentos para a população urbana"},
       "aliases": [
         "Espaço verde urbano protecção e enquadramento"
       ],
@@ -5706,7 +5709,6 @@
       "aliases": [
         "Espaço urbanizável de expansão - Alcochete",
         "Espaço urbanizável de expansão - Alcochete/São Francisco",
-        "Espaço urbanizável de expansão - Samouco",
         "Espaço urbanizável de expansão - São Francisco",
         "Espaço urbanizável de expansão - São Francisco/Alcochete"
       ],
@@ -5718,6 +5720,55 @@
       ],
       "scope": "Classificação histórica",
       "conditions": "Confirmar reclassificação, suspensão, ratificação e instrumentos específicos; não extrapolar índices da versão de 1997.",
+      "diploma": "RCM 141/97",
+      "source": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/141-1997-195831",
+      "sourceDate": "1997-08-22",
+      "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+      "automaticCapacity": false
+    },
+    {
+      "municipio": "alcochete",
+      "id": "ue-samouco",
+      "title": "Expansão urbanizável do Samouco (UE4 e UE5)",
+      "article": "43.º e 44.º e 20.º, n.º 2",
+      "cenario": {
+        "indice": [
+          "IUB",
+          0.4
+        ],
+        "pisos": 2,
+        "densidade": 40,
+        "loteamento": true,
+        "base": "bruta",
+        "basis": "Art. 43.º, n.º 3, al. c) a e) (UE4), e art. 44.º (UE5)",
+        "nota": "Operação de loteamento sem plano de urbanização ou de pormenor. O índice 0,4 e os 40 fogos/ha valem na UE4 e na UE5; a UE4 admite até 3 pisos e a UE5 até 2, e usa-se 2 por prudência. A parcela a lotear deve ter 10 000 m² ou mais e articular-se com o tecido consolidado, ou ser contígua a ele mantendo a morfologia. Com plano: IUB 0,6. Parcela não loteável: sem índice, pisos iguais aos dos edifícios contíguos, até 3 (n.º 4). Solo urbanizável: confirme na Câmara se a suspensão do art. 199.º do RJIGT se aplica e se o prédio está nas áreas excecionadas pela Declaração 39/2025/2.",
+        "usos": [
+          "habitacao"
+        ]
+      },
+      "aliases": [
+        "Espaço urbanizável de expansão - Samouco"
+      ],
+      "metrics": [
+        [
+          "IUB loteamento sem plano",
+          "0,40"
+        ],
+        [
+          "IUB com PU/PP",
+          "0,60"
+        ],
+        [
+          "Densidade máxima",
+          "40 fogos/ha"
+        ],
+        [
+          "Pisos máximos",
+          "UE4: 3; UE5: 2"
+        ]
+      ],
+      "scope": "Loteamento sem plano; UE4 e UE5 do Samouco",
+      "conditions": "Confirmar a subcategoria (UE4 ou UE5) na planta eficaz, a suspensão do solo urbanizável (art. 199.º do RJIGT), a ratificação e os instrumentos específicos.",
       "diploma": "RCM 141/97",
       "source": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/141-1997-195831",
       "sourceDate": "1997-08-22",
@@ -7278,7 +7329,7 @@
       "id": "agricola",
       "title": "Espaços Agrícolas",
       "article": "10.º",
-      "proibicao": {"usos": ["habitacao"], "salvo": "habitação complementar das instalações agrícolas, pecuárias ou outras das alíneas a) a c), até 300 m² (art. 10.º, n.º 1, alínea d), e n.º 2, alínea f))", "texto": "As construções são interditas, salvo as exceções do art. 10.º, n.º 1."},
+      "proibicao": {"usos": ["habitacao"], "salvo": "habitação complementar das instalações agrícolas, pecuárias ou outras das alíneas a) a c), até 300 m² (art. 10.º, n.º 1, alínea d), e n.º 2, alínea f))", "texto": "As construções são interditas, salvo as exceções do art. 10.º, n.º 1.", "apoio": {"rotulo": "Instalações agrícolas ou pecuárias de bovinos", "indice": 0.2, "ref": "art. 10.º", "nota": "e nunca mais de 2 000 m²"}},
       "aliases": [
         "Solo Rústico - Espaços Agrícolas"
       ],
