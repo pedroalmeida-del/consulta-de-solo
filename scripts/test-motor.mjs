@@ -47,6 +47,8 @@ l=M.lugares(tab.amadora,{fogos:[{t:'T2',area:95,n:8}],loteamento:true});assert.e
 l=M.lugares(tab.setubal,{fogos:[{t:'T2',area:95,n:10}]});assert.equal(l.privados,15);assert.equal(l.publicos,3);
 l=M.lugares(tab.palmela,{fogos:[{t:'T2',area:95,n:10}]});assert.equal(l.total,20);assert.ok(l.notas.some(x=>/incluídos/.test(x)));
 l=M.lugares(tab.alcochete,{fogos:[{t:'T2',area:100,n:10}]});assert.equal(l.privados,13);
+// Por m² de construção: divisor da regra (Oeiras 1,2 por 80 m²) e área do fogo convertida em ABC pela eficiência
+l=M.lugares(tab.oeiras,{fogos:[{t:'T2',area:95,n:10}],eficiencia:.82});assert.equal(l.privados,18);assert.equal(l.porArea,true);
 l=M.lugares(tab.lisboa,{fogos:[{t:'T2',area:95,n:10}]});assert.equal(l.privados,7);assert.equal(l.privadosMax,10);
 assert.equal(M.lugares(tab.lisboa,{fogos:[{t:'T2',area:95,n:10}],zona:'B'}).privados,9);
 assert.equal(M.lugares(null,{fogos:[{t:'T2',n:1}]}),null);
@@ -73,7 +75,7 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  const c2=vm.createContext({});vm.runInContext(block+';'+sim+';this.S={lpSimCompute,lpSimRows,lpSimLimit,lpSimAssumed,lpSimAreas,M:lpMotor};',c2);const S=c2.S;
  const base={abcMax:599,implRegra:null,pisosMax:4,fogosMax:null,area:1199};
  let r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab.loures);
- assert.equal(Math.round(r.abc),599);assert.equal(r.reduced,false);assert.equal(r.p.fogos,5);assert.equal(r.p.estacionamento.privados,8);assert.equal(r.p.estacionamento.publicos,2);assert.equal(r.p.lugaresPossiveis,11);
+ assert.equal(Math.round(r.abc),599);assert.equal(r.reduced,false);assert.equal(r.p.fogos,5);assert.equal(r.p.estacionamento.privados,8);assert.equal(r.p.estacionamento.publicos,2);assert.equal(r.p.lugaresPossiveis,10,"35 m² por lugar");
  assert.equal(r.min,3);assert.equal(r.max,7);assert.equal(S.lpSimLimit(r,{caves:1}),'a área de construção.');
  // Sem tabela do estacionamento, a frase diz que o estacionamento não foi verificado e a linha diz porquê
  {const q=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},null);assert.equal(q.p.fogos,5);assert.equal(S.lpSimLimit(q,{caves:1}),'a área de construção; o estacionamento não foi verificado.');assert.match(S.lpSimRows(q,{t:'T2',pisos:4,caves:1,impl:.3},{...base,parkWhy:'falha'}).find(x=>x[0]==='Lugares exigidos')[1],/não foi possível ler a tabela/);}
@@ -82,7 +84,13 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  // Sem caves, os lugares à superfície não são simulados: não se apresenta 0 fogos, diz-se o que falta
  r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:0,impl:.3},tab.loures);assert.equal(r.p.fogos,5);assert.equal(r.p.lugaresPossiveis,null);assert.match(S.lpSimLimit(r,{caves:0}),/^a área de construção; sem caves, os lugares teriam de caber à superfície, o que não é simulado\.$/);
  // Terreno pequeno com muita construção: o estacionamento limita e a frase compara com os outros limites
- {const q=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,fogosMax:12,area:400},{t:'T2',pisos:10,caves:1,impl:.3},tab.loures);assert.ok(q.p.fogos<12);assert.match(S.lpSimLimit(q,{caves:1}),/^o estacionamento\. Sem o estacionamento caberiam 12 fogos, mas só há lugar para os carros de \d+\. /);}
+ {const q=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,fogosMax:12,area:400},{t:'T2',pisos:10,caves:1,impl:.3},tab.loures);assert.ok(q.p.fogos<12);assert.match(S.lpSimLimit(q,{caves:1}),/^o estacionamento\. Com 1 cave cabem \d+ lugares; sem o estacionamento caberiam 12 fogos, mas só há lugar para os carros de \d+\. Mais caves/);
+  // O número de caves é a alavanca: mais caves, mais fogos, até outro limite
+  assert.ok(q.porCaves.length===3&&q.porCaves[0][1]<q.porCaves[2][1],'fogos crescem com as caves');assert.match(S.lpSimRows(q,{t:'T2',pisos:10,caves:1,impl:.3},{abcMax:2000,implRegra:200,pisosMax:10}).find(x=>/consoante as caves/.test(x[0]))[1],/^1 cave: \d+ fogos · 2 caves: \d+ fogos · 3 caves: \d+ fogos/);
+  // Cave pela impermeabilização da regra quando a fixa
+  const w=S.lpSimCompute({abcMax:2000,implRegra:200,caveRegra:280,pisosMax:10,area:400},{t:'T2',pisos:10,caves:1,impl:.3},tab.loures);assert.equal(w.caveArea,280);assert.equal(w.p.lugaresPossiveis,8);}
+ // Estacionamento por m² de construção (Oeiras): o estacionamento limita a área, não o número de fogos
+ {const o=S.lpSimCompute({abcMax:3000,implRegra:300,pisosMax:10,area:500},{t:'T2',pisos:10,caves:1,impl:.3},tab.oeiras);assert.equal(o.p.estacionamento.porArea,true);assert.match(S.lpSimLimit(o,{caves:1}),/por m² de construção/);}
  // Zona a zona: os fogos só se somam quando todas as zonas somadas os fixam; os pisos ficam pelo menor máximo
  {const t=(total,fogos,pisos)=>({total,fogos,pisos,limit:'o índice',implantacao:null}),z=(a,b)=>S.M.zonas([{nome:'A',area:100,teto:a},{nome:'B',area:100,teto:b}],'Habitação');
   assert.equal(z(t(100,2,2),t(200,3,4)).fogos,5);assert.equal(z(t(100,2,2),t(200,3,4)).pisos,2);assert.equal(z(t(100,null,null),t(200,null,3)).fogos,null);assert.equal(z(t(100,null,null),t(200,null,3)).pisos,3);assert.equal(z(t(100,2,2),t(200,null,4)).fogos,undefined);}
