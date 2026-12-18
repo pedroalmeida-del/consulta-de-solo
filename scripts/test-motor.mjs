@@ -117,8 +117,9 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  // Intervalo da envolvente: dominante no cálculo; cenário alto só quando a regra admite ir até ao mais alto; teto de altura respeitado.
  const hi=M.teto({...c,pisosAteMaisAlto:true},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});
  assert.equal(hi.total,1400);assert.deepEqual({...hi.envolvente},{dominante:2,alto:5,usa:5});assert.equal(hi.alto.total,3500);assert.match(row(hi,'Pisos pela envolvente'),/2 a 5 pisos/);
- const media=M.teto({...c,alturaMax:12.5},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});
- assert.equal(media.alto,null);assert.equal(media.envolvente.usa,2);assert.equal(media.envolvente.alto,4,'12,5 m: no máximo 4 pisos');assert.match(row(media,'Pisos pela envolvente'),/média da envolvente/);
+ const media=M.teto({...c,alturaMax:12.5,alturaMedia:true},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});
+ assert.equal(media.alto,null);assert.equal(media.envolvente.usa,2);assert.equal(media.envolvente.alto,4,'12,5 m: no máximo 4 pisos');assert.match(row(media,'Pisos pela envolvente'),/média da envolvente/);assert.match(row(media,'Pisos pela envolvente'),/observado na envolvente: 2 a 5 pisos/);
+ const lim=M.teto({...c,pisosAteMaisAlto:true,indiceMax:['índice',2.5]},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});assert.equal(lim.alto.total,2500,'o índice máximo limita o cenário alto');
  // Regra com pisos fixados: a envolvente não entra
  const fix=M.teto({ocupacao:.5,pisos:3,pisosPelaEnvolvente:true,usos:['habitacao'],basis:'x'},1000,'Habitação',{env:{h:20,pisos:5,pisosMax:7,cells:9}});assert.equal(fix.total,1500);assert.equal(fix.envolvente,null);}
 // Condição da regra: o número aparece como «se…»
