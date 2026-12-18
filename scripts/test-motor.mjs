@@ -84,4 +84,20 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  const rows=S.lpSimRows(r,{t:'T3',pisos:2,caves:2,impl:.4},{abcMax:1000,implRegra:200,pisosMax:3});assert.match(rows[0][1],/400 m² \(abaixo do teto de 1[\s\u00a0.]?000 m²\)/);
  assert.match(S.lpSimAssumed(r,{t:'T3',pisos:2,caves:2,impl:.4},{implRegra:200,pisosMax:3}),/^Assumido: tipologia T3 com 115 m² por fogo.*É uma simulação, não o número de fogos autorizado\.$/);
  for(const m of Object.keys(tab)){const x=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab[m]);assert.ok(x&&Number.isInteger(x.p.fogos),'simulação sem resultado em '+m);}}
+// Relevo pela grelha de declive do LiDAR (bloco LP_DECLIVE): endereço da célula, estatística e integridade dos ficheiros
+{const dec=html.slice(html.indexOf('// LP_DECLIVE_START'),html.indexOf('// LP_DECLIVE_END'));assert.ok(dec.length>1000,'bloco LP_DECLIVE em falta');
+ const c3=vm.createContext({});vm.runInContext(dec+';this.D={lpSlopeAddr,lpSlopeStats,lpSlopePoints,lpSlopeText};',c3);const D=c3.D;
+ assert.deepEqual({...D.lpSlopeAddr(-119975,-98025)},{file:'-12_-10',tile:'-120000_-98000',i:0});
+ assert.deepEqual({...D.lpSlopeAddr(-119025,-98975)},{file:'-12_-10',tile:'-120000_-98000',i:(19*20+19)*4});
+ assert.equal(D.lpSlopeAddr(-88480,-101510).tile,'-89000_-101000');
+ assert.equal(D.lpSlopeStats([null,[0,0,0,0]]),null);
+ const st=D.lpSlopeStats([[4,10,2,30],[8,20,6,34],null]);assert.equal(st.slope,6);assert.equal(st.drop,8);assert.equal(st.cota,64);assert.equal(st.cells,2);assert.equal(st.asked,3);assert.equal(st.steep,true);
+ assert.equal(D.lpSlopeStats([[3,9,2,10]]).steep,false);assert.equal(D.lpSlopeText(D.lpSlopeStats([[3,9,3,10]])),'Declive mediano de 3% · desnível de cerca de 1,5 m · cota de 20 m');
+ assert.equal(D.lpSlopePoints([[0,0],[200,0],[200,100],[0,100],[0,0]],[100,50]).length,8);assert.deepEqual([...D.lpSlopePoints([[0,0],[10,0],[10,10],[0,0]],[5,5])],[[5,5]]);
+ const dir=new URL('../data/cartografia/lidar-declive/',import.meta.url),idx=JSON.parse(fs.readFileSync(new URL('indice.json',dir),'utf8'));let n=0;
+ for(const k of idx.ficheiros){const tiles=JSON.parse(fs.readFileSync(new URL(k+'.json',dir),'utf8')).tiles;for(const [id,g] of Object.entries(tiles)){assert.equal(Buffer.from(g,'base64').length,1600,id);const [e,nn]=id.split('_').map(Number);assert.equal(D.lpSlopeAddr(e+25,nn-25).file,k);n++;}}
+ assert.equal(n,idx.folhas);assert.ok(n>5000);
+ // Locais conhecidos: a Pena fica a cerca de 480 m e é íngreme; o Terreiro do Paço é plano e baixo
+ const cell=(x,y)=>{const a=D.lpSlopeAddr(x,y),u=Buffer.from(JSON.parse(fs.readFileSync(new URL(a.file+'.json',dir),'utf8')).tiles[a.tile],'base64');return [...u.subarray(a.i,a.i+4)];};
+ const pena=cell(-109254,-97019),paco=cell(-87269,-106179);assert.ok(pena[3]*2>400&&pena[0]>15,'Pena '+pena);assert.ok(paco[3]*2<12&&paco[0]<6,'Terreiro do Paço '+paco);}
 console.log('Motor único: testes passaram');
