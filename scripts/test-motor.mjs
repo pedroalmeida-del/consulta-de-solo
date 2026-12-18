@@ -70,15 +70,22 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  x=M.teto({indice:['IC',.5],faixa:{indice:.75,profundidade:30},usos:['habitacao'],basis:'Art. 62.º'},1200,'Habitação');assert.equal(x.total,600);assert.match(row(x,'Alternativa pela faixa'),/22,5 m² por metro de frente.*até 900 m²/);}
 // Simulador da página «Ficha PDF» (bloco LP_SIM): contas puras sobre o motor
 {const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END'));assert.ok(sim.length>1000,'bloco LP_SIM em falta');
- const c2=vm.createContext({});vm.runInContext(block+';'+sim+';this.S={lpSimCompute,lpSimRows,lpSimLimit,lpSimAssumed,lpSimAreas};',c2);const S=c2.S;
+ const c2=vm.createContext({});vm.runInContext(block+';'+sim+';this.S={lpSimCompute,lpSimRows,lpSimLimit,lpSimAssumed,lpSimAreas,M:lpMotor};',c2);const S=c2.S;
  const base={abcMax:599,implRegra:null,pisosMax:4,fogosMax:null,area:1199};
  let r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab.loures);
  assert.equal(Math.round(r.abc),599);assert.equal(r.reduced,false);assert.equal(r.p.fogos,5);assert.equal(r.p.estacionamento.privados,8);assert.equal(r.p.estacionamento.publicos,2);assert.equal(r.p.lugaresPossiveis,11);
- assert.equal(r.min,3);assert.equal(r.max,7);assert.equal(S.lpSimLimit(r),'a área de construção.');
+ assert.equal(r.min,3);assert.equal(r.max,7);assert.equal(S.lpSimLimit(r,{caves:1}),'a área de construção.');
+ // Sem tabela do estacionamento, a frase diz que o estacionamento não foi verificado e a linha diz porquê
+ {const q=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},null);assert.equal(q.p.fogos,5);assert.equal(S.lpSimLimit(q,{caves:1}),'a área de construção; o estacionamento não foi verificado.');assert.match(S.lpSimRows(q,{t:'T2',pisos:4,caves:1,impl:.3},{...base,parkWhy:'falha'}).find(x=>x[0]==='Lugares exigidos')[1],/não foi possível ler a tabela/);}
  // Um piso com 30 % de implantação fica abaixo do teto: o cenário é do utilizador
  r=S.lpSimCompute(base,{t:'T2',pisos:1,caves:1,impl:.3},tab.loures);assert.equal(Math.round(r.abc),360);assert.equal(r.reduced,true);assert.equal(r.p.fogos,3);
- // Sem caves, o estacionamento passa a limitar e a frase diz o que experimentar
- r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:0,impl:.3},tab.loures);assert.equal(r.p.fogos,0);assert.match(S.lpSimLimit(r),/^o estacionamento\. Pela área caberiam 5 fogos, mas só há lugar para os carros de 0\. Experimente mais uma cave ou menos pisos\.$/);
+ // Sem caves, os lugares à superfície não são simulados: não se apresenta 0 fogos, diz-se o que falta
+ r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:0,impl:.3},tab.loures);assert.equal(r.p.fogos,5);assert.equal(r.p.lugaresPossiveis,null);assert.match(S.lpSimLimit(r,{caves:0}),/^a área de construção; sem caves, os lugares teriam de caber à superfície, o que não é simulado\.$/);
+ // Terreno pequeno com muita construção: o estacionamento limita e a frase compara com os outros limites
+ {const q=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,fogosMax:12,area:400},{t:'T2',pisos:10,caves:1,impl:.3},tab.loures);assert.ok(q.p.fogos<12);assert.match(S.lpSimLimit(q,{caves:1}),/^o estacionamento\. Sem o estacionamento caberiam 12 fogos, mas só há lugar para os carros de \d+\. /);}
+ // Zona a zona: os fogos só se somam quando todas as zonas somadas os fixam; os pisos ficam pelo menor máximo
+ {const t=(total,fogos,pisos)=>({total,fogos,pisos,limit:'o índice',implantacao:null}),z=(a,b)=>S.M.zonas([{nome:'A',area:100,teto:a},{nome:'B',area:100,teto:b}],'Habitação');
+  assert.equal(z(t(100,2,2),t(200,3,4)).fogos,5);assert.equal(z(t(100,2,2),t(200,3,4)).pisos,2);assert.equal(z(t(100,null,null),t(200,null,3)).fogos,null);assert.equal(z(t(100,null,null),t(200,null,3)).pisos,3);assert.equal(z(t(100,2,2),t(200,null,4)).fogos,undefined);}
  // A regra que fixa a implantação manda: a escolha de implantação não entra
  r=S.lpSimCompute({abcMax:1000,implRegra:200,pisosMax:3,fogosMax:4,area:1000},{t:'T3',pisos:2,caves:2,impl:.4},tab.setubal);assert.equal(r.abc,400);assert.equal(r.implArea,200);assert.ok(r.p.fogos<=4);
  const rows=S.lpSimRows(r,{t:'T3',pisos:2,caves:2,impl:.4},{abcMax:1000,implRegra:200,pisosMax:3});assert.match(rows[0][1],/400 m² \(abaixo do teto de 1[\s\u00a0.]?000 m²\)/);
@@ -91,9 +98,9 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  assert.deepEqual({...D.lpSlopeAddr(-119025,-98975)},{file:'-12_-10',tile:'-120000_-98000',i:(19*20+19)*4});
  assert.equal(D.lpSlopeAddr(-88480,-101510).tile,'-89000_-101000');
  assert.equal(D.lpSlopeStats([null,[0,0,0,0]]),null);
- const st=D.lpSlopeStats([[4,10,2,30],[8,20,6,34],null]);assert.equal(st.slope,6);assert.equal(st.drop,8);assert.equal(st.cota,64);assert.equal(st.cells,2);assert.equal(st.asked,3);assert.equal(st.steep,true);
+ const st=D.lpSlopeStats([[4,10,2,30],[8,20,6,34],null]);assert.equal(st.slope,6);assert.equal(st.drop,8);assert.equal(st.cota,64);assert.equal(st.cells,2);assert.equal(st.asked,3);assert.equal(st.steep,false);assert.equal(st.uneven,true);assert.equal(D.lpSlopeStats([[25,28,2,10]]).steep,true);assert.equal(D.lpSlopeStats([[5,35,2,10]]).steep,true);assert.equal(D.lpSlopeText(D.lpSlopeStats([[3,9,3,255]])),'Declive mediano de 3% · desnível de cerca de 1,5 m · cota de 510 m ou mais');
  assert.equal(D.lpSlopeStats([[3,9,2,10]]).steep,false);assert.equal(D.lpSlopeText(D.lpSlopeStats([[3,9,3,10]])),'Declive mediano de 3% · desnível de cerca de 1,5 m · cota de 20 m');
- assert.equal(D.lpSlopePoints([[0,0],[200,0],[200,100],[0,100],[0,0]],[100,50]).length,8);assert.deepEqual([...D.lpSlopePoints([[0,0],[10,0],[10,10],[0,0]],[5,5])],[[5,5]]);
+ assert.equal(D.lpSlopePoints([[0,0],[200,0],[200,100],[0,100],[0,0]],[100,50]).length,8);assert.equal(D.lpSlopePoints([[0,0],[10,0],[10,10],[0,0]]).length,0);
  const dir=new URL('../data/cartografia/lidar-declive/',import.meta.url),idx=JSON.parse(fs.readFileSync(new URL('indice.json',dir),'utf8'));let n=0;
  for(const k of idx.ficheiros){const tiles=JSON.parse(fs.readFileSync(new URL(k+'.json',dir),'utf8')).tiles;for(const [id,g] of Object.entries(tiles)){assert.equal(Buffer.from(g,'base64').length,1600,id);const [e,nn]=id.split('_').map(Number);assert.equal(D.lpSlopeAddr(e+25,nn-25).file,k);n++;}}
  assert.equal(n,idx.folhas);assert.ok(n>5000);
