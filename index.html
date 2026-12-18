@@ -7449,10 +7449,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const clean=x=>String(x||"").replace(/\s+/g," ").trim(),bad=/n[aã]o indicad/i;
    const d=clean(p.designacao_no_plano),segs=d?d.split(/\s+[-–—]\s+|(?<=[a-zà-ú)])-(?=[A-ZÀ-Ú])/).map(clean).filter(Boolean):[];
    const out=[];
-   for(const x of [clean(p.classe_2021),clean(p.categoria_2021),...segs]){if(!x||bad.test(x))continue;const k=lpEcraStem(x);if(!out.some(y=>lpEcraStem(y)===k))out.push(x);}
-   // A categoria sai quando a designação do plano já a diz por outras palavras («Espaço Habitacional» › «Espaços Habitacionais Consolidados»).
-   const cat=clean(p.categoria_2021),i=out.indexOf(cat);
-   if(i>=0&&out[i+1]&&lpEcraStem(out[i+1]).startsWith(lpEcraStem(cat)))out.splice(i,1);
+   // A categoria harmonizada da carta nacional só entra quando a designação do plano não traz níveis: não se misturam as duas nomenclaturas.
+   for(const x of [clean(p.classe_2021),...(segs.length?segs:[clean(p.categoria_2021)])]){if(!x||bad.test(x))continue;const k=lpEcraStem(x);if(!out.some(y=>lpEcraStem(y)===k))out.push(x);}
    return out.length?out:[lpReportZoneLabel(p)];
  }
  function lpEcraPath(parts){
@@ -7494,13 +7492,19 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const out=[];let on=false;
    for(const e of host?.children||[]){
      if(e.tagName==="H2"){on=re.test(e.textContent);continue;}
+     if(on&&e.tagName==="P"&&/incomplet|por confirmar|n[aã]o respondeu|indispon/i.test(e.textContent)&&!/^Sem dados oficiais completos|^Sem consulta automática/.test(e.textContent)){out.push({name:e.textContent.trim(),open:true,a:null});continue;}
      if(!on||!e.classList.contains("lp-r-item"))continue;
      const head=e.querySelector(":scope > strong")?.textContent.trim()||"",m=head.match(/^(.*) · ([\d\s.,]+ m²) \(([^)]+)\)$/);
      const ps=[...e.querySelectorAll(":scope > p")],todo=ps.find(p=>/^A verificar: /.test(p.textContent)),plain=ps.find(p=>!p.classList.contains("lp-r-small")&&p.textContent.trim());
      const a=e.querySelector("a[href]");
      if(!head){const p=ps.find(p=>p.textContent.trim());if(!p||e.querySelector(":scope > table"))continue;out.push({name:p.textContent.trim(),open:true,a});continue;}
-     const cls=/perigosidade/i.test(head)?[...e.querySelectorAll(":scope > table tr")].find(r=>/^Tipo \/ classe$/.test(r.cells[0]?.textContent.trim())):null;
-     out.push({name:m?m[1]:head,share:m?m[3]:"",detail:cls?"classe "+cls.cells[1].textContent.trim().toLowerCase():plain?plain.textContent.trim():"",todo:todo?todo.textContent.replace(/^A verificar: /,"").trim():"",a});
+     let cls="";
+     if(/perigosidade/i.test(head)){
+       const tabs=[...e.querySelectorAll(":scope > table")],vals=tabs.map(t=>[...t.rows].find(r=>/^Tipo \/ classe$/.test(r.cells[0]?.textContent.trim()))?.cells[1]?.textContent.trim().toLowerCase()||"");
+       const set=[...new Set(vals.filter(Boolean))];
+       if(set.length)cls=(set.length>1?"classes ":"classe ")+set.join(", ")+(vals.includes("")?"; parte sem classe indicada":"");
+     }
+     out.push({name:m?m[1]:head,share:m?m[3]:"",detail:cls||(plain?plain.textContent.trim():""),todo:todo?todo.textContent.replace(/^A verificar: /,"").trim():"",a});
    }
    return out;
  }
@@ -7508,14 +7512,14 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(!a)return null;const l=lpEl("a","lp-src",label||a.textContent.replace(/\s*↗$/,"").replace(/^Fonte cartográfica.*$/,"Fonte"));
    l.href=a.href;l.target="_blank";l.rel="noopener noreferrer";l.textContent+=" ↗";return l;
  }
- const lpEcraName=x=>/^[^a-zà-ú]+$/.test(x)?titleCase(x).replace(/ (D[aeo]s?|E|Em|N[ao]s?) /g,m=>m.toLowerCase()):x;
+ const lpEcraName=x=>/^[^a-zà-ú]+$/.test(x)?titleCase(x).replace(/ (?:D[aeo]s?|E|Em|N[ao]s?|Com|[AO]s?|Ao) (?=\S)/g,m=>m.toLowerCase()):x;
  function lpFillFrame(frame,host,ctx){
    const over=frame?.querySelector(".lp-frame-over");if(!over)return;over.replaceChildren();
    const refs=lpEcraRefs(host),card=frame.parentElement;
    for(const old of card.querySelectorAll(".lp-frame-ref"))old.remove();
    const one=frame.querySelector("[data-zone]");if(one&&refs.has(one.dataset.zone))one.append(refs.get(one.dataset.zone));
    for(const row of card.querySelectorAll(".lp-zone-row")){const t=row.querySelector(".lp-zone-target")?.textContent||"",k=[...refs.keys()].find(k=>t===k||t.endsWith(" · "+k));if(k)row.append(refs.get(k).cloneNode(true));}
-   const h=lpHierarchy(ctx),items=lpEcraItems(host,/^Outros instrumentos específicos$/);
+   const h=lpHierarchy(ctx),items=lpEcraItems(host,/^(Outros instrumentos específicos|Enquadramento e procedimentos a acompanhar)$/).filter(r=>!r.open||r.a);
    const rows=items.length?items:(ctx.hits||[]).filter(x=>["instrument","procedure"].includes(lpReportKind(x))).map(x=>({name:x.d.label,share:Number.isFinite(x.area)&&ctx.total>0?lpReportShare(100*x.area/ctx.total):""}));
    if(h.top!=="pdm"&&!rows.some(r=>amlNorm(r.name).includes(amlNorm(h.label).slice(0,18))))rows.unshift({name:h.label});
    for(const r of rows){
@@ -7526,18 +7530,23 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      over.append(row);
    }
    if(h.top!=="pdm"&&h.line)over.append(lpEl("p","lp-note",h.line));
+   return rows.length;
  }
  function lpFillPotential(pot,host){
    pot.replaceChildren(lpEl("strong","lp-kicker","Potencial máximo pela regra"));
    const cap=host?.querySelector(".lp-r-capacity");
    if(!cap){pot.append(lpEl("p","lp-note","Não foi possível calcular agora. Abra «Ficha PDF» para ver o detalhe."));return;}
-   const basis=cap.querySelector(":scope > p a.lp-article-link"),rows=[];
-   for(const tr of cap.querySelectorAll(":scope > table.lp-r-table tr")){const [k,v]=tr.children;if(k&&v&&!/^Área indicada$/.test(k.textContent.trim()))rows.push([k,v,basis]);}
+   const rows=[];
+   // Cada quadro leva a ligação ao artigo da nota que o acompanha (o parágrafo seguinte), nunca a de outro quadro.
+   for(const tb of cap.querySelectorAll(":scope > table.lp-r-table")){
+     const note=tb.nextElementSibling,basis=note?.tagName==="P"?note.querySelector("a.lp-article-link"):null;
+     for(const tr of tb.rows){const [k,v]=tr.children;if(k&&v&&!/^Área indicada$/.test(k.textContent.trim()))rows.push([k,v,basis]);}
+   }
    const title=cap.querySelector(":scope > strong"),lead=cap.querySelector(":scope > .lp-cap-lead");
    if(title&&rows.length)pot.append(lpEl("p","lp-pot-kind",title.textContent.replace(/ · não é capacidade autorizada$/,"")));
    const park=rows.length?host.querySelector(".lp-r-parking"):null,pt=park?.querySelector("table");
    if(pt){
-     const k=lpEl("td","","Estacionamento · "+(pt.previousElementSibling?.textContent.trim().split(" · ").pop()||"lugares")),v=lpEl("td","",[...pt.rows].slice(0,4).map(r=>r.cells[0].textContent.trim()+": "+r.cells[1].textContent.trim()).join(" · "));
+     const k=lpEl("td","","Estacionamento · "+(pt.previousElementSibling?.textContent.trim().split(" · ").pop()||"lugares")),v=lpEl("td","",[...pt.rows].slice(0,4).filter(r=>r.cells.length>1).map(r=>r.cells[0].textContent.trim()+": "+r.cells[1].textContent.trim()).join(" · "));
      rows.push([k,v,park.querySelector(".lp-r-links a[href]")||park.querySelector("a[href]")]);
    }
    for(const [k,v,a] of rows){
@@ -7547,7 +7556,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      pot.append(row);
    }
    if(lead&&!rows.length)pot.append(lpEl("p","lp-pot-lead",lead.textContent));
-   if(host.lpTheory?.limit&&rows.length)pot.append(lpEl("p","lp-pot-limit","O que limita: "+host.lpTheory.limit.replace(/ \((?:único limite|a regra não fixa)[^)]*\)/,"")+"."));
+   if(host.lpTheory?.limit&&rows.length)pot.append(lpEl("p","lp-pot-limit","O que limita: "+host.lpTheory.limit.replace(/ \(único limite[^)]*\)/,"")+"."));
    const notes=[...cap.querySelectorAll(":scope > p")].filter(p=>p!==lead&&p.textContent.trim());
    if(notes.length){
      const d=lpDetail(rows.length?"Pressupostos e o que falta confirmar":"Porquê","lp-more lp-pot-notes");
@@ -7556,24 +7565,29 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(rows.length)pot.append(lpEl("p","lp-note","Não é capacidade autorizada. Em «Ficha PDF» pode simular tipologias, pisos e caves."));
  }
- function lpFillConds(conds,host,card){
-   const list=conds.querySelector(".lp-cond-list");list.replaceChildren();
-   const above=amlNorm([...card.querySelectorAll(".lp-area-split > .lp-rule-alert, .lp-area-next")].flatMap(e=>[...e.childNodes].map(n=>n.textContent)).join(" ")),gaps=amlNorm(conds.querySelector(".lp-gaps")?.textContent||"");
+ function lpFillConds(conds,host,card,overlays=0){
+   const list=conds.querySelector(".lp-cond-list"),none=conds.querySelector(".lp-cond-none");list.replaceChildren();
+   // Texto que o resumo mostra de facto (sem a linha de incidências, que pode ficar escondida).
+   const above=amlNorm([...card.querySelectorAll(".lp-area-split > .lp-rule-alert, .lp-area-next")].flatMap(e=>[...e.childNodes].filter(n=>!n.classList?.contains("lp-land-risks")).map(n=>n.textContent)).join(" . ")),gaps=amlNorm(conds.querySelector(".lp-gaps")?.textContent||"");
+   if(!host){card.classList.remove("lp-has-conds");none.textContent="Não foi possível ler as condicionantes agora. Abra «Ficha PDF» ou veja «Incidências no terreno».";none.hidden=false;return;}
    let n=0;
    for(const r of lpEcraItems(host,/^Condicionantes$/)){
      const key=amlNorm(r.name).slice(0,28),word=r.open&&/^(ren|ran)\b/.exec(key)?.[1];
-     // Um aviso que o resumo já dá (REN ou RAN por confirmar) não se repete aqui.
-     if(r.open&&(word&&new RegExp("\\b"+word+"\\b").test(above)||above.includes(key.slice(0,18))||gaps.includes(key)))continue;
-     const blocks=!r.open&&/militar/.test(amlNorm(r.name)),row=lpEl("div","lp-cond"),text=lpEl("div","lp-cond-text");
-     row.append(lpEl("span","lp-chip "+(r.open?"lp-chip-open":blocks?"lp-chip-block":"lp-chip-cond"),r.open?"Por confirmar":blocks?"Bloqueia":"Condiciona"));
+     // Um aviso de REN ou RAN por confirmar que o resumo já dá, na mesma frase, não se repete aqui.
+     if(r.open&&(word&&new RegExp("\\b"+word+"\\b[^.]*(?:sem |confirm|carta|parcial|incomplet)|(?:sem |confirm|carta)[^.]*\\b"+word+"\\b").test(above)||above.includes(key.slice(0,18))||gaps.includes(key)))continue;
+     const strong=!r.open&&/militar/.test(amlNorm(r.name)),row=lpEl("div","lp-cond"),text=lpEl("div","lp-cond-text");
+     row.append(lpEl("span","lp-chip "+(r.open?"lp-chip-open":strong?"lp-chip-block":"lp-chip-cond"),r.open?"Por confirmar":strong?"Pode impedir":"Condiciona"));
      const head=lpEl("b","",r.open?r.name:r.name+(r.detail&&amlNorm(r.detail)!==amlNorm(r.name)?" · "+lpEcraName(r.detail):""));
      text.append(head);if(r.share)text.append(lpEl("span","lp-cond-share",r.share+" do terreno"));
-     if(r.todo)text.append(lpEl("p","",blocks?"Sem o parecer da entidade não há número: a servidão pode proibir a construção. "+r.todo:r.todo));
+     if(r.todo)text.append(lpEl("p","",strong?"Sem o parecer da entidade a ficha não dá número: a servidão pode proibir a construção. "+r.todo:r.todo));
      const l=lpEcraLink(r.a);if(l)text.append(l);
      row.append(text);list.append(row);n++;
    }
-   card.classList.toggle("lp-has-conds",n>0);
-   conds.querySelector(".lp-cond-none").hidden=n>0||!!conds.querySelector(".lp-gap");
+   // A linha «Incidências» do resumo só sai quando tudo o que ela nomeia está nas condicionantes ou no enquadramento.
+   const risks=card.querySelector(".lp-land-risks")?.textContent||"";
+   card.classList.toggle("lp-has-conds",n>0&&(!/Instrumento específico|Procedimento/.test(risks)||overlays>0));
+   none.textContent="Nenhuma condicionante devolvida pelas fontes consultadas. Não prova que não existam: veja «Cobertura das consultas».";
+   none.hidden=n>0||!!conds.querySelector(".lp-gap");
  }
  function lpFillMeeting(card,host){
    card.querySelector(".lp-meet")?.remove();
@@ -7600,16 +7614,21 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(heading){heading.className="lp-kicker";heading.textContent="Classificação do solo · "+ctx.zones.length+" zonas";heading.after(lpEl("p","lp-note lp-zone-hint","Selecione uma zona para a ver no mapa."));}
    const bar=card.querySelector(".lp-land-actions");
    if(bar){const b=bar.querySelector("button");if(b)b.textContent="Simular e gerar a ficha PDF";}
+   const dialogs=["lp-report-dialog","lp-report-preview"].map(id=>document.getElementById(id)),stop=new AbortController();
    const run=async()=>{
-     const c=lpReportCurrent();if(!alive()||!c||c.point)return;
-     if(document.getElementById("lp-report-dialog").open||document.getElementById("lp-report-preview").open)return;
+     if(!card.isConnected||!alive()){stop.abort();return;}
+     const c=lpReportCurrent();if(!c||c.point)return;
+     // Com a ficha aberta não se mexe no formulário: a leitura repete-se quando o diálogo fecha.
+     if(dialogs.some(d=>d.open))return;
      const my=++lpEcraSeq;let host=document.createElement("div");
      try{lpPrepareReport(c);const inputs=lpReportInputs(c);if(!inputs)throw Error("dados");await lpBuildReport(c,{...inputs,silent:true},host);}catch{host=null;}
      if(my!==lpEcraSeq||!alive()||!card.isConnected)return;
-     lpFillPotential(pot,host);lpFillConds(conds,host,card);lpFillFrame(frame,host,ctx);lpFillMeeting(card,host);
+     try{lpFillPotential(pot,host);const overlays=lpFillFrame(frame,host,ctx)||0;lpFillConds(conds,host,card,overlays);lpFillMeeting(card,host);}
+     catch(e){console.warn("Página do mapa: leitura da ficha falhou",e);lpFillPotential(pot,null);try{lpFillConds(conds,null,card);}catch{}}
      card.dataset.ecra="1";
    };
    run();card.querySelector("#lp-area-use")?.addEventListener("change",run);
+   for(const d of dialogs)d.addEventListener("close",()=>setTimeout(run,0),{signal:stop.signal});
  }
  // LP_ECRA_END
  // Área que sobra dentro do terreno depois de um afastamento uniforme a todos os limites. Só quando a área pedida é a do perímetro desenhado.
