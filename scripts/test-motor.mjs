@@ -108,8 +108,9 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  const cell=(x,y)=>{const a=D.lpSlopeAddr(x,y),u=Buffer.from(JSON.parse(fs.readFileSync(new URL(a.file+'.json',dir),'utf8')).tiles[a.tile],'base64');return [...u.subarray(a.i,a.i+4)];};
  const pena=cell(-109254,-97019),paco=cell(-87269,-106179);assert.ok(pena[3]*2>400&&pena[0]>15,'Pena '+pena);assert.ok(paco[3]*2<12&&paco[0]<6,'Terreiro do Paço '+paco);}
 // Pisos pela envolvente (LiDAR, assumido), implantação até à impermeabilização e teto pelo índice do n.º 9 de Setúbal (auditoria de 18/12/2026)
-{const c={impermeabilizacao:.7,implPelaImpermeabilizacao:true,pisosPelaEnvolvente:true,alturaMax:28,indiceMax:['índice do n.º 9',1.5,'interior'],base:'lote',basis:'x',usos:['habitacao']};
- const t=M.teto(c,1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}});assert.equal(t.total,1798.5);assert.equal(t.fogos,null);assert.equal(t.assumido,true);assert.match(t.limit,/índice do n\.º 9/);assert.equal(row(t,'Construção por implantação'),'3357 m²');
+{const c={impermeabilizacao:.7,implPelaImpermeabilizacao:true,pisosPelaEnvolvente:true,alturaMax:28,condicaoBase:'faixa_marginal',indiceAlternativo:['índice do n.º 9',1.5],base:'lote',basis:'x',usos:['habitacao']};
+ const t=M.teto(c,1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}});assert.equal(Math.round(t.total),3357);assert.equal(t.fogos,null);assert.equal(t.assumido,true);assert.match(t.condicao,/faixa marginal/);assert.match(row(t,'Pergunta'),/Não: 1799 m²/);
+ const cap=M.teto({...c,condicaoBase:null,indiceAlternativo:null,indiceMax:['índice do n.º 9',1.5,'interior']},1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}});assert.equal(cap.total,1798.5);assert.match(cap.limit,/índice do n\.º 9/);
  assert.equal(M.teto(c,1199,'Habitação',{}),null,'sem envolvente não há teto');
  const low=M.teto({...c,alturaMax:12.5,indiceMax:null},1000,'Habitação',{env:{h:30,pisos:8,cells:5}});assert.equal(low.total,2800,'12,5 m dá no máximo 4 pisos');
  assert.equal(M.teto({...c,pisosPelaEnvolvente:false},1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}}),null);}
