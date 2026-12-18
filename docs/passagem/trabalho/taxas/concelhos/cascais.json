@@ -1,0 +1,265 @@
+{
+ "municipio": "cascais",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento n.º 312/2021 - Regulamento de Cobrança e Tabela de Taxas, Licenças e Outras Receitas Municipais (Tabela, Título II, Secção IV, art. 6.º - TRIU), com alterações (1.ª: Aviso 13333/2022; 2.ª: Aviso 9387/2023; nova alteração: Aviso 20560/2025/2, DR n.º 156 de 14-08-2025)",
+  "publicacao": "DR 2.ª série n.º 63, 31-03-2021 (Regulamento 312/2021); alterações DR 6-07-2022, 12-05-2023, 14-08-2025",
+  "url_oficial": "https://www.cascais.pt/sites/default/files/anexos/gerais/new/regulamento_312_2021.pdf",
+  "data_vigor": "Aviso 9387/2023: dia seguinte a 12-05-2023 (13-05-2023); Aviso 20560/2025/2: dia seguinte a 14-08-2025 (15-08-2025)",
+  "versao_valores_ano": "2023 (texto republicado integralmente no Aviso 9387/2023; TRIU/PPI/C1/C2 idênticos a 2022); Aviso 20560/2025/2 não toca na TRIU",
+  "notas_atualizacao": "Lidos os textos DR: Aviso 9387/2023 (2.ª alteração, DR n.º 92, 12-05-2023; atualização de taxas 1,25% IPC; republica a Tabela, Secção IV art. 6.º TRIU sem alterações: PPI 31.741.277,44 (2017/2018), S 97.100.000, C1 60/45/30/15, C2 0,5/0,1/0,75/1) e Aviso 20560/2025/2 (DR n.º 156, 14-08-2025; só altera o Capítulo X, taxas do Aeroporto Municipal, arts. 50.º a 55.º). Art. 19.º n.º 3 do Regulamento de Cobrança (definição de Ac) não foi alterado em 2023 (a alteração incidiu só no n.º 7). Não há atualização anual explícita do PPI na fórmula da TRIU; fórmula mantém-se com PPI de 2017/2018. O PPI 'atual' não consta de nenhum dos textos lidos (o regulamento mantém o valor de 2017/2018)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TRIU - taxa pela realização, manutenção e reforço das infraestruturas urbanísticas",
+  "formula_texto": "«TRIU = [Ac x (PPI/S) x C1 x C2]» (Tabela, Secção IV, art. 6.º n.º 3). Em AUGI: «TRIU' = TRIU + 0,049 x V x Ac» (n.º 4).",
+  "artigo": "Tabela de Taxas, Secção IV, art. 6.º n.ºs 1 a 6; art. 7.º (reduções)",
+  "formula_executavel": {
+   "expr": "TRIU = Ac * (PPI / S) * C1 * C2 ; TRIU_AUGI = TRIU + 0.049 * V * Ac",
+   "variaveis": {
+    "Ac": "área total de construção nova, a legalizar ou ampliar (m2), art. 19.º n.º 3 do Reg. de Cobrança (texto 2023): somatório de todas as áreas de construção, independentemente do uso, acima e abaixo da cota de soleira, incluindo anexos, piscinas, varandas e terraços, sacadas, marquises e balcões, espessura de paredes e a parte de cada piso correspondente a caixas de escadas, vestíbulos, ascensores e monta-cargas; arredondada por excesso (n.º 4); em usos mistos rateiam-se as áreas comuns (n.º 5)",
+    "PPI": "31741277.44 EUR (valor para 2017 e 2018, mantido no texto de 2021/2022)",
+    "S": "97100000 m2 (área do município)",
+    "C1": "coeficiente de utilização (Quadro 1)",
+    "C2": "coeficiente de localização/zona (Quadro 2)",
+    "V": "valor médio de construção por m2 fixado na Portaria 310/2021 ou na que lhe suceder (570 EUR/m2 em 2026, Portaria 471/2025/1) - só AUGI (art. 6.º n.º 5 b))"
+   }
+  },
+  "coeficientes": {
+   "C1_quadro_1": {
+    "Habitacao": 60,
+    "Comercio_Servicos": 45,
+    "Industria": 30,
+    "Turismo_Equipamento": 15,
+    "nota": "Quadro 1 do art. 6.º n.º 3 e), colunas Habitação, Comércio/Serviços, Indústria, Turismo/Equipamento = 60, 45, 30, 15 (confirmado nas versões 2022 e 2023)"
+   },
+   "C2_quadro_2": {
+    "Zona A (solo rural)": 0.5,
+    "Zona B": 0.1,
+    "Zona C": 0.75,
+    "Zona D": 1.0,
+    "definicao_zonas": {
+     "A": "Áreas de solo rural",
+     "B": "Solo urbano a nordeste: a norte Sintra, a sul Via Longitudinal Norte (Estrada de Manique), a poente Av. da República e A16 entre Alcoitão e o Autódromo",
+     "C": "Solo urbano no PNSC e áreas delimitadas a norte pela Via Longitudinal Norte, a nascente por Oeiras, a sul pela A5 e a poente pela A16",
+     "D": "Solo urbano delimitado a norte pela A5 e PNSC, a nascente por Oeiras, a poente pelo PNSC e a sul pelo mar"
+    },
+    "nota": "Zona B = 0,1 confirmado literalmente nas versões 2022 e 2023 (anómalo face à Zona A = 0,5, mas é o valor publicado)"
+   },
+   "artigo": "Tabela, Secção IV, art. 6.º n.º 3 e) e f)"
+  },
+  "valores_eur_m2": {
+   "PPI_sobre_S_eur_por_m2": 0.326893,
+   "habitacao_zona_D": 19.6136,
+   "habitacao_zona_C": 14.7102,
+   "habitacao_zona_B": 1.9614,
+   "habitacao_zona_A": 9.8068,
+   "comercio_servicos_zona_D": 14.7102,
+   "industria_zona_D": 9.8068,
+   "turismo_equipamento_zona_D": 4.9034
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Loteador/promotor executa infraestruturas além da área de intervenção que sirvam terceiros",
+    "efeito": "Redução até 50% da TRIU, por avaliação direta; a taxa de ocupação do domínio municipal (art. 32.º n.ºs 1 e 2 da Tabela) reduz 50%",
+    "artigo": "Tabela art. 7.º n.ºs 1, 2 e 5"
+   },
+   {
+    "condicao": "Renovação de licença/comunicação prévia",
+    "efeito": "Sem TRIU",
+    "artigo": "art. 7.º n.º 3"
+   },
+   {
+    "condicao": "Áreas de construção cedidas ao Município por compensação em espécie",
+    "efeito": "Não entram no cálculo da TRIU",
+    "artigo": "art. 7.º n.º 4"
+   },
+   {
+    "condicao": "Imóveis classificados, em vias de classificação ou com interesse patrimonial (PDM)",
+    "efeito": "Redução até 50%",
+    "artigo": "art. 7.º n.º 6"
+   },
+   {
+    "condicao": "AUGI: proprietário custeou parte das obras de urbanização",
+    "efeito": "Redução proporcional da parcela 0,049 x V x Ac, ponderada: vias 45%, água 15%, saneamento 25%, eletricidade/telefones 10%, gás 5%",
+    "artigo": "art. 7.º n.ºs 7 e 8"
+   }
+  ],
+  "atualizacao_anual": "PPI fixado para 2017 e 2018 e mantido nos textos de 2021, 2022 e 2023; sem indexação na fórmula da TRIU (outras taxas atualizadas por IPC: 1,25% em 2023; as marcadas TN não).",
+  "incidencia": "Licenciamento, autorização ou comunicação prévia de: operações de loteamento; obras de construção e ampliação fora de loteamento; casos do art. 109.º n.º 1 a) do DL 80/2015. Pagamento no alvará ou comunicação prévia; pode ser pago em prestações (art. 12.º do Regulamento de Cobrança)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "Regulamento Municipal de Compensação (aprovado AM 21-03-2016, em vigor desde abril de 2016), arts. 3.º a 9.º; Anexos I e II",
+  "formula_texto": "«C = Af x P» (art. 7.º n.º 3). Com espaços verdes privados no lote: se A1<Av: Cv = (P x A2) + (P x 0,2) x A1; se A1>=Av: Cv = (P x 0,2) x Av (art. 8.º). Valor do m2: «P = SMN x CL x CI» (Anexos).",
+  "formula_executavel": {
+   "expr": "C = Af * P ; P = SMN * CL * CI ; Cv = P*(Av-A1) + 0.2*P*A1 se A1<Av, senão Cv = 0.2*P*Av",
+   "variaveis": {
+    "Af": "área em falta face à que devia ser cedida (m2), segundo parâmetros do PDM",
+    "P": "preço por m2 de terreno na zona (EUR/m2)",
+    "SMN": "salário mínimo nacional (EUR)",
+    "CL": "coeficiente de localização por zona 1 a 15 (Portaria 1119/2009)",
+    "CI": "coeficiente indiciário por uso e índice de construção (1 para turismo, equipamentos e indústria)",
+    "Av": "área verde a compensar (m2)",
+    "A1": "área verde interior do lote (m2)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "Parâmetros de dimensionamento de cedência do PDM de Cascais (não recolhidos)",
+   "operacoes_com_impacte_relevante_art_4": "ABC >= 1.200 m2; mais de 5 fogos; mais de uma caixa de escadas comum para 5+ frações; sobrecarga de infraestruturas",
+   "limiares": "Cedência para espaços verdes/equipamentos < 500 m2 pode ser substituída por numerário (art. 7.º n.º 4); compensação em espécie < 350 m2 pode ser substituída por numerário (art. 6.º n.º 4)"
+  },
+  "numerario_ou_especie": "Em espécie por regra (art. 5.º), numerário a decisão da Câmara ou a pedido por razões urbanísticas excecionais; valor em espécie igual ao em numerário (art. 6.º n.º 2)",
+  "valor_m2_ou_indice": {
+   "CL_CI_quadros": {
+    "Habitacao": {
+     "CL_zona_1_a_15": [
+      0.7,
+      1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2,
+      2.1,
+      2.2,
+      2.5,
+      3
+     ],
+     "CI_por_indice_construcao": {
+      "<=0,50": 0.35,
+      ">0,50 e <=1": 0.5,
+      ">1": 1
+     }
+    },
+    "Turismo_Equipamentos": {
+     "CL_zona_1_a_9": [
+      0.28,
+      0.4,
+      0.44,
+      0.48,
+      0.52,
+      0.56,
+      0.6,
+      0.64,
+      0.68
+     ],
+     "CI": 1
+    },
+    "Comercio_Servicos": {
+     "CL_zona_1_a_13": [
+      1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2,
+      2.1,
+      2.5,
+      3
+     ],
+     "CI_por_indice_construcao": {
+      "<=0,50": 0.25,
+      ">0,50 e <=1": 0.4,
+      ">1": 0.7
+     }
+    },
+    "Industria": {
+     "CL_zona_1_a_9": [
+      0.35,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85
+     ],
+     "CI": 1
+    }
+   }
+  },
+  "fonte_parametros": "Texto lido é o PROJETO de Regulamento (cascais.pt rmcompensacoes_2.pdf, 2016); a versão final em vigor tem mesmo âmbito segundo notas camarárias, mas o texto final do DR não foi obtido. Zonas 1-15 per Portaria 1119/2009 (mapa em anexo não lido).",
+  "notas": "O ficheiro rmc_2016.pdf do site de Cascais é na realidade um aviso de Benavente (erro de ligação)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "1000 m2 habitação nova em Zona D",
+   "entradas": {
+    "Ac": 1000,
+    "uso": "habitacao",
+    "zona": "D"
+   },
+   "esperado_eur": 19613.56,
+   "calculo_passo_a_passo": "PPI/S = 31.741.277,44 / 97.100.000 = 0.326893 EUR/m2; TRIU = 1000 x 0.326893 x 60 x 1 = 19613.56 EUR."
+  },
+  {
+   "nome": "Loteamento de 20 fogos (assumidos 120 m2 de ABC cada, 2400 m2) habitação Zona C",
+   "entradas": {
+    "Ac": 2400,
+    "uso": "habitacao",
+    "zona": "C"
+   },
+   "esperado_eur": 35304.41,
+   "calculo_passo_a_passo": "TRIU = 2400 x 0.326893 x 60 x 0,75 = 35304.41 EUR (sem reduções)."
+  },
+  {
+   "nome": "Compensação numerário: 500 m2 em falta, habitação, zona 8, IC>1, SMN assumido 920 EUR",
+   "entradas": {
+    "Af": 500,
+    "SMN": 920,
+    "CL": 1.7,
+    "CI": 1
+   },
+   "esperado_eur": 782000.0,
+   "calculo_passo_a_passo": "P = 920 x 1,7 x 1 = 1.564 EUR/m2; C = 500 x 1.564 = 782000 EUR. SMN assumido, validar contra o ano."
+  }
+ ],
+ "incertezas": [
+  "PPI de 2017/2018 mantido no texto de 2023; não existe PPI mais recente publicado no regulamento (alterações 2023 e 2025 lidas).",
+  "Texto da compensação lido é o de 2016 (Reg. 390/2016, auditado); falta confirmar alterações posteriores e os parâmetros de cedência do PDM de Cascais.",
+  "Mapa de zonas 1-15 (Portaria 1119/2009) não lido; SMN do ano (920 EUR em 2026) a validar.",
+  "Planta de zonamento C2 (A-D) em anexo à Tabela não lida: a atribuição de uma parcela à zona exige a planta."
+ ],
+ "fontes": [
+  "https://www.cascais.pt/sites/default/files/anexos/gerais/new/regulamento_312_2021.pdf",
+  "https://www.cascais.pt/sites/default/files/anexos/gerais/new/rcttl.pdf",
+  "https://www.cascais.pt/sites/default/files/anexos/gerais/new/rmcompensacoes_2.pdf",
+  "https://www.cascais.pt/sites/default/files/anexos/gerais/new/separata_edital_324-2025-alteracao_ao_reg_n_312-2021-regulamento_de_cobranca_e_tab_taxas_licencas_e_outras_rec_municipais.pdf",
+  "https://www.cascais.pt/sites/default/files/anexos/gerais/new/regulamento_no_312_2021.pdf",
+  "https://files.diariodarepublica.pt/2s/2025/08/156000000/0023300237.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/9387-2023-212986639"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "correto (TRIU 2021)",
+  "notas": [
+   "Compensação: Reg. 390/2016 (DR 19-04-2016) confirmado, texto final; rmc_2016.pdf contém-no.",
+   "C1 (Hab 60, Com/Serv 45, Ind 30, Tur/Equip 15) e C2 (A 0,5; B 0,1; C 0,75; D 1) confirmados literalmente; B=0,1 é anómalo mas é o publicado.",
+   "Por ler: Aviso 9387/2023 (art. 19.º, definição de Ac) e Aviso 20560/2025/2."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "Aviso 9387/2023 lido (texto DR republicado no PDF cascais.pt regulamento_no_312_2021.pdf): art. 19.º n.º 3 inalterado; TRIU art. 6.º inalterada; V = Portaria 310/2021.",
+    "Aviso 20560/2025/2 lido (DR n.º 156, 14-08-2025; 5 pág.): só altera o Cap. X (Aeroporto Municipal, arts. 50.º-55.º); não toca TRIU nem tabela urbanística.",
+    "Mapeamento C1 60/45/30/15 deixa de ser 'inferido': coincide com a ordem das colunas do Quadro 1."
+   ],
+   "em_falta": [
+    "PPI posterior a 2018 (não publicado no regulamento)",
+    "parâmetros de cedência do PDM e mapa CL 1-15"
+   ]
+  }
+ }
+}

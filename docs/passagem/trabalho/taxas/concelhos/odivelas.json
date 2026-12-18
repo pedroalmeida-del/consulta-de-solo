@@ -1,0 +1,186 @@
+{
+ "municipio": "odivelas",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Taxas e Outras Receitas Municipais de Odivelas + Tabela de Taxas e Outras Receitas Municipais 2026 (TMU na Tabela, art. 23.º); compensação de cedências no novo Regulamento Municipal de Edificação e Urbanização (RMEU)",
+  "publicacao": "Regulamento de Taxas: Regulamento n.º 1213-A/2022 (DR 30-11-2022), versão 4 (AM 20-02-2025, DR n.º 55 2025). Tabela 2026: versão 6, AM 18-12-2025, BM n.º 26 de 30-12-2025 (sem publicação em DR indicada). RMEU: Regulamento n.º 816/2026, DR 2.ª série n.º 126, 02-07-2026",
+  "url_oficial": "https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/11785/tabela_de_taxas_2026.pdf",
+  "data_vigor": "Tabela 2026: ano 2026 (BM 30-12-2025; confirmar); RMEU: 5.º dia útil após 02-07-2026",
+  "versao_valores_ano": "2026",
+  "notas_atualizacao": "Regulamento de Taxas art. 8.º n.º 1: valores atualizáveis anualmente por deliberação no orçamento, pela inflação prevista, arredondados à centésima. Fatores K1 da TMU aparecem na tabela com 2 casas decimais (0,01...0,05) pelo que o arredondamento pode distorcer o resultado real; confirmar com a câmara/versão em Excel. | V: ver incertezas (sem portaria após 353/2013)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TMU (loteamento) e TMU1 (obras de edificação fora de loteamento) — Taxa Municipal de Urbanização",
+  "formula_texto": "Tabela art. 23.º n.º 1 (loteamento): «TMU = (K1 x K2 x K3 x V x S) + K4». N.º 2 (edificação fora de loteamento): «TMU1 = (K1 × K2 × V × S) + K3». K2 nível de infraestruturação; K3 (loteamento) 0,8 a 1,2 relaciona cedências obrigatórias e a ceder; K4 (loteamento) / K3 (edificação) = «Programa plurianual x S / Ω», igual a 1 se não houver investimento previsto; V = «preço por metro quadrado de construção, definido por portaria anualmente publicada, para efeito do regime do arrendamento urbano para habitação, renda livre, condicionada e apoiada»; S = área total de construção (m2) excluindo parqueamento (e zonas técnicas, salas de condomínio e contentores na TMU1).",
+  "artigo": "Tabela de Taxas 2026 art. 23.º n.os 1 e 2; Regulamento de Taxas arts. 18.º a 20.º (incidência)",
+  "formula_executavel": {
+   "expr": "Loteamento: TMU = K1*K2*K3*V*S + K4 ; Fora de loteamento: TMU1 = K1*K2*V*S + K3 ; K4 (loteamento) ou K3 (edificação) = Programa_plurianual*S/Omega se houver investimento previsto na zona; = 1 se não houver",
+   "variaveis": {
+    "K1": "tabela por zona/uso",
+    "K2": "0.52 nenhuma | 0.79 uma a três | 1.04 quatro ou mais infraestruturas",
+    "K3_lot": "0.8 a 1.2 (cedências obrigatórias vs a ceder)",
+    "K4": "loteamento: K4 = Programa plurianual × S / Ω; igual a 1 quando não está previsto investimento para a zona (Tabela 2026 art. 23.º n.º 1; texto lido no PDF oficial)",
+    "V": "EUR/m2 'definido por portaria anualmente publicada para efeito do arrendamento urbano (renda livre, condicionada e apoiada)'. Última portaria encontrada: 353/2013 (2014), zona I = 801,06 €/m2 (Odivelas na zona I, Portaria 430/2006); o DL 329-A/2000 foi revogado pela Lei 80/2014 e não há fixação posterior encontrada -> V 2026 NÃO determinado; 801,06 só como valor provisório.",
+    "S": "m2 construção sem parqueamento",
+    "K3_edif": "edificação fora de loteamento: K3 = Programa plurianual × S / Ω; igual a 1 quando não há investimento previsto (art. 23.º n.º 2)"
+   }
+  },
+  "coeficientes": {
+   "zonas": {
+    "A": "Freguesia de Odivelas e UF Póvoa de Santo Adrião e Olival Basto",
+    "B": "UF Ramada e Caneças e UF Pontinha e Famões"
+   },
+   "K1_loteamento": {
+    "A": {
+     "habitacao": 0.03,
+     "habitacao_com_comercio_servicos_industria": 0.04,
+     "armazens_industrias": 0.04
+    },
+    "B": {
+     "habitacao": 0.03,
+     "habitacao_com_comercio_servicos_industria": 0.03,
+     "armazens_industrias": 0.04
+    }
+   },
+   "K1_edificacao_fora_loteamento": {
+    "A": {
+     "habitacao": 0.01,
+     "habitacao_com_comercio_servicos_industria": 0.02,
+     "armazens_industrias": 0.02,
+     "anexos": 0.05
+    },
+    "B": {
+     "habitacao": 0.01,
+     "habitacao_com_comercio_servicos_industria": 0.01,
+     "armazens_industrias": 0.02,
+     "anexos": 0.05
+    }
+   },
+   "K2": {
+    "nenhuma_infraestrutura": 0.52,
+    "uma_a_tres": 0.79,
+    "quatro_ou_mais": 1.04
+   }
+  },
+  "valores_eur_m2": {
+   "nota": "Dependem de V e K2. Com V provisório 801,06 (2014), K2=1,04, hab. zona A edificação fora de loteamento: 0,01*1,04*801,06 = 8,33 €/m2 (+K3); loteamento K1=0,03, K3=1: 25,00 €/m2 (+K4). Valor indicativo."
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "TMU em loteamentos/alterações em AUGI e bairros de origem ilegal, paga antes do título de reconversão (exceto compensações de cedência)",
+    "efeito": "-50%",
+    "artigo": "Regulamento de Taxas, art. sobre reduções (n.º 2 b), numeração a confirmar)"
+   },
+   {
+    "condicao": "Taxas do controlo prévio de edificação/legalização em AUGI no prazo de 1 ano após alvará",
+    "efeito": "-50%",
+    "artigo": "idem n.º 2 c)"
+   }
+  ],
+  "atualizacao_anual": "Art. 8.º do Regulamento de Taxas (inflação prevista, orçamento anual); V atualiza com a portaria anual.",
+  "incidencia": "Loteamentos e alterações; obras de edificação e ampliação fora de loteamento; edifícios de impacte semelhante a loteamento e relevante (Regulamento de Taxas, incidência da TMU, n.os 2-3). Devida independentemente da instrução da operação (n.º 1)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "RMEU (Regulamento n.º 816/2026) arts. 97.º a 99.º; art. 116.º (AUGI)",
+  "formula_texto": "Art. 98.º: «C = K1 × K2 × A1 × V / 10» (fórmula lida da imagem no DR). K1 localização: Espaços Centrais 2,0; Espaços Habitacionais 1,8; Espaços Habitacionais de Baixa Densidade 1,6. K2 uso: Habitação e Atividades Económicas 1,5; Indústrias e Armazéns 1,8 (ponderado pelas percentagens de uso). A1 = m2 de cedência em falta face aos parâmetros do PDM. V = custo por m2 do preço da construção, Portaria anual do art. 39.º do CIMI.",
+  "formula_executavel": {
+   "expr": "C = K1*K2*A1*V/10",
+   "variaveis": {
+    "K1": "2.0/1.8/1.6",
+    "K2": "1.5 hab./atividades; 1.8 indústria/armazéns",
+    "A1": "m2 em falta (PDM)",
+    "V": "570 EUR/m2 (Portaria 471/2025/1, para 2026; segundo imprensa)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "PDM de Odivelas (art. 97.º n.º 1 remete para o PDM); valores não extraídos"
+  },
+  "numerario_ou_especie": "Ambos; espécie avaliada por comissão (art. 99.º), câmara pode recusar.",
+  "valor_m2_ou_indice": "V = 570 €/m2 em 2026",
+  "fonte_parametros": "PDM Odivelas",
+  "notas": "Aplicável a loteamentos, edifícios de impacte semelhante a loteamento e obras de impacte relevante. Estacionamento em falta tem compensação própria (art. 100.º RMEU; art. 116.º RMEU antigo) — não extraída."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TMU1 1000 m2 habitação fora de loteamento, Zona A, K2=1,04, V provisório 801,06 (Portaria 353/2013), K3=1 (sem investimento previsto)",
+   "entradas": {
+    "K1": 0.01,
+    "K2": 1.04,
+    "V": 801.06,
+    "S": 1000,
+    "K3": 1
+   },
+   "esperado_eur": 8332.02,
+   "calculo_passo_a_passo": "0,01 × 1,04 × 801,06 × 1000 = 8.331,02; + K3 (1) = 8.332,02 €. V provisório."
+  },
+  {
+   "nome": "TMU loteamento 2400 m2 habitação, Zona A, K2=1,04, K3=1,0, V provisório 801,06, K4=1 (sem investimento)",
+   "entradas": {
+    "K1": 0.03,
+    "K2": 1.04,
+    "K3": 1.0,
+    "V": 801.06,
+    "S": 2400,
+    "K4": 1
+   },
+   "esperado_eur": 59984.37,
+   "calculo_passo_a_passo": "0,03 × 1,04 × 1,0 × 801,06 × 2400 = 59.983,37; + K4 (1) = 59.984,37 €. V provisório."
+  },
+  {
+   "nome": "Compensação 500 m2 em falta, Espaços Habitacionais, habitação, V=570",
+   "entradas": {
+    "K1": 1.8,
+    "K2": 1.5,
+    "A1": 500,
+    "V": 570
+   },
+   "esperado_eur": 76950.0,
+   "calculo_passo_a_passo": "1,8 × 1,5 = 2,7; × 500 = 1 350; × 570 = 769 500; / 10 = 76 950,00 €."
+  }
+ ],
+ "incertezas": [
+  "V da TMU: a Tabela 2026 remete para 'portaria anualmente publicada' (arrendamento urbano); a última encontrada é a 353/2013 (para 2014, zona I 801,06 €/m2; Portal da Habitação) e a base legal (DL 329-A/2000) foi revogada pela Lei 80/2014. V 2026 não determinado; usado 801,06 provisório. Zona I confirmada para Odivelas na Portaria 430/2006.",
+  "K1 da TMU com apenas 2 casas decimais; possível arredondamento, valores reais podem ter mais precisão.",
+  "K3/K4 (programa plurianual) dependem de dados por zona não publicados na tabela.",
+  "Tabela 2026 aprovada em AMO 18-12-2025 e divulgada no BM 30-12-2025; sem referência de publicação no DR.",
+  "Regulamento de Taxas e Cauções por Operações Urbanísticas (Reg. 1143/2023) mencionado em fonte secundária; não verificado nem lido.",
+  "Parâmetros de cedência do PDM não extraídos.",
+  "A fórmula da compensação foi lida de imagem no DR."
+ ],
+ "fontes": [
+  "https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/11785/tabela_de_taxas_2026.pdf",
+  "https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/9984/a__regulamento_de_taxas_e_outras_receitas_municipais.pdf",
+  "https://www.cm-odivelas.pt/pages/1075",
+  "https://www.rtp.pt/noticias/economia/valor-da-construcao-a-ter-em-conta-no-imi-sobe-para-570-euros-em-2026_n1706358"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "verificado_parcial",
+  "notas": [
+   "K4 (ou K3 na edificação) = PP×S/Ω quando há investimento previsto; =1 quando não há. Não é max(1, ...).",
+   "Versões: v4 AMO 12-12-2024 (DR 24-01-2025), v5 AMO 20-02-2025, v6 AMO 18-12-2025 (BM 26).",
+   "V (portaria da renda condicionada): última encontrada 353/2013; sem V atual a TMU não é calculável.",
+   "Compensação: V = 570 €/m² (valor médio de construção, Portaria 471/2025/1)."
+  ],
+  "resolvido": [
+   {
+    "data": "2026-12-18",
+    "tema": "K4/K3 = PP·S/Ω (=1 sem investimento)",
+    "resultado": "CORRIGIDO na expressão (removido max(1,...)); texto confirmado na Tabela 2026 art. 23.º n.os 1-2",
+    "provas": "cm-odivelas tabela_de_taxas_2026.pdf pp. 11-13",
+    "estado": "confirmado",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   },
+   {
+    "data": "2026-12-18",
+    "tema": "V (portaria mais recente)",
+    "resultado": "última = Portaria 353/2013 (801,06 zona I); Lei 80/2014 revogou DL 329-A/2000; nenhuma portaria posterior encontrada; TMU permanece estimativa",
+    "estado": "em falta",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   }
+  ]
+ }
+}

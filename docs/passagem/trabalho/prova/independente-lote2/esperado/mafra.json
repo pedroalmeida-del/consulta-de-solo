@@ -1,0 +1,612 @@
+{
+ "municipio": "mafra",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Mafra, Aviso n.º 5280/2023 (DR 2.ª s. n.º 51, 13/03/2023), com Declaração de Retificação n.º 418/2023 (arts. 14.º n.º 9, 20.º n.º 1, 56.º, 60.º n.º 4, 124.º; Anexo III) e 6.ª alteração por adaptação, Declaração n.º 37/2026/2 (DR 2.ª s. n.º 113, 15/06/2026: arts. 4.º, 8.º e 78.º); PP da Área de Atividades Económicas da Carrasqueira: Aviso n.º 1634/2020",
+  "texto": "data/legal-sections/5280-2023-208531926.json; PDF https://dre.pt/application/conteudo/208531926 (art. 111.º e Anexos I e V lidos no PDF); retificação https://dre.pt/application/conteudo/213761193; Decl. 37/2026/2 https://snit-sgt.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2037_2026_2.pdf; PP https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%201634_2020.pdf"
+ },
+ "notas_gerais": [
+  "O nível do núcleo urbano (I, II ou III) vem da camada municipal 'sistema urbano' e foi conferido no Anexo I do PDM.",
+  "Índice de utilização do solo e área total de construção não contam caves sem pé-direito regulamentar destinadas a estacionamento, zonas técnicas ou arrecadação, nem espaços exteriores cobertos (art. 4.º a)).",
+  "Art. 78.º (perigosidade de incêndios rurais) na redação da Decl. 37/2026/2: só o n.º 1 (classes alta e muito alta; n.º 2 e 3 revogados); camada sem classe por terreno deve ser lida como 'classe por confirmar'.",
+  "Estacionamento: art. 111.º (lido no PDF); lugares públicos (20 % habitação, indústria, armazéns e logística; 30 % serviços) só em loteamento ou operação com impacte relevante e são adicionais ao privado.",
+  "Os arts. 120.º e 121.º remetem para as UOPG preferencialmente por PU/PP/UE, mas até à sua eficácia valem os parâmetros das categorias (arts. 45.º a 51.º); a camada UOPG não veio nos factos.",
+  "REN de Mafra tem polígono (Portaria 292/2015): camada vazia significa sem REN.",
+  "Servidões aeronáutica/militar e perigosidade de incêndio são condicionantes de parecer e não retiram área por si.",
+  "Citações extraídas de PDF do DR ou do JSON do repositório: podem diferir do original em quebras de linha e hifenização."
+ ],
+ "lotes": [
+  {
+   "id": "mafra-p1",
+   "tipo": "urbano consolidado",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Áreas consolidadas (núcleo urbano de nível II: Seixal)",
+    "fonte": "CRUS fid 175520 (DGT, depósito 03.11.09/PDM/02/2023/31); mafra:sistema-urbano (Núcleo urbano nível II, Seixal; Anexo I do PDM confirma Seixal nível II)"
+   },
+   "regras": {
+    "resposta": "Uso habitacional preferencial; admitidos comércio, serviços, equipamentos, turismo (art. 45.º n.º 3). Áreas consolidadas: integração no tecido (alinhamentos, cércea e volumetria dominantes) e, em núcleo de nível II, máximo 3 pisos e 9,5 m de altura de fachada (art. 46.º n.º 2 e 3 b)); não há índice de utilização.",
+    "artigos": [
+     "45.º",
+     "46.º n.º 2 e 3 b)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR) sem classe indicada em 100 %: após a Decl. 37/2026/2 o art. 78.º só refere as classes alta e muito alta (n.º 2 e 3 revogados); aplicar o SGIFR e medidas DFCI. Condicionante de parecer, não retira área por si.",
+     "PROF-LVT, SRH Região Saloia (Anexo VI): sem efeito direto em solo urbano consolidado."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "POC-ACE (área de intervenção)",
+     "ZEC/SIC/Áreas protegidas",
+     "Cheias APA (fluvial/costeira)",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Árvores de interesse público",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Servidão aeronáutica",
+     "Defesa militar"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável com as fontes do DR (georreferenciação aproximada, sem correspondência fiável).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento (art. 6.º do PDM) e planta de síntese, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem número: a regra é morfológica (3 pisos e 9,5 m no núcleo de nível II, alinhamentos e cércea dominantes), logo a Ac depende do projeto e da integração aceite pela câmara.",
+    "calculo": "sem índice (art. 46.º n.º 3 b): máx. 3 pisos / 9,5 m)"
+   },
+   "estacionamento": {
+    "resposta": "Art. 111.º n.º 1: habitação unifamiliar 1 lugar/fogo para fogos com Ac habitação < 150 m² e 2 lugares/fogo para ≥ 150 m²; habitação coletiva 1 lugar/fogo para fogos < 150 m² e 2 lugares/fogo para ≥ 150 m² ou T4. Em loteamento e operações com impacte relevante ou semelhante a loteamento acresce 20 % de estacionamento público (adicional; art. 111.º n.º 2 a)). Em áreas consolidadas pode ser dispensado ou garantido fora da parcela com estudo de tráfego e justificação (art. 110.º n.º 1 c) e n.º 2).",
+    "artigos": [
+     "110.º",
+     "111.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (sem índice: a capacidade depende da integração morfológica; vizinhança com 'áreas a estruturar' a 7,9 m)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "46.º n.º 3 b)",
+     "trecho": "Em núcleo urbano de nível II: i) Número máximo de pisos: 3; ii) Altura máxima da fachada: 9,5 m."
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "46.º n.º 2 a)",
+     "trecho": "Integração harmoniosa no tecido urbano existente, mantendo os alinhamentos existentes, a cércea e a volumetria dominantes;"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "111.º n.º 1",
+     "trecho": "Habitação coletiva ... 1 lugar/ fogo, para fogos com Ac Hab. < 150 m2; 2 lugar/ fogo, para fogos com Ac Hab. ≥ 150 m2 ou T4."
+    }
+   ],
+   "duvidas": [
+    "Classe de perigosidade de incêndio não indicada na camada.",
+    "Possível UOPG/SUOPG de Ericeira (Seixal, SUOPG 6 do Anexo V): só orienta PU/PP; até à sua eficácia valem os arts. 45.º a 48.º (art. 120.º n.º 3).",
+    "O limite entre 'áreas consolidadas' e 'áreas a estruturar' (a 7,9 m) deve ser confirmado na planta."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Arts. 45.º e 46.º n.º 3 b) e art. 111.º (PDF) conferidos. Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  },
+  {
+   "id": "mafra-p2",
+   "tipo": "solo rústico",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaços agrícolas de produção (RAN)",
+    "fonte": "CRUS fid 176558 (DGT, 03.11.09/PDM/02/2023/31); RAN de Mafra (SRUP, Aviso 5280/2023) em 100 %"
+   },
+   "regras": {
+    "resposta": "Habitação só para residência própria e permanente dos agricultores, com parcela mínima de 40 000 m², 1 fogo, Ac máxima 300 m² e fachada 6,5 m (arts. 16.º n.º 3 b) e 17.º n.º 1 a)). O terreno (875 m²) não cumpre. Admitidas ainda utilizações do regime da RAN e apoio agrícola (índice de ocupação 0,03, máx. 750 m² de implantação).",
+    "artigos": [
+     "16.º n.º 2 e 3",
+     "17.º n.º 1 a)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN em 100 % do terreno (Aviso 5280/2023): regime da RAN (DL 73/2009); habitação só nas condições do regime (art. 16.º n.º 2).",
+     "Terreno militar 'Tapada de Mafra' (D 421/74) em 100 %: servidão/zona de defesa nacional, parecer da entidade militar.",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade militar/aeronáutica; não retira área por si.",
+     "Perigosidade de incêndio rural: Muito Baixa 274,1 m², Baixa 258,9 m², Média 341,9 m² (sem classes alta/muito alta; art. 78.º só refere estas; medidas DFCI).",
+     "PROF-LVT, SRH Região Saloia (Anexo VI)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "POC-ACE",
+     "ZEC/SIC/Áreas protegidas",
+     "Cheias APA (fluvial/costeira)",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Árvores de interesse público",
+     "Rede rodoviária/ferroviária/elétrica"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável; em espaços agrícolas de produção só se admitem edificações de loteamentos anteriores ao PDM (art. 16.º n.º 3 f) e art. 6.º n.º 3).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento (art. 6.º do PDM) e planta de síntese, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: o terreno (875 m²) é inferior ao mínimo de 40 000 m² e a habitação só se destina a agricultores (residência própria e permanente). Só obras em habitação legalmente existente até 300 m² de Ac (art. 17.º n.º 1 a) v)).",
+    "calculo": "875 m² < 40 000 m²"
+   },
+   "estacionamento": {
+    "resposta": "Art. 111.º n.º 1: habitação unifamiliar 1 lugar/fogo para fogos com Ac habitação < 150 m² e 2 lugares/fogo para ≥ 150 m²; habitação coletiva 1 lugar/fogo para fogos < 150 m² e 2 lugares/fogo para ≥ 150 m² ou T4. Em loteamento e operações com impacte relevante ou semelhante a loteamento acresce 20 % de estacionamento público (adicional; art. 111.º n.º 2 a)). Uso não admitido neste terreno; valores só se houver edificação legal.",
+    "artigos": [
+     "111.º"
+    ]
+   },
+   "reuniao_camara": "não (habitação excluída por área mínima e por RAN)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "17.º n.º 1 a)",
+     "trecho": "Edificações destinadas a habitação: i) Área mínima da parcela: 40.000 m2; ii) Número de fogos: 1; iii) Área total máxima de construção: 300 m2;"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "16.º n.º 3 b)",
+     "trecho": "Habitação destinada a residência própria e permanente dos agricultores;"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "16.º n.º 2",
+     "trecho": "Nestes espaços são admitidas as utilizações previstas no regime jurídico da RAN"
+    }
+   ],
+   "duvidas": [
+    "Efeito exato do terreno militar da Tapada (D 421/74) e da Base Aérea n.º 1 sobre pretensões neste local não verificado.",
+    "Regime da RAN (DL 73/2009) não lido no texto oficial nesta passagem."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Arts. 16.º e 17.º n.º 1 a) conferidos. Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  },
+  {
+   "id": "mafra-p3",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Áreas a estruturar (núcleo urbano de nível III: Junqueiros)",
+    "fonte": "CRUS fid 175446 (DGT, 03.11.09/PDM/02/2023/31); mafra:sistema-urbano (Núcleo urbano nível III, Junqueiros; Anexo I confirma nível III)"
+   },
+   "regras": {
+    "resposta": "Operações preferencialmente precedidas de PU, PP ou unidade de execução. Até lá, núcleo de nível III: índice máximo de utilização do solo 0,30, densidade 30 fogos/ha, 2 pisos e fachada 6,5 m (art. 48.º n.º 2 c)); após PU/PP/UE: índice 0,50 (n.º 5 c)). O n.º 4 (remissão para áreas consolidadas) só vale para espaços livres intersticiais com menos de 2 000 m²; aqui a área é 3 500 m².",
+    "artigos": [
+     "45.º",
+     "48.º n.º 1, 2 e 3",
+     "106.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR) sem classe indicada em 100 %: após a Decl. 37/2026/2 o art. 78.º só refere as classes alta e muito alta (n.º 2 e 3 revogados); aplicar o SGIFR e medidas DFCI. Condicionante de parecer, não retira área por si.",
+     "PROF-LVT, SRH Região Saloia (Anexo VI)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "POC-ACE",
+     "ZEC/SIC/Áreas protegidas",
+     "Cheias APA (fluvial/costeira)",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Árvores de interesse público",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Servidão aeronáutica",
+     "Defesa militar"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável com as fontes do DR (georreferenciação aproximada, sem correspondência fiável).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento (art. 6.º do PDM) e planta de síntese, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "1 050 m² de área de construção (índice 0,30) e 10 fogos (30 fogos/ha × 0,35 ha = 10,5), até à existência de PU/PP/unidade de execução; 2 pisos, fachada 6,5 m. Com PU/PP/UE eficaz o índice passa a 0,50 (1 750 m²).",
+    "calculo": "0,30 × 3 500 = 1 050 m²; 30 fogos/ha × 0,35 ha = 10,5 fogos (10 inteiros)"
+   },
+   "estacionamento": {
+    "resposta": "Art. 111.º n.º 1: habitação unifamiliar 1 lugar/fogo para fogos com Ac habitação < 150 m² e 2 lugares/fogo para ≥ 150 m²; habitação coletiva 1 lugar/fogo para fogos < 150 m² e 2 lugares/fogo para ≥ 150 m² ou T4. Em loteamento e operações com impacte relevante ou semelhante a loteamento acresce 20 % de estacionamento público (adicional; art. 111.º n.º 2 a)).",
+    "artigos": [
+     "111.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (área a estruturar: o regulamento prefere PU/PP/UE e exige cumprir os objetivos do art. 106.º)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "48.º n.º 2 c)",
+     "trecho": "Em núcleo urbano de nível III: i) Número máximo de pisos: 2; ii) Índice máximo de utilização do solo: 0,30; iii) Densidade habitacional: 30 fogos/ha; iv) Altura máxima da fachada: 6,5 m."
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "48.º n.º 4",
+     "trecho": "em espaços livres intersticiais com área inferior a 2.000 m2"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "111.º n.º 2 a)",
+     "trecho": "20 % de estacionamento público, em operações destinadas à habitação"
+    }
+   ],
+   "duvidas": [
+    "Arredondamento dos fogos (10,5) não fixado no regulamento.",
+    "Se a câmara já delimitou unidade de execução para a zona (altera o índice para 0,50): não verificado.",
+    "Perigosidade de incêndio sem classe na camada."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Art. 48.º n.º 2 c) conferido: 0,30 × 3 500 = 1 050 m², 30 fogos/ha → 10 fogos. Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  },
+  {
+   "id": "mafra-p4",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas · Áreas consolidadas (CRUS, núcleo de nível II Pinhal dos Frades/Casa Nova-Romeirão/Cabeça Alta); dentro do PP da Área de Atividades Económicas da Carrasqueira (que classifica 'áreas a estruturar')",
+    "fonte": "CRUS fid 175090 (DGT, 03.11.09/PDM/02/2023/31); mafra:sistema-urbano (nível II); SNIT PP Carrasqueira (IDIGT 2988, 5 de 5 pontos)"
+   },
+   "regras": {
+    "resposta": "Aplica-se o PP da Carrasqueira (Aviso 1634/2020): nas parcelas 01 e 02 admite-se uso industrial e usos associados de apoio (até 30 % de escritórios/comércio complementar) e comércio por grosso; não se admite habitação (arts. 6.º, 7.º e 14.º). Parâmetros por parcela no Quadro II e Planta de Implantação; fachada 9 m (art. 15.º). No PDM, as áreas consolidadas de atividades económicas só admitem habitação do proprietário da atividade (20 % da Ac, máx. 300 m², 1 fogo; art. 50.º n.º 4), mas o PP prevalece e não a prevê.",
+    "artigos": [
+     "PP Carrasqueira: 6.º, 7.º, 14.º, 15.º, Quadros I e II",
+     "PDM: 49.º, 50.º n.º 4, 51.º n.º 1"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "PP: faixa de proteção e gestão de combustível, rede de média tensão e domínio hídrico (planta de condicionantes do PP, art. 5.º) a verificar na planta; não detetados nas camadas nacionais para o terreno.",
+     "Perigosidade de incêndio rural Baixa em 100 % (sem restrição por classe; medidas DFCI)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "POC-ACE",
+     "ZEC/SIC/Áreas protegidas",
+     "Cheias APA (fluvial/costeira)",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Árvores de interesse público",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Servidão aeronáutica",
+     "Defesa militar"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Área de Atividades Económicas da Carrasqueira (Aviso 1634/2020, DR 2.ª s. n.º 21, 30/01/2020): solo urbano nível II, espaços de atividades económicas (industrial, armazéns, logística) e verdes; sem uso habitacional.",
+    "fonte": "SNIT IDIGT 2988; https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%201634_2020.pdf"
+   },
+   "loteamentos": {
+    "resposta": "O PP define parcelas/lotes 01 e 02 (transformação fundiária); alvarás anteriores não determináveis.",
+    "pedir": "Planta de implantação e de transformação fundiária do PP com a parcela do terreno e certidão do estado de execução, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: o PP da Carrasqueira não admite uso habitacional nas parcelas de atividades económicas (art. 14.º n.º 1).",
+    "calculo": "uso habitacional não admitido no PP (arts. 7.º e 14.º)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação não admitida. Para os usos do PP vale a Tabela III e a Planta de Implantação (art. 18.º n.º 2; estacionamento público art. 8.º), não lida em detalhe. Subsidiariamente PDM art. 111.º: indústria, armazéns e logística 1 lugar ligeiro/200 m² de ΣAc (1/100 m² em lotes > 3 000 m²), pesados a determinar, +20 % público em loteamento.",
+    "artigos": [
+     "PP: 8.º, 18.º, Tabela III",
+     "PDM: 111.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (identificar a parcela do PP; divergência CRUS 'consolidadas' vs PP 'a estruturar')",
+   "citacoes": [
+    {
+     "fonte": "Aviso 1634/2020 (PP Carrasqueira)",
+     "artigo": "14.º n.º 1",
+     "trecho": "As edificações a construir nas áreas industriais, serviços e logística destinam-se ao uso industrial e a usos associados de apoio"
+    },
+    {
+     "fonte": "Aviso 1634/2020 (PP Carrasqueira)",
+     "artigo": "6.º n.º 2 a)",
+     "trecho": "Espaços de Atividades Económicas — áreas a estruturar"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "50.º n.º 4",
+     "trecho": "Nestas áreas é admitido o uso habitacional, para o proprietário da atividade económica"
+    }
+   ],
+   "duvidas": [
+    "Divergência entre a CRUS (áreas consolidadas) e o PP (áreas a estruturar): prevalece o PP no local, mas a CRUS é a base da ficha.",
+    "Quadro II (parâmetros por parcela) e Tabela III do PP não extraídos para o terreno.",
+    "Vigência do PP à luz do PDM de 2023 não verificada (PDM art. 124.º lista revogações)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "PP Carrasqueira arts. 6.º, 7.º, 8.º, 14.º, 15.º, 18.º conferidos; PDM art. 125.º só revoga o PDM de 1995 e o PU da Ericeira, logo o PP mantém-se. Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  },
+  {
+   "id": "mafra-p5",
+   "tipo": "aglomerado rural ou edificação dispersa",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerados rurais",
+    "fonte": "CRUS fid 175010 (DGT, 03.11.09/PDM/02/2023/31); aglomerado concreto (Anexo II) não identificado"
+   },
+   "regras": {
+    "resposta": "Habitação admitida (obras de construção, reconstrução, alteração e ampliação; art. 38.º a)). Parâmetros morfológicos: características do aglomerado, altura pela moda da frente do arruamento até 6,5 m de fachada e 2 pisos acima da cota de soleira (art. 39.º); não há índice. Nos aglomerados rurais a nova construção fica dispensada das distâncias aos limites da parcela impostas pelo PMDFCI (art. 14.º n.º 6 c)); não há área mínima de parcela.",
+    "artigos": [
+     "37.º a 39.º",
+     "14.º n.º 6"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade militar/aeronáutica; não retira área por si.",
+     "Perigosidade de incêndio rural: 747,4 m² sem classe indicada e 127,6 m² Baixa; art. 78.º (redação da Decl. 37/2026/2) só trata classes alta e muito alta: classe dos 747,4 m² por confirmar; aglomerados rurais seguem o SGIFR.",
+     "PROF-LVT, SRH Região Saloia (Anexo VI)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "POC-ACE",
+     "ZEC/SIC/Áreas protegidas",
+     "Defesa militar",
+     "Cheias APA (fluvial/costeira)",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Árvores de interesse público",
+     "Rede rodoviária/ferroviária/elétrica"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável com as fontes do DR (georreferenciação aproximada, sem correspondência fiável).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento (art. 6.º do PDM) e planta de síntese, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem número: regra morfológica (2 pisos, 6,5 m, moda do arruamento); a Ac resulta do projeto e da integração no aglomerado.",
+    "calculo": "sem índice (art. 39.º: máx. 2 pisos / 6,5 m)"
+   },
+   "estacionamento": {
+    "resposta": "Art. 111.º n.º 1: habitação unifamiliar 1 lugar/fogo para fogos com Ac habitação < 150 m² e 2 lugares/fogo para ≥ 150 m²; habitação coletiva 1 lugar/fogo para fogos < 150 m² e 2 lugares/fogo para ≥ 150 m² ou T4. Em loteamento e operações com impacte relevante ou semelhante a loteamento acresce 20 % de estacionamento público (adicional; art. 111.º n.º 2 a)).",
+    "artigos": [
+     "111.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (regra morfológica sem índice, aglomerado não identificado e classe de incêndio por confirmar)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "39.º b)",
+     "trecho": "até um máximo de 6,5 m de altura da fachada e 2 pisos acima da cota de soleira"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "38.º a)",
+     "trecho": "Obras de construção, reconstrução, alteração, ampliação ou conservação de edificações destinadas a habitação"
+    }
+   ],
+   "duvidas": [
+    "Aglomerado e limites exatos (Anexo II) não confirmados; se afinal fosse 'área de edificação dispersa' valeria o art. 42.º (parcela mínima 5 000 m²).",
+    "Classe de incêndio em 747,4 m² não indicada."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "regras: «não sujeita aos limites de parcela dos arts. 17.º e 20.º (art. 14.º n.º 6 c))» → dispensa das distâncias às estremas do PMDFCI, que é o que o art. 14.º n.º 6 c) diz (texto do Aviso 5280/2023)"
+    ],
+    "nota": "Arts. 38.º e 39.º conferidos. Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  },
+  {
+   "id": "mafra-p6",
+   "tipo": "atividades económicas",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas · Áreas a estruturar (núcleo urbano de nível I: Mafra)",
+    "fonte": "CRUS fid 176302 (DGT, 03.11.09/PDM/02/2023/31); mafra:sistema-urbano (Núcleo nível I, Mafra; Anexo I)"
+   },
+   "regras": {
+    "resposta": "Áreas a estruturar de atividades económicas: exclusivamente atividades económicas, sem habitação; operações precedidas de PU, PP ou unidade de execução. Até lá, núcleo de nível I: índice máximo de utilização do solo 0,5 e altura de fachada 15,5 m (pode ser superior se a especificidade técnica o exigir), afastamentos iguais à altura com mínimo 5 m (art. 51.º n.º 2 a)); depois, índice 1,5 e 18,5 m (n.º 4 a)).",
+    "artigos": [
+     "49.º",
+     "51.º n.º 1, 2 e 4",
+     "106.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade militar/aeronáutica; não retira área por si.",
+     "Perigosidade de incêndio rural: Alta em 890,3 m² (42 %) e Média em 1 209,7 m²; após a Decl. 37/2026/2 o art. 78.º n.º 1 refere as classes alta e muito alta e os n.º 2 e 3 foram revogados: aplicar o SGIFR (edificação nas zonas de classe alta) e parecer; condicionante de parecer, não retira área por si.",
+     "PROF-LVT, SRH Região Saloia (Anexo VI)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "POC-ACE",
+     "ZEC/SIC/Áreas protegidas",
+     "Defesa militar",
+     "Cheias APA (fluvial/costeira)",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Árvores de interesse público",
+     "Rede rodoviária/ferroviária/elétrica"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Alvarás 18/2000 (Largo Mira Parque) e 12/95 (Rua Terra da Pedra) geocodificados a 143 m e 310 m, coerência C (baixa): possível mas não confirmado.",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento (art. 6.º do PDM) e planta de síntese, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "1 050 m² de área de construção (índice 0,5), fachada 15,5 m, até à eficácia de PU/PP/UE; depois 3 150 m² (índice 1,5). Habitação não admitida; uso industrial/logístico.",
+    "calculo": "0,5 × 2 100 = 1 050 m² (transitório); 1,5 × 2 100 = 3 150 m² (após PU/PP/UE)"
+   },
+   "estacionamento": {
+    "resposta": "Indústria, armazéns e logística: 1 lugar ligeiro/200 m² de ΣAc (1/100 m² em lotes > 3 000 m²; aqui 2 100 m², logo 1/200), pesados a determinar; em loteamento ou operação com impacte relevante acresce 20 % de estacionamento público (adicional). Para 1 050 m² resultam 5,25 lugares ligeiros (arredondamento não fixado).",
+    "artigos": [
+     "111.º n.º 1 e 2"
+    ]
+   },
+   "reuniao_camara": "recomendada (as operações devem ser precedidas de PU/PP/UE; classe Alta de incêndio em 42 % do terreno)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "51.º n.º 1",
+     "trecho": "áreas destinadas exclusivamente à ocupação de atividades económicas, não sendo admitido o uso habitacional e devendo as operações urbanísticas ser precedidas de PU, PP ou de unidades de execução."
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "51.º n.º 2 a)",
+     "trecho": "Em núcleo urbano de nível I: i) Índice máximo de utilização do solo: 0,5; ii) Altura máxima da fachada: 15,5 m."
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "111.º n.º 1",
+     "trecho": "Indústria, armazéns e logística. . . . . . 1 lugar ligeiro/200 m2 de ΣAc;"
+    }
+   ],
+   "duvidas": [
+    "O art. 51.º n.º 1 exige PU/PP/UE prévio: o índice 0,5 do n.º 2 é transitório e a câmara pode exigir unidade de execução.",
+    "Efeito concreto da classe Alta de incêndio na edificação em solo urbano (SGIFR) não confirmado no texto.",
+    "Cálculo da Ac e Sp: o art. 4.º a) exclui caves de estacionamento e áreas exteriores."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Art. 51.º n.º 1, 2 a) e 4 a) conferidos; 0,5 × 2 100 = 1 050 m². Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  },
+  {
+   "id": "mafra-p7",
+   "tipo": "urbano com condicionante",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Áreas consolidadas (núcleo urbano de nível II: Fonte Boa da Brincosa; UOPG 3 Ericeira)",
+    "fonte": "CRUS fid 175544 (DGT, 03.11.09/PDM/02/2023/31); mafra:sistema-urbano (nível II, Fonte Boa da Brincosa; Anexo I e UOPG 3 do Anexo V)"
+   },
+   "regras": {
+    "resposta": "Áreas consolidadas, núcleo de nível II: integração no tecido, máximo 3 pisos e 9,5 m de fachada, sem índice (art. 46.º). Sobrepõem-se, cumulativamente e com prevalência do regime mais restritivo, a REN (100 %), a ZEC Sintra-Cascais e a área do POC Alcobaça-Cabo Espichel (arts. 10.º n.º 2, 44.º n.º 3, 62.º a 72.º); SUOPG 2 Fonte Boa da Brincosa só estrutura a malha com salvaguarda do regime da orla costeira.",
+    "artigos": [
+     "45.º",
+     "46.º n.º 2 e 3 b)",
+     "44.º n.º 3",
+     "62.º a 72.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em 100 % do terreno (Portaria 292/2015): regime do RJREN; em REN a construção nova de habitação só é admissível se isenta/permitida pelo regime, com comunicação prévia ou autorização da CCDR; pode impedir a edificação. Categoria da REN não indicada.",
+     "POC Alcobaça-Cabo Espichel: terreno na área de intervenção (100 %): os arts. 66.º a 72.º aplicam-se cumulativamente se o terreno cair nas faixas da Carta de proteção e salvaguarda da orla costeira (ZTP, margem, faixa de salvaguarda em arriba/arenoso); faixa não identificada pelas camadas.",
+     "ZEC Sintra-Cascais (Rede Natura 2000) em 100 %: arts. 62.º a 64.º; em zonas de ocorrência de habitats são interditas obras de construção, salvo reconstrução, alteração e ampliação até 50 % da implantação e 100 m² (art. 64.º n.º 2 a)); parecer do ICNF.",
+     "PROF-LVT: SRH Arribas em 144,6 m² e Região Saloia em 1 855,4 m² (Anexo VI), sem efeito direto em solo urbano consolidado.",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade militar/aeronáutica; não retira área por si.",
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR) sem classe indicada em 100 %: após a Decl. 37/2026/2 o art. 78.º só refere as classes alta e muito alta (n.º 2 e 3 revogados); aplicar o SGIFR e medidas DFCI. Condicionante de parecer, não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "ZPE",
+     "AUGI",
+     "Regime florestal",
+     "Defesa militar",
+     "Rede rodoviária/ferroviária/elétrica"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável com as fontes do DR (georreferenciação aproximada, sem correspondência fiável).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento (art. 6.º do PDM) e planta de síntese, à Câmara Municipal de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem número: regra morfológica (3 pisos, 9,5 m, art. 46.º), como no mafra-p1; além disso a REN cobre 100 % do terreno (delimitação confirmada, Portaria 292/2015), o que em regra impede edifício novo de habitação (só usos compatíveis do RJREN com comunicação prévia à CCDR), e a ZEC e o POC-ACE podem interditar a construção.",
+    "calculo": "sem índice (art. 46.º n.º 3 b)); REN 100 % (2 000 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Art. 111.º n.º 1: habitação unifamiliar 1 lugar/fogo para fogos com Ac habitação < 150 m² e 2 lugares/fogo para ≥ 150 m²; habitação coletiva 1 lugar/fogo para fogos < 150 m² e 2 lugares/fogo para ≥ 150 m² ou T4. Em loteamento e operações com impacte relevante ou semelhante a loteamento acresce 20 % de estacionamento público (adicional; art. 111.º n.º 2 a)). Na faixa de salvaguarda ao galgamento e inundação costeira nível I é interdita a construção de novas caves (art. 72.º n.º 2), o que afeta o estacionamento em cave.",
+    "artigos": [
+     "111.º",
+     "72.º n.º 2"
+    ]
+   },
+   "reuniao_camara": "sim (REN em 100 % do terreno, ZEC e área do POC-ACE: capacidade depende de pareceres externos e da câmara)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "46.º n.º 3 b)",
+     "trecho": "Em núcleo urbano de nível II: i) Número máximo de pisos: 3; ii) Altura máxima da fachada: 9,5 m."
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "66.º n.º 2",
+     "trecho": "Os regimes de proteção e salvaguarda, definidos nesta subsecção, aplicam-se cumulativamente e prevalecem sobre as regras de utilização e ocupação relativas a cada categoria e subcategoria do solo rústico e do solo urbano"
+    },
+    {
+     "fonte": "Aviso 5280/2023 (PDM Mafra)",
+     "artigo": "64.º n.º 2 a)",
+     "trecho": "A realização de obras de construção civil, com exceção das obras de reconstrução, demolição, conservação de edifícios, alteração e ampliação, desde que esta não envolva aumento de área de implantação superior a 50 % da área inicial, até uma ampliação máxima de 100 m2;"
+    }
+   ],
+   "duvidas": [
+    "Tipologia da REN no terreno e se o uso pretendido cabe nos usos compatíveis do anexo II do RJREN (DL 166/2008, redação atual): texto do anexo não lido pelo auditor (portal do DR não serviu o consolidado).",
+    "Faixas da Carta de proteção e salvaguarda da orla costeira (ZTP, margem, arriba) e zonas de ocorrência de habitats não disponíveis.",
+    "Estado do POC-ACE transposto para o PDM (art. 66.º) e eventual Declaração 37/2026/2: só altera arts. 4.º, 8.º e 78.º.",
+    "Classe de incêndio não indicada."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "incerto",
+    "alteracoes": [
+     "capacidade: condicional → nao (regra morfológica sem índice, critério do BRIEF e coerente com mafra-p1; a REN está confirmada na delimitação, não por confirmar)"
+    ],
+    "nota": "REN 100 %, ZEC e POC-ACE; arts. 46.º, 64.º, 66.º, 72.º conferidos. Art. 78.º na redação da Decl. 37/2026/2 (n.º 2 e 3 revogados) e art. 111.º (PDF do DR) conferidos; não pesquisei se há RMEU de Mafra posterior que altere o estacionamento (em Loures o RMEU 2025 suspendeu o anexo do PDM)."
+   }
+  }
+ ]
+}

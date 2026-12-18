@@ -1,0 +1,612 @@
+{
+ "municipio": "odivelas",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "Aviso n.º 19978/2024/2 (DR 2.ª série n.º 173, 06-09-2024): 1.ª alteração ao PDM de Odivelas, regulamento republicado, em vigor desde 07-09-2024; com a 1.ª correção material (Aviso n.º 7497/2025/2, DR 2.ª série n.º 56, 20-03-2025: art. 64.º, Anexo I e Anexo VII, que repõe a linha de indústria/armazéns) e a 2.ª alteração por adaptação ao PGRI (Aviso n.º 3273/2026/2, DR 2.ª série n.º 31, 13-02-2026: art. 44.º-A e Anexo XI, ARPSI)",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/19978-2024-887067893.json (artigos) e PDF do DR https://dre.pt/application/conteudo/887067893 (anexos IV, VII, VIII, X); correção material https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%207497_2025_2.pdf; adaptação PGRI https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%203273_2026_2.pdf"
+ },
+ "notas_gerais": [
+  "Em Odivelas os índices dos arts. 25.º a 29.º aplicam-se a loteamentos e operações de impacte semelhante ou relevante (arts. 25.º a 27.º); fora do sistema de execução a Câmara fixa o índice concreto (art. 65.º n.º 3) e as obras avulsas seguem a envolvente (art. 22.º). Os «Parâmetros Médios da Envolvente» só valem para legalizações.",
+  "REN «Áreas de exclusão» (Portaria 7/2016) não é REN. A camada REN da DGT tem cobertura em Odivelas (apareceu em p2, p4 e p7), por isso uma camada vazia nos outros lotes é lida como sem REN.",
+  "Servidão aeronáutica do Aeroporto de Lisboa e perigosidade de incêndio rural incidem em quase todos os lotes e são condicionantes de parecer; não retiram área por si.",
+  "Estacionamento: Anexo VII do PDM na versão da correção material (Aviso 7497/2025/2). A taxa complementar para estacionamento público (20 % habitação, 22 % habitação com comércio/serviços, 30 % comércio/serviços/hotelaria, 20 % indústria/armazéns) é adicional ao privativo (art. 51.º n.º 2 c)). A linha de indústria e/ou armazéns existe: ligeiros 1 lugar/60 m² ATC, pesados 1 lugar/400 m² ATC (tinha sido omitida na publicação de 2024).",
+  "PP Quinta da Palmeira: o art. 76.º n.º 3 foi introduzido pela 1.ª alteração (não existia no texto de 2015, Aviso 10014/2015, cujas disposições finais, n.º 4, apenas diziam que o PDM não revogava o PP); o prazo máximo de 10 anos conta-se, por isso, da entrada em vigor da alteração (07-09-2024) e termina, no máximo, a 07-09-2034. Risco residual: o art. 76.º n.º 5 suspende as regras dos PP não alterados no prazo do art. 199.º n.º 2 do RJIGT (31-12-2024) e o SNIT não regista alteração ao PP; a norma especial do n.º 3 e o n.º 2 indicam que o município o mantém em vigor.",
+  "Não foi possível usar a planta de ordenamento (WMS SNIT recusado: 401) nem OCR; os PDF do SNIT são digitalizações e a planta de síntese do PP não é legível.",
+  "ARPSI (art. 44.º-A, Aviso 3273/2026/2): a camada odivelas:cheias-pgri-2026 está vazia em todos os lotes; sem incidência verificada."
+ ],
+ "lotes": [
+  {
+   "id": "odivelas-p1",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços centrais · Nível 1 (EC1), na UOPG 06 (Núcleo Antigo da Póvoa de Santo Adrião)",
+    "fonte": "CRUS fid 226300 (depósito 03.11.16/PDM/02/2024/149); camadas odivelas:uso-solo (EC1) e odivelas:uopg (UOPG06)"
+   },
+   "regras": {
+    "resposta": "Prevalece o Plano de Pormenor da Quinta da Palmeira (Declaração n.º 293/99), que se mantém em vigor e prevalece sobre o PDM (art. 76.º n.º 2). O PP fixa índice de construção 0,7, 55 fogos/ha e 15 % a 30 % de atividades económicas (art. 6.º do PP) atribui a cada parcela original 0,7 × a sua área (art. 7.º do PP; Parcela B: 3 000 m² → 2 100 m², 16 fogos) e distribui-a por três lotes (art. 8.º n.º 2 do PP: lote 1, 643 m² existentes; lote 2, 4 796 m², 41 fogos; lote 3, 2 100 m², 16 fogos). A UOPG 06 é regulada obrigatoriamente por PMOT e, na área do PP, mantêm-se as condições dele (Anexo VIII, UOPG 06, n.º 2 j)). Normas do Anexo X (núcleo antigo) até haver PMOT.",
+    "artigos": [
+     "76.º n.os 2, 3 e 5",
+     "63.º",
+     "Anexo VIII (UOPG 06)",
+     "6.º, 7.º e 8.º n.º 2 do PP"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural (DGT, PMDFCI) · 100 % do lote, classe não indicada nos factos: condicionante de parecer (art. 45.º); só proíbe edificação de habitação fora de áreas edificadas consolidadas nas classes alta e muito alta.",
+     "Plano de Pormenor da Quinta da Palmeira · 100 % do lote (5 em 5 pontos): prevalece sobre o PDM; vigora no máximo até 07-09-2034 (art. 76.º n.º 3, introduzido pela alteração de 2024); risco de suspensão automática pelo art. 76.º n.º 5 (prazo do art. 199.º n.º 2 do RJIGT, 31-12-2024)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "REN (camada DGT com cobertura em Odivelas, confirmada noutros terrenos; camadas REN municipais vazias)",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Quinta da Palmeira (Declaração n.º 293/99, DR 2.ª série n.º 215, 14-09-1999; registo 03.11.07.11/01-99.P.P.): em vigor por remissão do art. 76.º n.º 1 b) e n.º 2 do PDM, no máximo até 07-09-2034 (n.º 3); prevalece sobre o PDM no seu perímetro (1,17 ha, parcelas A, B e C). Na planta de implantação (WMS SNIT PP 1002) o polígono cai na Parcela B, sobretudo sobre a Rua A e o estacionamento previsto e em parte sobre o volume edificável do lote 3.",
+    "fonte": "SNIT idigt 1002 (5 em 5 pontos dentro); WMS servicos.dgterritorio.pt/sdisnitWMSPP6_1116_1002_1 (Planta de Implantação); PDM art. 76.º"
+   },
+   "loteamentos": {
+    "resposta": "O PP prevê reestruturação fundiária por loteamento conjunto ou reparcelamento (art. 10.º do PP), logo é de esperar alvará ou operação de reparcelamento no local.",
+    "pedir": "Certidão do PP, planta de implantação-síntese, quadro de lotes e eventual alvará/reparcelamento à Câmara Municipal de Odivelas (urbanismo)."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "612,5 m² de área de construção e 4 fogos como quota proporcional do prédio na Parcela B (0,7 × área, art. 7.º do PP), a concretizar por reparcelamento/loteamento conjunto no lote 3 do PP (total do lote 3: 2 100 m², dos quais 1 785 m² habitação máx. e 315 m² comércio/serviços mín., 16 fogos, art. 8.º n.º 2). Depende do cadastro (o prédio real tem de pertencer à Parcela B) e de o PP não estar suspenso (art. 76.º n.º 5); se estiver, aplica-se EC1 (até 743,75 m², art. 25.º n.º 3, com índice concreto fixado pela Câmara).",
+    "calculo": "0,7 × 875 = 612,5 m²; 55 fogos/ha × 0,0875 ha = 4,8 → 4 fogos; alternativa PDM EC1: 0,85 × 875 = 743,75 m²"
+   },
+   "estacionamento": {
+    "resposta": "Pelo PP (prevalece): Anexo II, lote 3 (Parcela B): 22 lugares para habitação e 25 para comércio/serviços, dos quais 66 % (17 lugares) públicos; 136 lugares previstos em caves; os mínimos remetem para a Portaria n.º 1182/92 (art. 8.º, nota). Se o PP deixar de se aplicar, vale o Anexo VII do PDM (versão Aviso 7497/2025/2): unifamiliar 1/2/3 lugares por fogo (amf < 100, 100–250, > 250 m²); multifamiliar 1 lugar T0/T1 (amf < 80 m²), 1,5 T2, 2 T3/T4, 2,5 T5, 3 > T5; +20 % de estacionamento público, ADICIONAL ao privativo (art. 51.º n.º 2 c)); comércio/serviços associados 1 lugar/30 m² ATC (< 1000 m²), 1/25 m² (1000–2500 m²), +22 %.",
+    "artigos": [
+     "8.º e Anexo II do PP",
+     "51.º n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "sim (PP com edificabilidade por parcela/lote, reparcelamento e risco de suspensão pelo art. 76.º n.º 5)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "76.º n.º 2",
+     "trecho": "mantêm-se em vigor e prevalecem na respetiva área de intervenção sobre o presente PDM"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "76.º n.º 3",
+     "trecho": "o Plano de Pormenor da Quinta da Palmeira vigora por um prazo máximo de 10 anos"
+    },
+    {
+     "fonte": "Declaração n.º 293/99, DR 2.ª série n.º 215",
+     "artigo": "6.º",
+     "trecho": "Índice de construção — 0,7; Densidade habitacional — 55 fogos/ha; Índice de actividades económicas — 15 % a 30 %"
+    },
+    {
+     "fonte": "Declaração n.º 293/99, DR 2.ª série n.º 215",
+     "artigo": "8.º n.º 2",
+     "trecho": "A capacidade de construção dos respectivos lote é de:"
+    },
+    {
+     "fonte": "Declaração n.º 293/99, DR 2.ª série n.º 215",
+     "artigo": "7.º",
+     "trecho": "Área total de construção — 3000 m2 × 0,7 = 2100 m2"
+    },
+    {
+     "fonte": "Aviso 19978/2024/2, art. 1.º da alteração",
+     "artigo": "entrada em vigor",
+     "trecho": "A presente alteração ao plano entra em vigor no dia seguinte ao da sua publicação."
+    }
+   ],
+   "duvidas": [
+    "Suspensão pelo art. 76.º n.º 5 (PP não alterado até 31-12-2024, art. 199.º n.º 2 do RJIGT): a leitura literal suspenderia o PP; a norma especial do n.º 3 (até 2034) e o SNIT indicam que se mantém. Confirmar com a Câmara.",
+    "Pertença cadastral do prédio à Parcela B e parte em domínio público (Rua A, estacionamento) por confirmar com certidão do PP e reparcelamento.",
+    "Portaria n.º 1182/92 citada no PP foi revogada; os quadros do Anexo II do PP mantêm-se como referência."
+   ]
+  },
+  {
+   "id": "odivelas-p2",
+   "tipo": "urbano consolidado",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços centrais · Nível 1 (EC1)",
+    "fonte": "CRUS fid 226407 (depósito 03.11.16/PDM/02/2024/149); odivelas:uso-solo (EC1)"
+   },
+   "regras": {
+    "resposta": "Em loteamento, operação com impacte semelhante a loteamento ou impacte relevante: índice bruto de utilização máximo 0,85, ocupação 55 %, 65 fogos/ha, até 8 pisos (4 onde a planta marca (A)), atividades económicas até 40 % da ATC. Fora desses casos a obra avulsa em área consolidada segue a coerência com a envolvente (art. 22.º n.os 3 e 5: altura da fachada dominante e alinhamentos, a 50 m) e a Câmara fixa o índice concreto (art. 65.º n.º 3).",
+    "artigos": [
+     "25.º n.º 3",
+     "22.º n.os 3 e 5",
+     "65.º n.º 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural (DGT, PMDFCI) · 100 % do lote, classe não indicada: condicionante de parecer (art. 45.º); só proíbe edificação de habitação fora de áreas edificadas consolidadas nas classes alta e muito alta.",
+     "REN da DGT (Portaria 7/2016) marca 100 % do lote como «Áreas de exclusão» (ficha C038: área urbana constituída por alvarás e estudos de loteamento): não é REN, mas denuncia loteamento no local."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "REN (é área de exclusão)",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos sem plano"
+   },
+   "loteamentos": {
+    "resposta": "Provável loteamento: a exclusão da REN (ficha C038) cita alvarás e estudos de loteamento deliberados pela câmara; o alvará, se existir, fixa os parâmetros do lote (art. 74.º n.º 1 do PDM).",
+    "pedir": "Planta síntese e alvará de loteamento do lote, Câmara Municipal de Odivelas."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Valores máximos de 25.º n.º 3 se a operação for loteamento ou de impacte relevante: 2 975 m² de área de construção, 1 925 m² de implantação, 22 fogos e 8 pisos. Depende do tipo de operação (definição em regulamento municipal), do alvará do lote, se existir, e do índice concreto que a Câmara fixe fora do sistema de execução (art. 65.º n.º 3).",
+    "calculo": "0,85 × 3500 = 2 975 m²; 0,55 × 3500 = 1 925 m²; 65 × 0,35 ha = 22,75 → 22 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Habitação unifamiliar: 1 lugar/fogo (área média do fogo < 100 m²), 2 (100–250 m²), 3 (> 250 m²). Multifamiliar: 1 lugar/fogo T0/T1 ou amf < 80 m²; 1,5 T2 (80–100 m²); 2 T3/T4 (100–120 m²); 2,5 T5 (120–150 m²); 3 (> 150 m²). Taxa complementar de 20 % para estacionamento de utilização pública, ADICIONAL ao privativo (art. 51.º n.º 2 c): «coeficiente suplementar»), reduzível ponderadamente em áreas bem servidas de transporte público. Comércio/serviços associados: 1 lugar/30 m² de ATC (< 1000 m²), 1/25 m² (1000–2500 m²), +22 % públicos.",
+    "artigos": [
+     "51.º n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "sim (índice concreto fixado pela Câmara, art. 65.º n.º 3, e possível alvará de loteamento)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "25.º n.º 3 a)",
+     "trecho": "Índice Bruto de Utilização máximo: 0,85"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "25.º n.º 3",
+     "trecho": "as operações de loteamento, as operações com impacte semelhante a loteamento e as operações com impacte relevante observam os seguintes parâmetros"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "65.º n.º 3",
+     "trecho": "a Câmara Municipal estabelece o índice de utilização que determina a edificabilidade concreta a atribuir"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "Anexo VII",
+     "trecho": "1 lugar/fogo ou UA T0 e T1 ou com amf < 80 m2"
+    }
+   ],
+   "duvidas": [
+    "Não consta se a operação seria loteamento ou de impacte relevante (definição no regulamento municipal, não lido).",
+    "Património (Centro Histórico de Odivelas, Anexo X) não aparece nos factos; confirmar na planta de património arquitetónico se o lote está em conjunto de grau 1 ou na zona de 50 m (art. 34.º n.º 4).",
+    "O PP de Salvaguarda do Centro Histórico de Odivelas (Aviso 10033/2020) não cobre o lote no teste de 5 pontos."
+   ]
+  },
+  {
+   "id": "odivelas-p3",
+   "tipo": "atividades económicas",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas · Consolidados (AE1)",
+    "fonte": "CRUS fid 226438 (depósito 03.11.16/PDM/02/2024/149); odivelas:uso-solo (AE1)"
+   },
+   "regras": {
+    "resposta": "Espaços de atividades económicas consolidados: índice bruto de utilização 0,70, ocupação 50 %, até 6 pisos (se altura entre pisos ≤ 4 m), naves até 20 m de fachada; se a construção for exclusivamente indústria ou armazenagem, o índice de utilização é substituído por índice volumétrico de 5 m³/m² e ocupação 60 %. Proibidos novos estabelecimentos industriais de Tipo 1; indústria compatível nos termos do Anexo IV.",
+    "artigos": [
+     "29.º n.os 2 e 4",
+     "11.º",
+     "Anexo IV"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural (DGT, PMDFCI) · 100 % do lote, classe não indicada: condicionante de parecer (art. 45.º); só proíbe edificação de habitação fora de áreas edificadas consolidadas nas classes alta e muito alta."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "REN (camada DGT com cobertura em Odivelas; vazia aqui)",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos sem plano"
+   },
+   "loteamentos": {
+    "resposta": "Não há indício nos factos; o lote pode vir de loteamento industrial.",
+    "pedir": "Certidão de existência de alvará de loteamento e planta síntese, se existir, à Câmara Municipal de Odivelas."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "420 m² de área de construção e 300 m² de implantação pelo regime geral; se exclusivamente indústria ou armazenagem, 3 000 m³ e 360 m² de implantação (60 %). Os dois regimes são alternativos.",
+    "calculo": "0,70 × 600 = 420 m²; 0,50 × 600 = 300 m²; 5 × 600 = 3 000 m³; 0,60 × 600 = 360 m²"
+   },
+   "estacionamento": {
+    "resposta": "Anexo VII (versão corrigida pelo Aviso 7497/2025/2), indústria e/ou armazéns: ligeiros 1 lugar/60 m² ATC e pesados 1 lugar/400 m² ATC, mais taxa complementar de 20 % para estacionamento público, ADICIONAL. Para os 420 m² de ATC: 7 lugares ligeiros, 1,05 → 1 a 2 lugares de pesados (arredondamento não fixado) e +20 % públicos (≈ 1,4 lugares). Comércio/serviços em AE: ≤ 500 m² ATC 3 lugares/70 m²; > 500 m² 5 lugares/70 m², +30 %.",
+    "artigos": [
+     "51.º n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "não",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "29.º n.º 4 a)",
+     "trecho": "Índice Bruto de Utilização máximo: 0,70"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "29.º n.º 4 e)",
+     "trecho": "o índice de utilização do solo é substituído pelo índice volumétrico máximo de 5 m3/m2 e pelo índice de ocupação máximo de 60 %"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "29.º n.º 2",
+     "trecho": "é proibida a instalação de novos estabelecimentos para atividades industriais de Tipo 1"
+    },
+    {
+     "fonte": "Aviso 7497/2025/2 (correção material do Anexo VII)",
+     "artigo": "Anexo VII",
+     "trecho": "Ligeiros: 1 lugar/60 m2 ATC"
+    }
+   ],
+   "duvidas": [
+    "Arredondamento dos lugares de pesados (1,05) não fixado no Anexo VII.",
+    "Tipo de indústria a instalar (Tipo 1 proibido, art. 29.º n.º 2; Anexo IV)."
+   ]
+  },
+  {
+   "id": "odivelas-p4",
+   "tipo": "urbano com condicionante",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Nível 2 (EH2)",
+    "fonte": "CRUS fid 226292 (depósito 03.11.16/PDM/02/2024/149); odivelas:uso-solo (EH2)"
+   },
+   "regras": {
+    "resposta": "Em loteamento, operação com impacte semelhante a loteamento ou impacte relevante: índice bruto de utilização 0,55, ocupação 35 %, 45 fogos/ha, 4 pisos, atividades económicas até 15 % da ATC. Fora desses casos, coerência com a envolvente (art. 22.º) e índice concreto fixado pela Câmara (art. 65.º n.º 3). Em REN prevalece o regime da REN (art. 73.º n.º 1: regime mais restritivo).",
+    "artigos": [
+     "26.º n.º 4",
+     "22.º",
+     "65.º n.º 3",
+     "73.º n.º 1"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Portaria 7/2016) · 100 % do lote, tipologia «Reserva Ecológica Nacional»: camadas municipais mostram cabeceiras de linhas de água (CLA, Exclu_REN = Não) e EHS sem motivo de exclusão; regime do RJREN prevalece sobre o PDM e exige verificar a admissibilidade da operação (comunicação prévia ou autorização da CCDR).",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural (DGT, PMDFCI) · 100 % do lote, classe não indicada: condicionante de parecer (art. 45.º); só proíbe edificação de habitação fora de áreas edificadas consolidadas nas classes alta e muito alta."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos sem plano"
+   },
+   "loteamentos": {
+    "resposta": "Sem indício nos factos.",
+    "pedir": "Certidão de alvará de loteamento, se houver, à Câmara Municipal de Odivelas; parecer prévio da CCDR LVT sobre a REN."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Enquanto a REN incidir: 0 m² de construção nova de habitação (o RJREN interdita construção em REN salvo usos compatíveis do seu Anexo II, onde não está a habitação nova). Os máximos do PDM (330 m² de área de construção, 210 m² de implantação, 2 fogos, 4 pisos) só valem se a carta da REN à escala do prédio o excluir; e a Câmara fixa o índice concreto (art. 65.º n.º 3).",
+    "calculo": "0,55 × 600 = 330 m²; 0,35 × 600 = 210 m²; 45 × 0,06 ha = 2,7 → 2 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Habitação unifamiliar: 1 lugar/fogo (área média do fogo < 100 m²), 2 (100–250 m²), 3 (> 250 m²). Multifamiliar: 1 lugar/fogo T0/T1 ou amf < 80 m²; 1,5 T2 (80–100 m²); 2 T3/T4 (100–120 m²); 2,5 T5 (120–150 m²); 3 (> 150 m²). Taxa complementar de 20 % para estacionamento de utilização pública, ADICIONAL ao privativo (art. 51.º n.º 2 c): «coeficiente suplementar»), reduzível ponderadamente em áreas bem servidas de transporte público. Comércio/serviços associados: 1 lugar/30 m² de ATC (< 1000 m²), 1/25 m² (1000–2500 m²), +22 % públicos.",
+    "artigos": [
+     "51.º n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "sim (REN em solo urbano: capacidade depende de parecer da CCDR e da Câmara)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "26.º n.º 4 a)",
+     "trecho": "Índice Bruto de Utilização máximo: 0,55"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "73.º n.º 1",
+     "trecho": "prevalecendo o regime mais restritivo, designadamente para efeitos de definição dos condicionamentos à edificabilidade"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "14.º n.º 4",
+     "trecho": "prevalecendo o mais restritivo"
+    }
+   ],
+   "duvidas": [
+    "Efeito exato da REN: tipologia EHS (provavelmente risco de erosão hídrica do solo) e cabeceiras de linhas de água; ações compatíveis no Anexo II da Portaria 419/2012 e RJREN (DL 166/2008, art. 20.º) não reabertos nesta prova.",
+    "Um corte de limite de 600 m² pode abranger só parte da REN real; confirmar na carta da REN.",
+    "Texto do RJREN (DL 166/2008, art. 20.º e Anexo II) não foi reaberto nesta auditoria: a interdição de habitação nova em REN está por confirmar com citação literal."
+   ]
+  },
+  {
+   "id": "odivelas-p5",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Nível 1 (EH1), na UOPG 01 (Quinta da Paiã)",
+    "fonte": "CRUS fid 226263 (depósito 03.11.16/PDM/02/2024/149); odivelas:uso-solo (EH1); odivelas:uopg (UOPG01, «sujeitas a adaptações»)"
+   },
+   "regras": {
+    "resposta": "EH1: em loteamento ou operação de impacte relevante, índice bruto 0,80, ocupação 50 %, 65 fogos/ha, 8 pisos (4 onde a planta marca (A)), atividades económicas até 20 % da ATC. A UOPG 01 tem objetivos programáticos (parque municipal, usos públicos) sem índices para o prédio (Anexo VIII); a Câmara fixa o índice concreto fora do sistema de execução (art. 65.º n.º 3).",
+    "artigos": [
+     "26.º n.º 3",
+     "63.º",
+     "Anexo VIII (UOPG 01)",
+     "65.º n.º 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural (DGT, PMDFCI) · 100 % do lote, classe não indicada: condicionante de parecer (art. 45.º); só proíbe edificação de habitação fora de áreas edificadas consolidadas nas classes alta e muito alta.",
+     "UOPG 01 (Quinta da Paiã) · 100 % do lote: objetivo de parque/espaço público e proximidade da CRIL; medidas de minimização do ruído (Anexo VIII, UOPG 01 n.º 2 f))."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "REN (camada DGT com cobertura em Odivelas; vazia aqui)",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos sem plano"
+   },
+   "loteamentos": {
+    "resposta": "Sem indício nos factos.",
+    "pedir": "Informação à Câmara Municipal de Odivelas sobre programação da UOPG 01, reservas de solo e alvarás no local."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Máximos de EH1 para loteamento/impacte relevante: 700 m² de área de construção, 437,5 m² de implantação, 5 fogos e 8 pisos. Dependem de a Câmara compatibilizar a pretensão com a UOPG 01 e fixar o índice concreto.",
+    "calculo": "0,80 × 875 = 700 m²; 0,50 × 875 = 437,5 m²; 65 × 0,0875 ha = 5,7 → 5 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Habitação unifamiliar: 1 lugar/fogo (área média do fogo < 100 m²), 2 (100–250 m²), 3 (> 250 m²). Multifamiliar: 1 lugar/fogo T0/T1 ou amf < 80 m²; 1,5 T2 (80–100 m²); 2 T3/T4 (100–120 m²); 2,5 T5 (120–150 m²); 3 (> 150 m²). Taxa complementar de 20 % para estacionamento de utilização pública, ADICIONAL ao privativo (art. 51.º n.º 2 c): «coeficiente suplementar»), reduzível ponderadamente em áreas bem servidas de transporte público. Comércio/serviços associados: 1 lugar/30 m² de ATC (< 1000 m²), 1/25 m² (1000–2500 m²), +22 % públicos.",
+    "artigos": [
+     "51.º n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "sim (UOPG 01 e índice concreto a fixar pela Câmara)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "26.º n.º 3 a)",
+     "trecho": "Índice Bruto de Utilização máximo: 0,80"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "63.º n.º 1",
+     "trecho": "são estabelecidos os objetivos programáticos de desenvolvimento, parâmetros gerais de utilização e indicações de execução e compensação"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "Anexo VIII, UOPG 01",
+     "trecho": "Desenvolver um grande espaço dedicado a interesses e usos públicos, de nível municipal ou supramunicipal"
+    }
+   ],
+   "duvidas": [
+    "A ficha da UOPG 01 não fixa índices; falta saber se a Câmara considera o lote integrado no parque (reserva de solo, art. 39.º) ou edificável como EH1.",
+    "Planta de ordenamento não lida para (A) (limite de 4 pisos)."
+   ]
+  },
+  {
+   "id": "odivelas-p6",
+   "tipo": "solo rústico",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaços florestais · Espaços com funções predominantes de recreio e valorização da paisagem - Grande Lisboa (F2), na UOPG 07 (Zona do Barruncho)",
+    "fonte": "CRUS fid 226399 (depósito 03.11.16/PDM/02/2024/149); odivelas:uso-solo (F2); odivelas:uopg (UOPG07)"
+   },
+   "regras": {
+    "resposta": "Sem nova habitação: nos espaços florestais de recreio e paisagem só é autorizada a legalização e a alteração de edifícios existentes de habitação (com ampliação até 10 % da ATC legalizada), sem destruição do solo, vedações opacas nem novas edificações; só com o RGR cumprido. A UOPG 07 (realojamento) exige plano de pormenor e a reclassificação para urbano passa por PP (art. 55.º n.º 1).",
+    "artigos": [
+     "18.º n.os 4 a 8",
+     "16.º n.os 8 e 9",
+     "55.º n.º 1",
+     "Anexo VIII (UOPG 07)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural · camada da DGT: muito baixa 974,8 m² e baixa 923,7 m² do lote, 101,4 m² sem classe; camada municipal (PMDFCI): classes 4 e 5 (alta e muito alta) em 1 631,9 m² (82 %), onde o art. 45.º n.º 1 a) proíbe a construção de habitação fora de áreas edificadas consolidadas e impõe faixa de 50 m à estrema (a camada da DGT e a municipal discordam).",
+     "UOPG 07 (Zona do Barruncho) · 100 % do lote: plano de pormenor prioritário para realojamento; enterrar a linha aérea de alta tensão (n.º 2 d))."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "REN (camada DGT com cobertura em Odivelas; vazia aqui, camadas municipais REN vazias)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos sem plano"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável: solo rústico, sem indício de loteamento.",
+    "pedir": "Se houver edificação existente, licença ou título de legalização à Câmara Municipal de Odivelas."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de construção nova de habitação; só legalização/alteração de edifícios existentes (ampliação até 10 % da ATC legalizada).",
+    "calculo": "sem índice: nova edificação proibida (art. 18.º n.º 4)"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável: sem construção nova de habitação. Para alteração/legalização de habitação em solo rústico, o Anexo VII corrigido (Aviso 7497/2025/2) fixa 1 lugar/50 m² de ATC, sem taxa pública.",
+    "artigos": [
+     "51.º n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "recomendada (UOPG 07 prevê PP e há perigosidade de incêndio alta em 82 % do lote)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "18.º n.º 4 c)",
+     "trecho": "É autorizada a legalização e/ou alteração de edifícios existentes destinados a habitação"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "45.º n.º 1 a) i)",
+     "trecho": "A construção de edificações para habitação, comércio, serviços e indústria fora das áreas edificadas consolidadas, é proibida"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "Anexo VIII, UOPG 07 n.º 2 g)",
+     "trecho": "Execução prioritária de plano de pormenor"
+    }
+   ],
+   "duvidas": [
+    "A UOPG 07 cobre solo rústico; só um PP com reclassificação (art. 55.º) permitiria habitação.",
+    "Perigosidade: as duas camadas divergem; confirmar a carta do PMDFCI vigente.",
+    "O Anexo III (usos compatíveis em solo rústico) não foi lido; só o regime do art. 18.º."
+   ]
+  },
+  {
+   "id": "odivelas-p7",
+   "tipo": "urbano consolidado",
+   "area_m2": 1260.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · A reconverter (EH3), na UOPG 13 (Zona da Ribeira da Paiã) e na AUGI Santo Eloy Nascente",
+    "fonte": "CRUS fid 226462 (depósito 03.11.16/PDM/02/2024/149); odivelas:uso-solo (EH3); odivelas:uopg (UOPG13); AUGI (DGT)"
+   },
+   "regras": {
+    "resposta": "Espaço habitacional a reconverter: sem índices; são proibidas novas construções, reconstruções, ampliações ou legalização de construções até à entrada em vigor de unidade de execução ou plano de pormenor, sem prejuízo do regime das AUGI. A reabilitação orienta-se pelas normas programáticas da UOPG 13. Nas AUGI com título de reconversão, a câmara pode admitir alterações com agravamento até 20 % dos parâmetros do título (art. 24.º n.º 3).",
+    "artigos": [
+     "26.º n.º 5",
+     "24.º",
+     "Anexo VIII (UOPG 13)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI Santo Eloy Nascente (DGT) · 100 % do lote: parâmetros do título de reconversão, se existir (art. 24.º).",
+     "REN da DGT (Portaria 7/2016) marca 100 % como «Áreas de exclusão» (ficha E010: área urbana consolidada, maioritariamente AUGI, integrada em UOPG): não é REN.",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) · 100 % do lote: condicionante de parecer (ANAC), não retira área nem fixa índice.",
+     "Perigosidade de incêndio rural · camada da DGT: média em 529 m², 731 m² sem classe; camada municipal (PMDFCI): classes 4 e 5 em 692,2 m² (55 %): condicionante de parecer (art. 45.º), a edificação em área consolidada não é proibida por este artigo.",
+     "UOPG 13 (Ribeira da Paiã) · 100 % do lote: reconverter linhas aéreas de alta tensão e programar equipamentos (Anexo VIII, n.º 2)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos) e zonas ameaçadas pelas cheias do município",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "sobreiros",
+     "rede rodoviária nacional, ferrovia e rede elétrica",
+     "imóveis classificados (camada municipal vazia)",
+     "REN (é área de exclusão)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos sem plano"
+   },
+   "loteamentos": {
+    "resposta": "AUGI Santo Eloy Nascente: o direito de construir depende do alvará de loteamento de reconversão e da licença de utilização dos lotes.",
+    "pedir": "Alvará de loteamento de reconversão (ou estado do processo) da AUGI Santo Eloy Nascente e planta síntese, Câmara Municipal de Odivelas."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova pelo PDM até haver unidade de execução ou plano de pormenor (art. 26.º n.º 5 c)); só um alvará de reconversão da AUGI poderia atribuir área de construção ao lote, e esse título não consta dos factos.",
+    "calculo": "sem índice no PDM para EH3"
+   },
+   "estacionamento": {
+    "resposta": "Se houver título de AUGI/UE: Anexo VII (unifamiliar 1/2/3 lugares por fogo conforme a área média < 100, 100–250, > 250 m²; multifamiliar de 1 a 3 lugares por fogo conforme a tipologia; +20 % públicos, adicionais). Nas AUGI e na reabilitação admite-se redução por inconveniência técnica ou económica, nunca abaixo do mínimo municipal (art. 51.º n.os 5 e 6).",
+    "artigos": [
+     "51.º n.os 3, 5 e 6",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "sim (AUGI sem título conhecido e espaço a reconverter dependente de unidade de execução)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "26.º n.º 5 c)",
+     "trecho": "São proibidas novas construções, reconstruções, ampliações ou a legalização de construções, até à entrada em vigor de unidade de execução ou plano de pormenor."
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "24.º n.º 3",
+     "trecho": "não resulte um agravamento superior a 20 % do valor dos parâmetros urbanísticos estabelecidos no título em vigor"
+    },
+    {
+     "fonte": "PDM de Odivelas, Aviso 19978/2024/2",
+     "artigo": "26.º n.º 5",
+     "trecho": "sem prejuízo do regime das AUGI"
+    }
+   ],
+   "duvidas": [
+    "Estado da reconversão da AUGI Santo Eloy Nascente (alvará emitido? lote com licença?): se houver alvará, o lote pode ter área de construção do título.",
+    "Se a planta marca o lote como «Manutenção Condicionada» (art. 26.º n.º 5 b) iv)) não foi verificado."
+   ]
+  }
+ ],
+ "auditoria": {
+  "auditor": "Claude (Opus 5.5), 2026-12-18",
+  "estado": "corrigido",
+  "alteracoes": [
+   "regulamento.diploma: só Aviso 19978/2024/2 → acrescentadas a correção material Aviso 7497/2025/2 e a adaptação ao PGRI Aviso 3273/2026/2 (SNIT, atos 12698 e 12865)",
+   "odivelas-p1.planos/condicionantes: prazo de 10 anos indefinido → até 07-09-2034, porque o art. 76.º n.º 3 só existe desde a alteração de 2024 (texto de 2015 só dizia que o PDM não revogava o PP, disposições finais n.º 4); risco do n.º 5 registado",
+   "odivelas-p1.regras/citacoes: quadro de lotes citado como art. 11.º do PP → art. 8.º n.º 2 (o art. 11.º trata das modalidades de execução)",
+   "odivelas-p1.capacidade: nao → condicional, 612,5 m² e 4 fogos (0,7 × 875, art. 7.º do PP, critério proporcional); polígono na Parcela B pela planta de implantação do WMS SNIT",
+   "odivelas-p1.estacionamento: rácio do PP lido no Anexo II (22 + 25 lugares, 17 públicos) e artigos 8.º/Anexo II em vez de 11.º",
+   "odivelas-p3.estacionamento: «Anexo VII sem rácio para indústria» → ligeiros 1/60 m² ATC, pesados 1/400 m² ATC, +20 % públicos (Aviso 7497/2025/2 repôs a linha omitida)",
+   "odivelas-p4.capacidade: 330 m² condicionados a «CCDR admitir» → 0 m² de habitação nova enquanto a REN incidir; 330 m² só se a REN for excluída à escala do prédio",
+   "odivelas-p6.estacionamento: Anexo VII rústico 1 lugar/50 m² ATC para alteração/legalização"
+  ],
+  "nota": "Confirmados p2, p5 e p7 (arts. 22.º, 25.º, 26.º, 65.º lidos no texto oficial). A camada ARPSI (cheias-pgri-2026) está vazia em todos os lotes."
+ }
+}

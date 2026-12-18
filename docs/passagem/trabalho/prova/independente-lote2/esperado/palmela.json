@@ -1,0 +1,615 @@
+{
+ "municipio": "palmela",
+ "autor": "Claude Sonnet 5.5, 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Palmela, revisão: Aviso n.º 19743/2026/2 (DR 2.ª série n.º 153, 10/08/2026), que revogou a RCM 115/97; PP Quinta do Canastra – Terrim (Aviso 7136/2013) mantido em vigor pelo art. 163.º",
+  "texto": "data/legal-sections/19743-2026-1155135513.json (texto do DR por artigo); PP em /tmp/l2e-f/pp (geoportal.cm-palmela.pt/docs/pp_quinta_canastra_terrim/Aviso7136_2013.pdf)"
+ },
+ "notas_gerais": [
+  "Vigência: aplicado o texto da revisão de 10/08/2026 (Aviso 19743/2026/2); não o PDM de 1997. Solo urbano H1/H2/H3 com edificabilidade «a maior das duas» (arts. 56.º, 61.º e 62.º), estacionamento no art. 51.º.",
+  "O quadro do art. 51.º dá o mínimo total (público + privado); a coluna «Público» é parte do total, não adicional.",
+  "RCM 30/2026 (aeroporto): calculadas as distâncias dos 7 terrenos às pistas pelas coordenadas PT-TM06 do anexo II (zona 6A = anel 6–15 km): todos fora; o mais próximo é palmela-p5 (15,3 km). A zona 6A só exige parecer da ANAC.",
+  "REN/RAN: camadas DGT de antes do PDM 2026; camada vazia não é prova de ausência. REN só afirmada onde a camada a regista (p2, p7).",
+  "Os dados de gestão urbanística (alvarás, lotes) vêm do geoportal da câmara; não foram lidos os alvarás."
+ ],
+ "lotes": [
+  {
+   "id": "palmela-p1",
+   "tipo": "atividades económicas",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de Atividades Económicas · Espaços Industriais (AE1)",
+    "fonte": "CRUS fid 235812 (PDM 2026); camada municipal PMOT em vigor (PDM Palmela, Aviso 19743/2026/2)"
+   },
+   "regras": {
+    "resposta": "Uso industrial/logística de apoio, serviços, restauração e equipamentos. Edificabilidade: a maior entre 0,5 m² ac/m² sobre todo o prédio e 0,6 m² ac/m² sobre a faixa marginal a via pública infraestruturada até 60 m de profundidade; fachada até 9 m; impermeabilização até 70 %; estacionamento em cave ou a tardoz; faixa de proteção acústica de 10 m onde confronte com espaços habitacionais.",
+    "artigos": [
+     "55.º",
+     "56.º",
+     "4.º, n.º 3, e)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Linhas de alta tensão «Palmela–Setúbal 1» (178,7 m² do lote) e «Palmela–Setúbal 2» (633,8 m²), servidão da Rede Elétrica Nacional (DL 43335): afastamentos de segurança aos condutores e parecer da entidade gestora (REN/E-Redes, DGEG) para edificar sob ou junto às linhas; pode reduzir a área edificável efetiva."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Rede Natura 2000 / áreas protegidas",
+     "servidão aeronáutica"
+    ],
+    "notas": [
+     "Perigosidade de incêndio rural «Muito Baixa» (art. 17.º só condiciona alta/muito alta): sem efeito.",
+     "REN: camada DGT (delimitação da REN, 1.ª alteração simplificada, Aviso 2963/2021) é anterior ao PDM 2026; confirmar a delimitação na Planta de Condicionantes do PDM em vigor.",
+     "RCM 30/2026 (aeroporto): pelas coordenadas PT-TM06 do anexo II, o ponto fica a 22,6 km da pista mais próxima, fora do anel 6–15 km (zona 6A); sem parecer ANAC por este regime."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (só o PDM).",
+    "fonte": "SNIT (teste de 5 pontos sem planos); geoportal Palmela, camada «PMOT em vigor»"
+   },
+   "loteamentos": {
+    "resposta": "Nenhum alvará de loteamento no inventário municipal (camadas de gestão urbanística vazias). Não exclui alvará antigo não carregado no inventário.",
+    "pedir": "Certidão/informação de inexistência de alvará de loteamento sobre o prédio, à Câmara Municipal de Palmela (divisão de gestão urbanística)."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Mínimo garantido 437,5 m² de área de construção adaptada (0,5 × 875). Até 525 m² (0,6 × 875) se todo o prédio estiver na faixa de 60 m de via pública infraestruturada (frente não conhecida). A faixa ocupada pelas linhas AT pode reduzir a área utilizável; impermeabilização máxima 612,5 m² (70 %).",
+    "calculo": "max(0,5 × 875; 0,6 × faixa ≤ 60 m) = 437,5 a 525 m²"
+   },
+   "estacionamento": {
+    "resposta": "Indústria/atividades logísticas (solo urbano): mínimo 1,5 lugares ligeiros/100 m² ac e 1 lugar pesado/500 m² ac, dos quais 0,5 lugar ligeiro/100 m² e 0,5 pesado/500 m² são públicos (incluídos no total, não adicionais). Para 437,5–525 m²: 7 a 8 ligeiros (arredondamento por excesso assumido) e 1 pesado. Pode haver dimensionamento específico em espaços de atividades económicas (estudo aprovado pelo Município); mais lugares para mobilidade condicionada.",
+    "artigos": [
+     "51.º, n.os 1, 2, a), 4, a), iv), e 5"
+    ]
+   },
+   "reuniao_camara": "recomendada (linhas de alta tensão sobre quase todo o lote e dependência da frente para via infraestruturada)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "56.º, n.º 2",
+     "trecho": "A edificabilidade admitida em cada operação urbanística é a maior das duas seguintes"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "56.º, n.º 2, b)",
+     "trecho": "índice de construção de 0,6 m 2 ac por m 2 à faixa do prédio marginal a via pública infraestruturada, até 60 metros de profundidade"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "51.º, n.º 1",
+     "trecho": "Indústria/Atividades logísticas 1,5 lugares para ligeiros/100 m 2 ac"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "56.º, n.º 6",
+     "trecho": "devem localizar o estacionamento automóvel em cave ou a tardoz dos edifícios"
+    }
+   ],
+   "duvidas": [
+    "Frente do prédio para via pública infraestruturada desconhecida (decide entre 437,5 e 525 m²).",
+    "Traçado exato e afastamentos das linhas AT (Palmela–Setúbal 1 e 2) não verificados.",
+    "Atividade concreta (indústria vs. logística) altera o enquadramento SIR e o estacionamento específico.",
+    "Planta de Condicionantes do PDM 2026 não lida."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Artigos e contas conferidos no texto do Aviso 19743/2026/2 (data/legal-sections/19743-2026-1155135513.json). REN: não se encontrou nova delimitação da REN de Palmela publicada com a revisão de 2026; a camada DGT (Aviso 2963/2021) continua a ser a única cartografia vetorial disponível; manter «confirmar na Planta de Condicionantes»."
+   }
+  },
+  {
+   "id": "palmela-p2",
+   "tipo": "urbano com condicionante",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de Atividades Económicas · Espaços de Atividades Pontualizadas (AE3)",
+    "fonte": "CRUS fid 235897 (PDM 2026)"
+   },
+   "regras": {
+    "resposta": "Uso habitacional não previsto em AE3: estes espaços integram atividades económicas existentes a relocalizar. Só se admitem, com estudo urbanístico, legalizações (edificação com ac ≥ 100 m² em 2018), obras de conservação e alteração de construções legais e mudança de uso para atividades não industriais nem logísticas (com reconstrução/ampliação). Não há índice de construção próprio; o n.º 3 manda aplicar «sempre que possível» o art. 57.º n.º 2.",
+    "artigos": [
+     "55.º",
+     "58.º, n.os 1 a 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (camada DGT «Reserva Ecológica Nacional», 875 m², todo o lote): prevalece o regime da REN (DL 166/2008, na redação atual): construção nova só se constar dos usos e ações compatíveis e com comunicação prévia/autorização da CCDR-LVT; o PDM não afasta o regime (art. 6.º n.º 1)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Rede Natura 2000 / áreas protegidas",
+     "servidão aeronáutica"
+    ],
+    "notas": [
+     "Perigosidade de incêndio rural sem classe atribuída no local; sem efeito em solo urbano.",
+     "REN: camada DGT (delimitação da REN, 1.ª alteração simplificada, Aviso 2963/2021) é anterior ao PDM 2026; confirmar a delimitação na Planta de Condicionantes do PDM em vigor.",
+     "RCM 30/2026 (aeroporto): pelas coordenadas PT-TM06 do anexo II, o ponto fica a 16,5 km da pista mais próxima, fora do anel 6–15 km (zona 6A); sem parecer ANAC por este regime."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos sem planos); geoportal Palmela"
+   },
+   "loteamentos": {
+    "resposta": "Nenhum alvará no inventário municipal de loteamentos.",
+    "pedir": "Certidão de inexistência de alvará e confirmação dos usos legais existentes (2018) à Câmara Municipal de Palmela."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: o uso habitacional não é admitido em AE3 e todo o lote está em REN. Eventuais ampliações/mudança de uso para atividades não industriais dependem de estudo urbanístico e da compatibilidade REN.",
+    "calculo": "habitação não admitida em AE3"
+   },
+   "estacionamento": {
+    "resposta": "Se, por hipótese, houvesse habitação: 2 lugares ligeiros/fogo, dos quais 0,5 públicos (incluídos); para atividades centrais 3 lugares/100 m² ac (2 públicos). Aplica-se só em solo urbano; dispensa possível em solo consolidado ou impossibilidade demonstrada.",
+    "artigos": [
+     "51.º, n.os 1 e 4"
+    ]
+   },
+   "reuniao_camara": "sim (uso habitacional não previsto em AE3 e lote integralmente em REN)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "58.º, n.º 1",
+     "trecho": "integram atividades económicas existentes, algumas delas em situação ilegal, que devem ser relocalizadas em Espaços Industriais ou Espaços de Atividades Logísticas"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "58.º, n.º 2, c)",
+     "trecho": "Mudança de uso, desde que para atividades não industriais, nem logísticas"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "6.º, n.º 1",
+     "trecho": "regem-se pela legislação aplicável, a qual prevalece sobre as demais disposições do PDMP"
+    }
+   ],
+   "duvidas": [
+    "Se «atividades não industriais nem logísticas» (art. 58.º n.º 2 c) abrange habitação: lido como não; confirmar com a Câmara.",
+    "Se a delimitação da REN usada pela DGT foi atualizada com a revisão do PDM (2026).",
+    "Existência de edificação legal ≥ 100 m² em 2018 no prédio (condição das legalizações)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Artigos e contas conferidos no texto do Aviso 19743/2026/2 (data/legal-sections/19743-2026-1155135513.json). REN: não se encontrou nova delimitação da REN de Palmela publicada com a revisão de 2026; a camada DGT (Aviso 2963/2021) continua a ser a única cartografia vetorial disponível; manter «confirmar na Planta de Condicionantes». Art. 58.º n.º 2 confirma que AE3 não tem índice e só admite legalização, conservação/alteração e mudança de uso; habitação nova não consta; mantido «nao»."
+   }
+  },
+  {
+   "id": "palmela-p3",
+   "tipo": "urbano consolidado",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços Habitacionais · Tipo H3",
+    "fonte": "CRUS fid 235850 (PDM 2026, «Espaços Habitacionais do tipo 3»)"
+   },
+   "regras": {
+    "resposta": "O prédio está em loteamento com alvará (L-12/77, alvará 213), anterior ao PDM: o alvará prevalece nos parâmetros de uso do solo (art. 160.º n.º 2); onde o alvará seja omisso nas regras de implantação, área de construção, pisos, fogos e tipologias aplica-se o PDM. Em H3: edificabilidade a maior entre 1,0 sobre todo o prédio e 1,5 sobre a faixa até 30 m de via infraestruturada; fachada até 13 m e 4 pisos; respeitar a morfotipologia reconhecível (art. 49.º) ou fazer estudo urbanístico; parte da edificabilidade a preço controlado.",
+    "artigos": [
+     "49.º",
+     "61.º",
+     "62.º",
+     "160.º, n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Zona Especial de Proteção conjunta da Igreja de Santiago, Castelo e Pelourinho de Palmela (Portaria 62/2010; todo o lote, 2100 m²): operações urbanísticas sujeitas a parecer prévio da administração do património cultural (DGPC/DRCLVT); art. 5.º n.º 2 do PDM lista estes monumentos nacionais nas condicionantes."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Rede Natura 2000 / áreas protegidas",
+     "servidão aeronáutica"
+    ],
+    "notas": [
+     "Perigosidade de incêndio rural sem classe no local; sem efeito em solo urbano.",
+     "REN: camada DGT (delimitação da REN, 1.ª alteração simplificada, Aviso 2963/2021) é anterior ao PDM 2026; confirmar a delimitação na Planta de Condicionantes do PDM em vigor.",
+     "RCM 30/2026 (aeroporto): pelas coordenadas PT-TM06 do anexo II, o ponto fica a 23,4 km da pista mais próxima, fora do anel 6–15 km (zona 6A); sem parecer ANAC por este regime."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (o PGU de Palmela foi revogado pelo art. 164.º do PDM de 2026).",
+    "fonte": "SNIT (teste de 5 pontos sem planos); geoportal Palmela"
+   },
+   "loteamentos": {
+    "resposta": "Dentro do loteamento L-12/77, alvará 213 (26 lotes, 257 fogos, 2 alterações, sobreposição com alvará 51). O prédio de teste cobre partes dos lotes 19, 20, 21 e 22 (1,8 + 508,4 + 303,6 + 199,3 = 1 013,1 m²); os restantes ≈ 1 087 m² ficam fora de lotes (espaço do loteamento, provavelmente arruamentos/cedências). No inventário, os atributos desses lotes (pisos, fogos, área de construção) vêm vazios.",
+    "pedir": "Alvará 213 e aditamentos, planta de síntese e quadro de lotes (L-12/77), à Câmara Municipal de Palmela (gestão urbanística)."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Depende do alvará 213: se for omisso, aplica-se o H3: mínimo 2 100 m² de área de construção (1,0 × 2 100), até 1,5 × faixa de 30 m (até 3 150 m² se o prédio todo estiver nessa faixa), 4 pisos e 13 m; com E = 2 100 m², fogos a preço controlado ≥ 3 (20 % × (2 100 − 500)/100 = 3,2, arredondado por defeito). Se o alvará fixar parâmetros, prevalece o alvará (lotes 19–22 só em parte dentro do prédio; ≈ 1 087 m² do prédio fora de lotes, onde não há edificabilidade própria se forem cedências do alvará).",
+    "calculo": "max(1,0 × 2100; 1,5 × faixa ≤ 30 m) = 2 100 a 3 150 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: mínimo 2 lugares ligeiros/fogo, dos quais 0,5 por fogo são públicos (incluídos no total); bicicletas 0,4 lugares por 50 m² ac em habitação coletiva (no interior do lote). Dispensa possível em frente < 10 m, em solo consolidado ou por impossibilidade demonstrada. Se o alvará 213 fixar lugares, vale o alvará.",
+    "artigos": [
+     "51.º, n.os 1, 2, b), ii), e 4"
+    ]
+   },
+   "reuniao_camara": "recomendada (alvará 213 com dados em falta nos lotes 19–21 e ZEP; capacidade depende do quadro do alvará)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "62.º, n.º 1",
+     "trecho": "a maior das duas seguintes"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "160.º, n.º 2, c)",
+     "trecho": "aplicam-se as regras do presente Regulamento, tendo em conta as subcategorias de espaço em que a operação se insere"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "61.º, n.º 6",
+     "trecho": "O número de fogos a preço controlado é, no mínimo, 20 % × [(E - 500)/100], com o resultado arredondado por defeito"
+    }
+   ],
+   "duvidas": [
+    "Conteúdo do alvará 213 (não lido; só o inventário geoportal).",
+    "Efeito exato da ZEP (Portaria 62/2010 não lida) e entidade a consultar.",
+    "Se o prédio abrange mais lotes do alvará do que os quatro intersetados (19–22).",
+    "Frente para via infraestruturada desconhecida (1,0 vs 1,5 sobre a faixa de 30 m).",
+    "Natureza dos ≈ 1 087 m² do prédio fora dos lotes do alvará 213 (cedência ao domínio público?)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "loteamentos: lotes 19, 20 e 21 → lotes 19, 20, 21 e 22 (o lote 22 interseta 199,3 m²; bruto palmela-p3, camada gestao-urbanistica-3); só 1 013,1 m² dos 2 100 m² estão dentro de lotes",
+     "capacidade: acrescentada a ressalva de que ≈ 1 087 m² ficam fora dos lotes do alvará (o índice H3 sobre 2 100 m² só vale se o alvará for omisso e a área não for cedência)"
+    ],
+    "nota": "Arts. 61.º, 62.º e 160.º n.º 2 conferidos no Aviso 19743/2026/2; conta dos fogos a preço controlado (20 % × 16 = 3,2 → 3) correta."
+   }
+  },
+  {
+   "id": "palmela-p4",
+   "tipo": "solo rústico",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaços Agrícolas · Espaços Agrícolas de Produção (AP)",
+    "fonte": "CRUS fid 235735 (PDM 2026)"
+   },
+   "regras": {
+    "resposta": "Em AP admitem-se obras de construção ou ampliação apenas em prédios com área ≥ 4 ha (habitação do agricultor, 1 fogo, só para o titular da exploração) ou ≥ 2,5 ha (restantes usos do art. 83.º n.º 3), índice ≤ 0,02 ac/m², fachada ≤ 6,5 m (habitação). Um prédio de 2 100 m² não cumpre a área mínima: só reconstrução, alteração, conservação e demolição de edifícios existentes.",
+    "artigos": [
+     "83.º, n.os 3, 5 e 6",
+     "86.º, n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia; cobertura confirmada noutros terrenos do concelho)",
+     "cheias APA",
+     "Rede Natura 2000 / áreas protegidas",
+     "servidão aeronáutica"
+    ],
+    "notas": [
+     "RAN: camada DGT vazia, mas solo agrícola de produção: RAN por confirmar na Planta de Condicionantes do PDM 2026 (a cobertura vetorial da RAN em Palmela não ficou demonstrada).",
+     "Perigosidade de incêndio rural «Muito Baixa»: sem efeito (art. 17.º só condiciona alta/muito alta).",
+     "RCM 30/2026 (aeroporto): pelas coordenadas PT-TM06 do anexo II, o ponto fica a 17,4 km da pista mais próxima, fora do anel 6–15 km (zona 6A); sem parecer ANAC por este regime."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos sem planos); geoportal Palmela"
+   },
+   "loteamentos": {
+    "resposta": "Nenhum alvará no inventário municipal.",
+    "pedir": "Certidão da área do prédio e de edificações legais existentes (para reconstrução/ampliação), à Câmara Municipal de Palmela."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: prédio de 2 100 m² < 4 ha exigidos (art. 86.º n.º 2, b), i) e só habitação para agricultor titular (art. 83.º n.º 3, c)). Teórico se o prédio tivesse 4 ha e o requerente fosse agricultor: 0,02 × área.",
+    "calculo": "2 100 m² < 40 000 m²"
+   },
+   "estacionamento": {
+    "resposta": "O quadro do art. 51.º aplica-se a operações em solo urbano; em solo rústico o PDM não fixa rácios (aplica-se a legislação geral e a regulamentação municipal).",
+    "artigos": [
+     "51.º, n.º 1"
+    ]
+   },
+   "reuniao_camara": "não (habitação nova claramente não admitida; só confirmar RAN e construções existentes)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "86.º, n.º 2, b), i)",
+     "trecho": "Prédio com área ≥ 4 ha, caso a edificação se destine à habitação para o agricultor"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "83.º, n.º 3, c)",
+     "trecho": "Habitação (1 fogo) para o agricultor titular da exploração"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "51.º, n.º 1",
+     "trecho": "Nas operações urbanísticas em solo urbano, o número de lugares de estacionamento automóvel"
+    }
+   ],
+   "duvidas": [
+    "RAN por confirmar.",
+    "Existência de edifícios legais no prédio (permitiria reconstrução/alteração).",
+    "Se o regulamento municipal de urbanização fixa estacionamento para solo rústico."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Artigos e contas conferidos no texto do Aviso 19743/2026/2 (data/legal-sections/19743-2026-1155135513.json). REN: não se encontrou nova delimitação da REN de Palmela publicada com a revisão de 2026; a camada DGT (Aviso 2963/2021) continua a ser a única cartografia vetorial disponível; manter «confirmar na Planta de Condicionantes»."
+   }
+  },
+  {
+   "id": "palmela-p5",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços Habitacionais · de Génese Ilegal (HGI)",
+    "fonte": "CRUS fid 236075 (PDM 2026)"
+   },
+   "regras": {
+    "resposta": "Em HGI a edificação tem de ser precedida de processo de reconversão (loteamento de reconversão ou plano de pormenor): uso dominantemente residencial, índice 0,5 m² ac/m² aplicado à globalidade de cada HGI e fachada ≤ 6,5 m. Se a legalização não se concretizar no prazo legal e em 10 anos após a entrada em vigor do PDM, o HGI passa a solo rústico da envolvente (art. 63.º n.º 5). O processo de loteamento L-18/88 está indeferido (sem alvará).",
+    "artigos": [
+     "60.º, n.º 2, d)",
+     "63.º, n.os 1, 4, 5 e 6",
+     "160.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica: a camada DGT regista «Novo Aeroporto de Lisboa (Rio Frio)», D 62/76, sobre todo o lote; é a servidão do antigo local; o regime atual são as medidas preventivas da RCM 30/2026. Pelas coordenadas PT-TM06 do anexo II, o ponto fica a 15,32 km da pista oeste (centro do arco em X = -54 782,39; Y = -101 198,57) e a 15,78 km da pista este, fora do anel 6–15 km (zona 6A) por cerca de 320 m; margem curta: confirmar com a ANAC; se estivesse na 6A só exigiria parecer vinculativo da ANAC (art. 5.º da RCM)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Rede Natura 2000 / áreas protegidas"
+    ],
+    "notas": [
+     "Perigosidade de incêndio rural sem classe no local.",
+     "REN: camada DGT (delimitação da REN, 1.ª alteração simplificada, Aviso 2963/2021) é anterior ao PDM 2026; confirmar a delimitação na Planta de Condicionantes do PDM em vigor.",
+     "AUGI (camada DGT) vazia; o HGI do PDM é a redelimitação da carta de AUGI de 1996 (revogada, art. 164.º n.º 2)."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local; a reconversão pode fazer-se por plano de pormenor (art. 63.º n.º 6), ainda inexistente.",
+    "fonte": "SNIT (teste de 5 pontos sem planos); geoportal Palmela"
+   },
+   "loteamentos": {
+    "resposta": "Processo de loteamento L-18/88 (1988) com situação «Desfavorável/Indeferido»: sem alvará, sem lotes definidos.",
+    "pedir": "Certidão do estado do processo L-18/88 e informação sobre a administração conjunta/reconversão do HGI, à Câmara Municipal de Palmela."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova até haver reconversão (art. 63.º n.º 4). Depois, a edificabilidade é a do HGI inteiro (0,5 m² ac/m² da globalidade do HGI, não do prédio) e a atribuída ao lote pela operação de reconversão: não determinável a partir do prédio de 875 m².",
+    "calculo": "0,5 × área global do HGI (desconhecida)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação em solo urbano: 2 lugares ligeiros/fogo, dos quais 0,5 públicos (incluídos no total); a operação de reconversão pode fixar o seu dimensionamento.",
+    "artigos": [
+     "51.º, n.os 1 e 4"
+    ]
+   },
+   "reuniao_camara": "sim (HGI sem alvará de reconversão; capacidade depende da operação de reconversão)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "63.º, n.º 4",
+     "trecho": "a edificação deve ser precedida de processo de reconversão nos termos da lei"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "63.º, n.º 4, c)",
+     "trecho": "Índice de construção aplicado à globalidade de cada HGI - 0,5 m 2 ac por m 2"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "63.º, n.º 5",
+     "trecho": "passam a integrar a categoria do solo rústico dominante na sua envolvente"
+    }
+   ],
+   "duvidas": [
+    "Ponto a ≈ 320 m do limite da zona 6A da RCM 30/2026 (cálculo pelos arcos de 15 km); distância ao eixo da pista não verificada na planta do anexo I.",
+    "Se a servidão D 62/76 (Rio Frio) continua em vigor ou foi substituída pelas medidas preventivas.",
+    "Prazo legal da reconversão e estado da administração conjunta.",
+    "Existência de edificações legais no prédio."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Artigos e contas conferidos no texto do Aviso 19743/2026/2 (data/legal-sections/19743-2026-1155135513.json). REN: não se encontrou nova delimitação da REN de Palmela publicada com a revisão de 2026; a camada DGT (Aviso 2963/2021) continua a ser a única cartografia vetorial disponível; manter «confirmar na Planta de Condicionantes»."
+   }
+  },
+  {
+   "id": "palmela-p6",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços Habitacionais · Tipo H1 (CRUS), com a ocupação regulada pelo PP de Reconversão Urbanística da Quinta do Canastra – Terrim",
+    "fonte": "CRUS fid 236069 (PDM 2026); geoportal Palmela, camadas PMOT em vigor (PP) e plano de pormenor 8 e 4"
+   },
+   "regras": {
+    "resposta": "O PP mantém-se em vigor e a sua normativa prevalece sobre a do PDM (art. 163.º n.os 1 a) e 2)). No PP: prevalência de uso habitacional; lotes de habitação unifamiliar isolada, 1 fogo por lote, 2 pisos, 6,5 m, índice de utilização do solo 0,20 (área de construção do edifício principal máx. = 0,20 × área do lote), impermeabilização ≤ 0,35, 2 ou 3 lugares de estacionamento no interior do lote conforme o Quadro Síntese; caves proibidas. Valores por parcela no Anexo I (Quadro Síntese) e Planta de Implantação.",
+    "artigos": [
+     "163.º, n.os 1, a), e 2",
+     "PP: arts. 14.º, 25.º, 30.º n.º 2, 38.º e Anexo I (Aviso 7136/2013)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Os condicionalismos do PP (sobreiros e azinheiras, art. 39.º; linhas de alta tensão) constam da planta de condicionantes do PP; nenhuma camada de servidão de linha AT, REN ou sobreiros incide no lote nos dados."
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Rede Natura 2000 / áreas protegidas",
+     "servidão aeronáutica"
+    ],
+    "notas": [
+     "Perigosidade de incêndio rural «Muito Baixa»: sem efeito.",
+     "REN: camada DGT (delimitação da REN, 1.ª alteração simplificada, Aviso 2963/2021) é anterior ao PDM 2026; confirmar a delimitação na Planta de Condicionantes do PDM em vigor.",
+     "RCM 30/2026 (aeroporto): pelas coordenadas PT-TM06 do anexo II, o ponto fica a 21,6 km da pista mais próxima, fora do anel 6–15 km (zona 6A); sem parecer ANAC por este regime."
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor de Reconversão Urbanística da Quinta do Canastra – Terrim, Pinhal Novo (Aviso n.º 7136/2013, DR 2.ª série n.º 104, 30/05/2013; área de 16,7 ha): fixa uso, fogos, pisos, altura, área de construção e estacionamento por lote e prevalece sobre o PDM.",
+    "fonte": "SNIT (idigt, 5/5 pontos dentro do plano); geoportal Palmela, regulamento em Aviso7136_2013.pdf"
+   },
+   "loteamentos": {
+    "resposta": "O plano de pormenor é o título de reconversão da AUGI. Pela camada do PP (divisão cadastral), o prédio de teste interseta as parcelas 52+53 (714,2 m²), 54 (805,5 m²), 57 (223,0 m²) e 58 (257,1 m²) do Quadro Síntese. No inventário há ainda o processo L-13/82 («informação não disponível», «dados não validados») sobreposto ao L-213/2020: não se identifica alvará.",
+    "pedir": "Planta de Implantação (P1) e Quadro Síntese do PP, com o número de parcela/lote do prédio, e estado dos processos L-13/82 e L-213/2020, à Câmara Municipal de Palmela."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Pelo Quadro Síntese do PP (Anexo I): cada lote tem 1 fogo, 2 pisos, 6,5 m e área de construção do edifício principal = 0,20 × área do lote. O prédio de teste cobre partes de 4 lotes: 52/53 (lote 2 438,18 m² → 487,64 m²), 54 (1 156,75 m² → 231,35 m²), 57 (1 872,60 m² → 374,52 m²) e 58 (1 938,74 m², uso Hab/Comércio/Serviços → 387,75 m²). Não coincide com nenhum lote: a capacidade é a do(s) lote(s) completo(s) que o promotor detiver; proporcionalmente ao prédio, ≈ 400 m² de área de construção (0,20 × 2 000).",
+    "calculo": "0,20 × área de cada lote do Quadro Síntese; proporcional ao prédio: 0,20 × 2000 = 400 m²"
+   },
+   "estacionamento": {
+    "resposta": "PP: lugares no interior do lote fixados no Quadro Síntese: 2 lugares nos lotes menores e 3 lugares nos maiores (52/53 e 57: 3 lugares; 54: 2 lugares; 58, misto Hab/Comércio/Serviços: 15 lugares); estacionamento público desenhado na Planta de Implantação (não adicional ao lote). Usos não habitacionais: regime específico ou Portaria 216-B/2008 (art. 25.º n.º 3).",
+    "artigos": [
+     "PP art. 25.º, n.os 2 e 3 (Aviso 7136/2013)"
+    ]
+   },
+   "reuniao_camara": "recomendada (capacidade depende do lote do PP; dados do inventário de loteamento não validados)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2",
+     "artigo": "163.º, n.º 2",
+     "trecho": "a normativa destes planos prevalece sobre a do PDMP"
+    },
+    {
+     "fonte": "Aviso n.º 7136/2013 (PP Quinta do Canastra – Terrim)",
+     "artigo": "14.º",
+     "trecho": "prevalência funcional de uso habitacional"
+    },
+    {
+     "fonte": "Aviso n.º 7136/2013",
+     "artigo": "38.º, n.º 2",
+     "trecho": "É proibida a construção de caves"
+    },
+    {
+     "fonte": "Aviso n.º 7136/2013",
+     "artigo": "Anexo I",
+     "trecho": "Hab. unifamiliar isolada 0,35 0,20 (6,5 m, 2 pisos, 1 fogo); lote 52/53: 2.438,18 m², 487,64 m², 3 lugares"
+    }
+   ],
+   "duvidas": [
+    "Prédio de teste não coincide com nenhum lote do PP (cobre partes das parcelas 52+53, 54, 57 e 58): capacidade real depende do lote detido.",
+    "Lotes 24, 26, 28, 30, 32, 80, 86 têm nota d) (sobreiros/azinheiras, art. 39.º); os lotes do prédio (52/53, 54, 57, 58) não têm essa nota.",
+    "Estado dos processos L-13/82 e L-213/2020."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "loteamentos/capacidade: lote do PP «não identificado» → parcelas 52+53, 54, 57 e 58 (camada pmot-vigor-4, divisão cadastral do PP), com área de construção lida do Anexo I do Aviso 7136/2013 (487,64; 231,35; 374,52; 387,75 m²)",
+     "estacionamento: «2 lugares no interior de cada lote» → 2 ou 3 lugares conforme o Quadro Síntese (3 em 52/53 e 57, 2 em 54, 15 no lote misto 58); fonte Aviso 7136/2013, Anexo I e art. 25.º n.º 2"
+    ],
+    "nota": "PP Quinta do Canastra – Terrim sem alterações no SNIT (só 1.ª publicação, Aviso 7136/2013) e mantido em vigor pelo art. 163.º n.º 1 a) e n.º 2 do PDM 2026; PDF em /tmp/aud-f/pp."
+   }
+  },
+  {
+   "id": "palmela-p7",
+   "tipo": "aglomerado rural ou edificação dispersa",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo rústico · Áreas de Edificação Dispersa · Tipo 1 (ED1)",
+    "fonte": "CRUS fid 235129 (PDM 2026)"
+   },
+   "regras": {
+    "resposta": "Habitação só nas áreas marginais às vias referidas no art. 94.º n.º 1 a). Com rede pública de água: prédio legalmente constituído antes do PDM (sem área mínima) ou ≥ 1 ha, com índice máximo de 10 m² ac por metro de frente de via (frente mais extensa). Sem rede de água: prédio ≥ 1 ha (constituído antes do PDM) ou ≥ 2,5 ha, com 5 m² ac/m de via. Em REN, não ultrapassa os usos e ações compatíveis da portaria da REN; em RAN, o regime da RAN.",
+    "artigos": [
+     "93.º",
+     "94.º, n.º 1",
+     "95.º, n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (camada DGT «Reserva Ecológica Nacional», 600 m², todo o lote): construção nova limitada aos usos e ações compatíveis (DL 166/2008 e portaria da REN) e dependente de comunicação prévia/autorização da CCDR-LVT; o art. 95.º aplica-o expressamente."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Rede Natura 2000 / áreas protegidas",
+     "servidão aeronáutica"
+    ],
+    "notas": [
+     "RAN: camada DGT vazia; por confirmar na Planta de Condicionantes do PDM 2026.",
+     "Perigosidade de incêndio rural «Muito Baixa»: sem efeito (art. 17.º só condiciona alta/muito alta).",
+     "REN: camada DGT (delimitação da REN, 1.ª alteração simplificada, Aviso 2963/2021) é anterior ao PDM 2026; confirmar a delimitação na Planta de Condicionantes do PDM em vigor.",
+     "RCM 30/2026 (aeroporto): pelas coordenadas PT-TM06 do anexo II, o ponto fica a 15,9 km da pista mais próxima, fora do anel 6–15 km (zona 6A); sem parecer ANAC por este regime."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos sem planos); geoportal Palmela"
+   },
+   "loteamentos": {
+    "resposta": "Nenhum alvará no inventário municipal.",
+    "pedir": "Certidão da data de constituição do prédio, frente para a via e existência de rede pública de água, à Câmara Municipal de Palmela."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Se o prédio de 600 m² foi legalmente constituído antes do PDM, a via é uma das referidas no art. 94.º n.º 1 a) e há rede pública de água: máx. 10 m² ac × metros de frente da via (ex.: frente de 20 m → 200 m²), ainda limitado pela REN (portaria dos usos compatíveis) e sem exceder o que o prédio comporta. Sem rede de água ou se o prédio for posterior ao PDM: 0 m² (exige ≥ 1 ha ou ≥ 2,5 ha).",
+    "calculo": "10 m² × frente de via (m), frente desconhecida"
+   },
+   "estacionamento": {
+    "resposta": "O quadro do art. 51.º aplica-se a operações em solo urbano; em solo rústico o PDM não fixa rácios (legislação geral e regulamento municipal).",
+    "artigos": [
+     "51.º, n.º 1"
+    ]
+   },
+   "reuniao_camara": "sim (solo rústico com REN a confirmar e dependência de frente, rede de água e data de constituição do prédio)",
+   "citacoes": [
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "95.º, n.º 2, c), i)",
+     "trecho": "índice de construção de 10 m 2 de ac por m da via a que se reporta"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "95.º, n.º 2, a), i)",
+     "trecho": "Legalmente constituído antes da entrada em vigor do PDMP"
+    },
+    {
+     "fonte": "Aviso n.º 19743/2026/2 (PDM de Palmela, revisão, DR 2.ª série n.º 153, 10/08/2026)",
+     "artigo": "95.º, n.º 2, c), ii)",
+     "trecho": "Nas áreas integradas na REN, não poderá ainda ultrapassar a resultante da normativa constante na portaria em vigor"
+    }
+   ],
+   "duvidas": [
+    "Frente e via de referência do prédio, e se está entre as vias do art. 94.º n.º 1 a).",
+    "Rede pública de água no local.",
+    "Data de constituição do prédio.",
+    "Usos e ações compatíveis da REN para habitação e se a REN foi atualizada pelo PDM 2026.",
+    "RAN por confirmar."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Artigos e contas conferidos no texto do Aviso 19743/2026/2 (data/legal-sections/19743-2026-1155135513.json). REN: não se encontrou nova delimitação da REN de Palmela publicada com a revisão de 2026; a camada DGT (Aviso 2963/2021) continua a ser a única cartografia vetorial disponível; manter «confirmar na Planta de Condicionantes»."
+   }
+  }
+ ],
+ "auditoria": {
+  "auditor": "Claude Opus 5.5, 2026-12-18",
+  "estado": "corrigido",
+  "alteracoes": [
+   "palmela-p3: lote 22 acrescentado e ressalva da área fora dos lotes",
+   "palmela-p6: lotes do PP identificados e estacionamento 2→2/3 lugares pelo Quadro Síntese"
+  ],
+  "nota": "Restantes terrenos confirmados no Aviso 19743/2026/2."
+ }
+}

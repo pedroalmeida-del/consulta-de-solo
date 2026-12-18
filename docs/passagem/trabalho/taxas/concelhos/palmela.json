@@ -1,0 +1,234 @@
+{
+ "municipio": "palmela",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento e Tabela de Taxas Municipais do Município de Palmela (versão consolidada 2026)",
+  "publicacao": "Republicado pelo Aviso n.º 1931/2016, de 17 fev.; última alteração Regulamento n.º 1209/2025, DR 2.ª série n.º 212, de 03-11-2025",
+  "url_oficial": "https://www.cm-palmela.pt/cmpalmela/uploads/writer_file/document/28901/regulamento_e_tabela_de_taxas_municipais___versao_consolidada_2026.pdf",
+  "data_vigor": "Reg. 1209/2025: dia seguinte à publicação (04-11-2025); verificado no PDF do DR copiado no site da câmara",
+  "versao_valores_ano": 2026,
+  "notas_atualizacao": "Art. 5.º: atualização anual nos termos do art. 9.º da Lei 53-E/2006 (deliberações anuais da Câmara e AM). C na fórmula = custo médio de construção por m2 do art. 39.º n.º 1 CIMI (570 EUR/m2 em 2026, Portaria 471/2025/1). Verificado 18/12/2026: texto consolidado «Janeiro 2026» lido; fórmula n.º 23 ponto 5 (V = C x Σ(stpi x Pi x Ti) x y x Σ(lir x stpi/stp) x Σ(Ki x Zi)), P/T/r/y/K e n.º 24 ponto 2.2 (T2 = K x C x l^E, K=0,090, E=1,25) idênticos ao JSON. C não está fixado no texto (remete para portaria CIMI). Notas de redação: 1209/2025 renomeou L->l e aditou i."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxas pela realização, reforço e manutenção de infraestruturas urbanísticas locais ou diretamente adjacentes (Tabela, Cap. X, n.º 23)",
+  "formula_texto": "V = C x Σ (stpi x Pi x Ti) x y x Σ (lir x stpi / stp) x Σ (Ki x Zi)  [n.º 23, ponto 5]; ponto 2: fora de loteamentos, sem impacte semelhante a loteamento/relevante, a taxa é 10% de V; 50% de V nas construções de impacte semelhante a loteamento ou relevante.",
+  "artigo": "Tabela Cap. X, n.º 23, pontos 1 a 5 (Reg. 1209/2025); definições no preâmbulo do Cap. X; stp com 25% das áreas não contabilizáveis (nota do Cap. X)",
+  "formula_executavel": {
+   "expr": "V = C * sum(stp_i*P_i*T_i) * y * sum(l_i**r * stp_i/stp) * sum(K_i*Z_i)/100 ; TRIU = V * f  (f=1 loteamento; 0.10 edificação isolada; 0.50 impacte semelhante a loteamento/relevante)",
+   "variaveis": {
+    "C": "570 EUR/m2 em 2026 (art. 39.º n.º 1 CIMI, Portaria 471/2025/1)",
+    "stp_i": "área bruta de construção do uso i (m2), conforme definições do PDM",
+    "P_i": "ponderador de uso",
+    "T_i": "taxa por tipologia",
+    "y": "1",
+    "l_i": "coeficiente de localização = zonamento IMI do uso predominante",
+    "r": "0,5 (majoração da perificidade; l^r interpretado, texto diz 'lir')",
+    "K_i": "coeficientes de infraestruturas em % (somam 11,5 se todas aplicáveis)",
+    "Z_i": "fração de infraestruturas disponíveis/realizadas pelo Município (0 a 1); K1 e Z1 (manutenção) sempre 1"
+   }
+  },
+  "coeficientes": {
+   "P_uso (n.º 23)": {
+    "habitacao": 1,
+    "comercio_servicos_turismo": 1.2,
+    "industria_armazens": 0.6,
+    "industria_armazens_fora_espacos_urbanos_ou_industriais": 0.9,
+    "agricola_pecuario_outros": 0.5
+   },
+   "T_tipologia (n.º 23)": {
+    "T1_habitacao_banda_geminada_e_industria": 0.9,
+    "T2_habitacao_coletiva": 0.9,
+    "T3_isolada_parcela_<400m2": 1.1,
+    "T4_isolada_parcela_400_1000m2_e_terciario": 1.3,
+    "T5_isolada_parcela_>1000m2": 2,
+    "T6_agricola": 0.8
+   },
+   "K_percent": {
+    "K1_manutencao": 2,
+    "K2_pavimentos": 3,
+    "K3_aguas": 0.5,
+    "K4_pluviais": 0.5,
+    "K5_esgotos": 0.5,
+    "K6_telecomunicacoes": 0.5,
+    "K7_eletricidade": 2,
+    "K8_gas": 0.5,
+    "K9_espacos_verdes": 2,
+    "soma": 11.5
+   },
+   "r": 0.5,
+   "y": 1,
+   "l_zonamento_IMI": {
+    "fonte": "Portaria 420-A/2015, DR 1.ª série n.º 255, 31-12-2015, concelho 2208 Palmela (intervalo min-max do coeficiente de localização por afetação)",
+    "habitacao": [
+     0.8,
+     1.6
+    ],
+    "comercio": [
+     0.65,
+     1.35
+    ],
+    "industria": [
+     0.8,
+     1.2
+    ],
+    "servicos": [
+     0.7,
+     1.45
+    ],
+    "nota": "O valor concreto por zona homogénea (Finanças) não obtido; l=1 quando indeterminado (n.º 4 ponto f do Cap. X). Zonamento pode ter sido revisto após 2015."
+   },
+   "ressalvas_texto": {
+    "n23_pt3_4": "Coeficientes de infraestruturas Ki só se aplicam às infraestruturas disponíveis/a construir pelo Município que sirvam diretamente os lotes/unidades; não se aplicam a moradias uni/bifamiliares ou edifícios com uma única unidade de utilização (pontos 3 e 4)."
+   }
+  },
+  "valores_eur_m2": {
+   "nota": "Não há valor fixo em EUR/m2; resulta da fórmula. Ex.: habitação coletiva, l=1, todas as infraestruturas (soma K=11,5%): 570 x 0,9 x 0,115 = 59,00 EUR/m2 de stp em loteamento."
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Indústria/armazéns em áreas planeadas/programadas com nível de infraestruturação adequado",
+    "efeito": "redução de 30% nas taxas do ponto 5 do n.º 23 (e 50% nas compensações do n.º 24.2.2)",
+    "artigo": "art. 9.º n.º 23 do Regulamento"
+   },
+   {
+    "condicao": "Centro Histórico de Palmela (núcleo): requalificação/conservação sem ampliação >30% da área existente",
+    "efeito": "isenção das taxas aplicáveis",
+    "artigo": "art. 9.º n.º 3"
+   },
+   {
+    "condicao": "Contrato de urbanização com caução (n.º 23 pontos 6-7)",
+    "efeito": "redução proporcional das taxas por infraestruturas realizadas pelo promotor",
+    "artigo": "Tabela n.º 23 pontos 6-7"
+   },
+   {
+    "condicao": "Moradias uni/bifamiliares ou edifícios com uma só unidade de utilização",
+    "efeito": "não se aplicam os coeficientes de infraestruturas disponíveis/a construir pelo município (K2 a K9)",
+    "artigo": "Tabela n.º 23 ponto 4"
+   },
+   {
+    "condicao": "Áreas de reabilitação urbana",
+    "efeito": "isenções/reduções específicas (não extraídas em detalhe)",
+    "artigo": "art. 9.º-A"
+   }
+  ],
+  "atualizacao_anual": "Art. 5.º (art. 9.º Lei 53-E/2006); C atualiza todos os anos com a portaria CIMI.",
+  "incidencia": "Licença/comunicação prévia de loteamento e edificação, legalizações, obras isentas de controlo prévio, processos do art. 7.º RJUE."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "Tabela Cap. X, n.º 24, ponto 2.2; art. 6.º n.º 4 do Regulamento",
+  "formula_texto": "Cp = T2 x (ca - ce); T2 = K x C x l^E; K = 0,090; C = custo de construção por m2 (art. 39.º n.º 1 CIMI); E = 1,25. Apenas aplicável quando ce < ca.",
+  "formula_executavel": {
+   "expr": "Cp = 0.090 * C * l**1.25 * (ca - ce)",
+   "variaveis": {
+    "C": "570 EUR/m2 (2026)",
+    "l": "coeficiente de localização IMI",
+    "ca": "cedência abstrata (m2) pelos parâmetros do PDM",
+    "ce": "cedência efetiva (m2)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "PDM de Palmela (regulamento em vigor 2025), art. 34.º e Anexo III, Quadro I",
+   "quadro_I": {
+    "habitacao_moradia_unifamiliar": {
+     "espacos_verdes": "28 m2/fogo",
+     "equipamentos": "35 m2/fogo"
+    },
+    "habitacao": {
+     "espacos_verdes": "28 m2/120 m2 a.c.",
+     "equipamentos": "35 m2/120 m2 a.c."
+    },
+    "comercio": {
+     "espacos_verdes": "28 m2/100 m2 a.c.",
+     "equipamentos": "25 m2/100 m2 a.c."
+    },
+    "servicos": {
+     "espacos_verdes": "28 m2/100 m2 a.c.",
+     "equipamentos": "25 m2/100 m2 a.c."
+    },
+    "industria_armazens": {
+     "espacos_verdes": "23 m2/100 m2 abc",
+     "equipamentos": "10 m2/100 m2 abc"
+    }
+   },
+   "quadro_II_arruamentos": "perfil tipo habitação >=9,7 m; habitação<80%/comércio/serviços >=12 m; indústria >=12 m (faixa 9 m); pode não se aplicar em áreas consolidadas",
+   "nota": "a.c. exclui estacionamento. Cálculo de ca = soma por uso; ce = cedência efetiva."
+  },
+  "numerario_ou_especie": "Ambos; espécie depende de aceitação prévia da Câmara, avaliação por perito ou comissão de 3 elementos (n.º 24.5)",
+  "valor_m2_ou_indice": "T2 = 0,090 x 570 x l^1,25 = 51,30 EUR/m2 para l=1",
+  "fonte_parametros": "PDM de Palmela art. 34.º e Anexo III Quadro I (lido); Tabela n.º 24 ponto 2.2",
+  "notas": "Indústria/armazéns em áreas infraestruturadas: -50% (art. 9.º n.º 23 c)). Operações isentas/reduzidas: benefício igual fora de perímetros urbanos, metade dentro (n.º 24.2.3)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "Loteamento, 1000 m2 ABC habitação coletiva, l=1, todas as infraestruturas municipais (Z=1)",
+   "entradas": {
+    "C": 570,
+    "stp": 1000,
+    "P": 1,
+    "T": 0.9,
+    "l": 1,
+    "r": 0.5,
+    "sumKZ_pct": 11.5
+   },
+   "esperado_eur": 58995,
+   "calculo_passo_a_passo": "Σ(stpi*Pi*Ti)=1000*1*0,9=900; Σ(l^r*stpi/stp)=1; ΣKZ=11,5%=0,115; V=570*900*1*1*0,115=58 995,00 EUR (loteamento, sem redução)."
+  },
+  {
+   "nome": "Edifício fora de loteamento, sem impacte semelhante, mesmos dados",
+   "entradas": {
+    "idem": true,
+    "fator": 0.1
+   },
+   "esperado_eur": 5899.5,
+   "calculo_passo_a_passo": "V=58 995; n.º 23.2: 10% => 5 899,50 EUR. (Se só K1 aplicável, ΣKZ=2%: V=10 260, taxa 1 026,00.)"
+  },
+  {
+   "nome": "Compensação: défice de cedência 500 m2, l=1",
+   "entradas": {
+    "ca-ce": 500,
+    "l": 1
+   },
+   "esperado_eur": 25650,
+   "calculo_passo_a_passo": "T2=0,090*570*1^1,25=51,30; Cp=51,30*500=25 650,00 EUR."
+  }
+ ],
+ "incertezas": [
+  "Leitura 'lir x stpi/stp' como l_i^r (r=0,5) é interpretação; texto tal como impresso; confirmar com a Câmara/serviços.",
+  "Z_i fixado a 1 por defeito (tabela mostra '1,0*'; asterisco sem nota no texto).",
+  "Soma Ki em % interpretada como 11,5% (0,115).",
+  "Valor concreto de l por zona IMI não obtido (só intervalo da Portaria 420-A/2015; zonamento pode ter sido revisto).",
+  "Quadro I do PDM: não verificado o âmbito exato (solo urbano consolidado, moradias) nem alterações ao PDM posteriores a 2025.",
+  "C = custo médio de construção por m2 (570 EUR em 2026) vem de portaria, não do regulamento.",
+  "Proposta de Reg. 1070/2025 (isenção de 100 m2) não consta da versão consolidada 2026."
+ ],
+ "fontes": [
+  "https://www.cm-palmela.pt/cmpalmela/uploads/writer_file/document/28901/regulamento_e_tabela_de_taxas_municipais___versao_consolidada_2026.pdf",
+  "https://www.cm-palmela.pt/cmpalmela/uploads/writer_file/document/27721/regulamento1209_2025.pdf",
+  "https://www.garrigues.com/pt/pt-PT/news/valor-medio-construcao-metro-quadrado-efeitos-imi-vigorar-no-ano-2026",
+  "https://files.diariodarepublica.pt/1s/2015/12/25502/0000600009.pdf",
+  "https://www.cm-palmela.pt/cmpalmela/uploads/writer_file/document/25544/pdmregul_vigor2025_pgri_rh6.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado nesta auditoria",
+  "notas": [],
+  "resolvido": {
+   "data": "2026-12-18",
+   "verificado": [
+    "Consolidada Jan/2026: fórmula n.º 23, ponderadores, K, T, r, y confirmados",
+    "n.º 24.2.2 K=0,090 E=1,25 confirmados",
+    "Reg. 1209/2025 (DR 212, 03-11-2025) vigor 04-11-2025",
+    "PDM Anexo III Quadro I extraído",
+    "intervalo l (Portaria 420-A/2015)"
+   ],
+   "em_falta": [
+    "l concreto por zona",
+    "Z asterisco",
+    "âmbito do Quadro I do PDM"
+   ]
+  }
+ }
+}

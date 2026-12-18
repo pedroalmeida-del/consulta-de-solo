@@ -1,0 +1,198 @@
+{
+ "municipio": "alcochete",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento e Tabela de Taxas do Município de Alcochete (última alteração publicada: 2010); Regulamento Municipal de Urbanização e Edificação (RMUE) de 2026, que substitui o de 2002 e fixa as compensações",
+  "publicacao": "Taxas: Edital n.º 1215/2010, DR 2.ª série n.º 234, 3-12-2010. RMUE: Aviso n.º 10603/2026/2, DR 2.ª série n.º 89, 8-05-2026 (CM 8-04-2026; AM 23-04-2026); RMUE 2002 (Aviso 10310/2002) revogado nas matérias coincidentes (art. 81.º)",
+  "url_oficial": "https://diariodarepublica.pt/dr/detalhe/edital/1215-2010-2586734",
+  "data_vigor": "Taxas: 4-12-2010. RMUE 2026: 15 dias após publicação (23-05-2026)",
+  "versao_valores_ano": "TUL: 2010 (última versão publicada, sem atualização anual encontrada). Compensações: RMUE 2026 (valores base atualizáveis anualmente pela inflação, art. 69.º n.º 6)",
+  "notas_atualizacao": "A página de regulamentos da CM Alcochete (cm-alcochete.pt/ListaDocumentos/cm-regulamentos) só lista a alteração de 2010 ao Regulamento de Taxas; não se encontrou nenhuma versão posterior (DR, site, pesquisa). O RMUE 2026 remete as taxas (incl. TRIU) para o Regulamento de Taxas e fixa, nos arts. 67.º a 70.º, as compensações por cedências com valores próprios (art. 69.º), pelo que a fórmula Cp = T2 x (ca-ce) de 2010 (art. 20.º da Tabela) fica substituída desde 23-05-2026 (art. 81.º revoga disposições regulamentares sobre a mesma matéria; inferência, a validar). O valor C = 630,50 EUR consta literalmente do art. 20.º da Tabela de 2010 («custo de construção por m2 previsto na portaria para efeitos de aplicação da tabela I referida no n.º 1 do art. 43.º do CIMI»); não coincide com o valor médio de construção de 2010 (482,40 EUR; valor base 603,00 EUR, Portaria 1456/2009), logo a origem do 630,50 não foi identificada."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TUL - Taxas pela realização, reforço e manutenção de infraestruturas urbanísticas (Tabela, art. 18.º)",
+  "formula_texto": "«TUL = CIEV x Wi x Σ (aci x Ki)». «A taxa é função da área de construção, uso e localização. Encontra-se fundamentada no cálculo do CIEV - Custo dos investimentos em infraestruturas, equipamentos e espaços verdes gerais». CIEV: custo dos investimentos em equipamentos e espaços verdes por m2 de área urbanizável = 5,10 EUR. W1 áreas urbanas e urbanizáveis = 1,0; W2 áreas rurais = 0,3. Ki: K1 Habitação 4; K2 Comércio, serviços, turismo e terciário em geral 3; K3 Indústria e armazém 2; K4 Estacionamento, agricultura e pecuária, turismo em espaço rural e turismo da natureza 1.",
+  "artigo": "Tabela de Taxas, art. 18.º; art. 19.º (mudança de uso / aumento de área: diferencial); art. 21.º (compensação por infraestruturas locais)",
+  "formula_executavel": {
+   "expr": "TUL = CIEV * W * (ac1*4 + ac2*3 + ac3*2 + ac4*1)",
+   "variaveis": {
+    "CIEV": "5.10 EUR por m2",
+    "W": "1.0 áreas urbanas e urbanizáveis; 0.3 áreas rurais",
+    "ac1": "área de construção habitação (m2)",
+    "ac2": "área de construção comércio, serviços, turismo e terciário (m2)",
+    "ac3": "área de construção indústria e armazém (m2)",
+    "ac4": "área de estacionamento, agricultura/pecuária, turismo em espaço rural/natureza (m2)"
+   }
+  },
+  "coeficientes": {
+   "W": {
+    "urbano_urbanizavel": 1.0,
+    "rural": 0.3
+   },
+   "K": {
+    "habitacao": 4,
+    "comercio_servicos_turismo_terciario": 3,
+    "industria_armazem": 2,
+    "estacionamento_agricultura_turismo_rural": 1
+   },
+   "CIEV_eur_m2": 5.1,
+   "artigo": "Tabela art. 18.º"
+  },
+  "valores_eur_m2": {
+   "habitacao_urbano": 20.4,
+   "comercio_servicos_urbano": 15.3,
+   "industria_armazem_urbano": 10.2,
+   "estacionamento_urbano": 5.1,
+   "habitacao_rural": 6.12,
+   "nota": "derivados de 5,10 x W x K"
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Obras de reabilitação em Áreas de Reabilitação Urbana definidas pelo Município",
+    "efeito": "Isenção de taxas urbanísticas (licença ou comunicação prévia)",
+    "artigo": "Regulamento de Taxas art. 9.º n.º 3"
+   },
+   {
+    "condicao": "Interesse público/social, calamidade; empresas municipais; promotores com 50% de custos controlados",
+    "efeito": "Redução de 50%",
+    "artigo": "art. 9.º n.º 4"
+   },
+   {
+    "condicao": "Imóveis classificados; habitação própria e permanente de jovens 18-35 anos; AUGI",
+    "efeito": "Redução de 50%",
+    "artigo": "art. 9.º n.º 5"
+   },
+   {
+    "condicao": "Pessoas coletivas de direito público ou utilidade pública, partidos, sindicatos (obras para uso próprio)",
+    "efeito": "Isenção das taxas urbanísticas",
+    "artigo": "art. 11.º n.º 1"
+   },
+   {
+    "condicao": "Insuficiência económica (primeira habitação própria) / mobilidade reduzida",
+    "efeito": "Isenção ou redução por deliberação fundamentada da Câmara",
+    "artigo": "art. 9.º n.º 2"
+   }
+  ],
+  "atualizacao_anual": "Não encontrada regra de atualização anual no texto lido.",
+  "incidencia": "Operações de loteamento, construções geradoras de impacte semelhante a loteamento, obras de construção ou ampliação fora de loteamento ou obras de urbanização, e processos do art. 7.º RJUE, quando impliquem acréscimo de encargos públicos (Tabela art. 18.º n.º 1). Mudança de uso ou aumento de área: diferencial (art. 19.º)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "RMUE 2026 (Aviso 10603/2026/2), arts. 67.º a 70.º (art. 69.º: cálculo); anterior: Tabela de Taxas 2010 arts. 20.º e 21.º (superado desde 23-05-2026)",
+  "formula_texto": "RMUE 2026 art. 69.º: «C = Cv + Ce + Ci»; «Cv = Av x (Ps + Pv)» com Ps = 300 EUR/m2 (preço médio do solo) e Pv = 200 EUR/m2 (construção de espaços verdes); «Ce = Ae x Ps»; «Ci = ΣFi x L x Pi» (prédio já servido por arruamento público: L = comprimento de confrontação em m; Pi = 600 EUR/m; F1 0,20 faixa de rodagem; F2 0,15 passeio/estacionamento; F3, F4, F5, F6, F7, F8 = 0,10 cada; F9 = 0,05); estacionamento em falta: «E = n x 5 000,00 EUR». «Salvo decisão da câmara em contrário, os preços serão atualizados anualmente de acordo com a taxa de inflação do ano anterior» (n.º 6). Fórmula anterior (Tabela 2010, art. 20.º): «Cp = T2 x (ca - ce)», T2 = K x C x Li^E, K = 0,330, C = 630,50 EUR, E = 1,750; T2/3 a mais de 25 m de via infraestruturada.",
+  "formula_executavel": {
+   "expr": "C = Cv + Ce + Ci ; Cv = Av*(Ps+Pv) ; Ce = Ae*Ps ; Ci = sum(Fi)*L*Pi ; E_estac = n*5000  [RMUE 2026]",
+   "variaveis": {
+    "Av": "m2 de espaços verdes e de utilização coletiva em falta",
+    "Ae": "m2 de equipamento em falta",
+    "Ps": "300 EUR/m2",
+    "Pv": "200 EUR/m2",
+    "L": "m de confrontação com arruamentos públicos existentes",
+    "Pi": "600 EUR/m",
+    "sum(Fi)": "soma dos fatores das infraestruturas preexistentes (0,05 a 1,00)",
+    "n": "lugares de estacionamento em falta (5000 EUR cada)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "PMOT (PDM Alcochete) ou, na omissão, Portaria 216-B/2008 (RMUE 2026 art. 67.º n.º 1); valores do PDM não recolhidos",
+   "limiares": "Numerário aceite até 300 m2; de 300 a 800 m2 decide a Câmara; acima de 800 m2 não é aceite numerário (art. 20.º n.ºs 11-13)"
+  },
+  "numerario_ou_especie": "Em regra numerário (art. 68.º n.º 3); espécie por cedência de imóveis aceite pela Câmara (arts. 68.º n.º 4 e 70.º)",
+  "valor_m2_ou_indice": {
+   "Cv_eur_m2_verde": 500,
+   "Ce_eur_m2_equipamento": 300,
+   "estacionamento_eur_lugar": 5000,
+   "nota": "Cv = 300 + 200 = 500 EUR/m2; Ce = 300 EUR/m2 (RMUE 2026, base 2026)"
+  },
+  "fonte_parametros": "RMUE 2026 art. 69.º (Aviso 10603/2026/2); PDM de Alcochete / Portaria 216-B/2008 para as áreas de cedência",
+  "notas": "Compensação Ci (infraestruturas locais) e estacionamento passam a constar do RMUE 2026; o art. 21.º da Tabela 2010 (K = ΣKi com valores unitários em EUR/m) fica superado. Isenção/limiares de numerário de 2010 (300/800 m2) não constam do RMUE 2026.",
+  "parametros_rmue_2026": {
+   "Ps_eur_m2": 300,
+   "Pv_eur_m2": 200,
+   "Pi_eur_m": 600,
+   "Fi": {
+    "F1_faixa_rodagem": 0.2,
+    "F2_passeio_estacionamento": 0.15,
+    "F3_residuais_domesticas": 0.1,
+    "F4_pluviais": 0.1,
+    "F5_agua": 0.1,
+    "F6_gas": 0.1,
+    "F7_eletricidade": 0.1,
+    "F8_iluminacao": 0.1,
+    "F9_telecomunicacoes": 0.05
+   },
+   "estacionamento_eur_lugar": 5000,
+   "atualizacao": "inflação do ano anterior (art. 69.º n.º 6); base 2026, sem atualização posterior publicada"
+  }
+ },
+ "exemplos_teste": [
+  {
+   "nome": "1000 m2 habitação em área urbana",
+   "entradas": {
+    "ac1": 1000,
+    "W": 1.0
+   },
+   "esperado_eur": 20400,
+   "calculo_passo_a_passo": "TUL = 5,10 x 1,0 x (1000 x 4) = 20.400 EUR (valores de 2010)."
+  },
+  {
+   "nome": "Loteamento: 2400 m2 habitação (20 fogos) + 200 m2 comércio, área urbanizável",
+   "entradas": {
+    "ac1": 2400,
+    "ac2": 200,
+    "W": 1.0
+   },
+   "esperado_eur": 52020,
+   "calculo_passo_a_passo": "Σ aci x Ki = 2400 x 4 + 200 x 3 = 9.600 + 600 = 10.200; TUL = 5,10 x 1,0 x 10.200 = 52.020 EUR."
+  },
+  {
+   "nome": "Compensação RMUE 2026: 150 m2 de verde e 100 m2 de equipamento em falta, sem Ci",
+   "entradas": {
+    "Av": 150,
+    "Ae": 100
+   },
+   "esperado_eur": 105000,
+   "calculo_passo_a_passo": "Cv = 150 x (300+200) = 75 000; Ce = 100 x 300 = 30 000; C = 105 000,00 EUR (preços base 2026, art. 69.º)."
+  }
+ ],
+ "incertezas": [
+  "TUL (CIEV 5,10; K 4/3/2/1; W 1/0,3) é de 2010: não se encontrou versão posterior do Regulamento de Taxas (nem no DR, nem no site da câmara); pode estar desatualizada.",
+  "Compensação: o RMUE 2026 (vigor 23-05-2026) trouxe fórmula própria; a revogação do art. 20.º/21.º da Tabela 2010 é inferida do art. 81.º do RMUE, não há norma expressa.",
+  "Preços do art. 69.º (300/200/600/5000) são atualizados anualmente pela inflação, salvo decisão em contrário; não se encontrou atualização posterior a maio de 2026.",
+  "C = 630,50 EUR (2010) sem origem identificada (≠ valor médio de construção/valor base do CIMI em 2010); irrelevante se a fórmula 2010 estiver superada.",
+  "Parâmetros de cedência do PDM de Alcochete não recolhidos.",
+  "Valores de K do TUL lidos de imagem da página do DR (K1=4, K2=3, K3=2, K4=1)."
+ ],
+ "fontes": [
+  "https://dre.pt/application/conteudo/2586734",
+  "https://diariodarepublica.pt/dr/detalhe/edital/1215-2010-2586734",
+  "https://dre.pt/application/conteudo/2359666",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/10310-2002-2359666",
+  "https://bo.cm-alcochete.pt/FileUploads/viver/ordenamento-do-territorio-e-urbanismo/regulamentos/aviso-n-10603_2026_2_rmue.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/10603-2026-1114075686",
+  "https://www.cm-alcochete.pt/ListaDocumentos/cm-regulamentos"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "suspeito",
+  "notas": [
+   "C = 630,50 € (2010) não parece o valor médio de construção do CIMI; rever fonte. Valores de 2010."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "Fonte de C: o 630,50 EUR é literal na Tabela de 2010 (art. 20.º); não é o valor CIMI de 2010 (482,40/603). Origem não identificada, mas a fórmula foi superada pelo RMUE 2026.",
+    "Regulamento atual: encontrado o RMUE 2026 (Aviso 10603/2026/2, vigor 23-05-2026) com a compensação por cedências, verde, equipamento, infraestruturas e estacionamento (art. 69.º); exemplo 3 refeito.",
+    "Não existe versão do Regulamento de Taxas posterior a 2010 (listagem oficial de regulamentos só tem 2010)."
+   ],
+   "em_falta": [
+    "tabela de taxas/TUL posterior a 2010 (provavelmente inexistente; só a câmara confirma)",
+    "parâmetros de cedência do PDM",
+    "valor de C 630,50: origem"
+   ]
+  }
+ }
+}

@@ -1,0 +1,2991 @@
+{
+ "municipio": "Oeiras",
+ "slug": "oeiras",
+ "versao": {
+  "estado": "republicacao_confirmada",
+  "texto_usado": "Regulamento republicado pelo Aviso n.º 19629/2022 (1.ª alteração ao PDM), tal como extraído em data/legal-sections/19629-2022-202198163.json (scope \"republication\", 94 artigos).",
+  "notas": "Texto com os artigos revogados assinalados e os artigos aditados (41.º-A, 46.º-A, 49.º-A, 49.º-B, 51.º-A, 54.º-A, 73.º-A a 73.º-C, 83.º-A). Faltam na extração o artigo 60.º (Sub-UOPG 4), o artigo da Sub-UOPG 11 e os Anexos I a III. A 2.ª alteração (Aviso 16092/2026) consta do repositório como procedimento em elaboração e não foi possível lê-la: a página do DR exige JavaScript, o navegador não teve aprovação e a chamada direta ao serviço de dados do DR foi bloqueada pelo modo automático."
+ },
+ "diploma_base": {
+  "designacao": "Aviso n.º 19629/2022 · alteração do PDM de Oeiras para adequação ao RJIGT, com republicação do regulamento (revisão original: Aviso n.º 10445/2015)",
+  "data": "2022-10-13",
+  "url": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163",
+  "ficheiro_repo": "data/legal-sections/19629-2022-202198163.json"
+ },
+ "alteracoes_posteriores": [
+  {
+   "designacao": "Aviso n.º 16092/2026 · 2.ª alteração do PDM em elaboração (2026-06-26, segundo data/aml-snit-reconciliation.json)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/16092-2026-1138879670",
+   "efeito": "Segundo o repositório é início de procedimento, sem alterar artigos. Não lido. Confirmar se traz medidas preventivas ou suspensão.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 18834/2023 · revogação do PP do Espargal/Oficinas da Câmara (2023-09-29, segundo data/oeiras-legal-plan-baseline.json)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/18834-2023-222239387",
+   "efeito": "Deixa sem objeto os arts. 5.º, n.º 4, al. h), e 56.º, n.º 3, al. d). Não lido nesta tarefa.",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Aviso n.º 3589/2026 · revogação do PP do Moinho das Antas (2026-02-18, segundo o mesmo ficheiro)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/3589-2026-1051479636",
+   "efeito": "Deixa sem objeto os arts. 5.º, n.º 4, al. q), e 56.º, n.º 3, al. h). Não lido nesta tarefa.",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Aviso n.º 3274/2026 · aprovação do PP Empresarial de Paço de Arcos (2026-02-13, segundo o mesmo ficheiro)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/3274-2026-1049506935",
+   "efeito": "Concretiza a Sub-UOPG 2 (art. 58.º). Não altera o regulamento do PDM, mas passa a ser a fonte dos parâmetros na sua área. Não lido.",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Aviso n.º 15118/2017 · correção material (anterior à republicação de 2022)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/15118-2017-114360489",
+   "efeito": "Anterior à republicação; presume-se refletida, sem confirmação.",
+   "integrada_no_texto_usado": null
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "índice de utilização do solo (IUS)",
+   "definicao_resumida": "Conceito do Decreto Regulamentar n.º 9/2009, por remissão. No PDM os máximos são fixados por UOPG e aplicam-se à totalidade da área da UOPG, não ao prédio.",
+   "base_de_area": "bruta",
+   "artigo": "6.º, n.º 1; 65.º, n.os 1 e 3"
+  },
+  {
+   "termo": "índice teórico de referência para equipamentos",
+   "definicao_resumida": "0,50 para a edificabilidade das áreas destinadas a equipamentos coletivos, para efeitos de aplicação do IUS a novas operações.",
+   "base_de_area": "n/d",
+   "artigo": "65.º, n.º 2"
+  },
+  {
+   "termo": "usos dominantes",
+   "definicao_resumida": "Vocação preferencial de cada categoria. A dominância mede-se por categoria na totalidade da UOPG, não por prédio.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. a)"
+  },
+  {
+   "termo": "usos complementares",
+   "definicao_resumida": "Usos que valorizam ou reforçam os dominantes e asseguram a multifuncionalidade.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. b)"
+  },
+  {
+   "termo": "usos compatíveis",
+   "definicao_resumida": "Usos que não reforçam os dominantes mas não causam prejuízo ambiental ou urbanístico.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. c)"
+  },
+  {
+   "termo": "uso residencial",
+   "definicao_resumida": "Integra habitação, comércio e serviços. Não é sinónimo de habitação.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. d)"
+  },
+  {
+   "termo": "envolvente próxima",
+   "definicao_resumida": "Vizinhança imediata e edifícios confrontantes ou fronteiros, com relação visual muito próxima, no mesmo sistema urbano. Base da regra de imagem urbana.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. e)"
+  },
+  {
+   "termo": "envolvente alargada",
+   "definicao_resumida": "Área para além da envolvente próxima, com relações de proximidade ou interdependência.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. f)"
+  },
+  {
+   "termo": "interfaces",
+   "definicao_resumida": "Centros multifuncionais de transportes com raio de influência de 100, 300 ou 500 m, representados na Planta de Acessibilidades e Transportes.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, al. j)"
+  },
+  {
+   "termo": "ac / abc",
+   "definicao_resumida": "O art. 67.º usa \"ac\" e o art. 68.º usa \"abc\" sem os definir. Valem os conceitos do Decreto Regulamentar n.º 9/2009 por remissão do art. 6.º.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 1; 67.º; 68.º"
+  },
+  {
+   "termo": "encargos restritos, globais e especiais",
+   "definicao_resumida": "Categorias de custos de urbanização para perequação. Os globais são repartidos na proporção do potencial construtivo.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 3, als. g) a i); 72.º"
+  }
+ ],
+ "regras": [
+  {
+   "id": "central-consolidadas",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais",
+   "subcategoria": "Áreas consolidadas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central - Áreas Consolidadas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "multifuncional: atividades terciárias, funções residenciais e outras",
+    "compativeis": [
+     "usos complementares e compatíveis fundamentados (art. 28.º)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "26.º, n.º 1, al. a); 30.º, n.os 1 e 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Obra nova ou ampliação: sim, por falta de índice ao prédio. Conservação ou reabilitação sem aumento de área: em regra não.",
+   "artigos": [
+    "26.º, n.º 1, al. a)",
+    "30.º, n.º 3",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "71.º, n.º 3"
+   ],
+   "citacao": "privilegia a conservação e reabilitação do edificado existente, bem como aquelas que, inferiores a 5 ha, se apresentam como áreas intersticiais",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "central-requalificar",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais",
+   "subcategoria": "Áreas consolidadas a requalificar",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central - Áreas Consolidadas a Requalificar"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "multifuncional: atividades terciárias, funções residenciais e outras",
+    "compativeis": [
+     "usos complementares e compatíveis fundamentados (art. 28.º)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "30.º, n.os 1 e 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Sem índice ao prédio, os m² e os fogos só ficam definidos com a leitura municipal da envolvente e do saldo da UOPG. O caminho seguro é o pedido de informação prévia.",
+   "artigos": [
+    "30.º, n.º 4",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "71.º, n.os 3 e 4"
+   ],
+   "citacao": "nos quais se pretende a requalificação e a valorização do tecido urbano, no que respeita ao edificado existente",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "central-industriais-reconverter",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais",
+   "subcategoria": "Áreas industriais a reconverter",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central - Áreas Industriais a Reconverter"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "estruturas urbanas multifuncionais com função de centralidade",
+    "compativeis": [
+     "usos complementares e compatíveis fundamentados (art. 28.º)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "30.º, n.º 6"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução, se a câmara a delimitar (art. 71.º, n.º 4)",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Sem índice ao prédio, os m² e os fogos só ficam definidos com a leitura municipal da envolvente e do saldo da UOPG. O caminho seguro é o pedido de informação prévia.",
+   "artigos": [
+    "30.º, n.º 6",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "71.º, n.os 3 e 4"
+   ],
+   "citacao": "integram áreas industriais existentes, nas quais se pretende a criação de estruturas urbanas multifuncionais",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "central-defesa-reconverter",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais",
+   "subcategoria": "Áreas de equipamentos de defesa nacional a reconverter",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central - Áreas de Equipamentos de Defesa Nacional a Reconverter"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "centralidade multifuncional após alteração do uso atual de defesa",
+    "compativeis": [
+     "atividades terciárias, funções residenciais e outras compatíveis (Sub-UOPG 10, se aplicável)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "30.º, n.º 7; 49.º-B"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Na Sub-UOPG 10 (Estação Radionaval, 33 ha) a reconversão pressupõe a desativação da servidão de defesa.",
+     "artigo": "49.º-B, n.º 2"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "servidão militar e desafetação do imóvel do Estado",
+    "Sub-UOPG 10 por confirmar na planta",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Terreno afeto à defesa nacional: é preciso confirmar desafetação, servidão e forma de execução antes de qualquer cálculo.",
+   "artigos": [
+    "30.º, n.º 7",
+    "49.º-B",
+    "65.º, n.os 3 e 5",
+    "66.º"
+   ],
+   "citacao": "atualmente com usos específicos, nas quais se pretende promover a alteração de uso e consolidação das centralidades urbanas multifuncionais",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "central-estruturacao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais",
+   "subcategoria": "Áreas de estruturação e/ou colmatação",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central - Áreas de Estruturação e/ou Colmatação"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "multifuncional: atividades terciárias, funções residenciais e outras",
+    "compativeis": [
+     "usos complementares e compatíveis fundamentados (art. 28.º)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "30.º, n.os 1 e 8"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Execução dominantemente sistemática, por unidade de execução. Operação avulsa só nos três casos do art. 71.º, n.º 2 (unidade impossível ou desnecessária, colmatação entre edifícios, operação única que estruture o polígono).",
+     "artigo": "71.º, n.os 1 e 2"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A regra é a unidade de execução. É a câmara que decide se admite operação avulsa e com que solução de conjunto.",
+   "artigos": [
+    "30.º, n.º 8",
+    "71.º, n.os 1 e 2",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "67.º"
+   ],
+   "citacao": "cuja estruturação se deve processar através da execução de operações urbanísticas integradas ou devidamente articuladas entre si",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "hab-consolidadas",
+   "classe_solo": "urbano",
+   "categoria": "Espaços habitacionais",
+   "subcategoria": "Áreas consolidadas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - Áreas Consolidadas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "uso residencial (habitação, comércio e serviços · art. 6.º, n.º 3, al. d))",
+    "compativeis": [
+     "usos complementares e compatíveis, permitidos e encorajados (art. 31.º, n.º 1)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "31.º, n.os 1 e 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Obra nova ou ampliação: sim, por falta de índice ao prédio. Conservação ou reabilitação sem aumento de área: em regra não.",
+   "artigos": [
+    "31.º, n.º 3",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "71.º, n.º 3"
+   ],
+   "citacao": "aptos para a realização de novas edificações e de intervenções que assegurem a qualificação funcional e ambiental do meio urbano",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano; aml-interpretation-review.json (municipalities[11])",
+    "avaliacao": "incompleta",
+    "diferenca": "A revisão do repositório cita só os arts. 65.º e 66.º. Confirmado. Faltavam os usos (art. 31.º), a execução não sistemática (art. 71.º, n.º 3) e as cedências do art. 67.º."
+   }
+  },
+  {
+   "id": "hab-requalificar",
+   "classe_solo": "urbano",
+   "categoria": "Espaços habitacionais",
+   "subcategoria": "Áreas consolidadas a requalificar",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - Áreas Consolidadas a Requalificar"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "uso residencial (habitação, comércio e serviços · art. 6.º, n.º 3, al. d))",
+    "compativeis": [
+     "usos complementares e compatíveis (art. 31.º, n.º 1)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "31.º, n.os 1 e 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Nos núcleos de formação histórica do PSPCACO o estacionamento segue o regulamento municipal e não o quadro do art. 68.º, n.º 2.",
+     "artigo": "68.º, n.º 8"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "PSPCACO (DR 2.ª série, n.º 67, de 19/03/2004) · delimitação dos núcleos históricos",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Sem índice ao prédio, os m² e os fogos só ficam definidos com a leitura municipal da envolvente e do saldo da UOPG. O caminho seguro é o pedido de informação prévia.",
+   "artigos": [
+    "31.º, n.º 4",
+    "10.º, n.º 3",
+    "68.º, n.º 8",
+    "65.º, n.os 3 e 5",
+    "66.º"
+   ],
+   "citacao": "nas quais se incluem os núcleos de formação histórica do município, previstos no PSPCACO",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "hab-regenerar",
+   "classe_solo": "urbano",
+   "categoria": "Espaços habitacionais",
+   "subcategoria": "Áreas consolidadas a regenerar",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - Áreas Consolidadas a Regenerar"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "uso residencial (habitação, comércio e serviços · art. 6.º, n.º 3, al. d))",
+    "compativeis": [
+     "usos complementares e compatíveis (art. 31.º, n.º 1)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "31.º, n.os 1 e 5"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "O estacionamento segue o regulamento municipal e não o quadro do art. 68.º, n.º 2.",
+     "artigo": "68.º, n.º 8"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "processo de legalização ou reconversão do bairro (título de reconversão, se existir)",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Áreas de génese não licenciada em legalização: o estado do processo do bairro e do lote condiciona tudo.",
+   "artigos": [
+    "31.º, n.º 5",
+    "68.º, n.º 8",
+    "65.º, n.os 3 e 5",
+    "66.º"
+   ],
+   "citacao": "áreas genericamente ocupadas com operações desprovidas de controlo administrativo prévio que se têm vindo progressivamente a legalizar",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "hab-estruturacao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços habitacionais",
+   "subcategoria": "Áreas de estruturação e/ou colmatação",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - Áreas de Estruturação e/ou Colmatação"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "uso residencial (habitação, comércio e serviços · art. 6.º, n.º 3, al. d))",
+    "compativeis": [
+     "usos complementares e compatíveis (art. 31.º, n.º 1)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "31.º, n.os 1 e 6"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Execução dominantemente sistemática, por unidade de execução. Operação avulsa só nos casos do art. 71.º, n.º 2.",
+     "artigo": "71.º, n.os 1 e 2"
+    },
+    {
+     "texto": "Na Sub-UOPG 12 (Zona Ocidental de Porto Salvo, 13,3 ha) o desenho urbano tem de assegurar o troço da via distribuidora principal e a linha de transporte coletivo.",
+     "artigo": "54.º-A, n.º 3"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução",
+    "compromissos urbanísticos eficazes (Carta de compromissos, art. 4.º, n.º 2, al. h))",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A regra é a unidade de execução. É a câmara que decide se admite operação avulsa.",
+   "artigos": [
+    "31.º, n.º 6",
+    "71.º, n.os 1 e 2",
+    "54.º-A",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "67.º"
+   ],
+   "citacao": "podendo integrar áreas superiores, desde que com compromissos urbanísticos eficazes, à data da aprovação da proposta de alteração ao PDM",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "ae-consolidadas",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas",
+   "subcategoria": "Áreas consolidadas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Áreas Consolidadas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "terciário ou industrial (indústria, comércio, serviços, terciário superior, atividades criativas)",
+    "compativeis": [
+     "armazenamento e logística",
+     "equipamentos de utilização coletiva",
+     "turismo",
+     "uso residencial, quando contribua para a multifuncionalidade"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "32.º, n.os 1 e 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Habitação só como uso complementar ou compatível, fundamentado, dentro do limite de 49 % da categoria (leitura por confirmar).",
+     "artigo": "28.º, n.º 3; 32.º, n.º 3"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Além da falta de índice, a admissão de habitação depende de fundamentação e do grau de dominância do uso económico medido pela câmara.",
+   "artigos": [
+    "32.º, n.os 1 e 3",
+    "28.º, n.º 3",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "71.º, n.º 3"
+   ],
+   "citacao": "são admitidos, como usos complementares e compatíveis, o armazenamento e a logística, os equipamentos de utilização coletiva, bem como o turismo e o uso residencial",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "ae-reconversao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas",
+   "subcategoria": "Áreas em processo de reconversão funcional",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Áreas em Processo de Reconversão Funcional"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "armazenamento e logística",
+     "equipamentos de utilização coletiva",
+     "turismo",
+     "uso residencial (multifuncionalidade a incentivar)"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "32.º, n.os 4 e 5"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "As intervenções devem assentar em estudo de conjunto (unidade de execução ou plano de pormenor).",
+     "artigo": "32.º, n.º 6"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução ou PP (estudo de conjunto)",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "O regulamento pede estudo de conjunto. É preciso saber se já existe unidade de execução ou PP para a zona.",
+   "artigos": [
+    "32.º, n.os 4 a 6",
+    "28.º, n.º 3",
+    "65.º, n.os 3 e 5",
+    "66.º"
+   ],
+   "citacao": "devem ser desenvolvidas através de estudos de conjunto formalizados, nomeadamente, em unidades de execução ou planos de pormenor",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "ae-estruturacao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas",
+   "subcategoria": "Áreas de estruturação e/ou colmatação",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Áreas de Estruturação e/ou Colmatação"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "atividades económicas (indústria, comércio, serviços, terciário superior, atividades criativas)",
+    "compativeis": [
+     "usos complementares e compatíveis fundamentados (art. 28.º)",
+     "na Sub-UOPG 13: habitação, comércio e serviços como complementares"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "32.º, n.os 1 e 7; 51.º-A, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Execução dominantemente sistemática, por unidade de execução. Operação avulsa só nos casos do art. 71.º, n.º 2.",
+     "artigo": "71.º, n.os 1 e 2"
+    },
+    {
+     "texto": "Na Sub-UOPG 13 (Valejas Sul, 6,4 ha) a solução viária tem de incluir a via distribuidora entre a Estrada Militar e a Estrada Consiglieri Pedroso e a ciclovia.",
+     "artigo": "51.º-A, n.º 3"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A regra é a unidade de execução. É a câmara que decide se admite operação avulsa.",
+   "artigos": [
+    "32.º, n.º 7",
+    "71.º, n.os 1 e 2",
+    "51.º-A",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "67.º"
+   ],
+   "citacao": "áreas intersticiais de vazio urbano, com dimensão entre os 5 e os 12 ha, maioritariamente envolvidas por áreas consolidadas",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "ae-programada",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas",
+   "subcategoria": "Áreas de estruturação programadas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Áreas de Estruturação Programada"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "atividades económicas (eixo empresarial)",
+    "compativeis": [
+     "os que o plano de pormenor admitir"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "32.º, n.º 8"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Se não forem executadas nos prazos do Programa de Execução, estas áreas são reclassificadas como solo rústico.",
+     "artigo": "71.º, n.º 5"
+    },
+    {
+     "texto": "Os parâmetros vêm do plano de pormenor. Ver regras sub-uopg-1 e sub-uopg-2 quando a planta as sobreponha.",
+     "artigo": "32.º, n.º 8; 54.º; 58.º"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "PP (obrigatório)",
+    "Programa de Execução (prazos)",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A subcategoria só existe sobre área abrangida por plano de pormenor. Os m² e os fogos saem do PP, não do PDM. Sem PP eficaz não há edificabilidade concretizável e há risco de reclassificação para rústico.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "É indispensável confirmar qual o PP, se está eficaz e em que prazo de execução está.",
+   "artigos": [
+    "32.º, n.º 8",
+    "71.º, n.os 1 e 5",
+    "54.º",
+    "58.º",
+    "65.º"
+   ],
+   "citacao": "integram áreas abrangidas por plano de pormenor que, pelas suas características e localização, são fundamentais",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "verde-urbano",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes",
+   "subcategoria": "Verde urbano",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Verdes - Verde Urbano"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "recreio, lazer, desporto, cultura e agricultura urbana",
+    "compativeis": [
+     "edificações de apoio às atividades da área",
+     "equipamentos de utilização coletiva que mantenham as funções principais",
+     "infraestruturas públicas, a título excecional"
+    ],
+    "interditos": [
+     "habitação e demais usos sem função de apoio (leitura dos arts. 19.º e 35.º)"
+    ],
+    "artigo": "26.º, n.º 1, al. d); 35.º; 19.º, n.os 3 a 5"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. Manter, sempre que possível, o espaço não edificado e permeável (art. 19.º, n.º 3).",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não é solo para construir habitação ou terciário. Só edificações de apoio e equipamentos coletivos, sem área máxima fixada. Capacidade construtiva a tratar como nula para programa privado.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se o objetivo for equipamento ou apoio. Há também dúvida de redação no art. 35.º, n.os 4 e 5.",
+   "artigos": [
+    "35.º",
+    "19.º",
+    "13.º a 20.º"
+   ],
+   "citacao": "As edificações a erigir nas áreas verdes públicas devem destinar-se ao apoio às atividades a desenvolver nestas áreas",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra genérica de solo urbano apanhava também os espaços verdes pela classe. Aqui o regime é o da estrutura ecológica e do art. 19.º, sem programa privado."
+   }
+  },
+  {
+   "id": "verde-protecao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes",
+   "subcategoria": "Verde de proteção de infraestruturas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Verdes - Verde de Proteção de Infraestrutura"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "enquadramento e proteção de infraestruturas",
+    "compativeis": [
+     "os do art. 19.º (apoio, equipamentos coletivos, infraestruturas públicas a título excecional)"
+    ],
+    "interditos": [
+     "habitação e demais usos sem função de apoio (leitura dos arts. 19.º e 35.º)"
+    ],
+    "artigo": "35.º, n.os 2 a 5; 19.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. Manter, sempre que possível, o espaço não edificado e permeável (art. 19.º, n.º 3).",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Faixa de proteção de infraestruturas. Capacidade construtiva a tratar como nula para programa privado. Acrescem as servidões da infraestrutura.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Sem programa privado admissível. Confirmar apenas a servidão da infraestrutura em causa.",
+   "artigos": [
+    "35.º",
+    "19.º",
+    "81.º",
+    "82.º"
+   ],
+   "citacao": "áreas que estabelecem o enquadramento de infraestruturas e do património construído, e as áreas sujeitas a regimes territoriais específicos",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra genérica de solo urbano apanhava também esta subcategoria pela classe."
+   }
+  },
+  {
+   "id": "turismo-ribeirinho",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial - Turismo",
+   "subcategoria": "Área de uso ribeirinho",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Uso Especial - Turismo - Área de Uso Ribeirinho"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "turismo, recreio e lazer, desporto e outras atividades recreativas",
+    "compativeis": [
+     "usos complementares ou compatíveis que reforcem a qualificação da área"
+    ],
+    "interditos": [
+     "novas edificações destinadas exclusivamente a uso habitacional"
+    ],
+    "artigo": "34.º, n.os 3 e 5"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Na UOPG Litoral aplica-se, na sua área, o PP da Margem Direita da Foz do Rio Jamor.",
+     "artigo": "45.º, n.º 3"
+    },
+    {
+     "texto": "Sub-UOPG 5 (Terrapleno de Algés): domínio público hídrico do Estado; pode ser contratualizado plano de pormenor.",
+     "artigo": "46.º"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "domínio público hídrico e jurisdição portuária (APL)",
+    "PP da Margem Direita da Foz do Rio Jamor, onde incida",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Faixa ribeirinha com domínio público hídrico e jurisdição portuária. A titularidade e a entidade competente têm de ser confirmadas.",
+   "artigos": [
+    "34.º, n.os 3 e 5",
+    "45.º",
+    "46.º",
+    "65.º, n.os 3 e 5",
+    "66.º"
+   ],
+   "citacao": "Admite-se a realização de operações urbanísticas, com exceção de novas edificações destinadas exclusivamente a uso habitacional",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "turismo-estruturacao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial - Turismo",
+   "subcategoria": "Área de estruturação e/ou colmatação de uso ribeirinho",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Uso Especial - Turismo - Área de Estruturação e/ou Colmatação de Uso Ribeirinho"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "turismo, recreio e lazer",
+    "compativeis": [
+     "usos complementares ou compatíveis que reforcem a qualificação e a multifuncionalidade"
+    ],
+    "interditos": [
+     "novas edificações destinadas exclusivamente a uso habitacional"
+    ],
+    "artigo": "34.º, n.os 4 e 5; 46.º-A, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Execução dominantemente sistemática, por unidade de execução. Operação avulsa só nos casos do art. 71.º, n.º 2.",
+     "artigo": "71.º, n.os 1 e 2"
+    },
+    {
+     "texto": "Sub-UOPG 9 (Antas Sul, 17,4 ha): ligações com a área a norte da via-férrea e a sul da Avenida Marginal; respeito pelos eixos visuais.",
+     "artigo": "46.º-A, n.º 3"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução",
+    "Sub-UOPG 9 por confirmar na planta",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O PDM não fixa índice, altura, pisos, afastamentos nem número de fogos para o prédio. O IUS é global à UOPG (art. 65.º, n.º 3). A edificabilidade resulta da integração na envolvente (art. 66.º), do saldo disponível da UOPG (arts. 65.º, n.º 5, e 73.º, n.º 4) e do título ou plano eficaz (arts. 5.º, n.º 4, e 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A regra é a unidade de execução e a habitação só entra em edifício de uso misto.",
+   "artigos": [
+    "34.º, n.os 4 e 5",
+    "46.º-A",
+    "71.º, n.os 1 e 2",
+    "65.º, n.os 3 e 5",
+    "66.º",
+    "67.º"
+   ],
+   "citacao": "com exceção de novas edificações destinadas exclusivamente ao uso habitacional",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "equip-ctie",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial - Equipamentos",
+   "subcategoria": "Áreas consolidadas de ciência, tecnologia, investigação e ensino",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Uso Especial - Equipamentos - Áreas Consolidadas: Ciência, Tecnologia, Investigação e Ensino"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de ciência, tecnologia, investigação e ensino (Taguspark, 1.ª fase)",
+    "compativeis": [
+     "os que o PU do Parque de Ciência e Tecnologia admitir"
+    ],
+    "interditos": [
+     "os que o PU excluir"
+    ],
+    "artigo": "33.º, n.os 2 e 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "Remissão integral para o plano de urbanização.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "PU do Parque de Ciência e Tecnologia (DR 2.ª série, n.º 13, de 16/01/1996)",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Os parâmetros são os do PU do Parque de Ciência e Tecnologia, que não está nesta tabela.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Depende de se obter o regulamento e a planta do PU e o lote em causa.",
+   "artigos": [
+    "33.º, n.º 4",
+    "5.º, n.º 4, al. d)",
+    "53.º, n.º 3"
+   ],
+   "citacao": "o regime de ocupação, uso e transformação do solo é o que consta do Plano de Urbanização do Parque de Ciência e Tecnologia",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra genérica não dizia que o regime é o do PU do Parque de Ciência e Tecnologia."
+   }
+  },
+  {
+   "id": "equip-desporto",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial - Equipamentos",
+   "subcategoria": "Áreas consolidadas de desporto, lazer, cultura e recreio",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Uso Especial - Equipamentos - Áreas Consolidadas: Desporto, Recreio, Cultura e Lazer"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "desporto, lazer, cultura e recreio (Complexo Desportivo do Jamor e Fábrica da Pólvora de Barcarena)",
+    "compativeis": [
+     "outros usos compatíveis, designadamente residencial e turismo (art. 26.º, n.º 1, al. e)), sem critério fixado"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "33.º, n.os 2 e 5; 49.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. No Jamor, respeitar os regimes legais e as normas da Estrutura Ecológica Municipal (art. 49.º, n.º 2).",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Para o Vale do Jamor (Sub-UOPG 6, 213 ha) pode ser contratualizado um plano de pormenor entre o Estado e o município.",
+     "artigo": "49.º, n.º 3"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "propriedade do Estado",
+    "PP a contratualizar (Sub-UOPG 6)",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Equipamentos públicos em propriedade do Estado, sem parâmetros de edificabilidade no PDM. Para a Fábrica da Pólvora o regulamento não indica regime.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Imóveis públicos com regime por definir em plano. Só a câmara e a entidade proprietária esclarecem.",
+   "artigos": [
+    "33.º, n.º 5",
+    "49.º",
+    "65.º, n.º 2"
+   ],
+   "citacao": "aplicando-se ao Complexo Desportivo do Jamor o regime de ocupação, uso e transformação do solo que consta do artigo 49.º",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra genérica não distinguia o Jamor e a Fábrica da Pólvora."
+   }
+  },
+  {
+   "id": "equip-defesa",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial - Equipamentos",
+   "subcategoria": "Áreas consolidadas de equipamentos de defesa nacional",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Uso Especial - Equipamentos - Áreas Consolidadas: Equipamentos de Defesa Nacional"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "o uso de defesa nacional a que o equipamento está atualmente afeto",
+    "compativeis": [],
+    "interditos": [
+     "qualquer outro uso enquanto se mantiver a afetação (leitura do art. 26.º, n.º 1, al. e))"
+    ],
+    "artigo": "26.º, n.º 1, al. e); 33.º, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Não aplicável.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "servidão militar",
+    "desafetação do domínio militar e alteração do PDM para outro uso",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O único uso admitido é o de defesa. Não há programa privado calculável.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Sem desafetação e alteração do plano não há operação privada a discutir.",
+   "artigos": [
+    "26.º, n.º 1, al. e)",
+    "33.º, n.º 3",
+    "7.º, n.º 1, al. e)"
+   ],
+   "citacao": "áreas que enquadram equipamentos de defesa nacional, onde o uso admitido é aquele ao qual os equipamentos se encontram atualmente afetos",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra genérica de solo urbano tratava esta subcategoria como as restantes."
+   }
+  },
+  {
+   "id": "equip-programada",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial - Equipamentos",
+   "subcategoria": "Áreas de estruturação programadas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Uso Especial - Equipamentos - Áreas de Estruturação Programadas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "ciência, tecnologia, investigação e ensino (Taguspark, 2.ª fase)",
+    "compativeis": [
+     "outros usos compatíveis, designadamente residencial e turismo (art. 26.º, n.º 1, al. e)), sem critério fixado"
+    ],
+    "interditos": [
+     "usos incompatíveis com os dominantes (art. 29.º)"
+    ],
+    "artigo": "33.º, n.os 2 e 6"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem número. A operação não pode prejudicar as características dominantes da área urbana envolvente, do quarteirão e dos quarteirões fronteiros. O requerente caracteriza as envolventes próxima e alargada (tipologia e morfologia) e demonstra a adequação da solução (art. 66.º, n.os 1 a 3). A câmara pode exigir estudo urbanístico de conjunto (art. 62.º, al. d)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns) · só em loteamento ou operação de impacte semelhante",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo · só em loteamento ou operação de impacte semelhante",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Execução dominantemente sistemática, por unidade de execução.",
+     "artigo": "71.º, n.º 1"
+    },
+    {
+     "texto": "Planos de urbanização e de pormenor em vigor prevalecem sobre o PDM na sua área.",
+     "artigo": "5.º, n.º 4"
+    },
+    {
+     "texto": "Havendo operação urbanística aprovada, aplicam-se primeiro os parâmetros do respetivo título.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Preexistências desconformes podem ser alteradas ou ampliadas se não agravarem a desconformidade.",
+     "artigo": "83.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "alvará de loteamento do Taguspark (2.ª fase)",
+    "unidade de execução",
+    "UOPG (saldo do IUS, monitorização municipal)",
+    "PU ou PP em vigor (art. 5.º, n.º 4)",
+    "alvará de loteamento ou outro título eficaz",
+    "Planta de Ordenamento (UOPG e Sub-UOPG)",
+    "regulamento municipal (RPATOR)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Área concretizada por loteamento. Os parâmetros do lote estão no alvará, que prevalece (art. 61.º, n.º 3).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "É preciso o alvará de loteamento e a ficha do lote.",
+   "artigos": [
+    "33.º, n.º 6",
+    "71.º, n.º 1",
+    "65.º, n.os 2, 3 e 5",
+    "66.º"
+   ],
+   "citacao": "que tem vindo a ser concretizado territorialmente, ao abrigo, designadamente, de operação de loteamento",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano (matchClass \"solo urbano\")",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só tinha a regra genérica de solo urbano. Faltavam usos, modo de execução e dependências desta subcategoria."
+   }
+  },
+  {
+   "id": "rustico-agricola",
+   "classe_solo": "rustico",
+   "categoria": "Espaço agrícola",
+   "subcategoria": "Estação Agronómica Nacional",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Agrícola"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "investigação, ciência, recreio e lazer, culturais, turismo e agrícolas, designadamente vitivinícolas",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "27.º, n.º 3; 40.º, n.º 1; 57.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Área sujeita a regime florestal, RAN, REN, áreas vitais da Rede Ecológica Metropolitana e habitats de interesse comunitário.",
+     "artigo": "40.º, n.º 2; 57.º, n.º 2"
+    },
+    {
+     "texto": "Pode ser contratualizado plano de pormenor entre o Estado e o município (Sub-UOPG 7, 131,4 ha).",
+     "artigo": "57.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "propriedade do Estado",
+    "RAN",
+    "REN",
+    "regime florestal",
+    "PP a contratualizar (Sub-UOPG 7)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Propriedade do Estado sem parâmetros de edificabilidade no PDM e coberta por regimes restritivos. Não há programa privado calculável.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Terreno do Estado. Só faz sentido em projeto institucional.",
+   "artigos": [
+    "27.º, n.º 3",
+    "40.º",
+    "57.º"
+   ],
+   "citacao": "O espaço agrícola corresponde à área da Estação Agronómica Nacional, propriedade do Estado",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rural-agricola",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado nos arts. 27.º, 40.º e 57.º. Acrescentado: propriedade do Estado e possibilidade de plano de pormenor."
+   }
+  },
+  {
+   "id": "rustico-natural",
+   "classe_solo": "rustico",
+   "categoria": "Espaços naturais e paisagísticos",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "sem utilização dominante definida (áreas livres de ocupação)",
+    "compativeis": [
+     "infraestruturas territoriais, urbanas e equipamentos de natureza pública e utilização coletiva"
+    ],
+    "interditos": [
+     "operações de loteamento",
+     "obras de urbanização",
+     "novas edificações"
+    ],
+    "artigo": "27.º, n.º 2; 41.º, n.os 2 a 4"
+   },
+   "parametros": {
+    "outros": [
+     {
+      "nome": "ampliacao_maxima_pct_area_implantacao_existente",
+      "valor": 50,
+      "unidade": "%",
+      "texto": "Ampliação limitada a 50 % da área de implantação existente.",
+      "artigo": "41.º, n.º 3",
+      "condicao": "Só em áreas sem regime legal mais restritivo, como REN e RAN (art. 41.º, n.º 5). Edificação existente legal."
+     }
+    ]
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "A ampliação e as infraestruturas públicas só valem onde não incida regime mais restritivo, designadamente REN e RAN.",
+     "artigo": "41.º, n.º 5"
+    },
+    {
+     "texto": "Edificações admissíveis cumprem a defesa da floresta contra incêndios, incluindo afastamentos à estrema.",
+     "artigo": "24.º"
+    }
+   ],
+   "depende_de": [
+    "REN",
+    "RAN",
+    "área de implantação existente e sua legalidade (licença ou prova de preexistência)",
+    "regime de incêndios rurais"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Construção nova: zero. Ampliação: 0,5 × área de implantação existente e legal, se não incidir REN, RAN ou outro regime mais restritivo. O limite refere-se a implantação, não a área de construção. Fogos: o PDM não fixa.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só para ampliar edificação existente: confirmar a área de implantação licenciada e a incidência de REN e RAN.",
+   "artigos": [
+    "27.º, n.º 2",
+    "41.º",
+    "24.º"
+   ],
+   "citacao": "é interdita a realização de operações de loteamento, de obras de urbanização e de novas edificações",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rural-natural",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado no art. 41.º, n.os 2 a 5. Acrescentado: o limite de 50 % é sobre a área de implantação e não dá número de pisos nem área de construção."
+   }
+  },
+  {
+   "id": "rustico-equipamentos",
+   "classe_solo": "rustico",
+   "categoria": "Espaços destinados a equipamentos, infraestruturas e outras estruturas e ocupações",
+   "subcategoria": "Serra de Carnaxide (Sub-UOPG 8)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços destinados a Equipamentos, Infraestruturas e outras estruturas e ocupações"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "recreio e lazer ao ar livre (Eco Parque da Serra de Carnaxide)",
+    "compativeis": [
+     "turismo (um empreendimento turístico)",
+     "cultura e valorização do património",
+     "equipamentos e infraestruturas de lazer e desporto"
+    ],
+    "interditos": [],
+    "artigo": "41.º-A, n.os 1 e 2; 49.º-A, n.os 2 e 3"
+   },
+   "parametros": {
+    "outros": [
+     {
+      "nome": "ocupacao_maxima_pct_da_categoria_na_sub_uopg",
+      "valor": 20,
+      "unidade": "%",
+      "texto": "As áreas a edificar com empreendimento turístico e com a área a reclassificar como urbana não podem ocupar mais de 20 % da totalidade da categoria dentro da Sub-UOPG 8.",
+      "artigo": "49.º-A, n.º 5",
+      "condicao": "Limite para o conjunto da Sub-UOPG (138,2 ha), não para o prédio."
+     }
+    ]
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "A concretização depende da aprovação de um plano de pormenor.",
+     "artigo": "49.º-A, n.º 3"
+    },
+    {
+     "texto": "Admite-se reclassificar como urbana uma área de remate junto à Amadora e a Carnaxide, com IUS dentro do máximo da UOPG Nascente (0,65 global).",
+     "artigo": "49.º-A, n.os 4 e 7"
+    },
+    {
+     "texto": "Foi revogado o PU do Parque Suburbano da Serra de Carnaxide.",
+     "artigo": "83.º-A"
+    }
+   ],
+   "depende_de": [
+    "PP (obrigatório, art. 49.º-A, n.º 3)",
+    "REN, RAN e demais condicionantes",
+    "regime de incêndios rurais"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem plano de pormenor aprovado não há edificabilidade concretizável. O limite de 20 % é global à Sub-UOPG e não se reparte por prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Tudo depende do plano de pormenor da Serra de Carnaxide: saber se existe, em que fase está e o que atribui ao prédio.",
+   "artigos": [
+    "27.º, n.º 4",
+    "41.º-A",
+    "49.º-A",
+    "83.º-A"
+   ],
+   "citacao": "A concretização da Sub-UOPG 8 está dependente da aprovação de um plano de pormenor",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rural-equip",
+    "avaliacao": "incompleta",
+    "diferenca": "Usos e remissão para o art. 49.º-A confirmados. Faltavam a dependência de plano de pormenor (n.º 3), o teto de 20 % (n.º 5) e a reclassificação admitida (n.os 4 e 7)."
+   }
+  },
+  {
+   "id": "sub-uopg-1",
+   "classe_solo": "urbano",
+   "categoria": "Sub-UOPG 1 - Zona Empresarial de Porto Salvo",
+   "subcategoria": "programa estratégico a concretizar por plano de pormenor",
+   "designacoes_crus": [],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "uso residencial (habitação, comércio e serviços)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "54.º, n.º 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.68,
+     "tipo": "bruto",
+     "texto": "Índice máximo de utilização do solo aplicável à área da Sub-UOPG 1 (cerca de 63 ha). Não inclui o índice dos equipamentos nas áreas cedidas ao município.",
+     "artigo": "54.º, n.os 3 e 4",
+     "condicao": "Só através de plano de pormenor. Não é índice do prédio."
+    },
+    "outros": [
+     {
+      "nome": "percentagem_maxima_habitacao_na_area_total_de_construcao",
+      "valor": 16,
+      "unidade": "%",
+      "texto": "Percentagem máxima a afetar ao uso habitação: 16 % da área total de construção.",
+      "artigo": "54.º, n.º 3",
+      "condicao": "Medida no conjunto do plano de pormenor."
+     }
+    ]
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "20 % a 25 % da área total de intervenção, para além das áreas do art. 67.º",
+     "unidade": "% da área de intervenção",
+     "artigo": "54.º, n.º 3"
+    },
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns)",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns)",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Ocupação de áreas vitais da estrutura ecológica nos termos do art. 15.º (n.º 3: percentagens próprias para as Sub-UOPG 1 a 4).",
+     "artigo": "54.º, n.º 3; 15.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "PP (obrigatório)",
+    "Planta de Ordenamento (delimitação da Sub-UOPG; não vem nas designações CRUS)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O índice aplica-se à área da Sub-UOPG através de plano de pormenor, com perequação. A parte de cada prédio resulta do PP. Multiplicar o índice pela área do prédio dá apenas uma ordem de grandeza bruta antes de cedências de 20 % a 25 %.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar o plano de pormenor aplicável, a sua eficácia e a edificabilidade atribuída ao prédio.",
+   "artigos": [
+    "54.º",
+    "15.º, n.º 3",
+    "65.º",
+    "67.º",
+    "72.º"
+   ],
+   "citacao": "O índice máximo de utilização do solo aplicável à área da Sub-UOPG 1 é de 0.68",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "nota": "Regra de sobreposição: aplica-se quando a planta mostrar o prédio dentro desta Sub-UOPG, qualquer que seja a designação CRUS.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "O repositório só tinha os IUS das cinco UOPG. Os índices próprios das Sub-UOPG não estavam registados."
+   }
+  },
+  {
+   "id": "sub-uopg-2",
+   "classe_solo": "urbano",
+   "categoria": "Sub-UOPG 2 - Zona Empresarial de Paço de Arcos",
+   "subcategoria": "programa estratégico a concretizar por plano de pormenor",
+   "designacoes_crus": [],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "uso residencial (habitação, comércio e serviços)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "58.º, n.º 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.79,
+     "tipo": "bruto",
+     "texto": "Índice máximo de utilização do solo aplicável à área da Sub-UOPG 2 (cerca de 16 ha). Não inclui o índice dos equipamentos nas áreas cedidas ao município.",
+     "artigo": "58.º, n.os 3 e 4",
+     "condicao": "Só através de plano de pormenor. Não é índice do prédio."
+    },
+    "outros": [
+     {
+      "nome": "percentagem_maxima_habitacao_na_area_total_de_construcao",
+      "valor": 16,
+      "unidade": "%",
+      "texto": "Percentagem máxima a afetar ao uso habitação: 16 % da área total de construção.",
+      "artigo": "58.º, n.º 3",
+      "condicao": "Medida no conjunto do plano de pormenor."
+     }
+    ]
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "20 % a 25 % da área total de intervenção, para além das áreas do art. 67.º",
+     "unidade": "% da área de intervenção",
+     "artigo": "58.º, n.º 3"
+    },
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns)",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns)",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Ocupação de áreas vitais da estrutura ecológica nos termos do art. 15.º (n.º 3: percentagens próprias para as Sub-UOPG 1 a 4).",
+     "artigo": "58.º, n.º 3; 15.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "PP (obrigatório)",
+    "Planta de Ordenamento (delimitação da Sub-UOPG; não vem nas designações CRUS)",
+    "PP Empresarial de Paço de Arcos · aprovação registada no repositório (Aviso 3274/2026, 13/02/2026), não lido nesta tarefa"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O índice aplica-se à área da Sub-UOPG através de plano de pormenor, com perequação. A parte de cada prédio resulta do PP. Multiplicar o índice pela área do prédio dá apenas uma ordem de grandeza bruta antes de cedências de 20 % a 25 %.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar o plano de pormenor aplicável, a sua eficácia e a edificabilidade atribuída ao prédio.",
+   "artigos": [
+    "58.º",
+    "15.º, n.º 3",
+    "65.º",
+    "67.º",
+    "72.º"
+   ],
+   "citacao": "O índice máximo de utilização do solo aplicável à área da Sub-UOPG 2 é de 0.79",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "nota": "Regra de sobreposição: aplica-se quando a planta mostrar o prédio dentro desta Sub-UOPG, qualquer que seja a designação CRUS.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "O repositório só tinha os IUS das cinco UOPG. Os índices próprios das Sub-UOPG não estavam registados."
+   }
+  },
+  {
+   "id": "sub-uopg-3",
+   "classe_solo": "urbano",
+   "categoria": "Sub-UOPG 3 - Zona Norte de Caxias",
+   "subcategoria": "programa estratégico a concretizar por plano de pormenor",
+   "designacoes_crus": [],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "uso residencial (habitação, comércio e serviços)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "59.º, n.º 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.54,
+     "tipo": "bruto",
+     "texto": "Índice máximo de utilização do solo aplicável à área da Sub-UOPG 3 (cerca de 42 ha). Não inclui o índice dos equipamentos nas áreas cedidas ao município.",
+     "artigo": "59.º, n.os 3 e 4",
+     "condicao": "Só através de plano de pormenor. Não é índice do prédio."
+    },
+    "outros": [
+     {
+      "nome": "percentagem_maxima_habitacao_na_area_total_de_construcao",
+      "valor": 40,
+      "unidade": "%",
+      "texto": "Percentagem máxima a afetar ao uso habitação: 40 % da área total de construção.",
+      "artigo": "59.º, n.º 3",
+      "condicao": "Medida no conjunto do plano de pormenor."
+     }
+    ]
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "20 % a 25 % da área total de intervenção, para além das áreas do art. 67.º",
+     "unidade": "% da área de intervenção",
+     "artigo": "59.º, n.º 3"
+    },
+    {
+     "tipo": "espaços verdes",
+     "valor": "30 m²/fogo (moradia); 35 m²/150 m² ac (habitação coletiva); 30 m²/100 m² ac (comércio e serviços); 25 m²/100 m² ac (indústria ou armazéns)",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 2"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "40 m²/fogo (moradia); 45 m²/150 m² ac (habitação coletiva); 25 m²/100 m² ac (comércio e serviços); 10 m²/100 m² ac (indústria ou armazéns)",
+     "unidade": "m²",
+     "artigo": "67.º, n.º 3"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "áreas de infraestruturas viárias, sem valor fixo",
+     "unidade": "",
+     "artigo": "69.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Ocupação de áreas vitais da estrutura ecológica nos termos do art. 15.º (n.º 3: percentagens próprias para as Sub-UOPG 1 a 4).",
+     "artigo": "59.º, n.º 3; 15.º, n.º 3"
+    },
+    {
+     "texto": "Custos das infraestruturas da carta da rede viária repartidos pelos proprietários, por contrato com o município.",
+     "artigo": "59.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "PP (obrigatório)",
+    "Planta de Ordenamento (delimitação da Sub-UOPG; não vem nas designações CRUS)",
+    "PP da Zona Norte de Caxias · uma pesquisa web aponta para o Aviso 7671-B/2024; não consta do repositório e não foi lido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O índice aplica-se à área da Sub-UOPG através de plano de pormenor, com perequação. A parte de cada prédio resulta do PP. Multiplicar o índice pela área do prédio dá apenas uma ordem de grandeza bruta antes de cedências de 20 % a 25 %.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar o plano de pormenor aplicável, a sua eficácia e a edificabilidade atribuída ao prédio.",
+   "artigos": [
+    "59.º",
+    "15.º, n.º 3",
+    "65.º",
+    "67.º",
+    "72.º"
+   ],
+   "citacao": "O índice máximo de utilização do solo aplicável à área da Sub-UOPG 3 é de 0.54",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "nota": "Regra de sobreposição: aplica-se quando a planta mostrar o prédio dentro desta Sub-UOPG, qualquer que seja a designação CRUS.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "O repositório só tinha os IUS das cinco UOPG. Os índices próprios das Sub-UOPG não estavam registados."
+   }
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "habitação",
+   "escalao": "moradia unifamiliar",
+   "lugares": 1,
+   "por": "100 m² abc",
+   "tipo": "total",
+   "publico_adicional": "Suplemento de lugares públicos igual a 50 % do número de fogos, preferencialmente na via pública (n.º 5). É adicional à base.",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Interfaces (n.º 7) e núcleos históricos ou áreas a regenerar (n.º 8) têm regra própria.",
+   "artigo": "68.º, n.º 2, al. a), e n.º 5",
+   "citacao": "Habitação em moradia unifamiliar - 1L/100 m2",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado: abc/100 mais 0,5 × fogos. A alínea a) não escreve \"abc\"; é o n.º 5 que diz que o critério base é por abc."
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": "coletiva",
+   "lugares": 1.2,
+   "por": "80 m² abc habitação",
+   "tipo": "total",
+   "publico_adicional": "40 % dos lugares apurados preferencialmente em via pública ou parque público (n.º 3). Estão incluídos no total, não acrescem.",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Interfaces (n.º 7) e núcleos históricos ou áreas a regenerar (n.º 8) têm regra própria.",
+   "artigo": "68.º, n.º 2, al. b), e n.º 3",
+   "citacao": "Habitação coletiva - 1,2L/80 m2 abc habitação",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado: 1,2 × abc/80, com 40 % incluídos. O texto diz \"dos lugares apurados\", o que sustenta a leitura de parcela incluída."
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "estabelecimento até 500 m² abc",
+   "lugares": 1,
+   "por": "35 m² abc comércio",
+   "tipo": "total",
+   "publico_adicional": "40 % preferencialmente em via pública ou parque público (n.º 3). Em edifício de uso misto, com estabelecimentos de abc inferior a 100 m², todos os lugares desse uso são públicos e à superfície (n.º 4).",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Interfaces (n.º 7) e núcleos históricos ou áreas a regenerar (n.º 8) têm regra própria.",
+   "artigo": "68.º, n.º 2, al. c), n.os 3 e 4",
+   "citacao": "Comércio - 1L/35 m2 abc comércio",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado. A simulação não trata o caso do n.º 4 (comércio abaixo de 100 m² em edifício misto: 100 % público à superfície); só o refere em nota quando não simula."
+   }
+  },
+  {
+   "uso": "serviços",
+   "escalao": "",
+   "lugares": 1.2,
+   "por": "50 m² abc serviços",
+   "tipo": "total",
+   "publico_adicional": "40 % preferencialmente em via pública ou parque público (n.º 3), incluídos no total.",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Interfaces (n.º 7) e núcleos históricos ou áreas a regenerar (n.º 8) têm regra própria.",
+   "artigo": "68.º, n.º 2, al. d), e n.º 3",
+   "citacao": "Serviços - 1,2L/50 m2 abc serviços",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Coeficiente confirmado no texto."
+   }
+  },
+  {
+   "uso": "indústria ou armazéns",
+   "escalao": "ligeiros",
+   "lugares": 2,
+   "por": "500 m² abc indústria ou armazéns",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "1 pesado por 500 m² abc (linha seguinte)",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Interfaces (n.º 7) e núcleos históricos ou áreas a regenerar (n.º 8) têm regra própria.",
+   "artigo": "68.º, n.º 2, al. e)",
+   "citacao": "Indústria ou armazéns - 2 ligeiros/500 m2; 1 pesado/500 m2 abc indústria ou armazéns",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Coeficiente confirmado no texto."
+   }
+  },
+  {
+   "uso": "indústria ou armazéns",
+   "escalao": "pesados",
+   "lugares": 1,
+   "por": "500 m² abc indústria ou armazéns",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "esta linha é a dotação de pesados",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Interfaces (n.º 7) e núcleos históricos ou áreas a regenerar (n.º 8) têm regra própria.",
+   "artigo": "68.º, n.º 2, al. e)",
+   "citacao": "Indústria ou armazéns - 2 ligeiros/500 m2; 1 pesado/500 m2 abc indústria ou armazéns",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Coeficiente confirmado no texto."
+   }
+  },
+  {
+   "uso": "comércio com abc superior a 500 m² e usos não enquadráveis",
+   "escalao": "",
+   "lugares": null,
+   "por": "estudo de tráfego",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Não há coeficiente. O estudo de tráfego define a dotação.",
+   "artigo": "68.º, n.º 2, al. f)",
+   "citacao": "a programação de estacionamento deverá ser aferida através de estudo de tráfego",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras (linha 7495)",
+    "avaliacao": "incompleta",
+    "diferenca": "Acima de 500 m² a app avisa do estudo de tráfego mas continua a mostrar o total por 1L/35 m², que deixa de ser a regra aplicável."
+   }
+  },
+  {
+   "uso": "turismo",
+   "escalao": "",
+   "lugares": null,
+   "por": "legislação setorial",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Remissão para a legislação do turismo.",
+   "artigo": "68.º, n.º 6",
+   "citacao": "Nos casos dos empreendimentos turísticos, ou equiparados, aplicam-se os critérios previstos na legislação específica do setor",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowOeiras, lpOeirasOptions e bloco m===\"oeiras\" (linhas 7469-7498 e 7843-7858)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado: a app remete para a legislação setorial e não calcula."
+   }
+  },
+  {
+   "uso": "qualquer uso no raio de influência de um interface",
+   "escalao": "",
+   "lugares": null,
+   "por": "estudo de tráfego",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "Raio de 100, 300 ou 500 m conforme o interface, representado na Planta de Acessibilidades e Transportes (elemento de acompanhamento, não incluído no texto).",
+   "artigo": "68.º, n.º 7; 6.º, n.º 3, al. j)",
+   "citacao": "os critérios de programação do estacionamento são definidos mediante a apresentação de estudo de tráfego",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpOeirasTransport (linha 5168) e lpSelectionGaps (linha 5232)",
+    "avaliacao": "incompleta",
+    "diferenca": "A triagem a 500 m está conforme o art. 6.º. Mas lpShowOeiras não consulta lpOeirasTransport: a simulação aparece com a legenda \"fora da influência de interfaces\" mesmo quando a triagem deteta um interface próximo."
+   }
+  },
+  {
+   "uso": "qualquer uso em núcleos de formação histórica (PSPCACO) e em áreas consolidadas a regenerar",
+   "escalao": "",
+   "lugares": null,
+   "por": "regulamento municipal (RPATOR)",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "O regulamento não fixa arredondamento.",
+   "caves": "O regulamento não regula caves nem a localização dos lugares privados.",
+   "excecoes": "O quadro do n.º 2 não se aplica. O repositório aponta o Regulamento 746/2025, art. 103.º, cujo texto não está em data/legal-sections e não foi lido.",
+   "artigo": "68.º, n.º 8",
+   "citacao": "aplicam-se as normas previstas no Regulamento Municipal de Permissões Administrativas, Taxas e Outras Receitas do Município de Oeiras",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html linhas 7844 e 7855",
+    "avaliacao": "incompleta",
+    "diferenca": "A app avisa em nota, mas não bloqueia a simulação quando a designação CRUS é \"Áreas Consolidadas a Regenerar\", onde o quadro do n.º 2 não se aplica. A citação do art. 103.º do Regulamento 746/2025 só aparece quando há simulação, ou seja, no caso em que o PDM não remete para ele."
+   }
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "âmbito",
+   "regra": "Só operações de loteamento e operações com impacte semelhante a loteamento. Contam as parcelas privadas e as cedidas. Coberturas verdes podem contar.",
+   "artigo": "67.º, n.os 1, 4 e 5",
+   "citacao": "as operações de loteamento e as demais operações urbanísticas com impacte semelhante a uma operação de loteamento devem prever áreas"
+  },
+  {
+   "tipo": "espaços verdes e de utilização coletiva",
+   "regra": "Moradia: 30 m²/fogo. Habitação coletiva: 35 m² por 150 m² ac. Comércio: 30 m² por 100 m² ac. Serviços: 30 m² por 100 m² ac. Indústria ou armazéns: 25 m² por 100 m² ac.",
+   "artigo": "67.º, n.º 2",
+   "citacao": "Habitação coletiva - 35 m2/150 m2 ac habitação"
+  },
+  {
+   "tipo": "equipamentos",
+   "regra": "Moradia: 40 m²/fogo. Habitação coletiva: 45 m² por 150 m² ac. Comércio: 25 m² por 100 m² ac. Serviços: 25 m² por 100 m² ac. Indústria ou armazéns: 10 m² por 100 m² ac.",
+   "artigo": "67.º, n.º 3",
+   "citacao": "Habitação coletiva - 45 m2/150 m2 ac habitação"
+  },
+  {
+   "tipo": "infraestruturas e compensação",
+   "regra": "As áreas do art. 67.º e as de infraestruturas viárias são cedidas gratuitamente. A câmara pode prescindir, mediante compensação em numerário ou espécie nos termos do regulamento municipal. As cedências podem localizar-se fora do prédio.",
+   "artigo": "69.º, n.os 1, 2 e 4",
+   "citacao": "havendo, nesse caso, lugar ao pagamento de uma compensação ao município, em numerário ou espécie"
+  },
+  {
+   "tipo": "Sub-UOPG 1, 2 e 3",
+   "regra": "Cedência adicional de 20 % a 25 % da área total de intervenção, para além do art. 67.º.",
+   "artigo": "54.º, n.º 3, al. e); 58.º, n.º 3, al. h); 59.º, n.º 3, al. i)",
+   "citacao": "Áreas a ceder ao município: 20 % a 25 % da área total de intervenção, para além das áreas previstas no artigo 67.º"
+  },
+  {
+   "tipo": "perequação e taxa",
+   "regra": "A câmara pode instituir um fator de equidade na taxa municipal de urbanização, em função da área de construção admitida para o prédio e por referência ao IUS da UOPG.",
+   "artigo": "72.º, n.º 5",
+   "citacao": "determinado em função da área de construção admitida para o prédio, e tendo por referência o índice de utilização do solo fixado para a UOPG"
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "índice global à UOPG",
+   "regra": "Os IUS máximos aplicam-se à totalidade da UOPG e não a cada prédio, e não conferem direitos aos proprietários. São referência para PU e PP e, na ausência destes, indicadores cuja disponibilidade se verifica ao nível da UOPG.",
+   "artigo": "65.º, n.os 1, 3 e 5"
+  },
+  {
+   "tema": "saldo da UOPG",
+   "regra": "Sem PU ou PP, cada operação exige verificação expressa da disponibilidade do IUS na UOPG e do cumprimento do uso dominante. O ato de controlo prévio menciona esse enquadramento com base na monitorização mais recente, publicada no sítio do município.",
+   "artigo": "65.º, n.º 5; 73.º, n.os 1, 3 e 4"
+  },
+  {
+   "tema": "hierarquia de regras",
+   "regra": "Aplicam-se cumulativamente servidões, planos em vigor, proteção de valores, regras da categoria, critérios de imagem urbana e UOPG. Prevalece o regime mais restritivo. Com operação aprovada, aplicam-se primeiro os parâmetros do título.",
+   "artigo": "61.º"
+  },
+  {
+   "tema": "imagem urbana e instrução do pedido",
+   "regra": "O pedido é instruído com a caracterização das envolventes próxima e alargada e com a demonstração da adequação da proposta. A câmara pode impor alinhamento, recuo, implantação, volumetria e impermeabilização, e exigir estudo de conjunto.",
+   "artigo": "62.º; 66.º, n.os 2 e 3"
+  },
+  {
+   "tema": "limite de usos complementares e compatíveis",
+   "regra": "A ocupação com usos complementares ou compatíveis tem de ser fundamentada e não pode exceder 49 % da área total da categoria (redação ambígua, ver dúvidas).",
+   "artigo": "28.º, n.º 3"
+  },
+  {
+   "tema": "execução",
+   "regra": "Áreas de estruturação e/ou colmatação e de estruturação programada: execução sistemática por unidades de execução, com exceções. Restantes: operações avulsas, salvo delimitação de unidade de execução pela câmara.",
+   "artigo": "71.º"
+  },
+  {
+   "tema": "caves",
+   "regra": "O regulamento do PDM não regula caves.",
+   "artigo": "n/d"
+  },
+  {
+   "tema": "contagem de pisos, alturas e afastamentos",
+   "regra": "O regulamento do PDM não fixa pisos, alturas, afastamentos, profundidades nem parcela mínima em nenhuma categoria.",
+   "artigo": "n/d"
+  },
+  {
+   "tema": "destaque e legalização",
+   "regra": "Sem norma própria no regulamento do PDM.",
+   "artigo": "n/d"
+  },
+  {
+   "tema": "preexistências",
+   "regra": "Atividades e edificações legais à data da revisão, e direitos de hasta pública, projeto de arquitetura aprovado ou informação prévia favorável. Admite alteração ou ampliação que não agrave a desconformidade.",
+   "artigo": "83.º"
+  },
+  {
+   "tema": "ruído",
+   "regra": "Todo o solo urbano é zona mista. Em zona de conflito é interdito licenciar novos edifícios habitacionais, escolas e hospitais até haver plano de ação, salvo habitação em zona consolidada com excesso até 5 dB(A) e reforço de isolamento.",
+   "artigo": "8.º; 9.º"
+  },
+  {
+   "tema": "cheias",
+   "regra": "Em zona inundável: proibidas obras que obstruam as águas; nova edificação só sem alternativa viável; pisos de habitação acima da cota da máxima cheia conhecida.",
+   "artigo": "21.º"
+  },
+  {
+   "tema": "movimentos de massas em vertentes",
+   "regra": "Projeto de arquitetura de nova edificação acompanhado de estudo prévio que demonstre a aptidão e a estabilidade.",
+   "artigo": "23.º"
+  },
+  {
+   "tema": "estrutura ecológica · áreas vitais",
+   "regra": "Fora de solo rústico e de espaços verdes, operações só a título excecional: fecho de malha, ocupação até 10 % da área vital na mancha da categoria (20 % com interesse público municipal) e compensação na mesma operação.",
+   "artigo": "15.º, n.os 2, 4 e 5"
+  },
+  {
+   "tema": "estrutura ecológica · solos de elevado valor ecológico",
+   "regra": "Em solo urbano, operações a título excecional com edificação até 30 % da área de produção de biomassa integrada na operação, e compensação.",
+   "artigo": "18.º, n.os 2 e 4"
+  },
+  {
+   "tema": "corredores verdes",
+   "regra": "Faixa de proteção, sempre que possível, de 20 m para além da margem nas ribeiras da Laje, de Barcarena e do Jamor e de 10 m nas restantes linhas de água. Corredores de ligação: 10 m para cada lado do eixo, ou 4 m de largura em malha consolidada.",
+   "artigo": "20.º, n.os 4, 5, 7 e 8"
+  },
+  {
+   "tema": "vias programadas",
+   "regra": "Faixa de salvaguarda de 40 m ao eixo em vias de 2.º nível e de 20 m nas restantes e nas linhas de transporte coletivo em sítio próprio, redutível a metade com estudo prévio aprovado. Até ao projeto de execução não se licenciam operações incompatíveis.",
+   "artigo": "82.º"
+  },
+  {
+   "tema": "acessos",
+   "regra": "Proibido estacionamento e acesso direto a vias de 1.º nível. Novas vias de 2.º e 3.º nível sem estacionamento nem acesso individualizado.",
+   "artigo": "78.º"
+  },
+  {
+   "tema": "arqueologia",
+   "regra": "Nas áreas da Planta de Património Arqueológico, qualquer intervenção no solo exige trabalhos arqueológicos prévios autorizados.",
+   "artigo": "12.º, n.º 3; 64.º"
+  },
+  {
+   "tema": "incêndios em solo rústico",
+   "regra": "Edificações admissíveis cumprem a legislação de defesa da floresta, incluindo afastamentos à estrema.",
+   "artigo": "24.º"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "uopg-litoral",
+   "nome": "UOPG Litoral (204 ha)",
+   "parametros_resumo": "IUS máximo 0,40 sobre a totalidade da UOPG. PP da Margem Direita da Foz do Rio Jamor em vigor na sua área.",
+   "artigo": "42.º, n.º 2, al. a); 45.º",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uopg-litoral",
+    "avaliacao": "certa",
+    "diferenca": "Valor e âmbito confirmados."
+   }
+  },
+  {
+   "id": "uopg-nascente",
+   "nome": "UOPG Nascente (1 303 ha)",
+   "parametros_resumo": "IUS máximo 0,65 sobre a totalidade da UOPG. Nove PU e PP listados no art. 48.º, n.º 3.",
+   "artigo": "42.º, n.º 2, al. b); 48.º",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uopg-nascente",
+    "avaliacao": "certa",
+    "diferenca": "Valor e âmbito confirmados."
+   }
+  },
+  {
+   "id": "uopg-norte",
+   "nome": "UOPG Norte (625 ha)",
+   "parametros_resumo": "IUS máximo 0,50 sobre a totalidade da UOPG.",
+   "artigo": "42.º, n.º 2, al. c); 51.º",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uopg-norte",
+    "avaliacao": "certa",
+    "diferenca": "Valor e âmbito confirmados."
+   }
+  },
+  {
+   "id": "uopg-poente-norte",
+   "nome": "UOPG Poente Norte (1 240 ha)",
+   "parametros_resumo": "IUS máximo 0,60 sobre a totalidade da UOPG. PU do Parque de Ciência e Tecnologia em vigor.",
+   "artigo": "42.º, n.º 2, al. d); 53.º",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uopg-poente-norte",
+    "avaliacao": "certa",
+    "diferenca": "Valor e âmbito confirmados."
+   }
+  },
+  {
+   "id": "uopg-poente-sul",
+   "nome": "UOPG Poente Sul (1 216 ha)",
+   "parametros_resumo": "IUS máximo 0,60 sobre a totalidade da UOPG. Nove PU e PP listados no art. 56.º, n.º 3 (dois deles revogados depois, segundo o repositório).",
+   "artigo": "42.º, n.º 2, al. e); 56.º",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uopg-poente-sul",
+    "avaliacao": "certa",
+    "diferenca": "Valor e âmbito confirmados."
+   }
+  },
+  {
+   "id": "sub-uopg-1",
+   "nome": "Zona Empresarial de Porto Salvo (cerca de 63 ha, UOPG Poente Norte)",
+   "parametros_resumo": "PP obrigatório. IUS máximo 0,68 na Sub-UOPG, sem contar equipamentos em áreas cedidas. Habitação até 16 % da área total de construção. Cedência adicional de 20 % a 25 %.",
+   "artigo": "54.º"
+  },
+  {
+   "id": "sub-uopg-2",
+   "nome": "Zona Empresarial de Paço de Arcos (cerca de 16 ha, UOPG Poente Sul)",
+   "parametros_resumo": "PP obrigatório. IUS máximo 0,79. Habitação até 16 %. Cedência adicional de 20 % a 25 %.",
+   "artigo": "58.º"
+  },
+  {
+   "id": "sub-uopg-3",
+   "nome": "Zona Norte de Caxias (cerca de 42 ha, UOPG Poente Sul)",
+   "parametros_resumo": "PP obrigatório. IUS máximo 0,54. Habitação até 40 %. Cedência adicional de 20 % a 25 %. Custos viários repartidos por contrato.",
+   "artigo": "59.º"
+  },
+  {
+   "id": "sub-uopg-4",
+   "nome": "Zona Norte de Paço de Arcos (UOPG Poente Sul)",
+   "parametros_resumo": "Artigo 60.º em falta na extração do repositório. Índice e percentagens por obter.",
+   "artigo": "60.º (não disponível); 43.º, n.º 1, al. d)"
+  },
+  {
+   "id": "sub-uopg-5",
+   "nome": "Terrapleno de Algés (UOPG Litoral)",
+   "parametros_resumo": "Domínio público hídrico do Estado. PP pode ser contratualizado. IUS dentro do máximo da UOPG (0,40 global).",
+   "artigo": "46.º"
+  },
+  {
+   "id": "sub-uopg-6",
+   "nome": "Vale do Jamor (213 ha, UOPG Nascente)",
+   "parametros_resumo": "Complexo Desportivo do Jamor. PP pode ser contratualizado. IUS dentro do máximo da UOPG.",
+   "artigo": "49.º"
+  },
+  {
+   "id": "sub-uopg-7",
+   "nome": "Quinta do Marquês - INIAV (131,4 ha, UOPG Poente Sul)",
+   "parametros_resumo": "Espaço agrícola do Estado. PP pode ser contratualizado. Sem índice próprio.",
+   "artigo": "57.º"
+  },
+  {
+   "id": "sub-uopg-8",
+   "nome": "Serra de Carnaxide (138,2 ha, UOPG Nascente)",
+   "parametros_resumo": "PP obrigatório. Edificação turística e área a reclassificar até 20 % da categoria. IUS das áreas reclassificadas dentro do máximo da UOPG.",
+   "artigo": "49.º-A"
+  },
+  {
+   "id": "sub-uopg-9",
+   "nome": "Antas Sul (17,4 ha, UOPG Litoral)",
+   "parametros_resumo": "Turismo, recreio e lazer. Sem novas edificações exclusivamente habitacionais. IUS dentro do máximo da UOPG.",
+   "artigo": "46.º-A"
+  },
+  {
+   "id": "sub-uopg-10",
+   "nome": "Estação Radionaval (33 ha, UOPG Nascente)",
+   "parametros_resumo": "Reconversão de área de defesa após desativação da servidão. Terciário, residencial e compatíveis. IUS dentro do máximo da UOPG.",
+   "artigo": "49.º-B"
+  },
+  {
+   "id": "sub-uopg-11",
+   "nome": "Cacilhas Norte (UOPG não confirmada)",
+   "parametros_resumo": "Só listada no art. 43.º. O artigo que a regula não consta da extração do repositório.",
+   "artigo": "43.º, n.º 1, al. k)"
+  },
+  {
+   "id": "sub-uopg-12",
+   "nome": "Zona Ocidental de Porto Salvo (13,3 ha, UOPG Poente Norte)",
+   "parametros_resumo": "Estruturação residencial. Obriga a assegurar a via distribuidora principal e a linha de transporte coletivo. IUS dentro do máximo da UOPG.",
+   "artigo": "54.º-A"
+  },
+  {
+   "id": "sub-uopg-13",
+   "nome": "Valejas Sul (6,4 ha, UOPG Norte)",
+   "parametros_resumo": "Atividades económicas, com habitação, comércio e serviços complementares. IUS dentro do máximo da UOPG.",
+   "artigo": "51.º-A"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "Nove regras em data/aml-pdm-parameter-rules.json (cinco UOPG com target \"instrument\", uma genérica de solo urbano e três de solo rústico), todas com automaticCapacity false; municipalities.oeiras com diploma, alteração de 2026 e nota de que o IUS é global; data/oeiras-legal-plan-baseline.json com os 20 PU e PP do art. 5.º, n.º 4, e quatro eventos posteriores; data/aml-interpretation-review.json com um caso (habitacional consolidado, arts. 65.º e 66.º); em index.html, simulação de estacionamento do art. 68.º (lpOeirasOptions, lpShowOeiras), triagem de interfaces (lpOeirasTransport) e avisos de lacuna.",
+  "confirmado": 14,
+  "corrigido": [
+   {
+    "onde": "aml-pdm-parameter-rules.json#solo-urbano",
+    "antes": "Uma só regra para toda a classe \"solo urbano\", com arts. 61.º e 65.º a 66.º.",
+    "depois": "21 regras, uma por designação CRUS de solo urbano, com usos, execução e dependências próprias.",
+    "porque": "A regra genérica aplicava-se também a espaços verdes, defesa nacional e áreas remetidas para PU ou PP, onde o regime é outro (arts. 19.º, 26.º, 33.º, 34.º, 35.º e 71.º)."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#rural-equip",
+    "antes": "Uso dominante e remissão para o art. 49.º-A.",
+    "depois": "Acrescenta plano de pormenor obrigatório, teto de 20 % e reclassificação admitida.",
+    "porque": "Art. 49.º-A, n.os 3, 4, 5 e 7."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#*.legalStatus",
+    "antes": "\"referencia_artigo_extraido_vigencia_integral_por_validar\" nas nove regras.",
+    "depois": "Texto de republicação lido na íntegra (salvo art. 60.º). Vigência confirmada para os artigos citados, com a 2.ª alteração de 2026 por ler.",
+    "porque": "O ficheiro de secções tem scope \"republication\"."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#municipalities.oeiras.gap",
+    "antes": "\"O IUS é global à UOPG; ... Não aplicar ao prédio.\"",
+    "depois": "Confirmado pelo art. 65.º, n.º 3. Completar: as Sub-UOPG 1, 2 e 3 têm índice próprio (0,68; 0,79; 0,54) aplicável por plano de pormenor, e há um índice de referência de 0,50 para equipamentos (art. 65.º, n.º 2).",
+    "porque": "Arts. 54.º, 58.º, 59.º e 65.º."
+   }
+  ],
+  "acrescentado": 24,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:2391-2400 (lpAttachInstrumentRules) e regras uopg-* com target \"instrument\"",
+    "problema": "A função só corre para Oeiras quando a camada tem \"UOPG\" ou \"unidade operativa\" no rótulo. Na lista de camadas, o grupo Oeiras só tem PP, PU e unidades de execução (linhas 2769-2771). As cinco regras de UOPG nunca chegam a ser mostradas e o utilizador não fica a saber em que UOPG está o prédio nem o respetivo IUS."
+   },
+   {
+    "onde": "index.html:7476-7498 (lpShowOeiras)",
+    "problema": "A simulação escreve \"fora da influência de interfaces\" sem consultar lpOeirasTransport. Com um interface a menos de 500 m a app mostra em simultâneo a lacuna do interface e uma simulação que o art. 68.º, n.º 7, substitui por estudo de tráfego."
+   },
+   {
+    "onde": "index.html:7469-7475 (lpOeirasOptions)",
+    "problema": "A simulação não exclui a designação \"Áreas Consolidadas a Regenerar\" nem os núcleos históricos, onde o art. 68.º, n.º 8, afasta o quadro do n.º 2."
+   },
+   {
+    "onde": "index.html:7495",
+    "problema": "Comércio acima de 500 m² de abc: o total por 1L/35 m² continua a ser mostrado apesar de o art. 68.º, n.º 2, al. f), mandar aferir a dotação por estudo de tráfego."
+   },
+   {
+    "onde": "index.html:7855",
+    "problema": "A citação do Regulamento 746/2025, art. 103.º, só é emitida quando há simulação pelo quadro do PDM. O PDM só remete para o regulamento municipal nos casos do art. 68.º, n.º 8. O texto do art. 103.º não está em data/legal-sections, pelo que não foi possível conferi-lo."
+   },
+   {
+    "onde": "data/legal-sections/19629-2022-202198163.json",
+    "problema": "Falta o artigo 60.º (Sub-UOPG 4) e o artigo da Sub-UOPG 11. As chaves saltam de 59 para 61. Provável descarte por duplicação ou formatação em scripts/build-legal-article-index.py."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "65.º, n.os 1, 3 e 5; 72.º, n.º 5",
+   "questao": "Na ausência de PU ou PP, como se quantifica a edificabilidade de um prédio isolado?",
+   "leituras_possiveis": [
+    "O IUS da UOPG é só um teto global monitorizado; no prédio manda a integração na envolvente (art. 66.º), sem número.",
+    "A câmara usa o IUS da UOPG como referência para o prédio, pelo menos para o fator de equidade da taxa (art. 72.º, n.º 5), o que na prática funciona como bitola."
+   ],
+   "impacto": "Impede calcular m² e fogos para qualquer prédio urbano sem plano ou alvará.",
+   "como_resolver": "Reunião ou pedido de informação prévia na câmara; consultar o painel de monitorização do IUS por UOPG e o regulamento de taxas (fator de equidade)."
+  },
+  {
+   "artigo": "60.º e artigo da Sub-UOPG 11",
+   "questao": "Qual o índice, a percentagem de habitação e as cedências da Sub-UOPG 4 (Zona Norte de Paço de Arcos) e que regras tem a Sub-UOPG 11 (Cacilhas Norte)?",
+   "leituras_possiveis": [
+    "Regime paralelo ao das Sub-UOPG 2 e 3 (plano de pormenor, índice próprio)",
+    "Regime igual ao das Sub-UOPG 9 a 13 (IUS dentro do máximo da UOPG)"
+   ],
+   "impacto": "Duas das 13 Sub-UOPG ficam sem parâmetros na tabela.",
+   "como_resolver": "Reextrair o Aviso 19629/2022 (texto integral do DR, 2.ª série, n.º 198, de 13/10/2022) e conferir os artigos em falta."
+  },
+  {
+   "artigo": "28.º, n.º 3",
+   "questao": "O limite de usos complementares ou compatíveis está redigido como \"não podendo essa ocupação exceder em 49 % a área total da categoria\".",
+   "leituras_possiveis": [
+    "Máximo de 49 % da área da categoria na UOPG, medido no conjunto (coerente com o art. 6.º, n.º 3, al. a))",
+    "Máximo de 49 % em cada operação ou prédio"
+   ],
+   "impacto": "Decide quanta habitação cabe em espaços de atividades económicas e quanto terciário em espaços habitacionais.",
+   "como_resolver": "Reunião na câmara; pedir o dado de monitorização da dominância de uso por categoria e UOPG (art. 73.º, n.º 1)."
+  },
+  {
+   "artigo": "68.º, n.os 2 a 5",
+   "questao": "Contagem do estacionamento: os 40 % públicos, o arredondamento e a base da moradia.",
+   "leituras_possiveis": [
+    "40 % incluídos no total apurado e sem arredondamento fixado (leitura da app)",
+    "40 % a prover em espaço público, com o total privado a manter-se, e arredondamento por excesso segundo prática municipal"
+   ],
+   "impacto": "Altera o número de lugares no lote e, por isso, o programa que cabe.",
+   "como_resolver": "Confirmar no regulamento municipal (RPATOR) e com a câmara."
+  },
+  {
+   "artigo": "68.º, n.º 8; 19.º, n.º 7; 62.º; 69.º, n.º 2",
+   "questao": "O PDM remete várias matérias para o Regulamento Municipal de Permissões Administrativas, Taxas e Outras Receitas, que não está no repositório em texto.",
+   "leituras_possiveis": [
+    "O Regulamento 746/2025 é a versão em vigor e o seu art. 103.º trata do estacionamento (referência do repositório, não conferida)",
+    "Outra versão ou artigo"
+   ],
+   "impacto": "Estacionamento em núcleos históricos e áreas a regenerar, compensações por não cedência, e eventuais regras de edificação (caves, alturas, afastamentos) que o PDM não tem.",
+   "como_resolver": "Integrar o texto do Regulamento 746/2025 em data/legal-sections e ler o capítulo de urbanização e edificação."
+  },
+  {
+   "artigo": "35.º, n.os 4 e 5",
+   "questao": "Nos espaços verdes, o n.º 4 manda aplicar as normas da estrutura ecológica \"relativas à tipologia respetiva\" e o n.º 5 manda aplicar o art. 19.º \"nas restantes áreas\".",
+   "leituras_possiveis": [
+    "Onde o espaço verde coincide com a estrutura ecológica aplica-se a norma dessa componente; no resto aplica-se o art. 19.º",
+    "O art. 19.º aplica-se a todos os espaços verdes como regra supletiva"
+   ],
+   "impacto": "Define se é possível algum equipamento ou apoio em espaço verde.",
+   "como_resolver": "Consultar a Planta da Estrutura Ecológica Municipal para o prédio."
+  },
+  {
+   "artigo": "5.º, n.º 4; 48.º, n.º 3; 53.º, n.º 3; 56.º, n.º 3",
+   "questao": "Que PU e PP estão hoje eficazes e que parâmetros fixam?",
+   "leituras_possiveis": [
+    "Lista de 2022 menos as duas revogações registadas no repositório, mais os PP aprovados depois",
+    "Outras revogações ou suspensões não registadas"
+   ],
+   "impacto": "Onde há plano eficaz, é ele que dá os m² e os fogos, não o PDM.",
+   "como_resolver": "Reconciliar data/oeiras-legal-plan-baseline.json (19 planos \"por_reconciliar\") e obter regulamentos e plantas de cada plano."
+  },
+  {
+   "artigo": "33.º, n.º 5; 49.º",
+   "questao": "Para a Fábrica da Pólvora de Barcarena o regulamento não indica regime, e o art. 49.º só dá regras genéricas para o Jamor.",
+   "leituras_possiveis": [
+    "Só equipamentos de desporto, lazer, cultura e recreio, sem parâmetros",
+    "Admite usos compatíveis (residencial, turismo) pela al. e) do n.º 1 do art. 26.º"
+   ],
+   "impacto": "Baixo para particulares: são imóveis públicos.",
+   "como_resolver": "Câmara, se houver pretensão concreta."
+  },
+  {
+   "artigo": "71.º, n.º 2, al. c)",
+   "questao": "A alínea refere um \"espaço em consolidação\", designação que não existe na qualificação do solo do art. 26.º.",
+   "leituras_possiveis": [
+    "Refere-se às áreas de estruturação e/ou colmatação",
+    "Resto de redação anterior sem aplicação"
+   ],
+   "impacto": "Condiciona quando é admitida operação avulsa fora de unidade de execução.",
+   "como_resolver": "Câmara."
+  },
+  {
+   "artigo": "6.º, n.º 1",
+   "questao": "O regulamento remete para o Decreto Regulamentar n.º 9/2009, entretanto substituído pelo Decreto Regulamentar n.º 5/2019 (informação exterior ao repositório, por confirmar).",
+   "leituras_possiveis": [
+    "Remissão dinâmica para os conceitos em vigor",
+    "Remissão estática para os conceitos de 2009"
+   ],
+   "impacto": "Definição de área de construção e de índice de utilização.",
+   "como_resolver": "Confirmar com a câmara qual o quadro de conceitos usado na apreciação."
+  },
+  {
+   "artigo": "Aviso 16092/2026",
+   "questao": "A 2.ª alteração do PDM está em elaboração. Não foi possível ler o aviso.",
+   "leituras_possiveis": [
+    "Mero início de procedimento com participação preventiva",
+    "Inclui medidas preventivas ou suspensão parcial"
+   ],
+   "impacto": "Pode condicionar licenciamentos nas áreas visadas.",
+   "como_resolver": "Ler o aviso no DR (página com JavaScript) e os termos de referência no sítio do município."
+  }
+ ],
+ "designacoes_crus_sem_regra": [],
+ "autocritica": "Li todos os 94 artigos da extração do repositório. Não li o artigo 60.º, o artigo da Sub-UOPG 11 nem os Anexos I a III, que não estão no ficheiro; tentei o DR mas a página exige JavaScript, o navegador não obteve aprovação e a chamada ao serviço de dados do DR foi bloqueada. Não li a 2.ª alteração (Aviso 16092/2026), os avisos de revogação e aprovação de PP, nem o Regulamento 746/2025: o que digo sobre eles vem do repositório. A referência ao Aviso 7671-B/2024 (PP Norte de Caxias) vem de um resultado de pesquisa web e não foi verificada. A ligação entre designações CRUS e Sub-UOPG é feita por inferência do texto (por exemplo Sub-UOPG 12 com habitacional de estruturação) e precisa da Planta de Ordenamento. Nos espaços verdes e de equipamentos de defesa classifiquei a capacidade privada como nula por leitura dos arts. 19.º, 26.º e 35.º, sem norma que o diga por essas palavras. A tabela não tem um único índice aplicável ao prédio porque o regulamento não o tem: a app não pode calcular m² nem fogos em Oeiras só com a área da parcela. As linhas e os números de linha de index.html referem-se à cópia lida em 2026-12-16."
+}

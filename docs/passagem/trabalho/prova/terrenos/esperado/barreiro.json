@@ -1,0 +1,421 @@
+{
+ "municipio": "barreiro",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "Deliberação n.º 1648/2024 (republicação do PDM de 1994)",
+  "texto": "data/legal-sections/1648-2024-901016934.json",
+  "pdf": "https://files.diariodarepublica.pt/2s/2024/12/248000000/0033300491.pdf"
+ },
+ "notas_gerais": [
+  "Fichas das UOPG: prova/barreiro/barreiro-uopg-validadas.json; geometria das UOPG: prova/barreiro/barreiro-uopg.geojson (derivada da planta da câmara).",
+  "A perigosidade de incêndio da DGT (srup_perigosidade_inc_rural) é a carta do PMDFCI ao abrigo do DL 124/2006. O art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados rurais, nas APPS das classes alta e muito alta; a delimitação final das APPS depende da adaptação sub-regional. Em solo urbano não há interdição.",
+  "Servidões militares do Aeródromo do Montijo e faixas de estradas indicadas nas fichas não têm geometria pública; a ficha deve citá-las como 'indicadas na ficha da UOPG, por confirmar na planta de condicionantes'."
+ ],
+ "lotes": [
+  {
+   "id": "barreiro-01",
+   "tipo": "urbano habitacional em AUGI",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços urbanos · Habitação em área de reconversão (UHR) · UOPG 131 Rabicha/Cabeço Verde",
+    "fonte": "CRUS fid 15180 (depósito 03.15.04.00/OA-94.PD); arts. 6.º e 7.º; ficha UOPG 131"
+   },
+   "regras": {
+    "resposta": "Lote habitacional: 2 pisos e no máximo 2 fogos; implantação até 40 % do lote e nunca mais de 250 m²; afastamentos 4 m à frente, 3 m laterais e 6 m ao tardoz; cave só se a topografia o permitir; comércio admitido no 1.º piso com acesso independente. Gestão da UOPG por plano de pormenor.",
+    "artigos": [
+     "10.º, n.os 3, 6, 7 e 8",
+     "ficha UOPG 131"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI Quinta Domingos Ramos (DGT): reconversão pela Lei 91/95; a edificação depende do título de reconversão",
+     "Perigosidade de incêndio muito baixa (sem efeito em solo urbano)"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "Faixa de proteção à EN 11-2",
+     "nó de Santo António",
+     "traçados das variantes à EN 11-2 e EM 510"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "perigosidade de inundação do PDM"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum plano em vigor no local (SNIT só tem o PP da Quinta da Lomba no concelho). A ficha prevê plano de pormenor para a UOPG 131, não publicado.",
+    "fonte": "SNIT GetInstrumentsAsync + WMS Limite_do_IGT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: AUGI sem alvará de reconversão identificado nas fontes públicas.",
+    "pedir": "Certidão do processo de reconversão da AUGI Quinta Domingos Ramos (alvará ou deliberação), Câmara do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Se o terreno for um lote habitacional do título de reconversão: implantação máx. 250 m² (40 % de 1200 = 480, limitado a 250), 2 pisos ≈ 500 m² de construção acima do solo, 2 fogos. Sem título, nenhum número é um direito.",
+    "calculo": "min(0,40 × 1200; 250) × 2 pisos",
+    "teto_da_unidade": "UOPG 131: limite de 560 fogos (1991: 165)"
+   },
+   "estacionamento": {
+    "resposta": "2 lugares no interior do lote (1 por fogo); mais 1 lugar público por cada 30 m² de atividades económicas, se houver.",
+    "artigos": [
+     "24.º, n.os 1 e 2"
+    ]
+   },
+   "reuniao_camara": "sim: AUGI e plano de pormenor previsto",
+   "duvidas": [
+    "Se o terreno não coincidir com um lote do projeto de reconversão, a capacidade é a que o título atribuir."
+   ]
+  },
+  {
+   "id": "barreiro-02",
+   "tipo": "urbano · equipamento",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Equipamento em área consolidada (UEQ) · UOPG 39 Novo Hospital Distrital do Barreiro",
+    "fonte": "CRUS; arts. 7.º e 19.º; ficha UOPG 39"
+   },
+   "regras": {
+    "resposta": "Reserva para equipamento coletivo. Até à aquisição do terreno não são permitidas construções nem ampliações, abate de árvores ou movimentação de terras. Sem habitação (limite da ficha: 0 fogos).",
+    "artigos": [
+     "19.º",
+     "20.º",
+     "ficha UOPG 39"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do heliporto do Hospital do Barreiro (Portaria 508/85)",
+     "Perigosidade de incêndio baixa (sem efeito em solo urbano)"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "Servidão militar do Aeródromo do Montijo",
+     "Faixa de proteção ao IC 21"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum."
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (reserva de equipamento)."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² e 0 fogos para uso privado; edificação só para o equipamento previsto.",
+    "calculo": "art. 20.º"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável a habitação. O regulamento não fixa dotação para equipamentos de saúde (arts. 23.º a 29.º).",
+    "artigos": [
+     "23.º a 29.º"
+    ]
+   },
+   "reuniao_camara": "não para edificar (é reserva); sim se se pretender saber da aquisição",
+   "duvidas": []
+  },
+  {
+   "id": "barreiro-03",
+   "tipo": "urbano · indústria em reconversão",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável transitório na CRUS) · Espaço industrial em área de reconversão (IR) · UOPG 149 Zona Industrial de Coina",
+    "fonte": "CRUS; arts. 7.º, 12.º e 13.º; ficha UOPG 149"
+   },
+   "regras": {
+    "resposta": "Lote até 2 000 m²: implantação até 60 %, impermeabilização até 85 %, afastamento de 5 m a cada limite (salvo geminação), máximo 2 pisos e 9 m de cércea, plano a 45.º para o lote vizinho, até 2 fogos para vigilância. Na operação, os lotes não podem somar mais de 50 % da área. A ficha manda gerir a UOPG por plano de pormenor.",
+    "artigos": [
+     "13.º, n.os 1 a 8",
+     "ficha UOPG 149"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio média (sem efeito em solo urbano)"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "Servidão militar do Aeródromo do Montijo",
+     "faixas de proteção ao IP 1 e EN 10",
+     "linha férrea Pinhal Novo-Siderurgia"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum em vigor; plano de pormenor previsto na ficha."
+   },
+   "loteamentos": {
+    "resposta": "Não determinável a partir de fontes públicas.",
+    "pedir": "Planta de loteamentos da Zona Industrial de Coina, Câmara do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Num lote de 30 × 40 m: implantação 600 m² (os afastamentos de 5 m deixam 20 × 30 m, abaixo dos 60 % = 720 m²), 2 pisos ≈ 1 200 m² de construção; 0 fogos (até 2 de vigilância). Só vale se o terreno for um lote constituído; uma parcela por lotear perde 50 % para a operação.",
+    "calculo": "(30−10) × (40−10) × 2 pisos"
+   },
+   "estacionamento": {
+    "resposta": "12 lugares para pessoal e visitantes (1 por 100 m² de área bruta de construção), pelo menos 30 % fora do lote; cargas e descargas de pesados dentro do lote.",
+    "artigos": [
+     "29.º"
+    ],
+    "calculo": "1 200 / 100 = 12"
+   },
+   "reuniao_camara": "sim: confirmar se o terreno é lote e se há plano de pormenor em preparação",
+   "duvidas": [
+    "O arredondamento dos lugares não está no regulamento (aqui o valor é exato).",
+    "A CRUS chama-lhe 'urbanizável transitório'; a aplicabilidade do regime de solo urbanizável depois do art. 199.º do RJIGT não foi confirmada."
+   ]
+  },
+  {
+   "id": "barreiro-04",
+   "tipo": "solo rústico · florestal",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço florestal (FLR) · UOPG 158 Pinhal da Malhada (correspondência provável, área −7 %)",
+    "fonte": "CRUS; arts. 14.º e 15.º"
+   },
+   "regras": {
+    "resposta": "Prédio com menos de 2 000 m²: só instalações de apoio agrícola ou pecuário (índice 0,03, 1 piso). Habitação não admitida. Loteamento interdito.",
+    "artigos": [
+     "14.º, n.º 4",
+     "15.º, n.os 2, 4 e 5"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio alta (carta DFCI da DGT): em solo rústico, o art. 60.º do DL 82/2021 interdita obras de edificação nas APPS das classes alta e muito alta, salvo as exceções do n.º 2"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "linha de caminho de ferro Pinhal Novo-Campolide em projeto",
+     "linhas de alta tensão"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum."
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (loteamento interdito)."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Habitação: 0 m², 0 fogos. Apoio agrícola: até 36 m² (0,03 × 1 200), 1 piso, e mesmo isso sujeito ao regime de incêndio.",
+    "calculo": "0,03 × 1 200"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada (REN por confirmar em solo rústico: o concelho não tem carta vetorial)",
+   "duvidas": [
+    "A carta de perigosidade publicada pela DGT é a do DL 124/2006; confirmar a APPS em vigor (DL 82/2021, adaptação sub-regional)."
+   ],
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-17",
+    "motivo": "Decisão do coordenador: vale a especificação auditada da reunião na câmara (REN por confirmar em solo rústico: o concelho não tem carta vetorial)."
+   }
+  },
+  {
+   "id": "barreiro-06",
+   "tipo": "fronteira entre classes (militar | florestal)",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Duas classes: 609 m² Espaço militar (UOPG 118 Escola de Fuzileiros Navais) e 591 m² Espaço florestal (UOPG 141 Mata Nacional da Machada).",
+    "fonte": "CRUS; art. 6.º; fichas 118 e 141"
+   },
+   "regras": {
+    "resposta": "Parte militar: uso exclusivo militar. Parte florestal: art. 15.º (prédio < 2 000 m², só apoio agrícola).",
+    "artigos": [
+     "6.º",
+     "15.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Regime florestal: Mata Nacional da Machada (DGT) em 991 m²",
+     "Perigosidade de incêndio baixa e sem classe"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "servidões militares (Aeródromo do Montijo, Vale do Zebro, CINCIBERLANT)",
+     "RAN e REN indicadas na ficha 141, por confirmar (a DGT não tem REN vetorial do Barreiro; a ausência não prova nada)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum."
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 fogos e nenhuma construção privada para habitação. Parte militar (609 m²): uso militar. Parte florestal (591 m², regime florestal): só construção de apoio agrícola/florestal (art. 15.º, prédio < 2000 m²), com parecer do ICNF.",
+    "partes": [
+     {
+      "parte": "espaço militar (urbano)",
+      "area_m2": 609,
+      "resposta": "0 (uso militar)"
+     },
+     {
+      "parte": "espaço florestal (rústico)",
+      "area_m2": 591,
+      "resposta": "0 fogos; só apoio agrícola/florestal"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Mantido «0 fogos» (o número é para habitação), com a resposta por parte; a afirmação «terreno do Estado» passa a nota (Mata Nacional em regime florestal total pressupõe terreno público, mas a camada não o prova)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada (REN por confirmar: a DGT não tem REN vetorial do Barreiro e a ficha UOPG 141 indica REN e RAN)",
+   "duvidas": [],
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m² e 0 fogos (terreno do Estado: militar e mata nacional)."
+   },
+   "reuniao_camara_original": "não"
+  },
+  {
+   "id": "barreiro-07",
+   "tipo": "urbano · estrutura verde com RAN",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço verde de recreio e lazer e de proteção e enquadramento (VPR) · UOPG 42 Parque dos Casquilhos",
+    "fonte": "CRUS; arts. 14.º e 16.º; ficha UOPG 42"
+   },
+   "regras": {
+    "resposta": "Só estruturas de apoio à atividade cultural, recreativa e desportiva, depois de um projeto de conjunto para a UOPG. Loteamento interdito.",
+    "artigos": [
+     "14.º, n.º 4",
+     "16.º",
+     "ficha UOPG 42"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN (RCM 26/94) em todo o lote: utilização não agrícola só com parecer prévio da entidade regional da RAN (DL 73/2009)"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "REN",
+     "servidão militar do Aeródromo do Montijo",
+     "linha de AT LI 60-03"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum em vigor; a ficha prevê plano de pormenor para o Parque Municipal."
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (loteamento interdito)."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de habitação ou comércio, 0 fogos."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "A ficha refere REN; a cópia da DGT não a mostra neste lote. Confirmar na planta de condicionantes."
+   ]
+  },
+  {
+   "id": "barreiro-08",
+   "tipo": "urbanizável · expansão com loteamento antigo",
+   "area_m2": 500,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável transitório na CRUS) · Habitação em área de expansão (UZH) · UOPG 70 Quinta das Canas",
+    "fonte": "CRUS; art. 11.º; ficha UOPG 70"
+   },
+   "regras": {
+    "resposta": "Índices da ficha para a unidade inteira (superfície bruta 11,95 ha): ib 0,85, p 25 %, Db 64 F/ha, Dlq 82 F/ha, máx. 765 fogos, cércea até 8 pisos (art. 9.º, n.º 3). Gestão por alteração ao plano de pormenor; moradias de 2 pisos na zona do loteamento de 1949.",
+    "artigos": [
+     "11.º",
+     "9.º, n.º 3",
+     "ficha UOPG 70"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio muito baixa (sem efeito)"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "Servidão militar do Aeródromo do Montijo",
+     "faixa de proteção ao equipamento escolar (UOPG 69)"
+    ]
+   },
+   "planos": {
+    "resposta": "A ficha refere um plano de pormenor a alterar, que não consta do SNIT. Não determinável.",
+    "pedir": "Plano de pormenor da Quinta das Canas e respetiva vigência, Câmara do Barreiro"
+   },
+   "loteamentos": {
+    "resposta": "Loteamentos antigos referidos na ficha (1949, alvará de 31-05-1973, ocupação de 06-03-1980); sem geometria pública.",
+    "pedir": "Planta do loteamento e alvarás aplicáveis ao terreno"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Os índices aplicam-se à UOPG, não a cada parcela. Uma repartição proporcional daria 425 m² e 3 fogos para 500 m², mas não é um direito do proprietário.",
+    "calculo": "500 × 0,85 = 425 m²; 0,05 ha × 64 = 3,2 fogos (só indicativo)"
+   },
+   "estacionamento": {
+    "resposta": "1,5 lugares por fogo (habitacional) e 1 lugar por 30 m² de comércio e serviços (público).",
+    "artigos": [
+     "25.º",
+     "ficha UOPG 70"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Regime do solo urbanizável depois do RJIGT de 2015 por confirmar."
+   ]
+  },
+  {
+   "id": "barreiro-09",
+   "tipo": "urbano em zona inundável",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Habitação em área consolidada (UHC), segundo a CRUS. A planta das UOPG põe o lote na UOPG 12 Quimiparque, cuja ficha é de espaço industrial de reconversão (IR).",
+    "fonte": "CRUS; art. 9.º; ficha UOPG 12"
+   },
+   "regras": {
+    "resposta": "Se UHC: cércea até 8 pisos (salvo ficha), cérceas pela predominante. A ficha 12 manda aplicar os arts. 12.º e 13.º até haver PU. Em ambos os casos prevalecem as normas de inundação do cap. VI: sem caves, sem quartos abaixo da cota de cheia, soluções que não aumentem a perigosidade.",
+    "artigos": [
+     "9.º, n.os 2, 3 e 13",
+     "59.º",
+     "62.º",
+     "ficha UOPG 12"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Zona inundável APA (cheia de 20, 100 e 1 000 anos)",
+     "Perigosidade de inundação baixa/muito baixa do PDM (ARPSI do Tejo)",
+     "Servidão aeronáutica do Aeroporto de Lisboa e área de desobstrução da Base Aérea n.º 6"
+    ],
+    "indicadas_na_ficha_sem_geometria": [
+     "Jurisdição da APL",
+     "servidão militar do Aeródromo do Montijo"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum em vigor; PU da Quimiparque previsto na ficha 12 (não publicado no SNIT)."
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "A classe do ponto diverge entre a CRUS e a ficha da UOPG; nenhum número até confirmar a planta de ordenamento.",
+    "pedir": "Planta de ordenamento à escala do local e informação sobre o PU da Quimiparque"
+   },
+   "estacionamento": {
+    "resposta": "Se UHC: 1 lugar por fogo e 1 por 30 m² de atividades económicas (art. 23.º). Se industrial: 1 por 100 m² (art. 29.º).",
+    "artigos": [
+     "23.º",
+     "29.º"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Divergência CRUS (UHC) / ficha UOPG 12 (IR): é exatamente o caso em que a ficha deve parar e pedir a planta."
+   ]
+  }
+ ]
+}

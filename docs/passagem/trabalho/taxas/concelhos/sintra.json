@@ -1,0 +1,187 @@
+{
+ "municipio": "sintra",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento Municipal da Urbanização e Edificação de Sintra (RMUE) 2025, Capítulo VII (taxas e compensações); taxas administrativas gerais no RTTORMS (Regulamento de Taxas e Outras Receitas Municipais de Sintra)",
+  "publicacao": "Aviso n.º 15347/2025/2, DR 2.ª série (junho de 2025; AM 27-05-2025; Edital 382/2025); entra em vigor 5 dias após publicação",
+  "url_oficial": "https://cloud.cm-sintra.pt/s/tpsdeJM2L2yysdg",
+  "data_vigor": "5 dias após publicação em DR (junho 2025)",
+  "versao_valores_ano": 2025,
+  "notas_atualizacao": "Cc (valor médio de construção por m2, art. 39.º CIMI) é fixado anualmente por portaria: 570 EUR/m2 em 2026 (Portaria 471/2025/1). V do estacionamento (8 000/5 000) revisto bienalmente. A tabela do RTTORMS (taxas fixas administrativas) 2026 não foi analisada. TRIU e compensações do RMUE são fórmulas indexadas a Cc (570 EUR/m2 em 2026, Portaria 471/2025/1): não há tabela 2026 de valores fixos para a TRIU; os arts. 135.º-140.º foram verificados no texto do PDF oficial (cloud.cm-sintra.pt/s/tpsdeJM2L2yysdg, 179 pág.)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TRIU - Taxa pela realização, manutenção e reforço das infraestruturas urbanísticas",
+  "formula_texto": "TRIU = 0,01 x Ac x Cc x Kd x KL1 x KL2 x Ku (art. 136.º n.º 1). Ac = área de construção em m2 (exceto a destinada a estacionamento); Cc = valor médio de construção por m2 (portaria CIMI); Kd coeficiente de dimensão; KL1 localização por zona do concelho; KL2 localização em perímetro urbano; Ku fator de utilização. Art. 135.º n.º 4: em alteração de loteamento com aumento de área, a TRIU incide sobre a Ac ampliada e o Kd é o da área total final da operação. N.º 5: mudança de uso que gere impacte relevante: diferença entre o valor do uso proposto e o do existente, sobre a totalidade da Ac.",
+  "artigo": "arts. 135.º a 137.º RMUE 2025",
+  "formula_executavel": {
+   "expr": "TRIU = 0.01*Ac*Cc*Kd*KL1*KL2*Ku ; Kd calculado sobre a Ac total (ou, em alteração de loteamento, sobre a área total final); Ac = só área ampliada/alterada nas ampliações (art. 135.º n.os 2-4)",
+   "variaveis": {
+    "Ac": "área de construção m2 (sem estacionamento)",
+    "Cc": "570 EUR/m2 em 2026",
+    "Kd": "0-500: 1,00; 500-1000: 1,25; 1000-2000: 1,50; 2000-5000: 1,75; >=5000: 2,00 (texto: «Até 500 = 1,00; >=500 e até 1.000 = 1,25; >=1.000 e até 2.000 = 1,50; >=2.000 e até 5.000 = 1,75; >=5.000 = 2,00»: limites sobrepostos, assumido [a, b[ )",
+    "KL1": "Zona A 2,0; Zona B 1,0",
+    "KL2": "dentro de perímetro urbano 1,0; fora 1,5",
+    "Ku": "por zona e uso (ver coeficientes)",
+    "Ac_final": "opcional (art. 135.º n.º 4, alteração de loteamento com aumento de área): área total final da operação, só para determinar Kd; a taxa incide apenas sobre Ac (área ampliada)"
+   }
+  },
+  "coeficientes": {
+   "Kd": {
+    "ate_500": 1.0,
+    "500_a_1000": 1.25,
+    "1000_a_2000": 1.5,
+    "2000_a_5000": 1.75,
+    "5000_ou_mais": 2.0
+   },
+   "KL1": {
+    "zona_A_sul_e_nascente_CREL_e_Casal_de_Cambra": 2.0,
+    "zona_B_norte_e_poente_CREL": 1.0
+   },
+   "KL2": {
+    "dentro_perimetro_urbano": 1.0,
+    "fora": 1.5
+   },
+   "Ku_zona_A": {
+    "habitacao": 1.0,
+    "comercio": 3.0,
+    "industria_armazem_servicos": 0.3,
+    "turismo": 0.2,
+    "agricultura_equipamento": 0.0
+   },
+   "Ku_zona_B": {
+    "habitacao": 1.25,
+    "comercio": 12.0,
+    "industria_armazem_servicos": 0.6,
+    "turismo": 0.2,
+    "agricultura_equipamento": 0.0
+   }
+  },
+  "valores_eur_m2": {
+   "nota": "Derivado: habitação zona A, Kd=1, urbano, Cc=570: 0,01 x 570 x 2 = 11,40 EUR/m2; zona B: 0,01 x 570 x 1,25 = 7,125 EUR/m2 (x Kd)."
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Promotor realiza/reforça infraestruturas por sua conta (contrato)",
+    "efeito": "dispensa ou redução até ao valor das obras validadas (sem devolução da diferença)",
+    "artigo": "art. 137.º n.os 2-9"
+   },
+   {
+    "condicao": "Núcleos históricos e ARU",
+    "efeito": "reduções previstas no RTTORMS / regimes especiais (não detalhados)",
+    "artigo": "arts. 131.º-132.º"
+   },
+   {
+    "condicao": "Edificação que mantém parâmetros de loteamento anterior (mesmo caducado)",
+    "efeito": "não é impacte relevante para novas cedências",
+    "artigo": "art. 11.º n.º 1 (2.º grupo)"
+   }
+  ],
+  "atualizacao_anual": "Cc atualizado anualmente por portaria CIMI (art. 39.º); restantes parâmetros fixos no regulamento.",
+  "incidencia": "Operações de impacte relevante (>=15 frações, comércio >1000 m2, postos de combustível, Ac >5000 m2, turismo >=80 camas), loteamentos e impacte semelhante a loteamento (arts. 11.º e 12.º); ampliações e alterações de uso só sobre a área ampliada/alterada (art. 135.º n.os 2-5)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "art. 139.º (cedências verdes/equipamentos/habitação pública), art. 138.º (estacionamento), art. 140.º (espécie)",
+  "formula_texto": "CCC = Acd x KL x Cc x Ku. Acd = áreas que, pelos parâmetros do IGT aplicável, não são cedidas (m2); KL: Zona A 0,25; Zona B 0,20; Zona Urbana Consolidada (art. 91.º PDM) 0,15; Cc = valor médio de construção por m2 (CIMI); Ku por uso e zona.",
+  "formula_executavel": {
+   "expr": "CCC = Acd*KL*Cc*Ku ; estacionamento: TCCE = EF*V (V=8000 zona A, 5000 zona B) ou EF*V*KL (art. 33.º; KL 0,8 A / 0,6 B)",
+   "variaveis": {
+    "Acd": "m2 não cedidos",
+    "KL": "0,25 / 0,20 / 0,15",
+    "Cc": "570 EUR/m2 (2026)",
+    "Ku": "ver tabela",
+    "EF": "lugares de estacionamento em falta (Anexo III)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "IGT aplicável (PDM de Sintra) e, supletivamente, Capítulo VI do RMUE (não extraídos)."
+  },
+  "numerario_ou_especie": "Preferencialmente numerário; espécie excecional, aceite pelo Município (entrega de prédios, lotes, edifícios, frações), valor igual ao da compensação (art. 140.º)",
+  "valor_m2_ou_indice": "Ku_zona_A: habitação 0,4; comércio 0,5; armazém/logística 0,35; indústria 0,25; serviços 0,3; turismo 0,4; equipamentos 0,2; agricultura 0,15. Ku_zona_B: habitação 0,3; comércio 0,5; armazém 0,25; indústria 0,15; serviços 0,2; turismo 0,25; equipamentos 0,125; agricultura 0,1. Ex. zona A habitação: 0,25 x 570 x 0,4 = 57,00 EUR/m2.",
+  "fonte_parametros": "RMUE Capítulo VI (parâmetros) e IGT/PDM; Portaria 216-B/2008 não confirmada",
+  "notas": "Cálculo exclui estacionamento e áreas técnicas em cave; coeficientes do uso principal aplicados à totalidade (art. 139.º n.º 3). Em AUGI exclui áreas legalizáveis com mais de 15 anos."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TRIU: 1200 m2 ABC habitação, zona A, dentro de perímetro urbano (Cc=570)",
+   "entradas": {
+    "Ac": 1200,
+    "Cc": 570,
+    "Kd": 1.5,
+    "KL1": 2,
+    "KL2": 1,
+    "Ku": 1
+   },
+   "esperado_eur": 20520,
+   "calculo_passo_a_passo": "0,01 x 1200 x 570 = 6 840; x1,5 = 10 260; x2 = 20 520,00 EUR. (Escolhidos 1200 m2 para evitar a ambiguidade Kd nos limites 1000 e 2000.)"
+  },
+  {
+   "nome": "TRIU: alteração de loteamento com 400 m2 de ampliação (habitação, zona B, urbano), área final 1500 m2 (Kd=1,5)",
+   "entradas": {
+    "Ac": 400,
+    "Ac_final": 1500,
+    "Cc": 570,
+    "Kd": 1.5,
+    "KL1": 1,
+    "KL2": 1,
+    "Ku": 1.25
+   },
+   "esperado_eur": 4275,
+   "calculo_passo_a_passo": "art. 135.º n.º 4: Kd pela área final 1500 m2 = 1,5; 0,01 x 400 x 570 = 2 280; x1,5 = 3 420; x1 x1 x1,25 = 4 275,00 EUR."
+  },
+  {
+   "nome": "Compensação cedências: 500 m2 não cedidos, habitação, zona A",
+   "entradas": {
+    "Acd": 500,
+    "KL": 0.25,
+    "Cc": 570,
+    "Ku": 0.4
+   },
+   "esperado_eur": 28500,
+   "calculo_passo_a_passo": "500 x 0,25 = 125; x 570 = 71 250; x 0,4 = 28 500,00 EUR."
+  }
+ ],
+ "incertezas": [
+  "Limites de Kd sobrepostos no texto (500, 1.000, 2.000, 5.000 aparecem como 'até' e 'superior ou igual'): assumido intervalo [a, b[.",
+  "Parâmetros de cedência (Capítulo VI do RMUE / PDM) não extraídos.",
+  "Taxas administrativas do RTTORMS 2026 não analisadas (não fazem parte da TRIU); zonas A/B definidas por planta (Anexo I, art. 8.º).",
+  "Cc 2026 = 570 EUR/m2 (Portaria 471/2025/1) obtido em fontes secundárias (Garrigues, RTP, idealista).",
+  "Art. 135.º n.º 5 (mudança de uso: diferença entre usos sobre Ac total) não implementado no testar.py; modelado só em texto.",
+  "A TRIU só incide em impacte relevante, loteamento ou impacte semelhante (art. 135.º n.º 1, arts. 11.º-12.º): condição de entrada na app."
+ ],
+ "fontes": [
+  "https://cloud.cm-sintra.pt/s/tpsdeJM2L2yysdg",
+  "https://cm-sintra.pt/informacoes-e-servicos/regulamentos-municipais/urbanismo-e-obras/regulamento-municipal-de-urbanizacao-e-edificacao-de-sintra",
+  "https://vlex.pt/vid/aviso-n-15347-2025-1082852175",
+  "https://www.garrigues.com/pt/pt-PT/news/valor-medio-construcao-metro-quadrado-efeitos-imi-vigorar-no-ano-2026"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "correto",
+  "notas": [
+   "Publicado DR 2.ª s. n.º 117, 20-06-2025, vigor 25-06-2025. Sobreposição de limites de Kd é real. Art. 135.º n.º 4 (Kd sobre a área final) não modelado."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "Art. 135.º n.º 4 verificado no texto do RMUE e modelado (campo Ac_final para Kd; exemplo 2 passa a cobrir alteração de loteamento).",
+    "Fórmula art. 136.º, Kd, KL1, KL2, Ku e art. 139.º (KL, Ku) reconfirmados literalmente no PDF oficial.",
+    "Tabela 2026: a TRIU de Sintra não tem tabela de valores fixos (indexada a Cc=570)."
+   ],
+   "em_falta": [
+    "parâmetros de cedência do PDM/RMUE Cap. VI",
+    "taxas do RTTORMS 2026"
+   ]
+  },
+  "auditoria_2": {
+   "auditor": "Opus",
+   "data": "2026-12-18",
+   "notas": [
+    "A TRIU só incide em impacte relevante, loteamento ou impacte semelhante (art. 135.º n.º 1, arts. 11.º-12.º): condição de entrada na app."
+   ]
+  }
+ }
+}

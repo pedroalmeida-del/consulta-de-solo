@@ -1,0 +1,282 @@
+{
+ "municipio": "odivelas",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "Aviso n.º 19978/2024 (PDM de Odivelas)",
+  "texto": "data/legal-sections/19978-2024-887067893.json"
+ },
+ "notas_gerais": [
+  "Regras conferidas com data/aml-pdm-parameter-rules.json (repo).",
+  "O SIG municipal explica as exclusões da REN com os números de alvará: fonte útil de loteamentos."
+ ],
+ "lotes": [
+  {
+   "id": "odivelas-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Nível 2 (EH2)",
+    "fonte": "CRUS fid 226311 (PDM 2024)"
+   },
+   "regras": {
+    "resposta": "Em loteamento ou operação de impacte relevante: IBU 0,55, ocupação 35 %, 45 fogos/ha, 4 pisos. Em obra avulsa: parâmetros médios da envolvente.",
+    "artigos": [
+     "26.º",
+     "22.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ],
+    "notas": [
+     "A REN da DGT marca 'Áreas de exclusão' (lotes de alvarás de Castelo Poente 03/02 e Tomada da Amoreira 03/04): não é REN"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Provavelmente dentro de loteamento: a exclusão da REN cita os alvarás 03/02 (Castelo Poente) e 03/04 (Tomada da Amoreira).",
+    "pedir": "Planta síntese do alvará aplicável, Câmara de Odivelas"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: se o lote for de alvará, vale o alvará; o IBU 0,55 (660 m², 5 fogos) só serve para loteamento novo."
+   },
+   "estacionamento": {
+    "resposta": "Unifamiliar 1/2/3 lugares por fogo (<100, 100–250, >250 m²); multifamiliar a partir de 1 lugar por fogo T0/T1; +20 % públicos.",
+    "artigos": [
+     "51.º, n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "odivelas-02",
+   "tipo": "urbano atividades económicas",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas consolidados (AE1)",
+    "fonte": "CRUS fid 226408"
+   },
+   "regras": {
+    "resposta": "IBU 0,70 e ocupação 50 %; serviços até 6 pisos; naves 20 m; indústria/armazém exclusivo 5 m³/m² e ocupação 60 % (regimes alternativos, não cumulativos).",
+    "artigos": [
+     "29.º, n.º 4",
+     "22.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Linha de muito alta tensão: 1121 m² do lote na servidão (parecer da REN, SA)",
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Pela regra: 840 m² (0,70 × 1200), implantação 600 m²; quase todo o lote sob a linha de MAT, o que pode impedir construir."
+   },
+   "estacionamento": {
+    "resposta": "Anexo VII por uso.",
+    "artigos": [
+     "51.º"
+    ]
+   },
+   "reuniao_camara": "sim (linha MAT)"
+  },
+  {
+   "id": "odivelas-03",
+   "tipo": "urbanizável",
+   "nota": "Sem solo urbanizável no PDM de Odivelas (2024)."
+  },
+  {
+   "id": "odivelas-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaços florestais de recreio e valorização da paisagem (Região Saloia)",
+    "fonte": "CRUS fid 226466"
+   },
+   "regras": {
+    "resposta": "Sem nova habitação; edificado existente só legalização/alteração; usos do Anexo III.",
+    "artigos": [
+     "18.º, n.os 4 a 8",
+     "16.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Portaria 7/2016): cabeceiras de linhas de água em todo o lote",
+     "Perigosidade de incêndio média (DGT); classe 4 no PMDFCI municipal em 475 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de construção nova."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "odivelas-05",
+   "tipo": "aglomerado rural",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerado rural",
+    "fonte": "CRUS fid 226297"
+   },
+   "regras": {
+    "resposta": "Utilização 0,25, ocupação 20 %, 12 fogos/ha, 2 pisos, impermeabilização 40 %; destaque com parcela mínima 1000 m².",
+    "artigos": [
+     "19.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ],
+    "notas": [
+     "REN excluída ('Aglomerado rural anterior ao PDM de Loures'): não é REN"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "300 m² de construção (0,25 × 1200), implantação 240 m², 1 fogo (12/ha × 0,12 = 1,4), 2 pisos.",
+    "calculo": "0,25 × 1200; 0,20 × 1200"
+   },
+   "estacionamento": {
+    "resposta": "Unifamiliar 1/2/3 lugares por fogo (<100, 100–250, >250 m²); multifamiliar a partir de 1 lugar por fogo T0/T1; +20 % públicos.",
+    "artigos": [
+     "51.º, n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "Aglomerado rural fora do art. 60.º do DL 82/2021 (interdição não se aplica), mas a perigosidade não foi verificada no detalhe."
+   ]
+  },
+  {
+   "id": "odivelas-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "600 m² EH2 (solo urbano); 600 m² espaços florestais de recreio (solo rústico)",
+    "fonte": "CRUS fids 226255 e 226262"
+   },
+   "regras": {
+    "resposta": "Cada parte com o seu regime (arts. 26.º e 18.º).",
+    "artigos": [
+     "26.º",
+     "18.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade média em 346 m²",
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: duas classes; a parte florestal não edifica."
+   },
+   "estacionamento": {
+    "resposta": "Unifamiliar 1/2/3 lugares por fogo (<100, 100–250, >250 m²); multifamiliar a partir de 1 lugar por fogo T0/T1; +20 % públicos.",
+    "artigos": [
+     "51.º, n.º 3",
+     "Anexo VII"
+    ]
+   },
+   "reuniao_camara": "recomendada"
+  },
+  {
+   "id": "odivelas-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "992 m² Espaço verde; 208 m² EH2 (solo urbano)",
+    "fonte": "CRUS fids 226360 e 226311"
+   },
+   "regras": {
+    "resposta": "Espaço verde: só instalações de apoio até 4 m e 2,5 % de impermeabilização.",
+    "artigos": [
+     "28.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em 996 m² (Portaria 7/2016)",
+     "Reserva de solo municipal n.º 4 em 268 m²",
+     "Perigosidade média em 730 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Parte em lotes dos alvarás 03/02 e 03/04 (exclusão de REN)."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Parte verde (992 m², em REN): 0 para uso privado (só apoio até 4 m e 2,5 % de impermeabilização). Parte habitacional EH2 (208 m², excluída da REN): parâmetros dos alvarás 03/02 e 03/04, se não estiver na reserva de solo n.º 4 (268 m² no terreno), que exige unidade de execução (art. 39.º, n.º 4).",
+    "partes": [
+     {
+      "parte": "espaço verde (REN)",
+      "area_m2": 992,
+      "resposta": "0"
+     },
+     {
+      "parte": "espaço habitacional nível 2 (exclusão da REN)",
+      "area_m2": 208,
+      "resposta": "parâmetros do alvará 03/02 ou 03/04"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Era «sim, 0»: 208 m² (17 %) não é residual, está excluído da REN e pertence a lotes de alvará."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "sim (reserva de solo: unidade de execução, art. 39.º, n.º 4; duas zonas e alvará)",
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado na parte verde; a parte EH2 (208 m²) é residual."
+   },
+   "reuniao_camara_original": "não"
+  }
+ ]
+}

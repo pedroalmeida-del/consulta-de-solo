@@ -1,0 +1,244 @@
+{
+ "id": "almada-perimetro",
+ "municipio": "almada",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -9.212035249829615,
+     38.633483638029745
+    ],
+    [
+     -9.212043350916778,
+     38.6340240410997
+    ],
+    [
+     -9.21284715055468,
+     38.63401662502155
+    ],
+    [
+     -9.212839043435116,
+     38.6334762220941
+    ],
+    [
+     -9.212035249829615,
+     38.633483638029745
+    ]
+   ]
+  ]
+ },
+ "factos": {
+  "area_lote_m2": 4200.0,
+  "crus": [
+   {
+    "fid": 18025,
+    "designacao": "Espaço urbano e urbanizável - Espaço de vocação turística previsto não programado",
+    "classe": "Solo Urbano",
+    "categoria": "Espaço de Uso Especial - Turístico",
+    "data": "1997-01-14",
+    "deposito": "03.15.03.00/OB-98.PD",
+    "escala": "1/10000",
+    "area_m2": 1153.8
+   },
+   {
+    "fid": 18078,
+    "designacao": "Espaço não urbano - Espaço verde de protecção e enquadramento",
+    "classe": "Solo Rústico",
+    "categoria": "Espaço Natural e Paisagístico",
+    "data": "1997-01-14",
+    "deposito": "03.15.03.00/OB-98.PD",
+    "escala": "1/10000",
+    "area_m2": 3046.2
+   }
+  ],
+  "crus_vizinhas_15m": [],
+  "subzonas": [
+   {
+    "camada": "qualificacao",
+    "rotulo": "Espaços não Urbanos - Verde Protecção e Enquadramento",
+    "area_m2": 1308.0
+   },
+   {
+    "camada": "qualificacao",
+    "rotulo": "Espaços Urbanos e Urbanizáveis - Vocação Turística Previsto Não Programado",
+    "area_m2": 2882.8
+   },
+   {
+    "camada": "qualificacao",
+    "rotulo": "Unidade Operativa de Planeamento e Gestão",
+    "subzona": "unop",
+    "area_m2": 4200.0
+   }
+  ],
+  "condicionantes": {
+   "REN (DGT/SRUP)": [
+    {
+     "area_m2": 2370.4,
+     "atributos": {
+      "designacao": "DELIMITAÇÃO DA REN DO CONCELHO - 2ª ALTERAÇÃO SIMPLIFICADA",
+      "tipologia": "Reserva Ecológica Nacional",
+      "municipio": "ALMADA",
+      "serv_lei": "AVISO 19707/2021",
+      "serv_data": "2021-10-20T00:00:00+00:00"
+     }
+    }
+   ],
+   "RAN (DGT/SRUP)": [],
+   "Cheia 100 anos fluvial (APA)": [],
+   "Cheia 100 anos costeira (APA)": [],
+   "Cheia 20 anos (APA)": [],
+   "Cheia 1000 anos (APA)": [],
+   "POC área (APA)": [],
+   "ZPE (ICNF)": [],
+   "ZEC/SIC (ICNF)": [],
+   "Área protegida (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {}
+    }
+   ],
+   "AUGI (DGT)": [],
+   "Regime florestal (DGT)": [],
+   "Rede rodoviária nacional": [],
+   "Rede ferroviária": [],
+   "Rede elétrica": [],
+   "Servidão aeronáutica": [],
+   "Defesa militar (zonas)": [],
+   "Perigosidade de incêndio rural": [
+    {
+     "area_m2": 1626.3,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Média"
+     }
+    },
+    {
+     "area_m2": 2573.7,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Baixa"
+     }
+    }
+   ],
+   "Áreas protegidas (SRUP)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "ÁREA DE PAISAGEM PROTEGIDA DA ARRIBA FÓSSIL DA COSTA DA CAPARICA",
+      "servidao": "ÁREAS PROTEGIDAS",
+      "tipologia": "ÁREAS PROTEGIDAS - ÁREA DE PAISAGEM PROTEGIDA",
+      "serv_lei": "DL 168/84"
+     }
+    }
+   ],
+   "ZPE (SRUP)": [],
+   "ZEC (SRUP)": [],
+   "Árvores de interesse público": []
+  },
+  "planos_snit": []
+ },
+ "esperado": {
+  "validacao": "classe, condicionantes, regras, planos, loteamentos, capacidade e estacionamento revistos à mão (Claude Opus 5.5, 17/12/2026, 2 auditorias); artigos marcados «confirmar» não lidos por inteiro",
+  "classe": {
+   "resposta": "3046 m² solo rústico · Espaço não urbano - Espaço verde de protecção e enquadramento (CRUS fid 18078, 1997-01-14) / 1154 m² solo urbano · Espaço urbano e urbanizável - Espaço de vocação turística previsto não programado (CRUS fid 18025, 1997-01-14)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "99.º a 102.º (turismo previsto não programado)",
+    "104.º e seguintes (verde de proteção e enquadramento — confirmar)"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "REN (DGT/SRUP): 2370 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Perigosidade de incêndio rural (Baixa/Média): só restringe fora do solo urbano (DL 82/2021, art. 60.º)"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Parte urbana é turística prevista não programada: a dotação de habitação não se aplica; regra de estacionamento para empreendimentos turísticos por confirmar no PDM. Parte rústica: não aplicável.",
+   "artigos": []
+  },
+  "reuniao_camara": "recomendada (REN/RAN por localizar, duas zonas, estudo de conjunto, exceção do PDM, UOPG)",
+  "documentos_pedir": [
+   {
+    "doc": "Extrato da planta de condicionantes (REN)",
+    "a_quem": "Câmara Municipal"
+   },
+   {
+    "doc": "Parecer",
+    "a_quem": "ICNF"
+   },
+   {
+    "doc": "Ficha/termos de referência da UOPG e estado do plano",
+    "a_quem": "Câmara Municipal"
+   }
+  ],
+  "reuniao_origem": "gerada pelo motor scripts/avaliar.py v2 (não é teste independente do motor; validar contra os lotes escritos à mão)"
+ },
+ "esperado_automatico_original": {
+  "validacao": "automatica (factos CRUS/REN/RAN/APA/ICNF/SRUP/SNIT reproduzíveis; artigos copiados dos lotes validados à mão com a mesma designação) — falta leitura humana",
+  "classe": {
+   "resposta": "3046 m² solo rústico · Espaço não urbano - Espaço verde de protecção e enquadramento (CRUS fid 18078, 1997-01-14) / 1154 m² solo urbano · Espaço urbano e urbanizável - Espaço de vocação turística previsto não programado (CRUS fid 18025, 1997-01-14)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": []
+  },
+  "condicionantes": {
+   "resposta": [
+    "REN (DGT/SRUP): 2370 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Perigosidade de incêndio rural: 4200 m²",
+    "Áreas protegidas (SRUP): 4200 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Habitação coletiva: 1 lugar/fogo (fogo até 150 m² e até T3); 2 lugares/fogo acima. O PDM não fixa lugares públicos adicionais.",
+   "artigos": [
+    "126.º, n.º 1"
+   ]
+  },
+  "reuniao_camara": "recomendada (perímetro sobre limite de classe/categoria)"
+ },
+ "revisao": [
+  "retirado «Áreas protegidas (SRUP)» (duplica Área protegida (ICNF))",
+  "regras: Artigos acrescentados a partir do lote almada-06 (mesma designação turística); o artigo do verde de proteção não foi confirmado.",
+  "estacionamento: Parte urbana é turística prevista não programada: a dotação de habitação não se aplica; regra de estacionamento para emp",
+  "reunião: «recomendada (perímetro sobre limite de classe/categoria)» → «recomendada (REN/RAN por localizar, duas zonas, estudo de conjunto, exceção do PDM, UOPG)»"
+ ]
+}

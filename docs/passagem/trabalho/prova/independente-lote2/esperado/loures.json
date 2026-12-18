@@ -1,0 +1,699 @@
+{
+ "municipio": "loures",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Loures, Aviso n.º 17542/2023 (alteração para adequação ao RJIGT, republicação do regulamento, DR 2.ª s. n.º 176, 11/09/2023); PP da Quinta dos Almostéis: Aviso n.º 6462/2014; RMEU de Loures: Aviso n.º 9890/2025/2 (estacionamento, art. 37.º; suspensão do Anexo IV do PDM, art. 83.º n.º 4)",
+  "texto": "data/legal-sections/17542-2023-221461589.json; PDF https://dre.pt/application/conteudo/221461589 (Anexo IV lido no PDF, pág. 465-466); PP: https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%206462_2014.pdf; RMEU https://dre.pt/application/conteudo/914769116; Decl. 57/2025/2 https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2057_2025_2.pdf"
+ },
+ "notas_gerais": [
+  "Índices do PDM de Loures aplicam-se a Superfície de pavimento (Sp) em solo urbano e a Área de construção (Ac) em solo rústico (art. 7.º n.º 2); Ie = Sp/área de solo (art. 7.º n.º 3 j).",
+  "Nos espaços consolidados (art. 65.º) e de atividades económicas (art. 79.º) os índices só se aplicam a operações de loteamento; fora de loteamento a regra é morfológica. Por isso a capacidade é 'condicional' (depende de haver loteamento).",
+  "Estacionamento: o PDM (art. 142.º n.º 2) remete para o Anexo IV, mas o RMEU de Loures (Aviso 9890/2025/2, em vigor 30 dias após 11/04/2025) fixa os parâmetros no art. 37.º n.º 3 e declara no art. 83.º n.º 4 que estes suspendem a eficácia do Anexo IV até nova compatibilização do PDM; o PDM não foi alterado nesta matéria (Decl. 57/2025/2 e Aviso 5506/2026/2 lidos). Lugares públicos: +20 % habitação, indústria e armazéns; +30 % serviços e comércio; adicionais ao mínimo no lote.",
+  "A camada REN do concelho só traz exclusões, inclusões e reintegrações da Portaria 49/2016: fora das exclusões a REN fica 'por confirmar', não 'sem REN'.",
+  "Posteriores ao Aviso 17542/2023 (lidos no SNIT pelo auditor): Aviso 17413/2024/2 (planta); Decl. 57/2025/2 (arts. 3.º e 169.º; aditados arts. 178.º-A a 178.º-E, ARPSI, cumulativos com ZOEC); Aviso 5506/2026/2 (só art. 19.º n.º 6, recursos geológicos).",
+  "Servidão aeronáutica e perigosidade de incêndio são condicionantes de parecer e não retiram área por si.",
+  "Citações extraídas de PDF do DR ou do JSON do repositório: podem diferir do original em quebras de linha e hifenização."
+ ],
+ "lotes": [
+  {
+   "id": "loures-p1",
+   "tipo": "urbano com condicionante",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços residenciais · Consolidadas habitacionais, nível I (perímetro urbano Loures/Infantado; UOPG C Loures)",
+    "fonte": "CRUS fid 163127 (DGT, depósito 03.11.07/PDM/02/2023/108); camada loures:perimetros-urbanos (Loures/Infantado, nível 1, C6); loures:uopg (C)"
+   },
+   "regras": {
+    "resposta": "Uso habitacional dominante (art. 64.º n.º 1). Fora de loteamento: respeitar morfologia, alinhamentos, moda da altura de fachada e ocupação do lote, com nivelamento pela moda até 8 pisos (nível I; art. 65.º n.º 1 e 2). Em loteamento sem PU/PP: índice 0,70 de Sp, permeabilidade mínima 0,20, 8 pisos, mínimo 10 % de Sp não habitacional (art. 65.º n.º 4). O terreno está 100 % em ZOEC-II (cheias): só legalizações, obras em edificações existentes e, excecionalmente, novas obras em espaços intercalares de área consolidada como complemento indispensável de edificações existentes; pisos inferiores acima da cota da cheia centenária e estacionamento acima dessa cota, com pavimento permeável (arts. 173.º a 176.º). Sem SUOPG: UOPG C remete para o regime da qualificação (art. 185.º n.º 2).",
+    "artigos": [
+     "64.º",
+     "65.º",
+     "173.º a 176.º",
+     "185.º n.º 2",
+     "178.º-A a 178.º-C"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Cheia centenária fluvial APA: 100 % do terreno (cheia de 20 anos em 579,8 m²; de 1000 anos em 100 %); no PDM, carta de ordenamento 'Riscos ao Uso do Solo' ZOEC-II em 100 % (arts. 169.º e 173.º): novas edificações só em espaço intercalar como complemento indispensável de edificação existente; arts. 174.º a 176.º (cotas acima da cheia centenária, sem caves em existentes, estacionamento permeável).",
+     "ARPSI (Decl. 57/2025/2, arts. 178.º-A a 178.º-E, Carta de Riscos III): a cheia de 100 anos APA cobre 100 % do terreno, o que indica que está numa ARPSI; regras cumulativas, prevalece a mais restritiva. Se a classe for alta/muito alta: interditas obras de construção e loteamento, salvo colmatação de espaço vazio entre edifícios existentes em zona urbana consolidada com parecer da APA; sem caves; cota de soleira acima da cheia (art. 178.º-C n.º 1). Classe de perigosidade por confirmar na carta.",
+     "Carta de condicionantes 'Recursos hídricos / zonas ameaçadas pelas cheias' em 100 % (art. 8.º n.º 3 d)).",
+     "REN: 100 % do terreno na exclusão C249 da REN (Portaria 49/2016, 'Zonas ameaçadas pelas cheias', fins Atividades Económicas e Habitação), logo o terreno está fora da REN nessa tipologia.",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade aeronáutica; não retira área de construção por si.",
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR): condicionante de parecer/medidas DFCI, não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias costeiras APA",
+     "ZPE/ZEC/Áreas protegidas",
+     "AUGI",
+     "Imóveis classificados (zonas de proteção)",
+     "Rede rodoviária/ferroviária/elétrica",
+     "SUOPG",
+     "Povoamentos de sobreiro"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos nos factos: sem planos); art. 4.º n.º 3 do PDM lista os PP em vigor (Quinta de Almostéis, Quinta do Correio-Mor, Bairro da Petrogal, Prior Velho), nenhum aqui"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável com as fontes do DR (georreferenciação aproximada de alvarás de Loures a cerca de 0,7 a 1 km, sem correspondência fiável).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento e planta de síntese, à Câmara Municipal de Loures (Divisão de gestão urbanística)."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem número: fora de loteamento a regra é morfológica (moda da altura, até 8 pisos). O índice 0,70 (420 m² de Sp) só vale para loteamento, que a ZOEC-II não admite (art. 173.º só admite obras em edificações existentes e, excecionalmente, novas obras em espaço intercalar como complemento indispensável de edificação existente) e que a ARPSI de classe alta/muito alta interdita (art. 178.º-C). Construção nova autónoma: 0 m² sem a exceção do art. 173.º n.º 3.",
+    "calculo": "sem índice aplicável (art. 65.º n.º 1; 0,70 × 600 = 420 m² só em loteamento, inadmissível em ZOEC-II/ARPSI)"
+   },
+   "estacionamento": {
+    "resposta": "RMEU de Loures 2025, art. 37.º n.º 3 (o art. 83.º n.º 4 suspende a eficácia do Anexo IV do PDM até nova compatibilização do PDM): moradia unifamiliar 1 lugar/fogo para Sp < 120 m², 2 lugares/fogo para 120 m² ≤ a.c. ≤ 300 m², 3 lugares/fogo para a.c. > 300 m²; habitação coletiva 1 lugar/fogo T0–T1, 1,5 lugares/fogo T2–T3, 2 lugares/fogo T4–T6, 3 lugares/fogo > T6 (sem tipologia: 1/fogo < 90 m², 1,5 até 120 m², 2 até 300 m², 3 > 300 m²); mínimos no interior do lote, acrescidos de 20 % para estacionamento público (adicional). Habitação pública/custos controlados/arrendamento acessível: 1 lugar/fogo + 10 % público. Exceções e isenções por deliberação da câmara (RMEU art. 38.º; PDM art. 142.º n.º 3 e 4). Na ZOEC-II o estacionamento fica acima da cota da cheia centenária e com pavimento permeável (PDM art. 176.º); em ARPSI de perigosidade alta/muito alta não são permitidas caves (art. 178.º-C n.º 1 c)).",
+    "artigos": [
+     "RMEU 2025: 37.º n.º 3, 38.º, 83.º n.º 4",
+     "PDM: 142.º",
+     "PDM: 176.º",
+     "178.º-C"
+    ]
+   },
+   "reuniao_camara": "sim (terreno 100 % em ZOEC-II/cheia centenária: nova habitação só por exceção do art. 173.º n.º 3, a apreciar pela câmara e entidades)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "173.º n.º 3",
+     "trecho": "Excecionalmente, na ZOEC-II é permitido o licenciamento de novas obras em espaços intercalares do tecido urbano, desde que constituam complemento indispensável das edificações existentes e estejam em áreas consolidadas."
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "175.º a)",
+     "trecho": "As cotas dos pisos inferiores dos edifícios a construir devem ser sempre superiores às cotas previstas para a cheia centenária"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "65.º n.º 4",
+     "trecho": "Nível I e II... 0,70 0,20 8 10 %"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "65.º n.º 1",
+     "trecho": "As operações urbanísticas que não resultem de operações de loteamento devem respeitar a morfologia e tipologia do tecido urbano onde se inserem"
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "37.º n.º 3",
+     "trecho": "1 lugar/fogo T0 e T1 1,5 lugares/fogo T2 e T3; 2 lugares/fogo T4, T5 e T6 ... acrescido de 20 % para estacionamento público."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    },
+    {
+     "fonte": "Decl. 57/2025/2 (PDM Loures, adaptação ao PGRI)",
+     "artigo": "178.º-C n.º 1 a) e b)",
+     "trecho": "É interdita a realização de obras de construção e operações de loteamento. Constitui exceção ao ponto anterior a realização de obras de construção em zona urbana consolidada, sujeita a parecer da autoridade nacional da água, em situações de colmatação de espaço vazio entre edifícios existentes."
+    }
+   ],
+   "duvidas": [
+    "Cota da cheia centenária no local e existência de edificação a complementar (art. 173.º n.º 3) não verificadas.",
+    "Camada REN sem cobertura vetorial própria: a ausência de REN assenta só na exclusão C249 que cobre 100 % do terreno.",
+    "Decl. 57/2025/2 lida: não altera os arts. 171.º a 176.º (ZOEC) mas adita os arts. 178.º-A a 178.º-E (ARPSI), cumulativos; a classe de perigosidade da ARPSI no terreno não vem nos factos.",
+    "Classe de perigosidade de incêndio não indicada na camada."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "incerto",
+    "alteracoes": [
+     "estacionamento: Anexo IV do PDM (art. 142.º n.º 2): coletiva 1,5/2,5/3 lugares/fogo por Sp, +30 % público; moradia 2/3 lugares/fogo, +20 % → RMEU 2025 art. 37.º n.º 3 (coletiva por tipologia 1/1,5/2/3 lugares/fogo, moradia 1/2/3 por área, +20 % público adicional), porque o art. 83.º n.º 4 do Aviso 9890/2025/2 suspende o Anexo IV (fonte: PDF DR 914769116, págs. 21–23 e 44–45)",
+     "condicionantes: acrescentada ARPSI (Decl. 57/2025/2, arts. 178.º-A a 178.º-C), omitida; a cheia APA de 100 anos cobre 100 %",
+     "capacidade: condicional (420 m² teto em loteamento) → nao (regra morfológica fora de loteamento; loteamento inadmissível em ZOEC-II e interdito em ARPSI alta/muito alta), conforme regra do BRIEF"
+    ],
+    "nota": "ZOEC-II e ARPSI tornam a construção nova excecional; classe de perigosidade ARPSI por confirmar. Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  },
+  {
+   "id": "loures-p2",
+   "tipo": "urbano consolidado",
+   "area_m2": 1260.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços residenciais · Consolidadas habitacionais, nível V (perímetro urbano Ponte de Lousa; UOPG A Norte)",
+    "fonte": "CRUS fid 165006 (DGT, 03.11.07/PDM/02/2023/108); loures:perimetros-urbanos (Ponte de Lousa, nível 5, A19); loures:uopg (A)"
+   },
+   "regras": {
+    "resposta": "Uso habitacional dominante (art. 64.º). Fora de loteamento: morfologia e moda da altura de fachada, máximo 2 pisos nos perímetros de nível IV e V (art. 65.º n.º 2 c)). Em loteamento sem PU/PP: índice 0,35 de Sp, permeabilidade mínima 0,40, 2 pisos; sem exigência de Sp não habitacional no nível V (art. 65.º n.º 4). Sem SUOPG: art. 185.º n.º 2.",
+    "artigos": [
+     "64.º",
+     "65.º",
+     "185.º n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "EN8 (rede rodoviária nacional, PRN 2000, nível hierárquico II) incide em 552,9 m² do terreno: faixas non aedificandi e parecer segundo o Estatuto das Estradas (art. 128.º n.º 1 e art. 131.º n.º 2 e 3); pode retirar área edificável.",
+     "REN: 1 027,8 m² do terreno estão na exclusão C65 da REN (Portaria 49/2016; 'Consolidado habitacional, Ponte de Lousa'); os restantes 232,2 m² ficam por confirmar (sem camada REN vetorial).",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade aeronáutica; não retira área de construção por si.",
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR): condicionante de parecer/medidas DFCI, não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA/ZOEC",
+     "ZPE/ZEC/Áreas protegidas",
+     "AUGI",
+     "SUOPG",
+     "Imóveis classificados"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável; sem correspondência de alvarás do DR para este local.",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento, à Câmara Municipal de Loures."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Fora de loteamento a regra é morfológica (2 pisos, moda da fachada), sem número. Se houver loteamento: 441 m² de Sp (0,35 × 1 260), 2 pisos, permeabilidade 0,40; a faixa da EN8 (552,9 m²) pode reduzir a área utilizável.",
+    "calculo": "0,35 × 1 260 = 441 m² de Sp (apenas em operação de loteamento)"
+   },
+   "estacionamento": {
+    "resposta": "RMEU de Loures 2025, art. 37.º n.º 3 (o art. 83.º n.º 4 suspende a eficácia do Anexo IV do PDM até nova compatibilização do PDM): moradia unifamiliar 1 lugar/fogo para Sp < 120 m², 2 lugares/fogo para 120 m² ≤ a.c. ≤ 300 m², 3 lugares/fogo para a.c. > 300 m²; habitação coletiva 1 lugar/fogo T0–T1, 1,5 lugares/fogo T2–T3, 2 lugares/fogo T4–T6, 3 lugares/fogo > T6 (sem tipologia: 1/fogo < 90 m², 1,5 até 120 m², 2 até 300 m², 3 > 300 m²); mínimos no interior do lote, acrescidos de 20 % para estacionamento público (adicional). Habitação pública/custos controlados/arrendamento acessível: 1 lugar/fogo + 10 % público. Exceções e isenções por deliberação da câmara (RMEU art. 38.º; PDM art. 142.º n.º 3 e 4).",
+    "artigos": [
+     "RMEU 2025: 37.º n.º 3, 38.º, 83.º n.º 4",
+     "PDM: 142.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (faixa non aedificandi da EN8 sobre 552,9 m² e 232 m² de REN por confirmar)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "65.º n.º 4",
+     "trecho": "Nível IV e V... 0,35 0,40 2 -"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "65.º n.º 2 c)",
+     "trecho": "2 pisos nos perímetros de nível IV e V;"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "128.º n.º 1",
+     "trecho": "As faixas sujeitas a servidão \"non aedificandi\" da Rede Rodoviária Nacional e da Rede Ferroviária Nacional, são as estabelecidas na legislação em vigor."
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "131.º n.º 2",
+     "trecho": "Estradas Nacionais contempladas no PRN 2000: EN8, EN115 e EN116"
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "37.º n.º 3",
+     "trecho": "1 lugar/fogo T0 e T1 1,5 lugares/fogo T2 e T3; 2 lugares/fogo T4, T5 e T6 ... acrescido de 20 % para estacionamento público."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    }
+   ],
+   "duvidas": [
+    "Largura da faixa non aedificandi da EN8 e se o troço está ainda sob jurisdição da IP ou do município (a camada refere DL 222/98) não verificado.",
+    "232 m² fora da exclusão C65: REN por confirmar (sem camada vetorial de REN).",
+    "Espaços Naturais a 9,9 m: confirmar limite do perímetro; art. 181.º (erosão hídrica, permeabilidade 0,60) só se o local constar da carta, não verificado."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: Anexo IV do PDM (art. 142.º n.º 2): coletiva 1,5/2,5/3 lugares/fogo por Sp, +30 % público; moradia 2/3 lugares/fogo, +20 % → RMEU 2025 art. 37.º n.º 3 (coletiva por tipologia 1/1,5/2/3 lugares/fogo, moradia 1/2/3 por área, +20 % público adicional), porque o art. 83.º n.º 4 do Aviso 9890/2025/2 suspende o Anexo IV (fonte: PDF DR 914769116, págs. 21–23 e 44–45)"
+    ],
+    "nota": "Classe, regras (art. 65.º n.º 2 c) e n.º 4), EN8 e REN conferidas; condicional mantido (índice só em loteamento, opção do promotor). Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  },
+  {
+   "id": "loures-p3",
+   "tipo": "solo rústico",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaços florestais · Espaços florestais mistos (UOPG A Norte)",
+    "fonte": "CRUS fid 163407 (DGT, 03.11.07/PDM/02/2023/108); loures:uopg (A)"
+   },
+   "regras": {
+    "resposta": "Uso dominante agrícola/florestal/agroindustrial/pecuário. Habitação: só uma edificação isolada em prédio com mínimo 4 ha (2 ha na Unidade Territorial Norte-Agrícola) sem outra habitação, até 350 m² de área total de construção e 2 pisos; o terreno (2 000 m²) não cumpre. Loteamento proibido em solo rústico. Apenas ampliação/reconstrução de edificação legalmente existente até 350 m² de Ac.",
+    "artigos": [
+     "19.º n.º 1 e 11",
+     "27.º",
+     "29.º n.º 1 a 3",
+     "30.º n.º 4"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural 'Muito Baixa' em 100 % (art. 19.º n.º 9 só aplica restrições às classes alta e muito alta): sem restrição adicional por esta classe; mantém-se a necessidade de medidas DFCI.",
+     "PROF-LVT, SRH Região Saloia (art. 20.º): funções de produção/proteção; a edificação cumpre as normas do art. 27.º (contenção de ignições)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "ZPE/ZEC/Áreas protegidas",
+     "AUGI",
+     "Servidão aeronáutica",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Povoamentos de sobreiro",
+     "Imóveis classificados"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável em solo rústico (loteamento proibido, art. 19.º n.º 1); alvará anterior não determinável.",
+    "pedir": "Certidão de existência de edificação/alvará, à Câmara Municipal de Loures, só se houver edificação a ampliar."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: o prédio (2 000 m²) é inferior ao mínimo de 4 ha (ou 2 ha na Unidade Territorial Norte-Agrícola) do art. 29.º n.º 3 a). Só seria possível ampliar edificação legalmente existente até 350 m² de Ac (art. 19.º n.º 11).",
+    "calculo": "2 000 m² < 40 000 m² (ou 20 000 m² no Norte-Agrícola)"
+   },
+   "estacionamento": {
+    "resposta": "RMEU de Loures 2025, art. 37.º n.º 3 (o art. 83.º n.º 4 suspende a eficácia do Anexo IV do PDM até nova compatibilização do PDM): moradia unifamiliar 1 lugar/fogo para Sp < 120 m², 2 lugares/fogo para 120 m² ≤ a.c. ≤ 300 m², 3 lugares/fogo para a.c. > 300 m²; habitação coletiva 1 lugar/fogo T0–T1, 1,5 lugares/fogo T2–T3, 2 lugares/fogo T4–T6, 3 lugares/fogo > T6 (sem tipologia: 1/fogo < 90 m², 1,5 até 120 m², 2 até 300 m², 3 > 300 m²); mínimos no interior do lote, acrescidos de 20 % para estacionamento público (adicional). Habitação pública/custos controlados/arrendamento acessível: 1 lugar/fogo + 10 % público. Exceções e isenções por deliberação da câmara (RMEU art. 38.º; PDM art. 142.º n.º 3 e 4). Uso habitacional não admitido neste prédio.",
+    "artigos": [
+     "RMEU 2025: 37.º n.º 3, 38.º, 83.º n.º 4",
+     "PDM: 142.º"
+    ]
+   },
+   "reuniao_camara": "não (habitação excluída por área mínima; REN por confirmar só poderia agravar)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "29.º n.º 3 a)",
+     "trecho": "Área mínima do prédio de 4 hectares, exceto nas áreas integradas na Unidade Territorial Norte-Agrícola onde a área mínima poderá ser de 2 hectares;"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "19.º n.º 1",
+     "trecho": "Em solo rústico não são permitidas operações de loteamento, nos termos da legislação aplicável."
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "19.º n.º 11",
+     "trecho": "Permite-se a ampliação, reabilitação ou reconstrução de edificações legalmente existentes, à data da entrada em vigor do presente Regulamento, até ao máximo de 350 m2 de área total de construção."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "37.º n.º 3",
+     "trecho": "1 lugar/fogo T0 e T1 1,5 lugares/fogo T2 e T3; 2 lugares/fogo T4, T5 e T6 ... acrescido de 20 % para estacionamento público."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    }
+   ],
+   "duvidas": [
+    "REN por confirmar: a camada municipal só tem exclusões/inclusões/reintegrações, sem polígono da REN.",
+    "Se o prédio se integra na Unidade Territorial Norte-Agrícola não é relevante (2 000 m² < 2 ha).",
+    "Perigosidade de incêndio e Decl. 57/2025/2 (art. 3.º) não afetam este resultado."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: Anexo IV do PDM (art. 142.º n.º 2): coletiva 1,5/2,5/3 lugares/fogo por Sp, +30 % público; moradia 2/3 lugares/fogo, +20 % → RMEU 2025 art. 37.º n.º 3 (coletiva por tipologia 1/1,5/2/3 lugares/fogo, moradia 1/2/3 por área, +20 % público adicional), porque o art. 83.º n.º 4 do Aviso 9890/2025/2 suspende o Anexo IV (fonte: PDF DR 914769116, págs. 21–23 e 44–45)"
+    ],
+    "nota": "Arts. 19.º, 29.º n.º 3 e 30.º n.º 4 conferidos; 0 m² para habitação correto. Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  },
+  {
+   "id": "loures-p4",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços residenciais · Habitacionais a Reestruturar e Legalizar, tipo C (AUGI Casteloiças; perímetro urbano Tojais Nascente, nível III; UOPG D Eixo Logístico; SUOPG 13 Arneiro)",
+    "fonte": "CRUS fid 164409 (DGT, 03.11.07/PDM/02/2023/108); AUGI DGT 'CASTELOIÇAS'; loures:perimetros-urbanos (Tojais Nascente, nível 3, D8); loures:uopg (D); loures:suopg (13 Arneiro)"
+   },
+   "regras": {
+    "resposta": "Uso habitacional dominante, com mínimo de 5 % da Sp para usos não habitacionais (nível III), dispensável com fundamentação técnica (art. 73.º n.º 1, 3 e 4). Em loteamento/reconversão da AUGI sem PU/PP: tipo C, índice máximo 0,80 e 4 pisos (art. 74.º n.º 1). Fora de AUGI aplicam-se os arts. 70.º e 71.º (índice 0,70 nos perímetros que não sejam de nível I e II; permeabilidade 0,25). Até existir unidade de execução da SUOPG 13 vale o regime da qualificação (art. 185.º n.º 2); a unidade de execução fixa índices médios e cedência média ≥ 0,60.",
+    "artigos": [
+     "72.º a 74.º",
+     "185.º n.º 2",
+     "196.º (SUOPG 13 Arneiro)",
+     "61.º n.º 4"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI Casteloiças (DGT): reconversão nos termos do regime das AUGI; edificabilidade depende do título de reconversão (art. 61.º n.º 4; art. 74.º n.º 2 e 3).",
+     "SUOPG 13 Arneiro (forma de execução: unidades de execução) e UOPG D.",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade aeronáutica; não retira área de construção por si.",
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR): condicionante de parecer/medidas DFCI, não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA/ZOEC",
+     "ZPE/ZEC/Áreas protegidas",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Imóveis classificados"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "AUGI Casteloiças: título de reconversão não determinado; alvará 08/2004 (Bairro Alto da Carrasqueira) georreferenciado a cerca de 675 m com coerência A, sem confirmar correspondência.",
+    "pedir": "Certidão do estado da reconversão da AUGI Casteloiças (alvará/título de reconversão e planta) e se o prédio é lote, à Câmara Municipal de Loures ou à comissão de administração conjunta."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "480 m² de Sp (0,80 × 600), até 4 pisos, se a operação for de reconversão/loteamento da AUGI com tipo C; fora de AUGI, 420 m² de Sp (0,70 × 600, arts. 70.º e 71.º). Depende do título de reconversão/alvará e da unidade de execução da SUOPG 13.",
+    "calculo": "0,80 × 600 = 480 m² de Sp"
+   },
+   "estacionamento": {
+    "resposta": "RMEU de Loures 2025, art. 37.º n.º 3 (o art. 83.º n.º 4 suspende a eficácia do Anexo IV do PDM até nova compatibilização do PDM): moradia unifamiliar 1 lugar/fogo para Sp < 120 m², 2 lugares/fogo para 120 m² ≤ a.c. ≤ 300 m², 3 lugares/fogo para a.c. > 300 m²; habitação coletiva 1 lugar/fogo T0–T1, 1,5 lugares/fogo T2–T3, 2 lugares/fogo T4–T6, 3 lugares/fogo > T6 (sem tipologia: 1/fogo < 90 m², 1,5 até 120 m², 2 até 300 m², 3 > 300 m²); mínimos no interior do lote, acrescidos de 20 % para estacionamento público (adicional). Habitação pública/custos controlados/arrendamento acessível: 1 lugar/fogo + 10 % público. Exceções e isenções por deliberação da câmara (RMEU art. 38.º; PDM art. 142.º n.º 3 e 4). Em AUGI admitem-se valores inferiores segundo o regulamento municipal de reconversão das AUGI (PDM art. 141.º n.º 3).",
+    "artigos": [
+     "RMEU 2025: 37.º n.º 3, 38.º, 83.º n.º 4",
+     "PDM: 142.º",
+     "PDM: 141.º n.º 3"
+    ]
+   },
+   "reuniao_camara": "sim (AUGI sem título de reconversão conhecido e SUOPG 13 com execução por unidade de execução)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "74.º n.º 1, tipo C",
+     "trecho": "C... 0,80 4"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "73.º n.º 3",
+     "trecho": "Sempre que estas áreas integrem perímetros urbanos de nível I, II ou III, deve ser destinado um mínimo de 5 % da superfície de pavimento para usos não habitacionais."
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "74.º n.º 4",
+     "trecho": "Nas operações urbanísticas não inseridas em AUGI, aplica-se o disposto nos artigos 70.º e 71.º"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "185.º n.º 2",
+     "trecho": "Até ao desenvolvimento dos instrumentos de execução previstos nas UOPG e SUOPG, as operações urbanísticas regem-se pelas disposições aplicáveis às respetivas qualificações de espaço."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "37.º n.º 3",
+     "trecho": "1 lugar/fogo T0 e T1 1,5 lugares/fogo T2 e T3; 2 lugares/fogo T4, T5 e T6 ... acrescido de 20 % para estacionamento público."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    }
+   ],
+   "duvidas": [
+    "Título de reconversão da AUGI Casteloiças e se o prédio já é lote não confirmados.",
+    "REN por confirmar (sem camada vetorial).",
+    "Se a SUOPG 13 impõe unidade de execução prévia para novas operações em AUGI: o art. 61.º n.º 4 excecionou as AUGI."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: Anexo IV do PDM (art. 142.º n.º 2): coletiva 1,5/2,5/3 lugares/fogo por Sp, +30 % público; moradia 2/3 lugares/fogo, +20 % → RMEU 2025 art. 37.º n.º 3 (coletiva por tipologia 1/1,5/2/3 lugares/fogo, moradia 1/2/3 por área, +20 % público adicional), porque o art. 83.º n.º 4 do Aviso 9890/2025/2 suspende o Anexo IV (fonte: PDF DR 914769116, págs. 21–23 e 44–45)"
+    ],
+    "nota": "Arts. 61.º n.º 4, 73.º, 74.º e SUOPG 13 (art. 196.º) conferidos; 480 m² é índice da operação de reconversão, não do lote isolado. Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  },
+  {
+   "id": "loures-p5",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas · Consolidadas de indústria e terciário (perímetro urbano Sacavém, nível I; UOPG E Oriental; SUOPG 20 Ribeira da Apelação); dentro do PP da Quinta dos Almostéis",
+    "fonte": "CRUS fid 162690 (DGT, 03.11.07/PDM/02/2023/108); loures:perimetros-urbanos (Sacavém, nível 1, E3); loures:uopg (E); loures:suopg (20); SNIT PP Quinta dos Almostéis (IDIGT 2669, 5 de 5 pontos dentro)"
+   },
+   "regras": {
+    "resposta": "Aplica-se o PP da Quinta dos Almostéis (mantido em vigor pelo art. 4.º n.º 3 a) do PDM). Nos espaços de atividades económicas do PP admite-se todo e qualquer uso exceto o habitacional (art. 10.º n.º 2). A edificabilidade é a do Anexo I do PP por lote (lote 1: ocupação 45 %, índice 0,90, 2 pisos, 14,10 m; lote 2: 25 %, 0,49, 2 pisos), dentro dos polígonos de implantação. A habitação, compatível no PDM (art. 78.º n.º 2 a)), não é admitida no PP.",
+    "artigos": [
+     "PP Almostéis: 9.º, 10.º n.º 2, 12.º, Anexo I",
+     "PDM: 4.º n.º 3 a), 78.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "ZOEC-II (cheias) em 61,9 m² do terreno e exclusão E131 da REN (zonas ameaçadas pelas cheias) nessa parcela: art. 173.º (só obras complementares em edificações existentes ou espaços intercalares), arts. 174.º a 176.º (cotas acima da cheia centenária).",
+     "SUOPG 20 Ribeira da Apelação (PDM: edificabilidade máxima igual à existente; plano de pormenor ou unidade de execução); o PP da Quinta dos Almostéis rege a área abrangida.",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade aeronáutica; não retira área de construção por si.",
+     "Perigosidade de incêndio rural (camada PDFCI/SGIFR): condicionante de parecer/medidas DFCI, não retira área por si.",
+     "REN: apenas 61,9 m² estão na exclusão E131; os restantes 538,1 m² ficam por confirmar (sem camada REN vetorial)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA (camadas APA vazias)",
+     "ZPE/ZEC/Áreas protegidas",
+     "AUGI",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Imóveis classificados"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Quinta dos Almostéis (Aviso 6462/2014, DR 2.ª s. n.º 101, 27/05/2014), 5 de 5 pontos de teste dentro: prevalece sobre o PDM no local; espaços de atividades económicas sem uso habitacional.",
+    "fonte": "SNIT IDIGT 2669; https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO%206462_2014.pdf"
+   },
+   "loteamentos": {
+    "resposta": "O PP prevê operação de transformação fundiária em lotes (lotes 1 e 2 do Anexo I); alvarás anteriores não determináveis.",
+    "pedir": "Planta de implantação georreferenciada do PP, certidão do lote/parcela e do estado de execução da transformação fundiária, à Câmara Municipal de Loures."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: o PP exclui o uso habitacional nos espaços de atividades económicas (art. 10.º n.º 2). Para usos económicos a edificabilidade depende do lote do PP.",
+    "calculo": "uso habitacional proibido (PP Almostéis, art. 10.º n.º 2)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação não é admitida. Para os usos do PP vale o Anexo II do PP (indústria e armazenagem 1 lugar ligeiro/75 m² de área de construção e 1 pesado/500 m², mínimo 1; comércio 1/30 m² abaixo de 1 000 m²; serviços 3/100 m² abaixo de 500 m²). Subsidiariamente RMEU de Loures 2025 art. 37.º n.º 3 (suspende o Anexo IV do PDM, art. 83.º n.º 4): indústria ou armazéns 1 lugar/75 m² Sp e 1 pesado/500 m² Sp, mínimo 1 pesado/lote, +20 % público (adicional); serviços 3 lugares/100 m² Sp (≤ 500 m²) ou 5/100 m² (> 500 m²), +30 % público.",
+    "artigos": [
+     "PP Almostéis: 17.º e Anexo II",
+     "RMEU 2025: 37.º n.º 3, 83.º n.º 4"
+    ]
+   },
+   "reuniao_camara": "recomendada (confirmar o lote do PP, o termo da vigência do PP e a ZOEC-II/REN em 61,9 m²)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 6462/2014 (PP Quinta dos Almostéis)",
+     "artigo": "10.º n.º 2",
+     "trecho": "Os espaços de atividades económicas podem ser afetos a todo e qualquer uso com exceção do uso habitacional"
+    },
+    {
+     "fonte": "Aviso 6462/2014 (PP Quinta dos Almostéis)",
+     "artigo": "12.º n.º 1",
+     "trecho": "As operações urbanísticas a realizar nos espaços de atividades económicas encontra-se sujeita aos parâmetros de edificabilidade definidos no anexo I ao presente regulamento."
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "4.º n.º 3 a)",
+     "trecho": "Encontram-se em vigor, com o prazo de vigência de 12 anos, os seguintes planos: a) Plano de Pormenor da Quinta de Almostéis;"
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    }
+   ],
+   "duvidas": [
+    "O art. 4.º n.º 3 do PDM dá 12 anos de vigência aos PP mantidos: se contados da publicação do PP (27/05/2014) teriam terminado em 27/05/2026; se contados da revisão do PDM (2015) terminam em 2027. O SNIT não regista caducidade nem revogação. Se o PP tiver caducado vale o PDM (art. 78.º: habitação só em loteamento confinante com perímetro habitacional) e a SUOPG 20 (edificabilidade máxima = existente), o que mantém 0 m² de habitação nova.",
+    "Lote do PP (1 ou 2) onde cai o terreno não verificado (planta de implantação não consultada).",
+    "Eventual conflito com a SUOPG 20 (edificabilidade máxima igual à existente) a esclarecer com a câmara.",
+    "REN por confirmar fora da exclusão E131."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "incerto",
+    "alteracoes": [
+     "estacionamento: complemento pelo Anexo IV do PDM → RMEU 2025 art. 37.º n.º 3 (Anexo IV suspenso pelo art. 83.º n.º 4 do Aviso 9890/2025/2); rácios de indústria iguais",
+     "duvidas: vigência do PP precisada (termo possível 27/05/2026 se contado da publicação; resultado de habitação igual nos dois casos)"
+    ],
+    "nota": "PP Almostéis art. 10.º n.º 2 e PDM art. 4.º n.º 3 conferidos; vigência do PP é o ponto aberto. Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  },
+  {
+   "id": "loures-p6",
+   "tipo": "aglomerado rural ou edificação dispersa",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerados rurais (UOPG D Eixo Logístico)",
+    "fonte": "CRUS fid 164069 (DGT, 03.11.07/PDM/02/2023/108); loures:uopg (D)"
+   },
+   "regras": {
+    "resposta": "Habitação admitida (art. 42.º n.º 1 a)). Uma edificação por parcela rústica com área máxima de construção de 350 m² e no máximo 2 pisos (mais 40 m², 1 piso, de apoio agrícola), respeitando altura de fachada, volumetria, alinhamentos e ocupação do aglomerado (art. 43.º). Loteamento proibido em solo rústico (art. 19.º n.º 1).",
+    "artigos": [
+     "41.º a 43.º",
+     "19.º n.º 1"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade aeronáutica; não retira área de construção por si.",
+     "Perigosidade de incêndio rural: Baixa em 148,4 m² e Muito Baixa em 451,6 m² (sem classes alta/muito alta, o art. 19.º n.º 9 não é acionado); medidas DFCI.",
+     "Edificação em solo rústico sem obrigação municipal de infraestruturas (art. 19.º n.º 10)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA/ZOEC",
+     "ZPE/ZEC/Áreas protegidas",
+     "AUGI",
+     "SUOPG",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Imóveis classificados"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável; em solo rústico não há loteamento.",
+    "pedir": "Certidão de existência de edificação e de prédio rústico (parcela), à Câmara Municipal de Loures."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "350 m² de área de construção por parcela rústica, máx. 2 pisos (valor absoluto, não índice).",
+    "calculo": "máx. 350 m² de Ac por parcela (art. 43.º n.º 1); 600 m² de terreno"
+   },
+   "estacionamento": {
+    "resposta": "RMEU de Loures 2025, art. 37.º n.º 3 (o art. 83.º n.º 4 suspende a eficácia do Anexo IV do PDM até nova compatibilização do PDM): moradia unifamiliar 1 lugar/fogo para Sp < 120 m², 2 lugares/fogo para 120 m² ≤ a.c. ≤ 300 m², 3 lugares/fogo para a.c. > 300 m²; habitação coletiva 1 lugar/fogo T0–T1, 1,5 lugares/fogo T2–T3, 2 lugares/fogo T4–T6, 3 lugares/fogo > T6 (sem tipologia: 1/fogo < 90 m², 1,5 até 120 m², 2 até 300 m², 3 > 300 m²); mínimos no interior do lote, acrescidos de 20 % para estacionamento público (adicional). Habitação pública/custos controlados/arrendamento acessível: 1 lugar/fogo + 10 % público. Exceções e isenções por deliberação da câmara (RMEU art. 38.º; PDM art. 142.º n.º 3 e 4).",
+    "artigos": [
+     "RMEU 2025: 37.º n.º 3, 38.º, 83.º n.º 4",
+     "PDM: 142.º"
+    ]
+   },
+   "reuniao_camara": "não (parâmetro numérico direto; REN por confirmar)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "43.º n.º 1",
+     "trecho": "É admitida a construção de uma edificação por parcela rústica com a área máxima de construção de 350 m2, distribuída por um número máximo de 2 pisos"
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "42.º n.º 1 a)",
+     "trecho": "Nos aglomerados rurais admitem-se os seguintes usos: a) Habitação;"
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "37.º n.º 3",
+     "trecho": "1 lugar/fogo T0 e T1 1,5 lugares/fogo T2 e T3; 2 lugares/fogo T4, T5 e T6 ... acrescido de 20 % para estacionamento público."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    }
+   ],
+   "duvidas": [
+    "REN por confirmar (sem camada vetorial).",
+    "Se já existe edificação na parcela e se esta conta para o limite de uma edificação por parcela.",
+    "O mesmo aglomerado rural pode ter plano de intervenção em espaço rústico (art. 41.º n.º 3): não existe no SNIT."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: Anexo IV do PDM (art. 142.º n.º 2): coletiva 1,5/2,5/3 lugares/fogo por Sp, +30 % público; moradia 2/3 lugares/fogo, +20 % → RMEU 2025 art. 37.º n.º 3 (coletiva por tipologia 1/1,5/2/3 lugares/fogo, moradia 1/2/3 por área, +20 % público adicional), porque o art. 83.º n.º 4 do Aviso 9890/2025/2 suspende o Anexo IV (fonte: PDF DR 914769116, págs. 21–23 e 44–45)"
+    ],
+    "nota": "Arts. 42.º e 43.º conferidos; 350 m² por parcela correto. Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  },
+  {
+   "id": "loures-p7",
+   "tipo": "atividades económicas",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas · Consolidadas de indústria e terciário (perímetro urbano Tojais Nascente, nível III; UOPG D Eixo Logístico)",
+    "fonte": "CRUS fid 164433 (DGT, 03.11.07/PDM/02/2023/108); loures:perimetros-urbanos (Tojais Nascente, nível 3, D8); loures:uopg (D)"
+   },
+   "regras": {
+    "resposta": "Usos dominantes: indústria, terciário, logística e micrologística (art. 78.º n.º 1). Fora de loteamento: morfologia, moda da altura de fachada e ocupação (art. 79.º n.º 1). Em loteamento sem PU/PP: ocupação máxima 50 %, permeabilidade 0,25 e, para uso industrial, logística ou micrologística, índice volumétrico de 5 m³/m² em vez do índice 0,70 (art. 79.º n.º 2 e 4).",
+    "artigos": [
+     "78.º",
+     "79.º n.º 1, 2 e 4",
+     "7.º n.º 3 g)",
+     "185.º n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), 100 % do terreno: condiciona alturas/obstáculos e exige parecer da entidade aeronáutica; não retira área de construção por si.",
+     "Servidão aeronáutica do Aeródromo de Alverca (D 41794) em 756,6 m²: parecer da entidade aeronáutica.",
+     "REN: 191,0 m² na exclusão C162 (Portaria 49/2016, 'Áreas com risco erosão', fim Atividades Económicas); os restantes 684 m² ficam por confirmar (sem camada REN vetorial).",
+     "Perigosidade de incêndio rural classe Alta em 100 %: em solo urbano o PDM não proíbe (o art. 19.º n.º 9 é só para solo rústico); medidas DFCI/autoproteção e parecer segundo o SGIFR."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA/ZOEC",
+     "ZPE/ZEC/Áreas protegidas",
+     "AUGI",
+     "SUOPG",
+     "Rede rodoviária/ferroviária/elétrica",
+     "Imóveis classificados"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (teste de 5 pontos: sem planos)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (alvará 08/2004 Bairro Alto da Carrasqueira a cerca de 1,2 km, sem correspondência).",
+    "pedir": "Certidão de existência/ausência de alvará de loteamento, à Câmara Municipal de Loures."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Só em operação de loteamento: índice volumétrico 5 m³/m² = 4 375 m³ (indústria/logística), ocupação máxima 50 % = 437,5 m² de implantação; para os restantes usos (terciário) 0,70 de Sp = 612,5 m². Fora de loteamento a regra é morfológica, sem número.",
+    "calculo": "5 m³/m² × 875 m² = 4 375 m³; 50 % × 875 = 437,5 m² de implantação"
+   },
+   "estacionamento": {
+    "resposta": "RMEU de Loures 2025, art. 37.º n.º 3 (Anexo IV do PDM suspenso pelo art. 83.º n.º 4): indústria ou armazéns 1 lugar/75 m² de Sp e cumulativamente 1 lugar de pesado/500 m² de Sp, com mínimo de 1 pesado por lote, no interior do lote; total acrescido de 20 % para estacionamento público (adicional). Serviços 3 lugares/100 m² Sp (≤ 500 m²) ou 5/100 m² (> 500 m²), +30 % público.",
+    "artigos": [
+     "RMEU 2025: 37.º n.º 3, 83.º n.º 4",
+     "PDM: 142.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (perigosidade de incêndio Alta, duas servidões aeronáuticas e REN por confirmar em 684 m²)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "79.º n.º 4",
+     "trecho": "caso se preveja a total afetação aos usos industrial, logística ou micrologística e operações de gestão de resíduos o índice previsto na alínea a) do n.º 2 é substituído pelo índice volumétrico de 5 m3/m2."
+    },
+    {
+     "fonte": "Aviso 17542/2023 (PDM Loures)",
+     "artigo": "79.º n.º 2 c)",
+     "trecho": "Índice máximo de ocupação - 50 %;"
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "37.º n.º 3",
+     "trecho": "1 lugar/75 m² Sp, e cumulativamente 1 lugar de pesado /500 m² Sp, com um mínimo de 1 lugar de pesado/lote (a localizar no interior do lote)."
+    },
+    {
+     "fonte": "RMEU de Loures (Aviso 9890/2025/2, DR 2.ª s. n.º 72, 11/04/2025)",
+     "artigo": "83.º n.º 4",
+     "trecho": "Os parâmetros de dotação de estacionamento previstos no Capítulo III do presente Regulamento suspendem a eficácia do disposto no Anexo IV do Regulamento do Plano Diretor Municipal"
+    }
+   ],
+   "duvidas": [
+    "Conversão de volume em área de construção/Sp depende do pé-direito (art. 7.º n.º 3 g): 4 m por piso para atividades económicas).",
+    "REN por confirmar fora da exclusão C162.",
+    "Efeito da classe Alta de perigosidade em solo urbano segundo o SGIFR (DL 82/2021) não lido; as alterações do PDM posteriores (Decl. 57/2025/2: ARPSI; Aviso 5506/2026/2: art. 19.º n.º 6, recursos geológicos) não tratam incêndio."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: Anexo IV → RMEU 2025 art. 37.º n.º 3 (mesmos rácios de indústria; serviços >500 m² passa a 5/100 m²), Anexo IV suspenso pelo art. 83.º n.º 4",
+     "condicionantes: retirada a remissão para Decl. 57/2025/2 e Aviso 5506/2026/2 no incêndio (lidos: tratam ARPSI e recursos geológicos)"
+    ],
+    "nota": "Arts. 78.º e 79.º conferidos; condicional mantido. Validade jurídica de um regulamento municipal suspender o PDM (RJIGT) não apreciada; a câmara aplica o RMEU."
+   }
+  }
+ ]
+}

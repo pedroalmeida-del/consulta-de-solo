@@ -1,0 +1,220 @@
+{
+ "municipio": "cascais",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Cascais, republicação pelo Aviso n.º 20120/2023 (DR 2.ª série, 2023)",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/20120-2023-223078678.json"
+ },
+ "notas_gerais": [
+  "Texto lido: republicação do Aviso 20120/2023 (artigos 5.º, 25.º, 32.º, 61.º, 63.º a 67.º, 75.º a 79.º, 118.º, 120.º a 124.º-A). Posterior no SNIT só o Aviso 15687/2024/2 (correção material de plantas e do art. 126.º-G), que não toca estes artigos.",
+  "Conceitos do art. 5.º: o desconto de REN no índice está nas alíneas d) e e) (não em aa), que é superfície de pavimento). Nenhum dos dois terrenos tem REN nos factos.",
+  "Quadro 1 do art. 122.º n.º 9 lido no PDF do SNIT (AVISO 20120_2023-RCM 118_2023.pdf, pág. 317-318): a coluna «Estacionamento Público» da habitação diz «Operações de loteamento ≤30 fogos: 1 Lugar/fogo; > 30 fogos: 1 Lugar/fogo + Estudo de mobilidade» (lugares públicos adicionais aos privativos, só em loteamento); serviços + 30 % dos lugares privativos em edifícios coletivos de serviços; indústria/armazéns sem coluna pública.",
+  "Servidão aeronáutica do aeródromo de Cascais (Tires) e perigosidade de incêndio rural são condicionantes de parecer, não retiram área."
+ ],
+ "lotes": [
+  {
+   "id": "cascais-n1",
+   "tipo": "urbano consolidado",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço central · Espaço central histórico",
+    "fonte": "CRUS fid 172735 (Solo Urbano - Espaço Central - Espaço Central Histórico), PDM 2023, depósito 03.11.05/PDM/02/2023/121"
+   },
+   "regras": {
+    "resposta": "Habitação admitida (art. 66.º n.º 5). Sem índice fixo: a operação segue as características morfotipológicas dominantes da frente edificada/quarteirão (art. 63.º n.os 2 a 4, 65.º n.º 1, 67.º n.º 3): alinhamentos, número de pisos (moda), empenas até 18 m, impermeabilização de logradouro até 80 % (67.º n.º 3 a). Só sem dominância valem os parâmetros de referência do art. 65.º n.º 4: índice de edificabilidade 0,55, ocupação 0,35, impermeabilização 0,60, lote mínimo 150 m², fachada 13 m.",
+    "artigos": [
+     "63.º",
+     "64.º",
+     "65.º",
+     "66.º",
+     "67.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Aeródromo Municipal de Cascais (Tires), DR 24/90 · 100 % do lote: operações urbanísticas sujeitas a parecer prévio da entidade com jurisdição (art. 118.º n.º 4); zona de proteção não identificada nos factos.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta, e o art. 25.º n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área.",
+     "Espaço central histórico: intervenções podem ficar sujeitas a vistoria prévia e parecer técnico municipal de património (art. 67.º n.º 7 remete para art. 32.º n.º 2)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)"
+    ],
+    "por_confirmar": [
+     "REN (camada DGT/SRUP vazia: confirmar na carta REN em vigor em Cascais)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Até 1 155 m² de superfície de pavimento SÓ se não existir dominância morfotipológica (art. 65.º n.º 4); com dominância a capacidade resulta do número de pisos e da implantação da envolvente e não tem valor numérico no regulamento. Dúvida adicional: o art. 67.º n.º 3 manda aplicar os arts. 63.º e 65.º, mas é discutível se o fallback 0,55 vale no central histórico.",
+    "calculo": "0,55 × 2100 = 1155 m² (hipótese sem dominância)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação, no interior da parcela (art. 122.º n.º 9, Quadro 1): até T1 1 lugar/fogo; T2 2; T3 ou mais 3; T5 ou mais 4 lugares/fogo. Estacionamento público (coluna própria do Quadro 1, adicional ao privativo) só em operações de loteamento: até 30 fogos 1 lugar/fogo; acima de 30 fogos 1 lugar/fogo + estudo de mobilidade. Arredondar o total para a unidade superior; usos cumulativos; 10 % velocípedes (mín. 2) se ≥ 10 lugares e 5 % motociclos (mín. 2) se ≥ 20 lugares (art. 124.º). Caves de estacionamento no central histórico só nos casos do art. 67.º n.º 3 e).",
+    "artigos": [
+     "120.º",
+     "122.º n.º 9 e Quadro 1",
+     "124.º",
+     "124.º-A"
+    ]
+   },
+   "reuniao_camara": "sim (espaço central histórico: capacidade depende da dominância e da apreciação municipal; servidão aeronáutica)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "65.º n.º 4",
+     "trecho": "Índice de edificabilidade máximo - 0,55;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "63.º n.º 2",
+     "trecho": "devem as operações urbanísticas enquadrar-se nas características morfotipológicas dominantes, existentes na envolvente mais próxima"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "67.º n.º 3 a)",
+     "trecho": "não devem exceder o índice de impermeabilidade máxima de 80 % da área do logradouro"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "118.º n.º 4",
+     "trecho": "estão sujeitas a parecer prévio da entidade com jurisdição sobre as referidas áreas de proteção."
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1",
+     "trecho": "T2:2 lugares/fogo"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023), PDF SNIT pág. 317",
+     "artigo": "122.º n.º 9 Quadro 1, coluna Estacionamento Público",
+     "trecho": "Operações de loteamento ≤30 fogos: 1 Lugar/fogo."
+    }
+   ],
+   "duvidas": [
+    "Dominância morfotipológica não verificável sem análise da frente edificada e do quarteirão.",
+    "Aplicação do fallback do art. 65.º n.º 4 ao central histórico.",
+    "Zona de proteção do aeródromo (1 a 10) não consta dos factos; DR 24/90 não lido.",
+    "Camada defesa militar vazia: cobertura não demonstrada; REN por confirmar."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: «coluna pública não legível» → público 1 lugar/fogo adicional em loteamento (≤30 fogos; >30 com estudo de mobilidade); lido no PDF do SNIT do Aviso 20120/2023, Quadro 1 do art. 122.º n.º 9",
+     "duvidas: retiradas a da coluna pública (resolvida) e a das alterações posteriores (SNIT: só Aviso 15687/2024/2, correção material de plantas e art. 126.º-G)"
+    ],
+    "nota": "Conferidos arts. 63.º, 65.º n.º 4, 66.º n.º 5, 67.º n.os 3 e 7, 32.º n.º 2, 118.º n.º 4, 120.º, 122.º, 124.º no texto da republicação. Classe, condicionantes, planos e capacidade condicional (0,55 × 2100 = 1155 m² só sem dominância) confirmados."
+   }
+  },
+  {
+   "id": "cascais-n2",
+   "tipo": "atividades económicas",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de atividades económicas · Espaço estratégico de atividades económicas",
+    "fonte": "CRUS fid 173009, PDM 2023, depósito 03.11.05/PDM/02/2023/121"
+   },
+   "regras": {
+    "resposta": "Subcategoria art. 78.º-79.º: usos dominantes comércio/serviços, turismo e equipamento; habitação e restauração só complementares (≤ 10 % da superfície de pavimento em parcelas < 1 ha, nunca na 1.ª fase). Parâmetros fixos (art. 79.º): índice de edificabilidade 0,60, ocupação 0,50, impermeabilização 0,60, fachada 20 m, afastamento ≥ altura do edifício mais próximo. Indústria/micrologística são usos da categoria (art. 75.º, 77.º) mas não estão entre os dominantes da subcategoria estratégica: admissibilidade a confirmar. No art. 77.º n.º 2 a) o uso industrial tem índice volumétrico 7 m³/m².",
+    "artigos": [
+     "75.º",
+     "77.º",
+     "78.º",
+     "79.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Aeródromo Municipal de Cascais (Tires), DR 24/90 · 100 % do lote: parecer prévio (art. 118.º n.º 4).",
+     "AUGI «Administração Conjunta do Bairro do Miradouro» · 79,4 m² (13 % do lote): reconversão nos termos da lei; parâmetros podem ser outros (art. 61.º n.º 4 h) e n.º 10). Habitação só existente ou programada em AUGI (arts. 75.º n.º 2, 78.º n.º 4).",
+     "Perigosidade de incêndio rural · 100 % do lote: classe não indicada; condicionante de parecer."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)"
+    ],
+    "por_confirmar": [
+     "REN (camada vazia: confirmar na carta REN em vigor)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público).",
+    "pedir": "Informação de alvará de loteamento e, se aplicável, da AUGI do Bairro do Miradouro, à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "360 m² de superfície de pavimento (índice 0,60 do art. 79.º), implantação máx. 300 m². Condicional à admissibilidade do uso industrial/logístico na subcategoria estratégica e ao tratamento dos 79,4 m² em AUGI. Se for aplicável o art. 77.º n.º 2 a) a indústria teria 7 m³/m² = 4 200 m³ de volume.",
+    "calculo": "0,60 × 600 = 360 m²; 0,50 × 600 = 300 m² de implantação"
+   },
+   "estacionamento": {
+    "resposta": "Indústria, armazéns e comércio grossista (Quadro 1 do art. 122.º n.º 9): ligeiros 1 lugar/100 m² de superfície de pavimento; pesados 1 lugar/1 000 m², mínimo 1. Para 360 m²: 4 ligeiros (3,6 arredondado) e 1 pesado, no interior da parcela; o quadro não fixa estacionamento público adicional para este uso. Se for comércio/serviços: serviços 1 lugar/50 m² SP + 30 % dos lugares privativos (públicos) em edifícios coletivos de serviços; comércio retalhista até 500 m² 1 lugar/50 m². Estudo de mobilidade se > 100 lugares ou > 2 000 m² (art. 120.º n.º 8).",
+    "artigos": [
+     "120.º",
+     "122.º n.º 9 e Quadro 1"
+    ]
+   },
+   "reuniao_camara": "recomendada (uso industrial na subcategoria estratégica, AUGI parcial e servidão aeronáutica)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "79.º",
+     "trecho": "Índice de edificabilidade máximo - 0,60;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "78.º n.º 3",
+     "trecho": "Consideram-se como dominantes os usos de comércio/serviços, de turismo e de equipamento"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "77.º n.º 2 a)",
+     "trecho": "no caso específico de uso industrial aplica-se um índice volumétrico de 7 m3/m2"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1",
+     "trecho": "Ligeiros: 1 lugar/100,00 m2 SP;"
+    }
+   ],
+   "duvidas": [
+    "Indústria não consta dos usos dominantes nem complementares do art. 78.º n.º 3; o art. 75.º admite-a na categoria.",
+    "Se o art. 77.º n.º 2 se aplica à subcategoria estratégica (o art. 79.º fixa o seu próprio regime sem índice volumétrico).",
+    "Interação com a AUGI (13 % do lote).",
+    "Zona de proteção do aeródromo e DR 24/90 não lidos.",
+    "REN por confirmar."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "estacionamento: «coluna pública do quadro ilegível» → indústria sem lugares públicos adicionais; serviços + 30 % dos privativos em edifícios coletivos (PDF SNIT do Aviso 20120/2023, Quadro 1)"
+    ],
+    "nota": "Conferidos arts. 75.º, 77.º, 78.º, 79.º, 61.º n.º 10, 118.º n.º 4 e Quadro 1. 0,60 × 600 = 360 m² e 0,50 × 600 = 300 m² certos. Mantém-se «condicional»: a indústria não está entre os usos dominantes nem complementares do art. 78.º n.º 3 (o art. 79.º é regime próprio da subcategoria; o índice volumétrico do art. 77.º n.º 2 a) só vale sem dominância na categoria geral)."
+   }
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "municipio": "mafra",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento e Tabela de Taxas do Município de Mafra (alteração e republicação)",
+  "publicacao": "Regulamento n.º 228/2023, DR 2.ª série n.º 35, 17-02-2023 (AM 01-02-2023); alterado depois pelo Regulamento n.º 475/2024, 26-04-2024 (competências portuárias/marítimas; não verificado se toca nas taxas urbanísticas)",
+  "url_oficial": "https://files.diariodarepublica.pt/2s/2023/02/035000000/0036600391.pdf",
+  "data_vigor": "dia seguinte à publicação (18-02-2023)",
+  "versao_valores_ano": "2023 (valores da republicação). Atualizações anuais 2024-2026 por IPC NÃO encontradas",
+  "notas_atualizacao": "Art. 28.º: taxas atualizadas em janeiro de cada ano pelo IPC (INE, últimos 12 meses), sem atualização se IPC <= 0; arredondamento à décima. Os valores efetivos 2026 serão superiores aos 2023 aqui listados. Verificado 18/12/2026: texto de 2023 lido no DR (PDF oficial): arts. 14.º, 17.º, 18.º, 24.º n.º 1.1, 28.º e 36.º n.º 1.1 e valores 2023 CONFIRMADOS. Existem tabelas anuais no site da câmara (2024, 2025, 2026: .../document/file/18804/tabela_de_taxas_2025.pdf e .../21152/tabela_de_taxas_2026.pdf) mas o site cm-mafra.pt não é acessível a partir do contentor (ligação recusada; WebFetch 503) e o Reg. 475/2024 e a Retificação 353/2024/2 não foram lidos no DR; os valores 2024/2025 abaixo vêm apenas de resumos de pesquisa web e NÃO estão confirmados na fonte; valores 2026 desconhecidos."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa Municipal de Urbanização (TMU) / taxa pela realização de infraestruturas urbanísticas",
+  "formula_texto": "Art. 18.º n.º 1: «Para o cálculo da TMU serão tidos em consideração os valores referidos no Ponto 1. do artigo 24.º e Ponto 1. do artigo 36.º da Tabela de Taxas.» Tabela art. 24.º/36.º ponto 1.1: «Por fogo e/ou unidade de ocupação com área superior a 25 m², excluindo áreas destinadas a estacionamento quando associadas à construção principal.» Valor fixo por fogo/unidade, sem fórmula com área.",
+  "artigo": "Regulamento arts. 2.º n.º 4, 17.º, 18.º; Tabela art. 24.º ponto 1 (loteamento) e art. 36.º ponto 1 (obras)",
+  "formula_executavel": {
+   "expr": "TMU = n_fogos_multifamiliares*1632.90 + n_unifamiliares*1188.10 + n_nao_habitacionais*819.60 + n_comerciais_ge500m2*1906.10 (valores 2023)",
+   "variaveis": {
+    "n_*": "número de fogos/unidades de ocupação com área > 25 m2 (sem estacionamento associado)"
+   }
+  },
+  "coeficientes": {},
+  "valores_eur_m2": {
+   "nota": "Não é €/m2: valor por fogo/unidade de ocupação",
+   "por_fogo_eur_2023": {
+    "multifamiliar": 1632.9,
+    "unifamiliar": 1188.1,
+    "nao_habitacional_por_unidade": 819.6,
+    "superficie_comercial_ge500m2_por_unidade": 1906.1
+   },
+   "por_fogo_reportado_nao_verificado": {
+    "2024_Reg_475_2024_art24_ponto1": {
+     "multifamiliar": 1725.6,
+     "unifamiliar": 1255.6
+    },
+    "2025_tabela_art36": {
+     "multifamiliar": 1765.6,
+     "unifamiliar": 1284.7
+    },
+    "2026": "tabela existe (tabela_de_taxas_2026.pdf) mas não lida",
+    "nota": "Fonte: resumos de pesquisa web de dre.tretas.org (espelho do DR) e do PDF da câmara; não usar sem confirmar no PDF oficial. Razão 2024/2023 = 1,0568; 2025/2024 = 1,0232 (compatível com atualização IPC)."
+   }
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Situações do art. 25.º n.º 1 do RJUE (infraestruturas executadas pelo promotor)",
+    "efeito": "-50% na TMU",
+    "artigo": "art. 7.º n.º 1"
+   },
+   {
+    "condicao": "Habitação própria do agregado: 1/2/3 dependentes",
+    "efeito": "-10%/-15%/-20% nas taxas do título de obras",
+    "artigo": "art. 7.º n.º 2"
+   },
+   {
+    "condicao": "Instalação de sistema de reciclagem/reaproveitamento de águas residuais",
+    "efeito": "-25% nos pontos 1.2.2.x do art. 36.º",
+    "artigo": "Tabela art. 36.º n.º 1.2.2 (nota)"
+   }
+  ],
+  "atualizacao_anual": "Art. 28.º do Regulamento: IPC, janeiro de cada ano, arredondado à décima.",
+  "incidencia": "Loteamento; obras de construção e ampliação; alterações em edifícios existentes e ampliações que criem novas unidades de ocupação fora de loteamentos; alteração de uso só se sobrecarregar infraestruturas (art. 17.º). Não paga duas vezes se já paga no loteamento (art. 18.º n.º 2)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "arts. 12.º a 16.º",
+  "formula_texto": "Art. 14.º n.º 2: «C = A x l’» — C valor da compensação; A área que deveria ter sido cedida de acordo com a Portaria n.º 216-B/2008; l’ valor por m2 de terreno. N.º 3: Núcleos urbanos principais/Nível I — 64,75 €; secundários/Nível II — 32,27 €; restantes aglomerados/Nível III — 19,42 €. N.º 4: atualizados anualmente com a Tabela de Taxas.",
+  "formula_executavel": {
+   "expr": "C = A_nao_cedida_m2 * l_linha",
+   "variaveis": {
+    "A_nao_cedida_m2": "área em falta pela Portaria 216-B/2008",
+    "l_linha": "64.75 (Nível I) | 32.27 (II) | 19.42 (III), valores 2023, classificação do art. 28.º do PDM de Mafra"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "Portaria 216-B/2008 (art. 13.º n.º 2); parâmetros por 100 m2 ABC não detalhados no regulamento"
+  },
+  "numerario_ou_especie": "Ambos; espécie com valor equivalente, parcelas ou imóveis fora da operação (art. 15.º); Câmara pode recusar.",
+  "valor_m2_ou_indice": "64,75 / 32,27 / 19,42 €/m2 (2023)",
+  "fonte_parametros": "Portaria 216-B/2008; PDM Mafra art. 28.º (classificação de aglomerados)",
+  "notas": "Pago antes da emissão do título (art. 16.º); se alvará emitido >1 ano após aprovação, atualização."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TMU edifício multifamiliar de 10 fogos (~1000 m2 ABC), valores 2023",
+   "entradas": {
+    "tipo": "multifamiliar",
+    "fogos": 10
+   },
+   "esperado_eur": 16329.0,
+   "calculo_passo_a_passo": "Tabela art. 36.º 1.1.1: 10 × 1 632,90 = 16 329,00 €."
+  },
+  {
+   "nome": "TMU loteamento 20 fogos multifamiliares, valores 2023",
+   "entradas": {
+    "tipo": "multifamiliar",
+    "fogos": 20
+   },
+   "esperado_eur": 32658.0,
+   "calculo_passo_a_passo": "Tabela art. 24.º 1.1.1: 20 × 1 632,90 = 32 658,00 €."
+  },
+  {
+   "nome": "Compensação 500 m2 não cedidos, Nível I",
+   "entradas": {
+    "A": 500,
+    "nivel": "I"
+   },
+   "esperado_eur": 32375.0,
+   "calculo_passo_a_passo": "art. 14.º: 500 × 64,75 = 32 375,00 €."
+  }
+ ],
+ "incertezas": [
+  "Valores 2023 confirmados no DR; 2024 e 2025 só por resumos web (não verificados); 2026 não lido (site da câmara inacessível do contentor). Os valores efetivos 2026 serão superiores aos de 2023: NÃO usar 2023 como valor atual sem aviso.",
+  "Reg. 475/2024 (DR 82, 26-04-2024) e Retificação 353/2024/2 (art. 58.º) não lidos diretamente; não confirmado se alteraram o regime TMU/compensação (os resumos indicam atualização de valores da tabela).",
+  "Níveis I/II/III de l' dependem do art. 28.º do PDM de Mafra (mapa de aglomerados não verificado); l' 2024-2026 desconhecidos (art. 14.º n.º 4 manda atualizá-los com a Tabela).",
+  "TMU é por fogo, não por m2; unidade de ocupação >25 m2.",
+  "Parâmetros de cedência: Portaria 216-B/2008 (art. 13.º n.º 2), PDM não consultado."
+ ],
+ "fontes": [
+  "https://files.diariodarepublica.pt/2s/2023/02/035000000/0036600391.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/regulamento/228-2023-207600558",
+  "https://dre.tretas.org/dre/5728860/regulamento-475-2024-de-26-de-abril",
+  "https://www.cm-mafra.pt/cmmafra/uploads/document/file/18804/tabela_de_taxas_2025.pdf",
+  "https://www.cm-mafra.pt/cmmafra/uploads/document/file/21152/tabela_de_taxas_2026.pdf",
+  "https://www.cm-mafra.pt/cmmafra/uploads/document/file/17118/regulamento_de_taxas_e_tabela.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado nesta auditoria",
+  "notas": [],
+  "resolvido": {
+   "data": "2026-12-18",
+   "verificado": [
+    "Reg. 228/2023 (DR 35, 17-02-2023): TMU por fogo 1632,90/1188,10/819,60/1906,10 (arts. 24.º e 36.º n.º 1.1), l' 64,75/32,27/19,42 (art. 14.º), art. 28.º atualização IPC e fórmula C = A x l' confirmados"
+   ],
+   "em_falta": [
+    "valores 2024-2026 (site da câmara inacessível)",
+    "Reg. 475/2024 não lido",
+    "l' atual"
+   ]
+  }
+ }
+}

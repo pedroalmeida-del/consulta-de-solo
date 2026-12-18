@@ -1,0 +1,240 @@
+{
+ "municipio": "loures",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Loures (Aviso 2015) e alterações",
+  "texto": ""
+ },
+ "notas_gerais": [
+  "Regras conferidas com data/aml-pdm-parameter-rules.json (repo; 52/52 designações cobertas).",
+  "O SIG de Loures dá nível do perímetro, UOPG/SUOPG e ZOEP: a ficha devia usá-los."
+ ],
+ "lotes": [
+  {
+   "id": "loures-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços residenciais · Consolidadas habitacionais de nível III (Pinheiro de Loures, UOPG C Loures)",
+    "fonte": "CRUS fid 164117 (PDM 2015, CRUS 2023)"
+   },
+   "regras": {
+    "resposta": "Obra em parcela: altura e alinhamentos pela envolvente. Loteamento: índice 0,50, permeabilidade 30 %, 4 pisos, 5 % não habitacional.",
+    "artigos": [
+     "63.º a 65.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ],
+    "notas": [
+     "Perigosidade muito baixa/baixa"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público).",
+    "pedir": "Informação de alvará, Câmara de Loures"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Loteamento: 600 m² (0,50 × 1200), 4 pisos. Parcela: depende dos pisos dos vizinhos (pergunta da envolvente)."
+   },
+   "estacionamento": {
+    "resposta": "Dotação do regulamento do PDM de Loures por uso (artigo a confirmar nesta passagem)."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "loures-02",
+   "tipo": "urbano atividades económicas",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Atividades económicas · Consolidadas de indústria e terciário (Tojais Nascente; UOPG D, SUOPG 13 Arneiro)",
+    "fonte": "CRUS fid 164206"
+   },
+   "regras": {
+    "resposta": "Loteamento: edificabilidade 0,70 (0,80 se só terciário), permeabilidade 25 %, ocupação 50 %; uso só industrial/logístico: 5 m³/m².",
+    "artigos": [
+     "77.º a 79.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU; SUOPG 13 Arneiro com termos próprios.",
+    "fonte": "SNIT; SIG Loures"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "840 m² (0,70 × 1200) ou 6000 m³ se só indústria; implantação 600 m²; confirmar termos da SUOPG 13."
+   },
+   "estacionamento": {
+    "resposta": "Dotação do regulamento do PDM de Loures por uso (artigo a confirmar nesta passagem)."
+   },
+   "reuniao_camara": "recomendada (SUOPG)"
+  },
+  {
+   "id": "loures-03",
+   "tipo": "urbanizável",
+   "nota": "Sem solo urbanizável no PDM de Loures (2015); 'a colmatar' faz esse papel."
+  },
+  {
+   "id": "loures-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaços florestais de proteção",
+    "fonte": "CRUS fid 164288"
+   },
+   "regras": {
+    "resposta": "Só atividades do art. 30.º, n.º 1, com ocupação 2 % até 350 m²; sem habitação.",
+    "artigos": [
+     "31.º",
+     "32.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)",
+     "Perigosidade baixa"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de habitação; apoio ≈ 24 m² (2 %)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "loures-05",
+   "tipo": "aglomerado rural",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerados rurais (UOPG A Norte)",
+    "fonte": "CRUS fid 164466"
+   },
+   "regras": {
+    "resposta": "Até 350 m² de construção e 2 pisos por parcela; apoio agrícola 40 m², 1 piso.",
+    "artigos": [
+     "41.º a 43.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "350 m² de construção, 2 pisos (1 habitação)."
+   },
+   "estacionamento": {
+    "resposta": "Dotação do regulamento do PDM de Loures por uso (artigo a confirmar nesta passagem)."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "loures-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "627 m² solo urbano · habitacional consolidado nível V (Ribas de Baixo); resto solo rústico · florestal de proteção",
+    "fonte": "CRUS fids 163162 e 163711"
+   },
+   "regras": {
+    "resposta": "Parte urbana: envolvente, loteamento 0,35 e 2 pisos; parte florestal: sem habitação.",
+    "artigos": [
+     "63.º a 65.º",
+     "31.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio do PMDFCI municipal em 404 m²",
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: duas classes."
+   },
+   "estacionamento": {
+    "resposta": "Dotação do regulamento do PDM de Loures por uso (artigo a confirmar nesta passagem)."
+   },
+   "reuniao_camara": "recomendada"
+  },
+  {
+   "id": "loures-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços verdes · Verde de proteção e enquadramento (Sacavém, UOPG E, SUOPG 22 Plataforma Ribeirinha)",
+    "fonte": "CRUS fid 163547"
+   },
+   "regras": {
+    "resposta": "Permeabilidade mínima 80 %; só pequena restauração até 100 m². Zona de ocupação edificada proibida por cheias (ZOEP).",
+    "artigos": [
+     "111.º a 113.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Cheias APA 20, 100 e 1000 anos",
+     "Zona de ocupação edificada proibida (carta de riscos do PDM)",
+     "ZPE Estuário do Tejo",
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m²."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  }
+ ]
+}

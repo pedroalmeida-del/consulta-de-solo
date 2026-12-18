@@ -1,0 +1,202 @@
+{
+ "municipio": "vila_franca_de_xira",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento Municipal de Urbanização, Edificação e Taxas por Operações Urbanísticas (RMUETOU) de Vila Franca de Xira, com Tabela Anexa 2026",
+  "publicacao": "Alteração com texto do Capítulo V/VI: DR 2.ª série n.º 4, 07-01-2008 (suplemento); alterações: DR n.º 96, 18-05-2011 (art. 36.º-A); Reg. extrato 877/2015 (DR n.º 248, 21-12-2015); Aviso 13703/2021 (DR n.º 138, 19-07-2021, art. 10.º reabilitação). Tabela anexa 2026 publicada no site.",
+  "url_oficial": "https://www.cm-vfxira.pt/cmvfxira/uploads/document/file/100/Altera__o_ao_RMUETOU__de_07_01_2008.pdf",
+  "data_vigor": "2008 (com alterações até 2021); tabela 2026 em vigor em 2026",
+  "versao_valores_ano": 2026,
+  "notas_atualizacao": "Art. 6.º RMUETOU: atualização ordinária anual pelo IPC (INE). A tabela anexa 2026 (rmuetou_tabela_anexa_2026.pdf) não contém nenhuma linha da TRIU; a TRIU é calculada por fórmula (art. 29.º/30.º de 2008) com V = preço de habitação por m2 fixado por portaria, valor não determinado. Não foi obtida versão consolidada do articulado vigente (pode ter sido alterado). | 18/12/2026: Edital n.º 133/2026 (20-02-2026; AM 18-02-2026) aprova a tabela 2026 SEM alteração ao regulamento, só IPC +2,4% (set. 2025), nos termos do n.º 1 do art. 74.º do RMUETOU (numeração atual; o JSON cita art. 6.º da versão de 2008). Regulamento (extrato) 236-A/2024 (DR 23-02-2024, em vigor 04-03-2024) alterou só os arts. 3.º, 3.º-A, 9.º-B, 56.º (e revogou 4.º n.º 4, 48.º d)-e), 56.º-A; aditou art. 81.º): não toca a fórmula da TRIU. A tabela 2026 não tem linhas de TRIU."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa pela realização, manutenção e reforço de infra-estruturas urbanísticas (TRIU) - Capítulo V, arts. 28.º a 30.º",
+  "formula_texto": "TRIU = K1 x K2 x K3 x K4 x V x S + K5 x (Programa plurianual / Ω1) x Ω2  (art. 29.º; art. 30.º para edificações fora de loteamento com a mesma fórmula, Ω2 limitado ao triplo da área impermeabilizada em zonas rurais)",
+  "artigo": "arts. 28.º, 29.º, 30.º (versão DR 07-01-2008)",
+  "formula_executavel": {
+   "expr": "TRIU = K1*K2*K3*K4*V*S + K5*(PP/Omega1)*Omega2",
+   "variaveis": {
+    "K1": "uso/tipologia",
+    "K2": "nível de infraestruturação",
+    "K3": "localização/zona (A-D, urbana/urbanizável)",
+    "K4": "cedências/impermeabilização",
+    "K5": "0,30",
+    "V": "EUR/m2 de preço de habitação por portaria (art. 4.º n.º 1 DL 329-A/2000): última encontrada = Portaria 353/2013 (para 2014), zona I = 801,06 (VFX integra a zona I, Portaria 430/2006); DL 329-A/2000 revogado pela Lei 80/2014 e sem portaria posterior encontrada -> V 2026 não determinado; 801,06 só provisório.",
+    "S": "superfície total de pavimentos (m2)",
+    "PP": "Programa plurianual: investimento anual previsto em infraestruturas gerais (EUR) - valor não encontrado",
+    "Omega1": "área do concelho classificada como urbana/urbanizável no PDM (m2) - não encontrada",
+    "Omega2": "área do terreno da operação (m2)"
+   }
+  },
+  "coeficientes": {
+   "K1": {
+    "habitacao_unifamiliar": 0.4,
+    "edificios_coletivos_habitacao_comercio_servicos_etc": 0.8,
+    "armazens_industrias_tipo_industrial": 0.8,
+    "anexos": 0.3
+   },
+   "K2": {
+    "nenhumas": 0.5,
+    "arruamentos": 0.6,
+    "arruamentos_e_agua": 0.7,
+    "arruamentos_agua_eletricidade_telecom": 0.8,
+    "mais_drenagem_residuais_pluviais": 0.9,
+    "todas": 1.0
+   },
+   "K3": {
+    "zona_A_urbana": 0.04,
+    "zona_A_urbanizavel": 0.045,
+    "zona_B_urbana": 0.03,
+    "zona_B_urbanizavel": 0.035,
+    "zona_C_urbana": 0.02,
+    "zona_C_urbanizavel": 0.025,
+    "zona_D": 0.05,
+    "industria": 0.02,
+    "outras_areas": 0.02,
+    "zonas": "A: Vila Franca de Xira, Alverca, Forte da Casa, Póvoa de Sta Iria; B: Castanheira do Ribatejo, Alhandra, Sobralinho, Vialonga, São João dos Montes; C: Cachoeiras, Calhandriz; D: margem esquerda do Tejo"
+   },
+   "K4_cedencias": {
+    "sem_cedencia": 1.0,
+    "areas_>=_legais": 0.5,
+    "areas_<_legais": 0.6
+   },
+   "K4_art30_impermeabilizacao": {
+    "ate_10pct": 0.8,
+    "superior_10pct": 0.7
+   },
+   "K5": 0.3
+  },
+  "valores_eur_m2": {
+   "nota": "Sem valor fixo; depende de V e do programa plurianual. Com V provisório 801,06: hab. coletiva, K2=1, zona A urbana, K4=0,5: 0,8*1*0,04*0,5*801,06 = 12,82 €/m2 (apenas 1.ª parcela)."
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Áreas de Reabilitação Urbana (obras de reabilitação)",
+    "efeito": "redução de 75% de todas as taxas de urbanização e edificação e da compensação por lugar de estacionamento em défice; isenção total em casos do n.º 10 d) (não detalhado)",
+    "artigo": "art. 10.º n.º 10 (Aviso 13703/2021)"
+   },
+   {
+    "condicao": "Novas construções fora de ARU com certificação LiderA",
+    "efeito": "redução por classe de desempenho",
+    "artigo": "Reg. extrato 877/2015"
+   },
+   {
+    "condicao": "TRIU já paga no loteamento/urbanização",
+    "efeito": "não devida novamente na obra de construção",
+    "artigo": "art. 28.º n.º 2"
+   },
+   {
+    "condicao": "Edificações agrícolas/construções isentas referidas em vigor de 2008 (50% TRIU)",
+    "efeito": "isenção de 50% TRIU para certas construções (texto fragmentado)",
+    "artigo": "Regulamento 2008, linha 'ficam isentos ... TRIU, em 50 %'"
+   }
+  ],
+  "atualizacao_anual": "IPC (art. 6.º RMUETOU) mediante regulamento/tabela anual publicado no DR (2023, 2024, 2025, 2026).",
+  "incidencia": "Operações de loteamento e obras de construção que impliquem acréscimo de encargos públicos de infraestruturas (art. 28.º n.º 1)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "arts. 33.º a 36.º-A (versão 2008/2011)",
+  "formula_texto": "C = C1 + C2. C1 (EUR) = K1 x K2 x [A1 (m2) x V (EUR/m2)] / 10 (não há cedência de verdes/equipamentos); C2 (EUR) = K3 x K4 x A (m) x V (EUR/m2) (prédio já servido por infraestruturas). K1 por zona: A 1,00; B 0,80; C 0,60; D 0,30. K2 por índice de construção: até 0,5 = 1,00; 0,5-0,75 = 1,20; >0,75 = 1,50. A1 = área a ceder pelos parâmetros do regulamento municipal ou, em omissão, Portaria 1136/01. Estacionamento deficitário (art. 36.º-A, redação 2011): 5 130 EUR por lugar ligeiro; 7 695 EUR por lugar pesado.",
+  "formula_executavel": {
+   "expr": "C1 = K1*K2*A1*V/10 ; C2 = K3c*K4c*A_m*V (K3c, K4c: tabela do art. 34.º b), não extraída) ; C = C1 + C2",
+   "variaveis": {
+    "K1": "zona A 1,0 / B 0,8 / C 0,6 / D 0,3",
+    "K2": "índice de construção 1,0 / 1,2 / 1,5",
+    "A1": "área de cedência em falta (m2)",
+    "V": "EUR/m2 preço de habitação por portaria (valor não determinado)",
+    "A_m": "extensão em metros de frente infraestruturada",
+    "K3c_K4c": "coeficientes de C2 (não extraídos)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "Regulamento municipal (RMUETOU/PDM) ou Portaria 1136/01 (revogada pela Portaria 216-B/2008 - verificar); não extraídos"
+  },
+  "numerario_ou_especie": "Numerário ou dação em cumprimento (lotes, edifícios, prédios); Câmara pode optar por numerário (art. 33.º n.º 2-3); avaliação por comissão de 3 elementos (art. 36.º)",
+  "valor_m2_ou_indice": "C1 = K1*K2*V/10 EUR/m2",
+  "fonte_parametros": "RMUETOU art. 34.º; PDM de Vila Franca de Xira (não consultado)",
+  "notas": "Valores de estacionamento de 2011 sem atualização conhecida; a atualização anual pode aplicar-se (art. 6.º)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "1.ª parcela da TRIU: 1000 m2 habitação coletiva, K2=1, zona A urbana, K4=0,5 (cedência >= legal), V provisório 801,06 (Portaria 353/2013, zona I)",
+   "entradas": {
+    "K1": 0.8,
+    "K2": 1,
+    "K3": 0.04,
+    "K4": 0.5,
+    "V": 801.06,
+    "S": 1000,
+    "K5_parcela": 0
+   },
+   "esperado_eur": 12816.96,
+   "calculo_passo_a_passo": "0,8*1*0,04*0,5=0,016; 0,016*801,06*1000 = 12.816,96 EUR (exclui parcela K5 x PP/Ω1 x Ω2, desconhecida; V provisório)."
+  },
+  {
+   "nome": "Loteamento 20 fogos x 100 m2 = 2000 m2, restantes dados iguais (1.ª parcela)",
+   "entradas": {
+    "S": 2000,
+    "K1": 0.8,
+    "K2": 1,
+    "K3": 0.04,
+    "K4": 0.5,
+    "V": 801.06
+   },
+   "esperado_eur": 25633.92,
+   "calculo_passo_a_passo": "0,016*801,06*2000 = 25.633,92 EUR (apenas 1.ª parcela; V provisório)."
+  },
+  {
+   "nome": "Compensação C1: 500 m2 em falta, zona A, cos<=0,5, V provisório 801,06",
+   "entradas": {
+    "K1": 1,
+    "K2": 1,
+    "A1": 500,
+    "V": 801.06
+   },
+   "esperado_eur": 40053.0,
+   "calculo_passo_a_passo": "1*1*(500*801,06)/10 = 40.053,00 EUR (sem C2)."
+  }
+ ],
+ "incertezas": [
+  "V (preço de habitação por m2, portaria): última encontrada 353/2013 (2014, zona I 801,06 €/m2); sem portaria posterior (DL 329-A/2000 revogado pela Lei 80/2014). Exemplos usam 801,06 como valor provisório, não confirmado para 2026.",
+  "Valor do Programa plurianual e Ω1 não encontrados; segunda parcela da TRIU não calculável.",
+  "Texto lido é a versão de 2008 do RMUETOU; as alterações de 2011/2015/2021 foram verificadas só parcialmente; pode ter havido revisão da fórmula.",
+  "Tabela anexa 2026 não contém TRIU: confirmar se o articulado em vigor ainda usa a fórmula do art. 29.º.",
+  "Coeficientes de C2 (art. 34.º b)) não extraídos; parâmetros de cedência do PDM não extraídos.",
+  "Portaria 1136/01 citada em 2008 está revogada pela Portaria 216-B/2008; confirmar remissão.",
+  "Numeração: o Edital 133/2026 cita o art. 74.º n.º 1 para a atualização IPC; os artigos da TRIU (28.º-30.º) e do IPC (6.º) neste JSON vêm da versão de 2008: confirmar a numeração vigente."
+ ],
+ "fontes": [
+  "https://www.cm-vfxira.pt/cmvfxira/uploads/document/file/100/Altera__o_ao_RMUETOU__de_07_01_2008.pdf",
+  "https://www.cm-vfxira.pt/cmvfxira/uploads/document/file/104/Altera__o_ao_RMUETOU__de_18_05_2011.pdf",
+  "https://www.cm-vfxira.pt/cmvfxira/uploads/document/file/7430/rmuetou_tabela_anexa_2026.pdf",
+  "https://www.cm-vfxira.pt/cmvfxira/uploads/document/file/3870/rmuetou_mvfx_19_07_2021.pdf",
+  "https://www.cm-vfxira.pt/cmvfxira/uploads/document/file/7382/0133.pdf",
+  "https://files.diariodarepublica.pt/2s/2024/02/039000001/0000500010.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "parcial",
+  "notas": [
+   "Tabela anexa 2026 não tem linha de TRIU nem de compensação; V depende da portaria de 2013."
+  ],
+  "resolvido": [
+   {
+    "data": "2026-12-18",
+    "tema": "V (portaria mais recente)",
+    "resultado": "última = 353/2013 (801,06 zona I); nenhuma posterior encontrada; TRIU segue estimativa",
+    "estado": "em falta",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   },
+   {
+    "data": "2026-12-18",
+    "tema": "alterações 2024 e atualização 2026",
+    "resultado": "Extrato 236-A/2024 não altera a TRIU; Edital 133/2026 só IPC 2,4%; tabela 2026 sem TRIU",
+    "estado": "confirmado",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "municipio": "montijo",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Cobrança e Tabela de Taxas do Município do Montijo (versão alterada 2018) + Tabela de Taxas 2026",
+  "publicacao": "Edital n.º 68/2018, DR 2.ª série n.º 11, 16-01-2018 (AM 24-11-2017); Tabela de Taxas 2026 no site da câmara (criada 09-01-2026)",
+  "url_oficial": "https://www.mun-montijo.pt/cmmontijo/uploads/document/file/9514/Novo_R_Taxas_2018_DR.pdf",
+  "data_vigor": "5.º dia útil seguinte à publicação (16-01-2018)",
+  "versao_valores_ano": "2026 (P = 6,69 €; fator IPC 2026 = 1,0227)",
+  "notas_atualizacao": "Art. 23.º: atualização anual automática pelo IPC (exceto habitação, média 12 meses, referência novembro) das taxas da Tabela; a Tabela 2026 aplica 1,0227 (2,27%). P=6,69 € confirmado por duas leituras independentes do PDF-imagem da Tabela 2026 (leitura visual e OCR rapidocr, 'valor de P 6,69', art. 27.º da Tabela). O valor V = 125,00 € da compensação (art. 33.º n.º 2 do Regulamento) só é atualizável por proposta da Câmara aprovada pela Assembleia Municipal (não é indexado ao IPC) e não consta da Tabela 2026 (sem linha de compensação); não se encontrou atualização desde 2018. URL tabela: https://www.mun-montijo.pt/cmmontijo/uploads/document/file/18970/tabela_de_taxas.pdf"
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TMU — taxa municipal pela realização, reforço e manutenção de infraestruturas urbanísticas",
+  "formula_texto": "Art. 26.º n.º 1 (loteamento e impacte semelhante): «TMU = P [(AΗ K1Η + AC K1C + AI K1I + ASK1S + + ALK1L + AG K1G + Aa K1a)]». Art. 27.º n.º 1 (edificações fora de loteamento): «TMU = P [(AH K1H + AC K1C + AI K1I + AS K1S + + AL K1L+ AP K1P + AG K1G + Aa K1a)]». P = «montante que traduz a influência do programa plurianual de atividades...» (5,75 € em 2018; 6,69 € na Tabela 2026).",
+  "artigo": "arts. 26.º e 27.º do Regulamento; art. 27.º da Tabela; art. 3.º n.º 4 (incidência); art. 6.º n.º 4 (reduções por zonas)",
+  "formula_executavel": {
+   "expr": "TMU = P * sum(A[uso] * K1[uso]) * (1 - reducao_zona) ; K1 do art. 26.º se loteamento, do art. 27.º se fora de loteamento",
+   "variaveis": {
+    "P": "6.69 EUR (2026)",
+    "A[uso]": "superfície de pavimentos por uso (m2)",
+    "K1[uso]": "coeficiente do uso",
+    "reducao_zona": "0 (Zona A), 0.25 (Zona B), 0.50 (Zona C)"
+   }
+  },
+  "coeficientes": {
+   "K1_loteamento_art26": {
+    "habitacao_turismo": 8,
+    "comercio": 8,
+    "servicos": 6,
+    "industria_armazenagem": 1,
+    "logistica": 6,
+    "garagens": 5,
+    "arrecadacoes": 3
+   },
+   "K1_fora_loteamento_art27": {
+    "habitacao_turismo": 4,
+    "comercio": 6,
+    "servicos": 4.5,
+    "industria_armazenagem": 1,
+    "logistica": 4,
+    "agricola_pecuario": 1.5,
+    "garagens": 2.5,
+    "arrecadacoes": 1.5
+   }
+  },
+  "valores_eur_m2": {
+   "loteamento_2026": {
+    "habitacao": 53.52,
+    "comercio": 53.52,
+    "servicos": 40.14,
+    "industria": 6.69,
+    "logistica": 40.14,
+    "garagens": 33.45,
+    "arrecadacoes": 20.07
+   },
+   "fora_loteamento_2026": {
+    "habitacao": 26.76,
+    "comercio": 40.14,
+    "servicos": 30.105,
+    "industria": 6.69,
+    "logistica": 26.76,
+    "agricola": 10.035,
+    "garagens": 16.725,
+    "arrecadacoes": 10.035
+   },
+   "nota": "derivados P*K1 (antes de reduções de zona)"
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Zona B (Sarilhos Grandes; UF Atalaia e Alto Estanqueiro/Jardia)",
+    "efeito": "-25% da TMU",
+    "artigo": "art. 6.º n.º 4 b) ii)"
+   },
+   {
+    "condicao": "Zona C (Canha; UF Pegões)",
+    "efeito": "-50% da TMU",
+    "artigo": "art. 6.º n.º 4 b) iii)"
+   },
+   {
+    "condicao": "Reconversão urbanística",
+    "efeito": "-50% da TMU",
+    "artigo": "art. 6.º n.º 6"
+   },
+   {
+    "condicao": "Reduções não cumuláveis",
+    "efeito": "-",
+    "artigo": "art. 7.º"
+   },
+   {
+    "condicao": "Ampliação de edificações do direito anterior",
+    "efeito": "TMU só sobre área ampliada",
+    "artigo": "art. 27.º n.º 2"
+   }
+  ],
+  "atualizacao_anual": "art. 23.º: IPC (exceto habitação), média 12 meses a novembro; 2026: x1,0227.",
+  "incidencia": "Loteamentos e alterações (só aumento de área); construção, reconstrução e ampliação fora de loteamento; edifícios contíguos funcionalmente ligados (art. 3.º n.º 4). Pagamento não substitui obras de urbanização (art. 24.º n.º 2)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "arts. 32.º a 35.º",
+  "formula_texto": "Art. 33.º n.º 2: «C = K1 × K2 × A × V»; V = «valor atual para aplicação de 125,00 Euros». K1 = 1 Nível I; 0,80 Níveis II e III; 0,70 Níveis IV e V; indústria/armazenagem: 0,60 (I), 0,55 (II e III), 0,50 (IV e V). K2 = 1 (área de influência Nível I); 0,9 (II e III); 0,8 (IV e V).",
+  "formula_executavel": {
+   "expr": "C = K1*K2*A*V",
+   "variaveis": {
+    "K1": "por nível hierárquico do PDM",
+    "K2": "centralidade/acessibilidade",
+    "A": "m2 que deveria ser cedido (legislação em vigor, Portaria 216-B/2008, até integração em IGT)",
+    "V": "125.00 EUR/m2 (valor do art. 33.º n.º 2, 2018; só atualizável por deliberação da AM; nenhuma atualização encontrada)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "art. 33.º n.º 1: parâmetros fixados na legislação em vigor (Portaria 216-B/2008) até inclusão em IGT"
+  },
+  "numerario_ou_especie": "Ambos; espécie com valor equivalente (art. 34.º); câmara pode recusar.",
+  "valor_m2_ou_indice": "V = 125 €/m2",
+  "fonte_parametros": "Portaria 216-B/2008; níveis da planta de ordenamento do PDM",
+  "notas": "Liquidada antes do alvará/comunicação prévia (art. 35.º). Aplica-se a loteamentos e operações de impacte relevante quando já servido de infraestruturas ou sem localização de equipamento (art. 32.º n.º 3)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TMU 1000 m2 habitação fora de loteamento, Zona A, 2026",
+   "entradas": {
+    "A_H": 1000,
+    "zona": "A",
+    "P": 6.69
+   },
+   "esperado_eur": 26760.0,
+   "calculo_passo_a_passo": "art. 27.º: K1H=4; 6,69 × (1000 × 4) = 26 760,00 €; Zona A sem redução."
+  },
+  {
+   "nome": "TMU loteamento 20 fogos (2400 m2 habitação), Zona A, 2026",
+   "entradas": {
+    "A_H": 2400
+   },
+   "esperado_eur": 128448.0,
+   "calculo_passo_a_passo": "art. 26.º: K1H=8; 6,69 × 8 = 53,52; × 2400 = 128 448,00 €."
+  },
+  {
+   "nome": "Compensação 500 m2 não cedidos, Nível I, K2=1",
+   "entradas": {
+    "K1": 1,
+    "K2": 1,
+    "A": 500,
+    "V": 125
+   },
+   "esperado_eur": 62500.0,
+   "calculo_passo_a_passo": "1 × 1 × 500 × 125 = 62 500,00 €."
+  }
+ ],
+ "incertezas": [
+  "P=6,69 € confirmado (leitura visual + OCR do PDF-imagem da Tabela 2026, art. 27.º); texto original do PDF não extraível.",
+  "V=125 € (art. 33.º n.º 2, texto de 2018): não está na Tabela 2026 nem foi encontrada deliberação de atualização; usar 125 € com aviso.",
+  "Zona/nível hierárquico PDM (K1, K2) depende da planta de ordenamento do PDM do Montijo (não consultada).",
+  "O Regulamento Municipal de Urbanização e Edificação (RMUE) não foi lido; pode ter regras de impacte relevante e estacionamento.",
+  "Edital 68/2018 pode ter alterações posteriores não encontradas (pesquisa DR sem resultados)."
+ ],
+ "fontes": [
+  "https://files.diariodarepublica.pt/2s/2018/01/011000000/0202602066.pdf",
+  "https://www.mun-montijo.pt/cmmontijo/uploads/document/file/9514/Novo_R_Taxas_2018_DR.pdf",
+  "https://www.mun-montijo.pt/cmmontijo/uploads/document/file/18970/tabela_de_taxas.pdf",
+  "https://www.mun-montijo.pt/municipio/camara-municipal/download-de-formularios"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado",
+  "notas": [
+   "Reclassificado de completo para parcial: P=6,69 lido visualmente de PDF-imagem; V=125 € de 2018 sem confirmação de atualização."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "P = 6,69 € (Tabela 2026, art. 27.º) confirmado por OCR independente do PDF-imagem; fator IPC 1,0227 visível nas linhas do art. 26.º.",
+    "V = 125 €: confirmado o texto do art. 33.º n.º 2; sem indexação automática nem atualização encontrada."
+   ],
+   "em_falta": [
+    "confirmação de que V não foi atualizado por deliberação da AM",
+    "planta de ordenamento do PDM (níveis K1/K2)"
+   ]
+  }
+ }
+}
