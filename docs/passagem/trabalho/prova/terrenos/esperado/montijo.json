@@ -1,0 +1,252 @@
+{
+ "municipio": "montijo",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "RCM 15/97 com alterações (Aviso 1076/2015, arts. 31.º, 32.º e 36.º)",
+  "texto": "data/legal-sections/15-1997-570305.json"
+ },
+ "notas_gerais": [
+  "No Montijo os índices urbanos dependem do nível do aglomerado e da zona P/C/R (plantas F.4 a F.7), que nem o CRUS nem a app têm: a ficha deve pedir essa informação.",
+  "As medidas preventivas do Novo Aeroporto de Lisboa cobrem quase todo o concelho (espelho municipal 'nal-medidas-preventivas').",
+  "A REN do Montijo só aparece no SIG municipal."
+ ],
+ "lotes": [
+  {
+   "id": "montijo-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano · Área urbanizada mista habitacional e equipamento industrial",
+    "fonte": "CRUS fid 15527 (PDM 1997)"
+   },
+   "regras": {
+    "resposta": "Os índices dependem do nível do aglomerado (N1 a N5) e da zona P, C ou R das plantas F.4 a F.7, que o CRUS não traz. Ex.: cidade (N1) zona C, lote com logradouro: ocupação 0,6, utilização 3,0, 5 pisos.",
+    "artigos": [
+     "10.º",
+     "11.º, n.º 1 (quadro)",
+     "12.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Área de desobstrução da BA6 (Montijo), Decreto 42090"
+    ],
+    "notas": [
+     "Perigosidade baixa (sem efeito em solo urbano)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU no local.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário).",
+    "pedir": "Informação de alvará e da zona P/C/R, Câmara do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem a zona P/C/R das plantas das áreas urbanas."
+   },
+   "estacionamento": {
+    "resposta": "Arts. 84.º e 85.º (quadro), a confirmar com a zona.",
+    "artigos": [
+     "84.º",
+     "85.º"
+    ]
+   },
+   "reuniao_camara": "sim (zona P/C/R)"
+  },
+  {
+   "id": "montijo-02",
+   "tipo": "urbano atividades económicas",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço industrial · Área industrial existente (Pegões/Canha)",
+    "fonte": "CRUS fid 15798"
+   },
+   "regras": {
+    "resposta": "Lote ≥ 800 m² com frente ≥ 20 m; ocupação 0,5; índice volumétrico 5 m³/m².",
+    "artigos": [
+     "21.º a 24.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Medidas preventivas do Novo Aeroporto de Lisboa (Campo de Tiro de Alcochete): zona 6B, superfície horizontal externa — limita alturas; parecer da ANAC",
+     "Servidão do radiofarol VOR de Marateca (D 24/79)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Implantação até 600 m² (0,5), volume até 6000 m³; altura limitada pelas medidas preventivas do NAL.",
+    "calculo": "0,5 × 1200; 5 × 1200"
+   },
+   "estacionamento": {
+    "resposta": "Indústria: art. 85.º (quadro).",
+    "artigos": [
+     "85.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (NAL)"
+  },
+  {
+   "id": "montijo-03",
+   "tipo": "urbanizável",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável) · Área urbanizável mista habitacional e equipamento industrial",
+    "fonte": "CRUS fid 15676"
+   },
+   "regras": {
+    "resposta": "Loteamento com índices por nível do aglomerado (N1: 0,8 e 50 fogos/ha … N5: 0,4 e 15 fogos/ha); o nível não vem no CRUS.",
+    "artigos": [
+     "17.º",
+     "18.º, n.º 1 (quadro)",
+     "19.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Medidas preventivas do Novo Aeroporto de Lisboa (Campo de Tiro de Alcochete): zona 4, superfície cónica — limita alturas; parecer da ANAC"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o nível do aglomerado; intervalo 480 a 960 m² (0,4 a 0,8 × 1200)."
+   },
+   "estacionamento": {
+    "resposta": "Arts. 84.º e 85.º."
+   },
+   "reuniao_camara": "sim"
+  },
+  {
+   "id": "montijo-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço agrícola · Área agrícola não incluída na RAN",
+    "fonte": "CRUS fid 15730"
+   },
+   "regras": {
+    "resposta": "Edificação em parcela ≥ 2 ha (habitação 0,01; outras 0,05; afastamentos 20 m); exceção para parcela ≥ 1000 m² com frente ≥ 20 m para arruamento servido por infraestruturas.",
+    "artigos": [
+     "31.º",
+     "33.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Medidas preventivas do Novo Aeroporto de Lisboa (Campo de Tiro de Alcochete): zona 6B — limita alturas; parecer da ANAC",
+     "Servidão do VOR de Marateca"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "0 m² pela regra geral (< 2 ha). Só pela exceção do n.º 6 se a parcela confinar 20 m com via infraestruturada (parâmetros a confirmar)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada"
+  },
+  {
+   "id": "montijo-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "nota": "Sem polígono adequado no CRUS do Montijo."
+  },
+  {
+   "id": "montijo-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "635 m² solo urbano (área urbanizada mista); 565 m² solo rústico (agrícola não RAN)",
+    "fonte": "CRUS fids 15690 e 15730"
+   },
+   "regras": {
+    "resposta": "Cada parte com o seu regime (arts. 10.º–12.º e 31.º).",
+    "artigos": [
+     "11.º",
+     "31.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão da EN4 em 820 m² (parecer da IP)",
+     "Medidas preventivas do Novo Aeroporto de Lisboa (Campo de Tiro de Alcochete): zona 6B — limita alturas; parecer da ANAC"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: duas classes, servidão da estrada e zona P/C/R desconhecida."
+   },
+   "estacionamento": {
+    "resposta": "Arts. 84.º e 85.º."
+   },
+   "reuniao_camara": "sim"
+  },
+  {
+   "id": "montijo-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano verde · Área verde de proteção e enquadramento (agrícola equipado), a 4 m de área ribeirinha",
+    "fonte": "CRUS fid 15788"
+   },
+   "regras": {
+    "resposta": "Espaço verde urbano: sem edificação privada.",
+    "artigos": [
+     "20.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Cheias APA 20, 100 e 1000 anos (1146 m²)",
+     "REN da planta de condicionantes municipal (a DGT não publica a REN do Montijo)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m²."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  }
+ ]
+}

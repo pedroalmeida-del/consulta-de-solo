@@ -1,0 +1,423 @@
+{
+ "municipio": "seixal",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "Aviso n.º 2388/2015 (PDM do Seixal)",
+  "texto": "data/legal-sections/2388-2015-66657805.json"
+ },
+ "notas_gerais": [
+  "No Seixal quase todo o solo urbano está em alvará ou AUGI com alvará: a resposta útil é o quadro do lote. O inventário municipal de loteamentos (camada 957) dá número de alvará e aditamentos.",
+  "Camadas SARUP do espelho: filtrar por TI (o espelho repete as 53 entidades em 13 camadas).",
+  "Áreas de exclusão da REN (DGT, tipologia 'Áreas de exclusão') não são REN."
+ ],
+ "lotes": [
+  {
+   "id": "seixal-01",
+   "tipo": "urbano habitacional em AUGI com alvará",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço residencial · ER 2 (altura máxima 13 m)",
+    "fonte": "CRUS fid 112200; subzona ER2 da planta de ordenamento (serviço da câmara)"
+   },
+   "regras": {
+    "resposta": "Prevalecem o alvará de loteamento ou PP em vigor. Sem eles: alinhamento e altura pelos edifícios do troço da rua, até 13 m; nas moradias 25 % do logradouro permeável e anexos até 34 m² e 3 m.",
+    "artigos": [
+     "41.º, n.os 2 a 5",
+     "43.º, n.º 2, b)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI A7–A12 Desenvolvimento do Pinhal Conde da Cunha, com alvarás 2/10 a 6/10 e 11/10 (1010 lotes, 1033 fogos)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "suscetibilidade de cheias do PDM",
+     "Rede Natura"
+    ],
+    "notas": [
+     "Perigosidade de incêndio da DGT sem classe no local"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Dentro de loteamento com alvará 2/10, 3/10, 4/10, 5/10, 6/10 e 11/10 (processo 45G96): as regras do lote vêm do alvará e aditamentos (art. 41.º, n.º 2).",
+    "pedir": "Planta síntese e quadro de lotes do alvará 2/10, 3/10, 4/10, 5/10, 6/10 e 11/10 (processo 45G96) (e aditamentos), Câmara do Seixal"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o quadro de lotes: o lote de teste (1200 m²) junta vários lotes do alvará. Num lote real, a capacidade é a do alvará."
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,5 lugares/fogo até 120 m², 2,5 acima; 30 % desses lugares são públicos (incluídos no total). Comércio até 1000 m² 1/30 m²; serviços até 500 m² 2/100 m².",
+    "artigos": [
+     "71.º"
+    ]
+   },
+   "reuniao_camara": "não, se o quadro do alvará for claro"
+  },
+  {
+   "id": "seixal-02",
+   "tipo": "urbano atividades económicas em loteamento",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de atividades económicas · EAE 2 (indústria e logística)",
+    "fonte": "CRUS fid 112637; subzona EAE2"
+   },
+   "regras": {
+    "resposta": "Prevalece o alvará 13/05. Na falta: art. 41.º (envolvente) e parâmetros da EAE 2.",
+    "artigos": [
+     "41.º, n.º 2",
+     "47.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão militar do Aeródromo do Montijo (parecer da Força Aérea para alturas e usos)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias"
+    ],
+    "notas": [
+     "Perigosidade de incêndio baixa (sem efeito em solo urbano)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Dentro de loteamento com alvará 13/05 (aditamentos 1/13, 10/17, 10/21; processo 13A02): as regras do lote vêm do alvará e aditamentos (art. 41.º, n.º 2).",
+    "pedir": "Planta síntese e quadro de lotes do alvará 13/05 (aditamentos 1/13, 10/17, 10/21; processo 13A02) (e aditamentos), Câmara do Seixal"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o quadro de lotes do alvará 13/05."
+   },
+   "estacionamento": {
+    "resposta": "Indústria 2 lugares/100 m², 20 % públicos; zona de cargas 5 m²/100 m² com mínimo de 70 m².",
+    "artigos": [
+     "71.º"
+    ]
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "seixal-03",
+   "tipo": "urbanizável em UOPG de reconversão",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável, regime transitório) · Espaço residencial ER 2 · UOPG 66 Pinhal do General",
+    "fonte": "CRUS fid 112445; subzonas ER2 e UOPG66"
+   },
+   "regras": {
+    "resposta": "Urbanização só por plano ou unidade de execução da UOPG; até lá só obras isentas. A UOPG 66 é de reconversão: regras de ER 2 com índice 0,50. Como já existe alvará de reconversão 2/13, o lote segue o alvará.",
+    "artigos": [
+     "42.º",
+     "45.º",
+     "Anexo I, UOPG 66"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI FF71 Pinhal do General, alvará 2/13 (3298 lotes, 6181 fogos)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor; UOPG 66 com termos de referência no Anexo I.",
+    "fonte": "SNIT; planta de gestão do Seixal"
+   },
+   "loteamentos": {
+    "resposta": "Dentro de loteamento com alvará 2/13 (aditamentos 16/17, 5/20, 6/20, 4/24, 2/25; processo 1G98): as regras do lote vêm do alvará e aditamentos (art. 41.º, n.º 2).",
+    "pedir": "Planta síntese e quadro de lotes do alvará 2/13 (aditamentos 16/17, 5/20, 6/20, 4/24, 2/25; processo 1G98) (e aditamentos), Câmara do Seixal"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Teto da UOPG: 0,50 × 1200 = 600 m² se fosse parcela a urbanizar; como há alvará, vale o quadro do lote.",
+    "calculo": "0,50 × 1200"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,5 lugares/fogo até 120 m², 2,5 acima; 30 % desses lugares são públicos (incluídos no total). Comércio até 1000 m² 1/30 m²; serviços até 500 m² 2/100 m².",
+    "artigos": [
+     "71.º"
+    ]
+   },
+   "reuniao_camara": "não, se o lote existir no alvará",
+   "duvidas": [
+    "O CRUS diz 'urbanizável – transitório' mas a AUGI já tem alvará: a ficha não deve dizer 'só obras isentas'."
+   ]
+  },
+  {
+   "id": "seixal-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço agrícola ou florestal (EAF)",
+    "fonte": "CRUS fid 112666"
+   },
+   "regras": {
+    "resposta": "Índice 0,10 e 8 m para apoios agrícolas; habitação do agricultor só em prédios com 20 000 m² ou mais e prova de atividade.",
+    "artigos": [
+     "30.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Portaria 3/2016) em todo o lote",
+     "RAN em todo o lote",
+     "Suscetibilidade de cheias do PDM",
+     "Faixa de gestão de combustível (578 m²)",
+     "Domínio público hídrico (98 m²)"
+    ],
+    "notas": [
+     "O polígono do loteamento 13A02 sobrepõe-se ao lote: provavelmente limite de processo, não lote urbano; confirmar"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável em solo rústico (ver nota)."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de habitação (prédio < 20 000 m²); apoio agrícola só com autorização da RAN e compatível com a REN."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "seixal-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "nota": "Não existe no PDM do Seixal (sem aglomerados rurais nem edificação dispersa no CRUS)."
+  },
+  {
+   "id": "seixal-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "583 m² solo rústico · Espaço natural · Estuário; 617 m² solo urbano · Uso especial (CRUS: equipamentos e infraestruturas; planta municipal: EUE 2 cultura, recreio e lazer) · UOPG 46 Siderurgia Norte",
+    "fonte": "CRUS fids 112052 e 112156; subzonas EN2/EUE2"
+   },
+   "regras": {
+    "resposta": "Estuário: só atividades compatíveis, sem alterar a morfologia. EUE 2: índice 0,10, 13 m, só estruturas turísticas.",
+    "artigos": [
+     "38.º",
+     "55.º, n.os 2 e 4",
+     "16.º (cheias)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em todo o lote",
+     "Cheias APA 20, 100 e 1000 anos",
+     "Servidão militar da Zona Militar da Azinheira",
+     "Domínio público marítimo (leito do estuário)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU; UOPG 46 no Anexo I.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Nenhum identificado no inventário municipal."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² na prática: cheia de 20 anos, REN e domínio hídrico em todo o lote; o índice 0,10 da parte EUE 2 (≈60 m²) não é utilizável.",
+    "calculo": "cheia + REN prevalecem",
+    "partes": [
+     {
+      "parte": "estuário (rústico)",
+      "area_m2": 583,
+      "resposta": "0"
+     },
+     {
+      "parte": "uso especial – equipamentos (EUE 2)",
+      "area_m2": 617,
+      "resposta": "0 (cheia de 20 anos e REN prevalecem)"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Mantido; acrescentada a resposta por parte."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "sim (REN ou zona inundável na maior parte do solo urbano edificável)",
+   "duvidas": [
+    "CRUS e planta municipal dão subcategorias diferentes para a parte urbana e áreas diferentes (617 vs 653 m²)."
+   ],
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m² na prática: zona de cheia de 20 anos, REN e domínio público. O índice 0,10 da parte EUE 2 (≈60 m²) não é utilizável.",
+    "calculo": "cheia + REN prevalecem"
+   },
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-17",
+    "motivo": "Decisão do coordenador: vale a especificação auditada da reunião na câmara (REN ou zona inundável na maior parte do solo urbano edificável)."
+   }
+  },
+  {
+   "id": "seixal-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço verde (EV) em 1146 m²; restos <50 m² de EV urbanizável e ER",
+    "fonte": "CRUS fids 111938, 111940, 111942, 112200"
+   },
+   "regras": {
+    "resposta": "Só equipamentos públicos ou de interesse municipal declarado, de apoio a recreio, lazer e desporto, com impermeabilização até 20 %.",
+    "artigos": [
+     "52.º",
+     "53.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em 1198 m² (Portaria 3/2016)",
+     "Suscetibilidade de cheias do PDM",
+     "Linha de alta tensão (723 m² na servidão)",
+     "Faixa de gestão de combustível (312 m²)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU; toca 57 m² na UOPG 26 Quinta da Americana.",
+    "fonte": "SNIT; planta de gestão"
+   },
+   "loteamentos": {
+    "resposta": "Dentro do loteamento 71A89 (alvará 6/96): o espaço verde é provavelmente cedência do loteamento.",
+    "pedir": "Planta síntese do alvará 6/96, Câmara do Seixal"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado: espaço verde em 99,5 % do lote (só equipamentos públicos de recreio, impermeabilização ≤ 20 %); as frações residenciais (5 m²) são erro de limite.",
+    "partes": [
+     {
+      "parte": "espaço verde",
+      "area_m2": 1194,
+      "resposta": "0 para uso privado"
+     },
+     {
+      "parte": "espaço residencial",
+      "area_m2": 5,
+      "resposta": "residual (limite cartográfico)"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Mantido: na prática é uma só zona; a app não deve tratar 5 m² como segunda zona."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não",
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado."
+   }
+  },
+  {
+   "id": "seixal-08",
+   "tipo": "plano de pormenor",
+   "area_m2": 500,
+   "classe": {
+    "resposta": "Solo urbano · Espaço residencial ER 3 (8 m) · PP de Reconversão de Chaves de Valadares",
+    "fonte": "CRUS fid 112342; SNIT idigt 1996"
+   },
+   "regras": {
+    "resposta": "Prevalece o PP (Aviso 14423/2012) e o alvará de reconversão 2/16; o PDM limita a 8 m.",
+    "artigos": [
+     "41.º, n.º 2",
+     "43.º, n.º 2, c)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI C7 Chave de Valadares, alvará 2/16 (75 lotes, 77 fogos)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias"
+    ]
+   },
+   "planos": {
+    "resposta": "PP de Reconversão de Chaves de Valadares (Aviso 14423/2012), 5/5 pontos.",
+    "fonte": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 14423_2012.pdf"
+   },
+   "loteamentos": {
+    "resposta": "Dentro de loteamento com alvará 2/16 (aditamentos 5/16 e 11/17; processo 7G96): as regras do lote vêm do alvará e aditamentos (art. 41.º, n.º 2).",
+    "pedir": "Planta síntese e quadro de lotes do alvará 2/16 (aditamentos 5/16 e 11/17; processo 7G96) (e aditamentos), Câmara do Seixal"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o quadro de lotes do PP/alvará (média do processo ≈1 fogo por lote)."
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,5 lugares/fogo até 120 m², 2,5 acima; 30 % desses lugares são públicos (incluídos no total). Comércio até 1000 m² 1/30 m²; serviços até 500 m² 2/100 m².",
+    "artigos": [
+     "71.º"
+    ]
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "seixal-09",
+   "tipo": "loteamento",
+   "area_m2": 500,
+   "classe": {
+    "resposta": "Solo urbano: 356 m² Espaço verde, 144 m² Espaço residencial ER 3",
+    "fonte": "CRUS fids 112051 e 112338"
+   },
+   "regras": {
+    "resposta": "Parte EV sem edificação privada; parte ER segue o alvará 5/95, com 8 m.",
+    "artigos": [
+     "41.º, n.º 2",
+     "53.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Classe de risco de incêndio alta ou muito alta da planta municipal (304 m²); DGT: alta em 208 m²",
+     "Faixa de gestão de combustível (334 m²)"
+    ],
+    "notas": [
+     "Em solo urbano o DL 82/2021 não interdita, mas obriga a faixas de gestão"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Dentro de loteamento com alvará 5/95 (processo 8A91): as regras do lote vêm do alvará e aditamentos (art. 41.º, n.º 2).",
+    "pedir": "Planta síntese e quadro de lotes do alvará 5/95 (processo 8A91) (e aditamentos), Câmara do Seixal"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: lote atravessa EV e ER; só a planta do alvará diz qual é o lote edificável."
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,5 lugares/fogo até 120 m², 2,5 acima; 30 % desses lugares são públicos (incluídos no total). Comércio até 1000 m² 1/30 m²; serviços até 500 m² 2/100 m².",
+    "artigos": [
+     "71.º"
+    ]
+   },
+   "reuniao_camara": "não"
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "gerado": "2026-12-18",
+ "autor": "Claude Opus 5.5 (subagente interpretação urbanística), esforço baixo",
+ "nota": "Propostas a auditar por um auditor diferente antes de integrar. Não alterei o repositório.",
+ "propostas": [
+  {
+   "municipio": "montijo",
+   "estado": "NOVA — proposta",
+   "casos": [
+    "montijo-07"
+   ],
+   "designacao_crus": "Espaço urbano verde - Área verde de protecção e enquadramento - Agrícola equipado",
+   "categoria_pdm": "Espaço verde urbano",
+   "artigo": "20.º, n.º 2 (com n.os 3, alínea c), e 4)",
+   "diploma": "RCM 15/97 (PDM do Montijo); art. 20.º não alterado pelo Aviso 1076/2015 (só arts. 31.º, 32.º e 36.º) nem pela Decl. Ret. 253/2015",
+   "citacao": "2 - É constituído pela área onde não é autorizada a construção de infra-estruturas urbanísticas nem de edificações e consequentemente onde é interdito o licenciamento municipal de loteamento urbano e de construção. [...] c) Área verde agrícola (VA) - correspondente ao espaço verde urbano de utilização agrícola complementar da população residente, onde se admite como excepção o licenciamento de edificação conforme o estabelecido no artigo 31.º 4 - As áreas referidas no n.º 3 são as que se admitem poder estabelecer quando da elaboração dos planos de urbanização e planos de pormenor das áreas urbanas.",
+   "url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305",
+   "url_alteracao": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 1076_2015.pdf",
+   "destino": "lpHardProhibitions (index.html; Montijo não está em lpAdditionalMunicipalities)",
+   "linha_lpHardProhibitions": "[\"montijo\",/^espaco urbano verde\\b/,{usos:[\"habitacao\",\"comercio / servicos\",\"industria / logistica\",\"turismo\",\"outro / a definir\"],salvo:\"área verde agrícola (VA) delimitada em plano de urbanização ou de pormenor, onde se admite a edificação do art. 31.º (art. 20.º, n.º 3, alínea c), e n.º 4)\",texto:\"No espaço verde urbano não é autorizada a construção de infraestruturas urbanísticas nem de edificações e é interdito o licenciamento de loteamento urbano e de construção (art. 20.º, n.º 2).\",admite:\"a manutenção no uso licenciado das edificações legais existentes\"}]",
+   "proibicao": {
+    "usos": [
+     "habitacao",
+     "comercio / servicos",
+     "industria / logistica",
+     "turismo",
+     "outro / a definir"
+    ],
+    "salvo": "área verde agrícola (VA) delimitada em plano de urbanização ou de pormenor, onde se admite a edificação do art. 31.º (art. 20.º, n.º 3, alínea c), e n.º 4)",
+    "texto": "No espaço verde urbano não é autorizada a construção de infraestruturas urbanísticas nem de edificações e é interdito o licenciamento de loteamento urbano e de construção (art. 20.º, n.º 2)."
+   },
+   "teste_regex": "'Espaço urbano verde - Área verde de protecção e enquadramento - Agrícola equipado' normalizado = 'espaco urbano verde area verde de proteccao e enquadramento agricola equipado' → corresponde (node). Única designação CRUS do Montijo com este prefixo (data/aml-crus-designation-coverage.json).",
+   "reservas": [
+    "A designação CRUS funde VP e 'agrícola equipado'; a exceção VA só existe se um PU/PP a delimitar (n.º 4) — por isso entra em 'salvo', não anula a proibição.",
+    "O art. 7.º/edificações existentes não foi lido para 'admite'; confirmar.",
+    "Auditor diferente deve confirmar a vigência do art. 20.º (SNIT: só Aviso 1076/2015 e Decl. Ret. 253/2015 na dinâmica)."
+   ]
+  },
+  {
+   "municipio": "barreiro",
+   "estado": "NOVA — proposta",
+   "casos": [
+    "barreiro-06 (parte de 609 m²)"
+   ],
+   "designacao_crus": "Espaço Militar",
+   "categoria_pdm": "Espaços militares (M)",
+   "artigo": "6.º (classe M) e ficha da UOPG 118 (Escola de Fuzileiros Navais)",
+   "diploma": "Deliberação n.º 1648/2024 (republicação do PDM do Barreiro, RCM 26/94)",
+   "citacao": "Art. 6.º: «Espaços militares (M) - Espaços afetos em exclusivo a atividades militares ou paramilitares.» Ficha 118: «Classe e categoria: M. Designação: Escola de Fuzileiros Navais. [...] Uso dominante: militar.»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "url_pdf": "https://files.diariodarepublica.pt/2s/2024/12/248000000/0033300491.pdf",
+   "destino": "lpHardProhibitions (index.html)",
+   "linha_lpHardProhibitions": "[\"barreiro\",/^espaco militar$/,{usos:[\"habitacao\",\"comercio / servicos\",\"industria / logistica\",\"turismo\",\"outro / a definir\"],salvo:\"edificações afetas a atividades militares ou paramilitares\",texto:\"Os espaços militares estão afetos em exclusivo a atividades militares ou paramilitares (art. 6.º); a ficha da UOPG indica uso dominante militar.\",admite:\"apenas construção para fins militares, sujeita às servidões militares aplicáveis\"}]",
+   "proibicao": {
+    "usos": [
+     "habitacao",
+     "comercio / servicos",
+     "industria / logistica",
+     "turismo",
+     "outro / a definir"
+    ],
+    "salvo": "edificações afetas a atividades militares ou paramilitares",
+    "texto": "Os espaços militares estão afetos em exclusivo a atividades militares ou paramilitares (art. 6.º); a ficha da UOPG indica uso dominante militar."
+   },
+   "reservas": [
+    "A norma é a definição da classe ('em exclusivo'), não um artigo de interdição; a palavra 'exclusivo' torna-a fechada para usos não militares.",
+    "Habitação para militares dentro da unidade seria uso militar: fica no 'salvo'.",
+    "Se a afetação militar cessar (desafetação), a regra deixa de servir: exige alteração do plano."
+   ]
+  },
+  {
+   "municipio": "moita",
+   "estado": "NOVA — proposta (não resolve o caso: parcela residual de 23 m²)",
+   "casos": [
+    "moita-perimetro (23 m²)"
+   ],
+   "designacao_crus": "Solo Urbano - Espaços Verdes - Proteção à Rede Hídrica",
+   "categoria_pdm": "Espaços verdes - proteção à rede hídrica (solo urbano)",
+   "artigo": "40.º, que remete para o 22.º, n.º 2",
+   "diploma": "Aviso n.º 10087/2025/2 (republicação do PDM da Moita)",
+   "citacao": "Art. 40.º: «Aos espaços verdes proteção à rede hídrica é aplicável o disposto no Capítulo IV do presente Título.» Art. 22.º, n.º 2: «Nos espaços verdes naturais de proteção à rede hídrica, sem prejuízo dos regimes da REN e da RAN, apenas são permitidas intervenções de modelação de terreno, plantação de espécies vegetais e construção de percursos pedonais [...]»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343",
+   "destino": "data/aml-pdm-parameter-rules.json, regra moita/verde-hidrico (acrescentar campo proibicao)",
+   "proibicao": {
+    "usos": [
+     "habitacao",
+     "comercio / servicos",
+     "industria / logistica",
+     "turismo",
+     "outro / a definir"
+    ],
+    "texto": "Nos espaços verdes de proteção à rede hídrica só são permitidas modelação de terreno, plantação de espécies vegetais e percursos pedonais (art. 22.º, n.º 2, aplicável pelo art. 40.º).",
+    "admite": "modelação de terreno, plantação e percursos pedonais, com projeto de arranjos exteriores; na faixa de 10 m do domínio hídrico, com título da APA (art. 22.º, n.º 3)"
+   },
+   "reservas": [
+    "Confirmar que o art. 22.º está no Capítulo IV do Título para que remete o art. 40.º (a extração não traz os títulos dos capítulos).",
+    "Não muda a moita-perimetro: 23 m² < 2 % de 4 200 m² faz lpProhibitionSet devolver null."
+   ]
+  },
+  {
+   "municipio": "almada",
+   "estado": "JÁ CODIFICADA — validada",
+   "casos": [
+    "almada-07"
+   ],
+   "designacao_crus": "Espaço urbano e urbanizável - Espaço verde de recreio e lazer existente",
+   "artigo": "109.º, n.os 1 e 2, com 104.º, n.os 1, 2 e 4",
+   "diploma": "RCM 5/97 republicada pela Declaração n.º 78/2021",
+   "citacao": "Art. 104.º, n.º 1: «[...] nestes espaços é interdita a construção de quaisquer edifícios para além daqueles que se destinam ao equipamento em causa, ou a outro equipamento público que lhe seja complementar, e da situação prevista no número seguinte.» Art. 109.º, n.º 2: «Nestes espaços só é admitida a ampliação ou beneficiação das edificações desde que se destinem ao mesmo fim público e coletivo das existentes ou à melhoria da sua utilização pela população.»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433",
+   "destino": "data/aml-pdm-parameter-rules.json almada/verde-existente (sem alteração)",
+   "proibicao": "manter a existente",
+   "reservas": [
+    "Atos posteriores (Avisos 22754/2024/2, 23693/2024/2, 30327/2026/2) não tocam os arts. 104.º/109.º (data/legislacao/vigencia-pdm-aml.json).",
+    "A falha na ficha não vem da regra: ver NOTA (bloqueio a jusante em lpProhibitionSet)."
+   ]
+  },
+  {
+   "municipio": "amadora",
+   "estado": "JÁ CODIFICADA — validada com reserva",
+   "casos": [
+    "amadora-07"
+   ],
+   "designacao_crus": "Espaço verde urbano protecção e enquadramento",
+   "artigo": "36.º (redação original; Decl. 312/2002, 85/2003 e 78/2006 só alteram os arts. 9.º e 41.º–53.º, conferido nos PDF do SNIT)",
+   "diploma": "RCM 44/94",
+   "citacao": "«[...] podem permitir intervenções que se destinem especialmente a oferecer estruturas de equipamentos destinadas à satisfação de procuras da população urbana. Qualquer intervenção é obrigatoriamente precedida de plano de pormenor total ou parcial.»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/44-1994-305455",
+   "destino": "data/aml-pdm-parameter-rules.json amadora/verde-protecao (sem alteração)",
+   "proibicao": "manter a existente (salvo PP eficaz)",
+   "reservas": [
+    "É fechada só enquanto não houver PP ('especialmente' equipamentos não exclui outros usos num PP): o 'salvo' existente está certo.",
+    "Confirmar que o lote está fora da suspensão da RCM 12/2004 (Casal de São Mamede/Fonte Santa) e das normas provisórias (Avisos 18485/2024/2 e 31586/2025/2).",
+    "CRUS cobre 1 185 de 1 200 m² (resto em Sintra): o contexto pode não estar 'complete'."
+   ]
+  },
+  {
+   "municipio": "seixal",
+   "estado": "JÁ CODIFICADA — validada; acrescentar 'turismo'",
+   "casos": [
+    "seixal-07"
+   ],
+   "designacao_crus": "Espaço Verde",
+   "artigo": "53.º (com 52.º, n.º 1)",
+   "diploma": "Aviso n.º 2388/2015 (arts. 52.º–53.º não alterados pela Decl. 131/2025/2)",
+   "citacao": "«Sem prejuízo do disposto em legislação específica, a ocupação dos EV apenas poderá ocorrer com equipamentos públicos e estruturas de interesse municipal, de apoio às atividades referidas no n.º 1 do artigo anterior, e cujo interesse municipal tenha sido declarado pela Câmara Municipal, respeitando sempre um índice máximo de impermeabilização de 0,20.»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805",
+   "destino": "lpHardProhibitions linha seixal /^espaco verde$/",
+   "proibicao": {
+    "usos": [
+     "habitacao",
+     "comercio / servicos",
+     "industria / logistica",
+     "turismo"
+    ],
+    "texto": "A ocupação só pode ocorrer com equipamentos públicos e estruturas de interesse municipal (art. 53.º).",
+    "admite": "equipamentos públicos e estruturas de interesse municipal declarado, de apoio a recreio, lazer, desporto, cultura, agricultura e floresta, com impermeabilização até 20 %"
+   },
+   "reservas": [
+    "O caso falha por haver duas zonas CRUS residuais (4,5 m² e 1,0 m² de Espaço Residencial): lpProhibitionSet devolve null quando uma zona tem menos de 20 m²/2 %."
+   ]
+  },
+  {
+   "municipio": "seixal",
+   "estado": "JÁ CODIFICADA — validada com reserva",
+   "casos": [
+    "seixal-04"
+   ],
+   "designacao_crus": "Espaço Agrícola ou Florestal",
+   "artigo": "30.º, n.º 7, alínea c), e n.º 8 (n.º 2 alterado pela Decl. 131/2025/2; n.os 1, 7 e 8 mantêm-se '[...]')",
+   "diploma": "Aviso n.º 2388/2015 com Declaração n.º 131/2025/2",
+   "citacao": "«c) Habitação do agricultor - até ao máximo de 250 m2 de área de construção, a implantar em parcelas com uma área mínima de intervenção de 20 000 m2, ou inferior em caso de legalização de construções existentes à data da entrada em vigor do Plano Regional de Ordenamento do Território da Área Metropolitana de Lisboa [...]» «8 - As construções novas previstas na alínea c) do número anterior apenas poderão ser deferidas quando o requerente demonstre que desenvolve as atividades a que se refere o n.º 1 do artigo anterior.»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805",
+   "url_alteracao": "https://dre.pt/application/conteudo/934154126",
+   "destino": "lpHardProhibitions linha seixal /^espaco agricola ou florestal$/ (sem alteração)",
+   "proibicao": "manter a existente (areaMin 20000, salvo legalização)",
+   "reservas": [
+    "O n.º 1 usa 'designadamente a habitação do agricultor': a lista de usos não é fechada. A proibição só é segura para habitação nova porque a única habitação parametrizada é a do agricultor (n.º 7, c)). Pedir ao auditor que confirme esta leitura; RAN e REN em todo o lote dão o mesmo resultado pela condicionante."
+   ]
+  },
+  {
+   "municipio": "lisboa",
+   "estado": "JÁ CODIFICADA — validada (texto da Decl. 70/2020)",
+   "casos": [
+    "lisboa-perimetro (3 179 m²)"
+   ],
+   "designacao_crus": "Solo Urbano - Espaço Verde de Recreio e Produção Consolidado",
+   "artigo": "50.º, n.º 6",
+   "diploma": "Aviso 11622/2012, republicado pela Declaração n.º 70/2020",
+   "citacao": "«6 — Em parcelas com área inferior a 2 ha não é permitida a ocupação com construção.»",
+   "url": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 70_2020.pdf",
+   "destino": "lpHardProhibitions linha lisboa (sem alteração)",
+   "proibicao": "manter a existente (areaMin 20000)",
+   "reservas": [
+    "No perímetro prevalece o PP6 Parque Tejo (Portaria 1130-C/99): lpProhibitionSet suprime o PDM e bem. O 0 tem de vir do PP6 (não lido) ou da REN.",
+    "A zona 'Estuário' (1 021 m²) não tem regra de categoria: nunca dará proibição."
+   ]
+  },
+  {
+   "municipio": "barreiro",
+   "estado": "JÁ CODIFICADA — validada",
+   "casos": [
+    "barreiro-06 (parte de 591 m²)"
+   ],
+   "designacao_crus": "Espaço Florestal",
+   "artigo": "15.º, n.º 2",
+   "diploma": "Deliberação n.º 1648/2024",
+   "citacao": "«2 - Nos prédios com área inferior a 2.000 m 2 apenas poderá autorizar-se a construção de instalações de apoio à atividade agrícola ou pecuária.»",
+   "url": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "destino": "lpHardProhibitions (sem alteração)",
+   "proibicao": "manter a existente (areaMin 2000, apoio 0,03)",
+   "reservas": [
+    "Conta a área do prédio, não a do terreno desenhado."
+   ]
+  }
+ ],
+ "sem_proibicao": [
+  {
+   "municipio": "oeiras",
+   "caso": "oeiras-04",
+   "designacao_crus": "Solo Rústico - Espaço Agrícola",
+   "artigo": "40.º, 27.º, n.º 3, 57.º, 28.º e 29.º",
+   "veredicto": "não é proibição pela regra",
+   "citacao": "Art. 40.º, n.º 1: «[...] especialmente vocacionada para atividades de investigação, ciência, recreio e lazer, culturais, de turismo e agrícolas, designadamente, vitivinícolas.» Art. 57.º, n.º 3: «Para esta área pode ser contratualizada [...] a elaboração de um plano de pormenor [...]»",
+   "porque": "Vocação ('especialmente', 'designadamente'), sem lista fechada nem interdição; os usos complementares/compatíveis são ponderados caso a caso (art. 28.º). O 0 vem da RAN, REN, regime florestal e da propriedade do Estado, não da regra.",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163"
+  },
+  {
+   "municipio": "sesimbra",
+   "caso": "sesimbra-04",
+   "designacao_crus": "Florestal",
+   "artigo": "112.º, 113.º (n.º 4) e 67.º",
+   "veredicto": "não é proibição pela regra (e o esperado '0 m² de habitação' não é suportado)",
+   "citacao": "Art. 113.º, n.º 4: «Com vista a facilitar a resolução de carências habitacionais da população do concelho de Sesimbra, o índice de construção definido no n.º 1 deste artigo poderá ser ultrapassado desde que se verifiquem todas as seguintes condições: [...] d) A STP máxima não ser superior ao menor dos dois seguintes valores: A resultante da aplicação à propriedade do índice de construção de 0,02; 150 m2.»",
+   "porque": "Admite habitação própria da população radicada (art. 111.º, n.os 1 e 2), com via pavimentada, água e eletricidade e propriedade há mais de 10 anos: 0,02 × 1 200 = 24 m². Na Mata de Sesimbra (art. 67.º, n.º 4, b)) admite habitação patronal com índice 0,001. O regime varia por unidade operativa e pela orla costeira (n.os 5 e 6).",
+   "url": "https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982"
+  },
+  {
+   "municipio": "moita",
+   "caso": "moita-perimetro",
+   "designacao_crus": "Solo Urbano - Espaços Verdes - Recreio, lazer, desporto, cultura",
+   "artigo": "39.º",
+   "veredicto": "não é proibição pela regra",
+   "citacao": "Art. 39.º, n.º 2, b): «Áreas verdes de utilização privada, nas quais se incluem, nomeadamente, áreas de atividade agrícola, floricultura, viveiros, espaços pedagógicos e espaços de lazer.» n.º 6: «[...] destinar-se-ão, preferencialmente, a esses usos [...]»",
+   "porque": "'nomeadamente' e 'preferencialmente': lista aberta, com limite de impermeabilização de 15 % (n.º 7). O 0 vem da REN e da cheia/ARPSI (art. 73.º) em todo o terreno.",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/10087-2025-914926343"
+  },
+  {
+   "municipio": "moita",
+   "caso": "moita-perimetro",
+   "designacao_crus": "Espaço não qualificado funcionalmente pelo PDM",
+   "artigo": "nenhum",
+   "veredicto": "não é proibição pela regra",
+   "porque": "Sem categoria de espaço nem artigo próprio: falta de regra, não interdição.",
+   "url": null
+  },
+  {
+   "municipio": "lisboa",
+   "caso": "lisboa-perimetro",
+   "designacao_crus": "Estuário",
+   "artigo": "nenhum",
+   "veredicto": "não é proibição pela regra",
+   "porque": "Espaço não classificado (plano de água): a regra não se aplica; o impedimento vem do domínio hídrico e da REN.",
+   "url": null
+  }
+ ]
+}

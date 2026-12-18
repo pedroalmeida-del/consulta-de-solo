@@ -1,0 +1,39 @@
+{
+ "versao": "2026-12-18",
+ "aviso": "Valores iniciais DECLARADOS e editáveis pelo utilizador; o PDF tem de os escrever como «pressupostos da simulação». Não são regra urbanística nem determinam os fogos autorizados.",
+ "area_media_fogo_por_tipologia_m2": {
+  "unidade": "m² de área bruta de construção atribuível ao fogo (quota de paredes, sem áreas comuns)",
+  "valores": {"T0": 50, "T1": 70, "T2": 95, "T3": 115, "T4": 135, "T5": 165, "T6": 200},
+  "intervalo_editavel": {"T0": [35, 60], "T1": [55, 85], "T2": [80, 110], "T3": [100, 135], "T4": [120, 160], "T5": [150, 200], "T6": [180, 260]},
+  "origem": "Derivados das equivalências tipologia/área média do fogo que os próprios regulamentos fixam: Odivelas (T0-T1 <80; T2 80-100; T3-T4 100-120; T5 120-150 m²) e Portaria 75/2024 (T0-T1 e T2-T3 até 120 m²; T4-T6 120-300 m²: <90 / 90-120 / >120). Cada valor cai dentro do escalão de ambos. Sem fonte oficial que fixe um valor único: pressuposto de mercado a confirmar com o projetista.",
+  "estado": "pressuposto"
+ },
+ "mix_inicial_sugerido": {"T1": 0.20, "T2": 0.40, "T3": 0.30, "T4": 0.10, "nota": "Só para o primeiro cálculo; o utilizador altera. Nunca apresentar como programa recomendado."},
+ "relacao_area_fogos_sobre_abc": {
+  "multifamiliar_com_areas_comuns": {"valor": 0.82, "intervalo": [0.75, 0.88], "explicacao": "A ABC total inclui escadas, elevadores, átrios e galerias; os fogos ocupam ~82 %. Sem este fator os fogos ficam sobrestimados."},
+  "moradia_unifamiliar": {"valor": 1.0, "intervalo": [0.95, 1.0]},
+  "estado": "pressuposto",
+  "cuidado": "A definição de «área bruta» muda por concelho (garagem em cave, varandas, sótãos, arrecadações): ver a definição de cada regulamento antes de converter ABC em fogos. A relação entre ABC e área útil (≈ 0,80-0,85 da ABC por fogo) é convenção, não regra."
+ },
+ "area_por_lugar_cave_m2": {
+  "pressuposto_geral": 30,
+  "intervalo_editavel": [25, 40],
+  "unidade": "m² brutos de cave por lugar de ligeiro, incluindo rampa, acessos, circulação e quota de arrumos/ventilação",
+  "regra_por_concelho": {"lisboa": "20 superfície / 25 estrutura (75.º, n.º 2)", "alcochete": "20 / 25 (63.º)", "amadora": "20 / 25 (42.º; 12,5 lugar + 12,5 acesso em estrutura)", "odivelas": "22 / 25 sem rampas (Anexo)", "seixal": "20 / 30 (70.º)", "cascais": "20 / 30 (122.º)", "almada": "20 / 25 (125.º)"},
+  "sem_regra_no_regulamento": ["barreiro", "mafra", "moita", "montijo", "oeiras", "palmela", "setubal", "sesimbra", "sintra", "vila-franca-de-xira", "loures"],
+  "regra_de_uso": "Onde o regulamento fixa o valor, usá-lo como mínimo de dimensionamento e mostrá-lo com o artigo; as áreas de rampa e de núcleos podem exigir mais (por isso o pressuposto geral é 30 e a app já testa 30/35/40). Valor de cálculo dos lugares: lugares = floor(área útil de cave / m² por lugar).",
+  "estado": "regulamento onde existe; pressuposto nos restantes"
+ },
+ "area_por_lugar_superficie_m2": {"pressuposto": 20, "intervalo_editavel": [18, 25]},
+ "area_por_pesado_m2": {"superficie": 75, "estrutura": 130, "fonte": "Lisboa 75.º, n.º 2; Alcochete 63.º, n.º 4; Seixal 70.º, n.º 2"},
+ "percentagem_de_cave_sobre_implantacao": {"pressuposto": 1.0, "intervalo_editavel": [0.6, 1.0], "nota": "A cave tipicamente excede a implantação (garagem estende-se ao logradouro) mas é limitada por afastamentos, permeabilidade, nível freático e cheias/ARPSI (caves interditas em zonas inundáveis nos regulamentos de Almada, Cascais, Mafra, Moita, Odivelas, Palmela, Setúbal, Sintra, Vila Franca de Xira)."},
+ "pisos_de_cave_maximos_pressuposto": 2,
+ "formula_nucleo": [
+  "1. fogos por tipologia -> lugares privados exigidos = soma(fogos × valor da banda, pelo critério do concelho: tipologia, área do fogo ou ABC)",
+  "2. aplicar arredondamento do concelho (por excesso quando o regulamento o diz; Lisboa: ao inteiro superior do total; Sintra: à unidade mais próxima, nunca < 1/fogo; restantes: não fixado -> por excesso e sinalizar)",
+  "3. acrescentar lugares públicos conforme o modo da banda: incluido_no_total (não somar), adicional_pct_do_total, adicional_por_fogo, adicional_por_100m2, adicional_zonal (Lisboa)",
+  "4. lugares possíveis = floor(área de cave utilizável × nº de caves / área por lugar) + lugares à superfície",
+  "5. fator limitativo = o menor entre ABC pelo índice, ABC pelo volume (implantação × pisos), fogos pela densidade e fogos que o estacionamento permite (lugares possíveis / lugares por fogo)"
+ ],
+ "valores_por_confirmar": ["Lisboa: zona A–D (carta folha 7 pendente: mostrar intervalo)", "Montijo loteamento: remissão para a Portaria 1182/92 (revogada) lida como Portaria vigente: PROVISÓRIO", "Amadora loteamento: «2 lugares por fogo e/ou 120 m²» alternativa não resolvida", "Barreiro UZH: valor na ficha da UOPG (41 fichas já extraídas)"]
+}

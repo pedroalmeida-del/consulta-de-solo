@@ -1,0 +1,231 @@
+{
+ "id": "sintra-perimetro",
+ "municipio": "sintra",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -9.461871771297506,
+     38.79338730655082
+    ],
+    [
+     -9.461881805098344,
+     38.79392764516499
+    ],
+    [
+     -9.462687323460026,
+     38.79391848112717
+    ],
+    [
+     -9.462677283580945,
+     38.79337814268882
+    ],
+    [
+     -9.461871771297506,
+     38.79338730655082
+    ]
+   ]
+  ]
+ },
+ "factos": {
+  "area_lote_m2": 4200.0,
+  "crus": [
+   {
+    "fid": 111876,
+    "designacao": "Solo Rústico –  Espaços naturais 1",
+    "classe": "Solo Rústico",
+    "categoria": "Espaço Natural e Paisagístico",
+    "data": "2020-02-24",
+    "deposito": "03.11.11/PDM/03/2020/38",
+    "escala": "1/10000",
+    "area_m2": 1011.6
+   },
+   {
+    "fid": 109990,
+    "designacao": "Solo Urbano – Espaços urbanos de baixa densidade",
+    "classe": "Solo Urbano",
+    "categoria": "Espaço Urbano de Baixa Densidade",
+    "data": "2020-02-24",
+    "deposito": "03.11.11/PDM/03/2020/38",
+    "escala": "1/10000",
+    "area_m2": 3188.4
+   }
+  ],
+  "crus_vizinhas_15m": [],
+  "condicionantes": {
+   "REN (DGT/SRUP)": [],
+   "RAN (DGT/SRUP)": [],
+   "Cheia 100 anos fluvial (APA)": [],
+   "Cheia 100 anos costeira (APA)": [],
+   "Cheia 20 anos (APA)": [],
+   "Cheia 1000 anos (APA)": [],
+   "POC área (APA)": [],
+   "ZPE (ICNF)": [],
+   "ZEC/SIC (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "tipo": "ZEC"
+     }
+    }
+   ],
+   "Área protegida (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {}
+    }
+   ],
+   "AUGI (DGT)": [],
+   "Regime florestal (DGT)": [],
+   "Rede rodoviária nacional": [],
+   "Rede ferroviária": [],
+   "Rede elétrica": [],
+   "Servidão aeronáutica": [],
+   "Defesa militar (zonas)": [],
+   "Perigosidade de incêndio rural": [
+    {
+     "area_m2": 531.0,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Baixa"
+     }
+    },
+    {
+     "area_m2": 3200.5,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural"
+     }
+    },
+    {
+     "area_m2": 468.5,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Baixa"
+     }
+    }
+   ],
+   "Áreas protegidas (SRUP)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "PARQUE NATURAL DE SINTRA-CASCAIS",
+      "servidao": "ÁREAS PROTEGIDAS",
+      "tipologia": "ÁREAS PROTEGIDAS - PARQUE NATURAL",
+      "serv_lei": "DR 8/94"
+     }
+    }
+   ],
+   "ZPE (SRUP)": [],
+   "ZEC (SRUP)": [
+    {
+     "area_m2": 4184.6,
+     "atributos": {
+      "designacao": "SINTRA-CASCAIS",
+      "servidao": "REDE NATURA 2000 - ZONAS ESPECIAIS DE CONSERVAÇÃO",
+      "tipologia": "CONSERVAÇÃO DA NATUREZA - LISTA NACIONAL DE SÍTIOS-1ª FASE",
+      "serv_lei": "DR 1/2020"
+     }
+    }
+   ],
+   "Árvores de interesse público": []
+  },
+  "planos_snit": []
+ },
+ "esperado": {
+  "validacao": "classe, condicionantes, regras, planos, loteamentos, capacidade e estacionamento revistos à mão (Claude Opus 5.5, 17/12/2026, 2 auditorias); artigos marcados «confirmar» não lidos por inteiro",
+  "classe": {
+   "resposta": "3188 m² solo urbano · Solo Urbano – Espaços urbanos de baixa densidade (CRUS fid 109990, 2020-02-24) / 1012 m² solo rústico · Solo Rústico –  Espaços naturais 1 (CRUS fid 111876, 2020-02-24)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": []
+  },
+  "condicionantes": {
+   "resposta": [
+    "ZEC/SIC (ICNF): 4200 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Perigosidade de incêndio rural (Baixa/s/ classe): só restringe fora do solo urbano (DL 82/2021, art. 60.º)"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+   "artigos": [
+    "130.º"
+   ],
+   "nota": "Vigência RUES 2025 vs regulamento municipal anterior por confirmar (ver motor, grupo Sintra)."
+  },
+  "reuniao_camara": "recomendada (duas zonas)",
+  "documentos_pedir": [
+   {
+    "doc": "Parecer",
+    "a_quem": "ICNF"
+   }
+  ],
+  "reuniao_origem": "gerada pelo motor scripts/avaliar.py v2 (não é teste independente do motor; validar contra os lotes escritos à mão)"
+ },
+ "esperado_automatico_original": {
+  "validacao": "automatica (factos CRUS/REN/RAN/APA/ICNF/SRUP/SNIT reproduzíveis; artigos copiados dos lotes validados à mão com a mesma designação) — falta leitura humana",
+  "classe": {
+   "resposta": "3188 m² solo urbano · Solo Urbano – Espaços urbanos de baixa densidade (CRUS fid 109990, 2020-02-24) / 1012 m² solo rústico · Solo Rústico –  Espaços naturais 1 (CRUS fid 111876, 2020-02-24)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": []
+  },
+  "condicionantes": {
+   "resposta": [
+    "ZEC/SIC (ICNF): 4200 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Perigosidade de incêndio rural: 4200 m²",
+    "Áreas protegidas (SRUP): 4200 m²",
+    "ZEC (SRUP): 4185 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+   "artigos": [
+    "130.º"
+   ]
+  },
+  "reuniao_camara": "recomendada (perímetro sobre limite de classe/categoria)"
+ },
+ "revisao": [
+  "retirado «Áreas protegidas (SRUP)» (duplica Área protegida (ICNF))",
+  "retirado «ZEC (SRUP)» (duplica ZEC/SIC (ICNF))",
+  "reunião: «recomendada (perímetro sobre limite de classe/categoria)» → «recomendada (duas zonas)»"
+ ]
+}

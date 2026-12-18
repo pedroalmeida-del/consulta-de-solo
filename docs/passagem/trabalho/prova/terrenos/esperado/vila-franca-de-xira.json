@@ -1,0 +1,384 @@
+{
+ "municipio": "vila-franca-de-xira",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de VFX, republicação Declaração 106/2024/2",
+  "texto": "data/legal-sections/106-2024-898203689.json; art. 102.º, 102.º-A e anexos I (quadro 8) e V completados em prova/legal-sections/"
+ },
+ "notas_gerais": [
+  "Regras conferidas com data/aml-pdm-parameter-rules.json (26 regras).",
+  "Zonas inundáveis: art. 102.º (regime fluvial) e 102.º-A + anexo V (PGRI, prevalece em caso de conflito).",
+  "vfx-01 sem lote na seleção automática; substituído por vfx-08 (Espaço urbanizado)."
+ ],
+ "lotes": [
+  {
+   "id": "vila-franca-de-xira-02",
+   "tipo": "urbano outra categoria",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Urbanizado - Espaço de indústria",
+    "fonte": "CRUS fid 17375 (2009)"
+   },
+   "regras": {
+    "resposta": "Implantação 0,50, impermeabilização 0,75, cércea ≤ 12 m e plano de 45.º, afastamentos ≥ 5 m, cortina arbórea.",
+    "artigos": [
+     "59.º",
+     "60.º",
+     "102.º",
+     "102.º-A"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Zona inundável: cheia 100 e 1000 anos (APA), lote inteiro"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "Natura"
+    ],
+    "notas": [
+     "Art. 102.º: em solo urbano edificado só substituição/reconstrução sem aumentar implantação ou colmatação; caves e aterros interditos; piso inferior acima da máxima cheia (n.º 2). Em solo urbano não edificado, construção nova interdita salvo complemento de edifício licenciado (n.º 3).",
+     "Art. 102.º-A: aplica-se ainda a matriz do PGRI (anexo V) pela classe de perigosidade."
+    ],
+    "por_verificar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU identificado.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Inventário parcial em data/ (registos de VFX): confirmar no SIG municipal.",
+    "pedir": "Informação de alvará, Câmara de Vila Franca de Xira"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Teto 600 m² de implantação (0,50 × 1.200, cércea 12 m), mas só se o lote for edificado (substituição/colmatação, art. 102.º, n.º 2); se não edificado, construção nova interdita (n.º 3).",
+    "calculo": "0,50 × 1200 = 600"
+   },
+   "estacionamento": {
+    "resposta": "Quadro 8 do anexo I: habitação coletiva 2/2,5/3 lugares por fogo (≤120, 120–300, >300 m²); moradias 2 ou 3; +20 % público em loteamento; indústria 1/75 m² + pesados 1/500 m².",
+    "artigos": [
+     "106.º, n.º 3",
+     "anexo I, quadro 8"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Lote edificado ou não edificado? (ortofoto/levantamento)",
+    "Classe de perigosidade PGRI para a matriz do anexo V."
+   ]
+  },
+  {
+   "id": "vila-franca-de-xira-03",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Urbanização possível de programar · Estrutura ecológica urbana",
+    "fonte": "CRUS fid 17441"
+   },
+   "regras": {
+    "resposta": "Só atividades de recreio, desporto e lazer; ampliação de edifício legal até 20 %.",
+    "artigos": [
+     "78.º",
+     "79.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Autoestrada A1 (zona de servidão, Lei 34/2015)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Inventário parcial em data/ (registos de VFX): confirmar no SIG municipal.",
+    "pedir": "Informação de alvará, Câmara de Vila Franca de Xira"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Zero para construção nova habitacional.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável.",
+    "artigos": []
+   },
+   "reuniao_camara": "não",
+   "duvidas": []
+  },
+  {
+   "id": "vila-franca-de-xira-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço agrícola de produção tipo I",
+    "fonte": "CRUS fid 17603"
+   },
+   "regras": {
+    "resposta": "Regime pelo nível I, II ou III (RNET/estuário); utilizações tradicionais.",
+    "artigos": [
+     "14.º a 20.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN (Aviso 20905/2009), lote inteiro"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "nível do espaço agrícola (planta)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável.",
+    "pedir": "—"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Zero para habitação.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável.",
+    "artigos": []
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "Nível I/II/III não vem no CRUS."
+   ]
+  },
+  {
+   "id": "vila-franca-de-xira-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Núcleo edificado de quinta",
+    "fonte": "CRUS fid 17547"
+   },
+   "regras": {
+    "resposta": "Só conservação/ampliação de edifícios legais (+25 % da ABC), 2 pisos ou preexistência; sem loteamento.",
+    "artigos": [
+     "45.º",
+     "46.º",
+     "47.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) e outra aeronáutica"
+    ],
+    "sem_incidencia_verificada": [
+     "REN (só 'Área de exclusão')",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Loteamento proibido (art. 46.º, n.º 3).",
+    "pedir": "—"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "+25 % da área bruta existente; sem edifício legal, zero.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável sem uso definido.",
+    "artigos": []
+   },
+   "reuniao_camara": "não (art. 47.º, n.º 1, b): existente licenciado mais até 25 %; pede-se a licença com a área existente)",
+   "duvidas": [
+    "Confirmar se é valor cultural classificado (art. 47.º, a))."
+   ],
+   "reuniao_camara_revisao": {
+    "anterior": "sim",
+    "data": "2026-12-18",
+    "motivo": "Auditoria independente (Opus 5.5, 18/12/2026, thread «Corrigir a prova e integrar regras»): vale a especificação auditada da reunião na câmara; justificação em /mnt/project-files/dev/reuniao-lote2/AUDITORIA.md."
+   }
+  },
+  {
+   "id": "vila-franca-de-xira-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Duas classes: Espaço urbanizado (601 m²) e Espaço florestal (599 m²)",
+    "fonte": "CRUS fid 17276 e 17568"
+   },
+   "regras": {
+    "resposta": "Parte urbana: integração na frente (art. 52.º); parte florestal: construção interdita salvo art. 28.º.",
+    "artigos": [
+     "27.º",
+     "28.º",
+     "50.º a 52.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN (polígono é 'Área de exclusão')",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "perigosidade de incêndio"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Inventário parcial em data/ (registos de VFX): confirmar no SIG municipal.",
+    "pedir": "Informação de alvará, Câmara de Vila Franca de Xira"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Só na parte urbana e pela envolvente.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Quadro 8 do anexo I: habitação coletiva 2/2,5/3 lugares por fogo (≤120, 120–300, >300 m²); moradias 2 ou 3; +20 % público em loteamento; indústria 1/75 m² + pesados 1/500 m².",
+    "artigos": [
+     "106.º, n.º 3",
+     "anexo I, quadro 8"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Base do cálculo em lote com duas classes."
+   ]
+  },
+  {
+   "id": "vila-franca-de-xira-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Urbanizado - Espaço de indústria",
+    "fonte": "CRUS fid 17375"
+   },
+   "regras": {
+    "resposta": "Igual a vfx-02 (implantação 0,50, cércea 12 m).",
+    "artigos": [
+     "59.º",
+     "60.º",
+     "102.º",
+     "102.º-A"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Zona inundável: cheia 100 e 1000 anos (APA)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN"
+    ],
+    "notas": [
+     "Art. 102.º: em solo urbano edificado só substituição/reconstrução sem aumentar implantação ou colmatação; caves e aterros interditos; piso inferior acima da máxima cheia (n.º 2). Em solo urbano não edificado, construção nova interdita salvo complemento de edifício licenciado (n.º 3).",
+     "Art. 102.º-A: aplica-se ainda a matriz do PGRI (anexo V) pela classe de perigosidade."
+    ],
+    "por_verificar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Inventário parcial em data/ (registos de VFX): confirmar no SIG municipal.",
+    "pedir": "Informação de alvará, Câmara de Vila Franca de Xira"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Teto 600 m² de implantação (0,50 × 1.200, cércea 12 m), mas só se o lote for edificado (substituição/colmatação, art. 102.º, n.º 2); se não edificado, construção nova interdita (n.º 3).",
+    "calculo": "0,50 × 1200"
+   },
+   "estacionamento": {
+    "resposta": "Quadro 8 do anexo I: habitação coletiva 2/2,5/3 lugares por fogo (≤120, 120–300, >300 m²); moradias 2 ou 3; +20 % público em loteamento; indústria 1/75 m² + pesados 1/500 m².",
+    "artigos": [
+     "106.º, n.º 3",
+     "anexo I, quadro 8"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Lote edificado ou não edificado? (ortofoto/levantamento)",
+    "Classe de perigosidade PGRI para a matriz do anexo V."
+   ]
+  },
+  {
+   "id": "vila-franca-de-xira-08",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbanizado",
+    "fonte": "CRUS fid 17824"
+   },
+   "regras": {
+    "resposta": "Área maioritariamente edificada: cércea média da frente e alinhamentos; caso contrário impermeabilização 0,70. Alvará anterior ao PDM prevalece (n.º 6).",
+    "artigos": [
+     "50.º a 52.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "perigosidade de incêndio (presente na camada; classe a confirmar)",
+     "zona de conflito de ruído (art. 104.º, n.º 5)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Inventário parcial em data/ (registos de VFX): confirmar no SIG municipal.",
+    "pedir": "Informação de alvará, Câmara de Vila Franca de Xira"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Depende da cércea média da frente (pergunta dos vizinhos). Sem índice.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Quadro 8 do anexo I: habitação coletiva 2/2,5/3 lugares por fogo (≤120, 120–300, >300 m²); moradias 2 ou 3; +20 % público em loteamento; indústria 1/75 m² + pesados 1/500 m².",
+    "artigos": [
+     "106.º, n.º 3",
+     "anexo I, quadro 8"
+    ]
+   },
+   "reuniao_camara": "não",
+   "duvidas": []
+  }
+ ]
+}

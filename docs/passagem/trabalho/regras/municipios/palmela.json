@@ -1,0 +1,4808 @@
+{
+ "versao": {
+  "estado": "republicacao_confirmada",
+  "texto_usado": "Regulamento da revisão do PDM de Palmela publicado pelo Aviso n.º 19743/2026/2 (data/legal-sections/19743-2026-1155135513.json, 166 artigos, texto integral da revisão; não é republicação de plano antigo, é o plano novo)",
+  "notas": "Revisão integral recente (CRUS com data de publicação 2026-08-10, igual a lpLatest.palmela). O repositório não regista alterações posteriores (sem entrada em aml-pdm-parameter-rules.json#municipalities; aml-legal-link-audit sem atos novos para Palmela). Pesquisa web rápida em 2026-12-16 não encontrou retificação nem alteração; o resultado indicou 22/06/2026 como data do aviso, não confirmada no texto do repositório. Faltam na extração: esquema do art. 4.º, n.º 3, perfis dos arts. 38.º e 39.º, cartograma do art. 89.º e Anexos I a III (património)."
+ },
+ "municipio": "Palmela",
+ "slug": "palmela",
+ "diploma_base": {
+  "designacao": "Aviso n.º 19743/2026/2 — Revisão do Plano Diretor Municipal de Palmela",
+  "data": "2026-08-10",
+  "url": "https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513",
+  "ficheiro_repo": "data/legal-sections/19743-2026-1155135513.json"
+ },
+ "alteracoes_posteriores": [],
+ "definicoes": [
+  {
+   "termo": "índice de construção",
+   "definicao_resumida": "Quociente entre a área de construção adaptada (Ac) e a área a que em cada caso se reporta (globalidade do prédio na categoria, faixa marginal à via, HGI inteira, etc.).",
+   "base_de_area": "parcela",
+   "artigo": "4.º, n.º 3, e)"
+  },
+  {
+   "termo": "área de construção adaptada (Ac)",
+   "definicao_resumida": "Soma das áreas de todos os pisos acima e abaixo da cota de soleira, excluindo sótão e cave sem pé-direito regulamentar, estacionamento e áreas técnicas em cave (para as necessidades do edifício) e circulações cobertas de utilização pública.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 3, a)"
+  },
+  {
+   "termo": "cave",
+   "definicao_resumida": "Piso cuja laje de cobertura tem o plano inferior, em média, a menos de 0,9 m acima do terreno adjacente; ou parte de piso que cumpra isso excluindo uma faixa de 6 m paralela à parede mais desenterrada.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 3, b)"
+  },
+  {
+   "termo": "sótão",
+   "definicao_resumida": "Andar cimeiro com área de pé-direito regulamentar ≤ 1/3 do pavimento subjacente, dentro de volume definido por planos com inclinação ≤ 30º.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 3, c)"
+  },
+  {
+   "termo": "número de pisos",
+   "definicao_resumida": "Pavimentos sobrepostos, cobertos e com pé-direito regulamentar, excluindo sótãos e caves.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 3, d)"
+  },
+  {
+   "termo": "atividades centrais",
+   "definicao_resumida": "Serviços, escritórios, administração pública, hotelaria, turismo de habitação, equipamentos, comércio ≤ 500 m² Ac, restauração e bebidas e indústria compatível com habitação (SIR).",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, b)"
+  },
+  {
+   "termo": "atividades logísticas",
+   "definicao_resumida": "Comércio grossista, retalho ≤ 500 m² Ac, armazenagem e comércio ou reparação de veículos e maquinaria.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, c)"
+  },
+  {
+   "termo": "via pública infraestruturada",
+   "definicao_resumida": "Via do domínio público, pavimentada, com pelo menos rede elétrica de baixa tensão, iluminação pública e rede de abastecimento de água.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, i)"
+  },
+  {
+   "termo": "estudo urbanístico",
+   "definicao_resumida": "Estudo não normativo nem vinculativo sobre unidade de execução ou operação urbanística que demonstra cumprimento dos planos e integração; quando fornecido pelo Município assegura a viabilidade das operações conformes.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, e)"
+  },
+  {
+   "termo": "construção preexistente",
+   "definicao_resumida": "Executada ou em execução à entrada em vigor do PDMP e que não careça de licença ou esteja licenciada com títulos válidos.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, d)"
+  },
+  {
+   "termo": "zona urbana consolidada",
+   "definicao_resumida": "Zona com malha urbana definida, infraestruturas essenciais e alinhamentos definidos por edificações em continuidade.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, j)"
+  },
+  {
+   "termo": "edificabilidade localizada / média / abstrata / concreta",
+   "definicao_resumida": "Localizada: a que resulta dos índices do PDM no local. Média: 0,51 m² Ac/m² no solo urbano sujeito a perequação. Abstrata: direito do proprietário, 0,43 m² Ac/m². Concreta: a legal existente ou a fixada no processo de gestão urbanística.",
+   "base_de_area": "parcela",
+   "artigo": "145.º; 146.º"
+  },
+  {
+   "termo": "área bruta de construção (só no Parque Natural da Arrábida)",
+   "definicao_resumida": "Soma de todos os pavimentos acima e abaixo do solo pelo extradorso das paredes, excluindo sótãos não habitáveis, áreas técnicas e estacionamento em cave.",
+   "base_de_area": "n/d",
+   "artigo": "107.º, n.º 1, b)"
+  },
+  {
+   "termo": "agricultor",
+   "definicao_resumida": "Pessoa singular ou coletiva detentora de exploração com atividade principal nas CAE 011 a 015 e 021 a 023.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, n.º 4, a)"
+  }
+ ],
+ "regras": [
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ec1",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Centrais",
+   "subcategoria": "Centralidades Principais (EC1)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Centrais - Centralidade Principal"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Usos urbanos diversificados (atividades centrais), incluindo habitação",
+    "compativeis": [
+     "habitação",
+     "atividades centrais no piso térreo (preferência)"
+    ],
+    "interditos": [
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "53.º, n.º 1; 4.º, n.º 4, b)"
+   },
+   "parametros": {
+    "altura_maxima_m": {
+     "valor": null,
+     "texto": "Altura da fachada ≤ valor modal das alturas das fachadas da frente edificada do mesmo lado do arruamento, no troço entre duas transversais",
+     "artigo": "53.º, n.º 3, a)"
+    },
+    "profundidade_maxima_m": {
+     "valor": 17,
+     "texto": "Profundidade das empenas ≤ a dos edifícios confinantes; 17 m quando estes não existam",
+     "artigo": "53.º, n.º 3, b)",
+     "condicao": "17 m só quando não existem edifícios confinantes"
+    }
+   },
+   "regra_morfologica": "Sem índice. Aplicam-se as orientações morfotipológicas do art. 49.º (volumes, alturas, alinhamentos e implantação dominantes na envolvente); altura pela moda da frente edificada; profundidade pelas empenas vizinhas.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,08",
+     "unidade": "m² de alargamento de espaço público por m² de Ac (referência, sempre que possível)",
+     "artigo": "50.º, n.º 5, a)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média para infraestrutura geral, ou compensação)",
+     "artigo": "152.º, n.º 6, a)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Soluções de rutura admitidas excecionalmente em edifícios não habitacionais, com estudo urbanístico",
+     "artigo": "49.º, n.º 3"
+    },
+    {
+     "texto": "Centro Histórico de Palmela: regras de fachadas, coberturas e categorias de edifícios do Anexo II",
+     "artigo": "20.º, n.º 4"
+    },
+    {
+     "texto": "Perequação (arts. 145.º–147.º): o direito do proprietário é a edificabilidade abstrata de 0,43 m² Ac/m² (+ até 150 m² em pequenas operações de colmatação; 0,51 em unidade de execução programada); o excesso da edificabilidade localizada é cedido ao Município (FMSAU) ou compensado em dinheiro. Compensação por excesso reduzida em 20 % nos Espaços Centrais.",
+     "artigo": "146.º; 147.º, n.º 3, b)"
+    }
+   ],
+   "depende_de": [
+    "levantamento das alturas de fachada da frente de rua",
+    "Anexo II (Centro Histórico) quando aplicável",
+    "alvará de loteamento em vigor (art. 160.º)",
+    "PP em vigor (art. 163.º)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não há índice: a área de construção resulta da altura modal da frente, da profundidade das empenas e da implantação admissível; exige levantamento local.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A altura modal e a integração morfotipológica são apreciadas caso a caso; convém PIP ou reunião técnica.",
+   "artigos": [
+    "49.º",
+    "53.º",
+    "20.º",
+    "146.º",
+    "147.º"
+   ],
+   "citacao": "A profundidade das empenas não deve ultrapassar a dos edifícios confinantes, nem 17 metros quando estes não existam",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) EC1; index.html:6275/6306 (palmelaModal)",
+    "avaliacao": "certa",
+    "diferenca": "Repo coincide (moda da frente, 17 m). Acrescentadas perequação, cedências e Centro Histórico."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ec2",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Centrais",
+   "subcategoria": "Centralidades Locais (EC2)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Centrais - Centralidade Local"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Usos urbanos diversificados; atividades centrais no piso térreo nas frentes identificadas pelo estudo urbanístico",
+    "compativeis": [
+     "habitação",
+     "atividades centrais"
+    ],
+    "interditos": [
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "52.º; 54.º, n.º 1, c)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Só 'sempre que adequado': parâmetros H1 do art. 62.º (0,5 sobre a globalidade do prédio na zona ou 0,75 sobre a faixa até 30 m da via pública infraestruturada, o maior)",
+     "artigo": "54.º, n.º 2, c); 62.º, n.º 1",
+     "condicao": "Condicional: prevalece o estudo urbanístico e o art. 49.º"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "H1, sempre que adequado",
+     "artigo": "54.º, n.º 2, c); 62.º, n.º 2",
+     "condicao": "Condicional"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "H1, sempre que adequado",
+     "artigo": "54.º, n.º 2, c); 62.º, n.º 2",
+     "condicao": "Condicional"
+    }
+   },
+   "regra_morfologica": "Operações obedecem ao estudo urbanístico da globalidade da centralidade local e ao art. 49.º; em conflito com os parâmetros H1 prevalece o art. 49.º.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,08",
+     "unidade": "m² de alargamento de espaço público por m² de Ac (referência)",
+     "artigo": "50.º, n.º 5, a)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média)",
+     "artigo": "152.º, n.º 6, a)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Havendo contradição entre o art. 49.º e os parâmetros H1, prevalece o art. 49.º",
+     "artigo": "54.º, n.º 3"
+    },
+    {
+     "texto": "Perequação (arts. 145.º–147.º): o direito do proprietário é a edificabilidade abstrata de 0,43 m² Ac/m² (+ até 150 m² em pequenas operações de colmatação; 0,51 em unidade de execução programada); o excesso da edificabilidade localizada é cedido ao Município (FMSAU) ou compensado em dinheiro.",
+     "artigo": "146.º; 147.º"
+    }
+   ],
+   "depende_de": [
+    "estudo urbanístico da centralidade local (art. 54.º, n.º 1)",
+    "alvará de loteamento em vigor",
+    "PP em vigor"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Os números H1 só valem 'sempre que adequado' e subordinados ao estudo urbanístico de toda a centralidade; sem esse estudo o resultado é apenas cenário.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "É preciso saber se existe estudo urbanístico da centralidade (municipal ou a apresentar) e o que ele fixa.",
+   "artigos": [
+    "54.º",
+    "49.º",
+    "62.º"
+   ],
+   "citacao": "Sempre que adequado, aos parâmetros estabelecidos no artigo 62.º para espaços habitacionais H1",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) EC2",
+    "avaliacao": "certa",
+    "diferenca": "Repo não atribui índice automático (correto). Acrescentados os valores H1 como condicionais."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ae1",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de Atividades Económicas",
+   "subcategoria": "Espaços Industriais (AE1)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Espaços Industriais"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Indústria",
+    "compativeis": [
+     "logística de armazenamento de apoio à indústria",
+     "serviços",
+     "restauração",
+     "equipamentos de utilização coletiva",
+     "operações de gestão de resíduos"
+    ],
+    "interditos": [
+     "habitação (não prevista)",
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "56.º, n.º 1"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Edificabilidade = maior de: 0,5 m² Ac/m² × globalidade do prédio inserida na subcategoria; 0,6 m² Ac/m² × faixa do prédio marginal a via pública infraestruturada até 60 m de profundidade",
+     "artigo": "56.º, n.º 2",
+     "condicao": "Índice de construção sobre Ac (área de construção adaptada, art. 4.º, n.º 3)"
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "texto": "Altura das fachadas ≤ 9 m, salvo atividades que exijam comprovadamente mais",
+     "artigo": "56.º, n.º 3"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Área impermeabilizada ≤ 70 % da área do prédio inserida na subcategoria, salvo atividades que exijam mais; impermeabilização total obrigatória para indústrias contaminadoras",
+     "artigo": "56.º, n.os 4 e 5"
+    },
+    "afastamento_lateral_m": {
+     "valor": 10,
+     "texto": "Faixa de proteção acústica ≥ 10 m ao longo da confrontação com espaços habitacionais e espaços urbanos de baixa densidade",
+     "artigo": "56.º, n.º 7",
+     "condicao": "Só na confrontação com H e BD"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,08",
+     "unidade": "m² de alargamento de espaço público por m² de Ac (referência)",
+     "artigo": "50.º, n.º 5, a)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média)",
+     "artigo": "152.º, n.º 6, a)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Estacionamento em cave ou a tardoz dos edifícios, com árvores",
+     "artigo": "56.º, n.º 6"
+    },
+    {
+     "texto": "Perequação (arts. 145.º–147.º): o direito do proprietário é a edificabilidade abstrata de 0,43 m² Ac/m² (+ até 150 m² em pequenas operações de colmatação; 0,51 em unidade de execução programada); o excesso da edificabilidade localizada é cedido ao Município (FMSAU) ou compensado em dinheiro. Compensação por excesso reduzida em 20 % nos Espaços de Atividades Económicas.",
+     "artigo": "146.º; 147.º, n.º 3, b)"
+    },
+    {
+     "texto": "Distâncias de segurança a estabelecimentos com substâncias perigosas (50 m / 100 m)",
+     "artigo": "14.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "área da faixa até 60 m da via pública infraestruturada (medição)",
+    "PU previsto (art. 137.º, n.º 3) quando existir",
+    "alvará de loteamento em vigor"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Com a área do prédio na subcategoria calcula-se o mínimo garantido (índice global); o segundo cálculo exige a área da faixa de 60 m. O que o proprietário retém depende da perequação (0,43).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a via pública infraestruturada relevante, a faixa de 60 m e a aplicação da perequação/FMSAU (regulamentos municipais ainda por aprovar, art. 162.º).",
+   "artigos": [
+    "56.º",
+    "4.º, n.º 3",
+    "146.º",
+    "147.º",
+    "152.º"
+   ],
+   "citacao": "A resultante da aplicação de um índice de construção de 0,6 m 2 ac por m 2 à faixa do prédio marginal a via pública infraestruturada, até 60 metros de profundidade",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) AE1",
+    "avaliacao": "certa",
+    "diferenca": "Índices, altura, 70 % e faixa acústica coincidem. Faltava a perequação e a cedência média."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ae2",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de Atividades Económicas",
+   "subcategoria": "Espaços de Atividades Logísticas (AE2)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Logísticas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Atividades logísticas (comércio grossista, retalho ≤ 500 m² Ac, armazenagem, comércio/reparação de veículos e maquinaria)",
+    "compativeis": [
+     "serviços",
+     "restauração",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "habitação (não prevista)",
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "57.º, n.º 1"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "tipo": "parcela",
+     "texto": "Edificabilidade = maior de: 0,6 m² Ac/m² × globalidade do prédio inserida na subcategoria; 0,7 m² Ac/m² × faixa do prédio marginal a via pública infraestruturada até 60 m de profundidade",
+     "artigo": "57.º, n.º 2",
+     "condicao": "Índice de construção sobre Ac (área de construção adaptada, art. 4.º, n.º 3)"
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "texto": "Altura das fachadas ≤ 9 m, salvo atividades que exijam comprovadamente mais",
+     "artigo": "57.º, n.º 3"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Área impermeabilizada ≤ 70 % da área do prédio inserida na subcategoria, salvo atividades que exijam mais; impermeabilização total obrigatória para indústrias contaminadoras",
+     "artigo": "57.º, n.os 4 e 5"
+    },
+    "afastamento_lateral_m": {
+     "valor": 10,
+     "texto": "Faixa de proteção acústica ≥ 10 m ao longo da confrontação com espaços habitacionais e espaços urbanos de baixa densidade",
+     "artigo": "57.º, n.º 6",
+     "condicao": "Só na confrontação com H e BD"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,08",
+     "unidade": "m² de alargamento de espaço público por m² de Ac (referência)",
+     "artigo": "50.º, n.º 5, a)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média)",
+     "artigo": "152.º, n.º 6, a)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "AE2 em Águas de Moura: acautelar avaliação de incidências ambientais (Rede Natura 2000)",
+     "artigo": "57.º, n.º 7; 7.º, n.º 4"
+    },
+    {
+     "texto": "Perequação (arts. 145.º–147.º): o direito do proprietário é a edificabilidade abstrata de 0,43 m² Ac/m² (+ até 150 m² em pequenas operações de colmatação; 0,51 em unidade de execução programada); o excesso da edificabilidade localizada é cedido ao Município (FMSAU) ou compensado em dinheiro. Compensação por excesso reduzida em 20 % nos Espaços de Atividades Económicas.",
+     "artigo": "146.º; 147.º, n.º 3, b)"
+    },
+    {
+     "texto": "Distâncias de segurança a estabelecimentos com substâncias perigosas (50 m / 100 m)",
+     "artigo": "14.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "área da faixa até 60 m da via pública infraestruturada (medição)",
+    "PU previsto (art. 137.º, n.º 3) quando existir",
+    "alvará de loteamento em vigor"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Com a área do prédio na subcategoria calcula-se o mínimo garantido (índice global); o segundo cálculo exige a área da faixa de 60 m. O que o proprietário retém depende da perequação (0,43).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a via pública infraestruturada relevante, a faixa de 60 m e a aplicação da perequação/FMSAU (regulamentos municipais ainda por aprovar, art. 162.º).",
+   "artigos": [
+    "57.º",
+    "4.º, n.º 3",
+    "146.º",
+    "147.º",
+    "152.º"
+   ],
+   "citacao": "A resultante da aplicação de um índice de construção de 0,7 m 2 ac por m 2 à faixa do prédio marginal a via pública infraestruturada, até 60 m de profundidade",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) AE2",
+    "avaliacao": "certa",
+    "diferenca": "Índices, altura, 70 % e faixa acústica coincidem. Faltava a perequação e a cedência média."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ae3",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de Atividades Económicas",
+   "subcategoria": "Espaços de Atividades Pontualizadas (AE3)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Pontualizadas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Atividades económicas existentes (a relocalizar em AE1/AE2)",
+    "compativeis": [
+     "legalização em prédios com edificação ≥ 100 m² Ac em 2018",
+     "conservação e alteração de construções legais",
+     "mudança de uso para atividades não industriais nem logísticas (com reconstrução e ampliação)"
+    ],
+    "interditos": [
+     "novas atividades industriais ou logísticas",
+     "reconstrução/ampliação por mudança de uso no Corredor Estruturante Primário"
+    ],
+    "artigo": "58.º, n.os 1 e 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "tipo": "parcela",
+     "texto": "'Sempre que possível' aplicam-se as regras do n.º 2 do art. 57.º: maior de 0,6 × prédio na subcategoria e 0,7 × faixa até 60 m",
+     "artigo": "58.º, n.º 3; 57.º, n.º 2",
+     "condicao": "Só para as operações excecionais do n.º 2 e 'sempre que possível'"
+    }
+   },
+   "regra_morfologica": "Operações apenas excecionais e enquadradas por estudo urbanístico que assegure requalificação, integração ambiental e compatibilização com a envolvente.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor",
+     "unidade": "soluções autónomas quando não há rede pública",
+     "artigo": "58.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Relocalizada a atividade, a área passa à categoria de solo dominante na envolvente",
+     "artigo": "58.º, n.º 5"
+    }
+   ],
+   "depende_de": [
+    "estudo urbanístico",
+    "prova de edificação ≥ 100 m² em 2018",
+    "situação legal das construções",
+    "Planta de Ordenamento - Estrutura Ecológica Municipal (Corredor Estruturante Primário)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não é categoria de construção livre: só legalizações, conservação e mudança de uso, com estudo urbanístico.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Regime excecional dependente de estudo urbanístico e da situação legal da atividade.",
+   "artigos": [
+    "58.º",
+    "57.º, n.º 2"
+   ],
+   "citacao": "Para efeitos das alíneas anteriores aplicam-se, sempre que possível, as regras do n.º 2 do artigo 57.º",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) AE3",
+    "avaliacao": "certa",
+    "diferenca": "Repo não calcula (correto). Acrescentada a remissão numérica para o art. 57.º, n.º 2, como condicional."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ae4",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de Atividades Económicas",
+   "subcategoria": "Espaços de Atividades Multiusos (AE4)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços de Atividades Económicas - Espaços de Atividades Multiusos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Investigação, desenvolvimento, tecnologia e inovação; ensino profissional/superior",
+    "compativeis": [
+     "serviços",
+     "escritórios",
+     "restauração",
+     "estabelecimentos hoteleiros"
+    ],
+    "interditos": [
+     "habitação (não prevista)",
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "59.º, n.º 1"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "tipo": "parcela",
+     "texto": "0,6 m² Ac/m² aplicado à parte do prédio inserida na subcategoria",
+     "artigo": "59.º, n.º 4"
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "texto": "Altura das fachadas ≤ 9 m, salvo atividades que exijam comprovadamente mais",
+     "artigo": "59.º, n.º 5"
+    }
+   },
+   "regra_morfologica": "Operações urbanísticas integradas, desenvolvidas para cada área AE4, obedecendo a programa aprovado pelo Município.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média)",
+     "artigo": "152.º, n.º 6, a)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "AE4 de Águas de Moura: Rede Natura 2000 (art. 7.º, n.º 4) e preferência por atividades ligadas ao mundo rural",
+     "artigo": "59.º, n.º 3"
+    },
+    {
+     "texto": "Perequação (arts. 145.º–147.º): o direito do proprietário é a edificabilidade abstrata de 0,43 m² Ac/m² (+ até 150 m² em pequenas operações de colmatação; 0,51 em unidade de execução programada); o excesso da edificabilidade localizada é cedido ao Município (FMSAU) ou compensado em dinheiro. Redução de 20 % da compensação em AE.",
+     "artigo": "146.º; 147.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "programa aprovado pelo Município (operação integrada)",
+    "unidade de execução"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "O índice 0,6 é direto, mas a operação tem de ser integrada para toda a área AE4 e seguir programa municipal.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de programa aprovado pelo Município para a área AE4.",
+   "artigos": [
+    "59.º"
+   ],
+   "citacao": "A edificabilidade admitida é a resultante da aplicação de um índice de 0,6 m 2 ac por m 2 à parte do prédio inserida nesta subcategoria de espaço",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) AE4",
+    "avaliacao": "incompleta",
+    "diferenca": "Índice 0,60 e execução integrada certos; faltava a altura máxima de 9 m (n.º 5) e a perequação."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-h1",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Habitacionais",
+   "subcategoria": "Espaços Habitacionais do tipo H1",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - do tipo 1"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Habitação",
+    "compativeis": [
+     "atividades centrais (serviços, comércio ≤ 500 m² Ac, restauração, hotelaria, equipamentos, indústria compatível), de preferência no piso térreo"
+    ],
+    "interditos": [
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "61.º, n.º 1; 4.º, n.º 4, b)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Edificabilidade localizada = maior de: 0,5 × globalidade do prédio inserido na zona; 0,75 × faixa do prédio marginal à via pública infraestruturada até 30 m de profundidade (Ac/m²)",
+     "artigo": "62.º, n.º 1",
+     "condicao": "Índice de construção sobre Ac (exclui estacionamento e áreas técnicas em cave). Pode ser ultrapassado ou diminuído por razões morfotipológicas (49.º, n.º 2; 61.º, n.º 2)"
+    },
+    "indice_utilizacao_faixa_via": {
+     "valor": 0.75,
+     "tipo": "faixa até 30 m da via pública infraestruturada",
+     "texto": "Índice alternativo aplicado só à faixa de 30 m; vale o maior dos dois resultados",
+     "artigo": "62.º, n.º 1"
+    },
+    "indice_utilizacao_proprietario": {
+     "valor": 0.43,
+     "tipo": "parcela",
+     "texto": "Edificabilidade abstrata (direito do proprietário): 0,43 m² Ac/m², + até 150 m² Ac em pequenas operações de colmatação sem ultrapassar a localizada; 0,51 em unidade de execução programada",
+     "artigo": "146.º, n.os 3 e 4",
+     "condicao": "O excesso da localizada sobre a abstrata é cedido ao Município/FMSAU ou compensado (147.º, n.º 1, b))"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima da fachada, salvo exigências técnicas específicas",
+     "artigo": "62.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos (excluem-se caves e sótãos, art. 4.º, n.º 3, d))",
+     "artigo": "62.º, n.º 2"
+    },
+    "fogos_preco_controlado": {
+     "valor": null,
+     "texto": "N.º mínimo de fogos a preço controlado = 20 % × [(E − 500)/100], arredondado por defeito; E = edificabilidade concreta em m² Ac",
+     "artigo": "61.º, n.º 6; 145.º, n.º 4",
+     "condicao": "Tipologias diversas com dominância de T3 e T2 (n.º 7)"
+    }
+   },
+   "regra_morfologica": "Em conjunto edificado com morfotipologia reconhecível aplica-se o art. 49.º e, só 'sempre que compatíveis', os parâmetros do art. 62.º; sem morfotipologia reconhecível exige-se estudo urbanístico e respeitam-se os parâmetros do art. 62.º.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,04",
+     "unidade": "m² de alargamento de espaço público (praças, largos, verdes locais) por m² de Ac (referência, sempre que possível)",
+     "artigo": "50.º, n.º 5"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média para infraestrutura geral; cedência efetiva só quando útil, senão compensação)",
+     "artigo": "152.º, n.º 6"
+    },
+    {
+     "tipo": "habitação",
+     "valor": "20 % × [(E − 500)/100] fogos a preço controlado",
+     "unidade": "fogos (arredondado por defeito)",
+     "artigo": "61.º, n.os 4 a 6"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Os parâmetros do art. 62.º podem ser ultrapassados ou diminuídos para cumprir a morfotipologia",
+     "artigo": "49.º, n.º 2"
+    },
+    {
+     "texto": "Alvarás de loteamento em vigor: não se aplica o Título IV; valem as especificações do alvará",
+     "artigo": "160.º, n.º 2"
+    },
+    {
+     "texto": "PP da Quinta do Canastra-Terrim, do Museu da Música e dos Bacelos prevalecem sobre o PDM",
+     "artigo": "163.º"
+    },
+    {
+     "texto": "Caves interditas em zonas suscetíveis a cheias e na ARPSI da Ribeira do Livramento",
+     "artigo": "9.º, n.º 2, a), ii); 10.º"
+    }
+   ],
+   "depende_de": [
+    "área da faixa até 30 m da via pública infraestruturada",
+    "existência de morfotipologia reconhecível (apreciação municipal)",
+    "alvará de loteamento / PP / unidade de execução",
+    "regulamentos municipais de perequação e FMSAU (art. 162.º)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 0,5 dá o piso da edificabilidade localizada; o teto exige a área da faixa de 30 m. A área que o proprietário efetivamente retém é em regra 0,43 × área (perequação). O n.º de fogos não é fixado: resulta da Ac, das tipologias e do estacionamento (2 lugares/fogo).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a envolvente tem morfotipologia reconhecível (o art. 49.º pode alterar os parâmetros), a faixa de 30 m e como o Município aplica a perequação enquanto os regulamentos do art. 162.º não existem.",
+   "artigos": [
+    "49.º",
+    "60.º",
+    "61.º",
+    "62.º",
+    "145.º",
+    "146.º",
+    "147.º",
+    "152.º"
+   ],
+   "citacao": "A edificabilidade admitida para cada uma das subcategorias de Espaço Habitacional é, em cada operação urbanística, a maior das duas seguintes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRulePalmela/lpRuleMatch/lpPalmelaCapacity (2191–2198), 2607–2611, 6270/6309, 6983, lpPalmelaSlices; aml-interpretation-review.json (H1)",
+    "avaliacao": "incompleta",
+    "diferenca": "Índices 0.5/0.75, 6.5 m e 2 pisos e fórmula do preço controlado estão certos. Falta por completo a perequação (0,43 abstrata, cedência do excesso, cedência média 0,40) e os rácios de espaço público."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-h2",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Habitacionais",
+   "subcategoria": "Espaços Habitacionais do tipo H2",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - do tipo 2"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Habitação",
+    "compativeis": [
+     "atividades centrais (serviços, comércio ≤ 500 m² Ac, restauração, hotelaria, equipamentos, indústria compatível), de preferência no piso térreo"
+    ],
+    "interditos": [
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "61.º, n.º 1; 4.º, n.º 4, b)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.65,
+     "tipo": "parcela",
+     "texto": "Edificabilidade localizada = maior de: 0,65 × globalidade do prédio inserido na zona; 1 × faixa do prédio marginal à via pública infraestruturada até 30 m de profundidade (Ac/m²)",
+     "artigo": "62.º, n.º 1",
+     "condicao": "Índice de construção sobre Ac (exclui estacionamento e áreas técnicas em cave). Pode ser ultrapassado ou diminuído por razões morfotipológicas (49.º, n.º 2; 61.º, n.º 2)"
+    },
+    "indice_utilizacao_faixa_via": {
+     "valor": 1,
+     "tipo": "faixa até 30 m da via pública infraestruturada",
+     "texto": "Índice alternativo aplicado só à faixa de 30 m; vale o maior dos dois resultados",
+     "artigo": "62.º, n.º 1"
+    },
+    "indice_utilizacao_proprietario": {
+     "valor": 0.43,
+     "tipo": "parcela",
+     "texto": "Edificabilidade abstrata (direito do proprietário): 0,43 m² Ac/m², + até 150 m² Ac em pequenas operações de colmatação sem ultrapassar a localizada; 0,51 em unidade de execução programada",
+     "artigo": "146.º, n.os 3 e 4",
+     "condicao": "O excesso da localizada sobre a abstrata é cedido ao Município/FMSAU ou compensado (147.º, n.º 1, b))"
+    },
+    "altura_maxima_m": {
+     "valor": 9.5,
+     "texto": "Altura máxima da fachada, salvo exigências técnicas específicas",
+     "artigo": "62.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos (excluem-se caves e sótãos, art. 4.º, n.º 3, d))",
+     "artigo": "62.º, n.º 2"
+    },
+    "fogos_preco_controlado": {
+     "valor": null,
+     "texto": "N.º mínimo de fogos a preço controlado = 20 % × [(E − 500)/100], arredondado por defeito; E = edificabilidade concreta em m² Ac",
+     "artigo": "61.º, n.º 6; 145.º, n.º 4",
+     "condicao": "Tipologias diversas com dominância de T3 e T2 (n.º 7)"
+    }
+   },
+   "regra_morfologica": "Em conjunto edificado com morfotipologia reconhecível aplica-se o art. 49.º e, só 'sempre que compatíveis', os parâmetros do art. 62.º; sem morfotipologia reconhecível exige-se estudo urbanístico e respeitam-se os parâmetros do art. 62.º.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,04",
+     "unidade": "m² de alargamento de espaço público (praças, largos, verdes locais) por m² de Ac (referência, sempre que possível)",
+     "artigo": "50.º, n.º 5"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média para infraestrutura geral; cedência efetiva só quando útil, senão compensação)",
+     "artigo": "152.º, n.º 6"
+    },
+    {
+     "tipo": "habitação",
+     "valor": "20 % × [(E − 500)/100] fogos a preço controlado",
+     "unidade": "fogos (arredondado por defeito)",
+     "artigo": "61.º, n.os 4 a 6"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Os parâmetros do art. 62.º podem ser ultrapassados ou diminuídos para cumprir a morfotipologia",
+     "artigo": "49.º, n.º 2"
+    },
+    {
+     "texto": "Alvarás de loteamento em vigor: não se aplica o Título IV; valem as especificações do alvará",
+     "artigo": "160.º, n.º 2"
+    },
+    {
+     "texto": "PP da Quinta do Canastra-Terrim, do Museu da Música e dos Bacelos prevalecem sobre o PDM",
+     "artigo": "163.º"
+    },
+    {
+     "texto": "Caves interditas em zonas suscetíveis a cheias e na ARPSI da Ribeira do Livramento",
+     "artigo": "9.º, n.º 2, a), ii); 10.º"
+    }
+   ],
+   "depende_de": [
+    "área da faixa até 30 m da via pública infraestruturada",
+    "existência de morfotipologia reconhecível (apreciação municipal)",
+    "alvará de loteamento / PP / unidade de execução",
+    "regulamentos municipais de perequação e FMSAU (art. 162.º)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 0,65 dá o piso da edificabilidade localizada; o teto exige a área da faixa de 30 m. A área que o proprietário efetivamente retém é em regra 0,43 × área (perequação). O n.º de fogos não é fixado: resulta da Ac, das tipologias e do estacionamento (2 lugares/fogo).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a envolvente tem morfotipologia reconhecível (o art. 49.º pode alterar os parâmetros), a faixa de 30 m e como o Município aplica a perequação enquanto os regulamentos do art. 162.º não existem.",
+   "artigos": [
+    "49.º",
+    "60.º",
+    "61.º",
+    "62.º",
+    "145.º",
+    "146.º",
+    "147.º",
+    "152.º"
+   ],
+   "citacao": "A edificabilidade admitida para cada uma das subcategorias de Espaço Habitacional é, em cada operação urbanística, a maior das duas seguintes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRulePalmela/lpRuleMatch/lpPalmelaCapacity (2191–2198), 2607–2611, 6270/6309, 6983, lpPalmelaSlices; aml-interpretation-review.json (H1)",
+    "avaliacao": "incompleta",
+    "diferenca": "Índices 0.65/1, 9.5 m e 3 pisos e fórmula do preço controlado estão certos. Falta por completo a perequação (0,43 abstrata, cedência do excesso, cedência média 0,40) e os rácios de espaço público."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-h3",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Habitacionais",
+   "subcategoria": "Espaços Habitacionais do tipo H3",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - do tipo 3"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Habitação",
+    "compativeis": [
+     "atividades centrais (serviços, comércio ≤ 500 m² Ac, restauração, hotelaria, equipamentos, indústria compatível), de preferência no piso térreo"
+    ],
+    "interditos": [
+     "usos incompatíveis do art. 156.º"
+    ],
+    "artigo": "61.º, n.º 1; 4.º, n.º 4, b)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1,
+     "tipo": "parcela",
+     "texto": "Edificabilidade localizada = maior de: 1 × globalidade do prédio inserido na zona; 1,5 × faixa do prédio marginal à via pública infraestruturada até 30 m de profundidade (Ac/m²)",
+     "artigo": "62.º, n.º 1",
+     "condicao": "Índice de construção sobre Ac (exclui estacionamento e áreas técnicas em cave). Pode ser ultrapassado ou diminuído por razões morfotipológicas (49.º, n.º 2; 61.º, n.º 2)"
+    },
+    "indice_utilizacao_faixa_via": {
+     "valor": 1.5,
+     "tipo": "faixa até 30 m da via pública infraestruturada",
+     "texto": "Índice alternativo aplicado só à faixa de 30 m; vale o maior dos dois resultados",
+     "artigo": "62.º, n.º 1"
+    },
+    "indice_utilizacao_proprietario": {
+     "valor": 0.43,
+     "tipo": "parcela",
+     "texto": "Edificabilidade abstrata (direito do proprietário): 0,43 m² Ac/m², + até 150 m² Ac em pequenas operações de colmatação sem ultrapassar a localizada; 0,51 em unidade de execução programada",
+     "artigo": "146.º, n.os 3 e 4",
+     "condicao": "O excesso da localizada sobre a abstrata é cedido ao Município/FMSAU ou compensado (147.º, n.º 1, b))"
+    },
+    "altura_maxima_m": {
+     "valor": 13,
+     "texto": "Altura máxima da fachada, salvo exigências técnicas específicas",
+     "artigo": "62.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número máximo de pisos (excluem-se caves e sótãos, art. 4.º, n.º 3, d))",
+     "artigo": "62.º, n.º 2"
+    },
+    "fogos_preco_controlado": {
+     "valor": null,
+     "texto": "N.º mínimo de fogos a preço controlado = 20 % × [(E − 500)/100], arredondado por defeito; E = edificabilidade concreta em m² Ac",
+     "artigo": "61.º, n.º 6; 145.º, n.º 4",
+     "condicao": "Tipologias diversas com dominância de T3 e T2 (n.º 7)"
+    }
+   },
+   "regra_morfologica": "Em conjunto edificado com morfotipologia reconhecível aplica-se o art. 49.º e, só 'sempre que compatíveis', os parâmetros do art. 62.º; sem morfotipologia reconhecível exige-se estudo urbanístico e respeitam-se os parâmetros do art. 62.º.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "0,08",
+     "unidade": "m² de alargamento de espaço público (praças, largos, verdes locais) por m² de Ac (referência, sempre que possível)",
+     "artigo": "50.º, n.º 5"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média para infraestrutura geral; cedência efetiva só quando útil, senão compensação)",
+     "artigo": "152.º, n.º 6"
+    },
+    {
+     "tipo": "habitação",
+     "valor": "20 % × [(E − 500)/100] fogos a preço controlado",
+     "unidade": "fogos (arredondado por defeito)",
+     "artigo": "61.º, n.os 4 a 6"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Os parâmetros do art. 62.º podem ser ultrapassados ou diminuídos para cumprir a morfotipologia",
+     "artigo": "49.º, n.º 2"
+    },
+    {
+     "texto": "Alvarás de loteamento em vigor: não se aplica o Título IV; valem as especificações do alvará",
+     "artigo": "160.º, n.º 2"
+    },
+    {
+     "texto": "PP da Quinta do Canastra-Terrim, do Museu da Música e dos Bacelos prevalecem sobre o PDM",
+     "artigo": "163.º"
+    },
+    {
+     "texto": "Caves interditas em zonas suscetíveis a cheias e na ARPSI da Ribeira do Livramento",
+     "artigo": "9.º, n.º 2, a), ii); 10.º"
+    }
+   ],
+   "depende_de": [
+    "área da faixa até 30 m da via pública infraestruturada",
+    "existência de morfotipologia reconhecível (apreciação municipal)",
+    "alvará de loteamento / PP / unidade de execução",
+    "regulamentos municipais de perequação e FMSAU (art. 162.º)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 1 dá o piso da edificabilidade localizada; o teto exige a área da faixa de 30 m. A área que o proprietário efetivamente retém é em regra 0,43 × área (perequação). O n.º de fogos não é fixado: resulta da Ac, das tipologias e do estacionamento (2 lugares/fogo).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a envolvente tem morfotipologia reconhecível (o art. 49.º pode alterar os parâmetros), a faixa de 30 m e como o Município aplica a perequação enquanto os regulamentos do art. 162.º não existem.",
+   "artigos": [
+    "49.º",
+    "60.º",
+    "61.º",
+    "62.º",
+    "145.º",
+    "146.º",
+    "147.º",
+    "152.º"
+   ],
+   "citacao": "A edificabilidade admitida para cada uma das subcategorias de Espaço Habitacional é, em cada operação urbanística, a maior das duas seguintes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRulePalmela/lpRuleMatch/lpPalmelaCapacity (2191–2198), 2607–2611, 6270/6309, 6983, lpPalmelaSlices; aml-interpretation-review.json (H1)",
+    "avaliacao": "incompleta",
+    "diferenca": "Índices 1/1.5, 13 m e 4 pisos e fórmula do preço controlado estão certos. Falta por completo a perequação (0,43 abstrata, cedência do excesso, cedência média 0,40) e os rácios de espaço público."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-hgi",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Habitacionais",
+   "subcategoria": "Espaços Habitacionais de Génese Ilegal (HGI)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Habitacionais - de Génese Ilegal"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "Habitação",
+    "compativeis": [
+     "atividades centrais"
+    ],
+    "interditos": [],
+    "artigo": "63.º, n.º 4, a)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "bruto",
+     "texto": "0,5 m² Ac/m² aplicado à globalidade de cada HGI (não à parcela isolada)",
+     "artigo": "63.º, n.º 4, c)",
+     "condicao": "Só através de processo de reconversão (loteamento de reconversão ou PP)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura das fachadas ≤ 6,5 m",
+     "artigo": "63.º, n.º 4, d)"
+    }
+   },
+   "regra_morfologica": "A edificação tem de ser precedida de processo de reconversão nos termos da lei (AUGI), com estrutura viária hierarquizada, centralidades, equipamentos e zonas verdes.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "definidas no processo de reconversão",
+     "unidade": "",
+     "artigo": "63.º, n.º 4, b)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "HGI não reconvertida no prazo legal e, em qualquer caso, até 10 anos após a entrada em vigor passa a solo rústico dominante na envolvente (salvo reconversão por PP)",
+     "artigo": "63.º, n.os 5 e 6"
+    }
+   ],
+   "depende_de": [
+    "processo de reconversão (loteamento de reconversão ou PP)",
+    "alvará",
+    "delimitação da HGI na Planta de Ordenamento"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O índice 0,5 reporta-se à totalidade da HGI; a edificabilidade de cada lote só resulta do título de reconversão.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Saber o estado do processo de reconversão da HGI e os parâmetros atribuídos ao lote.",
+   "artigos": [
+    "63.º"
+   ],
+   "citacao": "Índice de construção aplicado à globalidade de cada HGI - 0,5 m 2 ac por m 2",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpRegulatoryBoxRaw (linhas 2613–2626) HGI",
+    "avaliacao": "certa",
+    "diferenca": "Coincide; acrescentada a caducidade a 10 anos."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-vp",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Verdes Urbanos",
+   "subcategoria": "Espaços Verdes de Proteção (VP)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Verdes -  de Proteção"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Funções ambientais, proteção de infraestruturas viárias e enquadramento",
+    "compativeis": [
+     "equipamentos de utilização coletiva apenas em terrenos do domínio público ou privado municipal, com estudo urbanístico (73.º, n.º 4)"
+    ],
+    "interditos": [
+     "edificação privada"
+    ],
+    "artigo": "65.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Devem manter-se não edificados.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Sem perequação de edificabilidade quando se mantenham privados",
+     "artigo": "144.º, n.º 3, b)"
+    }
+   ],
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Edificabilidade privada nula.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "64.º",
+    "65.º"
+   ],
+   "citacao": "Estes espaços devem manter-se não edificados, admitindo-se a instalação de equipamentos de utilização coletiva quando em terrenos do domínio público ou privado municipal",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-vup",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Verdes Urbanos",
+   "subcategoria": "Espaços Verdes de Uso Público (VUP)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Verdes - Espaços Verdes de Uso Público"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Funções lúdicas e ambientais, desporto e cultura (domínio público)",
+    "compativeis": [
+     "instalações de apoio à estadia, recreio e lazer",
+     "equipamentos de utilização coletiva (73.º, n.º 4)"
+    ],
+    "interditos": [
+     "habitação e demais usos privados"
+    ],
+    "artigo": "66.º"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.1,
+     "tipo": "bruto",
+     "texto": "≤ 0,10 aplicado à área do espaço verde em que se localiza (instalações de apoio)",
+     "artigo": "66.º, n.º 3, a)"
+    },
+    "pisos_acima_solo": {
+     "valor": 1,
+     "texto": "Instalações de apoio: no máximo 1 piso",
+     "artigo": "66.º, n.º 3, b)"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Devem integrar o domínio público; terreno é infraestrutura geral a adquirir pelo Município (se não adquirido em 10 anos transita de categoria nos termos do art. 161.º)",
+     "artigo": "66.º, n.º 2; 150.º, n.º 2, b); 161.º"
+    }
+   ],
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Sem edificabilidade privada.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Se o terreno é privado, perguntar pela aquisição/compensação municipal.",
+   "artigos": [
+    "64.º",
+    "66.º",
+    "161.º"
+   ],
+   "citacao": "Índice de impermeabilização ≤ 0,10, aplicável a área do espaço verde em que se localiza",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-bd-sem-saneamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Urbanos de Baixa Densidade",
+   "subcategoria": "BD — via confrontante sem rede pública de drenagem de águas residuais domésticas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Urbanos de Baixa Densidade"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Habitação (1 fogo) e anexos, com manutenção da função agrícola",
+    "compativeis": [
+     "apoio agrícola e florestal",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "atividades sociais, lúdicas, recreativas (novas: sujeitas a reconhecimento municipal)"
+    ],
+    "interditos": [
+     "mais de 1 fogo por prédio",
+     "abertura de novas vias não previstas"
+    ],
+    "artigo": "68.º, n.º 1; 69.º, n.º 2"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Edificabilidade máxima = maior de: 12 m² Ac por metro de frente para a via (só a frente mais extensa em gaveto/várias frentes); 250 m² Ac",
+     "artigo": "70.º, n.º 3",
+     "condicao": "Via confrontante SEM rede pública de drenagem de águas residuais domésticas"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 12,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Índice linear por metro de via a que o prédio se reporta",
+     "artigo": "70.º, n.º 3, a)",
+     "condicao": "Via confrontante SEM rede pública de drenagem de águas residuais domésticas"
+    },
+    "area_construcao_minima_garantida_m2": {
+     "valor": 250,
+     "texto": "250 m² Ac (limite alternativo; vale o maior)",
+     "artigo": "70.º, n.º 3, b)"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "68.º, n.º 1, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados por tecnologias de produção",
+     "artigo": "68.º, n.º 2, c)"
+    },
+    "afastamento_frente_m": {
+     "valor": 3,
+     "texto": "Recuo do edifício face ao limite da via ≥ 3 m",
+     "artigo": "68.º, n.º 2, d)"
+    },
+    "afastamento_lateral_m": {
+     "valor": 3,
+     "texto": "Afastamentos aos limites laterais da parcela ≥ 3 m",
+     "artigo": "68.º, n.º 2, e)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "68.º, n.º 2, f)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    },
+    "parcela_minima_m2": {
+     "valor": 5000,
+     "texto": "Prédio constituído antes do PDMP (ou emparcelamento posterior): sem mínimo; prédio de loteamento/destaque posterior: área ≥ 0,5 ha",
+     "artigo": "70.º, n.º 1",
+     "condicao": "Só para prédios resultantes de loteamento/destaque posterior ao PDMP"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; muro na frente alinhado com os preexistentes.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "alargamento pontual do espaço público: faixa paralela à rua com 7 m de profundidade e comprimento ≥ 14 m, quando o Município o considere útil",
+     "unidade": "",
+     "artigo": "69.º, n.º 4, a)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média para infraestrutura geral, ou compensação)",
+     "artigo": "152.º, n.º 6"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se as duas parcelas ficarem com área ≥ 0,5 ha",
+     "artigo": "70.º, n.º 2"
+    },
+    {
+     "texto": "Sem perequação de edificabilidade nesta categoria",
+     "artigo": "144.º, n.º 3, b)"
+    },
+    {
+     "texto": "Sem rede pública: mini-ETAR compacta privada ou, transitoriamente, fossa estanque ≥ 3.500 l e tratamento de águas cinzentas",
+     "artigo": "69.º, n.º 4, b) e c)"
+    }
+   ],
+   "depende_de": [
+    "existência de rede pública de saneamento na via confrontante (confirmar com a Câmara)",
+    "comprimento da frente do prédio para a via",
+    "data de constituição do prédio (antes/depois do PDMP)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Não depende da área mas da frente para a via: Ac máx. = max(12 × metros de frente; 250 m²). Exige saber a frente, se a via tem saneamento e a data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar rede de saneamento na via e qual a 'via a que se reporta' em prédios com várias frentes.",
+   "artigos": [
+    "67.º",
+    "68.º",
+    "69.º",
+    "70.º"
+   ],
+   "citacao": "A resultante da aplicação de um índice de construção de 12 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha 1 fogo, 6,5 m, recuo e afastamentos 3 m; faltavam os índices lineares (12/18 m² por metro de via), o limite alternativo de 250 m², a regra de impermeabilização e as condições de destaque."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-bd-com-saneamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Urbanos de Baixa Densidade",
+   "subcategoria": "BD — via confrontante com rede pública de drenagem de águas residuais domésticas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaços Urbanos de Baixa Densidade"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Habitação (1 fogo) e anexos, com manutenção da função agrícola",
+    "compativeis": [
+     "apoio agrícola e florestal",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "atividades sociais, lúdicas, recreativas (novas: sujeitas a reconhecimento municipal)"
+    ],
+    "interditos": [
+     "mais de 1 fogo por prédio",
+     "abertura de novas vias não previstas"
+    ],
+    "artigo": "68.º, n.º 1; 69.º, n.º 2"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Edificabilidade máxima = maior de: 18 m² Ac por metro de frente para a via (só a frente mais extensa em gaveto/várias frentes); 250 m² Ac",
+     "artigo": "71.º, n.º 3",
+     "condicao": "Via confrontante COM rede pública de drenagem de águas residuais domésticas"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 18,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Índice linear por metro de via a que o prédio se reporta",
+     "artigo": "71.º, n.º 3, a)",
+     "condicao": "Via confrontante COM rede pública de drenagem de águas residuais domésticas"
+    },
+    "area_construcao_minima_garantida_m2": {
+     "valor": 250,
+     "texto": "250 m² Ac (limite alternativo; vale o maior)",
+     "artigo": "71.º, n.º 3, b)"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "68.º, n.º 1, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados por tecnologias de produção",
+     "artigo": "68.º, n.º 2, c)"
+    },
+    "afastamento_frente_m": {
+     "valor": 3,
+     "texto": "Recuo do edifício face ao limite da via ≥ 3 m",
+     "artigo": "68.º, n.º 2, d)"
+    },
+    "afastamento_lateral_m": {
+     "valor": 3,
+     "texto": "Afastamentos aos limites laterais da parcela ≥ 3 m",
+     "artigo": "68.º, n.º 2, e)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "68.º, n.º 2, f)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    },
+    "frente_minima_m": {
+     "valor": 15,
+     "texto": "Prédio constituído antes do PDMP (ou emparcelamento posterior): sem mínimo; prédio de loteamento/destaque posterior: frente ≥ 15 m",
+     "artigo": "71.º, n.º 1",
+     "condicao": "Só para prédios resultantes de loteamento/destaque posterior ao PDMP"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; muro na frente alinhado com os preexistentes.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "alargamento pontual do espaço público: faixa paralela à rua com 7 m de profundidade e comprimento ≥ 14 m, quando o Município o considere útil",
+     "unidade": "",
+     "artigo": "69.º, n.º 4, a)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média para infraestrutura geral, ou compensação)",
+     "artigo": "152.º, n.º 6"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se as duas parcelas ficarem com frente ≥ 15 m",
+     "artigo": "71.º, n.º 2"
+    },
+    {
+     "texto": "Sem perequação de edificabilidade nesta categoria",
+     "artigo": "144.º, n.º 3, b)"
+    },
+    {
+     "texto": "Sem rede pública: mini-ETAR compacta privada ou, transitoriamente, fossa estanque ≥ 3.500 l e tratamento de águas cinzentas",
+     "artigo": "69.º, n.º 4, b) e c)"
+    }
+   ],
+   "depende_de": [
+    "existência de rede pública de saneamento na via confrontante (confirmar com a Câmara)",
+    "comprimento da frente do prédio para a via",
+    "data de constituição do prédio (antes/depois do PDMP)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Não depende da área mas da frente para a via: Ac máx. = max(18 × metros de frente; 250 m²). Exige saber a frente, se a via tem saneamento e a data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar rede de saneamento na via e qual a 'via a que se reporta' em prédios com várias frentes.",
+   "artigos": [
+    "67.º",
+    "68.º",
+    "69.º",
+    "71.º"
+   ],
+   "citacao": "A resultante da aplicação de um índice de construção de 18 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha 1 fogo, 6,5 m, recuo e afastamentos 3 m; faltavam os índices lineares (12/18 m² por metro de via), o limite alternativo de 250 m², a regra de impermeabilização e as condições de destaque."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-equip-urbano",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Urbanos de Uso Especial",
+   "subcategoria": "Espaços de Equipamentos (E e En)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Equipamentos",
+    "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Equipamentos Propostos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Equipamentos de utilização coletiva; espaços verdes de uso público",
+    "compativeis": [
+     "outros usos complementares do equipamento até 10 % da área delimitada"
+    ],
+    "interditos": [
+     "habitação e usos não complementares"
+    ],
+    "artigo": "73.º, n.os 1 e 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem índice nem altura fixados. Transformação, ampliação e novos equipamentos precedidos de estudo urbanístico aprovado pelo Município.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Programas indicativos E1 a E12, E17, E18, E20, E21",
+     "artigo": "73.º, n.º 6"
+    },
+    {
+     "texto": "Área para infraestrutura pública não adquirida em 10 anos: transita para VP (Rede Natura) ou categoria contígua dominante (solo rústico)",
+     "artigo": "161.º"
+    }
+   ],
+   "depende_de": [
+    "estudo urbanístico aprovado pelo Município"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O regulamento não fixa parâmetros; decide o estudo urbanístico.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Destino público; saber programa e intenção de aquisição municipal.",
+   "artigos": [
+    "72.º",
+    "73.º",
+    "161.º"
+   ],
+   "citacao": "desde que complementares do equipamento e não ocupando mais de 10 % da área delimitada na Planta de Ordenamento",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os arts. 72.º–73.º sem conteúdo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-infra-urbano",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Urbanos de Uso Especial",
+   "subcategoria": "Espaços de Infraestruturas (I e In)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Infraestruturas",
+    "Solo Urbano - Espaço de Uso Especial Equipamentos e Infraestruturas - Infraestruturas Propostos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Infraestruturas públicas e privadas e espaços de apoio",
+    "compativeis": [],
+    "interditos": [
+     "habitação e demais usos"
+    ],
+    "artigo": "74.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem parâmetros de edificabilidade.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Programas indicativos I1 a I5 (parques de estacionamento e bacias de retenção)",
+     "artigo": "74.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem edificabilidade privada prevista.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Se o terreno é privado, perguntar pela aquisição municipal (art. 161.º).",
+   "artigos": [
+    "72.º",
+    "74.º",
+    "161.º"
+   ],
+   "citacao": "Os Espaços de Infraestruturas são destinados à manutenção ou instalação de infraestruturas públicas e privadas, ou a espaços de apoio a essas infraestruturas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só referência de artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ot-urbano",
+   "classe_solo": "urbano",
+   "categoria": "Espaços Urbanos de Uso Especial",
+   "subcategoria": "Espaços Turísticos (OT; OT1, OT2, OT3)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial Turismo - Espaços Turísticos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Empreendimentos turísticos (exceto parques de campismo e caravanismo)",
+    "compativeis": [
+     "recreio e lazer e apoio à animação turística",
+     "comércio e serviços compatíveis",
+     "habitação (não dominante; em OT1)"
+    ],
+    "interditos": [
+     "parques de campismo e caravanismo",
+     "habitação em OT2"
+    ],
+    "artigo": "75.º, n.os 1 e 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.25,
+     "tipo": "n/d",
+     "texto": "Índice de construção ≤ 0,25 m² Ac/m² (o artigo não diz a que área se reporta)",
+     "artigo": "75.º, n.º 2, a)"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Edifícios até 2 pisos; hotel ou pousada até 3 pisos",
+     "artigo": "75.º, n.º 2, b)",
+     "condicao": "3 pisos só para hotel ou pousada"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.4,
+     "tipo": "n/d",
+     "texto": "Índice de impermeabilização ≤ 0,4",
+     "artigo": "75.º, n.º 2, c)"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "0,40",
+     "unidade": "m² de terreno por m² de Ac (cedência média)",
+     "artigo": "152.º, n.º 6"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "No conjunto OT1+OT2+OT3 pelo menos 51 % da área de construção é para empreendimentos turísticos; OT2 exclusivamente turístico; OT3 ≥ 70 % turístico",
+     "artigo": "75.º, n.º 3"
+    },
+    {
+     "texto": "OT1 abrangido pelo alvará de loteamento n.º 254, que pode ser alterado",
+     "artigo": "75.º, n.º 4"
+    },
+    {
+     "texto": "Sem perequação de edificabilidade nos Espaços Turísticos",
+     "artigo": "144.º, n.º 3, b)"
+    }
+   ],
+   "depende_de": [
+    "Planta de Ordenamento (subcategoria OT1/OT2/OT3, não distinguida na CRUS)",
+    "alvará de loteamento n.º 254 (OT1)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 0,25 é calculável, mas o uso admitido (habitação vs. turismo) depende de saber se é OT1, OT2 ou OT3 e do alvará 254.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Identificar OT1/OT2/OT3 e o estado do alvará 254.",
+   "artigos": [
+    "72.º",
+    "75.º"
+   ],
+   "citacao": "Edifícios até 2 pisos, exceto no caso de hotel ou pousada em que se admitem edifícios até 3 pisos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "0,25 / 0,4 / 2–3 pisos certos; faltavam as quotas turísticas OT1–OT3 e o alvará 254."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-pa",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Planos de Água (PA)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Plano de Água"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Plano de água",
+    "compativeis": [],
+    "interditos": [
+     "usos ou atividades que comprometam os valores naturais"
+    ],
+    "artigo": "78.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "O artigo não fala expressamente em edificação; interdita o que comprometa os valores naturais. Tratar como não edificável.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "77.º",
+    "78.º"
+   ],
+   "citacao": "não são admitidos quaisquer usos ou atividades que comprometam os valores naturais em presença",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-gr",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Galerias Ripícolas (GR)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Galerias Ripícolas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Proteção de margens de linhas de água (faixa mínima de 10 m para cada lado)",
+    "compativeis": [
+     "vedações em sebe vegetal ou rede ovelheira"
+    ],
+    "interditos": [
+     "edificação"
+    ],
+    "artigo": "79.º, n.º 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "79.º"
+   ],
+   "citacao": "Não é admitida edificação",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo; faltava 'não é admitida edificação'."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-mz1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Marateca e Zambujal — Tipo 1",
+   "designacoes_crus": [
+    "Solo Rústico -  Espaços Naturais e Paisagísticos - Marateca e Zambujal - Tipo 1"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conservação de habitats prioritários (ZEC Estuário do Sado)",
+    "compativeis": [
+     "projetos de requalificação e valorização ambiental e paisagística",
+     "tratamento de efluentes"
+    ],
+    "interditos": [
+     "urbanização, construção e reconstrução",
+     "captações de água",
+     "alterações topográficas"
+    ],
+    "artigo": "80.º, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Todas as atividades e ações sujeitas a parecer do ICNF",
+     "artigo": "80.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "80.º, n.os 2 e 3"
+   ],
+   "citacao": "Obras de urbanização, infraestruturação, construção e reconstrução, exceto de no âmbito de projetos de requalificação e valorização ambiental e paisagística",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-mz2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Marateca e Zambujal — Tipo 2",
+   "designacoes_crus": [
+    "Solo Rústico -  Espaços Naturais e Paisagísticos - Marateca e Zambujal - Tipo 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Manutenção das características atuais dos habitats",
+    "compativeis": [
+     "reconstrução e ampliação de edifícios preexistentes em situação legal",
+     "usos temporários extensivos (salinas, agricultura, pastorícia, floresta)"
+    ],
+    "interditos": [
+     "construção nova (não prevista)"
+    ],
+    "artigo": "80.º, n.º 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "Só reconstrução e ampliação de preexistências legais; o artigo não fixa limite de ampliação.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Todas as atividades e ações sujeitas a parecer do ICNF",
+     "artigo": "80.º, n.º 2"
+    },
+    {
+     "texto": "Fora de solo urbano em Rede Natura: construção sujeita a parecer vinculativo, salvo ampliação < 100 m² sem aumento de implantação > 50 %",
+     "artigo": "7.º, n.º 2, a)"
+    }
+   ],
+   "depende_de": [
+    "parecer do ICNF",
+    "prova da legalidade da preexistência"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem construção nova; ampliação sem limite numérico no artigo (decide o parecer do ICNF).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Ampliação de preexistência: limite não fixado.",
+   "artigos": [
+    "80.º",
+    "7.º"
+   ],
+   "citacao": "Obras de reconstrução e ampliação de edifícios preexistentes em situação legal",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-mz3",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Marateca e Zambujal — Tipo 3",
+   "designacoes_crus": [
+    "Solo Rústico -  Espaços Naturais e Paisagísticos - Marateca e Zambujal - Tipo 3"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Atividades próprias do solo rústico (agrícolas e florestais)",
+    "compativeis": [
+     "reconstrução e ampliação de edifícios preexistentes em situação legal",
+     "agricultura e floresta"
+    ],
+    "interditos": [
+     "construção nova (não prevista)"
+    ],
+    "artigo": "80.º, n.º 5"
+   },
+   "parametros": {},
+   "regra_morfologica": "Só reconstrução e ampliação de preexistências legais; o artigo não fixa limite de ampliação.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Todas as atividades e ações sujeitas a parecer do ICNF",
+     "artigo": "80.º, n.º 2"
+    },
+    {
+     "texto": "Fora de solo urbano em Rede Natura: construção sujeita a parecer vinculativo, salvo ampliação < 100 m² sem aumento de implantação > 50 %",
+     "artigo": "7.º, n.º 2, a)"
+    }
+   ],
+   "depende_de": [
+    "parecer do ICNF",
+    "prova da legalidade da preexistência"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem construção nova; ampliação sem limite numérico no artigo (decide o parecer do ICNF).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Ampliação de preexistência: limite não fixado.",
+   "artigos": [
+    "80.º",
+    "7.º"
+   ],
+   "citacao": "Obras de reconstrução e ampliação de edifícios preexistentes em situação legal",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-aec",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Arrábida - Encostas do Castelo (AEC)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Arrábida /Encostas do Castelo"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conservação (ZEC Arrábida/Espichel fora do PNA)",
+    "compativeis": [
+     "obras de prevenção de riscos e estabilização da encosta",
+     "construção e reconstrução em projetos de requalificação e valorização ambiental e paisagística"
+    ],
+    "interditos": [
+     "edificações",
+     "explorações agropecuárias",
+     "alterações topográficas ou do coberto vegetal"
+    ],
+    "artigo": "81.º, n.os 2 e 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "81.º"
+   ],
+   "citacao": "são interditas quaisquer ações que possam pôr em causa a sua estrutura biofísica, nomeadamente edificações, explorações agropecuárias, alterações topográficas ou do coberto vegetal",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-pna-pp1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Parque Natural da Arrábida — Proteção Parcial Tipo I (PPA1)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Parcial - Tipo 1"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conservação da natureza",
+    "compativeis": [
+     "obras de conservação de edificações",
+     "conservação de infraestruturas rodoviárias existentes",
+     "animação ambiental"
+    ],
+    "interditos": [
+     "qualquer edificação (non aedificandi)"
+    ],
+    "artigo": "113.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "77.º",
+    "105.º",
+    "108.º",
+    "109.º",
+    "113.º"
+   ],
+   "citacao": "As áreas de proteção parcial do tipo I constituem espaços non aedificandi",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": "Repo: 'non aedificandi; conservação e exceções legais'. O texto só admite conservação; 'exceções legais' não tem apoio no artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-pna-pp2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Parque Natural da Arrábida — Proteção Parcial Tipo II (PPA2)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Parcial - Tipo 2"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conservação da natureza",
+    "compativeis": [
+     "obras de conservação de edificações",
+     "conservação de infraestruturas rodoviárias existentes",
+     "animação ambiental"
+    ],
+    "interditos": [
+     "qualquer edificação (non aedificandi)"
+    ],
+    "artigo": "114.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "77.º",
+    "105.º",
+    "108.º",
+    "109.º",
+    "114.º"
+   ],
+   "citacao": "As áreas de proteção parcial do tipo II constituem espaços non aedificandi",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": "Repo: 'non aedificandi; conservação e exceções legais'. O texto só admite conservação; 'exceções legais' não tem apoio no artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-pna-pc1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Parque Natural da Arrábida — Proteção Complementar Tipo I (PCA1)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Complementar - Tipo 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura ou pastorícia; turismo de natureza",
+    "compativeis": [
+     "construções de apoio à atividade",
+     "turismo de natureza",
+     "um edifício residencial do proprietário ou do responsável pela atividade, por propriedade"
+    ],
+    "interditos": [
+     "construção não associada a agricultura/pastorícia ou turismo de natureza",
+     "construção em terrenos com inclinação > 25 %",
+     "indústrias tipo 1 e 2, pedreiras, parques eólicos, golfe"
+    ],
+    "artigo": "115.º, n.os 4 e 5; 108.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "parcela_anterior_a_2005_08_23": 100000,
+      "parcela_fracionada_depois": 200000
+     },
+     "texto": "Área mínima da parcela edificável: 10 ha (parcelas existentes em 23/08/2005 ou de emparcelamento posterior); 20 ha (fracionamento posterior)",
+     "artigo": "115.º, n.º 6"
+    },
+    "indice_utilizacao": {
+     "valor": {
+      "parcela_anterior_a_2005_08_23": 0.0025,
+      "parcela_fracionada_depois": 0.0015
+     },
+     "tipo": "parcela",
+     "texto": "Índice de construção 0.0025 / 0.0015 (sobre área bruta de construção, definição própria do PNA, art. 107.º)",
+     "artigo": "115.º, n.º 6",
+     "condicao": "Preexistências contam para o cálculo (n.º 7)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": {
+      "parcela_anterior_a_2005_08_23": 0.004,
+      "parcela_fracionada_depois": 0.002
+     },
+     "tipo": "parcela",
+     "texto": "Índice de impermeabilização do solo 0.004 / 0.002",
+     "artigo": "115.º, n.º 6"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": {
+      "edificio_residencial": 200,
+      "turismo_de_natureza": 500
+     },
+     "texto": "Área bruta de construção máxima: edifício residencial 200 m²; projetos de turismo de natureza 500 m²",
+     "artigo": "115.º, n.º 6"
+    },
+    "pisos_acima_solo": {
+     "valor": 1,
+     "texto": "Número máximo de pisos",
+     "artigo": "115.º, n.º 6"
+    },
+    "altura_maxima_m": {
+     "valor": 4.5,
+     "texto": "Altura máxima",
+     "artigo": "115.º, n.º 6"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Um edifício para uso residencial do proprietário ou responsável pela atividade, por propriedade",
+     "artigo": "115.º, n.º 5, c)"
+    },
+    "afastamento_lateral_m": {
+     "valor": 6,
+     "texto": "Distância de qualquer nova construção ao limite do terreno ≥ 6 m (áreas de proteção complementar)",
+     "artigo": "111.º, n.º 3"
+    }
+   },
+   "regra_morfologica": "Novas edificações do tipo construção ligeira, integradas na envolvente.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Autorização da entidade de conservação da natureza (ICNF) para qualquer obra",
+     "artigo": "115.º, n.º 4; 109.º, c)"
+    },
+    {
+     "texto": "Projetos de arquitetura obrigatoriamente de arquitetos, com elementos adicionais (levantamento, paisagismo, cores)",
+     "artigo": "111.º, n.os 5 a 8"
+    },
+    {
+     "texto": "Abandono da atividade económica obriga à remoção das construções",
+     "artigo": "115.º, n.º 5, d)"
+    }
+   ],
+   "depende_de": [
+    "autorização do ICNF",
+    "projeto agrícola/turístico economicamente viável",
+    "data de constituição da parcela (23/08/2005)",
+    "declive do terreno"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × índice, limitada pelos tetos de ABC e pela área mínima; exige data de constituição da parcela e atividade agrícola/turística justificada.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Decisão depende sobretudo do ICNF.",
+   "artigos": [
+    "105.º",
+    "107.º",
+    "108.º",
+    "109.º",
+    "111.º",
+    "115.º"
+   ],
+   "citacao": "Área mínima da parcela edificável - 10 ha",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-pna-pc2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Parque Natural da Arrábida — Proteção Complementar Tipo II (PCA2)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Parque Natural da Arrábida - Áreas de Proteção Complementar - Tipo 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura ou pastorícia; turismo de natureza",
+    "compativeis": [
+     "construções de apoio à atividade",
+     "turismo de natureza",
+     "um edifício residencial do proprietário ou do responsável pela atividade, por propriedade"
+    ],
+    "interditos": [
+     "construção não associada a agricultura/pastorícia ou turismo de natureza",
+     "construção em terrenos com inclinação > 25 %",
+     "indústrias tipo 1 e 2, pedreiras, parques eólicos, golfe"
+    ],
+    "artigo": "116.º, n.os 4 e 5; 108.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "parcela_anterior_a_2005_08_23": 50000,
+      "parcela_fracionada_depois": 100000
+     },
+     "texto": "Área mínima da parcela edificável: 5 ha (parcelas existentes em 23/08/2005 ou de emparcelamento posterior); 10 ha (fracionamento posterior)",
+     "artigo": "116.º, n.º 6"
+    },
+    "indice_utilizacao": {
+     "valor": {
+      "parcela_anterior_a_2005_08_23": 0.004,
+      "parcela_fracionada_depois": 0.003
+     },
+     "tipo": "parcela",
+     "texto": "Índice de construção 0.004 / 0.003 (sobre área bruta de construção, definição própria do PNA, art. 107.º)",
+     "artigo": "116.º, n.º 6",
+     "condicao": "Preexistências contam para o cálculo (n.º 7)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": {
+      "parcela_anterior_a_2005_08_23": 0.006,
+      "parcela_fracionada_depois": 0.004
+     },
+     "tipo": "parcela",
+     "texto": "Índice de impermeabilização do solo 0.006 / 0.004",
+     "artigo": "116.º, n.º 6"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": {
+      "edificio_residencial": 250,
+      "turismo_de_natureza": 1000
+     },
+     "texto": "Área bruta de construção máxima: edifício residencial 250 m²; projetos de turismo de natureza 1000 m²",
+     "artigo": "116.º, n.º 6"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos",
+     "artigo": "116.º, n.º 6"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima",
+     "artigo": "116.º, n.º 6"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Um edifício para uso residencial do proprietário ou responsável pela atividade, por propriedade",
+     "artigo": "116.º, n.º 5, c)"
+    },
+    "afastamento_lateral_m": {
+     "valor": 6,
+     "texto": "Distância de qualquer nova construção ao limite do terreno ≥ 6 m (áreas de proteção complementar)",
+     "artigo": "111.º, n.º 3"
+    }
+   },
+   "regra_morfologica": "Novas edificações integradas na envolvente natural e construída.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Autorização da entidade de conservação da natureza (ICNF) para qualquer obra",
+     "artigo": "116.º, n.º 4; 109.º, c)"
+    },
+    {
+     "texto": "Projetos de arquitetura obrigatoriamente de arquitetos, com elementos adicionais (levantamento, paisagismo, cores)",
+     "artigo": "111.º, n.os 5 a 8"
+    },
+    {
+     "texto": "Ampliação de empreendimentos turísticos existentes até 15 % da Ac, sem aumento de altura",
+     "artigo": "116.º, n.º 8"
+    }
+   ],
+   "depende_de": [
+    "autorização do ICNF",
+    "projeto agrícola/turístico economicamente viável",
+    "data de constituição da parcela (23/08/2005)",
+    "declive do terreno"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × índice, limitada pelos tetos de ABC e pela área mínima; exige data de constituição da parcela e atividade agrícola/turística justificada.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Decisão depende sobretudo do ICNF.",
+   "artigos": [
+    "105.º",
+    "107.º",
+    "108.º",
+    "109.º",
+    "111.º",
+    "116.º"
+   ],
+   "citacao": "Área mínima da parcela edificável - 5 ha",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-rnes-pt",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Reserva Natural do Estuário do Sado — Proteção Total (PT)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Total"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conservação da natureza",
+    "compativeis": [
+     "ações de conservação, investigação e monitorização"
+    ],
+    "interditos": [
+     "qualquer edificação"
+    ],
+    "artigo": "130.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "117.º",
+    "120.º",
+    "130.º"
+   ],
+   "citacao": "As áreas de proteção total são áreas non aedificandi, onde a presença humana só é permitida excecionalmente",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-rnes-pp1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Reserva Natural do Estuário do Sado — Proteção Parcial Tipo I (PPS1)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Parcial - tipo 1",
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Paecial - tipo 1"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conservação (sapais, áreas intertidais, dunas, pinhal e matos)",
+    "compativeis": [
+     "conservação e alteração de edificações existentes"
+    ],
+    "interditos": [
+     "obras de construção",
+     "culturas marinhas",
+     "campos de golfe",
+     "novos acessos rodoviários"
+    ],
+    "artigo": "131.º, n.os 4 e 5"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "parecer/autorização do ICNF quando aplicável",
+    "regimes REN/RAN/domínio hídrico"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Construção nova não admitida: capacidade construtiva nova = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "117.º",
+    "120.º",
+    "121.º",
+    "131.º"
+   ],
+   "citacao": "Nas áreas de proteção parcial do tipo I não são admitidas obras de construção, sendo apenas permitidas obras de conservação e de alteração nas edificações existentes",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": "Repo liga as duas designações CRUS ('Parcial' e 'Paecial' tipo 1) ao art. 131.º; a segunda grafia pode ser gralha da CRUS ou corresponder ao Tipo II (art. 132.º), que não tem designação CRUS: ver dúvidas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-rnes-pc1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Reserva Natural do Estuário do Sado — Proteção Complementar Tipo I (PCS1)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Complementar - tipo 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Atividades tradicionais compatíveis (agricultura, culturas marinhas, pesca)",
+    "compativeis": [
+     "edificações de apoio às atividades aquícolas, agrícolas, florestais, pecuárias e de turismo de natureza (sem alojamento)",
+     "ampliação, reconstrução e alteração de edificações existentes"
+    ],
+    "interditos": [
+     "habitação nova (apoios não podem ter uso habitacional)",
+     "indústrias tipo 1 e 2",
+     "pecuária intensiva",
+     "parques de campismo e conjuntos turísticos"
+    ],
+    "artigo": "133.º; 126.º; 120.º; 119.º, n.º 1, b)"
+   },
+   "parametros": {
+    "area_implantacao_maxima_m2": {
+     "valor": {
+      "apoio_agricola_florestal_pecuario": 150,
+      "apoio_aquicola_por_area_licenciada": {
+       "ate_2_5_ha": 35,
+       "de_2_5_a_7_ha": 60,
+       "de_7_a_15_ha": 110,
+       "mais_de_15_ha": 150
+      }
+     },
+     "texto": "Novos apoios agrícolas, florestais e pecuários: implantação ≤ 150 m²; apoios aquícolas 35/60/110/150 m² conforme a área licenciada",
+     "artigo": "126.º, n.os 5 e 6"
+    },
+    "altura_maxima_m": {
+     "valor": 3,
+     "texto": "Cércea máxima 3 m (exceto silos, depósitos de água, celeiros ou instalações especiais justificadas)",
+     "artigo": "126.º, n.º 3, g)"
+    },
+    "ampliacao_existentes": {
+     "valor": {
+      "aumento_max_implantacao_percent": 50,
+      "teto_habitacao_m2": 200,
+      "teto_turismo_natureza_hotelaria_m2": 500,
+      "teto_apoios_m2": 150
+     },
+     "texto": "Ampliação de existentes: implantação +50 % no máximo, sem exceder 200 m² (habitação), 500 m² (turismo de natureza e hotelaria), 150 m² (apoios); sem aumento de pisos; habitação pode sempre chegar a 200 m² totais se justificado",
+     "artigo": "126.º, n.º 4"
+    }
+   },
+   "regra_morfologica": "Construção nova amovível e ligeira, com a implantação mínima compatível com a função.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Autorização do ICNF para todas as obras fora do solo urbano (exceto apoios agrícolas no Aproveitamento Hidroagrícola do Vale do Sado)",
+     "artigo": "126.º, n.os 1 e 2; 133.º"
+    }
+   ],
+   "depende_de": [
+    "autorização do ICNF",
+    "demonstração da necessidade da edificação"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Tetos de implantação fixos por tipo de apoio, não proporcionais à área; habitação nova não admitida.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Decisão depende do ICNF.",
+   "artigos": [
+    "117.º",
+    "119.º",
+    "120.º",
+    "121.º",
+    "126.º",
+    "133.º"
+   ],
+   "citacao": "A cércea máxima, com exceção de silos, depósitos de água, celeiros, ou instalações especiais devidamente justificadas, é de 3 m",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigos; faltavam os tetos do art. 126.º."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-rnes-pc2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Naturais e Paisagísticos",
+   "subcategoria": "Reserva Natural do Estuário do Sado — Proteção Complementar Tipo II (PCS2)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Naturais e Paisagísticos - Reserva Natural do Estuário do Sado - Área Proteção Complementar - tipo 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Áreas edificadas fora do solo urbano; contenção da edificação e recuperação ambiental",
+    "compativeis": [
+     "edificações de apoio às atividades agrícolas, florestais, pecuárias e de turismo de natureza (sem alojamento)",
+     "ampliação, reconstrução e alteração de edificações existentes"
+    ],
+    "interditos": [
+     "habitação nova (apoios não podem ter uso habitacional)",
+     "indústrias tipo 1 e 2",
+     "pecuária intensiva",
+     "parques de campismo e conjuntos turísticos"
+    ],
+    "artigo": "134.º; 126.º; 120.º; 119.º, n.º 1, b)"
+   },
+   "parametros": {
+    "area_implantacao_maxima_m2": {
+     "valor": {
+      "apoio_agricola_florestal_pecuario": 150,
+      "apoio_aquicola_por_area_licenciada": {
+       "ate_2_5_ha": 35,
+       "de_2_5_a_7_ha": 60,
+       "de_7_a_15_ha": 110,
+       "mais_de_15_ha": 150
+      }
+     },
+     "texto": "Novos apoios agrícolas, florestais e pecuários: implantação ≤ 150 m²; apoios aquícolas 35/60/110/150 m² conforme a área licenciada",
+     "artigo": "126.º, n.os 5 e 6"
+    },
+    "altura_maxima_m": {
+     "valor": 3,
+     "texto": "Cércea máxima 3 m (exceto silos, depósitos de água, celeiros ou instalações especiais justificadas)",
+     "artigo": "126.º, n.º 3, g)"
+    },
+    "ampliacao_existentes": {
+     "valor": {
+      "aumento_max_implantacao_percent": 50,
+      "teto_habitacao_m2": 200,
+      "teto_turismo_natureza_hotelaria_m2": 500,
+      "teto_apoios_m2": 150
+     },
+     "texto": "Ampliação de existentes: implantação +50 % no máximo, sem exceder 200 m² (habitação), 500 m² (turismo de natureza e hotelaria), 150 m² (apoios); sem aumento de pisos; habitação pode sempre chegar a 200 m² totais se justificado",
+     "artigo": "126.º, n.º 4"
+    }
+   },
+   "regra_morfologica": "Construção nova amovível e ligeira, com a implantação mínima compatível com a função.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Autorização do ICNF para todas as obras fora do solo urbano (exceto apoios agrícolas no Aproveitamento Hidroagrícola do Vale do Sado)",
+     "artigo": "126.º, n.os 1 e 2; 134.º"
+    }
+   ],
+   "depende_de": [
+    "autorização do ICNF",
+    "demonstração da necessidade da edificação"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Tetos de implantação fixos por tipo de apoio, não proporcionais à área; habitação nova não admitida.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Decisão depende do ICNF.",
+   "artigos": [
+    "117.º",
+    "119.º",
+    "120.º",
+    "121.º",
+    "126.º",
+    "134.º"
+   ],
+   "citacao": "A cércea máxima, com exceção de silos, depósitos de água, celeiros, ou instalações especiais devidamente justificadas, é de 3 m",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigos; faltavam os tetos do art. 126.º."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ac1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Agrícolas",
+   "subcategoria": "Espaços Agrícolas de Conservação (AC1)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Agrícolas - de Conservação - tipo 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura",
+    "compativeis": [
+     "apoio à atividade agrícola, florestal e pecuária",
+     "indústria/logística de primeira transformação de produtos do próprio prédio (adegas, queijarias)",
+     "habitação (1 fogo) para o agricultor titular da exploração, comprovado pela entidade competente",
+     "turismo no espaço rural ou turismo de habitação",
+     "serviços de acolhimento e bem-estar animal",
+     "complemento de atividades preexistentes com função social/recreativa"
+    ],
+    "interditos": [
+     "construção nova dentro do Corredor Estruturante Primário (só reconstrução, alteração, conservação e a ampliação da al. b))"
+    ],
+    "artigo": "83.º, n.º 3; 84.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "texto": "Prédio com área ≥ 10 ha e sem Conjunto Edificado em Quinta (caso em que se edifica nesse conjunto, art. 102.º)",
+     "artigo": "84.º, n.º 3, b), i) e c), i)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.01,
+     "tipo": "parcela",
+     "texto": "Construção e ampliação de edifícios legais fora do Corredor Estruturante Primário: ≤ 0,01 Ac/m² da área do prédio inserida na categoria; ampliação de indústrias de primeira transformação legais: ≤ 0,02",
+     "artigo": "84.º, n.º 3, b), iii) e c), ii)",
+     "condicao": "0,02 só para ampliação de estabelecimentos industriais de 1.ª transformação em situação legal"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.015,
+     "tipo": "parcela",
+     "texto": "≤ 0,015 (construção/ampliação); ≤ 0,025 (ampliação de indústria de 1.ª transformação)",
+     "artigo": "84.º, n.º 3, b), iv) e c), iii)"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) para o agricultor titular da exploração",
+     "artigo": "83.º, n.º 3, c)",
+     "condicao": "Só agricultor (CAE 011–015, 021–023), comprovado pela entidade competente"
+    },
+    "altura_maxima_m": {
+     "valor": {
+      "habitacao": 6.5,
+      "outros_usos": 9
+     },
+     "texto": "Altura da fachada: habitação ≤ 6,5 m; outros usos ≤ 9 m, salvo silos, reservatórios e dispositivos especiais",
+     "artigo": "83.º, n.º 5, d) e e)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada, complementar do uso dominante; preservar eiras, poços, noras, moinhos e muros de pedra.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo dos particulares",
+     "unidade": "",
+     "artigo": "83.º, n.º 7"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se a parcela destacada tiver a área mínima para construção e a restante respeitar a unidade mínima de cultura",
+     "artigo": "83.º, n.º 5, a)"
+    },
+    {
+     "texto": "Prédios em várias subcategorias: soma dos índices de cada uma, sem aplicar o índice onde a área total do prédio é inferior ao mínimo; concretizar na subcategoria menos restritiva",
+     "artigo": "83.º, n.º 8"
+    },
+    {
+     "texto": "Regimes da REN e da RAN prevalecem",
+     "artigo": "84.º; 6.º"
+    },
+    {
+     "texto": "Só vedações em sebe vegetal ou prumos e rede ovelheira afastada 20 cm do solo",
+     "artigo": "84.º, n.º 2, d)"
+    }
+   ],
+   "depende_de": [
+    "área total do prédio",
+    "estatuto de agricultor (para habitação)",
+    "REN/RAN",
+    "perigosidade de incêndio rural (art. 17.º)",
+    "Planta de Ordenamento - Estrutura Ecológica Municipal (Corredor Estruturante Primário)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Se o prédio tem ≥ 10 ha e está fora do Corredor Estruturante Primário: área na categoria × 0,01. Dentro do corredor não há construção nova.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar REN/RAN, estatuto de agricultor e eventual Conjunto Edificado em Quinta no prédio.",
+   "artigos": [
+    "82.º",
+    "83.º",
+    "84.º"
+   ],
+   "citacao": "Índice de construção ≤ 0,01 ac por m 2 , aplicado à área do prédio inserida nesta categoria de espaço",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ac2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Agrícolas",
+   "subcategoria": "Espaços Agrícolas de Conservação (AC2)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Agrícolas - de Conservação - tipo 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura",
+    "compativeis": [
+     "apoio à atividade agrícola, florestal e pecuária",
+     "indústria/logística de primeira transformação de produtos do próprio prédio (adegas, queijarias)",
+     "habitação (1 fogo) para o agricultor titular da exploração, comprovado pela entidade competente",
+     "turismo no espaço rural ou turismo de habitação",
+     "serviços de acolhimento e bem-estar animal",
+     "complemento de atividades preexistentes com função social/recreativa"
+    ],
+    "interditos": [],
+    "artigo": "83.º, n.º 3; 85.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "texto": "Regra geral = AC1 (prédio ≥ 10 ha). Exceção: prédio com edificação ≥ 100 m² Ac já em 2018 e que não seja objeto de destaque/fracionamento → regras ED3 (art. 97.º)",
+     "artigo": "85.º, n.º 2"
+    },
+    "indice_utilizacao": {
+     "valor": 0.01,
+     "tipo": "parcela",
+     "texto": "Regra geral AC1: ≤ 0,01 (fora do Corredor Estruturante Primário). Na exceção ED3: 5 ou 10 m² Ac por metro de via",
+     "artigo": "85.º, n.º 2; 84.º; 97.º"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) para o agricultor titular da exploração",
+     "artigo": "83.º, n.º 3, c)",
+     "condicao": "Só agricultor (CAE 011–015, 021–023), comprovado pela entidade competente"
+    },
+    "altura_maxima_m": {
+     "valor": {
+      "habitacao": 6.5,
+      "outros_usos": 9
+     },
+     "texto": "Altura da fachada: habitação ≤ 6,5 m; outros usos ≤ 9 m, salvo silos, reservatórios e dispositivos especiais",
+     "artigo": "83.º, n.º 5, d) e e)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada, complementar do uso dominante; preservar eiras, poços, noras, moinhos e muros de pedra.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo dos particulares",
+     "unidade": "",
+     "artigo": "83.º, n.º 7"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se a parcela destacada tiver a área mínima para construção e a restante respeitar a unidade mínima de cultura",
+     "artigo": "83.º, n.º 5, a)"
+    },
+    {
+     "texto": "Prédios em várias subcategorias: soma dos índices de cada uma, sem aplicar o índice onde a área total do prédio é inferior ao mínimo; concretizar na subcategoria menos restritiva",
+     "artigo": "83.º, n.º 8"
+    },
+    {
+     "texto": "Regimes da REN e da RAN prevalecem",
+     "artigo": "85.º; 6.º"
+    },
+    {
+     "texto": "Com edificação ≥ 100 m² Ac existente em 2018 e sem fracionamento, aplicam-se as regras de edificação dispersa tipo 3 (ED3)",
+     "artigo": "85.º, n.º 2, b)"
+    }
+   ],
+   "depende_de": [
+    "área total do prédio",
+    "estatuto de agricultor (para habitação)",
+    "REN/RAN",
+    "perigosidade de incêndio rural (art. 17.º)",
+    "prova de edificação ≥ 100 m² em 2018 (ortofotos/licenças)",
+    "Planta da Estrutura Ecológica Municipal"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Depende de qual dos dois regimes se aplica (AC1 ou ED3), o que exige prova da edificação existente em 2018.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar REN/RAN, estatuto de agricultor e eventual Conjunto Edificado em Quinta no prédio.",
+   "artigos": [
+    "82.º",
+    "83.º",
+    "85.º",
+    "84.º",
+    "97.º"
+   ],
+   "citacao": "se demonstre que em 2018 já existia edificação com ac ≥ 100 m 2 , são aplicáveis as regras estabelecidas para os espaços de edificação dispersa tipo 3 (ED3)",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ap",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Agrícolas",
+   "subcategoria": "Espaços Agrícolas de Produção (AP)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Agrícolas - de Produção"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura",
+    "compativeis": [
+     "apoio à atividade agrícola, florestal e pecuária",
+     "indústria/logística de primeira transformação de produtos do próprio prédio (adegas, queijarias)",
+     "habitação (1 fogo) para o agricultor titular da exploração, comprovado pela entidade competente",
+     "turismo no espaço rural ou turismo de habitação",
+     "serviços de acolhimento e bem-estar animal",
+     "complemento de atividades preexistentes com função social/recreativa",
+     "pecuária das classes 2 e 3 (ocupação < 5 % do prédio ou até 5.000 m² Ac; 500 m de solo urbano e de habitações)",
+     "estufas amovíveis (≤ 70 % do prédio, altura ≤ 3 m, 10 m às estremas, 200 m a solo urbano)",
+     "energias renováveis e recursos geológicos (fora de povoamentos de sobreiros)"
+    ],
+    "interditos": [],
+    "artigo": "83.º, n.º 3; 86.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "habitacao_do_agricultor": 40000,
+      "restantes_usos": 25000
+     },
+     "texto": "Prédio ≥ 4 ha para habitação do agricultor; ≥ 2,5 ha para os restantes usos do art. 83.º, n.º 3",
+     "artigo": "86.º, n.º 2, b), i)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.02,
+     "tipo": "parcela",
+     "texto": "≤ 0,02 Ac/m² aplicado à área do prédio inserida na categoria",
+     "artigo": "86.º, n.º 2, b), iii)"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) para o agricultor titular da exploração",
+     "artigo": "83.º, n.º 3, c)",
+     "condicao": "Só agricultor (CAE 011–015, 021–023), comprovado pela entidade competente"
+    },
+    "altura_maxima_m": {
+     "valor": {
+      "habitacao": 6.5,
+      "outros_usos": 9
+     },
+     "texto": "Altura da fachada: habitação ≤ 6,5 m; outros usos ≤ 9 m, salvo silos, reservatórios e dispositivos especiais",
+     "artigo": "83.º, n.º 5, d) e e)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada, complementar do uso dominante; preservar eiras, poços, noras, moinhos e muros de pedra.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo dos particulares",
+     "unidade": "",
+     "artigo": "83.º, n.º 7"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se a parcela destacada tiver a área mínima para construção e a restante respeitar a unidade mínima de cultura",
+     "artigo": "83.º, n.º 5, a)"
+    },
+    {
+     "texto": "Prédios em várias subcategorias: soma dos índices de cada uma, sem aplicar o índice onde a área total do prédio é inferior ao mínimo; concretizar na subcategoria menos restritiva",
+     "artigo": "83.º, n.º 8"
+    },
+    {
+     "texto": "Regimes da REN e da RAN prevalecem",
+     "artigo": "86.º; 6.º"
+    },
+    {
+     "texto": "AP* no Poceirão: vocação para área de atividades económicas de grande dimensão, dependente de PP com efeitos registais e novo nó na A12",
+     "artigo": "86.º, n.º 4"
+    },
+    {
+     "texto": "Prédio com Conjunto Edificado em Quinta: edificar nesse conjunto (art. 102.º)",
+     "artigo": "86.º, n.º 2, b), ii)"
+    },
+    {
+     "texto": "Pecuária e estufas",
+     "artigo": "157.º, n.º 3; 158.º"
+    }
+   ],
+   "depende_de": [
+    "área total do prédio",
+    "estatuto de agricultor (para habitação)",
+    "REN/RAN",
+    "perigosidade de incêndio rural (art. 17.º)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Se o prédio cumprir a área mínima (4 ha habitação; 2,5 ha outros usos): área na categoria × 0,02. Habitação só 1 fogo e só para agricultor.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar REN/RAN, estatuto de agricultor e eventual Conjunto Edificado em Quinta no prédio.",
+   "artigos": [
+    "82.º",
+    "83.º",
+    "86.º",
+    "157.º",
+    "158.º"
+   ],
+   "citacao": "Prédio com área ≥ 4 ha, caso a edificação se destine à habitação para o agricultor, ou com área ≥ 2,5 ha",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-fc",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Florestais",
+   "subcategoria": "Espaços Florestais de Conservação (FC)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Florestais - de Conservação"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Floresta",
+    "compativeis": [
+     "apoio à atividade agrícola, florestal e pecuária",
+     "indústria/logística de primeira transformação de produtos do próprio prédio (adegas, queijarias)",
+     "habitação (1 fogo) para o agricultor titular da exploração, comprovado pela entidade competente",
+     "turismo no espaço rural ou turismo de habitação",
+     "serviços de acolhimento e bem-estar animal",
+     "complemento de atividades preexistentes com função social/recreativa"
+    ],
+    "interditos": [
+     "construção nova dentro do Corredor Estruturante Primário"
+    ],
+    "artigo": "83.º, n.º 3; 87.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 500000,
+     "texto": "Prédio ≥ 50 ha, fora do Corredor Estruturante Primário",
+     "artigo": "87.º, n.º 3, b), i)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.003,
+     "tipo": "parcela",
+     "texto": "≤ 0,003 Ac/m² aplicado à área do prédio inserida na categoria",
+     "artigo": "87.º, n.º 3, b), ii)"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) para o agricultor titular da exploração",
+     "artigo": "83.º, n.º 3, c)",
+     "condicao": "Só agricultor (CAE 011–015, 021–023), comprovado pela entidade competente"
+    },
+    "altura_maxima_m": {
+     "valor": {
+      "habitacao": 6.5,
+      "outros_usos": 9
+     },
+     "texto": "Altura da fachada: habitação ≤ 6,5 m; outros usos ≤ 9 m, salvo silos, reservatórios e dispositivos especiais",
+     "artigo": "83.º, n.º 5, d) e e)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada, complementar do uso dominante; preservar eiras, poços, noras, moinhos e muros de pedra.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo dos particulares",
+     "unidade": "",
+     "artigo": "83.º, n.º 7"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se a parcela destacada tiver a área mínima para construção e a restante respeitar a unidade mínima de cultura",
+     "artigo": "83.º, n.º 5, a)"
+    },
+    {
+     "texto": "Prédios em várias subcategorias: soma dos índices de cada uma, sem aplicar o índice onde a área total do prédio é inferior ao mínimo; concretizar na subcategoria menos restritiva",
+     "artigo": "83.º, n.º 8"
+    },
+    {
+     "texto": "Regimes da REN e da RAN prevalecem",
+     "artigo": "87.º; 6.º"
+    }
+   ],
+   "depende_de": [
+    "área total do prédio",
+    "estatuto de agricultor (para habitação)",
+    "REN/RAN",
+    "perigosidade de incêndio rural (art. 17.º)",
+    "Planta da Estrutura Ecológica Municipal",
+    "regime de proteção do sobreiro e da azinheira"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Se o prédio tem ≥ 50 ha e está fora do Corredor Estruturante Primário: área na categoria × 0,003.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar REN/RAN, estatuto de agricultor e eventual Conjunto Edificado em Quinta no prédio.",
+   "artigos": [
+    "82.º",
+    "83.º",
+    "87.º"
+   ],
+   "citacao": "Localização em prédio com área ≥ 50 ha, situados fora do Corredor Estruturante Primário",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-fp",
+   "classe_solo": "rustico",
+   "categoria": "Espaços Florestais",
+   "subcategoria": "Espaços Florestais de Produção (FP)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Florestais - de Produção"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Floresta",
+    "compativeis": [
+     "apoio à atividade agrícola, florestal e pecuária",
+     "indústria/logística de primeira transformação de produtos do próprio prédio (adegas, queijarias)",
+     "habitação (1 fogo) para o agricultor titular da exploração, comprovado pela entidade competente",
+     "turismo no espaço rural ou turismo de habitação",
+     "serviços de acolhimento e bem-estar animal",
+     "complemento de atividades preexistentes com função social/recreativa",
+     "outros empreendimentos turísticos (exceto campismo) em prédio ≥ 200 ha associado à exploração florestal",
+     "pecuária classes 2 e 3; energias renováveis e recursos geológicos"
+    ],
+    "interditos": [],
+    "artigo": "83.º, n.º 3; 88.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "texto": "Prédio ≥ 10 ha",
+     "artigo": "88.º, n.º 4, b), i)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.005,
+     "tipo": "parcela",
+     "texto": "≤ 0,005 Ac/m² aplicado à área do prédio inserida na categoria; empreendimentos turísticos de outro tipo em prédio ≥ 200 ha: ≤ 0,01 (75 % para hotel ou pousada, 80 % concentrada; 1–2 pisos, hotel/pousada 3)",
+     "artigo": "88.º, n.º 4, b), ii); n.º 5"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) para o agricultor titular da exploração",
+     "artigo": "83.º, n.º 3, c)",
+     "condicao": "Só agricultor (CAE 011–015, 021–023), comprovado pela entidade competente"
+    },
+    "altura_maxima_m": {
+     "valor": {
+      "habitacao": 6.5,
+      "outros_usos": 9
+     },
+     "texto": "Altura da fachada: habitação ≤ 6,5 m; outros usos ≤ 9 m, salvo silos, reservatórios e dispositivos especiais",
+     "artigo": "83.º, n.º 5, d) e e)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada, complementar do uso dominante; preservar eiras, poços, noras, moinhos e muros de pedra.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo dos particulares",
+     "unidade": "",
+     "artigo": "83.º, n.º 7"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque só se a parcela destacada tiver a área mínima para construção e a restante respeitar a unidade mínima de cultura",
+     "artigo": "83.º, n.º 5, a)"
+    },
+    {
+     "texto": "Prédios em várias subcategorias: soma dos índices de cada uma, sem aplicar o índice onde a área total do prédio é inferior ao mínimo; concretizar na subcategoria menos restritiva",
+     "artigo": "83.º, n.º 8"
+    },
+    {
+     "texto": "Regimes da REN e da RAN prevalecem",
+     "artigo": "88.º; 6.º"
+    },
+    {
+     "texto": "Turismo em prédio ≥ 200 ha: unidade predial indivisível",
+     "artigo": "88.º, n.º 6"
+    }
+   ],
+   "depende_de": [
+    "área total do prédio",
+    "estatuto de agricultor (para habitação)",
+    "REN/RAN",
+    "perigosidade de incêndio rural (art. 17.º)",
+    "PROFLVT / Plano de Gestão Florestal (explorações > 100 ha)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Se o prédio tem ≥ 10 ha: área na categoria × 0,005.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar REN/RAN, estatuto de agricultor e eventual Conjunto Edificado em Quinta no prédio.",
+   "artigos": [
+    "82.º",
+    "83.º",
+    "88.º",
+    "89.º",
+    "157.º"
+   ],
+   "citacao": "Índice de construção ≤ 0,005 ac por m 2 , aplicado à área do prédio inserida nesta categoria de espaço",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só remetia para os artigos, sem parâmetros."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-reg",
+   "classe_solo": "rustico",
+   "categoria": "Espaços de Exploração de Recursos Energéticos e Geológicos",
+   "subcategoria": "REG",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços de Exploração de Recursos Geológicos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Exploração de recursos (atividade licenciada ou a licenciar)",
+    "compativeis": [
+     "após cessação e recuperação: atividades da categoria agrícola ou florestal dominante na envolvente"
+    ],
+    "interditos": [
+     "quaisquer outros usos"
+    ],
+    "artigo": "91.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Ampliação de área extrativa só se já iniciada a recuperação paisagística da área explorada",
+     "artigo": "91.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "licença de exploração",
+    "plano de recuperação paisagística"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Usos restringidos à atividade extrativa licenciada; sem parâmetros de edificabilidade.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "",
+   "artigos": [
+    "90.º",
+    "91.º"
+   ],
+   "citacao": "ficam restringidos à atividade já licenciada ou a licenciar",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigos."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ed1-sem-agua",
+   "classe_solo": "rustico",
+   "categoria": "Áreas de Edificação Dispersa",
+   "subcategoria": "ED1 — via sem rede pública de abastecimento de água",
+   "designacoes_crus": [
+    "Solo Rústico - Áreas de Edificação Dispersa - Tipo 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura (policultura); edificação complementar",
+    "compativeis": [
+     "habitação (1 fogo) e anexos",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "hospedagem e apoio animal",
+     "estufas amovíveis até 1.000 m²"
+    ],
+    "interditos": [
+     "mais de 1 fogo",
+     "abertura de novas vias não previstas na Planta de Ordenamento"
+    ],
+    "artigo": "93.º, n.os 1 e 2; 94.º, n.º 2; 158.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "anterior": 10000,
+      "posterior": 25000
+     },
+     "texto": "Dimensão do prédio: ≥ 1 ha se constituído antes do PDMP ou emparcelamento posterior; ≥ 2,5 ha se de fracionamento posterior",
+     "artigo": "95.º, n.º 1, a)"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 5,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Edificabilidade não pode 'em nenhum caso' ultrapassar 5 m² Ac por metro da via a que se reporta (só a frente mais extensa em gaveto/várias frentes)",
+     "artigo": "95.º, n.º 1, c), i)",
+     "condicao": "Via do PRN2000 ou da Planta da Rede Viária, sem rede pública de abastecimento de água"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "93.º, n.º 2, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados",
+     "artigo": "93.º, n.º 4, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "93.º, n.º 4, d)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; preservar estruturas agrícolas tradicionais.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor: água por poço/furo, mini-ETAR ou fossa estanque ≥ 3.500 l, compostagem",
+     "unidade": "",
+     "artigo": "94.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque: parcelas resultantes (destacada e restante) ≥ 2,5 ha",
+     "artigo": "95.º, n.º 1, b)"
+    },
+    {
+     "texto": "Em REN não pode ultrapassar a portaria dos usos e ações compatíveis; em RAN respeita o respetivo regime; em prédios parcialmente em REN/RAN a edificabilidade concretiza-se fora delas",
+     "artigo": "95.º, n.º 1, c), ii) e iii); 93.º, n.º 4, e)"
+    }
+   ],
+   "depende_de": [
+    "comprimento da frente do prédio para via do PRN2000/Planta da Rede Viária",
+    "existência de rede pública de água na via (confirmar com a Câmara)",
+    "data de constituição do prédio",
+    "REN/RAN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ac máx. = 5 × metros de frente para a via (não depende da área, que só funciona como mínimo de admissibilidade). Exige frente, rede de água e data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a via integra a Planta da Rede Viária e se tem rede pública de água.",
+   "artigos": [
+    "92.º",
+    "93.º",
+    "94.º",
+    "95.º"
+   ],
+   "citacao": "Não poderá, em nenhum caso, ultrapassar a resultante da aplicação de um índice de construção de 5 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha só '1 fogo, condicionada' e 6,5 m; faltavam os índices lineares (5/10 m² por metro de via) e as áreas mínimas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ed1-com-agua",
+   "classe_solo": "rustico",
+   "categoria": "Áreas de Edificação Dispersa",
+   "subcategoria": "ED1 — via com rede pública de abastecimento de água",
+   "designacoes_crus": [
+    "Solo Rústico - Áreas de Edificação Dispersa - Tipo 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura (policultura); edificação complementar",
+    "compativeis": [
+     "habitação (1 fogo) e anexos",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "hospedagem e apoio animal",
+     "estufas amovíveis até 1.000 m²"
+    ],
+    "interditos": [
+     "mais de 1 fogo",
+     "abertura de novas vias não previstas na Planta de Ordenamento"
+    ],
+    "artigo": "93.º, n.os 1 e 2; 94.º, n.º 2; 158.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "anterior": null,
+      "posterior": 10000
+     },
+     "texto": "Dimensão do prédio: constituído antes do PDMP: sem mínimo; ≥ 1 ha se de fracionamento posterior",
+     "artigo": "95.º, n.º 2, a)"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 10,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Edificabilidade não pode 'em nenhum caso' ultrapassar 10 m² Ac por metro da via a que se reporta (só a frente mais extensa em gaveto/várias frentes)",
+     "artigo": "95.º, n.º 2, c), i)",
+     "condicao": "Via do PRN2000 ou da Planta da Rede Viária, com rede pública de abastecimento de água"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "93.º, n.º 2, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados",
+     "artigo": "93.º, n.º 4, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "93.º, n.º 4, d)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; preservar estruturas agrícolas tradicionais.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor: água por poço/furo, mini-ETAR ou fossa estanque ≥ 3.500 l, compostagem",
+     "unidade": "",
+     "artigo": "94.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque: parcela destacada ≥ 1 ha e restante ≥ 2,5 ha",
+     "artigo": "95.º, n.º 2, b)"
+    },
+    {
+     "texto": "Em REN não pode ultrapassar a portaria dos usos e ações compatíveis; em RAN respeita o respetivo regime; em prédios parcialmente em REN/RAN a edificabilidade concretiza-se fora delas",
+     "artigo": "95.º, n.º 2, c), ii) e iii); 93.º, n.º 4, e)"
+    }
+   ],
+   "depende_de": [
+    "comprimento da frente do prédio para via do PRN2000/Planta da Rede Viária",
+    "existência de rede pública de água na via (confirmar com a Câmara)",
+    "data de constituição do prédio",
+    "REN/RAN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ac máx. = 10 × metros de frente para a via (não depende da área, que só funciona como mínimo de admissibilidade). Exige frente, rede de água e data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a via integra a Planta da Rede Viária e se tem rede pública de água.",
+   "artigos": [
+    "92.º",
+    "93.º",
+    "94.º",
+    "95.º"
+   ],
+   "citacao": "Não poderá, em nenhum caso, ultrapassar a resultante da aplicação de um índice de construção de 10 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha só '1 fogo, condicionada' e 6,5 m; faltavam os índices lineares (5/10 m² por metro de via) e as áreas mínimas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ed2-sem-agua",
+   "classe_solo": "rustico",
+   "categoria": "Áreas de Edificação Dispersa",
+   "subcategoria": "ED2 — via sem rede pública de abastecimento de água",
+   "designacoes_crus": [
+    "Solo Rústico - Áreas de Edificação Dispersa - Tipo 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura (policultura); edificação complementar",
+    "compativeis": [
+     "habitação (1 fogo) e anexos",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "hospedagem e apoio animal",
+     "estufas amovíveis até 1.000 m²"
+    ],
+    "interditos": [
+     "mais de 1 fogo",
+     "abertura de novas vias não previstas na Planta de Ordenamento"
+    ],
+    "artigo": "93.º, n.os 1 e 2; 94.º, n.º 2; 158.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "anterior": 10000,
+      "posterior": 25000
+     },
+     "texto": "Dimensão do prédio: ≥ 1 ha se constituído antes do PDMP ou emparcelamento posterior; ≥ 2,5 ha se de fracionamento posterior",
+     "artigo": "96.º, n.º 1, a)"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 5,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Edificabilidade não pode 'em nenhum caso' ultrapassar 5 m² Ac por metro da via a que se reporta (só a frente mais extensa em gaveto/várias frentes)",
+     "artigo": "96.º, n.º 1, c), i)",
+     "condicao": "Via do PRN2000 ou da Planta da Rede Viária, sem rede pública de abastecimento de água"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "93.º, n.º 2, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados",
+     "artigo": "93.º, n.º 4, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "93.º, n.º 4, d)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; preservar estruturas agrícolas tradicionais.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor: água por poço/furo, mini-ETAR ou fossa estanque ≥ 3.500 l, compostagem",
+     "unidade": "",
+     "artigo": "94.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque: parcelas resultantes ≥ 2,5 ha",
+     "artigo": "96.º, n.º 1, b)"
+    },
+    {
+     "texto": "Em REN não pode ultrapassar a portaria dos usos e ações compatíveis; em RAN respeita o respetivo regime; em prédios parcialmente em REN/RAN a edificabilidade concretiza-se fora delas",
+     "artigo": "96.º, n.º 1, c), ii) e iii); 93.º, n.º 4, e)"
+    }
+   ],
+   "depende_de": [
+    "comprimento da frente do prédio para via do PRN2000/Planta da Rede Viária",
+    "existência de rede pública de água na via (confirmar com a Câmara)",
+    "data de constituição do prédio",
+    "REN/RAN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ac máx. = 5 × metros de frente para a via (não depende da área, que só funciona como mínimo de admissibilidade). Exige frente, rede de água e data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a via integra a Planta da Rede Viária e se tem rede pública de água.",
+   "artigos": [
+    "92.º",
+    "93.º",
+    "94.º",
+    "96.º"
+   ],
+   "citacao": "Não poderá, em nenhum caso, ultrapassar a resultante da aplicação de um índice de construção de 5 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha só '1 fogo, condicionada' e 6,5 m; faltavam os índices lineares (5/10 m² por metro de via) e as áreas mínimas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ed2-com-agua",
+   "classe_solo": "rustico",
+   "categoria": "Áreas de Edificação Dispersa",
+   "subcategoria": "ED2 — via com rede pública de abastecimento de água",
+   "designacoes_crus": [
+    "Solo Rústico - Áreas de Edificação Dispersa - Tipo 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura (policultura); edificação complementar",
+    "compativeis": [
+     "habitação (1 fogo) e anexos",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "hospedagem e apoio animal",
+     "estufas amovíveis até 1.000 m²"
+    ],
+    "interditos": [
+     "mais de 1 fogo",
+     "abertura de novas vias não previstas na Planta de Ordenamento"
+    ],
+    "artigo": "93.º, n.os 1 e 2; 94.º, n.º 2; 158.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "anterior": 5000,
+      "posterior": 10000
+     },
+     "texto": "Dimensão do prédio: ≥ 0,5 ha se constituído antes do PDMP ou emparcelamento posterior; ≥ 1 ha se de fracionamento posterior",
+     "artigo": "96.º, n.º 2, a)"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 10,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Edificabilidade não pode 'em nenhum caso' ultrapassar 10 m² Ac por metro da via a que se reporta (só a frente mais extensa em gaveto/várias frentes)",
+     "artigo": "96.º, n.º 2, c), i)",
+     "condicao": "Via do PRN2000 ou da Planta da Rede Viária, com rede pública de abastecimento de água"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "93.º, n.º 2, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados",
+     "artigo": "93.º, n.º 4, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "93.º, n.º 4, d)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; preservar estruturas agrícolas tradicionais.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor: água por poço/furo, mini-ETAR ou fossa estanque ≥ 3.500 l, compostagem",
+     "unidade": "",
+     "artigo": "94.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque: parcela destacada ≥ 1 ha e restante ≥ 2,5 ha",
+     "artigo": "96.º, n.º 2, b)"
+    },
+    {
+     "texto": "Em REN não pode ultrapassar a portaria dos usos e ações compatíveis; em RAN respeita o respetivo regime; em prédios parcialmente em REN/RAN a edificabilidade concretiza-se fora delas",
+     "artigo": "96.º, n.º 2, c), ii) e iii); 93.º, n.º 4, e)"
+    }
+   ],
+   "depende_de": [
+    "comprimento da frente do prédio para via do PRN2000/Planta da Rede Viária",
+    "existência de rede pública de água na via (confirmar com a Câmara)",
+    "data de constituição do prédio",
+    "REN/RAN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ac máx. = 10 × metros de frente para a via (não depende da área, que só funciona como mínimo de admissibilidade). Exige frente, rede de água e data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a via integra a Planta da Rede Viária e se tem rede pública de água.",
+   "artigos": [
+    "92.º",
+    "93.º",
+    "94.º",
+    "96.º"
+   ],
+   "citacao": "Não poderá, em nenhum caso, ultrapassar a resultante da aplicação de um índice de construção de 10 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha só '1 fogo, condicionada' e 6,5 m; faltavam os índices lineares (5/10 m² por metro de via) e as áreas mínimas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ed3-sem-agua",
+   "classe_solo": "rustico",
+   "categoria": "Áreas de Edificação Dispersa",
+   "subcategoria": "ED3 — via sem rede pública de abastecimento de água",
+   "designacoes_crus": [
+    "Solo Rústico - Áreas de Edificação Dispersa - Tipo 3"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura (policultura); edificação complementar",
+    "compativeis": [
+     "habitação (1 fogo) e anexos",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "hospedagem e apoio animal",
+     "estufas amovíveis até 1.000 m²",
+     "indústria de primeira transformação de produtos do prédio (adegas, queijarias), com reconhecimento municipal"
+    ],
+    "interditos": [
+     "mais de 1 fogo",
+     "abertura de novas vias não previstas na Planta de Ordenamento"
+    ],
+    "artigo": "93.º, n.os 1 e 2; 94.º, n.º 2; 158.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "anterior": 25000,
+      "posterior": 25000
+     },
+     "texto": "Dimensão do prédio: ≥ 2,5 ha",
+     "artigo": "97.º, n.º 1, a)"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 5,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Edificabilidade não pode 'em nenhum caso' ultrapassar 5 m² Ac por metro da via a que se reporta (só a frente mais extensa em gaveto/várias frentes)",
+     "artigo": "97.º, n.º 1, c), i)",
+     "condicao": "Via do PRN2000 ou da Planta da Rede Viária, sem rede pública de abastecimento de água"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "93.º, n.º 2, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados",
+     "artigo": "93.º, n.º 4, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "93.º, n.º 4, d)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; preservar estruturas agrícolas tradicionais.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor: água por poço/furo, mini-ETAR ou fossa estanque ≥ 3.500 l, compostagem",
+     "unidade": "",
+     "artigo": "94.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque: parcelas resultantes ≥ 2,5 ha",
+     "artigo": "97.º, n.º 1, b)"
+    },
+    {
+     "texto": "Em REN não pode ultrapassar a portaria dos usos e ações compatíveis; em RAN respeita o respetivo regime; em prédios parcialmente em REN/RAN a edificabilidade concretiza-se fora delas",
+     "artigo": "97.º, n.º 1, c), ii) e iii); 93.º, n.º 4, e)"
+    }
+   ],
+   "depende_de": [
+    "comprimento da frente do prédio para via do PRN2000/Planta da Rede Viária",
+    "existência de rede pública de água na via (confirmar com a Câmara)",
+    "data de constituição do prédio",
+    "REN/RAN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ac máx. = 5 × metros de frente para a via (não depende da área, que só funciona como mínimo de admissibilidade). Exige frente, rede de água e data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a via integra a Planta da Rede Viária e se tem rede pública de água.",
+   "artigos": [
+    "92.º",
+    "93.º",
+    "94.º",
+    "97.º"
+   ],
+   "citacao": "Não poderá, em nenhum caso, ultrapassar a resultante da aplicação de um índice de construção de 5 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha só '1 fogo, condicionada' e 6,5 m; faltavam os índices lineares (5/10 m² por metro de via) e as áreas mínimas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ed3-com-agua",
+   "classe_solo": "rustico",
+   "categoria": "Áreas de Edificação Dispersa",
+   "subcategoria": "ED3 — via com rede pública de abastecimento de água",
+   "designacoes_crus": [
+    "Solo Rústico - Áreas de Edificação Dispersa - Tipo 3"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Agricultura (policultura); edificação complementar",
+    "compativeis": [
+     "habitação (1 fogo) e anexos",
+     "turismo no espaço rural / turismo de habitação",
+     "restauração, pequeno comércio local ou indústria compatível, se associados à atividade agrícola",
+     "hospedagem e apoio animal",
+     "estufas amovíveis até 1.000 m²",
+     "indústria de primeira transformação de produtos do prédio (adegas, queijarias), com reconhecimento municipal"
+    ],
+    "interditos": [
+     "mais de 1 fogo",
+     "abertura de novas vias não previstas na Planta de Ordenamento"
+    ],
+    "artigo": "93.º, n.os 1 e 2; 94.º, n.º 2; 158.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": {
+      "anterior": 10000,
+      "posterior": 25000
+     },
+     "texto": "Dimensão do prédio: ≥ 1 ha se constituído antes do PDMP ou emparcelamento posterior; ≥ 2,5 ha se de fracionamento posterior",
+     "artigo": "97.º, n.º 2, a)"
+    },
+    "indice_por_metro_de_frente": {
+     "valor": 10,
+     "tipo": "m² Ac por metro de via",
+     "texto": "Edificabilidade não pode 'em nenhum caso' ultrapassar 10 m² Ac por metro da via a que se reporta (só a frente mais extensa em gaveto/várias frentes)",
+     "artigo": "97.º, n.º 2, c), i)",
+     "condicao": "Via do PRN2000 ou da Planta da Rede Viária, com rede pública de abastecimento de água"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Habitação (1 fogo) e respetivos anexos",
+     "artigo": "93.º, n.º 2, a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura máxima das fachadas 6,5 m, salvo usos não habitacionais justificados",
+     "artigo": "93.º, n.º 4, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada ≤ 2 × edificabilidade admitida",
+     "artigo": "93.º, n.º 4, d)"
+    },
+    "distancia_eixo_via_m": {
+     "valor": 10.5,
+     "texto": "Plano de fachada a ≥ 10,5 m do eixo da via (sempre que possível)",
+     "artigo": "39.º, n.º 3, a)"
+    }
+   },
+   "regra_morfologica": "Edificação concentrada; preservar estruturas agrícolas tradicionais.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "a cargo do promotor: água por poço/furo, mini-ETAR ou fossa estanque ≥ 3.500 l, compostagem",
+     "unidade": "",
+     "artigo": "94.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Destaque: parcelas resultantes ≥ 2,5 ha",
+     "artigo": "97.º, n.º 2, b)"
+    },
+    {
+     "texto": "Em REN não pode ultrapassar a portaria dos usos e ações compatíveis; em RAN respeita o respetivo regime; em prédios parcialmente em REN/RAN a edificabilidade concretiza-se fora delas",
+     "artigo": "97.º, n.º 2, c), ii) e iii); 93.º, n.º 4, e)"
+    }
+   ],
+   "depende_de": [
+    "comprimento da frente do prédio para via do PRN2000/Planta da Rede Viária",
+    "existência de rede pública de água na via (confirmar com a Câmara)",
+    "data de constituição do prédio",
+    "REN/RAN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ac máx. = 10 × metros de frente para a via (não depende da área, que só funciona como mínimo de admissibilidade). Exige frente, rede de água e data de constituição do prédio.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a via integra a Planta da Rede Viária e se tem rede pública de água.",
+   "artigos": [
+    "92.º",
+    "93.º",
+    "94.º",
+    "97.º"
+   ],
+   "citacao": "Não poderá, em nenhum caso, ultrapassar a resultante da aplicação de um índice de construção de 10 m 2 de ac por m da via a que se reporta",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo tinha só '1 fogo, condicionada' e 6,5 m; faltavam os índices lineares (5/10 m² por metro de via) e as áreas mínimas."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-equip-rustico",
+   "classe_solo": "rustico",
+   "categoria": "Outras Categorias de Solo Rústico",
+   "subcategoria": "Espaços para Equipamentos (E e En: E13, E14, E15, E16, E19)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Equipamentos",
+    "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Equipamentos Propostos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Equipamentos de utilização coletiva",
+    "compativeis": [
+     "infraestruturas apenas em E14 e E16"
+    ],
+    "interditos": [
+     "habitação e demais usos"
+    ],
+    "artigo": "99.º, n.os 1 e 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Construção nova, ampliação e alteração admitidas se obedecerem a estudo urbanístico; sem índice fixado.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Áreas a adquirir pelo Município (encargo urbanístico)",
+     "artigo": "144.º, n.º 3, d); 161.º"
+    }
+   ],
+   "depende_de": [
+    "estudo urbanístico"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem parâmetros numéricos.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Destino público; saber programa e aquisição municipal.",
+   "artigos": [
+    "98.º",
+    "99.º"
+   ],
+   "citacao": "Nestes espaços apenas se admite a existência de equipamentos de utilização coletiva, exceto em E14 e E16, onde também se admite a existência de infraestruturas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-infra-rustico",
+   "classe_solo": "rustico",
+   "categoria": "Outras Categorias de Solo Rústico",
+   "subcategoria": "Espaços para Infraestruturas (I e In: I6 a I10)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Infraestruturas",
+    "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Infraestruturas Propostos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Infraestruturas",
+    "compativeis": [],
+    "interditos": [
+     "habitação e demais usos"
+    ],
+    "artigo": "100.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Obras admitidas se imprescindíveis por requisitos técnicos ou funcionais.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Cessando o uso, insere-se na categoria de solo rústico predominante na envolvente",
+     "artigo": "100.º, n.º 2, b)"
+    }
+   ],
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem edificabilidade privada.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "",
+   "artigos": [
+    "98.º",
+    "100.º"
+   ],
+   "citacao": "Deixando de se verificar o seu uso atual, devem inserir-se na categoria de solo rústico predominante na envolvente",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Só artigo."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ar",
+   "classe_solo": "rustico",
+   "categoria": "Outras Categorias de Solo Rústico",
+   "subcategoria": "Aglomerados Rurais (AR) — Lau e Lagoa do Calvo",
+   "designacoes_crus": [
+    "Solo Rústico - Aglomerados Rurais"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Habitação",
+    "compativeis": [
+     "praça ou largo e atividades centrais, pelo menos no piso térreo"
+    ],
+    "interditos": [],
+    "artigo": "101.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "'Sempre que adequado', parâmetros H1 do art. 62.º (0,5 global ou 0,75 na faixa até 30 m, o maior), subordinados ao art. 49.º",
+     "artigo": "101.º, n.º 3, b) e n.º 4, b); 62.º",
+     "condicao": "Condicional ('sempre que adequado')"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "H1, sempre que adequado",
+     "artigo": "101.º, n.º 3, b); 62.º, n.º 2",
+     "condicao": "Condicional"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número de pisos ≤ 2 (até à aprovação do PIER/PP)",
+     "artigo": "101.º, n.º 4, d)"
+    }
+   },
+   "regra_morfologica": "Devem ser objeto de PIER ou PP com efeitos registais para todo o aglomerado; até lá aplicam-se o art. 49.º e, sempre que adequado, os parâmetros H1.",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "todas as infraestruturas necessárias, incluindo vias de acesso, a cargo do promotor",
+     "unidade": "",
+     "artigo": "101.º, n.º 4, c)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Solo rústico: não há perequação de edificabilidade (não se aplica o 0,43)",
+     "artigo": "144.º, n.º 3, c)"
+    }
+   ],
+   "depende_de": [
+    "PIER ou PP (ainda por elaborar)",
+    "apreciação municipal da adequação dos parâmetros H1"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Os números H1 valem só 'sempre que adequado'; cenário, não direito.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Saber se o PIER/PP existe ou está em elaboração e como o Município aplica o regime transitório.",
+   "artigos": [
+    "101.º",
+    "49.º",
+    "62.º"
+   ],
+   "citacao": "Obedecendo ao disposto no artigo 49.º e, sempre que adequado, aos parâmetros estabelecidos no artigo 62.º para os espaços habitacionais H1",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "Repo só dizia 'PIER ou PP com efeitos registais'; faltava o regime transitório (H1 condicional, ≤ 2 pisos)."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-cultural",
+   "classe_solo": "rustico",
+   "categoria": "Outras Categorias de Solo Rústico",
+   "subcategoria": "Espaços Culturais (C) — Teatro O Bando, Espaço Fortuna, Quinta de São Paulo",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços Culturais"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Conjuntos edificados culturais no Parque Natural da Arrábida, a proteger e valorizar com permanência das funções",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "103.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Novas edificações no PNA: ≤ 2 pisos acima do solo",
+     "artigo": "111.º, n.º 1"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Novas edificações no PNA: altura máxima 6,5 m",
+     "artigo": "111.º, n.º 1"
+    }
+   },
+   "regra_morfologica": "Enquadrados pela normativa do PNA (Título V, Capítulo I); o art. 103.º não indica o regime de proteção (parcial/complementar) aplicável.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Obras fora do solo urbano no PNA sujeitas a autorização/parecer vinculativo do ICNF",
+     "artigo": "109.º, c)"
+    }
+   ],
+   "depende_de": [
+    "regime de proteção do POPNA aplicável ao local (planta)",
+    "autorização do ICNF"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não é fixado índice nem se sabe o regime de proteção do PNA aplicável.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Esclarecer que regime do PNA se aplica aos Espaços Culturais.",
+   "artigos": [
+    "103.º",
+    "105.º",
+    "109.º",
+    "111.º"
+   ],
+   "citacao": "Estes espaços são enquadrados por plano especial de ordenamento do território, transposto para o Capítulo I do Título V do presente regulamento",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "certa",
+    "diferenca": "Repo: 'conservação e valorização; PNA'. Acrescentados os limites gerais do art. 111.º."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-ot-rustico",
+   "classe_solo": "rustico",
+   "categoria": "Outras Categorias de Solo Rústico",
+   "subcategoria": "Espaços de Ocupação Turística (OT)",
+   "designacoes_crus": [
+    "Solo Rústico - Espaços de Ocupação Turística"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "Todos os tipos de empreendimentos turísticos",
+    "compativeis": [
+     "organização de eventos",
+     "recreio e lazer e apoio à animação turística",
+     "restauração e bebidas",
+     "residência da entidade patronal, vigilantes e trabalhadores (máx. 2 fogos)"
+    ],
+    "interditos": [
+     "habitação permanente (salvo os 2 fogos de serviço)"
+    ],
+    "artigo": "104.º, n.os 2 e 4"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.15,
+     "tipo": "n/d",
+     "texto": "Índice de construção ≤ 0,15 m² Ac/m²",
+     "artigo": "104.º, n.º 3, b)",
+     "condicao": "Operação integrada para a totalidade de cada área OT, com programa aprovado pelo Município"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura da fachada ≤ 6,5 m",
+     "artigo": "104.º, n.º 3, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.2,
+     "tipo": "n/d",
+     "texto": "Índice de impermeabilização ≤ 0,2",
+     "artigo": "104.º, n.º 3, d)"
+    },
+    "fogos_por_lote": {
+     "valor": 2,
+     "texto": "Máximo de dois fogos (entidade patronal, vigilantes, trabalhadores)",
+     "artigo": "104.º, n.º 4"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "infraestruturas",
+     "valor": "soluções autossuficientes financiadas pelo promotor quando não há redes públicas",
+     "unidade": "",
+     "artigo": "104.º, n.º 3, e)"
+    }
+   ],
+   "excecoes": [],
+   "depende_de": [
+    "programa aprovado pelo Município (operação integrada para toda a área OT)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área OT × 0,15, mas só em operação integrada para a totalidade da área classificada.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de programa aprovado pelo Município.",
+   "artigos": [
+    "104.º",
+    "155.º"
+   ],
+   "citacao": "Nestes espaços não são admitidas quaisquer formas de habitação permanente, à exceção da residência da entidade patronal, vigilantes e trabalhadores",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmela2026References (linha 2410) + lpPalmela2026Box",
+    "avaliacao": "incompleta",
+    "diferenca": "0,15 / 6,5 m / 0,2 certos; faltava o limite de 2 fogos e o estacionamento."
+   }
+  },
+  {
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 19743/2026/2",
+   "id": "palmela-quintas",
+   "classe_solo": "rustico",
+   "categoria": "Outras Categorias de Solo Rústico",
+   "subcategoria": "Conjuntos Edificados em Quintas (Q)",
+   "designacoes_crus": [],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "Apoio às atividades agroflorestais",
+    "compativeis": [
+     "habitação",
+     "estabelecimentos hoteleiros",
+     "turismo de habitação e turismo em espaço rural",
+     "atividades recreativas ambientais e pedagógicas"
+    ],
+    "interditos": [],
+    "artigo": "102.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.15,
+     "tipo": "parcela",
+     "texto": "Edificabilidade = maior de: regras da categoria rústica dominante aplicadas à globalidade do prédio; 0,15 Ac/m² × área inserida na subcategoria Q",
+     "artigo": "102.º, n.º 3"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Altura da fachada ≤ 6,5 m, salvo articulação volumétrica com preexistentes",
+     "artigo": "102.º, n.º 4, b)"
+    }
+   },
+   "regra_morfologica": "Edifícios concentrados e com funções complementares numa atividade económica integrada.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Em Rede Natura 2000 aplica-se o art. 7.º",
+     "artigo": "102.º, n.º 6"
+    }
+   ],
+   "depende_de": [
+    "Planta de Ordenamento (delimitação da subcategoria Q, sem designação própria na CRUS)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Exige a área da mancha Q, que a CRUS não fornece.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a delimitação do conjunto Q no prédio.",
+   "artigos": [
+    "98.º",
+    "102.º"
+   ],
+   "citacao": "A decorrente da aplicação de um índice de construção ≤ 0,15 ac por m 2 à área inserida nesta subcategoria de espaço",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Subcategoria do regulamento sem designação CRUS e sem regra no repositório; relevante porque os arts. 84.º e 86.º remetem para ela."
+   }
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "habitação",
+   "escalao": "solo urbano",
+   "lugares": 2,
+   "por": "fogo",
+   "tipo": "total",
+   "publico_adicional": "Não é adicional: 0,5 lugar público por fogo está incluído no total (coluna 'Total (público + privado)')",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "Mínimos podem não ser cumpridos: prédios com frente < 10 m e alinhamento que não permita recuo ≥ 5 m; ampliações/alterações sem mudança de uso nem mais unidades que exigiriam demolições; solo consolidado quando impossível ou inconveniente (51.º, n.º 4, a)). Acrescem lugares para mobilidade condicionada (n.º 2, a)).",
+   "artigo": "51.º, n.º 1",
+   "citacao": "2 lugares para ligeiros/fogo",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmProgram (7556–7590) e relatório (7805–7817)",
+    "avaliacao": "certa",
+    "diferenca": "Repo assume o público incluído no total; coincide com o cabeçalho do quadro."
+   }
+  },
+  {
+   "uso": "atividades centrais (serviços, escritórios, comércio ≤ 500 m² Ac, restauração, hotelaria, indústria compatível)",
+   "escalao": "solo urbano",
+   "lugares": 3,
+   "por": "100 m² Ac",
+   "tipo": "total",
+   "publico_adicional": "2 lugares públicos por 100 m² Ac, incluídos no total",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "Mínimos podem não ser cumpridos: prédios com frente < 10 m e alinhamento que não permita recuo ≥ 5 m; ampliações/alterações sem mudança de uso nem mais unidades que exigiriam demolições; solo consolidado quando impossível ou inconveniente (51.º, n.º 4, a)). Acrescem lugares para mobilidade condicionada (n.º 2, a)).",
+   "artigo": "51.º, n.º 1",
+   "citacao": "3 lugares para ligeiros/100 m 2 ac",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmProgram (7556–7590) e relatório (7805–7817)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "turismo (empreendimento turístico)",
+   "escalao": "solo urbano",
+   "lugares": 1,
+   "por": "unidade de alojamento",
+   "tipo": "total",
+   "publico_adicional": "Sem componente pública fixada ('-')",
+   "pesados": "1 lugar para pesados por 20 unidades de alojamento",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "Mínimos podem não ser cumpridos: prédios com frente < 10 m e alinhamento que não permita recuo ≥ 5 m; ampliações/alterações sem mudança de uso nem mais unidades que exigiriam demolições; solo consolidado quando impossível ou inconveniente (51.º, n.º 4, a)). Acrescem lugares para mobilidade condicionada (n.º 2, a)).",
+   "artigo": "51.º, n.º 1",
+   "citacao": "1 lugar para pesados/20 un. de alojamento",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmProgram (7556–7590) e relatório (7805–7817)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "indústria / atividades logísticas",
+   "escalao": "solo urbano — ligeiros",
+   "lugares": 1.5,
+   "por": "100 m² Ac",
+   "tipo": "total",
+   "publico_adicional": "0,5 lugar público de ligeiros por 100 m² Ac, incluído no total",
+   "pesados": "1 lugar de pesados por 500 m² Ac no total, dos quais 0,5 público",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "Mínimos podem não ser cumpridos: prédios com frente < 10 m e alinhamento que não permita recuo ≥ 5 m; ampliações/alterações sem mudança de uso nem mais unidades que exigiriam demolições; solo consolidado quando impossível ou inconveniente (51.º, n.º 4, a)). Acrescem lugares para mobilidade condicionada (n.º 2, a)). Em espaços de atividades económicas a natureza da atividade pode justificar dimensionamento específico por estudo aprovado pelo Município (n.º 4, a), iv) e n.º 5).",
+   "artigo": "51.º, n.º 1",
+   "citacao": "1,5 lugares para ligeiros/100 m 2 ac",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpPalmProgram (7556–7590) e relatório (7805–7817)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio > 500 m² Ac e equipamentos de utilização coletiva",
+   "escalao": "solo urbano",
+   "lugares": null,
+   "por": "estudo específico",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "Quadro do n.º 1 não aplicável; dimensionamento por estudo específico aprovado pelo Município",
+   "artigo": "51.º, n.º 4, b) e n.º 5",
+   "citacao": "Não são aplicáveis a superfícies comerciais > 500 m 2 ac e equipamentos de utilização coletiva",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7812 (nota)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "bicicletas — atividades centrais",
+   "escalao": "espaço público",
+   "lugares": 0.4,
+   "por": "100 m² Ac",
+   "tipo": "público",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "",
+   "artigo": "51.º, n.º 2, b), i)",
+   "citacao": "0,4 lugares em espaço público, por cada 100 m 2 de ac destinados a atividades centrais",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7812",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "bicicletas — habitação plurifamiliar/coletiva",
+   "escalao": "interior do lote/parcela",
+   "lugares": 0.4,
+   "por": "50 m² Ac",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "",
+   "artigo": "51.º, n.º 2, b), ii)",
+   "citacao": "0,4 lugares no interior dos lotes/parcelas por cada 50 m 2 de ac destinados a habitação plurifamiliar/coletiva",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7810",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "turismo em Conjuntos Edificados em Quintas (solo rústico)",
+   "escalao": "",
+   "lugares": 1,
+   "por": "unidade de alojamento",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "",
+   "artigo": "102.º, n.º 5",
+   "citacao": "devem garantir 1 lugar de estacionamento para automóveis ligeiros por cada unidade de alojamento",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "parques de campismo e caravanismo em Espaços de Ocupação Turística (solo rústico)",
+   "escalao": "",
+   "lugares": 1,
+   "por": "10 campistas",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "Restantes empreendimentos: legislação específica",
+   "artigo": "104.º, n.º 3, g)",
+   "citacao": "No mínimo, 1 lugar por cada 10 campistas, no caso dos parques de campismo e caravanismo",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "turismo em Espaços Florestais de Produção (prédio ≥ 200 ha)",
+   "escalao": "",
+   "lugares": null,
+   "por": "legislação específica por unidade de alojamento",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "",
+   "artigo": "88.º, n.º 5, d), iv)",
+   "citacao": "Previsão de estacionamento para automóveis ligeiros em conformidade com o estabelecido na legislação específica por cada unidade de alojamento",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "usos em Áreas de Edificação Dispersa",
+   "escalao": "",
+   "lugares": null,
+   "por": "estudo específico sempre que se justifique",
+   "tipo": "total",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "O quadro do art. 51.º só se aplica a solo urbano",
+   "artigo": "93.º, n.º 5",
+   "citacao": "Sempre que se justifique, o dimensionamento do estacionamento automóvel deve ser objeto de estudo específico",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "indústria em AE1 — localização",
+   "escalao": "",
+   "lugares": null,
+   "por": "regra de localização",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Não fixado no regulamento",
+   "caves": "Em áreas urbanas de maior densidade o estacionamento privado deve ficar preferencialmente em cave, atendendo ao nível freático (51.º, n.º 3, d)); caves interditas em zonas de cheias/ARPSI (9.º, 10.º); estacionamento em cave não conta para a Ac (4.º, n.º 3, a))",
+   "excecoes": "",
+   "artigo": "56.º, n.º 6",
+   "citacao": "devem localizar o estacionamento automóvel em cave ou a tardoz dos edifícios",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "infraestrutura geral (terreno)",
+   "regra": "Cedência média de 0,40 m² de terreno por m² de Ac; só há cedência efetiva quando o Município a considere útil; diferença para a média compensada nos termos de regulamento municipal.",
+   "artigo": "152.º, n.º 6",
+   "citacao": "Área de cedência média 0,40 m 2 de terreno/m 2 de ac"
+  },
+  {
+   "tipo": "infraestrutura local / espaço público",
+   "regra": "Cedência e obras só quando necessárias; alargamentos de espaço público referenciados a 0,08 m²/m² Ac (espaços centrais, H3, AE1, AE2, AE3) e 0,04 m²/m² Ac (H1 e H2); a Portaria n.º 216-B/2008 não se aplica.",
+   "artigo": "50.º, n.º 5; 152.º, n.os 3 e 4",
+   "citacao": "não são aplicáveis as disposições da Portaria n.º 216-B/2008"
+  },
+  {
+   "tipo": "edificabilidade (perequação, FMSAU)",
+   "regra": "Solo urbano (exceto BD, Espaços Turísticos e VP privados): edificabilidade média 0,51; abstrata do proprietário 0,43 m² Ac/m², majorada até +150 m² Ac em pequenas operações de colmatação (sem ultrapassar a localizada) ou 0,51 em unidades de execução programadas; o excesso da localizada é cedido em parcela ao Município ou pago em compensação (reduzida 20 % em Espaços Centrais e AE). Se a localizada for inferior por razões urbanísticas não imputáveis ao prédio, a concreta pode ser majorada ou a CMP compensa.",
+   "artigo": "144.º; 146.º; 147.º",
+   "citacao": "A cada proprietário ou conjunto de proprietários é atribuída uma edificabilidade abstrata de 0,43 m 2 de ac por m 2 de terreno"
+  },
+  {
+   "tipo": "habitação a preço controlado",
+   "regra": "Em H1, H2 e H3: mínimo de fogos = 20 % × [(E − 500)/100], arredondado por defeito, com E = edificabilidade concreta (m² Ac); tipologias diversas com dominância de T3 e T2; acima do mínimo há redução de encargos.",
+   "artigo": "61.º, n.os 4 a 8",
+   "citacao": "O número de fogos a preço controlado é, no mínimo, 20 % × [(E - 500)/100], com o resultado arredondado por defeito"
+  },
+  {
+   "tipo": "taxa / contribuição mínima",
+   "regra": "Encargos proporcionais à edificabilidade concreta que exceda a preexistente legal; contribuição mínima = taxa pelas infraestruturas urbanísticas (regulamento municipal), abatida das obras realizadas; edificações conformes com loteamento em vigor isentas dos encargos já suportados.",
+   "artigo": "152.º, n.os 1, 5 e 7",
+   "citacao": "As edificações em conformidade com loteamento em vigor estão isentas de encargos que o loteamento já tenha suportado"
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "caves",
+   "regra": "Estacionamento e áreas técnicas em cave não contam para a Ac; caves não contam como piso. Interditas em zonas suscetíveis a cheias e inundações e, na ARPSI da Ribeira do Livramento, em todos os graus de perigosidade. O regulamento não fixa número máximo de pisos abaixo do solo.",
+   "artigo": "4.º, n.º 3; 9.º, n.º 2, a), ii); 10.º"
+  },
+  {
+   "tema": "contagem de pisos",
+   "regra": "Contam os pavimentos sobrepostos cobertos com pé-direito regulamentar, excluindo sótãos e caves.",
+   "artigo": "4.º, n.º 3, d)"
+  },
+  {
+   "tema": "anexos",
+   "regra": "Sem regra geral de anexos em solo urbano; em BD e ED a habitação (1 fogo) admite anexos para estacionamento, arrumos ou apoio agrícola, contando para a edificabilidade.",
+   "artigo": "68.º, n.º 1, a); 93.º, n.º 2, a)"
+  },
+  {
+   "tema": "alinhamentos e afastamentos a vias",
+   "regra": "Plano de fachada a ≥ 20 m do eixo de vias estruturantes de nível 2 e ≥ 10,5 m do eixo de vias de nível 3 (e de vias em BD e solo rústico, sempre que possível); espaços canal de vias propostas: 50 m (níveis 1 e 2) ou 25 m (nível 3) para cada lado do eixo sem edificação até estudo prévio aprovado.",
+   "artigo": "38.º, n.os 3 e 4; 39.º; 40.º"
+  },
+  {
+   "tema": "ferrovia",
+   "regra": "Sem novos edifícios a menos de 20 m do eixo das ferrovias; ampliação de preexistentes a ≥ 10 m.",
+   "artigo": "27.º"
+  },
+  {
+   "tema": "zona de respeito rodoviária",
+   "regra": "150 m para lá da zona non aedificandi das estradas da IP: parecer prévio vinculativo da Infraestruturas de Portugal.",
+   "artigo": "28.º"
+  },
+  {
+   "tema": "condutas",
+   "regra": "Sem edificação nem árvores a menos de 3 m de adutoras e coletores.",
+   "artigo": "29.º"
+  },
+  {
+   "tema": "destaque",
+   "regra": "BD: parcelas resultantes ≥ 0,5 ha (sem saneamento) ou frente ≥ 15 m (com saneamento). ED: 2,5 ha, ou 1 ha destacada + 2,5 ha restante, conforme tipo e rede de água. Agrícolas/florestais: destacada com a área mínima de construção e restante com a unidade mínima de cultura.",
+   "artigo": "70.º, n.º 2; 71.º, n.º 2; 95.º–97.º; 83.º, n.º 5, a)"
+  },
+  {
+   "tema": "legalização",
+   "regra": "Interdita em zonas de cheias (com exceções) e em vertentes instáveis sem estudo geotécnico; AE3: legalização em prédios com edificação ≥ 100 m² em 2018; pecuárias existentes legalizáveis em AP e FP; processos RERAE com parecer favorável regularizáveis mesmo desconformes.",
+   "artigo": "9.º, n.º 2, b); 11.º; 58.º, n.º 2, a); 157.º, n.º 4; 160.º, n.º 4"
+  },
+  {
+   "tema": "preexistências e loteamentos",
+   "regra": "Direitos adquiridos salvaguardados. Aos alvarás de loteamento em vigor não se aplica o Título IV; alterações só para atenuar desconformidade; se o alvará for omisso em implantação, área, pisos, fogos ou tipologias aplica-se o PDM. Edifícios desconformes podem ter obras que atenuem a desconformidade.",
+   "artigo": "160.º"
+  },
+  {
+   "tema": "planos de pormenor em vigor",
+   "regra": "Mantêm-se e prevalecem: PP de Reconversão Urbanística da Quinta do Canastra - Terrim, PP do Museu da Música e PP dos Bacelos (este com o art. 11.º alterado: aplicam-se os arts. 51.º, 61.º e 156.º do PDM e a perequação). Revogados: PP de Alfaçanhas/Escalrachal, PP do Bairro do Pinheiro Grande, PGU de Palmela e Carta das AUGI de 1996.",
+   "artigo": "163.º; 164.º"
+  },
+  {
+   "tema": "norma transitória",
+   "regra": "Procedimentos em curso à data da deliberação de envio à Assembleia Municipal podem ser decididos pelo PDM anterior se o requerente o pedir, com conclusão em 2 anos, salvo colisão com servidões ou com a infraestrutura geral.",
+   "artigo": "165.º"
+  },
+  {
+   "tema": "riscos",
+   "regra": "Cheias: parecer da APA, sem caves, sem novas unidades com aumento de risco. ARPSI Livramento: regras por grau de perigosidade. Vertentes: estudo geotécnico à escala 1:2 000. Solos contamináveis: análises e plano de descontaminação. Incêndio rural: DL 82/2021.",
+   "artigo": "9.º a 17.º"
+  },
+  {
+   "tema": "ruído",
+   "regra": "Recetores sensíveis interditos enquanto houver violação dos limites (zonas sensíveis 55/45 dB(A); mistas 65/55 dB(A)).",
+   "artigo": "26.º"
+  },
+  {
+   "tema": "património e arqueologia",
+   "regra": "Conjuntos, edifícios e quintas com valor patrimonial (Anexos I e II) e sítios arqueológicos (Anexo III, raio de 50 m para pontos) com níveis de sensibilidade 1 a 3 e trabalhos arqueológicos associados.",
+   "artigo": "19.º a 24.º"
+  },
+  {
+   "tema": "Rede Natura 2000",
+   "regra": "Fora de solo urbano: parecer vinculativo do ICNF para construção (salvo ampliação < 100 m² sem aumento de implantação > 50 %); renováveis interditas salvo autoconsumo.",
+   "artigo": "7.º"
+  },
+  {
+   "tema": "usos incompatíveis",
+   "regra": "Riscos, insalubridade, ruído, efluentes ou perturbação da mobilidade fundamentam recusa de licenciamento mesmo com pareceres favoráveis de outras entidades.",
+   "artigo": "156.º"
+  },
+  {
+   "tema": "execução",
+   "regra": "Edificação em solo urbano precedida das infraestruturas e, quando o Município entenda, de estudo urbanístico; o licenciamento pode ser condicionado a associação entre proprietários em unidade de execução.",
+   "artigo": "142.º"
+  },
+  {
+   "tema": "regulamentação complementar em falta",
+   "regra": "A aprovar em 6 meses: redução de encargos por fogos a preço controlado, valor da compensação por défice/excesso de edificabilidade, taxas (contribuição mínima e desvio à cedência média), mini-ETAR, regulamento do FMSAU.",
+   "artigo": "162.º"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "UOPG-perequacao",
+   "nome": "Solo urbano (exceto BD, VP privados e Espaços Turísticos) como UOPG única para perequação",
+   "parametros_resumo": "Edificabilidade média 0,51; abstrata 0,43 m² Ac/m².",
+   "artigo": "137.º, n.º 2; 146.º"
+  },
+  {
+   "id": "PU-Palmela-Aires",
+   "nome": "PU da Vila de Palmela e Aires (previsto)",
+   "parametros_resumo": "Sem parâmetros próprios; deve considerar os parâmetros médios do art. 146.º. Até existir aplica-se o PDMP.",
+   "artigo": "137.º, n.º 3, a), n.os 4 e 5"
+  },
+  {
+   "id": "PU-Pinhal-Novo",
+   "nome": "PU do Pinhal Novo (previsto)",
+   "parametros_resumo": "Idem.",
+   "artigo": "137.º, n.º 3, b)"
+  },
+  {
+   "id": "PU-Olhos-Agua",
+   "nome": "PU de Olhos d’Água, Lagoinha e Vale Touros (previsto)",
+   "parametros_resumo": "Idem.",
+   "artigo": "137.º, n.º 3, c)"
+  },
+  {
+   "id": "PU-Autoeuropa",
+   "nome": "PU da Zona de Atividades Económicas da Autoeuropa e Vila Amélia (previsto)",
+   "parametros_resumo": "Idem.",
+   "artigo": "137.º, n.º 3, d)"
+  },
+  {
+   "id": "PU-Marateca",
+   "nome": "PU da Zona de Atividades Económicas da Marateca (previsto)",
+   "parametros_resumo": "Idem.",
+   "artigo": "137.º, n.º 3, e)"
+  },
+  {
+   "id": "PIER-AR",
+   "nome": "PIER ou PP dos Aglomerados Rurais do Lau e da Lagoa do Calvo (previsto)",
+   "parametros_resumo": "Art. 49.º e, sempre que adequado, parâmetros H1.",
+   "artigo": "101.º, n.º 3"
+  },
+  {
+   "id": "PP-AP-Poceirao",
+   "nome": "PP com efeitos registais da área AP* do Poceirão (condição para área de atividades económicas)",
+   "parametros_resumo": "Sem parâmetros no PDM; exige também novo nó na A12-IP1.",
+   "artigo": "86.º, n.º 4"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "Sem entradas em data/aml-pdm-parameter-rules.json (nem regras nem municipalities). Regras no código de index.html: lpRulePalmela/lpRuleMatch/lpPalmelaCapacity (H1–H3), bloco 2613–2626 de lpRegulatoryBoxRaw (EC1, EC2, AE1–AE4, HGI), lpPalmela2026References (39 designações, 25 delas só com número de artigo), perfis de contexto 6270/6275/6306/6309, altura 6983, lpPalmelaSlices/lpPalmelaParts, lpPalmelaEconomicScenario (preço controlado), lpPalmProgram e relatório 7805–7817 (estacionamento, art. 51.º). aml-interpretation-review.json tem H1 revisto. aml-crus-designation-coverage.json: 49/49 designações com 'inline_code_audit'. data/palmela-compromissos-urbanisticos.json e palmela-loteamentos-sig.json são inventários de alvarás/compromissos (relevantes para o art. 160.º), não regras.",
+  "confirmado": 20,
+  "corrigido": [
+   {
+    "onde": "index.html:2621 (AE4)",
+    "antes": "Só índice 0,60 e execução integrada",
+    "depois": "Acrescentar altura de fachada ≤ 9 m (art. 59.º, n.º 5)",
+    "porque": "Parâmetro fixado no artigo e omitido."
+   },
+   {
+    "onde": "index.html:2410 (PNA proteção parcial tipo 1 e 2)",
+    "antes": "'Non aedificandi; conservação e exceções legais'",
+    "depois": "Non aedificandi; só conservação de edificações e de infraestruturas rodoviárias existentes e animação ambiental",
+    "porque": "Os arts. 113.º, n.º 5 e 114.º, n.º 6 não preveem 'exceções legais'."
+   },
+   {
+    "onde": "index.html:2410 (BD e ED1–ED3)",
+    "antes": "'Habitação: 1 fogo, condicionada' e 6,5 m, sem edificabilidade",
+    "depois": "BD: maior de 12 ou 18 m² Ac por metro de via e 250 m²; ED: 5 ou 10 m² Ac por metro de via, com áreas mínimas de prédio por tipo",
+    "porque": "A ficha dizia 'Não calcular automaticamente' quando o regulamento dá uma fórmula linear por metro de frente (arts. 70.º, 71.º, 95.º–97.º)."
+   },
+   {
+    "onde": "index.html:2410 (espaços agrícolas e florestais, PNA e RNES complementares)",
+    "antes": "metrics vazias ('parâmetros específicos ainda por extrair')",
+    "depois": "Áreas mínimas e índices: AC1 10 ha/0,01; AP 4 ha ou 2,5 ha/0,02; FC 50 ha/0,003; FP 10 ha/0,005; PCA1 e PCA2 (arts. 115.º e 116.º); RNES art. 126.º",
+    "porque": "Parâmetros expressos no regulamento."
+   },
+   {
+    "onde": "index.html:2610, 6309, lpPalmelaParts e 2624 (resultado 'm² de construção')",
+    "antes": "Apresenta área × índice (edificabilidade localizada) como construção do cenário",
+    "depois": "Mostrar também a edificabilidade abstrata do proprietário (0,43 × área, +150 m² em colmatação) e que o excesso é cedido/compensado",
+    "porque": "Arts. 145.º a 147.º: em solo urbano (exceto BD, turísticos e VP) o proprietário só tem direito à abstrata; o repositório não contém qualquer referência a 0,43, FMSAU ou cedência média 0,40."
+   }
+  ],
+  "acrescentado": 41,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:2197 e 2613 (v.date===\"2026-08-10\")",
+    "problema": "As regras de Palmela só disparam se a data de publicação CRUS for exatamente 2026-08-10; qualquer republicação da CRUS com outra data desliga silenciosamente todas as regras de solo urbano (H, EC, AE, HGI). Não é erro hoje, mas é frágil."
+   },
+   {
+    "onde": "index.html:2410 (designação RNES 'Área Proteção Paecial - tipo 1')",
+    "problema": "Ligada ao art. 131.º por semelhança de nome; o regulamento tem Proteção Parcial Tipo II (art. 132.º) sem designação CRUS correspondente. Se a grafia 'Paecial' for o Tipo II, a ficha diz 'Construção nova: Interdita' onde o art. 132.º admite apoios com autorização do ICNF."
+   },
+   {
+    "onde": "index.html:2411 (amlLink 'Regulamento oficial — artigo '+r.article)",
+    "problema": "Cosmético: o rótulo usa o valor cru ('83–84', '103.º'), produzindo 'artigo 83–84' sem ordinal e formatos inconsistentes."
+   },
+   {
+    "onde": "index.html:7808 (cite 'Palmela · RUEMP, art. 13.º', Aviso 20725/2023)",
+    "problema": "Citação de regulamento municipal anterior à revisão do PDM, não verificada nesta tarefa; confirmar se continua aplicável e coerente com o art. 51.º."
+   },
+   {
+    "onde": "index.html: lpPalmProgram (7556–7590)",
+    "problema": "Só simula habitação, indústria/logística e turismo; 'atividades centrais' (3 lugares/100 m² Ac, 2 públicos) aparece apenas como nota de texto. Sem erro numérico."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "145.º a 147.º; 162.º",
+   "questao": "Quantos m² o proprietário pode efetivamente construir e reter em solo urbano: a edificabilidade localizada (índices dos arts. 56.º, 57.º, 59.º, 62.º) ou a abstrata de 0,43 m²/m²?",
+   "leituras_possiveis": [
+    "A operação pode edificar até à localizada, mas o proprietário só retém 0,43 × área (+150 m² em pequenas colmatações); o excesso é cedido em parcela ao Município ou pago em compensação.",
+    "'Sempre que adequado, a edificabilidade concreta é igual à abstrata' (147.º, n.º 1, a)): o Município pode limitar a operação à abstrata.",
+    "Enquanto não existirem os regulamentos do art. 162.º (valor da compensação, FMSAU), a aplicação prática é incerta."
+   ],
+   "impacto": "Muda o resultado principal da ficha (m² e fogos) em H1, H2, H3, EC, AE: em H3, 1,0 a 1,5 de índice contra 0,43 de direito do proprietário.",
+   "como_resolver": "Reunião na Câmara / pedido de informação prévia; pedir os regulamentos municipais de perequação e do FMSAU."
+  },
+  {
+   "artigo": "62.º, n.º 1; 56.º e 57.º, n.º 2; 4.º, n.º 4, i)",
+   "questao": "Como se mede a 'faixa do prédio marginal à via pública infraestruturada' (30 m em H; 60 m em AE): prédios com várias frentes, vias sem todas as redes, faixa medida do limite da via ou do prédio.",
+   "leituras_possiveis": [
+    "Soma das faixas de todas as frentes para vias públicas infraestruturadas.",
+    "Apenas a frente principal.",
+    "Vias sem água, eletricidade e iluminação não contam (definição do art. 4.º)."
+   ],
+   "impacto": "Define o segundo cálculo, que pode ser 50 % superior ao índice global.",
+   "como_resolver": "Medição em planta e confirmação com a Câmara de quais as vias 'infraestruturadas'."
+  },
+  {
+   "artigo": "49.º, n.º 2; 61.º, n.os 2 e 3",
+   "questao": "Os parâmetros do art. 62.º são direito ou apenas referência? Em conjunto com morfotipologia reconhecível só se aplicam 'sempre que compatíveis' e podem ser ultrapassados ou diminuídos.",
+   "leituras_possiveis": [
+    "Envolvente com morfotipologia reconhecível: prevalece o art. 49.º e os números podem subir ou descer.",
+    "Sem morfotipologia reconhecível: números do art. 62.º aplicam-se, com estudo urbanístico."
+   ],
+   "impacto": "A área e a altura calculadas podem não ser as admitidas.",
+   "como_resolver": "Reunião na Câmara ou PIP com estudo de integração."
+  },
+  {
+   "artigo": "70.º e 71.º (BD); 95.º a 97.º (ED)",
+   "questao": "A edificabilidade é função dos metros de via confrontante e da existência de rede pública (saneamento em BD; água em ED), dados que a CRUS não dá. Em BD o máximo é 'a maior' de 12/18 m²/m e 250 m²; em ED o texto diz 'em nenhum caso ultrapassar' 5/10 m²/m, sem mínimo de 250 m².",
+   "leituras_possiveis": [
+    "BD: qualquer prédio admissível tem pelo menos 250 m² de Ac, mesmo com frente curta.",
+    "ED: prédio com 20 m de frente e sem água tem no máximo 100 m² de Ac.",
+    "Em ED1 com rede de água, prédio anterior ao PDMP não tem área mínima (95.º, n.º 2, a), i)), ao contrário de ED2 (0,5 ha) e ED3 (1 ha): pode ser intenção ou lapso de redação."
+   ],
+   "impacto": "Determina se se pode construir e quanto em quase todo o território periurbano.",
+   "como_resolver": "Pedir à Câmara a confirmação das redes na via e da via 'a que se reporta'; consultar a Planta da Rede Viária (art. 94.º, n.º 1, a))."
+  },
+  {
+   "artigo": "131.º e 132.º; CRUS",
+   "questao": "A CRUS tem duas designações RNES 'Proteção Parcial tipo 1' (uma grafada 'Paecial') e nenhuma para o Tipo II (art. 132.º).",
+   "leituras_possiveis": [
+    "'Paecial - tipo 1' é gralha e ambas são PPS1 (construção interdita).",
+    "'Paecial - tipo 1' corresponde na realidade a PPS2 (apoios admitidos com autorização do ICNF)."
+   ],
+   "impacto": "Regime de construção diferente numa das manchas.",
+   "como_resolver": "Comparar a mancha CRUS com a Planta de Ordenamento do PDM 2026 (serviço municipal PDM2026_raster_internet)."
+  },
+  {
+   "artigo": "75.º",
+   "questao": "Espaços Turísticos urbanos: a CRUS não distingue OT1, OT2 e OT3; o artigo não diz a que área se aplica o índice 0,25; OT1 está sob o alvará de loteamento n.º 254.",
+   "leituras_possiveis": [
+    "Índice sobre o prédio inserido na categoria.",
+    "Índice sobre a totalidade do espaço turístico (necessário para verificar os 51 % turísticos)."
+   ],
+   "impacto": "Uso habitacional só em OT1; quotas turísticas calculadas no conjunto.",
+   "como_resolver": "Planta de Ordenamento e alvará 254; reunião na Câmara."
+  },
+  {
+   "artigo": "103.º",
+   "questao": "Que regime do PNA (proteção parcial ou complementar, tipo I ou II) se aplica aos Espaços Culturais (Teatro O Bando, Espaço Fortuna, Quinta de São Paulo)?",
+   "leituras_possiveis": [
+    "Regime da área de proteção do POPNA onde cada conjunto se localiza.",
+    "Apenas disposições comuns do PNA (arts. 108.º a 111.º)."
+   ],
+   "impacto": "Admissibilidade e limites de ampliação/construção.",
+   "como_resolver": "Consultar a planta do POPNA / ICNF."
+  },
+  {
+   "artigo": "84.º, n.º 3; 87.º, n.º 3",
+   "questao": "Construção em AC1 e FC depende de o prédio estar fora do Corredor Estruturante Primário, delimitado na Planta da Estrutura Ecológica Municipal, que a app não tem em vetor.",
+   "leituras_possiveis": [
+    "Dentro do corredor: só reconstrução, alteração, conservação (e ampliação de indústrias de 1.ª transformação em AC1).",
+    "Fora: índices 0,01 (AC1) e 0,003 (FC)."
+   ],
+   "impacto": "Construção nova admitida ou não.",
+   "como_resolver": "Consultar a Planta de Ordenamento - Estrutura Ecológica Municipal."
+  },
+  {
+   "artigo": "51.º, n.º 1",
+   "questao": "O quadro de estacionamento foi extraído como texto corrido; a leitura 'Total (público + privado)' com a coluna 'Público' incluída no total resulta do cabeçalho, mas o arredondamento não é fixado.",
+   "leituras_possiveis": [
+    "Público incluído no total (habitação: 2 por fogo, dos quais 0,5 público).",
+    "Arredondamento por excesso do total da operação (prática comum, não escrita)."
+   ],
+   "impacto": "N.º de lugares e teste de fogos por estacionamento.",
+   "como_resolver": "Ver o quadro no PDF do Diário da República e confirmar a prática municipal de arredondamento."
+  },
+  {
+   "artigo": "50.º, n.º 3, a); 88.º, n.º 2, c)",
+   "questao": "Prováveis gralhas do texto oficial: passeios 'com largura ≤ 1.6 m' (deveria ser ≥) e faixa de proteção '≤ 20 m' a espaços agrícolas (deveria ser ≥).",
+   "leituras_possiveis": [
+    "Gralha: ler como mínimos.",
+    "Leitura literal (pouco plausível)."
+   ],
+   "impacto": "Reduzido para a capacidade construtiva; relevante para projeto de loteamento.",
+   "como_resolver": "Aguardar retificação ou confirmar com a Câmara."
+  },
+  {
+   "artigo": "4.º, n.º 3; 38.º; 39.º; 89.º; Anexos I a III",
+   "questao": "Elementos gráficos e anexos não constam do texto do repositório: esquema das definições de edificabilidade, perfis transversais das vias de nível 2 e 3, cartograma das sub-regiões do PROFLVT e listas de património (Anexos I, II e III).",
+   "leituras_possiveis": [],
+   "impacto": "Sem efeito nos índices; os anexos são necessários para saber se um prédio tem valor patrimonial ou arqueológico.",
+   "como_resolver": "Obter o PDF integral do Aviso no Diário da República (anexos no fim do regulamento)."
+  }
+ ],
+ "designacoes_crus_sem_regra": [],
+ "autocritica": "Li os 166 artigos no texto do repositório; não consultei o PDF do Diário da República, pelo que os quadros dos arts. 51.º e 62.º foram lidos a partir de texto linearizado (a correspondência coluna/valor é inequívoca no art. 62.º e bastante segura no art. 51.º). Não vi os anexos nem as figuras. A data de publicação (2026-08-10) vem do repositório/CRUS; uma pesquisa web indicou 22/06/2026 como data do aviso e não foi reconciliada. Não verifiquei retificações posteriores para além de uma pesquisa rápida sem resultados. O ponto onde a tabela mais pode induzir em erro é a perequação: os índices registados são edificabilidade localizada e o que o proprietário retém é, em regra, 0,43 m²/m²; a forma de aplicação depende de regulamentos municipais ainda não confirmados. As chaves de parâmetros fora do esquema (indice_por_metro_de_frente, indice_utilizacao_faixa_via, indice_utilizacao_proprietario, fogos_preco_controlado, area_construcao_minima_garantida_m2, area_implantacao_maxima_m2, ampliacao_existentes, distancia_eixo_via_m) foram acrescentadas porque o regulamento usa métricas que o esquema não previa. Em BD e ED há duas regras por designação CRUS (com/sem rede pública), a escolher com um dado que a app não tem. A subcategoria 'Conjuntos Edificados em Quintas' e a RNES Proteção Parcial Tipo II existem no regulamento mas não na CRUS. Não auditei o código de alvarás/loteamentos de Palmela (lpPalmelaFiles, lpJoinPalmelaLots, etc.), por não conter regras do PDM."
+}

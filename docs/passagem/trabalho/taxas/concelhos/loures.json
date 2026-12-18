@@ -1,0 +1,158 @@
+{
+ "municipio": "loures",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Taxas do Município de Loures",
+  "publicacao": "Aviso n.º 9889/2025/2, DR 2.ª série, n.º 72, 11-04-2025 (CM 19-02-2025; AM 13-03-2025)",
+  "url_oficial": "https://balcaounico.cm-loures.pt/media/pdf/PDF20250512173452195.pdf",
+  "data_vigor": "15 dias úteis após publicação no DR (publicado 11-04-2025; data exata não calculada)",
+  "versao_valores_ano": "2025 (valores fixos no regulamento; sem atualização anual prevista; nenhuma tabela/edital 2026 encontrado)",
+  "notas_atualizacao": "Os valores €/m² do art. 39.º são fixos no Regulamento (Aviso 9889/2025/2); não há regra de atualização anual nem tabela 2026 (pesquisa no site da câmara e DR: só se encontram as versões de dez-2024/abr-2025, com os mesmos valores), pelo que 2025 = 2026 até prova em contrário. Só V (TRED, compensação) varia com a Portaria do art. 39.º CIMI (570 EUR/m2 em 2026). Art. 39.º n.º 6 (deduções AUGI) lido e modelado como campo opcional. Regulamento anterior (RMTRAUOC, Aviso 11983/2009) presumivelmente revogado, não confirmado."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa pela realização, manutenção e reforço de infraestruturas urbanísticas (art. 39.º)",
+  "formula_texto": "Art. 39.º n.º 2: «A determinação da taxa aplicável é calculada em função da edificação nova a realizar... de acordo com o seguinte critério: a) Valor a cobrar por m2 de superfície de pavimento destinada a: a1) Habitação — 10,15 €; a2) Terciário — 11,25 €; a3) Turismo — 11,80 €; a4) Atividades industriais — 6,80 €; a5) Atividades de logística — 10,15 €; a6) Estacionamento (para além da dotação regulamentar imposta) — 11,25 €; a7) Outros — 9,00 €.»",
+  "artigo": "art. 39.º n.os 1 e 2",
+  "formula_executavel": {
+   "expr": "TRIU = max(0, sum(Area_pavimento_m2[uso] * valor_eur_m2[uso]) * (1 - reducoes) - deducao_AUGI_eur) ; Area = nova - preexistente licenciada removida (n.º 5)",
+   "variaveis": {
+    "Area_pavimento_m2": "superfície de pavimento por uso (m2)",
+    "valor_eur_m2": "tabela valores_eur_m2",
+    "deducao_AUGI_eur": "opcional, só AUGI (art. 39.º n.º 6): montantes despendidos pela Comissão de Administração Conjunta (a: infraestruturas fora do polígono; b: manutenção/reforço dentro do polígono; c: levantamentos topográficos e estudos geotécnicos), deduzidos até ao limite da taxa e mediante deliberação da Câmara; valor a indicar pelo utilizador"
+   }
+  },
+  "coeficientes": {},
+  "valores_eur_m2": {
+   "habitacao": 10.15,
+   "terciario": 11.25,
+   "turismo": 11.8,
+   "industria": 6.8,
+   "logistica": 10.15,
+   "estacionamento_alem_dotacao": 11.25,
+   "outros": 9.0,
+   "nota": "Sem zonamento: valor único por uso em todo o concelho"
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Atividades económicas",
+    "efeito": "-30% (e mais -30% se sede social em Loures)",
+    "artigo": "art. 7.º n.º 2"
+   },
+   {
+    "condicao": "Edificação nova em ARU",
+    "efeito": "-40% sobre taxas do Cap. IV, exceto as do art. 39.º (a redução ARU não se aplica ao art. 39.º)",
+    "artigo": "art. 7.º n.º 3"
+   },
+   {
+    "condicao": "AUGI de iniciativa particular/municipal com Administração Conjunta, habitação, pago na emissão do título",
+    "efeito": "-50% (TRIU e compensação)",
+    "artigo": "art. 8.º"
+   },
+   {
+    "condicao": "Obras de infraestruturas executadas fora do loteamento (art. 25.º RJUE)",
+    "efeito": "redução de 30% na parte executada fora do perímetro, máximo 50% do montante",
+    "artigo": "art. 39.º n.º 4 (redação ambígua)"
+   },
+   {
+    "condicao": "Áreas a ceder ao Município; intervenções da estratégia local de habitação; imóveis classificados de interesse municipal",
+    "efeito": "isenção",
+    "artigo": "art. 7.º n.os 1 e 4"
+   },
+   {
+    "condicao": "AUGI: montantes despendidos pela Comissão de Administração Conjunta em infraestruturas (fora do polígono), manutenção/reforço (dentro) e levantamentos/estudos geotécnicos",
+    "efeito": "dedução à TRIU até ao limite do seu valor, por deliberação da Câmara",
+    "artigo": "art. 39.º n.º 6"
+   }
+  ],
+  "atualizacao_anual": "Não encontrada para os valores €/m² (fixos).",
+  "incidencia": "Loteamento; obras de urbanização fora de loteamento; construção, ampliação ou legalização em parcela/lote não resultante de loteamento nem servido por obras de urbanização licenciadas (art. 39.º n.º 1). Em ampliação só a área ampliada; em mudança de uso, diferença entre valores (art. 34.º n.º 1 e), g))."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "art. 57.º (regime geral), art. 58.º (AUGI)",
+  "formula_texto": "C = K1 × K2 × A1 × V. K1 fator localização: Nível I e II 0,70; Nível III 0,50; Nível IV e V 0,35; Nível VI (atividades económicas) 0,70; AUGI habitacional 0,25. K2: Habitação e Atividades económicas 0,7; Indústrias e Armazéns 1. A1 m² em falta. V valor do custo por m² decorrente do preço da construção definido por Portaria anual (art. 39.º CIMI). N.º 2: -30% em loteamento/operações de atividades económicas.",
+  "formula_executavel": {
+   "expr": "C = K1*K2*A1*V ; se atividades_economicas_dominantes: C *= 0.7",
+   "variaveis": {
+    "K1": "0.70/0.50/0.35 conforme nível (IE do perímetro)",
+    "K2": "0.7 habitação/atividades económicas; 1 indústria/armazéns",
+    "A1": "m2 de cedência em falta",
+    "V": "570 €/m2 (Portaria 471/2025/1, para 2026; 532 em 2023-2025)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "RMEU de Loures (art. 38.º remete para RMUE de 2025) e PDM; parâmetros por 100 m2 ABC não extraídos"
+  },
+  "numerario_ou_especie": "Ambos: espécie admitida (n.os 4 e 5), com cedência ao domínio municipal ou caução; execução de obras já programadas.",
+  "valor_m2_ou_indice": "AUGI sem Administração Conjunta (art. 58.º n.º 3): 86,00 €/m2 fixo, TC = (ACN − ACC) × 86",
+  "fonte_parametros": "PDM Loures / RMEU 2025 (Aviso 9890/2025/2): não consultados",
+  "notas": "Pagamento é condição de emissão da licença (n.º 3)."
+ },
+ "taxa_ocupacao_via_publica_obras": "Art. 40.º e seguintes; não extraída.",
+ "exemplos_teste": [
+  {
+   "nome": "TRIU 1000 m2 ABC habitação, lote isolado (sem loteamento)",
+   "entradas": {
+    "uso": "habitacao",
+    "area_m2": 1000,
+    "pre_existente": 0
+   },
+   "esperado_eur": 10150,
+   "calculo_passo_a_passo": "art. 39.º n.º 2 a1: 1000 × 10,15 = 10 150,00 €."
+  },
+  {
+   "nome": "TRIU loteamento 20 fogos (2400 m2 habitação)",
+   "entradas": {
+    "uso": "habitacao",
+    "area_m2": 2400
+   },
+   "esperado_eur": 24360,
+   "calculo_passo_a_passo": "2400 × 10,15 = 24 360,00 €. (Apenas TRIU; art. 28.º b1 acresce 2400 × 1,00 = 2400 € e 79 €/mês.)"
+  },
+  {
+   "nome": "Compensação 500 m2 em falta, habitação, nível III, V=570",
+   "entradas": {
+    "K1": 0.5,
+    "K2": 0.7,
+    "A1": 500,
+    "V": 570
+   },
+   "esperado_eur": 99750,
+   "calculo_passo_a_passo": "0,5 × 0,7 = 0,35; × 500 = 175; × 570 = 99 750,00 €."
+  }
+ ],
+ "incertezas": [
+  "A definição dos níveis I a VI (IE do perímetro) não foi encontrada no texto; necessária para K1.",
+  "Parâmetros de cedência (PDM/RMEU) não extraídos.",
+  "V=570 (Portaria 471/2025/1, 2026) confirmado em fontes secundárias; o art. 39.º-A fala em «preço por m2 de habitação» da portaria para o art. 39.º CIMI: assumido o valor médio de construção (570), não o valor base (712,50); a confirmar.",
+  "Redação do art. 39.º n.º 4 ambígua.",
+  "Data exata de entrada em vigor não calculada; revogação do RMTRAUOC 2009 não confirmada.",
+  "Tabela 2026 não existe/não encontrada: valores do art. 39.º mantêm-se sem regra de atualização; confirmar na câmara se houve edital em 2026 (fora do âmbito: não se contactam câmaras)."
+ ],
+ "fontes": [
+  "https://balcaounico.cm-loures.pt/media/pdf/PDF20250512173452195.pdf",
+  "https://www.rtp.pt/noticias/economia/valor-da-construcao-a-ter-em-conta-no-imi-sobe-para-570-euros-em-2026_n1706358"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "correto",
+  "notas": [
+   "Verificado no Aviso 9889/2025/2. Deduções AUGI do art. 39.º n.º 6 não modeladas; art. 58.º n.º 3 = 86 €/m²."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "Art. 39.º n.º 6 (AUGI) verificado no texto DR: dedução até ao limite da taxa, por deliberação da Câmara; modelado como campo opcional deducao_AUGI_eur.",
+    "Não existe tabela 2026: regulamento tem valores fixos, sem cláusula de atualização."
+   ],
+   "em_falta": [
+    "níveis I-VI (IE) para K1",
+    "parâmetros de cedência PDM/RMEU",
+    "eventual edital 2026 (só a câmara)"
+   ]
+  }
+ }
+}

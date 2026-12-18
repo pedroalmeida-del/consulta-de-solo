@@ -1,0 +1,165 @@
+{
+ "municipio": "moita",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Urbanização e Edificação do Município da Moita (RUE, cap. VI TMU; sec. I cedências e compensações) + Regulamento de Taxas do Município da Moita (republicação, tabela em anexo)",
+  "publicacao": "RUE: Aviso n.º 601/2010, DR 2.ª série n.º 5, 08-01-2010 (AM 11-12-2009); alteração: DR 2.ª série n.º 20, 29-01-2013 (Quadros I, XIII e XV; não toca na TMU nem nas cedências). Tabela de Taxas (Anexo I) versão 2021 no site da câmara; Regulamento de Taxas republicado, alteração de 2016",
+  "url_oficial": "https://files.diariodarepublica.pt/2s/2010/01/005000000/0107301108.pdf",
+  "data_vigor": "15 dias após a publicação no DR (art. 147.º): c. 23-01-2010",
+  "versao_valores_ano": "RUE 2010: P = 4,36 EUR (PPI 2006/2009, art. 142.º) e V = 125 EUR/m2 (art. 101.º) CONFIRMADOS no texto do DR. A Tabela anexa de 2021 (Quadro XVI TMU e XVII cedências) apenas remete para os arts. 142.º/143.º e 101.º, sem valores próprios: não há tabela 2025/2026 com P ou V atualizados (não encontrada)",
+  "notas_atualizacao": "Verificado 18/12/2026 no PDF do DR (Aviso 601/2010) e na Tabela 2021 do site da câmara. P e V são parâmetros fixados no próprio regulamento; só alteração do RUE os muda. Não se encontrou nenhuma alteração posterior a 2013 aos arts. 101.º, 142.º, 143.º (pesquisa web limitada; site da câmara fora do alcance parcialmente)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TMU — Taxa pela realização, reforço e manutenção de infra-estruturas urbanísticas",
+  "formula_texto": "Art. 142.º n.º 1 (loteamento): «TMU = P [ (AHK1H + ACK1C + AIK1I) ], aplicável às operações de loteamento com obras de urbanização, ou TMU = P [ (AHK2H + ACK2C + AIK2I) ], aplicável às operações de loteamento sem obras de urbanização». Art. 143.º (edificações fora de loteamento): «TMUE = PW [(AHK1H + ACK1C + AIK1I + APK1P)]».",
+  "artigo": "RUE arts. 139.º a 145.º (cap. VI); art. 118.º (reduções); Tabela Anexo I Quadro XVI (remete para arts. 142.º e 143.º)",
+  "formula_executavel": {
+   "expr": "Loteamento com obras: TMU = P*(A_H*3 + A_C*4 + A_I*2); sem obras: TMU = P*(A_H*4.5 + A_C*5 + A_I*3); fora de loteamento: TMUE = P*W*(A_H*3 + A_C*4 + A_I*2 + A_P*1.5)",
+   "variaveis": {
+    "P": "4,36 € (montante do PPI 2006/2009 de 36 152 601 € / 8 291 880,90 m2 de solo urbanizado ou programável; art. 142.º)",
+    "A_H/A_C/A_I/A_P": "superfície de pavimentos (m2) habitação (e turismo, no loteamento) / comércio e serviços / indústria e armazenagem (no art. 143.º: indústria e turismo) / fins agrícolas",
+    "W": "1 zonas urbanas; 0,3 zonas rurais"
+   }
+  },
+  "coeficientes": {
+   "K1_loteamento_com_obras_art142": {
+    "habitacao_turismo": 3,
+    "comercio_servicos": 4,
+    "industria_armazenagem": 2
+   },
+   "K2_loteamento_sem_obras_art142": {
+    "habitacao": 4.5,
+    "comercio_servicos": 5,
+    "industria_turismo": 3
+   },
+   "K1_edificacao_fora_loteamento_art143": {
+    "habitacao": 3,
+    "comercio_servicos": 4,
+    "industria_turismo": 2,
+    "agricola_pecuario": 1.5
+   },
+   "W_art143": {
+    "zonas_urbanas": 1,
+    "zonas_rurais": 0.3
+   },
+   "reconversao_art144": "Taxa de Reconversão = P*W*(...)*4,5 (AUGI/reconversão assumida pela Câmara)"
+  },
+  "valores_eur_m2": {
+   "habitacao_loteamento_com_obras": 13.08,
+   "habitacao_fora_loteamento_zona_urbana": 13.08,
+   "comercio_servicos_fora_loteamento_zona_urbana": 17.44,
+   "industria_fora_loteamento_zona_urbana": 8.72,
+   "nota": "derivados: P*K1*W"
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Obras de infraestruturas a executar pelo promotor fora do prédio (RJUE art. 25.º n.º 3)",
+    "efeito": "R = Vi×100/(Vi+Vo) % de redução da TMU",
+    "artigo": "art. 118.º n.os 1-2"
+   },
+   {
+    "condicao": "Contrato/acordo de urbanização",
+    "efeito": "redução a definir pela Câmara",
+    "artigo": "art. 118.º n.º 3"
+   },
+   {
+    "condicao": "Reconstrução em Núcleos Antigos (anexo V)",
+    "efeito": "-50% nas taxas",
+    "artigo": "art. 118.º n.º 4"
+   },
+   {
+    "condicao": "Reduções não acumuláveis entre si",
+    "efeito": "-",
+    "artigo": "art. 118.º n.º 5"
+   }
+  ],
+  "atualizacao_anual": "Regulamento de Taxas art. 10.º (inflação, orçamento anual) aplica-se à Tabela; para P não há regra.",
+  "incidencia": "Loteamentos (com ou sem obras), construção, ampliação de edifícios e alteração de uso (art. 140.º). Não substitui compensação por não cedência, nem taxas de ligação (art. 140.º n.º 2)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "RUE arts. 100.º a 102.º; Tabela Anexo I Quadro XVII (remete para art. 101.º)",
+  "formula_texto": "Art. 101.º n.º 1: «C = K1 x K2 x A x V» (A área que deveria ser cedida para espaços verdes e equipamentos; V valor médio corrente do m2 de terreno urbanizado «sendo o valor para aplicação de € 125,00»). K1 = 1,0 solos de urbanização programada e espaços habitacionais propostos; 0,80 solos urbanizados e espaços habitacionais existentes; 0,55 usos múltiplos. K2 = 1,00 perímetros da Moita, Baixa da Banheira, Vale da Amoreira, Alhos Vedros; 0,9 Sarilhos Pequenos e Gaio-Rosário; 0,8 Penteado, Barra Cheia, Brejos, Cabeço Verde e AUGI.",
+  "formula_executavel": {
+   "expr": "C = K1*K2*A*V",
+   "variaveis": {
+    "K1": "0.55-1.0 por zona",
+    "K2": "0.8-1.0 por centralidade",
+    "A": "m2 em falta (Portaria 216-B/2008 ou lei em vigor)",
+    "V": "125 EUR/m2"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "Portaria 216-B/2008 «ou outra que a substitua» (RUE, citada nos arts. de cedências); parâmetros do PDM não extraídos"
+  },
+  "numerario_ou_especie": "Ambos; espécie com valor equivalente, integrada no domínio privado municipal; Câmara pode recusar (art. 102.º).",
+  "valor_m2_ou_indice": "V = 125 €/m2 × K1 × K2",
+  "fonte_parametros": "Portaria 216-B/2008",
+  "notas": "Aplicável a loteamentos e a edificações fora de loteamento com impacte semelhante (>20 fogos/unidades, >1 caixa de escadas, >6 frações com acesso exterior ou >800 m2 de pavimento — art. 98.º)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TMUE 1000 m2 habitação fora de loteamento, zona urbana",
+   "entradas": {
+    "A_H": 1000,
+    "W": 1
+   },
+   "esperado_eur": 13080.0,
+   "calculo_passo_a_passo": "art. 143.º: 4,36 × 1 × (1000 × 3) = 13 080,00 €."
+  },
+  {
+   "nome": "TMU loteamento com obras, 20 fogos (2400 m2 habitação)",
+   "entradas": {
+    "A_H": 2400
+   },
+   "esperado_eur": 31392.0,
+   "calculo_passo_a_passo": "art. 142.º: 4,36 × (2400 × 3) = 4,36 × 7200 = 31 392,00 €."
+  },
+  {
+   "nome": "Compensação 500 m2 em falta, solos urbanizados, perímetro da Moita",
+   "entradas": {
+    "K1": 0.8,
+    "K2": 1.0,
+    "A": 500,
+    "V": 125
+   },
+   "esperado_eur": 50000.0,
+   "calculo_passo_a_passo": "0,8 × 1,0 × 500 × 125 = 50 000,00 €."
+  }
+ ],
+ "incertezas": [
+  "P = 4,36 e V = 125 confirmados em 2010 mas nunca atualizados que se encontre; Tabela 2021 não os altera. Confirmar se houve alteração do RUE após 2013 (pesquisa limitada).",
+  "Tabela 2025/2026 do Quadro XVI/XVII sem valores (apenas remissão), logo não aplicável.",
+  "Art. 143.º remete para 'art.º 22.º' (provável erro de remissão; lido tal como impresso).",
+  "Classificação de solos para K1 e W depende do PDM da Moita (não consultado); parâmetros de cedência do PDM não extraídos.",
+  "A 'Nota' do art. 142.º (dedução de alterações de pormenor) não modelada.",
+  "Art. 142.º usa K2I = indústria e turismo = 3 (loteamento sem obras), enquanto K1H inclui turismo na habitação."
+ ],
+ "fontes": [
+  "https://www.cm-moita.pt/cmmoita/uploads/writer_file/document/768/regulamento.pdf",
+  "https://www.cm-moita.pt/cmmoita/uploads/document/file/552/Republica__o_do_Regulamento_de_Taxas_do_Munic_pio_da_Moita.pdf",
+  "https://www.cm-moita.pt/cmmoita/uploads/writer_file/document/1591/Altera__o_RTMM_red_2016_convertido.pdf",
+  "https://files.diariodarepublica.pt/2s/2013/01/020000000/0453604544.pdf",
+  "https://www.cm-moita.pt/cmmoita/uploads/document/file/3134/taxas_ruemm_2021.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado nesta auditoria",
+  "notas": [],
+  "resolvido": {
+   "data": "2026-12-18",
+   "verificado": [
+    "RUE Aviso 601/2010 (DR 5, 08-01-2010): fórmulas arts. 142.º/143.º, K1/K2, P=4,36, W confirmados",
+    "art. 101.º: V=125 EUR",
+    "entrada em vigor 15 dias (corrige 'dia seguinte')",
+    "Tabela 2021: Quadros XVI/XVII só remetem para fórmulas"
+   ],
+   "em_falta": [
+    "alterações posteriores a 2013",
+    "PDM (K1, W, parâmetros de cedência)"
+   ]
+  }
+ }
+}

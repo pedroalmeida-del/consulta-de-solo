@@ -1,0 +1,283 @@
+{
+ "municipio": "cascais",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Cascais (Aviso 7212-B/2015) com alterações",
+  "texto": ""
+ },
+ "notas_gerais": [
+  "Regras do rascunho regras/municipios/cascais.json (app tem Cascais em código).",
+  "Cascais desconta a área em REN do índice (art. 5.º, aa)): a ficha tem de o fazer."
+ ],
+ "lotes": [
+  {
+   "id": "cascais-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional",
+    "fonte": "CRUS fid 173126 (PDM 2015, CRUS 2023)"
+   },
+   "regras": {
+    "resposta": "Com envolvente de morfotipologia dominante: alinhamentos, cérceas e profundidades da envolvente, sem índice, área permeável ≥ 40 % (lote > 600 m²). Sem dominância: índice de referência 0,50 e ocupação 0,30.",
+    "artigos": [
+     "63.º",
+     "69.º",
+     "70.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão militar · Bateria de Alcabideche (DGT, SRUP Defesa Militar, fid 62) · 100 % do lote"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "PNSC"
+    ],
+    "revisao": "18/12/2026: acrescentada depois da prova comparativa (confirmada no serviço oficial); faltava na resposta escrita à mão."
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público).",
+    "pedir": "Informação de alvará, Câmara de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: servidão militar sobre 100 % do lote (parecer da Defesa Nacional). Sem a servidão, valeria a resposta anterior."
+   },
+   "estacionamento": {
+    "resposta": "Por tipologia (T0/T1 1 lugar; T2 2 lugares; …); em loteamento +1 lugar público por fogo até 30 fogos.",
+    "artigos": [
+     "122.º, n.º 9, Quadro 1"
+    ]
+   },
+   "reuniao_camara": "recomendada (dominância)",
+   "capacidade_revisao": {
+    "determinavel": "condicional",
+    "resposta": "Só sem dominância: 600 m² (0,50 × 1200), implantação 360 m². Com dominância, depende da envolvente.",
+    "calculo": "0,5 × 1200"
+   }
+  },
+  {
+   "id": "cascais-02",
+   "tipo": "urbano atividades económicas",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de atividades económicas",
+    "fonte": "CRUS fid 173507"
+   },
+   "regras": {
+    "resposta": "Sem dominância: índice 0,60 (ou volumétrico para indústria); com dominância: envolvente, empenas até 18 m. Solo em REN não conta para o índice.",
+    "artigos": [
+     "75.º",
+     "77.º",
+     "5.º, aa)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Aviso 12668/2024/2) em 1146 m²",
+     "Servidão do Aeródromo de Cascais (Tires), DR 24/90"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: REN em quase todo o lote (e a área em REN não conta para o índice: 0,60 × 54 m² ≈ 32 m²)."
+   },
+   "estacionamento": {
+    "resposta": "Art. 122.º por uso."
+   },
+   "reuniao_camara": "sim (REN)"
+  },
+  {
+   "id": "cascais-03",
+   "tipo": "urbanizável",
+   "nota": "Sem solo urbanizável no PDM de Cascais (2015)."
+  },
+  {
+   "id": "cascais-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço agrícola de nível 1 (a 15 m de florestal nível 2)",
+    "fonte": "CRUS fid 173516"
+   },
+   "regras": {
+    "resposta": "Sem habitação nova; ampliação até 20 % da preexistência legal.",
+    "artigos": [
+     "51.º-A",
+     "51.º-B"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN em 695 m²",
+     "Perigosidade de incêndio média"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de construção nova."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "cascais-05",
+   "tipo": "aglomerado rural",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço de aglomerados rurais, dentro do PNSC",
+    "fonte": "CRUS fid 173236"
+   },
+   "regras": {
+    "resposta": "Novas edificações em área do PNSC: 2 pisos, 6,5 m, afastamentos próprios; sem índice.",
+    "artigos": [
+     "52.º",
+     "53.º",
+     "40.º-N",
+     "40.º-O"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em todo o lote",
+     "Parque Natural de Sintra-Cascais (DR 8/94) e regime de proteção do PNSC integrado no PDM (arts. 40.º-A e seguintes)",
+     "ZEC Sintra-Cascais"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: sem índice e com REN em todo o lote."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "sim (ICNF)"
+  },
+  {
+   "id": "cascais-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "616 m² solo urbano · Espaço verde de proteção a infraestruturas; resto solo rústico · espaço de proteção a infraestruturas",
+    "fonte": "CRUS fids 172954 e 173129"
+   },
+   "regras": {
+    "resposta": "Construção interdita em ambas as partes.",
+    "artigos": [
+     "92.º",
+     "93.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Linha de alta tensão (437 m²)",
+     "Servidão do Aeródromo de Tires"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado: parte urbana é verde de proteção a infraestruturas e a parte rústica é espaço de equipamentos e infraestruturas (só infraestruturas/equipamentos públicos).",
+    "partes": [
+     {
+      "parte": "verde de proteção a infraestruturas",
+      "area_m2": 616,
+      "resposta": "0"
+     },
+     {
+      "parte": "equipamentos e infraestruturas (rústico)",
+      "area_m2": 584,
+      "resposta": "0 para uso privado"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Mantido; «construção interdita em ambas» era exagerado para a parte de equipamentos (admite infraestruturas públicas)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não",
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m²."
+   }
+  },
+  {
+   "id": "cascais-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional, dentro do PNSC",
+    "fonte": "CRUS fid 173369"
+   },
+   "regras": {
+    "resposta": "Art. 70.º, com o regime de proteção do PNSC (2 pisos, 6,5 m). Solo em REN não conta para o índice.",
+    "artigos": [
+     "70.º",
+     "40.º-O",
+     "5.º, aa)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em 1193 m²",
+     "Parque Natural de Sintra-Cascais (DR 8/94) e regime de proteção do PNSC integrado no PDM (arts. 40.º-A e seguintes)",
+     "ZEC Sintra-Cascais"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: REN em quase todo o lote."
+   },
+   "estacionamento": {
+    "resposta": "Por tipologia (T0/T1 1 lugar; T2 2 lugares; …); em loteamento +1 lugar público por fogo até 30 fogos.",
+    "artigos": [
+     "122.º, n.º 9, Quadro 1"
+    ]
+   },
+   "reuniao_camara": "sim (REN, ICNF)"
+  }
+ ]
+}

@@ -1,0 +1,717 @@
+{
+ "municipio": "montijo",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Montijo, RCM n.º 15/97 (DR 1.ª série-B n.º 27, 1-2-1997), com alteração dos arts. 31.º, 32.º e 36.º pelo Aviso n.º 1076/2015; estacionamento em edificação: RMUE (Edital 242/2018, alterado pelo Edital 1926/2023); medidas preventivas do aeroporto: RCM 30/2026",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/15-1997-570305.json; quadros (arts. 11.º, 18.º, 23.º e 85.º) no PDF do DR http://dre.pt/pdf1sdip/1997/02/027b00/05440581.PDF; RMUE https://files.diariodarepublica.pt/2s/2018/03/043000000/0660006625.pdf; RCM 30/2026 em https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 30_2026.pdf"
+ },
+ "notas_gerais": [
+  "Os JSON do repositório trazem «ver documento original» nos quadros dos arts. 11.º, 18.º, 23.º e 85.º n.º 4; li-os no PDF do DR.",
+  "O quadro do art. 11.º tem colunas por nível (I a V) e zona (P/C/R): sem a delimitação da câmara aplica-se zona P (art. 10.º n.º 3 para espaço urbano; art. 17.º n.º 3 para urbanizável).",
+  "Zona 6B das medidas preventivas (RCM 30/2026): não está nas zonas de proibição do art. 3.º; sujeita a parecer vinculativo da ANAC (art. 5.º n.º 1). Servidão aeronáutica e perigosidade de incêndio são condicionantes de parecer e não retiram área.",
+  "REN: a camada municipal sig-266 (planta de condicionantes do PDM) existe e devolveu REN em p7; nos outros lotes está vazia. A DGT não tem REN vetorial do Montijo. Delimitação atual da REN por confirmar.",
+  "Estacionamento: RMUE art. 77.º (edificação) e PDM art. 85.º com Portaria 1182/92, entretanto revogada (loteamento).",
+  "Alteração simplificada do PDM (Aviso 6310/2026/2) só abre procedimento: não altera regras em vigor, conforme o registo da prova anterior; não reverificado.",
+  "Auditoria (Opus 5.5): nível do aglomerado identificado pela localização (geocodificação inversa OpenStreetMap, só como apoio): p1 e p7 em Afonsos/Pegões (nível V), p2 a sul de Foros do Azinhal/Canha (fora das localidades nomeadas: nível V provável), p3 Bairro do Barrão e p6 centro (cidade do Montijo, nível I), p4 Canha (nível III), p5 Jardia (nível IV). Quadros dos arts. 11.º e 18.º conferidos no PDF do DR de 1-2-1997.",
+  "Auditoria: RCM 30/2026 lida no SNIT (DR 1.ª série n.º 36, 20-02-2026; em vigor no dia seguinte; 2 anos prorrogáveis, art. 8.º). Zona 6B: fora das proibições do art. 3.º; parecer vinculativo da ANAC (art. 5.º n.º 1); superfície horizontal à cota de 190 m.",
+  "Auditoria: REN do Montijo. O registo de lacunas do repositório (linha Montijo, 2026-12-17) indica que o Edital 1091/2026 (ponto 2.4.2) refere que o PDM não dispunha de carta da REN homologada e que a camada 266 repete os polígonos de 1997. Por isso a «REN» de p7 e a ausência de REN nos outros lotes ficam ambas por confirmar na CCDR LVT/câmara (texto do edital não lido pelo auditor)."
+ ],
+ "lotes": [
+  {
+   "id": "montijo-p1",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável) · Espaço urbanizável · Área urbanizável mista (CRUS: «Área urbanizável mista habitacional e equipamento industrial»)",
+    "fonte": "CRUS fid 15711 «Espaço urbanizável - Área urbanizável mista habitacional e equipamento industrial», categoria «Não Atribuída», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Sem categorias e zonas delimitadas aplicam-se os parâmetros de área urbanizável mista (art. 17.º n.º 3). Quadro do art. 18.º, nível V (Afonsos, Pegões): densidade global 15 fogos/ha, densidade líquida 20 fogos/ha, ocupação 0,25, IUS de urbanização 0,40; lote de habitação coletiva IUS 1,5, ocupação 0,60, 3 pisos; moradia isolada IUS 1,0, 3 pisos. Em loteamento com menos de 0,5 ha só se aplica a ocupação 0,25 (art. 18.º n.º 2 com art. 11.º n.º 2 a)). 150 m² = 1 fogo. Respeitar o art. 12.º n.os 1 a 8 (art. 19.º).",
+    "artigos": [
+     "17.º n.º 3",
+     "18.º",
+     "19.º",
+     "12.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Medidas preventivas do novo aeroporto (RCM 30/2026) · «Zona 6B» (proteção da superfície horizontal externa) · 2 000 m² (100 %): não é zona de proibição (art. 3.º só lista as zonas 1, 5L, 5M, 5N, 5AA, 5BB e 5CC); loteamento, obras de urbanização, construção, ampliação, alteração e reconstrução ficam sujeitos a parecer vinculativo da ANAC (art. 5.º n.º 1), sem retirar área; condicionante da zona 6B: superfície horizontal à cota de 190 m (anexo II); vigora 2 anos desde 21-02-2026, prorrogável (art. 8.º).",
+     "Perigosidade de incêndio rural · «Muito Baixa» · 100 %: sem efeito restritivo por si.",
+     "Vizinhança de espaço agrícola não incluído na RAN a 10,4 m: sem incidência no lote."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "RAN (DGT e camada municipal sig-267)",
+     "REN (camada municipal sig-266 da planta de condicionantes do PDM, vazia; DGT sem cobertura vetorial)",
+     "servidão aeronáutica",
+     "rodovia"
+    ],
+    "por_confirmar": [
+     "nível do aglomerado e zona programada/não programada (art. 17.º)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "800 m² de área de pavimento (IUS de urbanização 0,40, nível V) e no máximo 3 fogos (densidade global 15 fogos/ha × 0,2 ha). Em loteamento < 0,5 ha só vale a ocupação 0,25: 500 m² de implantação × 3 pisos = 1 500 m². Condicional à confirmação do nível (V) e da zona e ao parecer da ANAC.",
+    "calculo": "0,40 × 2000 = 800 m²; 15 × 0,2 = 3 fogos; 0,25 × 2000 × 3 = 1500 m²"
+   },
+   "estacionamento": {
+    "resposta": "Edificação (RMUE art. 77.º): habitação unifamiliar/bifamiliar 1 lugar por fogo (n.º 1); habitação coletiva 1 lugar por fogo e 2 se T4 ou superior (n.º 2), no interior do edifício ou parcela (privativos, sem lugares públicos adicionais). Em loteamento (PDM art. 85.º) valem os mínimos da Portaria 1182/92, com repartição habitação 0,60 privado / 0,40 público (lugares públicos incluídos no total, n.os 3 e 4). A Portaria 1182/92 foi revogada: na falta de parâmetros próprios aplicam-se supletivamente os mínimos da Portaria 216-B/2008 na redação da Portaria 75/2024 (art. 3.º desta), com +20 % para estacionamento público (leitura do auditor, a confirmar na câmara).",
+    "artigos": [
+     "77.º do RMUE",
+     "85.º do PDM"
+    ]
+   },
+   "reuniao_camara": "recomendada (nível do aglomerado; urbanizável sem zona delimitada; medidas preventivas do aeroporto)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "17.º n.º 3",
+     "trecho": "os parâmetros a observar na urbanização do espaço urbanizável são os correspondentes a área urbanizável mista"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "18.º n.º 1, quadro, linha 1.4",
+     "trecho": "0,80 0,60 0,50 0,45 0,40"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1 a)",
+     "trecho": "150 m2 = 1 fogo"
+    },
+    {
+     "fonte": "RCM 30/2026",
+     "artigo": "5.º n.º 1",
+     "trecho": "estão sujeitas a parecer vinculativo da ANAC as operações urbanísticas previstas nas alíneas a) e c) do artigo 2.º"
+    },
+    {
+     "fonte": "RMUE Montijo (Edital 242/2018, versão de 1-3-2018; Edital 1926/2023 só acrescenta o n.º 7 d))",
+     "artigo": "77.º n.º 2",
+     "trecho": "um lugar de estacionamento por fogo e dois lugares de estacionamento sempre que os fogos tiverem uma tipologia igual ou superior a T4"
+    },
+    {
+     "fonte": "RCM 15/97, PDF do DR (1-2-1997), art. 18.º, quadro",
+     "artigo": "18.º n.º 1",
+     "trecho": "1.4 — Índice de utilização máximo ... 0,80 0,60 0,50 0,45 0,40 (níveis I a V); 1.1 — Densidade global máxima ... 50 40 30 20 15 fog./ha"
+    }
+   ],
+   "duvidas": [
+    "Nível do aglomerado e zona P/C/R (plantas F.1 e das áreas urbanas) não consultados: assumida a zona mista por defeito (art. 17.º n.º 3).",
+    "A leitura do art. 18.º n.º 2 (só ocupação em loteamento < 0,5 ha) não é inequívoca: dei os dois limites.",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara.",
+    "Nível V deduzido da localização (Afonsos, Pegões); confirmar na planta F.1."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "regras/capacidade: nível III (Canha) → nível V: o lote fica em Afonsos (Pegões), que o art. 18.º n.º 1 d) põe no nível V; IUS 0,50 → 0,40 e 1 000 m² → 800 m²; fogos ≈ 6 → máx. 3 (15 fogos/ha × 0,2 ha) (RCM 15/97, quadro do art. 18.º, PDF do DR)",
+     "condicionantes: acrescentada a cota de 190 m da zona 6B e a vigência de 2 anos (RCM 30/2026, anexo II e art. 8.º)",
+     "estacionamento: aplicação supletiva da Portaria 216-B/2008 (red. 75/2024) em loteamento"
+    ],
+    "nota": "Zona 6B confirmada no texto da RCM 30/2026: parecer vinculativo da ANAC, sem proibição."
+   }
+  },
+  {
+   "id": "montijo-p2",
+   "tipo": "urbano consolidado",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano · Área urbanizada mista (CRUS: «Área urbanizada mista habitacional e equipamento industrial»)",
+    "fonte": "CRUS fid 15401 «Espaço urbano - Área urbanizada mista habitacional e equipamento industrial», categoria «Não Atribuída», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Sem delimitação de zona e nível: área urbanizada mista/zona a preservar (art. 10.º n.º 3). Para edificação em lote com logradouro (quadro do art. 11.º, linhas 2.1 a 2.3, iguais nos níveis II a V): ocupação 0,60, utilização 1,50, 3 pisos. Em loteamento < 0,5 ha só valem as linhas 1.3 e 1.5 (níveis II/III: 0,40 e 3 pisos; níveis IV/V: 0,35 e 3). Alinhamento e altura da envolvente (art. 12.º n.º 1).",
+    "artigos": [
+     "10.º n.º 3",
+     "11.º n.os 1 e 2",
+     "12.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Medidas preventivas do novo aeroporto (RCM 30/2026) · «Zona 6B» (proteção da superfície horizontal externa) · 600 m² (100 %): não é zona de proibição (art. 3.º só lista as zonas 1, 5L, 5M, 5N, 5AA, 5BB e 5CC); loteamento, obras de urbanização, construção, ampliação, alteração e reconstrução ficam sujeitos a parecer vinculativo da ANAC (art. 5.º n.º 1), sem retirar área; condicionante da zona 6B: superfície horizontal à cota de 190 m (anexo II); vigora 2 anos desde 21-02-2026, prorrogável (art. 8.º).",
+     "Perigosidade de incêndio rural · «Baixa» em 493,5 m² e sem classe em 106,5 m²: sem efeito restritivo por si."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "RAN",
+     "REN (camada municipal sig-266 da planta de condicionantes do PDM, vazia; DGT sem cobertura vetorial)",
+     "servidão aeronáutica",
+     "rodovia"
+    ],
+    "por_confirmar": [
+     "nível do aglomerado e zona P/C/R"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "900 m² de área de pavimento (índice 2.2 = 1,50, zona P por defeito; ≈ 6 fogos), 3 pisos; em loteamento < 0,5 ha só a ocupação 0,40 × 3 pisos = 720 m² (níveis II/III) ou 0,35 × 3 = 630 m² (níveis IV/V). O local não é a cidade do Montijo (nível I). Zona R delimitada reduziria a 600 m². Condicional a nível/zona e ao parecer da ANAC.",
+    "calculo": "1,50 × 600 = 900 m²; 0,40 × 600 × 3 = 720 m²; 0,35 × 600 × 3 = 630 m²; 900 / 150 = 6 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Edificação (RMUE art. 77.º): habitação unifamiliar/bifamiliar 1 lugar por fogo (n.º 1); habitação coletiva 1 lugar por fogo e 2 se T4 ou superior (n.º 2), no interior do edifício ou parcela (privativos, sem lugares públicos adicionais). Em loteamento (PDM art. 85.º) valem os mínimos da Portaria 1182/92, com repartição habitação 0,60 privado / 0,40 público (lugares públicos incluídos no total, n.os 3 e 4). A Portaria 1182/92 foi revogada: na falta de parâmetros próprios aplicam-se supletivamente os mínimos da Portaria 216-B/2008 na redação da Portaria 75/2024 (art. 3.º desta), com +20 % para estacionamento público (leitura do auditor, a confirmar na câmara).",
+    "artigos": [
+     "77.º do RMUE",
+     "85.º do PDM"
+    ]
+   },
+   "reuniao_camara": "recomendada (zona/nível do aglomerado; medidas preventivas do aeroporto)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "10.º n.º 3",
+     "trecho": "os parâmetros a observar na urbanização do espaço urbano são os correspondentes a área urbanizada mista/zona a preservar"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1, quadro, linha 2.2",
+     "trecho": "2,40 3,00 1,00 1,50 1,50 1,00 1,50 1,50 1,00"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1 d)",
+     "trecho": "só se aplicam quando da constituição de lotes com logradouro"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 2 a)",
+     "trecho": "Em operação de loteamento urbano com área inferior a 0,5 ha apenas deverão aplicar-se os parâmetros 1.3 e 1.5 do quadro n.º 1"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1 a)",
+     "trecho": "150 m2 = 1 fogo"
+    },
+    {
+     "fonte": "RCM 30/2026",
+     "artigo": "5.º n.º 1",
+     "trecho": "estão sujeitas a parecer vinculativo da ANAC as operações urbanísticas previstas nas alíneas a) e c) do artigo 2.º"
+    }
+   ],
+   "duvidas": [
+    "Nível do aglomerado e zona P/C/R (plantas F.1 e das áreas urbanas) não consultados: assumida a zona P por defeito (art. 10.º n.º 3).",
+    "Nível exato do aglomerado não identificado (II a V dão o mesmo índice 2.2).",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "condicionantes: cota de 190 m e vigência da zona 6B (RCM 30/2026)",
+     "estacionamento: aplicação supletiva da Portaria 216-B/2008 em loteamento"
+    ],
+    "nota": "Quadro do art. 11.º conferido no DR: índice 2.2 = 1,50 (P) nos níveis II a V; loteamento < 0,5 ha: 0,40/3 pisos (II–III) ou 0,35/3 (IV–V). Localização a sul de Foros do Azinhal (Canha), fora das localidades nomeadas: nível V provável, o que dá 900 m² (edificação) ou 630 m² (loteamento < 0,5 ha)."
+   }
+  },
+  {
+   "id": "montijo-p3",
+   "tipo": "urbano consolidado",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano · Área urbanizada mista (CRUS: «Área urbanizada mista habitacional e equipamento industrial»)",
+    "fonte": "CRUS fid 15783 «Espaço urbano - Área urbanizada mista habitacional e equipamento industrial», categoria «Não Atribuída», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Sem delimitação de zona e nível: área urbanizada mista/zona a preservar (art. 10.º n.º 3). Edificação em lote com logradouro (art. 11.º, linhas 2.1 a 2.3): nível I 0,60, 2,40, 4 pisos; níveis II a V 0,60, 1,50, 3 pisos. Loteamento < 0,5 ha: só linhas 1.3 e 1.5 (nível I zona P 0,60 e 4 pisos).",
+    "artigos": [
+     "10.º n.º 3",
+     "11.º n.os 1 e 2",
+     "12.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural · sem classe atribuída · 100 %: sem efeito restritivo por si."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "RAN",
+     "REN (camada municipal sig-266 da planta de condicionantes do PDM, vazia; DGT sem cobertura vetorial)",
+     "servidão aeronáutica (DGT)",
+     "rodovia",
+     "medidas preventivas do aeroporto (camada vazia)"
+    ],
+    "por_confirmar": [
+     "nível do aglomerado (a 2 km a leste do centro do Montijo: cidade/nível I ou aglomerado vizinho)",
+     "zona P/C/R",
+     "art. 12.º n.º 7 (servidão da BA6 na cidade) e n.º 8 (cheias do Tejo) se estiver na cidade"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "5 040 m² de área de pavimento se for nível I zona P, o mais provável (Bairro do Barrão, cidade do Montijo): 2,40 × 2 100, 4 pisos, ≈ 33 fogos. Zona C daria 3,00 (6 300 m²) e zona R 1,00 (2 100 m²). Se o lote estiver fora da cidade (níveis II a V): 3 150 m² (1,50). Condicional ao nível e à zona.",
+    "calculo": "1,50 × 2100 = 3150 m²; 2,40 × 2100 = 5040 m²; 3150 / 150 = 21 fogos; 5040 / 150 = 33,6 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Edificação (RMUE art. 77.º): habitação unifamiliar/bifamiliar 1 lugar por fogo (n.º 1); habitação coletiva 1 lugar por fogo e 2 se T4 ou superior (n.º 2), no interior do edifício ou parcela (privativos, sem lugares públicos adicionais). Em loteamento (PDM art. 85.º) valem os mínimos da Portaria 1182/92, com repartição habitação 0,60 privado / 0,40 público (lugares públicos incluídos no total, n.os 3 e 4). A Portaria 1182/92 foi revogada: na falta de parâmetros próprios aplicam-se supletivamente os mínimos da Portaria 216-B/2008 na redação da Portaria 75/2024 (art. 3.º desta), com +20 % para estacionamento público (leitura do auditor, a confirmar na câmara).",
+    "artigos": [
+     "77.º do RMUE",
+     "85.º do PDM"
+    ]
+   },
+   "reuniao_camara": "recomendada (nível e zona do aglomerado por confirmar)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "10.º n.º 3",
+     "trecho": "os parâmetros a observar na urbanização do espaço urbano são os correspondentes a área urbanizada mista/zona a preservar"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1, quadro, linha 2.2",
+     "trecho": "2,40 3,00 1,00 1,50 1,50 1,00 1,50 1,50 1,00"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1 d)",
+     "trecho": "só se aplicam quando da constituição de lotes com logradouro"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1 a)",
+     "trecho": "150 m2 = 1 fogo"
+    },
+    {
+     "fonte": "RMUE Montijo (Edital 242/2018, versão de 1-3-2018; Edital 1926/2023 só acrescenta o n.º 7 d))",
+     "artigo": "77.º n.º 1",
+     "trecho": "Nos edifícios para habitação unifamiliar e bifamiliar, deve ser criada uma área de parqueamento"
+    }
+   ],
+   "duvidas": [
+    "Nível do aglomerado e zona P/C/R (plantas F.1 e das áreas urbanas) não consultados: assumida a zona P por defeito (art. 10.º n.º 3).",
+    "Pertença à cidade do Montijo (nível I) não confirmada; o intervalo de capacidade vem daí.",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "capacidade: valor principal 3 150 m² (níveis II–V) → 5 040 m² (nível I, zona P): o lote fica no Bairro do Barrão/Cova da Loba, freguesia de Montijo e Afonsoeiro, dentro da cidade do Montijo (nível I, art. 11.º n.º 1 c)); quadro do art. 11.º conferido no DR"
+    ],
+    "nota": "Pertença ao perímetro da cidade deduzida da localização; confirmar na planta F.1."
+   }
+  },
+  {
+   "id": "montijo-p4",
+   "tipo": "atividades económicas",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano · Área urbanizada mista (CRUS: «Área urbanizada mista habitacional e equipamento industrial»); o lote não está em espaço industrial",
+    "fonte": "CRUS fid 15635 «Espaço urbano - Área urbanizada mista habitacional e equipamento industrial», categoria «Não Atribuída», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Uso industrial/logístico em espaço urbano misto: o quadro do art. 11.º não tem linha para indústria e os parâmetros do art. 23.º (índice de ocupação 0,50, volumétrico 5 m³/m², impermeabilização 0,60) só valem no espaço industrial. A indústria em área mista só é compatível se for das classes C/D sem incómodos (art. 9.º d.1) e está limitada a impermeabilização 0,60 e 3 ha (art. 12.º n.º 4).",
+    "artigos": [
+     "9.º",
+     "12.º n.º 4",
+     "23.º (só espaço industrial)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Medidas preventivas do novo aeroporto (RCM 30/2026) · «Zona 6B» (proteção da superfície horizontal externa) · 2 100 m² (100 %): não é zona de proibição (art. 3.º só lista as zonas 1, 5L, 5M, 5N, 5AA, 5BB e 5CC); loteamento, obras de urbanização, construção, ampliação, alteração e reconstrução ficam sujeitos a parecer vinculativo da ANAC (art. 5.º n.º 1), sem retirar área; condicionante da zona 6B: superfície horizontal à cota de 190 m (anexo II); vigora 2 anos desde 21-02-2026, prorrogável (art. 8.º).",
+     "Regime florestal de simples polícia (planta de condicionantes do PDM, camada municipal sig-270, código FSP; art. 63.º) · 2 100 m² (100 %): condicionante de parecer da entidade florestal (a camada DGT «regime florestal» está vazia: discrepância).",
+     "Perigosidade de incêndio rural · «Muito Baixa» · 100 %: sem efeito restritivo por si.",
+     "Vizinhança de espaço florestal de produção a 7,2 m."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "RAN",
+     "REN (camada municipal sig-266 da planta de condicionantes do PDM, vazia; DGT sem cobertura vetorial)",
+     "servidão aeronáutica",
+     "rodovia"
+    ],
+    "por_confirmar": [
+     "nível/zona do aglomerado",
+     "compatibilidade da classe industrial com a área mista"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: o PDM não dá índice de construção para indústria em espaço urbano misto. Único limite numérico: impermeabilização máxima 0,60 (1 260 m² impermeabilizados), não é área de construção.",
+    "calculo": "0,60 × 2100 = 1260 m² de impermeabilização máxima (limite do art. 12.º n.º 4)"
+   },
+   "estacionamento": {
+    "resposta": "Edificação de indústria/armazenagem (RMUE art. 77.º n.º 4): 1 lugar de ligeiros por 150 m² de área bruta de construção e 0,5 lugares de pesados por 500 m², no interior do edifício ou parcela (privativos). Em loteamento (PDM art. 85.º): Portaria 1182/92, repartição indústria 0,70 privado / 0,30 público (públicos incluídos no total). A Portaria 1182/92 foi revogada: na falta de parâmetros próprios aplicam-se supletivamente os mínimos da Portaria 216-B/2008 na redação da Portaria 75/2024 (art. 3.º desta), com +20 % para estacionamento público (leitura do auditor, a confirmar na câmara).",
+    "artigos": [
+     "77.º n.º 4 do RMUE",
+     "85.º do PDM"
+    ]
+   },
+   "reuniao_camara": "sim (indústria em área urbanizada mista sem parâmetros; regime florestal; medidas preventivas do aeroporto)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "12.º n.º 4",
+     "trecho": "É interdito o licenciamento de estabelecimento industrial que ocupe uma área de terreno superior a 3,0 ha ou com um índice de impermeabilização superior a 0,60 da área do lote"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "23.º n.º 1",
+     "trecho": "Os parâmetros a observar na urbanização de área industrial proposta ou na área industrial existente não abrangida por alvará de loteamento"
+    },
+    {
+     "fonte": "RMUE Montijo (Edital 242/2018, versão de 1-3-2018; Edital 1926/2023 só acrescenta o n.º 7 d))",
+     "artigo": "77.º n.º 4",
+     "trecho": "1 lugar de estacionamento para veículos ligeiros por cada 150 m2 de área bruta de construção"
+    },
+    {
+     "fonte": "RCM 30/2026",
+     "artigo": "5.º n.º 1",
+     "trecho": "estão sujeitas a parecer vinculativo da ANAC as operações urbanísticas previstas nas alíneas a) e c) do artigo 2.º"
+    }
+   ],
+   "duvidas": [
+    "O CRUS dá área mista e não industrial: o uso industrial pode nem ser admitido (art. 9.º a) não lista indústria); só um parecer da câmara fecha.",
+    "Discrepância regime florestal: camada municipal FSP 100 % vs DGT vazia.",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "condicionantes: cota de 190 m e vigência da zona 6B (RCM 30/2026)",
+     "estacionamento: aplicação supletiva da Portaria 216-B/2008 em loteamento"
+    ],
+    "nota": "Art. 9.º a) não lista indústria na área urbanizada mista; art. 12.º n.º 4 (impermeabilização 0,60, 3 ha) e RMUE art. 77.º n.º 4 (1 ligeiro/150 m² e 0,5 pesados/500 m²) conferidos no texto. Local em Canha (nível III), sem efeito porque não há índice para indústria."
+   }
+  },
+  {
+   "id": "montijo-p5",
+   "tipo": "urbano com condicionante",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano · Área urbanizada mista (CRUS: «Área urbanizada mista habitacional e equipamento industrial»), com RAN sobreposta",
+    "fonte": "CRUS fid 15304 «Espaço urbano - Área urbanizada mista habitacional e equipamento industrial», categoria «Não Atribuída», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Parâmetros urbanos como em p2/p3 (art. 10.º n.º 3 e quadro do art. 11.º), mas o lote está 100 % em RAN, que prevalece: aplica-se o regime da RAN (art. 62.º remete para a lei geral).",
+    "artigos": [
+     "10.º n.º 3",
+     "11.º",
+     "62.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN · 600 m² (100 %) nos factos DGT (RCM 15/97) e 599,8 m² na camada municipal sig-267: regime da RAN, construção só nos casos que o regime admite; vizinhança de espaço agrícola da RAN a 5,3 m.",
+     "Perigosidade de incêndio rural · «Muito Baixa» em 263,5 m², sem classe em 336,5 m²: sem efeito restritivo por si."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "REN (camada municipal sig-266 da planta de condicionantes do PDM, vazia; DGT sem cobertura vetorial)",
+     "servidão aeronáutica",
+     "rodovia",
+     "medidas preventivas do aeroporto (camada vazia)"
+    ],
+    "por_confirmar": [
+     "compatibilidade entre classe de solo urbano e RAN (a RAN do PDM 1997 pode ter sido sobreposta ao perímetro por imprecisão cartográfica)",
+     "nível e zona do aglomerado"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "0 m² de construção nova enquanto a RAN incidir no lote. Se a RAN for excluída/desafetada ou o uso for admitido pelo regime da RAN: 900 m² (índice 1,50, nível IV, Jardia, zona P; ≈ 6 fogos); em loteamento < 0,5 ha, 0,35 × 3 pisos = 630 m².",
+    "calculo": "1,50 × 600 = 900 m²; 0,35 × 600 × 3 = 630 m²; RAN 600 m² / 600 m²"
+   },
+   "estacionamento": {
+    "resposta": "Edificação (RMUE art. 77.º): habitação unifamiliar/bifamiliar 1 lugar por fogo (n.º 1); habitação coletiva 1 lugar por fogo e 2 se T4 ou superior (n.º 2), no interior do edifício ou parcela (privativos, sem lugares públicos adicionais). Em loteamento (PDM art. 85.º) valem os mínimos da Portaria 1182/92, com repartição habitação 0,60 privado / 0,40 público (lugares públicos incluídos no total, n.os 3 e 4). A Portaria 1182/92 foi revogada: na falta de parâmetros próprios aplicam-se supletivamente os mínimos da Portaria 216-B/2008 na redação da Portaria 75/2024 (art. 3.º desta), com +20 % para estacionamento público (leitura do auditor, a confirmar na câmara).",
+    "artigos": [
+     "77.º do RMUE",
+     "85.º do PDM"
+    ]
+   },
+   "reuniao_camara": "sim (urbano com RAN a 100 %)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "10.º n.º 3",
+     "trecho": "os parâmetros a observar na urbanização do espaço urbano são os correspondentes a área urbanizada mista/zona a preservar"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1, quadro, linha 2.2",
+     "trecho": "2,40 3,00 1,00 1,50 1,50 1,00 1,50 1,50 1,00"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "62.º",
+     "trecho": "Referência do local sujeito a servidão - reserva agrícola do município do Montijo"
+    }
+   ],
+   "duvidas": [
+    "Regime da RAN lido só por remissão (DL 73/2009 não consultado).",
+    "Nível do aglomerado e zona P/C/R (plantas F.1 e das áreas urbanas) não consultados: assumida a zona P por defeito (art. 10.º n.º 3).",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "capacidade: retirada a hipótese de nível I (1 440 m²): o lote fica na Jardia, nível IV (art. 11.º n.º 1 c)); valor 900 m² mantido e acrescentado o limite de loteamento < 0,5 ha (630 m²), quadro do art. 11.º no DR"
+    ],
+    "nota": "RAN a 100 % confirmada nas duas fontes (DGT RCM 15/97 e sig-267)."
+   }
+  },
+  {
+   "id": "montijo-p6",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano · Área urbanizada mista (CRUS: «Área urbanizada mista habitacional e equipamento industrial»)",
+    "fonte": "CRUS fid 15444 «Espaço urbano - Área urbanizada mista habitacional e equipamento industrial», categoria «Não Atribuída», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Cidade do Montijo (nível I; localização central a oeste): sem zona delimitada aplica-se a zona P (art. 10.º n.º 3): edificação em lote com logradouro ocupação 0,60, utilização 2,40, 4 pisos; loteamento < 0,5 ha só ocupação 0,60 e 4 pisos. Na cidade abrangida pela servidão da BA6 observa-se o seu condicionamento (art. 12.º n.º 7).",
+    "artigos": [
+     "10.º n.º 3",
+     "11.º",
+     "12.º n.º 7"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Base Aérea n.º 6 / Aeródromo do Montijo (D 42090) · «área de desobstrução» · 801,9 m² (92 %): limites de altura/obstáculos, parecer da entidade militar; o art. 12.º n.º 7 do PDM remete para ela.",
+     "Perigosidade de incêndio rural · «Baixa» em 43,5 m², sem classe em 831,5 m²: sem efeito restritivo por si."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "RAN",
+     "REN (camada municipal sig-266 da planta de condicionantes do PDM, vazia; DGT sem cobertura vetorial)",
+     "rodovia",
+     "medidas preventivas do aeroporto (camada vazia)"
+    ],
+    "por_confirmar": [
+     "zona P/C/R",
+     "cota máxima da servidão D 42090",
+     "leito de cheia do Tejo (art. 12.º n.º 8; camada APA vazia)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "2 100 m² de área de pavimento (índice 2,40, zona P por defeito, 4 pisos; ≈ 14 fogos). Zona C: 3,00 (2 625 m², 5 pisos); zona R: 1,00 (875 m²). Condicional à zona e à cota máxima da servidão da BA6.",
+    "calculo": "2,40 × 875 = 2100 m²; 0,60 × 875 × 4 = 2100 m²; 3,00 × 875 = 2625 m²; 2100 / 150 = 14 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Edificação (RMUE art. 77.º): habitação unifamiliar/bifamiliar 1 lugar por fogo (n.º 1); habitação coletiva 1 lugar por fogo e 2 se T4 ou superior (n.º 2), no interior do edifício ou parcela (privativos, sem lugares públicos adicionais). Em loteamento (PDM art. 85.º) valem os mínimos da Portaria 1182/92, com repartição habitação 0,60 privado / 0,40 público (lugares públicos incluídos no total, n.os 3 e 4). A Portaria 1182/92 foi revogada: na falta de parâmetros próprios aplicam-se supletivamente os mínimos da Portaria 216-B/2008 na redação da Portaria 75/2024 (art. 3.º desta), com +20 % para estacionamento público (leitura do auditor, a confirmar na câmara).",
+    "artigos": [
+     "77.º do RMUE",
+     "85.º do PDM"
+    ]
+   },
+   "reuniao_camara": "recomendada (zona P/C/R e servidão da BA6)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "10.º n.º 3",
+     "trecho": "os parâmetros a observar na urbanização do espaço urbano são os correspondentes a área urbanizada mista/zona a preservar"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1, quadro, linha 2.2",
+     "trecho": "2,40 3,00 1,00 1,50 1,50 1,00 1,50 1,50 1,00"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "12.º n.º 7",
+     "trecho": "Na cidade do Montijo abrangida pela servidão da BA 6 terá de se observar o condicionamento imposto por essa servidão."
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "11.º n.º 1 a)",
+     "trecho": "150 m2 = 1 fogo"
+    }
+   ],
+   "duvidas": [
+    "Nível do aglomerado e zona P/C/R (plantas F.1 e das áreas urbanas) não consultados: assumida a zona P por defeito (art. 10.º n.º 3).",
+    "Pertença ao nível I deduzida pela localização no centro do Montijo.",
+    "Cota máxima da servidão D 42090 não verificada.",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "estacionamento: aplicação supletiva da Portaria 216-B/2008 em loteamento"
+    ],
+    "nota": "Cidade do Montijo (nível I) confirmada pela localização; 2,40 × 875 = 2 100 m² conferido no quadro do art. 11.º. Art. 12.º n.º 7 (BA6) conferido."
+   }
+  },
+  {
+   "id": "montijo-p7",
+   "tipo": "solo rústico",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaço florestal · Área de floresta de produção",
+    "fonte": "CRUS fid 15721 «Espaço florestal - Área de floresta de produção», categoria «Espaço Florestal», PDM 1997 (depósito 03.15.07.00/OA-96.PD)"
+   },
+   "regras": {
+    "resposta": "Espaço florestal: sem loteamento; excecionalmente habitação do proprietário, equipamento, hoteleiro e apoio florestal em parcela com pelo menos 4 ha e sem REN, regime hídrico ou outra restrição que o contrarie (índice 0,005 habitação, 0,025 outras). O lote (2 000 m²) tem 0,2 ha e 92 % de REN: não cumpre. Art. 36.º n.º 5 remete para o art. 31.º n.º 6 só se a parcela tiver arruamento e redes públicas à data do PDM e fora da RAN (parcela ≥ 1 000 m², frente 20 m, habitação até 300 m²), mas o n.º 3 de 4 ha e as restrições de REN e RAN continuam a travar.",
+    "artigos": [
+     "35.º",
+     "36.º n.os 1 a 5",
+     "31.º n.º 6"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (camada municipal sig-266, planta de condicionantes de 1997) · 1 845,9 m² (92 %): se em vigor, impede o licenciamento pelo art. 36.º n.º 3; carta da REN sem homologação confirmada (Edital 1091/2026, segundo o registo de lacunas): por confirmar na CCDR LVT.",
+     "RAN · 906,9 m² (45 %) nos factos DGT e 710,8 m² (36 %) na camada municipal sig-267: regime da RAN; discrepância entre fontes.",
+     "Medidas preventivas do novo aeroporto (RCM 30/2026) · «Zona 6B» (proteção da superfície horizontal externa) · 2 000 m² (100 %): não é zona de proibição (art. 3.º só lista as zonas 1, 5L, 5M, 5N, 5AA, 5BB e 5CC); loteamento, obras de urbanização, construção, ampliação, alteração e reconstrução ficam sujeitos a parecer vinculativo da ANAC (art. 5.º n.º 1), sem retirar área; condicionante da zona 6B: superfície horizontal à cota de 190 m (anexo II); vigora 2 anos desde 21-02-2026, prorrogável (art. 8.º).",
+     "Estrada Nacional EN4 (DL 222/98) · 36,4 m²: faixa non aedificandi/parecer da entidade da via.",
+     "Perigosidade de incêndio rural · «Muito Baixa» · 100 %: sem efeito restritivo por si.",
+     "Vizinhança de espaço agrícola da RAN a 11,4 m."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "captações (camada municipal)",
+     "defesa militar",
+     "ferrovia/rede elétrica",
+     "servidão aeronáutica (DGT)"
+    ],
+    "por_confirmar": [
+     "delimitação atual da REN (a do PDM de 1997 pode ter sido revista)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás de loteamento).",
+    "pedir": "Informação de alvará de loteamento, nível do aglomerado e zona P/C/R à Câmara Municipal do Montijo"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova: a parcela (2 000 m² = 0,2 ha) fica abaixo de 4 ha (art. 36.º n.º 3) e está 92 % em REN; o art. 36.º n.º 1 não admite loteamento e só habitação do proprietário é excecional.",
+    "calculo": "2000 m² < 40000 m² (4 ha); REN 1845,9 / 2000 = 92 %"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável (habitação não admissível). Para habitação, valeria RMUE art. 77.º n.os 1 e 2 (1 lugar por fogo; 2 se T4+).",
+    "artigos": [
+     "77.º do RMUE"
+    ]
+   },
+   "reuniao_camara": "sim (rústico com REN e RAN; medidas preventivas do aeroporto)",
+   "citacoes": [
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "36.º n.º 3",
+     "trecho": "deve ter área igual ou superior a 4 ha e não deve estar condicionada por regime, servidão ou restrição que o contrarie, designadamente REN e regime hídrico"
+    },
+    {
+     "fonte": "PDM Montijo (RCM 15/97)",
+     "artigo": "36.º n.º 1",
+     "trecho": "No espaço florestal não é admitido, nos termos da lei geral, o licenciamento de loteamento urbano."
+    },
+    {
+     "fonte": "RCM 30/2026",
+     "artigo": "5.º n.º 1",
+     "trecho": "estão sujeitas a parecer vinculativo da ANAC as operações urbanísticas previstas nas alíneas a) e c) do artigo 2.º"
+    }
+   ],
+   "duvidas": [
+    "Alteração do art. 36.º pelo Aviso 1076/2015 só acrescentou a alínea i) do n.º 4 (exploração agropecuária), irrelevante aqui; texto base lido no repositório.",
+    "REN e RAN: duas fontes discrepam nas áreas.",
+    "Loteamento: o art. 85.º n.º 1 remete para a Portaria 1182/92, revogada; aplicação supletiva da Portaria 216-B/2008 (red. Portaria 75/2024) por confirmar na câmara."
+   ],
+   "auditoria": {
+    "auditor": "Claude (Opus 5.5), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "condicionantes: REN marcada como por confirmar (carta de 1997 sem homologação confirmada) e cota/vigência da zona 6B (RCM 30/2026)"
+    ],
+    "nota": "Arts. 36.º e 31.º n.º 6 conferidos no texto (o Aviso 1076/2015 só acrescentou a alínea i) do n.º 4). Mesmo sem REN, 0,2 ha < 4 ha (art. 36.º n.º 3); a via do art. 36.º n.º 5 → 31.º n.º 6 (≥ 1 000 m², frente 20 m, máx. 300 m² de habitação) exige parcela servida por arruamento e redes e não abrangida pela RAN (36–45 % do lote em RAN): por isso 0 m² mantém-se, com essa reserva."
+   }
+  }
+ ]
+}

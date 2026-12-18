@@ -1,0 +1,550 @@
+[
+ {
+  "caso": "1a",
+  "concelho": "Montijo",
+  "designacao": "Espaço urbano verde - Área verde de protecção e enquadramento (VP) e Área verde pública e verde urbano equipado (VE)",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo",
+    "outro / a definir"
+   ],
+   "texto": "Nenhuma edificação nem infra-estrutura urbanística é autorizada no espaço verde urbano e o loteamento e a construção estão interditos (art. 20.º, n.º 2).",
+   "admite": "na área verde agrícola (VA), a edificação excecional do art. 31.º (ver caso 1b)"
+  },
+  "citacao": "Art. 20.º, n.º 2: «É constituído pela área onde não é autorizada a construção de infra-estruturas urbanísticas nem de edificações e consequentemente onde é interdito o licenciamento municipal de loteamento urbano e de construção.» N.º 3, al. b): «Área verde de protecção e enquadramento (VP) - correspondente ao espaço verde urbano de protecção e ou estabilização de: encostas, cursos de água, zonas ameaçadas pelas cheias, [...]». N.º 3, al. c): «Área verde agrícola (VA) - [...] onde se admite como excepção o licenciamento de edificação conforme o estabelecido no artigo 31.º»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305 ; PDF https://dre.pt/application/conteudo/570305 ; /home/user/consulta-de-solo/data/legal-sections/15-1997-570305.json (art. 20)",
+  "confianca": "alto",
+  "notas": "A proibição vale para VP e VE (n.º 2 aplica-se a todo o espaço verde urbano; a exceção do n.º 3 c) só nomeia a VA). Versão: RCM 15/97, única alteração conhecida (Aviso 1076/2015) só toca nos arts. 31.º, 32.º e 36.º; o Aviso-extrato 6310/2026 (alteração simplificada dos arts. 11.º e 18.º) não foi lido e não toca no art. 20.º. Alterações posteriores não confirmadas por pesquisa exaustiva no DR (página de modificações exige JavaScript). Regex sugerida: area verde de protecc?ao e enquadramento$ e area verde publica e verde urbano equipado$ (a designação CRUS pode vir com a grafia «protecção»; normalizar)."
+ },
+ {
+  "caso": "1b",
+  "concelho": "Montijo",
+  "designacao": "Espaço urbano verde - Área verde agrícola (VA)",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica"
+   ],
+   "areaMin": 20000,
+   "salvo": "a exceção do art. 31.º, n.º 6 (via com redes públicas de eletricidade e água já existentes em 1997, parcela com 1 000 m² ou mais e 20 m de frente; até 300 m² de habitação ou 500 m² no total), fora da RAN",
+   "texto": "Na área verde agrícola só se admite, a título excecional, edificação conforme o art. 31.º (art. 20.º, n.º 3, al. c)), que exige parcela com 2 ha ou mais (art. 31.º, n.º 3).",
+   "admite": "habitação do proprietário ou trabalhadores permanentes e apoio à atividade agrícola, nas condições do art. 31.º"
+  },
+  "citacao": "Art. 20.º, n.º 3, al. c): «Área verde agrícola (VA) - correspondente ao espaço verde urbano de utilização agrícola complementar da população residente, onde se admite como excepção o licenciamento de edificação conforme o estabelecido no artigo 31.º» Art. 31.º, n.º 3: «A parcela de terreno onde se pretenda o licenciamento deve ter área igual ou superior a 2 ha e não deve estar condicionada por regime, servidão ou restrição que o contrarie, designadamente REN, regime hídrico e regime do fomento hidroagrícola.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/15-1997-570305 ; /home/user/consulta-de-solo/data/legal-sections/15-1997-570305.json (arts. 20 e 31) ; /home/user/consulta-de-solo/data/legal-sections/1076-2015-66372595.json",
+  "confianca": "medio",
+  "notas": "Reutiliza a regra já existente na app para «área agrícola não incluída na RAN». Confiança média porque o art. 20.º, n.º 3, al. c) remete para o art. 31.º (que fala em «espaço agrícola») sem dizer expressamente que o n.º 3 de 2 ha se aplica à VA. Art. 31.º, n.º 5, al. i) (Aviso 1076/2015) permite dispensar índices para instalações agropecuárias até ocupação 0,20 por deliberação fundamentada; não afeta a habitação. Parcelas em RAN seguem o n.º 4."
+ },
+ {
+  "caso": "2",
+  "concelho": "Montijo",
+  "designacao": "Espaço industrial - Área industrial existente",
+  "tipo": "cenario",
+  "proposta": {
+   "ocupacao": 0.5,
+   "volumetrico": 5,
+   "impermeabilizacao": 0.6,
+   "loteamento": true,
+   "base": "lote",
+   "basis": "Art. 23.º, n.os 1 e 2 (quadro de caracterização, linhas 3, 4 e 5, coluna «AI existente»)",
+   "nota": "Só para área industrial existente não abrangida por alvará de loteamento (art. 23.º, n.º 1). Lote mínimo 800 m², frente 20 m; afastamentos: frente 10 m (ou alinhamento consolidado), tardoz e laterais 5 m (10 m se confinante com área residencial).",
+   "usos": [
+    "industria / logistica",
+    "comercio / servicos"
+   ]
+  },
+  "citacao": "Art. 23.º, n.º 1: «Os parâmetros a observar na urbanização de área industrial proposta ou na área industrial existente não abrangida por alvará de loteamento são referidos no n.º 2, «Quadro de caracterização».» Quadro (texto extraído do PDF do DR, p. 551): «3) Índice de ocupação máximo ... 0,30 [AI proposta] 0,50 [AI existente]; 4) Índice volumétrico máximo ... 3 m3/m2 [AI proposta] 5 m3/m2 [AI existente]; 5) Índice de impermeabilização máximo ... 0,60 0,60». Art. 21.º: destinado a «estabelecimentos e actividades industriais [...] bem como ainda armazéns, serviços e actividades de apoio ou induzidas, comércio grossista e grande superfície comercial».",
+  "fonte": "PDF https://dre.pt/application/conteudo/570305 (descarregado e lido com pdftotext, DR I-B n.º 27, 1-2-1997, p. 551; a página HTML do DR diz «ver documento original» e o JSON do repo não tem o quadro) ; /mnt/project-files/uopg-regras/fontes/tabelas-montijo.md ; /home/user/consulta-de-solo/data/legal-sections/15-1997-570305.json (arts. 21 a 24)",
+  "confianca": "alto",
+  "notas": "Valores confirmam o pedido (0,5 e 5 m³/m²). Na coluna da AI proposta os valores são 0,30 e 3 m³/m². O art. 22.º, n.º 1, al. a) identifica a «Área industrial existente» como a zona de Seixalinho e Afonsoeiro. Dúvida: o n.º 1 fala em «urbanização»; assumi aplicação ao lote em loteamento (loteamento: true). Em lote já abrangido por alvará valem os parâmetros do alvará, não este quadro. Art. 24.º, n.º 2 exige zonas verdes de proteção e enquadramento. Aviso 1076/2015 não toca nestes artigos."
+ },
+ {
+  "caso": "3a",
+  "concelho": "Cascais",
+  "designacao": "Espaço Agrícola de Nível 1",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo"
+   ],
+   "texto": "Em solo rústico são interditas as obras de construção de novas edificações (art. 44.º, n.º 3, al. c)); no espaço agrícola de nível 1 só se admitem construções exclusivamente relacionadas com a atividade agrícola (art. 51.º-B, n.º 2, al. c)).",
+   "admite": "construções de apoio à atividade agrícola e ampliação até 20 % da superfície de pavimento da preexistência legal (art. 51.º-B, n.º 2, al. d))"
+  },
+  "citacao": "Art. 44.º, n.º 3: «Nas áreas de solo rústico, independentemente da categoria ou subcategoria de espaço, são interditas as seguintes ações: a) As operações de loteamento; [...] c) As obras de construção de novas edificações;» N.º 4, al. b): exceciona «As obras com finalidade agrícola, quando comprovadamente integradas na gestão de explorações agrícolas, nomeadamente construções de apoio ou de armazenamento». Art. 51.º-B, n.º 2, al. c): «Obras de construção, conservação, de reconstrução ou de alteração de edificações exclusivamente relacionadas com a atividade agrícola;»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/20120-2023-223078678 ; /home/user/consulta-de-solo/data/legal-sections/20120-2023-223078678.json (arts. 44, 51-A, 51-B)",
+  "confianca": "alto",
+  "notas": "Atenção: «0 m² de construção nova» só é verdade para usos não agrícolas; o apoio agrícola é admitido (sem índice no nível 1). A lista do art. 51.º-B, n.º 2 usa «designadamente», não é fechada, e não foi tratada como proibição: a proibição vem do art. 44.º, n.º 3, al. c). Versão: republicação Aviso 20120/2023 (20-10-2023). Não li o Aviso 15687/2024/2 (correção material, descrito como cartográfico), nem confirmei se já existe regulamento municipal que faça caducar os arts. 120.º a 124.º (estacionamento, irrelevante aqui)."
+ },
+ {
+  "caso": "3b",
+  "concelho": "Cascais",
+  "designacao": "Espaço Agrícola de Nível 2",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo"
+   ],
+   "texto": "Só se admite a construção de edificações para apoio exclusivo às atividades agrícolas e conexas, com índice máximo de 0,05 (art. 51.º-C, n.º 2).",
+   "admite": "edificações de apoio exclusivo à atividade agrícola, índice máximo 0,05"
+  },
+  "citacao": "Art. 51.º-C, n.º 2: «Nesta subcategoria apenas se admite a construção de edificações para apoio exclusivo às atividades agrícolas e conexas, com um índice máximo de 0,05.» N.º 1: «A subcategoria de espaço agrícola de nível 2 corresponde a áreas da Reserva Agrícola Nacional situadas em contexto urbano.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/20120-2023-223078678 ; /home/user/consulta-de-solo/data/legal-sections/20120-2023-223078678.json (art. 51-C e 44)",
+  "confianca": "alto",
+  "notas": "Também vale o art. 44.º, n.º 3, al. c). Para apoio agrícola existe capacidade (0,05), pelo que a prova «0 m²» só se aplica a habitação e usos não agrícolas. Mesma nota de versão do caso 3a."
+ },
+ {
+  "caso": "4",
+  "concelho": "Seixal",
+  "designacao": "Espaço Agrícola ou Florestal (EAF)",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao"
+   ],
+   "areaMin": 20000,
+   "salvo": "legalização de construções existentes à data do PROT-AML (RCM 68/2002, de 8 de abril)",
+   "texto": "A habitação (só do agricultor, até 250 m²) exige parcela com área de intervenção mínima de 20 000 m² e prova de atividade agrícola (art. 30.º, n.º 7, al. c), e n.º 8).",
+   "admite": "outras atividades compatíveis (agroindústria, turismo, lazer) com índice 0,10 e 8 m (art. 30.º, n.os 1 e 7)"
+  },
+  "citacao": "Art. 30.º, n.º 7, al. c): «Habitação do agricultor - até ao máximo de 250 m2 de área de construção, a implantar em parcelas com uma área mínima de intervenção de 20 000 m2, ou inferior em caso de legalização de construções existentes à data da entrada em vigor do Plano Regional de Ordenamento do Território da Área Metropolitana de Lisboa, aprovado pela Resolução de Conselho de Ministros n.º 68/2002, de 8 de abril;» N.º 8: «As construções novas previstas na alínea c) do número anterior apenas poderão ser deferidas quando o requerente demonstre que desenvolve as atividades a que se refere o n.º 1 do artigo anterior.» N.º 7, al. a): «Índice de edificabilidade - 0,10;»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805 (texto de 2015) ; Declaração n.º 131/2025/2, DR 2.ª série n.º 170, 4-9-2025, PDF https://dre.pt/application/conteudo/934154126 (lido com pdftotext) ; /home/user/consulta-de-solo/data/legal-sections/2388-2015-66657805.json ; /home/user/consulta-de-solo/data/legal-sections/131-2025-934154126.json",
+  "confianca": "alto",
+  "notas": "Declaração 131/2025/2 (2.ª alteração por adaptação, em vigor no dia seguinte, art. 3.º) alterou os arts. 29.º (nova redação integral, n.os 1 a 5, sub-regiões PROF) e 30.º só no n.º 2 (relatórios ambientais); os n.os 1, 3 a 9 do art. 30.º aparecem como «[...]», isto é, inalterados. Logo o n.º 7, al. c) e o n.º 8 mantêm a redação de 2015, que é a citada. O art. 30.º, n.º 1 usa «designadamente» (lista aberta) e admite outros usos compatíveis: não é proibição de tudo, só da habitação nova fora das condições. A prova «0 m² de habitação em prédio < 20 000 m²» confirma-se, com a exceção da legalização. A redação consolidada municipal (junho 2025) confere com o DR. Também aplicam-se REN/RAN, ARPSI (art. 16.º-A, novo) e as medidas preventivas das UOPG 60 e Vale de Chícharos. Procedimento de nova alteração (Aviso 16366/2025/2) em curso, estado em dez 2026 não confirmado."
+ },
+ {
+  "caso": "5",
+  "concelho": "Sesimbra",
+  "designacao": "Florestal (solo rústico) e variantes Agrícola/Florestal",
+  "tipo": "proibicao",
+  "proposta": "SEM PROPOSTA ÚNICA para o concelho: a regra varia por unidade operativa. Se a app souber a unidade (planta 0.1), propostas por unidade abaixo.",
+  "alternativas_por_unidade": [
+   {
+    "unidade": "Azoia, Alfarim, Zambujal, Santana (arts. 44.º, 49.º, 59.º, 112.º-113.º): espaços agrícolas/florestais",
+    "tipo": "cenario",
+    "proposta": {
+     "indice": [
+      "IC",
+      0.005
+     ],
+     "pisos": 1,
+     "loteamento": false,
+     "base": "lote",
+     "basis": "Art. 113.º, n.os 1 e 2",
+     "nota": "Só construção de apoio à atividade agroflorestal (ou empreendimento turístico, art. 114.º), sem ocupar REN/RAN; não se aplica na faixa de proteção costeira. Habitação só por exceção do n.º 4 (carência habitacional, STP máx. o menor de 0,02 × propriedade ou 150 m²).",
+     "usos": [
+      "outro / a definir"
+     ]
+    }
+   },
+   {
+    "unidade": "Mata de Sesimbra (art. 67.º): espaços agrícola e florestal",
+    "tipo": "cenario",
+    "proposta": {
+     "indice": [
+      "IC",
+      0.001
+     ],
+     "loteamento": false,
+     "base": "lote",
+     "basis": "Art. 67.º, n.º 4, al. b)",
+     "nota": "Só apoio agroflorestal, incluindo habitação patronal ou de pessoal permanente da exploração; turismo só com estudo de conjunto e propriedade >= 100 ha (n.º 6).",
+     "usos": [
+      "habitacao"
+     ]
+    }
+   },
+   {
+    "unidade": "Espaços «natural, agrícola e florestal» (art. 21.º, n.º 3, al. g)), «florestais» de recreio e lazer (art. 64.º), agrícola (art. 65.º, n.º 2)",
+    "tipo": "proibicao",
+    "proposta": {
+     "usos": [
+      "habitacao",
+      "comercio / servicos",
+      "industria / logistica",
+      "turismo",
+      "outro / a definir"
+     ],
+     "texto": "Proibido construir ou ampliar edificações, salvo equipamentos de recreio ou lazer (art. 21.º, n.º 3, al. g)); no art. 65.º a possibilidade construtiva é nula."
+    }
+   }
+  ],
+  "citacao": "Art. 113.º, n.º 1: «Índice de construção máximo: 0,005.» N.º 2: «Número máximo de pisos: um.» Art. 112.º, n.º 1: «É permitida a construção de apoio à atividade agroflorestal, ou de empreendimentos turísticos, devendo obedecer às prescrições definidas nos artigos seguintes.» Art. 67.º, n.º 4, al. b): «Os edifícios para uso residencial são de admitir no caso de habitação patronal e ou do pessoal permanente ligado à exploração. O índice de construção máximo será de 0,001.» Art. 21.º, n.º 3, al. g): «Construir ou ampliar edificações, salvo equipamentos de recreio ou lazer, compatíveis com os regimes de proteção e salvaguarda previstos nos Capítulos IX, X, XI e XII.» Art. 65.º, n.º 2: «Possibilidade construtiva: nula.» Art. 64.º, n.º 2: «Programa: áreas de recreio e lazer, podendo ter equipamento de apoio.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/declaracao/9-2023-206417982 ; /home/user/consulta-de-solo/data/legal-sections/9-2023-206417982.json ; /mnt/project-files/regras/municipios/sesimbra.json (regras rust-*)",
+  "confianca": "medio",
+  "notas": "A regra NÃO é geral. «Habitação 0 m²» não se sustenta em geral: o art. 113.º, n.º 4 admite habitação de até 150 m² por carência habitacional (propriedade >10 anos, via pavimentada com água e eletricidade, fora da faixa costeira), e o art. 67.º, n.º 4 admite habitação patronal. O apoio agroflorestal 0,005 só vale nos arts. 112.º-113.º (Azoia, Alfarim, Zambujal, Santana, referidos nos arts. 44.º, 49.º, 59.º); na Mata é 0,001. Sem a unidade operativa (planta de ordenamento 0.1) não se pode escolher. Também se sobrepõem os regimes do Parque Natural da Arrábida e da orla costeira (Caps. IX a XII), que podem anular tudo. Versão: Declaração 9/2023 (republicação, 8.ª alteração, em 23-1-2023); o Edital 35/2025 (art. 199.º RJIGT) suspende áreas urbanizáveis, não rústicas, e não foi lido nas plantas. O texto do art. 113.º é o do JSON do repo (confere com a extração prévia)."
+ },
+ {
+  "caso": "6a",
+  "concelho": "Lisboa",
+  "designacao": "Espaços verdes de recreio e produção consolidados (art. 50.º)",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo",
+    "outro / a definir"
+   ],
+   "areaMin": 20000,
+   "texto": "Em parcelas com menos de 2 ha não é permitida a ocupação com construção (art. 50.º, n.º 6).",
+   "admite": "com 2 ha ou mais, índice 0,1 (n.º 7) para os usos do n.º 1 (agricultura urbana, equipamentos coletivos, apoio a recreio e lazer, restauração e bebidas, equipamentos lúdicos associados ao turismo); edifícios preexistentes podem ter uso terciário (n.º 4)"
+  },
+  "citacao": "Art. 50.º, n.º 6: «Em parcelas com área inferior a 2 ha não é permitida a ocupação com construção.» N.º 7: «Em parcelas com área igual ou superior a 2 ha, o índice de edificabilidade é de 0,1, não incluindo a área correspondente aos edifícios preexistentes, a manter ou a substituir, nem às construções amovíveis.» N.º 5: «Nos espaços verdes de recreio e produção consolidados não é permitida a constituição de lotes por operações de loteamento.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233 ; /home/user/consulta-de-solo/data/legal-sections/703-2020-145585233.json (arts. 49-53)",
+  "confianca": "alto",
+  "notas": "Complementar com 6b. Habitação não consta dos usos do n.º 1, por isso mesmo com 2 ha a habitação não está admitida (inferência, confiança média para este ponto; o n.º 1 não usa «designadamente» para os usos). Créditos de construção do n.º 8 a 10 (0,3 em troca de cedência ao município; 0,1 em áreas de risco) são direitos transacionáveis, não edificabilidade na parcela. Versão: Declaração de Retificação 703/2020 (republicação integral); o Aviso 18942/2023 (Bairro São João de Brito) só altera plantas e não foi lido."
+ },
+ {
+  "caso": "6b",
+  "concelho": "Lisboa",
+  "designacao": "Espaços verdes de recreio e produção consolidados, parcela >= 2 ha",
+  "tipo": "cenario",
+  "proposta": {
+   "indice": [
+    "IE",
+    0.1
+   ],
+   "loteamento": false,
+   "base": "lote",
+   "basis": "Art. 50.º, n.º 7",
+   "nota": "Só parcelas com 2 ha ou mais; exclui edifícios preexistentes e construções amovíveis; usos do n.º 1 (sem habitação); loteamento interdito (n.º 5). Com cedência gratuita ao município, 0,3 em créditos de construção (n.º 8).",
+   "usos": [
+    "comercio / servicos",
+    "turismo"
+   ]
+  },
+  "citacao": "Art. 50.º, n.º 7: «Em parcelas com área igual ou superior a 2 ha, o índice de edificabilidade é de 0,1, não incluindo a área correspondente aos edifícios preexistentes, a manter ou a substituir, nem às construções amovíveis.» N.º 1: «[...] podem integrar equipamentos coletivos e infraestruturas de apoio ao recreio e lazer, incluindo estabelecimentos de restauração e bebidas, e equipamentos de caráter lúdico associados ao turismo.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233 ; /home/user/consulta-de-solo/data/legal-sections/703-2020-145585233.json",
+  "confianca": "medio",
+  "notas": "Confiança média porque o mapeamento dos usos do n.º 1 para os rótulos da app é interpretativo. Se a app não quiser dar capacidade, basta a proposta 6a."
+ },
+ {
+  "caso": "6c",
+  "concelho": "Lisboa",
+  "designacao": "Espaços verdes de proteção e conservação consolidados (art. 51.º)",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo",
+    "outro / a definir"
+   ],
+   "texto": "Estes espaços são non aedificandi (art. 51.º, n.º 3).",
+   "admite": "infraestruturas de apoio ao recreio e ao controlo de incêndios"
+  },
+  "citacao": "Art. 51.º, n.º 3: «Estes espaços são non aedificandi, com exceção de infraestruturas de apoio ao recreio e ao controlo de incêndios.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233 ; /home/user/consulta-de-solo/data/legal-sections/703-2020-145585233.json",
+  "confianca": "alto",
+  "notas": "Outras subcategorias (fora do pedido, mas na mesma secção): art. 52.º (enquadramento a infraestruturas viárias): só instalações de apoio às infraestruturas, e edifícios pontuais com parâmetros das categorias confinantes se houver PU/PP (n.º 3); art. 53.º (ribeirinhos): novos edifícios só por substituição, sem aumento da área de construção, máx. 2 pisos e 10 m, a menos de 20 a 25 m da margem. Não li os espaços verdes «a consolidar»."
+ },
+ {
+  "caso": "7a",
+  "concelho": "Almada",
+  "designacao": "Espaço verde de recreio e lazer existente",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo",
+    "outro / a definir"
+   ],
+   "texto": "Só é admitida a ampliação ou beneficiação de edificações existentes para o mesmo fim público e coletivo (art. 109.º, n.º 2); a construção de quaisquer outros edifícios é interdita (art. 104.º, n.º 1).",
+   "admite": "equipamento público complementar e, em plano de pormenor, edifícios de enquadramento em remate de malha urbana (art. 104.º, n.os 2 e 3)"
+  },
+  "citacao": "Art. 109.º, n.º 1: «Nos espaços atualmente destinados a áreas verdes de recreio e lazer ou a equipamentos coletivos aplica-se o disposto nos artigos 103.º, 104.º e 105.º deste Regulamento.» N.º 2: «Nestes espaços só é admitida a ampliação ou beneficiação das edificações desde que se destinem ao mesmo fim público e coletivo das existentes ou à melhoria da sua utilização pela população.» Art. 104.º, n.º 1: «[...] nestes espaços é interdita a construção de quaisquer edifícios para além daqueles que se destinam ao equipamento em causa, ou a outro equipamento público que lhe seja complementar [...]» Art. 105.º, n.º 1, al. d): «enquanto estes espaços não vierem à posse e propriedade da Administração, não serão permitidos: [...] d) A ampliação de construções existentes ou a construção de novas;»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433 ; /home/user/consulta-de-solo/data/legal-sections/78-2021-168180433.json (arts. 103-106, 109)",
+  "confianca": "alto",
+  "notas": "Art. 106.º aplica os arts. 104.º e 105.º aos espaços verdes de recreio e lazer. Ressalvas dos n.os 4 do art. 104.º/2 do art. 105.º/2 do art. 106.º: direitos preexistentes consolidados à data do POC-ACE, operações previstas em Planos de Intervenção nas Praias, e equipamentos/espaços de lazer previstos em UNOP/PMOT. Art. 113.º (espaços verdes de proteção e enquadramento): permuta com o município dá 0,03 m² de construção por m² de parcela, a realizar noutro lote, não na parcela. Versão: Declaração 78/2021 (republicação, 23-7-2021). Posteriores: medidas preventivas Aviso 22754/2024/2 (só espaços urbanizáveis de baixa densidade, vigência em dez 2026 por confirmar) e alterações cartográficas."
+ },
+ {
+  "caso": "7b",
+  "concelho": "Almada",
+  "designacao": "Espaço não urbano - Espaço agrícola",
+  "tipo": "cenario",
+  "proposta": {
+   "indice": [
+    "IU",
+    0.006
+   ],
+   "areaMax": 350,
+   "loteamento": false,
+   "base": "lote",
+   "basis": "Art. 115.º, n.º 3",
+   "nota": "Aplica-se à área de construção para residência de agricultores e trabalhadores permanentes (máx. 350 m² e 0,0060 m²/m² de parcela destinada à agricultura); altura máx. 6,5 m (n.º 4); exige projeto de exploração agrícola aprovado e certificado da junta para trabalhadores (n.os 2 e 5); loteamento não admitido para estas edificações.",
+   "usos": [
+    "habitacao"
+   ]
+  },
+  "citacao": "Art. 115.º, n.º 3: «A área de construção destinada à residência dos agricultores e respetivas famílias, assim como a destinada aos trabalhadores permanentes da exploração agrícola, não poderá exceder 350 m2, não devendo ainda ultrapassar um índice de utilização de 0,0060 m2 de construção por metro quadrado de parcela destinada à agricultura.» N.º 1: «Nos espaços agrícolas apenas é autorizada a edificação de instalações destinadas ao apoio da exploração agrícola, à residência dos agricultores e respetivas famílias, assim como dos trabalhadores permanentes da exploração agrícola.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433 ; /home/user/consulta-de-solo/data/legal-sections/78-2021-168180433.json (arts. 114-115)",
+  "confianca": "alto",
+  "notas": "O índice 0,006 confirma-se (escrito 0,0060). A habitação é só para agricultor ou trabalhadores, não habitação livre. Acresce a proibição para quem não seja agricultor (n.º 1). Mesma nota de versão do caso 7a; as regras de orla costeira/PPAFCC (capítulos VI e VII) podem restringir mais."
+ },
+ {
+  "caso": "8",
+  "concelho": "Amadora",
+  "designacao": "Espaço verde urbano de protecção e enquadramento",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "comercio / servicos",
+    "industria / logistica",
+    "turismo"
+   ],
+   "texto": "Só podem ser permitidas intervenções para estruturas de equipamentos destinadas à população urbana, sempre precedidas de plano de pormenor (art. 36.º); sem PP não há edificação.",
+   "admite": "equipamentos de utilização coletiva, mediante plano de pormenor total ou parcial"
+  },
+  "citacao": "Art. 36.º: «Estes espaços encontram-se delimitados na planta de ordenamento e, sem prejuízo da legislação específica relativa à REN e à RAN, podem permitir intervenções que se destinem especialmente a oferecer estruturas de equipamentos destinadas à satisfação de procuras da população urbana. Qualquer intervenção é obrigatoriamente precedida de plano de pormenor total ou parcial.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/44-1994-305455 ; /home/user/consulta-de-solo/data/legal-sections/44-1994-305455.json (art. 36) ; PDF https://dre.pt/application/conteudo/305455",
+  "confianca": "medio",
+  "notas": "Redação permissiva («podem permitir»), sem proibição expressa de usos privados: a proibição resulta de a única intervenção prevista ser de equipamentos e de qualquer intervenção exigir PP. «0 m² para uso privado» é leitura razoável mas interpretativa, daí confiança média. A Amadora é PDM de 1994 com alterações parciais (Decl. 312/2002 e 85/2003 em arts. 41.º a 53.º; Decl. 78/2006); o Aviso 7056/2018 não publica o texto alterado e não se sabe se toca no art. 36.º; a revisão (Aviso 13160/2026/2) não foi lida. As normas provisórias do Aviso 31586/2025/2 não foram verificadas contra este art. 36.º."
+ },
+ {
+  "caso": "9a",
+  "concelho": "Oeiras",
+  "designacao": "Espaços Verdes - Verde Urbano",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "industria / logistica"
+   ],
+   "texto": "Nas áreas verdes só se admitem edificações de apoio às atividades da área e equipamentos de utilização coletiva (arts. 35.º, n.º 5, e 19.º, n.º 4).",
+   "admite": "edificações de apoio e equipamentos de utilização coletiva; sem índice fixado"
+  },
+  "citacao": "Art. 35.º, n.º 5: «Nas restantes áreas aplicam-se as regras previstas no artigo 19.º» Art. 19.º, n.º 4: «As edificações a erigir nas áreas verdes públicas devem destinar-se ao apoio às atividades a desenvolver nestas áreas, admitindo-se, ainda, a instalação de equipamentos de utilização coletiva, desde que a solução prevista assegure a manutenção das funções principais da área em causa.» N.º 3: «Nas áreas verdes públicas deve garantir-se, sempre que possível, a sua manutenção como espaços não edificados, permeáveis [...]»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163 ; /home/user/consulta-de-solo/data/legal-sections/19629-2022-202198163.json (arts. 19, 35)",
+  "confianca": "baixo",
+  "notas": "Proposta frágil: o art. 19.º, n.º 4 fala em «áreas verdes públicas»; para verde urbano privado o regulamento não fixa parâmetros nem proíbe expressamente. Recomendo NÃO ativar bloqueio duro de habitação até confirmar com a Câmara; alternativa: mostrar «sem índice no regulamento; só edificações de apoio e equipamentos». Art. 35.º, n.º 4 remete ainda para as normas da Estrutura Ecológica Municipal (art. 14.º a 16.º, remete para REN/RAN etc.). Versão: republicação do Aviso 19629/2022 (1.ª alteração); a 2.ª alteração (Aviso 16092/2026) não foi lida."
+ },
+ {
+  "caso": "9b",
+  "concelho": "Oeiras",
+  "designacao": "Espaço Agrícola (solo rústico)",
+  "tipo": "cenario",
+  "proposta": "SEM PROPOSTA: o regulamento não fixa índices nem proibição de usos para o espaço agrícola.",
+  "citacao": "Art. 40.º, n.º 1: «O espaço agrícola corresponde à área da Estação Agronómica Nacional, propriedade do Estado, especialmente vocacionada para atividades de investigação, ciência, recreio e lazer, culturais, de turismo e agrícolas, designadamente, vitivinícolas.» N.º 2: «Esta área [...] encontra-se sujeita ao regime florestal e ao regime da Reserva Agrícola Nacional, ao regime da Reserva Ecológica Nacional, ao regime das Áreas Vitais da Rede Ecológica Metropolitana e ao regime dos habitats de interesse comunitário».",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163 ; /home/user/consulta-de-solo/data/legal-sections/19629-2022-202198163.json (arts. 27, 40)",
+  "confianca": "medio",
+  "notas": "O espaço agrícola é só a Estação Agronómica Nacional (art. 27.º, n.º 3), terreno do Estado: prédios privados são improváveis. Não há valores a propor. Para os «espaços naturais e paisagísticos» o art. 41.º, n.º 2 interdita loteamento, urbanização e novas edificações (proposta possível noutro caso, não pedida)."
+ },
+ {
+  "caso": "10a",
+  "concelho": "Odivelas",
+  "designacao": "Espaço Verde (Espaços Verdes consolidados)",
+  "tipo": "proibicao",
+  "proposta": {
+   "usos": [
+    "habitacao",
+    "industria / logistica",
+    "turismo"
+   ],
+   "salvo": "legalização ou alteração de construção existente para habitação própria à data do PDM de Loures de 1994 e ampliação até 10 % da ATC legalizada (art. 28.º, n.os 3 e 4)",
+   "texto": "Não há habitação nova; só instalações de apoio (art. 28.º, n.º 2) e a legalização/ampliação do art. 28.º, n.os 3 e 4. Anexo IV: habitação multifamiliar, empreendimentos turísticos, serviços, oficinas, armazéns e indústria são incompatíveis.",
+   "admite": "instalações de apoio com fachada até 4 m e impermeabilização até 2,5 % da parcela (cafés, restaurantes, quiosques, esplanadas)"
+  },
+  "citacao": "Art. 28.º, n.º 2: «Nestes espaços é admitida a edificação com altura da fachada máxima de 4 metros e um índice de impermeabilização máximo de 2,5 % da parcela, desde que se destine a instalações de apoio com uso nos termos do Anexo IV, designadamente para cafés, restaurantes, quiosques e esplanadas, adotando soluções ou processos construtivos mitigadores da artificialização do meio.» N.º 3: «É autorizada a legalização e/ou alteração de construções existentes para habitação própria à data da publicação do PDM de Loures (RCM n.º 54/94, de 14 de julho) [...]» Anexo IV (coluna Espaços Verdes): Multifamiliar «I»; Empreendimentos Turísticos «I»; Serviços «I»; Indústria «I»; Unifamiliar/Bifamiliar «C (5)» (nota 5: «Nos termos do número 3 do artigo 28.º»).",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/19978-2024-887067893 ; /home/user/consulta-de-solo/data/legal-sections/19978-2024-887067893.json (art. 28) ; consolidado municipal fev. 2026 https://www.cm-odivelas.pt/cmodivelas/uploads/document/file/11915/reg_adapt_fev2026.pdf (Anexo IV, lido com pdftotext, p. 6 do anexo)",
+  "confianca": "alto",
+  "notas": "Omiti «comercio / servicos» de propósito: no Anexo IV, comércio a retalho é compatível (C), serviços incompatíveis (I) e restauração compatível com estudo urbanístico; como a app junta comércio e serviços, não se pode bloquear. A lista do art. 28.º, n.º 2 usa «designadamente»: aberta. A coluna foi identificada pela posição (cabeçalho «Espaços Verdes Consolidados» e a nota (5) que remete para o art. 28.º, n.º 3). Versão: republicação Aviso 19978/2024/2 e 1.ª alteração por adaptação (Aviso 3273/2026/2, só PGRI: art. 44.º-A e Anexo XI, que também impõe interdições em ARPSI). A correção do Aviso 7497/2025 (art. 64.º) não toca neste artigo."
+ },
+ {
+  "caso": "10b",
+  "concelho": "Odivelas",
+  "designacao": "Espaço Verde (instalações de apoio)",
+  "tipo": "cenario",
+  "proposta": {
+   "impermeabilizacao": 0.025,
+   "loteamento": false,
+   "base": "lote",
+   "basis": "Art. 28.º, n.º 2",
+   "nota": "Só instalações de apoio (cafés, restaurantes, quiosques, esplanadas), fachada máx. 4 m, com estudo urbanístico (Anexo IV, nota 1). A impermeabilização inclui implantação e pavimentos.",
+   "usos": [
+    "comercio / servicos"
+   ]
+  },
+  "citacao": "Art. 28.º, n.º 2: «Nestes espaços é admitida a edificação com altura da fachada máxima de 4 metros e um índice de impermeabilização máximo de 2,5 % da parcela [...]»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/19978-2024-887067893 ; /home/user/consulta-de-solo/data/legal-sections/19978-2024-887067893.json",
+  "confianca": "medio",
+  "notas": "Opcional; a app ainda não tem campo «apoio». Confiança média porque o limite é de impermeabilização e não de área de construção, e serve só instalações de apoio."
+ },
+ {
+  "caso": "11",
+  "concelho": "Mafra",
+  "designacao": "Espaços habitacionais - Áreas a estruturar",
+  "tipo": "cenario",
+  "proposta": [
+   {
+    "nivel": "I",
+    "indice": [
+     "IUS",
+     0.5
+    ],
+    "pisos": 4,
+    "densidade": 50,
+    "loteamento": false,
+    "base": "bruta",
+    "basis": "Art. 48.º, n.º 2, al. a)",
+    "nota": "Até existir PU, PP ou unidade de execução eficaz. Altura da fachada máx. 15,5 m. Após plano (n.º 5): 1,0 / 5 pisos / 60 fogos/ha / 18,5 m.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   {
+    "nivel": "II",
+    "indice": [
+     "IUS",
+     0.3
+    ],
+    "pisos": 3,
+    "densidade": 40,
+    "loteamento": false,
+    "base": "bruta",
+    "basis": "Art. 48.º, n.º 2, al. b)",
+    "nota": "Fachada máx. 9,5 m. Após plano (n.º 5): 0,80 / 3 pisos / 50 fogos/ha / 12,5 m.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   {
+    "nivel": "III",
+    "indice": [
+     "IUS",
+     0.3
+    ],
+    "pisos": 2,
+    "densidade": 30,
+    "loteamento": false,
+    "base": "bruta",
+    "basis": "Art. 48.º, n.º 2, al. c)",
+    "nota": "Fachada máx. 6,5 m. Após plano (n.º 5): 0,50 / 2 pisos / 30 fogos/ha / 6,5 m.",
+    "usos": [
+     "habitacao"
+    ]
+   }
+  ],
+  "citacao": "Art. 48.º, n.º 2: «Até à existência de PU, PP ou unidade de execução eficaz, as operações urbanísticas são sujeitas aos seguintes parâmetros urbanísticos: a) Em núcleo urbano de nível I: i) Número máximo de pisos: 4; ii) Índice máximo de utilização do solo: 0,50; iii) Densidade habitacional: 50 fogos/ha; iv) Altura máxima da fachada: 15,5 m. b) Em núcleo urbano de nível II: i) [...] 3; ii) [...] 0,30; iii) [...] 40 fogos/ha; iv) [...] 9,5 m. c) Em núcleo urbano de nível III: i) [...] 2; ii) [...] 0,30; iii) [...] 30 fogos/ha; iv) [...] 6,5 m.» Art. 13.º, n.º 4: «O nível hierárquico da estrutura urbana, por freguesia e núcleo urbano, consta do anexo I ao presente regulamento, que dele faz parte integrante.»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/5280-2023-208531926 ; /home/user/consulta-de-solo/data/legal-sections/5280-2023-208531926.json (arts. 4, 13, 48)",
+  "confianca": "alto",
+  "notas": "Valores do pedido confirmados. O nível do núcleo sai do Anexo I (por freguesia e núcleo urbano, art. 13.º, n.º 4); núcleo urbano = aglomerado com pelo menos 70 fogos, afastamento máximo de 25 m entre edificações e mais de 7 fogos/ha (art. 13.º, n.º 2). Não li o conteúdo do Anexo I nesta tarefa (a extração prévia diz tê-lo lido no PDF do DR). A app só pode aplicar o cenário se souber o nível: sem esse dado, não escolher. O art. 48.º, n.º 4 manda aplicar o art. 46.º (cércea dos confinantes, sem IUS) a espaços intersticiais < 2 000 m² quando a aplicação do n.º 2 descaracterize. O regulamento não qualifica o índice como bruto ou líquido (Dec. Reg. 5/2019, art. 4.º): base «bruta» é pressuposto. Caves de estacionamento sem pé-direito habitável não contam (art. 4.º, n.º 3, al. a)). Posteriores não lidos: Decl. Retificação 418/2023 e Declaração 37/2026/2."
+ },
+ {
+  "caso": "12a",
+  "concelho": "Palmela",
+  "designacao": "Espaços Habitacionais do tipo 1 (H1)",
+  "tipo": "cenario",
+  "proposta": {
+   "indice": [
+    "IC",
+    0.5
+   ],
+   "pisos": 2,
+   "loteamento": false,
+   "base": "lote",
+   "basis": "Art. 62.º, n.os 1 e 2 (H1)",
+   "nota": "0,5 sobre todo o prédio é o mínimo garantido; a edificabilidade é a maior de duas: 0,5 × prédio ou 0,75 × faixa do prédio marginal à via pública infraestruturada até 30 m de profundidade. Fachada máx. 6,5 m. Parte dos fogos a preço controlado: art. 61.º, n.os 4 a 6.",
+   "usos": [
+    "habitacao"
+   ]
+  },
+  "citacao": "Art. 62.º, n.º 1: «A edificabilidade admitida para cada uma das subcategorias de Espaço Habitacional é, em cada operação urbanística, a maior das duas seguintes:» quadro: «Considerando, para calculo da ac., a globalidade do prédio inserido na zona: H1 0,5 | H2 0,65 | H3 1; Considerando [...] a faixa do prédio marginal à via pública infraestruturada, até 30 m de profundidade: 0,75 | 1 | 1,5» N.º 2: «Altura máxima da fachada (m): 6,5 | 9,5 | 13; Número máximo de pisos: 2 | 3 | 4».",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513 ; /home/user/consulta-de-solo/data/legal-sections/19743-2026-1155135513.json (arts. 61, 62)",
+  "confianca": "alto",
+  "notas": "O pedido (0,5 e 2 pisos) confirma-se, mas falta a alternativa 0,75 na faixa de 30 m, que é maior quando o prédio é raso. A app só tem um índice: usar 0,5 como piso e avisar que pode ser superior. As células do quadro vêm achatadas do HTML do DR (ordem das colunas H1, H2, H3 pela ordem do cabeçalho); convém conferir no PDF. Revisão do PDM (Aviso 19743/2026/2, CRUS 10-8-2026); não encontrada alteração posterior no repo; faltam na extração os anexos."
+ },
+ {
+  "caso": "12b",
+  "concelho": "Palmela",
+  "designacao": "Espaços de Atividades Económicas - Espaços Industriais (AE1)",
+  "tipo": "cenario",
+  "proposta": {
+   "indice": [
+    "IC",
+    0.5
+   ],
+   "impermeabilizacao": 0.7,
+   "loteamento": false,
+   "base": "lote",
+   "basis": "Art. 56.º, n.os 2 e 4",
+   "nota": "Edificabilidade = a maior de 0,5 × prédio ou 0,6 × faixa marginal à via pública infraestruturada até 60 m de profundidade (se o prédio tiver até 60 m de profundidade, 0,6 aplica-se a todo). Fachada máx. 9 m; impermeabilização máx. 70 % (exceções n.os 3 e 5); faixa de proteção acústica de 10 m (n.º 7).",
+   "usos": [
+    "industria / logistica",
+    "comercio / servicos"
+   ]
+  },
+  "citacao": "Art. 56.º, n.º 2: «A edificabilidade admitida em cada operação urbanística é a maior das duas seguintes: a) A resultante da aplicação de um índice de construção de 0,5 m 2 ac por m 2 à globalidade do prédio inserida nesta subcategoria de espaço; b) A resultante da aplicação de um índice de construção de 0,6 m 2 ac por m 2 à faixa do prédio marginal a via pública infraestruturada, até 60 metros de profundidade.» N.º 4: «[...] a área a impermeabilizar, que não deve ultrapassar, em cada operação, 70 % da área do prédio inserida nesta subcategoria de espaço, salvo [...]»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513 ; /home/user/consulta-de-solo/data/legal-sections/19743-2026-1155135513.json (art. 56)",
+  "confianca": "alto",
+  "notas": "A leitura do pedido («0,6 na faixa de 60 m, 0,5 fora») não é exata: são duas alternativas e vale a maior (0,5 sobre todo o prédio versus 0,6 só sobre a faixa). Usos admitidos (n.º 1): indústria, logística de apoio, serviços, restauração, equipamentos e gestão de resíduos. Habitação não está admitida. Mesma nota de versão do caso 12a."
+ },
+ {
+  "caso": "13",
+  "concelho": "Setúbal",
+  "designacao": "Áreas de Edificação Dispersa — Tipo I",
+  "tipo": "cenario",
+  "proposta": {
+   "indice": [
+    "IUS",
+    0.2
+   ],
+   "pisos": 2,
+   "fogosMax": 2,
+   "areaMax": 300,
+   "impermeabilizacao": 0.3,
+   "loteamento": false,
+   "base": "lote",
+   "basis": "Art. 113.º, n.º 5, als. a), b), c), e), g) e h)",
+   "nota": "Habitação: IUS 0,20, máx. 2 fogos por parcela, 300 m² de ATC, 2 pisos acima da soleira, fachada 6,5 m, impermeabilização ≤ 0,30. Outros usos (equipamentos, turismo, terciário, indústria compatível): IUS 0,35 até 2 500 m², impermeabilização ≤ 0,50, fachada 7 m, até 40 unidades de alojamento turístico.",
+   "usos": [
+    "habitacao"
+   ]
+  },
+  "citacao": "Art. 113.º, n.º 5: «A edificação deverá respeitar os seguintes parâmetros: a) Índice de utilização máximo do solo: 0,20 habitação; 0,35 para equipamentos de utilização coletiva, turismo, recreio e lazer, terciário e indústria compatível até um máximo de 2.500 m² [...]; b) Índice de impermeabilização máximo do solo: ≤ 0,30 habitação; ≤ 0,50 para outros usos; c) Número máximo de fogos por parcela: 2; [...] e) Área total de construção máxima para habitação: 300 m²; [...] g) Volumetria máxima correspondente a 2 pisos acima da cota de soleira, para habitação; h) A altura da fachada máxima deverá ser de 6,5 metros para fogos habitacionais e de 7 metros para os restantes usos admitidos [...]» N.º 3: «Nas Áreas de Edificação Dispersa - Tipo I são admitidas obras de edificação, ampliação, alteração, reconstrução, conservação e demolição de edifícios existentes;»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087 ; /home/user/consulta-de-solo/data/legal-sections/24171-2026-1175177087.json (arts. 112, 113)",
+  "confianca": "alto",
+  "notas": "Os valores estão no art. 113.º, n.º 5 (o art. 112.º só identifica e define Tipo I/II); o pedido «0,20; 2 fogos; 2 pisos» confirma-se e acrescenta o teto de 300 m². Tipo II só admite reconstrução, conservação e ampliação (n.º 4), sem edificação nova. O n.º 5 vale para ampliação (n.º 6) e regularização (n.º 7) com exceções. «Índice de utilização do solo» não tem base expressa no regulamento (Dec. Reg. 5/2019): base «lote» (parcela) é pressuposto; confirmar no art. 5.º, que o JSON do repo não traz com essa definição. Versão: republicação Aviso 24171/2026/2 (30-9-2026, 2.ª alteração); a geometria CRUS é anterior. REUMS (Aviso 15851/2025) não lido."
+ },
+ {
+  "caso": "14",
+  "concelho": "Alcochete",
+  "designacao": "Espaço urbanizável de expansão - Samouco (UE4 poente / UE5 nascente)",
+  "tipo": "cenario",
+  "proposta": {
+   "indice": [
+    "IUB",
+    0.4
+   ],
+   "pisos": 2,
+   "densidade": 40,
+   "loteamento": true,
+   "base": "bruta",
+   "basis": "Art. 43.º, n.º 3, al. c) a e) (UE4), e art. 44.º (UE5: máx. 2 pisos)",
+   "nota": "Loteamento sem PU/PP. IUB 0,4 e 40 fogos/ha valem em UE4 e UE5; pisos: UE4 até 3, UE5 até 2 (usado 2 por prudência). Parcela a lotear >= 10 000 m² articulada com o tecido consolidado, ou menor se contígua e com morfologia mantida. Com PU/PP: IUB 0,6 (n.º 2). Cércea = pisos × 3 + 1 m (art. 20.º, n.º 2).",
+   "usos": [
+    "habitacao"
+   ]
+  },
+  "citacao": "Art. 43.º, n.º 3: «Na inexistência dos planos referidos no número anterior, as operações de loteamento ficam sujeitas às seguintes condições: [...] c) Índice máximo de utilização bruto: =< 0,4; d) Densidade habitacional máxima: 40 fogos/ha; e) Número máximo de pisos: três;» Art. 44.º: «Ao espaço urbanizável de expansão UE5, constituído pela área a nascente do Samouco, aplica-se o disposto no artigo anterior, com excepção do número máximo de pisos, que neste espaço é de dois.» Art. 38.º, n.º 3: «d) Espaço urbanizável de expansão UE4 - a poente do Samouco; e) Espaço urbanizável de expansão UE5 - a nascente do Samouco;»",
+  "fonte": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/141-1997-195831 ; PDF https://dre.pt/application/conteudo/195831 (RCM 141/97, n.º 2 a 5 lidos com pdftotext) ; /home/user/consulta-de-solo/data/legal-sections/141-1997-195831.json (arts. 20, 38, 43, 44)",
+  "confianca": "medio",
+  "notas": "Ratificação: a RCM 141/97 (22-8-1997, n.os 2 a 4) exclui só UE2, UI1, os arts. 41.º e 47.º (quanto ao UI1), a faixa norte da EN 119 do UE3 (e o art. 42.º nessa faixa) e a doca de recreio. UE4 e UE5 (Samouco) NÃO estão excluídos: estão ratificados. Citação da RCM: «2 — Excluir de ratificação as áreas identificadas na planta de ordenamento por «espaço urbanizável de expansão UE2» e «espaço urbanizável industrial UI1», bem como os artigos 41.º e 47.º [...]». Limitações: (1) a designação CRUS «Samouco» não distingue UE4 de UE5 (só a geometria na planta de ordenamento), por isso pisos = 2 (mínimo comum) e o texto avisa 3 para UE4; (2) o CRUS classifica estas áreas como «urbanizável - transitório» e há dúvida sobre os efeitos do art. 199.º do RJIGT (normas possivelmente suspensas ou sem aplicação); (3) a app já tem na regra uc2 (consolidado Samouco) IUB 0,4 / 40 / 3 pisos, que não deve ser confundida com esta; (4) sem PU/PP, parcelas isoladas não-loteáveis seguem o n.º 4 (pisos iguais aos contíguos, sem índice). Alterações: Avisos 17956/2018, 14820/2020 e 15747/2024/2 só aditam artigos/anexos e não mudam o texto de 1997."
+ }
+]

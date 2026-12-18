@@ -1,0 +1,212 @@
+{
+ "municipio": "sesimbra",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Taxas e Cedências Relativas à Administração Urbanística (RTCRAU) de Sesimbra, texto consolidado com valores 2026 (publicado no site da câmara)",
+  "publicacao": "Aprovado AM 18-06-2008 (Aviso 21077/2008, DR 147, 31-07-2008); alterações: Reg. 358/2010 (DR 76, 20-04-2010), Reg. 511/2011 (DR 164, 26-08-2011, TRIUA/TRIUS), Reg. 180/2013 (DR 96, 20-05-2013, 3.ª alteração, republicação com anexos), 4.ª alteração AM 20-12-2013 (DR 2.ª série n.º 5, 08-01-2014). Texto consolidado com colunas «Valor Atual» e «Valor 2026»: rmtcrau2026.pdf no site da câmara",
+  "url_oficial": "https://www.sesimbra.pt/cmsesimbra/uploads/document/file/19954/rmtcrau2026.pdf",
+  "data_vigor": "Alterações: 15 dias após publicação; valores 2026 aplicáveis em 2026 (atualização pela inflação, art. 43.º); Edital n.º 187/2026 (CM 07-10-2026) atualiza a tabela geral de taxas para 2027, sem leitura dos valores urbanísticos 2027",
+  "versao_valores_ano": 2026,
+  "notas_atualizacao": "Verificado 18/12/2026: PDF consolidado do site da câmara (imagem, lido por OCR; coerência aritmética conferida: razão 2026/2025 = 1,0241 em T, Teev, estacionamento; 1,0241-1,0242 nas restantes). Art. 43.º: valores atualizáveis no orçamento anual pela inflação. Valores 2027 (Edital 187/2026) não lidos. O art. 5.º do texto em vigor define STP como «somatório das superfícies totais destinadas a qualquer uso»: NÃO há ponderação 1/1,2/0,75 (existia só no projeto de 2009; corrigido)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa pelas infra-estruturas urbanísticas (art. 8.º loteamentos; art. 18.º/19.º edificação) com variável T 'taxa de urbanização'; TRIUA/TRIUS (art. 25.º-A, 2011) para água e saneamento",
+  "formula_texto": "Art. 8.º n.º 1: n x STP x 0,05 (n = anos de prazo das obras de urbanização, mín. 1); n.º 2 (acresce): (STP - STP') x T x (2,65 + i) / 3; n.º 3: subtrai-se o custo das obras externas a executar pelo promotor, até 2/3 do valor do n.º 2. Art. 18.º (obra nova): n x STP x 0,71 (n = períodos de 3 meses) acrescido de STP x T x (2,65 + i) / 3; T = 0 em lote de loteamento conforme (n.º 4). Art. 19.º (ampliação): (n x 0,71 x STP) + STP x T x (2,65 + i)/3 sobre a área ampliada. Art. 25.º-A (TRIUA/TRIUS): STP x TRIUA; STP x TRIUS, STP sem anexos/telheiros sem rede predial. Art. 5.º: STP = «somatório das superfícies totais destinadas a qualquer uso» (sem ponderações por uso).",
+  "artigo": "arts. 3.º-5.º, 8.º n.os 1-5, 18.º, 19.º, 25.º-A, 36.º, 43.º (texto consolidado 2026)",
+  "formula_executavel": {
+   "expr": "TRIU = (STP - STP_exist) * T * (2.65 + i) / 3 ; STP = STP_h + STP_c + STP_i (sem ponderacao) ; TRIUA = STP*{1.23|3.72} ; TRIUS = STP*{3.11|9.32} (2026)",
+   "variaveis": {
+    "STP": "superfície total de pavimento, soma de todos os usos (m2)",
+    "STP_exist": "STP legal existente na propriedade ou nos últimos 3 anos (m2)",
+    "T": "taxa por zona (EUR/m2), tabela 2026",
+    "i": "índice de construção do PMOT",
+    "TRIUA": "1,23 EUR/m2 (redes com comparticipação do promotor) ou 3,72 (pagas pelo Município), 2026",
+    "TRIUS": "3,11 EUR/m2 (comparticipadas) ou 9,32 (pagas pelo Município), 2026"
+   }
+  },
+  "coeficientes": {
+   "T_por_zona_2026_eur_m2": {
+    "Zona1_Concha_de_Sesimbra": 53.46,
+    "Zona2_Quinta_do_Peru_Alfarim_Costa_Lagoa_Mata": 50.91,
+    "Zona3_Quinta_do_Conde_Santana_Azoia_Arrabida": 48.37,
+    "Zona4_Zambujal_Casal_do_Sapo": 45.82
+   },
+   "T_por_zona_2025_eur_m2": {
+    "Zona1": 52.2,
+    "Zona2": 49.71,
+    "Zona3": 47.23,
+    "Zona4": 44.74
+   },
+   "T_por_zona_2013_eur_m2": {
+    "Zona1": 45.22,
+    "Zona2": 43.07,
+    "Zona3": 40.92,
+    "Zona4": 38.76,
+    "fonte": "Reg. 180/2013 art. 8.º n.º 5"
+   },
+   "T_por_zona_projeto_2009_substituido": {
+    "Zona3": 38.91,
+    "nota": "valores do projeto 2009/Reg. 358/2010 (43,01/40,96/38,91/36,86), substituídos"
+   },
+   "n_x_STP_eur_2026": 0.71,
+   "n_x_STP_eur_2025": 0.69,
+   "TRIUA_TRIUS_2026": {
+    "TRIUA_comparticipada": 1.23,
+    "TRIUA_municipio": 3.72,
+    "TRIUS_comparticipada": 3.11,
+    "TRIUS_municipio": 9.32
+   },
+   "ponderacao_STP": "nenhuma (art. 5.º: somatório das superfícies de qualquer uso); o 1/1,2/0,75 do JSON anterior vinha do projeto de 2009 e foi retirado",
+   "indices_multiplicativos_art36_n5": {
+    "postos_combustivel": 10,
+    "comercio_retalho_e_centros_comerciais_>300m2": 2
+   },
+   "turismo_art36_n4_isencao": {
+    "hoteis_pousadas": "100%",
+    "hoteis_apartamentos": "50%",
+    "outros_empreendimentos_turisticos": "30%"
+   }
+  },
+  "valores_eur_m2": {
+   "nota": "T x (2,65+i)/3; ex. zona 3, i=0,6: 48,37 x 3,25 / 3 = 52,40 EUR/m2 STP (2026), mais n x 0,71 em obra nova."
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Loteamentos para habitação a preços controlados; loteamentos para indústrias transformadoras",
+    "efeito": "isenção da taxa do art. 8.º e da compensação do art. 11.º n.º 4",
+    "artigo": "art. 36.º n.os 1-2"
+   },
+   {
+    "condicao": "Pagamento integral em 30 dias / até 6 meses",
+    "efeito": "-10% / -5% da taxa do art. 8.º",
+    "artigo": "art. 36.º n.º 3"
+   },
+   {
+    "condicao": "Lotes de empreendimentos turísticos",
+    "efeito": "isenção da taxa do art. 8.º: hotéis/pousadas 100%, hotéis-apartamentos 50%, outros 30%",
+    "artigo": "art. 36.º n.º 4"
+   },
+   {
+    "condicao": "Edificação em lote de loteamento conforme; novo licenciamento após caducidade já pago; reconstrução (exceto ampliação)",
+    "efeito": "T = 0 / dedução do já pago",
+    "artigo": "art. 18.º n.os 4-6"
+   },
+   {
+    "condicao": "Obras externas de urbanização pelo promotor",
+    "efeito": "dedução até 2/3 do valor do n.º 2 do art. 8.º",
+    "artigo": "art. 8.º n.os 3-4"
+   },
+   {
+    "condicao": "Isenções/reduções TRIUA e TRIUS (obras de ligação onerosas, sistema pago pelos promotores, etc.)",
+    "efeito": "ver art. 37.º (lido só em parte por OCR)",
+    "artigo": "art. 25.º-A n.º 9; art. 37.º"
+   }
+  ],
+  "atualizacao_anual": "Art. 43.º: valores atualizáveis no orçamento anual pela inflação (aplicado em 2026: +2,41%/2,42%). Valores 2027 por ler.",
+  "incidencia": "Loteamentos, obras de urbanização, obras de edificação (obra nova, ampliação) em que não haja já taxa paga; TRIUA/TRIUS na receção de redes prediais."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "art. 11.º n.os 4-15 (texto consolidado 2026); art. 12.º (impacte relevante, turismo 0/0,3/0,5)",
+  "formula_texto": "C = Área de cedência em falta x (0,6 T + Teev); Teev = 63,65 EUR (2026; 62,15 em 2025). Cedência em terreno não infraestruturado: C = área x Teev; espaços verdes em parte comum dos lotes: -30%. Em espécie: lotes com possibilidade construtiva = área em falta x 0,35. Estacionamento em falta: 3 107,71 EUR/lugar (2026) x fator de zona (1,3; 1,2; 1,1; 1,0).",
+  "formula_executavel": {
+   "expr": "C = A_falta * (0.6*T + Teev)",
+   "variaveis": {
+    "A_falta": "área de cedência em falta (m2)",
+    "T": "taxa da zona (EUR/m2), 2026",
+    "Teev": "63,65 EUR/m2 (2026)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "Portaria 216-B/2008 quando o PMOT não estabeleça outros (art. 4.º); só contam espaços verdes >300 m2 e largura >=3 m (art. 11.º n.º 3 b)); vias estruturantes ponderadas 100/50/0%."
+  },
+  "numerario_ou_especie": "Em espécie por regra (lotes municipais); numerário a requerimento do interessado (n.º 6)",
+  "valor_m2_ou_indice": "0,6 T + Teev: zona 3 = 0,6 x 48,37 + 63,65 = 92,67 EUR/m2 (2026); estacionamento 3 107,71 EUR/lugar x fator de zona",
+  "fonte_parametros": "Portaria 216-B/2008, art. 4.º do RTCRAU; PDM de Sesimbra (não consultado)",
+  "notas": "Compensação por via infraestruturada existente (n.º 14): valores do art. 8.º n.º 7 (não lidos em 2026). Parâmetros: art. 4.º Portaria 216-B/2008 quando o PMOT/PDM não fixe outros; PDM de Sesimbra não consultado (em revisão)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "Obra nova fora de loteamento: 1000 m2 STP habitação, zona 3, i=0,6 (2026)",
+   "entradas": {
+    "STP_h": 1000,
+    "T": 48.37,
+    "i": 0.6
+   },
+   "esperado_eur": 52400.83,
+   "calculo_passo_a_passo": "STP=1000 (sem ponderação); (2,65+0,6)/3=1,083333; 1000 x 48,37 x 1,083333 = 52 400,83 EUR (sem a parcela n x STP x 0,71)."
+  },
+  {
+   "nome": "Loteamento 20 fogos x 100 m2 = 2000 m2 habitação, zona 3, i=0,6, STP'=0 (2026)",
+   "entradas": {
+    "STP_h": 2000,
+    "T": 48.37,
+    "i": 0.6
+   },
+   "esperado_eur": 104801.67,
+   "calculo_passo_a_passo": "2000 x 48,37 x 3,25 / 3 = 104 801,67 EUR (art. 8.º n.º 2; sem n x STP x 0,05 do n.º 1 nem deduções)."
+  },
+  {
+   "nome": "Compensação em numerário: 500 m2 de cedência em falta, zona 3 (2026)",
+   "entradas": {
+    "A_falta": 500,
+    "T": 48.37,
+    "Teev": 63.65
+   },
+   "esperado_eur": 46336,
+   "calculo_passo_a_passo": "0,6 x 48,37 = 29,022; + 63,65 = 92,672 EUR/m2; x 500 = 46 336,00 EUR."
+  }
+ ],
+ "incertezas": [
+  "Valores 2026 lidos por OCR do PDF consolidado da câmara (imagem); coerentes com a razão 2026/2025 (1,0241); confirmar contra o PDF.",
+  "Valores 2027 (Edital 187/2026, CM 07-10-2026) não lidos; tabela urbanística 2027 não encontrada.",
+  "Art. 37.º (isenções TRIUA/TRIUS) lido só em parte por OCR.",
+  "Art. 8.º n.º 7 (valores por metro linear de infraestruturas) 2026 não lido.",
+  "i (índice de construção) depende do PMOT/PDM; PDM em revisão e não consultado.",
+  "Parâmetros de cedência: Portaria 216-B/2008 subsidiária; PDM não consultado.",
+  "O art. 8.º n.º 1 (n x STP x 0,05) e art. 18.º n.º 1 (0,71) são parcelas fixas omitidas nos exemplos.",
+  "Omissão menor: art. 24.º f) caves não contam na STP (12,71 €/m²); art. 23.º legalização n = 12."
+ ],
+ "fontes": [
+  "https://www.sesimbra.pt/cmsesimbra/uploads/document/file/19954/rmtcrau2026.pdf",
+  "https://www.sesimbra.pt/municipio/camara-municipal/taxas-tarifarios-e-servicos-urbanos",
+  "https://dre.pt/application/conteudo/2398058",
+  "https://diariodarepublica.pt/dr/detalhe/regulamento/180-2013-2398058",
+  "https://dre.pt/application/conteudo/2168307",
+  "https://diariodarepublica.pt/dr/detalhe/regulamento/358-2010-2168307",
+  "https://files.diariodarepublica.pt/2s/2011/08/164000000/3521535230.pdf",
+  "https://www.sesimbra.pt/cmsesimbra/uploads/document/file/21099/edital_187.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado nesta auditoria",
+  "notas": [],
+  "resolvido": {
+   "data": "2026-12-18",
+   "verificado": [
+    "Fórmulas arts. 8.º, 18.º, 19.º, 11.º confirmadas no DR 2010 e 2013 e no consolidado 2026",
+    "T por zona 2013 (DR 96, 2013) e 2025/2026 (OCR do consolidado)",
+    "Teev 63,65; estacionamento 3 107,71; TRIUA/TRIUS 2026"
+   ],
+   "corrigido": [
+    "STP sem ponderação por uso (art. 5.º)",
+    "T zona 3 de 38,91 (2009) para 48,37 (2026)",
+    "art. 36.º índices; URL passa a consolidado 2026"
+   ],
+   "em_falta": [
+    "valores 2027",
+    "art. 37.º completo",
+    "PDM"
+   ]
+  },
+  "auditoria_2": {
+   "auditor": "Opus",
+   "data": "2026-12-18",
+   "notas": [
+    "Omissão menor: art. 24.º f) caves não contam na STP (12,71 €/m²); art. 23.º legalização n = 12."
+   ]
+  }
+ }
+}

@@ -1,0 +1,745 @@
+{
+ "municipio": "amadora",
+ "autor": "Claude Sonnet 5.5, 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM da Amadora (RCM 44/94) com alterações simplificadas de 2001 (Decl. 3/2001), 2002 (Decl. 312/2002), 2003 (Decl. 85/2003: estacionamento, arts. 43.º a 53.º), 2004 (Decl. 64/2004), 2006 (Decl. 78/2006: art. 52.º n.º 4), 2017 (Aviso 1299/2017) e 2018 (Aviso 7056/2018: art. 33.º-A); RMUE (Aviso 25570/2025/2); PP Serra de Carnaxide (RCM 106/98); PP Quarteirão 2 Brandoa (Decl. 130/99, 228/2001, Aviso 890/2020)",
+  "texto": "data/legal-sections/44-1994-305455.json (texto original de 1994); PDF DR dre.pt/application/conteudo/305455 (quadro do art. 32.º, imagem) e 939532557 (RMUE); SNIT Diplomas/DECL 85_2003.pdf, DECL 78_2006.pdf, RCM 106_1998.pdf, DECL 130_1999.pdf, DECL 228_2001.pdf (em /tmp/l2e/ama)"
+ },
+ "notas_gerais": [
+  "Estacionamento: vale o texto da Declaração 85/2003 (2 lugares por fogo; 3 acima de 150 m² ou T4), não o de 1994 (1 lugar) que consta de data/legal-sections.",
+  "O quadro do art. 32.º n.º 5 (índices por densidade) só existe como imagem no DR de 1994; lido à vista. A unidade operativa de cada terreno não é dada pelos factos: baixa densidade na UO 05; média nas UO 01, 04 e 06; alta nas UO 02 e 03.",
+  "Medidas preventivas da revisão do PDM (Aviso 14755/2017, 2 anos desde 12-2017, prorrogadas 1 ano pelo Aviso 4163/2020): caducadas (~12-2020). Normas provisórias: Aviso 18485/2024/2 (parte da Quinta do Estado, Falagueira-Venda Nova; 2 anos desde 24-08-2024, prorrogável 1 ano; prorrogação não registada no SNIT a 17-12-2026) e Aviso 31586/2025/2 (parcela de verde urbano junto à Praça Domingues Alvarez, Encosta do Sol, para a via T14; 2 anos). Nenhuma abrange espaço urbano/urbanizável dos terrenos desta prova pelo texto (plantas só em imagem). Conferido pelo auditor nos PDF do SNIT.",
+  "Alterações 2017 (supressão de espaço-canal da Via L5) e 2018 (art. 33.º-A, espaço para infraestruturas) não afetam os usos aqui tratados.",
+  "Concelho sem solo rústico; REN: camada vazia em todos os terrenos, escreve-se «REN por confirmar».",
+  "O RMUE de 2025 não fixa dotações de estacionamento (só dimensões e estudos de tráfego); o art. 12.º define operações de impacte semelhante a loteamento."
+ ],
+ "lotes": [
+  {
+   "id": "amadora-p1",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável, transitório) · Espaço urbanizável misto (PDM de 1994)",
+    "fonte": "CRUS fid 18150 («Espaço urbanizável - Misto», PDM 1994, data 1994-06-22)"
+   },
+   "regras": {
+    "resposta": "Espaço destinado a habitação e equipamentos complementares; nos urbanizáveis mistos, uso de habitação igual ou superior a 40 %, e 10 % dos fogos para habitação social. Sem plano de urbanização/pormenor eficaz, aplicam-se índices brutos da densidade da unidade operativa: baixa (i ≤ 0,30, 25 fogos/ha, 10 m, 3 pisos), média (0,60, 50 fogos/ha, 15 m, 5 pisos) ou alta (0,80, 65 fogos/ha, 25 m, 8 pisos). Cedências (art. 37.º): 90 m² por 120 m² de construção nos urbanizáveis; nos urbanizáveis mistos o texto fixa 15 m² por posto de trabalho ou por 25 m² de construção (aplicação à parte habitacional a confirmar).",
+    "artigos": [
+     "32.º n.os 2 a 5",
+     "37.º",
+     "59.º, 62.º, 65.º, 68.º, 71.º e 74.º (densidade por unidade operativa)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto 31/2007): parecer da Força Aérea para alturas",
+     "Perigosidade de incêndio rural (PDFCI/DGT) (classe «Muito Baixa»): condicionante de parecer, não retira área por si",
+     "Art. 199.º do RJIGT (redação da Lei 53-A/2025): área urbanizável; a suspensão só vale se decretada pela CCDR-LVT (n.º 7); o SNIT regista o PDM como suspenso nos termos do n.º 3 do art. 199.º (DL 117/2024): confirmar se há decreto da CCDR-LVT e se o terreno está excecionado (n.º 4)"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: nenhum plano"
+   },
+   "loteamentos": {
+    "resposta": "O espaço é urbanizável ainda sem loteamento licenciado (art. 32.º); não determinável sem informação da Câmara.",
+    "pedir": "Câmara Municipal da Amadora (Divisão de Gestão Urbanística): unidade operativa do prédio e informação sobre alvarás ou PIP"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Depende da unidade operativa (art. 32.º n.º 5 a)). O terreno fica na freguesia de Alfragide (geocodificação OSM), o que aponta para a UO 06 «Alfragide e Buraca» (média densidade, art. 74.º): 0,60 × 3 500 = 2 100 m² e 17 fogos (50 fogos/ha × 0,35 ha = 17,5), HF ≤ 15 m, 5 pisos. Outras hipóteses: baixa (UO 05) 1 050 m² e 8 fogos; alta (UO 02/03) 2 800 m² e 22 fogos. Condicional à confirmação da UO na planta de ordenamento, ao art. 199.º do RJIGT, a ≥ 40 % de habitação e a 10 % dos fogos para habitação social.",
+    "calculo": "i × 3 500; D × 0,35 ha: 0,30 / 25 → 1 050 m², 8,75; 0,60 / 50 → 2 100 m², 17,5; 0,80 / 65 → 2 800 m², 22,75"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: 2 lugares por fogo no interior do lote; 3 lugares por fogo se o fogo tiver mais de 150 m² de área bruta ou tipologia T4 ou superior. Moradia unifamiliar: 3 lugares no lote, ou 2 se a área bruta edificada for inferior a 150 m² (art. 43.º, Declaração 85/2003). Em loteamento acrescem 2 lugares nos espaços exteriores aos lotes, de domínio público, por fogo e/ou 120 m² de construção (art. 52.º n.º 1); em área urbana consolidada com alinhamento sequencial só se contam os lugares públicos possíveis na operação (art. 52.º n.º 4, Declaração 78/2006). Lugar de ligeiro: 20 m² à superfície, 25 m² em estrutura edificada (art. 42.º). Casos especiais com caução: art. 53.º.",
+    "artigos": [
+     "43.º",
+     "52.º n.os 1 e 4",
+     "42.º"
+    ]
+   },
+   "reuniao_camara": "sim (urbanizável misto: unidade operativa por identificar e art. 199.º do RJIGT)",
+   "citacoes": [
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 32.º n.º 5 a)",
+     "trecho": "Enquanto não houver plano de urbanização ou de pormenor plenamente eficaz abrangente da correspondente UOP, mediante a aplicação dos índices brutos constantes do quadro seguinte"
+    },
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 32.º n.º 5 (quadro, DR I-B n.º 142, 22-06-1994)",
+     "trecho": "D (fogos por hectare) Até 25 / Até 50 / Até 65; i Até 0,30 / Até 0,60 / Até 0,80; HF Até 10 m / 15 m / 25 m; Número máximo de pisos 3 / 5 / 8"
+    },
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 32.º n.º 4",
+     "trecho": "Nos espaços urbanizáveis mistos assinalados na planta de ordenamento ficam condicionados a um uso de habitação igual ou superior a 40 %."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    },
+    {
+     "fonte": "RCM 44/94 (PDM Amadora), DR I-B n.º 142, 22-06-1994, p. 3255 (imagem lida pelo auditor)",
+     "artigo": "32.º n.º 5 a)",
+     "trecho": "D (fogos por hectare) Até 25... Até 50... Até 65. i Até 0,30 Até 0,60 Até 0,80. HF Até 10 m Até 15 m Até 25 m. Número máximo de pisos 3 5 8"
+    }
+   ],
+   "duvidas": [
+    "Unidade operativa: a freguesia (Alfragide) aponta para a UO 06 (média, 0,60); confirmar na planta de ordenamento de 1994 (os limites das UO não estão vetorizados).",
+    "Quadro do art. 32.º n.º 5 lido na imagem do DR de 1994; não se verificou outra alteração posterior ao quadro.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem).",
+    "REN sem cobertura vetorial."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "capacidade.resposta: acrescentada a UO provável (UO 06, Alfragide → média: 2 100 m², 17 fogos), mantendo as alternativas e «condicional»",
+     "regras.resposta: cedência do art. 37.º para urbanizáveis mistos (15 m² por posto de trabalho ou por 25 m² de construção) acrescentada",
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "Quadro do art. 32.º n.º 5 conferido na imagem do DR de 1994 (25/50/65 fg/ha; 0,30/0,60/0,80; 10/15/25 m; 3/5/8 pisos). Decl. 85/2003 arts. 43.º e 52.º conferidos. Art. 199.º: suspensão só por decreto da CCDR-LVT (Lei 53-A/2025), sem decreto conhecido."
+   }
+  },
+  {
+   "id": "amadora-p2",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano (PDM de 1994), dentro do Plano de Pormenor do Quarteirão 2 da Brandoa",
+    "fonte": "CRUS fid 18164 («Espaço urbano», PDM 1994); SNIT PP Quarteirão 2 - Brandoa (idigt 795)"
+   },
+   "regras": {
+    "resposta": "Prevalece o PP do Quarteirão 2 (Brandoa): lotes, alinhamentos, usos e número de pisos e fogos fixados nas plantas e quadros do plano; profundidade máxima das empenas 12 m; altura piso a piso máxima 2,80 m na habitação (redação de 2020: segue o RGEU). Os lotes podem ser subdivididos ou agrupados mantendo fogos, áreas e implantação (art. 14.º, Declaração 228/2001). O PDM (art. 31.º) só é supletivo.",
+    "artigos": [
+     "PP arts. 5.º, 6.º, 12.º e 14.º",
+     "PDM 31.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Perigosidade de incêndio rural (PDFCI/DGT): condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor do Quarteirão 2 - Brandoa (Declaração 130/99, DR 2.ª série n.º 110, 12-05-1999; 1.ª alteração Declaração 228/2001; 2.ª alteração Aviso 890/2020): 5 em 5 pontos dentro. O Quarteirão 1 (Aviso 6002/2008) tem 0 pontos: não se aplica.",
+    "fonte": "SNIT idigt 795 (DECL 130/99, DECL 228/2001, AVISO 890/2020), pontos 5/5"
+   },
+   "loteamentos": {
+    "resposta": "O PP regula a constituição e legalização de lotes; o lote ou parcela do terreno consta do quadro e da planta de implantação (só em imagem).",
+    "pedir": "Câmara Municipal da Amadora: planta de implantação e quadros do PP do Quarteirão 2 (lote, parcela, pisos, fogos, usos)"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Os fogos, pisos e áreas do lote vêm do quadro do PP (imagem); o regulamento não dá índice. Há lotes sem construção possível (ex.: lote 18) ou só com estacionamento (lote 19). Não se calcula sem o quadro.",
+    "calculo": "quadro do PP por lote"
+   },
+   "estacionamento": {
+    "resposta": "O PP (art. 13.º) manda considerar os estacionamentos cobertos do PDM: Habitação coletiva: 2 lugares por fogo no interior do lote; 3 lugares por fogo se o fogo tiver mais de 150 m² de área bruta ou tipologia T4 ou superior. Moradia unifamiliar: 3 lugares no lote, ou 2 se a área bruta edificada for inferior a 150 m² (art. 43.º, Declaração 85/2003). Em loteamento acrescem 2 lugares nos espaços exteriores aos lotes, de domínio público, por fogo e/ou 120 m² de construção (art. 52.º n.º 1); em área urbana consolidada com alinhamento sequencial só se contam os lugares públicos possíveis na operação (art. 52.º n.º 4, Declaração 78/2006). Lugar de ligeiro: 20 m² à superfície, 25 m² em estrutura edificada (art. 42.º). Casos especiais com caução: art. 53.º.",
+    "artigos": [
+     "PP 13.º",
+     "PDM 43.º",
+     "PDM 52.º"
+    ]
+   },
+   "reuniao_camara": "sim (capacidade fixada por lote no quadro do PP, só disponível em imagem)",
+   "citacoes": [
+    {
+     "fonte": "Declaração 130/99 (PP Quarteirão 2 - Brandoa)",
+     "artigo": "art. 13.º",
+     "trecho": "O tipo de ocupação terá sempre em conta o número de estacionamentos cobertos previstos no PDM."
+    },
+    {
+     "fonte": "Declaração 228/2001",
+     "artigo": "art. 14.º (aditado)",
+     "trecho": "Os lotes definidos neste Plano de Pormenor poderão ser subdivididos ou agrupados desde que se mantenha o número de fogos previstos para esses lotes, bem como as áreas totais e parcelares previstas, assim como a área de implantação."
+    },
+    {
+     "fonte": "Declaração 130/99",
+     "artigo": "art. 12.º",
+     "trecho": "Nas novas construções deverão ser respeitados os usos referidos nos quadros."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    }
+   ],
+   "duvidas": [
+    "Quadro e planta de implantação do PP não lidos (imagem).",
+    "Lote do terreno no PP desconhecido.",
+    "Estacionamento do PP citado por remissão ao PDM «previsto» à data de 1999 (1 lugar por fogo no texto original); aplica-se o texto em vigor da Declaração 85/2003, a confirmar com a Câmara.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "Decl. 130/99 arts. 3.º, 4.º, 12.º e 13.º conferidos («O tipo de ocupação terá sempre em conta o número de estacionamentos cobertos previstos no PDM»); Aviso 890/2020 só altera o art. 8.º (alturas piso a piso → RGEU)."
+   }
+  },
+  {
+   "id": "amadora-p3",
+   "tipo": "urbano consolidado",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano (PDM de 1994)",
+    "fonte": "CRUS fid 18158 («Espaço urbano», PDM 1994, data 1994-06-22)"
+   },
+   "regras": {
+    "resposta": "Sem plano eficaz, as novas construções respeitam as características da zona: mantêm-se alinhamentos e a escala do núcleo; a altura da fachada é a do valor modal do quarteirão ou, nos restantes casos, a maior entre a do edifício demolido e o valor modal da frente edificada do troço de rua. Parcelas loteáveis vão a loteamento, no quadro do regulamento e do DL 448/91. Sem índice de utilização.",
+    "artigos": [
+     "31.º n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Perigosidade de incêndio rural (PDFCI/DGT): condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local. O PU da Amadora - Zona Nascente aparece na lista do SNIT mas com 0 de 5 pontos: não incide.",
+    "fonte": "SNIT, teste de 5 pontos: nenhum plano"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: a Amadora não publica inventário de alvarás; um alvará eficaz fixaria os parâmetros do lote.",
+    "pedir": "Câmara Municipal da Amadora (Divisão de Gestão Urbanística): certidão de existência de alvará de loteamento e planta de síntese"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Regra morfológica (valor modal da frente edificada e escala da zona), sem índice de utilização nem número de pisos. Nenhum valor em m² ou fogos sai só do regulamento; se o terreno for loteável (2 000 m²), o loteamento segue o quadro do regulamento.",
+    "calculo": "sem índice no art. 31.º"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: 2 lugares por fogo no interior do lote; 3 lugares por fogo se o fogo tiver mais de 150 m² de área bruta ou tipologia T4 ou superior. Moradia unifamiliar: 3 lugares no lote, ou 2 se a área bruta edificada for inferior a 150 m² (art. 43.º, Declaração 85/2003). Em loteamento acrescem 2 lugares nos espaços exteriores aos lotes, de domínio público, por fogo e/ou 120 m² de construção (art. 52.º n.º 1); em área urbana consolidada com alinhamento sequencial só se contam os lugares públicos possíveis na operação (art. 52.º n.º 4, Declaração 78/2006). Lugar de ligeiro: 20 m² à superfície, 25 m² em estrutura edificada (art. 42.º). Casos especiais com caução: art. 53.º.",
+    "artigos": [
+     "43.º",
+     "52.º n.os 1 e 4",
+     "42.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (altura modal e escala; possibilidade de loteamento num prédio de 2 000 m²)",
+   "citacoes": [
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 c)",
+     "trecho": "Altura de fachada: consideram-se estabilizadas as alturas dos edifícios cujas cérceas estejam dentro do valor modal do quarteirão onde se inserem."
+    },
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 (corpo)",
+     "trecho": "Na falta de planos plenamente eficazes, as novas construções deverão respeitar as características urbanas da zona."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    },
+    {
+     "fonte": "RMUE Amadora (Aviso 25570/2025/2)",
+     "artigo": "art. 12.º n.º 1 b) e c)",
+     "trecho": "Toda e qualquer edificação que disponha de mais de dez frações autónomas ou unidades funcionais; [...] área de implantação superior a 1000 m2 e/ou área de construção superior a 2000 m2"
+    }
+   ],
+   "duvidas": [
+    "Unidade operativa não identificada (não altera o art. 31.º, mas é relevante se houver loteamento).",
+    "Existência de alvará de loteamento ou de plano eficaz no local por confirmar.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem).",
+    "REN sem cobertura vetorial.",
+    "O RMUE (Aviso 25570/2025/2, art. 12.º) trata como operação de impacte semelhante a loteamento, com cedências, edificações com mais de 10 frações, mais de 1 000 m² de implantação ou mais de 2 000 m² de construção."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "Art. 31.º (regra morfológica, sem índice) e Decl. 85/2003 arts. 43.º e 52.º (2 lugares por fogo; 3 se > 150 m² ou T4+; mais 2 públicos por fogo e/ou 120 m² em loteamento) conferidos."
+   }
+  },
+  {
+   "id": "amadora-p4",
+   "tipo": "atividades económicas",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de Atividades Económicas · Espaço industrial/serviço existente (PDM de 1994), dentro do Plano de Pormenor da Serra de Carnaxide",
+    "fonte": "CRUS fid 18219 («Espaço industrial/serviço - existente», PDM 1994); SNIT PP da Serra de Carnaxide (idigt 794)"
+   },
+   "regras": {
+    "resposta": "Prevalece o PP da Serra de Carnaxide (RCM 106/98), unidade de gestão n.º 1 (área industrial existente): indústria com índice volumétrico 2,5 m³/m², ocupação ≤ 60 %, altura ≤ 9 m e 20 % de verde; habitação nova interdita, salvo vigilantes. O PDM (art. 33.º) só dá «recomendações» (6 m³/m², 60 %, 9 m, afastamento lateral 5 m), menos restritivas no volume.",
+    "artigos": [
+     "PP arts. 9.º n.º 1 a), 17.º n.º 2 g), 25.º",
+     "PDM 33.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Rede rodoviária nacional: EN 117 (DL 222/98, PRN): zonas de servidão non aedificandi e parecer da IP/Infraestruturas de Portugal para acessos e construção junto à via",
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto 31/2007): parecer da Força Aérea para alturas",
+     "Perigosidade de incêndio rural (PDFCI/DGT): condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)",
+     "Vigência do PP: horizonte de 5 anos (1998) e medidas preventivas de 2017 caducadas; o SNIT mantém-no em vigor"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Serra de Carnaxide (RCM 106/98, DR I-B n.º 192, 21-08-1998): 5 em 5 pontos dentro. Fixa índice volumétrico 2,5 m³/m², ocupação 60 % e altura 9 m para a indústria (art. 25.º) e rácios de estacionamento próprios (art. 17.º). A medida preventiva de 2017 que abrangia este plano (Aviso 14755/2017 e 4163/2020) caducou.",
+    "fonte": "SNIT idigt 794 (RCM 106/98), pontos 5/5"
+   },
+   "loteamentos": {
+    "resposta": "Na unidade de gestão n.º 1 (industrial existente) os projetos não têm de abranger toda a unidade (art. 9.º n.º 1 a)); sem inventário de alvarás.",
+    "pedir": "Câmara Municipal da Amadora: planta-síntese e quadros do PP (área de implantação máxima do prédio) e alvará, se houver"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Implantação máxima 360 m² (60 % de 600 m²), volume máximo 1 500 m³ (2,5 m³/m²), altura ≤ 9 m e verde ≥ 120 m² (20 %). A planta-síntese do PP também fixa áreas de implantação máximas (art. 15.º), que podem ser mais restritivas.",
+    "calculo": "0,60 × 600 = 360 m²; 2,5 × 600 = 1 500 m³; 0,20 × 600 = 120 m²"
+   },
+   "estacionamento": {
+    "resposta": "PP: indústria e armazéns 1 lugar por 200 m² de área bruta de construção (1 por 100 m² se a construção exceder 3 000 m²), mais pesados no lote (art. 17.º n.º 2 g)). O PDM alterado em 2003 pede 2 lugares por 200 m² de área coberta total de pavimento (ou seja 1 por 100 m²) e 2 por 100 m² se o lote tiver mais de 3 000 m² (art. 47.º, Declaração 85/2003): conflito, aplicar o mais exigente até confirmação da Câmara. Lugares públicos não fixados para a indústria.",
+    "artigos": [
+     "PP 17.º n.º 2 g)",
+     "PDM 47.º"
+    ]
+   },
+   "reuniao_camara": "não (parâmetros diretos no PP; confirmar só a área de implantação da planta-síntese)",
+   "citacoes": [
+    {
+     "fonte": "RCM 106/98 (PP Serra de Carnaxide)",
+     "artigo": "art. 25.º n.os 2, 5 e 6",
+     "trecho": "O índice volumétrico é de 2,5 m3 de construção por metro quadrado de terreno. [...] A percentagem de ocupação do terreno não deverá exceder 60% da área total do terreno. [...] A altura máxima das construções para indústria é de 9 m."
+    },
+    {
+     "fonte": "RCM 106/98",
+     "artigo": "art. 25.º n.º 1",
+     "trecho": "sendo interdita a construção de novos edifícios destinados a habitação, salvo residências de vigilantes e guardas."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 47.º do PDM)",
+     "artigo": "art. 47.º n.º 1",
+     "trecho": "equivalente a dois lugares por cada 200 m2 de área coberta total de pavimento"
+    },
+    {
+     "fonte": "RCM 106/98",
+     "artigo": "art. 17.º n.º 2 g)",
+     "trecho": "Indústria e armazéns: um lugar por cada 200 m2 de área bruta de construção"
+    }
+   ],
+   "duvidas": [
+    "Conflito de rácios PP × PDM 2003.",
+    "Área de implantação máxima do prédio na planta-síntese não lida (imagem).",
+    "Relação entre a «recomendação» de 6 m³/m² do PDM e os 2,5 m³/m² do PP: prevalece o PP.",
+    "PP com horizonte de 5 anos desde 1998: confirmar que continua eficaz."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "PP Serra de Carnaxide (RCM 106/98) art. 25.º (2,5 m³/m², 20 % verde, 60 %, 9 m, habitação interdita) e art. 17.º n.º 2 g) conferidos; o horizonte de 5 anos do art. 2.º não faz caducar o plano (SNIT mantém-no em vigor). Decl. 85/2003 art. 47.º (2 lugares/200 m²) conferido."
+   }
+  },
+  {
+   "id": "amadora-p5",
+   "tipo": "urbano consolidado",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano (PDM de 1994)",
+    "fonte": "CRUS fid 18173 («Espaço urbano», PDM 1994, data 1994-06-22)"
+   },
+   "regras": {
+    "resposta": "Sem plano eficaz, as novas construções respeitam as características da zona: mantêm-se alinhamentos e a escala do núcleo; a altura da fachada é a do valor modal do quarteirão ou, nos restantes casos, a maior entre a do edifício demolido e o valor modal da frente edificada do troço de rua. Parcelas loteáveis vão a loteamento, no quadro do regulamento e do DL 448/91. Sem índice de utilização.",
+    "artigos": [
+     "31.º n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Perigosidade de incêndio rural (PDFCI/DGT): condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: nenhum plano"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: a Amadora não publica inventário de alvarás; um alvará eficaz fixaria os parâmetros do lote.",
+    "pedir": "Câmara Municipal da Amadora (Divisão de Gestão Urbanística): certidão de existência de alvará de loteamento e planta de síntese"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Regra morfológica (valor modal da frente edificada e escala da zona), sem índice de utilização nem número de pisos. Nenhum valor em m² ou fogos sai só do regulamento.",
+    "calculo": "sem índice no art. 31.º"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: 2 lugares por fogo no interior do lote; 3 lugares por fogo se o fogo tiver mais de 150 m² de área bruta ou tipologia T4 ou superior. Moradia unifamiliar: 3 lugares no lote, ou 2 se a área bruta edificada for inferior a 150 m² (art. 43.º, Declaração 85/2003). Em loteamento acrescem 2 lugares nos espaços exteriores aos lotes, de domínio público, por fogo e/ou 120 m² de construção (art. 52.º n.º 1); em área urbana consolidada com alinhamento sequencial só se contam os lugares públicos possíveis na operação (art. 52.º n.º 4, Declaração 78/2006). Lugar de ligeiro: 20 m² à superfície, 25 m² em estrutura edificada (art. 42.º). Casos especiais com caução: art. 53.º.",
+    "artigos": [
+     "43.º",
+     "52.º n.os 1 e 4",
+     "42.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (altura modal e escala dependem do levantamento da frente edificada)",
+   "citacoes": [
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 c)",
+     "trecho": "Altura de fachada: consideram-se estabilizadas as alturas dos edifícios cujas cérceas estejam dentro do valor modal do quarteirão onde se inserem."
+    },
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 (corpo)",
+     "trecho": "Na falta de planos plenamente eficazes, as novas construções deverão respeitar as características urbanas da zona."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    }
+   ],
+   "duvidas": [
+    "Unidade operativa não identificada (não altera o art. 31.º, mas é relevante se houver loteamento).",
+    "Existência de alvará de loteamento ou de plano eficaz no local por confirmar.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem).",
+    "REN sem cobertura vetorial."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "Art. 31.º (regra morfológica, sem índice) e Decl. 85/2003 arts. 43.º e 52.º (2 lugares por fogo; 3 se > 150 m² ou T4+; mais 2 públicos por fogo e/ou 120 m² em loteamento) conferidos. O terreno fica em Quinta da Laje/Venda Nova (OSM), fora da descrição da Quinta do Estado; as normas provisórias desta, de 24-08-2024, já passaram o prazo de 2 anos sem prorrogação registada."
+   }
+  },
+  {
+   "id": "amadora-p6",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano (PDM de 1994)",
+    "fonte": "CRUS fid 18198 («Espaço urbano», PDM 1994, data 1994-06-22)"
+   },
+   "regras": {
+    "resposta": "Sem plano eficaz, as novas construções respeitam as características da zona: mantêm-se alinhamentos e a escala do núcleo; a altura da fachada é a do valor modal do quarteirão ou, nos restantes casos, a maior entre a do edifício demolido e o valor modal da frente edificada do troço de rua. Parcelas loteáveis vão a loteamento, no quadro do regulamento e do DL 448/91. Sem índice de utilização.",
+    "artigos": [
+     "31.º n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto 31/2007): parecer da Força Aérea para alturas",
+     "Perigosidade de incêndio rural (PDFCI/DGT) (874,5 m² do terreno): condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: nenhum plano"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: a Amadora não publica inventário de alvarás; um alvará eficaz fixaria os parâmetros do lote.",
+    "pedir": "Câmara Municipal da Amadora (Divisão de Gestão Urbanística): certidão de existência de alvará de loteamento e planta de síntese"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Regra morfológica (valor modal da frente edificada e escala da zona), sem índice de utilização nem número de pisos. Nenhum valor em m² ou fogos sai só do regulamento.",
+    "calculo": "sem índice no art. 31.º"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: 2 lugares por fogo no interior do lote; 3 lugares por fogo se o fogo tiver mais de 150 m² de área bruta ou tipologia T4 ou superior. Moradia unifamiliar: 3 lugares no lote, ou 2 se a área bruta edificada for inferior a 150 m² (art. 43.º, Declaração 85/2003). Em loteamento acrescem 2 lugares nos espaços exteriores aos lotes, de domínio público, por fogo e/ou 120 m² de construção (art. 52.º n.º 1); em área urbana consolidada com alinhamento sequencial só se contam os lugares públicos possíveis na operação (art. 52.º n.º 4, Declaração 78/2006). Lugar de ligeiro: 20 m² à superfície, 25 m² em estrutura edificada (art. 42.º). Casos especiais com caução: art. 53.º.",
+    "artigos": [
+     "43.º",
+     "52.º n.os 1 e 4",
+     "42.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (altura modal e escala dependem do levantamento da frente edificada)",
+   "citacoes": [
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 c)",
+     "trecho": "Altura de fachada: consideram-se estabilizadas as alturas dos edifícios cujas cérceas estejam dentro do valor modal do quarteirão onde se inserem."
+    },
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 (corpo)",
+     "trecho": "Na falta de planos plenamente eficazes, as novas construções deverão respeitar as características urbanas da zona."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    }
+   ],
+   "duvidas": [
+    "Unidade operativa não identificada (não altera o art. 31.º, mas é relevante se houver loteamento).",
+    "Existência de alvará de loteamento ou de plano eficaz no local por confirmar.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem).",
+    "REN sem cobertura vetorial."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "Art. 31.º (regra morfológica, sem índice) e Decl. 85/2003 arts. 43.º e 52.º (2 lugares por fogo; 3 se > 150 m² ou T4+; mais 2 públicos por fogo e/ou 120 m² em loteamento) conferidos."
+   }
+  },
+  {
+   "id": "amadora-p7",
+   "tipo": "urbano consolidado",
+   "area_m2": 1260.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano (PDM de 1994), dentro do Plano de Pormenor da Serra de Carnaxide",
+    "fonte": "CRUS fid 18217 («Espaço urbano», PDM 1994); SNIT PP da Serra de Carnaxide (idigt 794)"
+   },
+   "regras": {
+    "resposta": "Prevalece o PP da Serra de Carnaxide (RCM 106/98): índice global 0,3 e índices por categoria de espaço no quadro anexo; as obras exigem projeto de conjunto da unidade de gestão e respeitam a área máxima de implantação e a planta-síntese; habitação coletiva com comércio no piso térreo; moradias em banda de 2 ou 3 pisos; as obras de construção são proibidas fora da execução do plano (art. 6.º).",
+    "artigos": [
+     "PP arts. 6.º, 9.º, 12.º, 15.º, 16.º e 26.º a 29.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Perigosidade de incêndio rural (PDFCI/DGT) (classe «Alta» em todo o terreno): parecer e medidas de defesa mais exigentes (SGIFR, DL 82/2021) para construção: condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Serra de Carnaxide (RCM 106/98, DR I-B n.º 192, 21-08-1998): 5 em 5 pontos dentro. Capacidade por unidade de gestão e categoria na planta-síntese e quadros (imagem). Medida preventiva de 2017 caducada.",
+    "fonte": "SNIT idigt 794 (RCM 106/98), pontos 5/5"
+   },
+   "loteamentos": {
+    "resposta": "O PP exige projeto de loteamento ou construção por unidade de gestão (art. 9.º); sem inventário de alvarás.",
+    "pedir": "Câmara Municipal da Amadora: planta-síntese, quadros e modelo de gestão do PP; unidade de gestão e categoria do prédio"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: índices por categoria de espaço e áreas de implantação máximas só no quadro e planta-síntese do PP (imagens); o prédio de 1 260 m² pode nem ser lote autónomo (projeto de conjunto por unidade de gestão).",
+    "calculo": "índice global do PP 0,3 aplica-se ao plano inteiro, não ao prédio"
+   },
+   "estacionamento": {
+    "resposta": "PP: habitação coletiva 1,5 lugares por 100 m² de área bruta de construção; unifamiliar e bifamiliar 2 lugares por fogo (em banda 1 exterior e 1 interior; isoladas 2 no interior) (art. 17.º n.º 2 b) e c)). O PDM (Declaração 85/2003) pede 2 lugares por fogo (3 se mais de 150 m² ou T4+) em habitação coletiva: conflito, aplicar o mais exigente até confirmação da Câmara. Em loteamento, lugares públicos adicionais pelo art. 52.º do PDM (2 por fogo e/ou 120 m²).",
+    "artigos": [
+     "PP 17.º n.º 2 b) e c)",
+     "PDM 43.º e 52.º"
+    ]
+   },
+   "reuniao_camara": "sim (PP com capacidade por quadro em imagem e projeto de conjunto por unidade de gestão)",
+   "citacoes": [
+    {
+     "fonte": "RCM 106/98 (PP Serra de Carnaxide)",
+     "artigo": "art. 12.º n.º 1",
+     "trecho": "O índice de utilização global para a superfície global do PPSC é 0,3."
+    },
+    {
+     "fonte": "RCM 106/98",
+     "artigo": "art. 17.º n.º 2 b)",
+     "trecho": "Habitação colectiva: um lugar e meio por cada 100 m2 de área bruta de construção"
+    },
+    {
+     "fonte": "RCM 106/98",
+     "artigo": "art. 15.º",
+     "trecho": "Não podem ser excedidas as áreas de implantação máxima assinaladas na planta-síntese"
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    }
+   ],
+   "duvidas": [
+    "Quadro de índices e planta-síntese do PP não lidos (imagem).",
+    "Conflito de rácios PP × PDM 2003.",
+    "Vigência do PP (horizonte de 5 anos em 1998).",
+    "Perigosidade de incêndio «Alta»: pode inviabilizar nova construção no local; efeito concreto depende do parecer.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "RCM 106/98 art. 17.º n.º 2 b) e c) conferidos (1,5 lugares/100 m²; 2 por fogo). O regulamento publicado inclui quadros de lotes em texto, mas sem planta não é possível associar o prédio a um lote."
+   }
+  },
+  {
+   "id": "amadora-p8",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano (PDM de 1994)",
+    "fonte": "CRUS fid 18153 («Espaço urbano», PDM 1994, data 1994-06-22)"
+   },
+   "regras": {
+    "resposta": "Sem plano eficaz, as novas construções respeitam as características da zona: mantêm-se alinhamentos e a escala do núcleo; a altura da fachada é a do valor modal do quarteirão ou, nos restantes casos, a maior entre a do edifício demolido e o valor modal da frente edificada do troço de rua. Parcelas loteáveis vão a loteamento, no quadro do regulamento e do DL 448/91. Sem índice de utilização.",
+    "artigos": [
+     "31.º n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (Decreto 48 542): alturas e obstáculos sujeitos a parecer da ANAC; não retira área por si",
+     "Perigosidade de incêndio rural (PDFCI/DGT): condicionante de parecer, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Cheias APA",
+     "Rede Natura 2000 e áreas protegidas (ICNF/SRUP)",
+     "Rede rodoviária nacional",
+     "Rede ferroviária",
+     "Rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar (a camada DGT/SRUP não devolve polígonos no concelho: a ausência de resultado não prova ausência de REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: nenhum plano"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: a Amadora não publica inventário de alvarás; um alvará eficaz fixaria os parâmetros do lote.",
+    "pedir": "Câmara Municipal da Amadora (Divisão de Gestão Urbanística): certidão de existência de alvará de loteamento e planta de síntese"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Regra morfológica (valor modal da frente edificada e escala da zona), sem índice de utilização nem número de pisos. Nenhum valor em m² ou fogos sai só do regulamento.",
+    "calculo": "sem índice no art. 31.º"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: 2 lugares por fogo no interior do lote; 3 lugares por fogo se o fogo tiver mais de 150 m² de área bruta ou tipologia T4 ou superior. Moradia unifamiliar: 3 lugares no lote, ou 2 se a área bruta edificada for inferior a 150 m² (art. 43.º, Declaração 85/2003). Em loteamento acrescem 2 lugares nos espaços exteriores aos lotes, de domínio público, por fogo e/ou 120 m² de construção (art. 52.º n.º 1); em área urbana consolidada com alinhamento sequencial só se contam os lugares públicos possíveis na operação (art. 52.º n.º 4, Declaração 78/2006). Lugar de ligeiro: 20 m² à superfície, 25 m² em estrutura edificada (art. 42.º). Casos especiais com caução: art. 53.º.",
+    "artigos": [
+     "43.º",
+     "52.º n.os 1 e 4",
+     "42.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (altura modal e escala dependem do levantamento da frente edificada)",
+   "citacoes": [
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 c)",
+     "trecho": "Altura de fachada: consideram-se estabilizadas as alturas dos edifícios cujas cérceas estejam dentro do valor modal do quarteirão onde se inserem."
+    },
+    {
+     "fonte": "PDM da Amadora (RCM 44/94, redação da Declaração 85/2003)",
+     "artigo": "art. 31.º n.º 1 (corpo)",
+     "trecho": "Na falta de planos plenamente eficazes, as novas construções deverão respeitar as características urbanas da zona."
+    },
+    {
+     "fonte": "Declaração 85/2003 (art. 43.º do PDM)",
+     "artigo": "art. 43.º",
+     "trecho": "Nos edifícios para habitação colectiva é obrigatória a existência de uma área mínima de estacionamento no interior do lote necessária a dois lugares de estacionamento por cada fogo, excepto quando os fogos tiverem uma área bruta superior a 150 m2 ou tipologia superior ou igual a T4, caso em que a área de estacionamento no interior do lote será a correspondente a três lugares de estacionamento por fogo."
+    },
+    {
+     "fonte": "RMUE Amadora (Aviso 25570/2025/2)",
+     "artigo": "art. 12.º n.º 1 b) e c)",
+     "trecho": "Toda e qualquer edificação que disponha de mais de dez frações autónomas ou unidades funcionais; [...] área de implantação superior a 1000 m2 e/ou área de construção superior a 2000 m2"
+    }
+   ],
+   "duvidas": [
+    "Unidade operativa não identificada (não altera o art. 31.º, mas é relevante se houver loteamento).",
+    "Existência de alvará de loteamento ou de plano eficaz no local por confirmar.",
+    "Medidas preventivas de 2017/2020 caducadas; normas provisórias de 2024 (Quinta do Estado) e 2025 (verde urbano da Praça Domingues Alvarez) não abrangem este terreno pelo texto dos avisos (plantas só em imagem).",
+    "REN sem cobertura vetorial.",
+    "O RMUE (Aviso 25570/2025/2, art. 12.º) trata como operação de impacte semelhante a loteamento, com cedências, edificações com mais de 10 frações, mais de 1 000 m² de implantação ou mais de 2 000 m² de construção."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: medidas preventivas/normas provisórias resolvidas pelo texto dos avisos"
+    ],
+    "nota": "Art. 31.º (regra morfológica, sem índice) e Decl. 85/2003 arts. 43.º e 52.º (2 lugares por fogo; 3 se > 150 m² ou T4+; mais 2 públicos por fogo e/ou 120 m² em loteamento) conferidos."
+   }
+  }
+ ]
+}

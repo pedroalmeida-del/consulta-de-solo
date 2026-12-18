@@ -1,0 +1,358 @@
+{
+ "municipio": "sintra",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Sintra, RCM 7-B/2020 e alterações",
+  "texto": "data/legal-sections/7-b-2020-129479947.json (156 artigos)"
+ },
+ "notas_gerais": [
+  "Regras conferidas com data/aml-pdm-parameter-rules.json (Sintra, 19 regras).",
+  "Sintra 2020 não tem solo urbanizável (RJIGT 2015): sintra-03 fica vazio de propósito.",
+  "Edificabilidade urbana corrente pelo 'valor modal' da frente (art. 87.º): a capacidade depende da envolvente.",
+  "SIG municipal de Sintra em timeout: PP/PU por SNIT."
+ ],
+ "lotes": [
+  {
+   "id": "sintra-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais 2",
+    "fonte": "CRUS fid 109973 (RCM 7-B/2020)"
+   },
+   "regras": {
+    "resposta": "Altura, alinhamento e profundidade pelo valor modal da frente edificada; permeabilidade mínima 0,30.",
+    "artigos": [
+     "87.º",
+     "94.º",
+     "114.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "perigosidade de incêndio (carta municipal)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU identificado.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público de loteamentos em Sintra.",
+    "pedir": "Informação sobre alvarás de loteamento, Câmara de Sintra"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Depende dos pisos da frente edificada (pergunta da envolvente). Sem índice no PDM.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+    "artigos": [
+     "130.º"
+    ]
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "Valor modal exige levantamento da frente: a ficha só pode dar cenário declarado."
+   ]
+  },
+  {
+   "id": "sintra-02",
+   "tipo": "urbano outra categoria",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas",
+    "fonte": "CRUS fid 111421"
+   },
+   "regras": {
+    "resposta": "Iu máx. 0,80; permeabilidade 0,30; altura pelo valor modal, limite 11 m; afastamentos ≥ metade da altura; fracionamento mínimo 2.000 m².",
+    "artigos": [
+     "96.º",
+     "116.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN (polígono DGT é 'Área de exclusão', não REN)",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [
+     "Habitação não é uso dominante nesta categoria."
+    ],
+    "por_verificar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU identificado.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público de loteamentos em Sintra.",
+    "pedir": "Informação sobre alvarás de loteamento, Câmara de Sintra"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Até 960 m² de área de construção (0,80 × 1.200), altura ≤ 11 m.",
+    "calculo": "0,80 × 1200 = 960"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+    "artigos": [
+     "130.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (UOPG 11 Linhó-Manique: a Câmara decide se exige plano ou unidade de execução, art. 142.º, n.º 5)",
+   "duvidas": [
+    "Parcela de 1.200 m² abaixo do fracionamento mínimo: vale para parcela existente, não para criar lote novo."
+   ],
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-18",
+    "motivo": "Auditoria independente (Opus 5.5, 18/12/2026, thread «Corrigir a prova e integrar regras»): vale a especificação auditada da reunião na câmara; justificação em /mnt/project-files/dev/reuniao-lote2/AUDITORIA.md."
+   }
+  },
+  {
+   "id": "sintra-03",
+   "tipo": "urbanizável ou expansão",
+   "nota": "Sem lote: PDM 2020 sem solo urbanizável."
+  },
+  {
+   "id": "sintra-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaços florestais 2",
+    "fonte": "CRUS fid 109931"
+   },
+   "regras": {
+    "resposta": "Edificação só com área mínima de 2 ha afeta à categoria; Iu 0,02; altura 5 m; no PNSC 200 m² por exploração.",
+    "artigos": [
+     "68.º",
+     "105.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Despacho 3993/2025, 1.200 m²)",
+     "Parque Natural de Sintra-Cascais (DR 8/94)",
+     "ZEC Sintra-Cascais (~200 m²)",
+     "Servidão da Base Aérea n.º 1 (Decreto 31/2007)"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [
+     "REN: DL 166/2008, art. 20.º (interdições, salvo usos compatíveis).",
+     "PNSC: regime do programa especial transposto para o PDM."
+    ],
+    "por_verificar": [
+     "perigosidade de incêndio"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (solo rústico).",
+    "pedir": "—"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Zero para habitação: 1.200 m² < 2 ha; REN e PNSC acrescem restrições.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável.",
+    "artigos": []
+   },
+   "reuniao_camara": "não (0 pela regra; ICNF e Força Aérea nos documentos)",
+   "duvidas": [
+    "Confirmar regime PNSC transposto e parecer ICNF."
+   ],
+   "reuniao_camara_revisao": {
+    "anterior": "sim",
+    "data": "2026-12-18",
+    "motivo": "Auditoria independente (Opus 5.5, 18/12/2026, thread «Corrigir a prova e integrar regras»): vale a especificação auditada da reunião na câmara; justificação em /mnt/project-files/dev/reuniao-lote2/AUDITORIA.md."
+   }
+  },
+  {
+   "id": "sintra-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerados rurais",
+    "fonte": "CRUS fid 109779 (a 8 m de Espaços agrícolas)"
+   },
+   "regras": {
+    "resposta": "Usos do art. 90.º; valor modal da frente/quarteirão; permeabilidade 0,30.",
+    "artigos": [
+     "83.º",
+     "87.º",
+     "111.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão da Base Aérea n.º 1 (Decreto 31/2007)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN (só 10 m² de 'Área de exclusão')",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "perigosidade de incêndio"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público de loteamentos em Sintra.",
+    "pedir": "Informação sobre alvarás de loteamento, Câmara de Sintra"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Depende do valor modal da envolvente (pergunta dos vizinhos).",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+    "artigos": [
+     "130.º"
+    ]
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "Lote a 8 m do limite com espaço agrícola: confirmar o limite na planta."
+   ]
+  },
+  {
+   "id": "sintra-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Duas classes: Espaços agrícolas (603 m²) e Espaços urbanos de baixa densidade (597 m²)",
+    "fonte": "CRUS fid 109771 e 110801"
+   },
+   "regras": {
+    "resposta": "Parte urbana: Iu 0,25, permeabilidade 0,50, 9 m / 2 pisos, fracionamento 500 m². Parte rústica: espaço agrícola (mín. 2 ha).",
+    "artigos": [
+     "70.º",
+     "95.º",
+     "106.º",
+     "115.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural de Sintra-Cascais (DR 8/94)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "perigosidade de incêndio"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público de loteamentos em Sintra.",
+    "pedir": "Informação sobre alvarás de loteamento, Câmara de Sintra"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Cerca de 149 m² (0,25 × 597 m² da parte urbana), 2 pisos, se a câmara aceitar a base só na parte urbana.",
+    "calculo": "0,25 × 597 ≈ 149"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+    "artigos": [
+     "130.º"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Base do índice em lote com duas classes: parte urbana ou total? Pedir confirmação.",
+    "Regime PNSC pode reduzir."
+   ]
+  },
+  {
+   "id": "sintra-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas (1.163 m²) e Espaços habitacionais 2 (37 m²)",
+    "fonte": "CRUS fid 111663 e 110859"
+   },
+   "regras": {
+    "resposta": "Atividades económicas: Iu 0,80, altura ≤ 11 m, permeabilidade 0,30.",
+    "artigos": [
+     "96.º",
+     "116.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Despacho 3993/2025, 830 m² do lote)",
+     "Estrada regional ER19 (zona de servidão, Lei 34/2015)",
+     "Servidão da Base Aérea n.º 1"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [
+     "REN em solo urbano: regime do DL 166/2008 aplica-se na parte abrangida."
+    ],
+    "por_verificar": [
+     "perigosidade de incêndio"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público de loteamentos em Sintra.",
+    "pedir": "Informação sobre alvarás de loteamento, Câmara de Sintra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem saber o que a REN admite: só ~370 m² fora da REN.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2), por uso; dispensa só com compensação (art. 130.º, n.º 2). Quadro do RUES não está no repositório.",
+    "artigos": [
+     "130.º"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Confirmar tipologia REN e faixa non aedificandi da ER19 (IP)."
+   ]
+  }
+ ]
+}

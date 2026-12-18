@@ -1,0 +1,149 @@
+{
+ "municipio": "seixal",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Taxas do Município do Seixal (Capítulo VI Urbanismo da Tabela) + Regulamento de Compensações do Município do Seixal",
+  "publicacao": "Taxas: DR 2.ª série n.º 110, 08-06-2015 (1.ª alt. 2020; 2.ª alt. Reg. 1357/2024, DR n.º 227 de 22-11-2024). Atualização 2025: Anúncio 61/2025, DR n.º 45 de 05-03-2025. Atualização 2026: Anúncio 34/2026, DR n.º 38 de 24-02-2026 (deliberações CMS 425/2025 de 12-12-2025 e AM 17/XIV/2025 de 22-12-2025; atualização por IPC de 2,2%; valores lidos por OCR e conferidos por cálculo). Compensações: Reg. 8/2015 (DR n.º 7, 12-01-2015), alt. Reg. 314/2017 (DR n.º 112, 09-06-2017)",
+  "url_oficial": "https://dre.pt/application/conteudo/1058500586",
+  "data_vigor": "Atualização 2026: dia seguinte à publicação (25-02-2026). Compensações 2017: dia seguinte a 09-06-2017",
+  "versao_valores_ano": 2026,
+  "notas_atualizacao": "Art. 44.º do Regulamento de Taxas: atualização por IPC (art. 9.º Lei 53-E/2006). Anúncio 34/2026 (DR n.º 38, 24-02-2026) publica a tabela de 2026: Cap. VI n.º 1 Habitação 37,66; Comércio e Serviços 30,13; Atividade Industrial 30,13 (EUR por área de construção). Valores lidos por OCR da imagem do DR (rapidocr) e confirmados aritmeticamente: 2025 x 1,022 = 37,66 / 30,13 (36,85 x 1,022 = 37,6607; 29,48 x 1,022 = 30,1286). O antigo RMTRIU não é aplicável (integrado/revogado pelo Regulamento de Taxas de 2015)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa pela realização e reforço de infraestruturas urbanísticas gerais (Tabela, Cap. VI, N.º 1)",
+  "formula_texto": "Tabela Cap. VI N.º 1 (Realização e reforço de infraestruturas urbanísticas gerais; 'Taxa de preparos - 30% da taxa aplicável'): 1 - Operações urbanísticas - Habitação: a) Por área de construção do edifício 37,66 EUR; 2 - Comércio e Serviços: 30,13 EUR; 3 - Atividade Industrial: 30,13 EUR (valores 2026, Anúncio 34/2026; 2025: 36,85 / 29,48 / 29,48).",
+  "artigo": "Regulamento de Taxas, Tabela anexa, Capítulo VI, N.º 1 (n.os 1 a 3)",
+  "formula_executavel": {
+   "expr": "TRIU = taxa_m2[uso] * area_construcao_m2",
+   "variaveis": {
+    "taxa_m2": "EUR/m2 por uso (2026)",
+    "area_construcao_m2": "área de construção do edifício, m2 (interpretação: o texto diz 'por área de construção' sem 'm2' explícito)"
+   }
+  },
+  "coeficientes": {
+   "nota": "Sem coeficientes por zona/tipologia; valor único municipal por uso."
+  },
+  "valores_eur_m2": {
+   "habitacao_2026": 37.66,
+   "comercio_servicos_2026": 30.13,
+   "industria_2026": 30.13,
+   "habitacao_2025": 36.85,
+   "comercio_servicos_2025": 29.48,
+   "industria_2025": 29.48,
+   "habitacao_2015_fundamentacao": 36.25
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Obras de edificação para utilização própria de associações culturais, desportivas, recreativas, IPSS e outras de relevante interesse público",
+    "efeito": "isenção das taxas do Cap. VI",
+    "artigo": "Reg. Taxas, art. 'Taxas urbanísticas' n.º 1 (cap. isenções)"
+   },
+   {
+    "condicao": "Requalificação/conservação em núcleos antigos sem ampliação; situações de calamidade; empresas municipais; imóveis de interesse municipal",
+    "efeito": "redução de 50% das taxas do Cap. VI",
+    "artigo": "idem n.º 2 a)-d)"
+   }
+  ],
+  "atualizacao_anual": "Art. 44.º: art. 9.º Lei 53-E/2006, IPC; 2026: +2,2% (Anúncio 34/2026); aprovada em AM (22-12-2025); entra em vigor no dia seguinte à publicação em DR.",
+  "incidencia": "Operações urbanísticas de loteamento, urbanização e edificação (a taxa é devida por área de construção). A manutenção é tratada em regulamento autónomo (Regulamento Municipal da Taxa de Manutenção de Infraestruturas Urbanísticas, não analisado em detalhe)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "Regulamento de Compensações, art. 8.º n.º 1 (redação Reg. 314/2017); n.º 2 compensação por infraestruturas já existentes",
+  "formula_texto": "C = Vc x Cl x [0,1 x Av + Ca x P x i x Ae + 0,5 x Ap]. C - compensação em EUR; Vc - valor base dos prédios edificados (CIMI); Cl - coeficiente de localização CIMI; Ca - coeficiente de afetação (habitação; equipamentos x 0,7); P - percentagem do valor da ABC atribuível à implantação (CIMI); i - índice de construção (PDM; equipamento = 1,0); Av - área de terreno para verde a compensar; Ae - área de terreno para equipamento a compensar; Ap - área de parqueamento a compensar (20 m2/lugar).",
+  "formula_executavel": {
+   "expr": "C = Vc*Cl*(0.1*Av + Ca*P*i*Ae + 0.5*Ap) ; Vc = 1.25*570 = 712.5 em 2026",
+   "variaveis": {
+    "Vc": "712,50 EUR/m2 em 2026 (valor base = 1,25 x 570 EUR/m2, art. 39.º CIMI; 570 = Portaria 471/2025/1; 665 em 2025)",
+    "Cl": "coeficiente de localização CIMI (art. 42.º; depende da zona do prédio; o regulamento remete para o CIMI sem tabela própria)",
+    "Ca": "coeficiente de afetação CIMI (habitação 1,0)",
+    "P": "percentagem do valor da ABC atribuível à implantação, nos termos do CIMI (art. 45.º n.º 2: entre 15% e 45% conforme localização; o regulamento não fixa valor); o exemplo usa 0,25 hipotético",
+    "i": "índice de construção do PDM do Seixal (equipamento = 1,0)",
+    "Av": "m2 verde em falta",
+    "Ae": "m2 equipamento em falta",
+    "Ap": "m2 de estacionamento em falta (20 m2 x lugares)"
+   }
+  },
+  "parametros_cedencia": {
+   "nota": "Parâmetros de cedência do PDM do Seixal (revisão) e/ou Portaria 216-B/2008 não extraídos. Compensação aplicável quando não há cedência (art. 3.º): sem localização adequada, área já infraestruturada, espaços privados ou desnecessário/inconveniente."
+  },
+  "numerario_ou_especie": "Ambos (art. 4.º); espécie <300 m2 convertida em numerário; Município pode recusar (art. 8.º n.º 2)",
+  "valor_m2_ou_indice": "Verde: 0,1 x Vc x Cl EUR/m2 (71,25 EUR/m2 com Cl=1, Vc=712,5 (2026)). Fórmula alternativa art. 8.º n.º 2: Ci = Vc x Kf x (0,60 Iar + 0,10 Iag + 0,15 Isd + 0,15 Isp) por fogo, Kf = 2; 1,5; 1; 0,8; 0,6 conforme tipologia (versão 2015; republicada em 2017).",
+  "fonte_parametros": "PDM do Seixal (não extraído); CIMI art. 38.º-45.º",
+  "notas": "Impacte relevante/semelhante a loteamento (art. 7.º): 3+ frações, ABC>=1000 m2, etc."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TRIU: 1000 m2 ABC habitação (2026)",
+   "entradas": {
+    "uso": "habitacao",
+    "area_m2": 1000
+   },
+   "esperado_eur": 37660,
+   "calculo_passo_a_passo": "37,66 EUR/m2 x 1000 m2 = 37 660,00 EUR."
+  },
+  {
+   "nome": "TRIU: loteamento 20 fogos x 100 m2 = 2000 m2 habitação (2026)",
+   "entradas": {
+    "uso": "habitacao",
+    "area_m2": 2000
+   },
+   "esperado_eur": 75320,
+   "calculo_passo_a_passo": "37,66 x 2000 = 75 320,00 EUR."
+  },
+  {
+   "nome": "Compensação (P e Cl hipotéticos): Av=500 m2, Ae=300 m2, Ap=0, Vc=712,5, Cl=1, Ca=1, P=0,25, i=0,6",
+   "entradas": {
+    "Vc": 712.5,
+    "Cl": 1,
+    "Ca": 1,
+    "P": 0.25,
+    "i": 0.6,
+    "Av": 500,
+    "Ae": 300,
+    "Ap": 0
+   },
+   "esperado_eur": 67687.5,
+   "calculo_passo_a_passo": "0,1x500=50; 1x0,25x0,6x300=45; soma 95; 712,5x1x95 = 67 687,50 EUR."
+  }
+ ],
+ "incertezas": [
+  "Valores 2026 lidos por OCR da imagem do DR; confirmados por consistência aritmética com 2025 x 1,022 (arredondamento ao cêntimo) mas não por leitura humana da imagem.",
+  "Não foi obtido o articulado do Regulamento de Taxas sobre TRIU além da tabela; a unidade 'por área de construção do edifício' assumida como EUR/m2.",
+  "P (15%-45% no CIMI art. 45.º n.º 2), Cl (CIMI art. 42.º) e i (PDM) não têm valor fixo no regulamento: dependem do prédio; o exemplo usa valores hipotéticos. Mostrar intervalo ou pedir os valores à avaliação CIMI/PDM.",
+  "Vc = 712,50 EUR/m2 derivado de 570 x 1,25 (art. 39.º CIMI; confirmado em fontes secundárias); o regulamento remete para o CIMI.",
+  "Parâmetros de cedência do PDM do Seixal não extraídos.",
+  "Taxa de manutenção (regulamento autónomo) não incluída."
+ ],
+ "fontes": [
+  "https://www.cm-seixal.pt/sites/default/files/documents/atualizacao_taxas_2025.pdf",
+  "https://www.cm-seixal.pt/sites/default/files/documents/regulam_taxas_municipio_seixal.pdf",
+  "https://www.cm-seixal.pt/sites/default/files/documents/regul_compensacoes_municipio_seixal.pdf",
+  "https://www.cm-seixal.pt/sites/default/files/documents/regul_compensacoes_municipio_seixal_1alteracao.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/anuncio/34-2026-1058500586",
+  "https://www.cm-seixal.pt/regulamentos-e-posturas/regulamentos",
+  "https://dre.pt/application/conteudo/1058500586"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado",
+  "notas": [
+   "Vc = 570×1,25 = 712,50 € é o valor base correto (art. 39.º CIMI). Valores 2026 (Anúncio 34/2026) em PDF-imagem."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "Valores 2026 (Anúncio 34/2026): Habitação 37,66; Comércio/Serviços 30,13; Indústria 30,13 EUR/m2 por OCR + conferência aritmética (IPC 2,2%). Exemplos 1 e 2 atualizados.",
+    "Vc = 712,50 EUR/m2 confirmado (570 EUR/m2 Portaria 471/2025/1 x 1,25, art. 39.º CIMI).",
+    "P: CIMI art. 45.º n.º 2 dá intervalo 15%-45% (não valor único); Cl e i dependem do prédio/PDM: ficam como campos de entrada."
+   ],
+   "em_falta": [
+    "valores de Cl, P, i por zona (CIMI/PDM do Seixal)",
+    "parâmetros de cedência do PDM"
+   ]
+  }
+ }
+}

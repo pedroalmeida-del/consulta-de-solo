@@ -1,0 +1,258 @@
+{
+ "municipio": "sesimbra",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Sesimbra (RCM 15/98), republicado pela Declaração n.º 9/2023",
+  "texto": "data/legal-sections/9-2023-206417982.json (faltam 19 artigos)"
+ },
+ "notas_gerais": [
+  "O CRUS de Sesimbra é muito genérico (Urbano/Urbanizável, Equipamento, Transição): a ficha precisa da planta de ordenamento com subespaços e zonas Uxx, que não está acessível (servidores municipais em timeout).",
+  "O SNIT WMS também falhou aqui: a presença do PP da Zona Sul da Mata fica por verificar."
+ ],
+ "lotes": [
+  {
+   "id": "sesimbra-01",
+   "tipo": "urbano habitacional",
+   "nota": "O CRUS de Sesimbra (1998) não distingue habitação: tudo é 'Urbano/Urbanizável' (ver sesimbra-03)."
+  },
+  {
+   "id": "sesimbra-02",
+   "tipo": "urbano equipamento",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Equipamento",
+    "fonte": "CRUS fid 15018 (PDM 1998, republicado 2023)"
+   },
+   "regras": {
+    "resposta": "Sem índice: cada zona tem um programa de equipamento; para um particular a capacidade é nula até afetação.",
+    "artigos": [
+     "8.º, 4)",
+     "17.º",
+     "121.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural da Arrábida (DR 23/98) e regime de proteção do PNA no PDM (arts. 180.º a 195.º)",
+     "ZEC Arrábida-Espichel",
+     "Área de intervenção do POC Alcobaça–Cabo Espichel",
+     "Perigosidade de incêndio média"
+    ]
+   },
+   "planos": {
+    "resposta": "PP da Zona Sul da Mata de Sesimbra: candidato pelo envelope, verificação WMS do SNIT sem resposta (timeout) — a confirmar",
+    "fonte": "SNIT idigt 569"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "sesimbra-03",
+   "tipo": "urbano/urbanizável",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Urbano/Urbanizável (subespaço H1 a H6 não indicado no CRUS)",
+    "fonte": "CRUS fid 15259"
+   },
+   "regras": {
+    "resposta": "Índice entre 0,3 (H1, 20 fogos/ha, 2 pisos) e 1,3 (H6 Quinta do Conde), conforme o subespaço e a zona Uxx; fora de alvará só um edifício por terreno confinante com via e respeitando cérceas dominantes.",
+    "artigos": [
+     "101.º a 104.º",
+     "115.º",
+     "6.º, n.º 1"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Área de intervenção do POC Alcobaça–Cabo Espichel (APA)"
+    ]
+   },
+   "planos": {
+    "resposta": "PP da Zona Sul da Mata de Sesimbra: candidato pelo envelope, verificação WMS do SNIT sem resposta (timeout) — a confirmar",
+    "fonte": "SNIT idigt 569"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário).",
+    "pedir": "Subespaço (H1–H6) e zona da planta de ordenamento, e alvará se existir, Câmara de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o subespaço: entre 360 m² (H1) e 1560 m² (H6)."
+   },
+   "estacionamento": {
+    "resposta": "Depende do subespaço (ex.: H3 0,5 público + 1,5 privado por fogo).",
+    "artigos": [
+     "103.º, n.º 4"
+    ]
+   },
+   "reuniao_camara": "sim"
+  },
+  {
+   "id": "sesimbra-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Florestal",
+    "fonte": "CRUS fid 15249"
+   },
+   "regras": {
+    "resposta": "Só apoio agroflorestal (0,005, 1 piso) ou, na Mata de Sesimbra, 0,001; sem habitação corrente.",
+    "artigos": [
+     "112.º",
+     "113.º",
+     "67.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio média"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum confirmado (verificação SNIT sem resposta).",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² de habitação; apoio agroflorestal ≈ 6 m² (0,005 × 1200)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada (REN por confirmar em solo rústico: o concelho não tem carta vetorial)",
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-17",
+    "motivo": "Decisão do coordenador: vale a especificação auditada da reunião na câmara (REN por confirmar em solo rústico: o concelho não tem carta vetorial)."
+   }
+  },
+  {
+   "id": "sesimbra-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "nota": "Sem categoria equivalente no CRUS de Sesimbra."
+  },
+  {
+   "id": "sesimbra-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "461 m² solo urbano · Equipamento; 739 m² solo rústico · Natural",
+    "fonte": "CRUS fids 15018 e 15264"
+   },
+   "regras": {
+    "resposta": "Equipamento sem índice; natural sem edificação.",
+    "artigos": [
+     "121.º",
+     "21.º",
+     "29.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural da Arrábida",
+     "ZEC Arrábida-Espichel",
+     "Perigosidade média"
+    ]
+   },
+   "planos": {
+    "resposta": "PP da Zona Sul da Mata de Sesimbra: candidato pelo envelope, verificação WMS do SNIT sem resposta (timeout) — a confirmar",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² para habitação: equipamento (461 m², sem índice, só equipamentos de utilização coletiva) e natural (739 m², sem edificação, área protegida).",
+    "partes": [
+     {
+      "parte": "equipamento",
+      "area_m2": 461,
+      "resposta": "0 para habitação; equipamento por decisão da câmara"
+     },
+     {
+      "parte": "natural",
+      "area_m2": 739,
+      "resposta": "0"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Mantido; precisado que «0» é para habitação (equipamentos de utilização coletiva continuam possíveis)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada (REN por confirmar em solo rústico: o concelho não tem carta vetorial)",
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado."
+   },
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-17",
+    "motivo": "Decisão do coordenador: vale a especificação auditada da reunião na câmara (REN por confirmar em solo rústico: o concelho não tem carta vetorial)."
+   }
+  },
+  {
+   "id": "sesimbra-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "1028 m² solo urbano · Transição; 172 m² solo rústico · Agrícola/Florestal",
+    "fonte": "CRUS fids 15039 e 14986"
+   },
+   "regras": {
+    "resposta": "Espaço de transição: índice 0,04 sobre toda a propriedade, 2 fogos e 2 pisos por propriedade.",
+    "artigos": [
+     "109.º",
+     "110.º",
+     "111.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN (RCM 15/98) em 972 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum confirmado.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "≈ 41 m² (0,04 × 1028) e só fora da RAN: na prática 0 neste lote; numa propriedade maior, 0,04 × área total.",
+    "calculo": "0,04 × 1028"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável à escala do lote."
+   },
+   "reuniao_camara": "sim (RAN na maior parte do solo urbano de transição)",
+   "duvidas": [
+    "RAN sobre solo urbano de transição: confirmar na planta de condicionantes."
+   ],
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-18",
+    "motivo": "Auditoria independente (Opus 5.5, 18/12/2026, thread «Corrigir a prova e integrar regras»): vale a especificação auditada da reunião na câmara; justificação em /mnt/project-files/dev/reuniao-lote2/AUDITORIA.md."
+   }
+  }
+ ]
+}

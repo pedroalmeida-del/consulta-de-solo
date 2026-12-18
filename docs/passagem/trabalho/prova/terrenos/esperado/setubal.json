@@ -1,0 +1,388 @@
+{
+ "municipio": "setubal",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Setúbal (revisão), republicado em 2026",
+  "texto": "data/legal-sections/24171-2026-1175177087.json"
+ },
+ "notas_gerais": [
+  "CRUS da DGT de 2025-01-28 (1:25 000); o regulamento usado é a republicação de 2026: confirmar que a planta não mudou.",
+  "Não há solo urbanizável; as categorias «a Consolidar» têm Iu (Tipo I 0,5; Tipo II 1,5) só para loteamento e impacte relevante.",
+  "Estacionamento (art. 143.º) acresce sempre 20 % de lugares públicos, com dispensas no n.º 5 compensadas no fundo municipal."
+ ],
+ "lotes": [
+  {
+   "id": "setubal-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais consolidados · Tipo II",
+    "fonte": "CRUS fid 202506 (depósito 03.15.12/PDM/03/2025/20, 1:25 000)"
+   },
+   "regras": {
+    "resposta": "Manter os alinhamentos da rua; altura da fachada até à do edifício mais alto da frente edificada ou do quarteirão, nunca acima de 28 m; impermeabilização até 70 %; não há índice de utilização para obra de edificação corrente. Só em loteamento, operação de impacte relevante ou construção no interior da parcela para lá da faixa marginal se aplica Iu 1,5 (+20 % para varandas). Caves admitidas se não houver risco de cheia.",
+    "artigos": [
+     "123.º, n.os 6, 8, 9, 11 e 15"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "Rede Natura",
+     "servidões rodo/ferroviárias e elétricas a 150 m"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT GetInstrumentsAsync + WMS Limite_do_IGT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: não há inventário público de alvarás de Setúbal.",
+    "pedir": "Informação sobre alvará de loteamento que abranja o prédio, Câmara de Setúbal (DUrb)"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Pela regra só há número com o índice do n.º 9 (construção no interior da parcela ou loteamento): 1,5 × 1200 = 1800 m² de construção, até 2160 m² com a majoração de varandas. Em frente de rua comum, a capacidade depende da altura dos vizinhos e da profundidade das empenas: não determinável sem a envolvente.",
+    "calculo": "1,5 × 1200 (n.º 9) ; impermeabilização ≤ 0,70 × 1200 = 840 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: por fogo segundo a área média do fogo (1 lugar <90 m²; 1,5 de 90 a 120 m²; 2 de 120 a 300 m²; 3 >300 m²) ou pela tipologia (T0–T1 1; T2–T3 1,5; T4–T6 2); habitação a custos controlados 1/fogo. Ao total soma-se 20 % para estacionamento público (10 % nos custos controlados). Comércio/serviços 1 lugar/30 m² (<1000 m²).",
+    "artigos": [
+     "143.º, n.os 1 e 2",
+     "123.º, n.º 16"
+    ],
+    "excecoes": "143.º, n.º 5 (consolidados, alinhamento, impossibilidade técnica), com compensação ao fundo municipal (n.º 6)"
+   },
+   "reuniao_camara": "recomendada: altura de referência e aplicação do n.º 9",
+   "duvidas": [
+    "O n.º 9 remete para o Iu dos «a Consolidar» sem dizer se é Tipo I ou II quando a parcela é Tipo II; assumi Tipo II (1,5)."
+   ]
+  },
+  {
+   "id": "setubal-02",
+   "tipo": "urbano outra categoria",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades económicas · Industriais consolidados",
+    "fonte": "CRUS fid 202466"
+   },
+   "regras": {
+    "resposta": "Altura da fachada até 11 m (exceto silos e instalações técnicas justificadas); impermeabilização até 80 %; sem índice de utilização; afastamento de 10 m à frente e volumetria dentro de um plano a 45.º a partir dos limites do lote.",
+    "artigos": [
+     "126.º, n.os 2, 4 e 6"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão ferroviária do Ramal Praia Sado–Portucel (DL 276/2003): 138 m² do lote dentro da zona de servidão; parecer da IP para obras nessa faixa"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "Rede Natura"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público).",
+    "pedir": "Alvará do parque/loteamento industrial, Câmara de Setúbal"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Envelope, não direito: área livre da faixa de 10 m e da servidão ferroviária × altura de 11 m (≈2 a 3 pisos industriais). Sem índice, a área de construção depende do projeto e do plano a 45.º. Impermeabilização ≤ 960 m².",
+    "calculo": "0,80 × 1200 = 960 m² impermeáveis"
+   },
+   "estacionamento": {
+    "resposta": "Indústria/armazém 1 lugar/75 m² de construção + 1 lugar de pesados/500 m² (mín. 1 no lote); total +20 % público. Dispensa de públicos/pesados só com estudo de tráfego (n.º 5 f).",
+    "artigos": [
+     "143.º, n.os 1 e 5"
+    ]
+   },
+   "reuniao_camara": "não obrigatória",
+   "duvidas": [
+    "Largura da servidão ferroviária no local a confirmar com a IP."
+   ]
+  },
+  {
+   "id": "setubal-03",
+   "tipo": "urbanizável ou expansão",
+   "nota": "Não existe: o PDM de Setúbal revisto não tem solo urbanizável (categorias 'a Consolidar' fazem esse papel). Substituir por um lote em Espaços Habitacionais a Consolidar no próximo passo."
+  },
+  {
+   "id": "setubal-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaços florestais de conservação",
+    "fonte": "CRUS fid 202420"
+   },
+   "regras": {
+    "resposta": "Uso florestal; não se admite edificação, salvo apoio à prevenção e combate a incêndios, centros de interpretação da natureza e percursos não motorizados.",
+    "artigos": [
+     "95.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Aviso 4338/2024) em todo o lote",
+     "Parque Natural da Arrábida (DR 23/98)",
+     "ZEC Arrábida-Espichel (Rede Natura, DR 1/2020)"
+    ],
+    "por_verificar": [
+     "Perigosidade de incêndio e APPS (DL 82/2021, art. 60.º)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU. Regime do Parque Natural da Arrábida aplica-se (programa especial).",
+    "fonte": "SNIT; SRUP áreas protegidas"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável em solo rústico."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² para habitação ou atividade económica.",
+    "calculo": "art. 95.º não admite edificação corrente"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "setubal-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Áreas de edificação dispersa · Tipo I (a 12 m de Espaços florestais de produção)",
+    "fonte": "CRUS fid 202630"
+   },
+   "regras": {
+    "resposta": "Habitação: índice 0,20, máximo 300 m² de construção, 2 fogos por parcela, 2 pisos, fachada até 6,5 m; impermeabilização até 30 %; anexos agrícolas até 100 m²; edificação nucleada; sistemas autónomos de água e esgoto se não houver rede.",
+    "artigos": [
+     "113.º, n.os 3 e 5"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural da Arrábida (DR 23/98)",
+     "ZEC Arrábida-Espichel (DR 1/2020): parecer do ICNF"
+    ],
+    "por_verificar": [
+     "Perigosidade de incêndio: a DGT não devolveu dados; em solo rústico fora de aglomerado rural, APPS alta ou muito alta interdita a edificação (DL 82/2021, art. 60.º)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU. Regime do Parque Natural da Arrábida pode ser mais restritivo.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável em solo rústico."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Pelo PDM: 240 m² de construção habitacional (0,20 × 1200), até 2 fogos e 2 pisos; impermeabilização ≤ 360 m². Condicionado ao parecer do ICNF e à perigosidade de incêndio.",
+    "calculo": "min(0,20 × 1200; 300) = 240 m²"
+   },
+   "estacionamento": {
+    "resposta": "Moradia: 1 fogo de 240 m² → 2 lugares; 2 fogos de 120 m² → 2 × 2 = 4 lugares; +20 % público (arredonda para cima, a confirmar).",
+    "artigos": [
+     "143.º, n.º 1"
+    ]
+   },
+   "reuniao_camara": "não (por confirmar: perigosidade de incêndio sem cobertura da DGT em Setúbal; parecer ICNF/PNA nos documentos)",
+   "duvidas": [
+    "Não verifiquei o regime do POPNA (RCM 141/2005) nesta parcela; pode proibir nova habitação.",
+    "O acréscimo de 20 % público em solo rústico parece desajustado, mas o quadro não o exclui."
+   ],
+   "reuniao_camara_revisao": {
+    "anterior": "recomendada (ICNF e incêndio)",
+    "data": "2026-12-18",
+    "motivo": "Auditoria independente (Opus 5.5, 18/12/2026, thread «Corrigir a prova e integrar regras»): vale a especificação auditada da reunião na câmara; justificação em /mnt/project-files/dev/reuniao-lote2/AUDITORIA.md."
+   }
+  },
+  {
+   "id": "setubal-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Metade solo rústico · Espaços naturais e paisagísticos (600 m²), metade solo urbano · Industriais consolidados (600 m²)",
+    "fonte": "CRUS fids 201958 e 202467"
+   },
+   "regras": {
+    "resposta": "Parte natural: sem edificação (só conservação e percursos). Parte industrial: 11 m, impermeabilização 80 %, afastamento de 10 m à frente, plano a 45.º.",
+    "artigos": [
+     "105.º",
+     "126.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "ZPE Estuário do Sado (DL 384-B/99): parecer do ICNF",
+     "Servidão da EN 10-4 (DL 12/92 na base DGT; hoje Estatuto das Estradas, Lei 34/2015): 1161 m² do lote na zona de servidão"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público)."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: o lote atravessa duas classes e quase todo está na servidão da estrada; a ficha deve pedir o desenho exato e avisar que a escala 1:25 000 dá ±5 m na fronteira."
+   },
+   "estacionamento": {
+    "resposta": "Indústria 1/75 m² + pesados, se houver construção na parte urbana.",
+    "artigos": [
+     "143.º"
+    ]
+   },
+   "reuniao_camara": "sim: fronteira de classe e servidão da estrada (IP)"
+  },
+  {
+   "id": "setubal-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de atividades portuárias consolidados",
+    "fonte": "CRUS fid 202469"
+   },
+   "regras": {
+    "resposta": "Só obras ligadas à atividade portuária, com área justificada e validada pela APSS; altura até 11 m; parecer da Capitania e da APSS no domínio público marítimo.",
+    "artigos": [
+     "126.º, n.os 2, 10 e 11"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Aviso 4338/2024) em todo o lote",
+     "ZPE Estuário do Sado (DL 384-B/99)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (área portuária)."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: depende do programa portuário aprovado pela APSS e do regime da REN."
+   },
+   "estacionamento": {
+    "resposta": "Caso a caso (uso especial).",
+    "artigos": [
+     "143.º, n.º 1, último ponto"
+    ]
+   },
+   "reuniao_camara": "sim (APSS)",
+   "duvidas": [
+    "REN da DGT sobre solo urbano portuário: confirmar se é delimitação real ou área excluída mal classificada."
+   ]
+  },
+  {
+   "id": "setubal-08",
+   "tipo": "plano de pormenor",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais consolidados · Tipo I, dentro do PP de Vale Florete I (Azeitão) e da AUGI 11/12",
+    "fonte": "CRUS fid 202480; SNIT idigt 1169"
+   },
+   "regras": {
+    "resposta": "Prevalecem as regras do Plano de Pormenor de Vale Florete I (RCM 49/2002) para o lote; o PDM só supre o que o PP não regula (fachada até 12,5 m, impermeabilização 70 %, alinhamentos, afastamentos laterais 3 m, plano a 45.º).",
+    "artigos": [
+     "PP Vale Florete I (RCM 49/2002)",
+     "PDM 123.º, n.os 3, 4 e 8"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "AUGI n.º 11/12 (Lei 91/95): edificação depende do título de reconversão",
+     "Linha de alta tensão Fernão Ferro–Palmela 1&2: 366 m² do lote na faixa de servidão (parecer REN, SA)"
+    ]
+   },
+   "planos": {
+    "resposta": "PP de Vale Florete I — Azeitão, RCM 49/2002 (5/5 pontos dentro).",
+    "fonte": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/RCM 49_2002.pdf"
+   },
+   "loteamentos": {
+    "resposta": "Provável loteamento de reconversão (AUGI) ou execução do PP; não identificado em fonte pública.",
+    "pedir": "Alvará de reconversão da AUGI 11/12 ou planta de implantação do PP com o lote, Câmara de Setúbal"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o quadro de lotes do PP; o lote sintético não corresponde a um lote do plano."
+   },
+   "estacionamento": {
+    "resposta": "O do PP; na falta, art. 143.º do PDM (moradia 1/2/3 lugares por fogo conforme a área, +20 %).",
+    "artigos": [
+     "143.º"
+    ]
+   },
+   "reuniao_camara": "sim (AUGI)",
+   "duvidas": [
+    "Não li o regulamento do PP; a próxima versão deve extrair o quadro de lotes."
+   ]
+  },
+  {
+   "id": "setubal-09",
+   "tipo": "plano de urbanização",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais consolidados · Tipo II; parte do lote dentro do PU da Entrada Norte (2 de 5 pontos)",
+    "fonte": "CRUS fid 202728; SNIT idigt 2678"
+   },
+   "regras": {
+    "resposta": "Na parte dentro do PU prevalece o PU (alterado por adaptação em 2025); fora dele, art. 123.º (alinhamentos, até 28 m, 70 %).",
+    "artigos": [
+     "PU Entrada Norte (Aviso 8775/2014; Declaração 130/2025)",
+     "PDM 123.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "Rede Natura"
+    ]
+   },
+   "planos": {
+    "resposta": "PU da Entrada Norte da Cidade de Setúbal: lote atravessa o limite.",
+    "fonte": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/AVISO 8775_2014.pdf"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público)."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: dois regimes no mesmo lote; a ficha deve mostrar a divisão e pedir a planta de zonamento do PU."
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva: por fogo segundo a área média do fogo (1 lugar <90 m²; 1,5 de 90 a 120 m²; 2 de 120 a 300 m²; 3 >300 m²) ou pela tipologia (T0–T1 1; T2–T3 1,5; T4–T6 2); habitação a custos controlados 1/fogo. Ao total soma-se 20 % para estacionamento público (10 % nos custos controlados). Comércio/serviços 1 lugar/30 m² (<1000 m²).",
+    "artigos": [
+     "143.º, n.os 1 e 2",
+     "123.º, n.º 16"
+    ],
+    "excecoes": "143.º, n.º 5 (consolidados, alinhamento, impossibilidade técnica), com compensação ao fundo municipal (n.º 6)"
+   },
+   "reuniao_camara": "recomendada (limite do PU)"
+  }
+ ]
+}

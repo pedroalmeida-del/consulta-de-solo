@@ -1,0 +1,3247 @@
+{
+ "municipio": "Lisboa",
+ "slug": "lisboa",
+ "versao": {
+  "estado": "republicacao_confirmada",
+  "texto_usado": "Declaração de Retificação n.º 703/2020, de 16 de outubro (republicação integral do Regulamento do PDML, arts. 1.º a 93.º, com 8.º-A e 55.º-A) em data/legal-sections/703-2020-145585233.json; quadros (arts. 44.º, 48.º, 60.º, 75.º, 88.º) lidos no PDF oficial do DR de 2020; Anexos IX a XII lidos no Aviso n.º 11622/2012 (DR 2.ª série n.º 168, 30-08-2012), porque a republicação de 2020 não reproduz os anexos.",
+  "notas": "A CRUS de Lisboa tem data 2020-10-16, igual à da republicação. Alteração de 2023 (Bairro São João de Brito) incide sobre plantas e não foi lida no original. Anexos de estacionamento: versão de 2012, vigência por confirmar no portal municipal (www.lisboa.pt respondeu com verificação anti-robô, não ultrapassada)."
+ },
+ "diploma_base": {
+  "designacao": "Declaração de Retificação n.º 703/2020 (republicação do Regulamento do PDM de Lisboa; revisão aprovada pelo Aviso n.º 11622/2012)",
+  "data": "2020-10-16",
+  "url": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/703-2020-145585233",
+  "ficheiro_repo": "data/legal-sections/703-2020-145585233.json",
+  "pdf": "https://files.diariodarepublica.pt/2s/2020/10/202000000/0029500376.pdf",
+  "anexos_pdf": "https://files.diariodarepublica.pt/2s/2012/08/168000000/3027530377.pdf"
+ },
+ "alteracoes_posteriores": [
+  {
+   "designacao": "Aviso n.º 18942/2023 - alteração do PDM para parte do Bairro São João de Brito (Alvalade)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/18942-2023-222314069",
+   "efeito": "Segundo o resumo obtido por pesquisa, altera a Planta de qualificação do espaço urbano e a Planta da estrutura ecológica municipal (área antes em espaço verde de enquadramento a infraestruturas) para permitir legalizar construções. Não consegui ler o texto original (página do DR exige JavaScript); não há indicação de alteração de artigos do regulamento. Não constava do repositório.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 15928/2019 - alteração simplificada (Cerca do Convento da Estrela)",
+   "url": "https://pcgt.dgterritorio.gov.pt/sites/default/files/aviso_15928_2019_al_simplificadapdm.pdf",
+   "efeito": "Requalificação de solo de um imóvel; anterior à republicação de 2020 (presumivelmente já refletida). Não lida.",
+   "integrada_no_texto_usado": null
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "índice de edificabilidade (Ie)",
+   "definicao_resumida": "Quociente máximo entre a superfície de pavimento (Sp) da operação e a área de solo a que o índice respeita. É o índice usado em todos os limites do PDML.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d), e 38.º, n.º 3"
+  },
+  {
+   "termo": "índice de utilização do solo (Iu)",
+   "definicao_resumida": "Área total de construção (Ac) / área do solo; Ac = Sp + estacionamento + exteriores cobertos coletivos + áreas técnicas. Não é o índice usado nos limites por categoria.",
+   "base_de_area": "n/d",
+   "artigo": "38.º, n.os 1 e 2"
+  },
+  {
+   "termo": "superfície de pavimento (Sp)",
+   "definicao_resumida": "Área abaixo ou acima da cota de soleira, pelo perímetro exterior das paredes, destinada a habitação, comércio, serviços, turismo, indústria compatível, logística e equipamentos privados, incluindo armazéns e arrecadações. Exclui varandas, sótão e cave sem pé-direito regulamentar, alpendres/telheiros/terraços cobertos; estacionamento e áreas técnicas contam à parte (Ac est, At).",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d), e 38.º, n.º 2"
+  },
+  {
+   "termo": "área líquida do loteamento",
+   "definicao_resumida": "Solo de uso privado suscetível de construção após o loteamento, sem as áreas cedidas para vias, espaços verdes e equipamentos.",
+   "base_de_area": "líquida",
+   "artigo": "4.º, alínea d)"
+  },
+  {
+   "termo": "média da altura das fachadas",
+   "definicao_resumida": "Média das alturas das fachadas (no ponto médio, em metros) da frente edificada entre duas transversais, do lado da rua da parcela, sem contar o edifício mais alto e o mais baixo. Conjuntos homogéneos: nivelamento pela altura característica. Sem frente utilizável: usa-se a frente entre transversais mais próxima.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d)"
+  },
+  {
+   "termo": "índice de permeabilidade",
+   "definicao_resumida": "Área permeável / área do solo. Caves e lajes de cobertura são impermeáveis.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d)"
+  },
+  {
+   "termo": "superfície vegetal ponderada (Svp)",
+   "definicao_resumida": "Svp = A + 0,6 B + 0,3 C: A = solo orgânico sem construção acima ou abaixo; B = vegetação sobre laje com >= 1 m de terra; C = vegetação sobre laje com >= 0,3 m de terra, mais 1 m2 por m3 de poço/trincheira/cisterna. Em obras aplica-se ao logradouro; em loteamentos à área líquida mais áreas verdes cedidas.",
+   "base_de_area": "líquida",
+   "artigo": "4.º, alínea d); 44.º, n.º 6"
+  },
+  {
+   "termo": "colmatação",
+   "definicao_resumida": "Preenchimento de parcela em alinhamento já definido, entre edifícios existentes a manter, com frente não superior a 40 m.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d)"
+  },
+  {
+   "termo": "créditos de construção",
+   "definicao_resumida": "Valores transacionáveis em m2 de Sp atribuídos pela Câmara a operações de interesse municipal; servem para majorar o índice nas situações dos arts. 42.º, 46.º, 48.º, 60.º e 62.º.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d); 84.º"
+  },
+  {
+   "termo": "polaridades urbanas (POLU)",
+   "definicao_resumida": "Áreas de elevada acessibilidade por transporte público, com modelo compacto; índice 1,7 (até 2,0) em espaços a consolidar. Delimitadas na Planta de qualificação.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d); 60.º, n.º 3"
+  },
+  {
+   "termo": "edifícios isolados",
+   "definicao_resumida": "Edificações em torre ou bloco não inseridas em frentes urbanas.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea b)"
+  },
+  {
+   "termo": "uso habitacional",
+   "definicao_resumida": "Residência unifamiliar e coletiva, incluindo alojamento local e residências de estudantes ou idosos compatíveis com a habitação.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea c)"
+  },
+  {
+   "termo": "área técnica e área de estacionamento",
+   "definicao_resumida": "Não contam para a Sp (nem para o índice de edificabilidade); contam para a área total de construção.",
+   "base_de_area": "n/d",
+   "artigo": "4.º, alínea d); 38.º, n.º 2"
+  }
+ ],
+ "regras": [
+  {
+   "id": "lisboa-hab-tracado-a-obras",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais consolidados",
+   "subcategoria": "Traçado urbano A (orgânicos e regulares)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano A Consolidado"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "terciário (comércio e serviços)",
+     "turismo",
+     "equipamento",
+     "indústria compatível",
+     "micrologística (< 1500 m2)"
+    ],
+    "interditos": [
+     "usos incompatíveis com o uso habitacional (segurança, ruído, vibrações, gases, efluentes, tráfego)"
+    ],
+    "artigo": "41.º, n.os 3 e 4"
+   },
+   "parametros": {
+    "profundidade_maxima_m": {
+     "valor": 15,
+     "tipo": "n/d",
+     "texto": "Profundidade máxima da empena 15 m (18 m para estabelecimentos hoteleiros e equipamentos de utilização coletiva), sem contar varandas e corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+     "artigo": "43.º, n.os 1, 2, 3 e 6",
+     "condicao": "Com edifícios confinantes a manter, a profundidade alinha por eles (n.º 2); concordância a 45 graus entre empenas diferentes (n.os 4 e 5)."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Logradouro: A (solo orgânico sem construção) >= 0,65 da área total do logradouro; >= 0,9 em logradouros verdes permeáveis a preservar e quintais dos PU da Av. da Liberdade e de Alfama/Colina do Castelo; em corredores estruturantes/sistema húmido Svp >= 0,7 e A >= 0,3 (prevalece o mais exigente).",
+     "artigo": "44.º, n.os 6 e 7 (quadro)",
+     "condicao": "Aplica-se à parte da parcela não ocupável face à profundidade da empena (n.º 14). Exceção: pequenos logradouros em gaveto, para estacionamento mínimo (n.º 8)."
+    },
+    "pisos_abaixo_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Caves admitidas para terciário, equipamento, turismo, estacionamento e áreas técnicas (ventilação, iluminação, regras de logradouro e integração do acesso); um piso em cave para habitação. Sem número máximo de caves fixado.",
+     "artigo": "42.º, n.º 3, alíneas f) e g)",
+     "condicao": "Limites adicionais em zonas inundáveis e sistema húmido (arts. 13.º e 22.º)."
+    }
+   },
+   "regra_morfologica": "Altura máxima da edificação = média das alturas dos edifícios da frente edificada do arruamento entre duas transversais; altura máxima da fachada = média das alturas das fachadas (mesmo lado da rua, entre transversais, sem o edifício mais alto e o mais baixo). Manter alinhamento do plano marginal e concordância de vãos e pisos com os confinantes. Sótão dentro dos planos a 45 graus sem ultrapassar a altura máxima da edificação. Sem índice de edificabilidade para obras em parcela.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30 (só se a obra for de impacte relevante ou semelhante a loteamento)",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "87.º, n.º 1 e 88.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Parcela entre dois edifícios mais altos do que a média, em edifício predominantemente habitacional: pode adotar a altura do confinante mais alto se a Sp acrescida for só habitação e 50 % ficar sujeita a valor máximo de renda ou preço de venda.",
+     "artigo": "42.º, n.º 3, alínea b)"
+    },
+    {
+     "texto": "Conjuntos arquitetónicos homogéneos: nivelamento pela altura de fachada característica do conjunto.",
+     "artigo": "4.º, alínea d), «Média da altura das fachadas»"
+    },
+    {
+     "texto": "Logradouros fronteiros ao espaço público com frente superior a 10 m têm de ser mantidos (sem colmatação).",
+     "artigo": "44.º, n.º 9"
+    },
+    {
+     "texto": "Prolongamento do piso térreo a tardoz sobre áreas impermeabilizadas em subsolo, até 3,5 m de altura, cumprindo Svp e empena.",
+     "artigo": "44.º, n.º 10"
+    },
+    {
+     "texto": "Reordenamento de construções preexistentes no logradouro com aumento de Sp até 10 % (Svp >= 0,7 e A >= 0,2 da área do logradouro).",
+     "artigo": "44.º, n.º 11"
+    },
+    {
+     "texto": "Demolição só nos casos do art. 45.º; nos traçados A e B, ruína/inviabilidade obriga a manter volumetria e fachada principal.",
+     "artigo": "45.º, n.os 1 e 3"
+    },
+    {
+     "texto": "Mudança de habitação para outros usos só nas situações do n.º 5 do art. 41.º.",
+     "artigo": "41.º, n.º 5"
+    }
+   ],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "alturas reais dos edifícios da frente de rua (levantamento)",
+    "profundidade e alinhamento dos edifícios confinantes"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Não há índice: a área resulta de implantação (profundidade de empena até 15 m e alinhamentos) x número de pisos que cabem na média das alturas da frente. Exige alturas dos vizinhos, largura da frente e profundidade do lote; não se calcula só com a área.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "A média das alturas, os alinhamentos e os conjuntos homogéneos dependem de apreciação municipal; pedido de informação prévia recomendado antes de projeto.",
+   "artigos": [
+    "4.º",
+    "41.º",
+    "42.º, n.os 1 a 3",
+    "43.º",
+    "44.º",
+    "45.º"
+   ],
+   "citacao": "A altura máxima da fachada é a média das alturas das fachadas",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (trace A) + lpCapacityProfile lisboaMean; data/aml-interpretation-review.json",
+    "avaliacao": "incompleta",
+    "diferenca": "Altura média e empena 15/18 m estavam certas. Faltavam: exceção do confinante mais alto, parâmetros de logradouro (A >= 0,65/0,9), caves, regra de sótão e o índice 0,3 de loteamento nos núcleos históricos da UOPG 1."
+   }
+  },
+  {
+   "id": "lisboa-hab-tracado-b-obras",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais consolidados",
+   "subcategoria": "Traçado urbano B (quarteirões)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano B Consolidado"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "terciário (comércio e serviços)",
+     "turismo",
+     "equipamento",
+     "indústria compatível",
+     "micrologística (< 1500 m2)"
+    ],
+    "interditos": [
+     "usos incompatíveis com o uso habitacional (segurança, ruído, vibrações, gases, efluentes, tráfego)"
+    ],
+    "artigo": "41.º, n.os 3 e 4"
+   },
+   "parametros": {
+    "profundidade_maxima_m": {
+     "valor": 15,
+     "tipo": "n/d",
+     "texto": "Profundidade máxima da empena 15 m (18 m para estabelecimentos hoteleiros e equipamentos de utilização coletiva), sem contar varandas e corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+     "artigo": "43.º, n.os 1, 2, 3 e 6",
+     "condicao": "Com edifícios confinantes a manter, a profundidade alinha por eles (n.º 2); concordância a 45 graus entre empenas diferentes (n.os 4 e 5)."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Logradouro: Svp >= 0,5 e A >= 0,2 da área total do logradouro; em corredores estruturantes e sistemas húmido/fluvial-estuarino Svp >= 0,7 e A >= 0,3; logradouros verdes permeáveis a preservar A >= 0,9. Svp = A + 0,6 B + 0,3 C.",
+     "artigo": "44.º, n.os 6 e 7 (quadro)",
+     "condicao": "Aplica-se à parte da parcela não ocupável face à profundidade da empena (n.º 14). Exceção: pequenos logradouros em gaveto (n.º 8)."
+    },
+    "pisos_abaixo_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Caves admitidas para terciário, equipamento, turismo, estacionamento e áreas técnicas (ventilação, iluminação, regras de logradouro e integração do acesso); um piso em cave para habitação. Sem número máximo de caves fixado.",
+     "artigo": "42.º, n.º 4, alínea g), e n.º 3, alíneas f) e g)",
+     "condicao": "Limites adicionais em zonas inundáveis e sistema húmido (arts. 13.º e 22.º)."
+    }
+   },
+   "regra_morfologica": "Altura máxima da fachada = média das alturas das fachadas da frente edificada (mesmo lado da rua, entre transversais, sem o mais alto e o mais baixo). Piso recuado admitido se dominante na frente ou para colmatar empena, dentro dos planos a 45 graus e até 3,5 m acima da altura máxima de fachada. Sótão/mansardas até 3,5 m acima da altura máxima de fachada. Manter alinhamento e concordância de vãos e pisos. Sem índice de edificabilidade para obras em parcela.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30 (só se a obra for de impacte relevante ou semelhante a loteamento)",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "87.º, n.º 1 e 88.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Parcela entre dois edifícios mais altos do que a média (edifício predominantemente habitacional): altura do confinante mais alto, se a Sp acrescida for só habitação e 50 % com renda/preço máximo.",
+     "artigo": "42.º, n.º 4, alínea b), subalínea i)"
+    },
+    {
+     "texto": "Remate de quarteirão para pontuar enfiamentos de eixos urbanos: sem ultrapassar a Sp da média e com aumento de espaço público; ou com créditos de construção e debate público; ou por compromissos anteriores do Município.",
+     "artigo": "42.º, n.º 4, alínea b), subalíneas ii) a iv)"
+    },
+    {
+     "texto": "Conjuntos arquitetónicos homogéneos: nivelamento pela altura característica do conjunto.",
+     "artigo": "4.º, alínea d)"
+    },
+    {
+     "texto": "Logradouros fronteiros com frente superior a 10 m mantêm-se; prolongamento do piso térreo a tardoz até 3,5 m; reordenamento de preexistências no logradouro até +10 % de Sp.",
+     "artigo": "44.º, n.os 9, 10 e 11"
+    },
+    {
+     "texto": "Demolição só nos casos do art. 45.º; ruína/inviabilidade obriga a manter volumetria e fachada principal.",
+     "artigo": "45.º, n.os 1 e 3"
+    },
+    {
+     "texto": "Mudança de habitação para outros usos só nos casos do n.º 6 do art. 41.º.",
+     "artigo": "41.º, n.º 6"
+    }
+   ],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "alturas reais das fachadas da frente de rua (levantamento)",
+    "profundidade e alinhamento dos edifícios confinantes"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Não há índice: a área resulta de implantação (empena até 15 m) x pisos compatíveis com a média das alturas de fachada, mais eventual piso recuado. Exige alturas dos vizinhos e geometria do lote.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Média das alturas, piso recuado e remates de quarteirão dependem de apreciação municipal; informação prévia recomendada.",
+   "artigos": [
+    "4.º",
+    "41.º",
+    "42.º, n.os 1, 2 e 4",
+    "43.º",
+    "44.º",
+    "45.º"
+   ],
+   "citacao": "não ultrapasse 3,5 metros acima da altura máxima da fachada admitida",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (trace B) + lisboaMean",
+    "avaliacao": "incompleta",
+    "diferenca": "Média, piso recuado 3,5 m e empena estavam certos. Faltavam exceções da alínea b), parâmetros de logradouro (Svp 0,5 / A 0,2), caves e sótão."
+   }
+  },
+  {
+   "id": "lisboa-hab-tracado-c-obras",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais consolidados",
+   "subcategoria": "Traçado urbano C (implantação livre)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano C Consolidado"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "terciário (comércio e serviços)",
+     "turismo",
+     "equipamento",
+     "indústria compatível",
+     "micrologística (< 1500 m2)"
+    ],
+    "interditos": [
+     "usos incompatíveis com o uso habitacional (segurança, ruído, vibrações, gases, efluentes, tráfego)"
+    ],
+    "artigo": "41.º, n.os 3 e 4"
+   },
+   "parametros": {
+    "altura_maxima_m": {
+     "valor": 25,
+     "tipo": "n/d",
+     "texto": "Edifícios isolados: altura máxima da fachada 25 m. Edifícios em banda: nivelamento pelas alturas de fachada existentes na envolvente (sem número).",
+     "artigo": "42.º, n.º 6, alíneas a) e b)",
+     "condicao": "Só para edifícios isolados (torre ou bloco não inseridos em frente urbana). Excedível em PP/unidade de execução com perequação, compromissos anteriores, ou créditos de construção com debate público."
+    },
+    "profundidade_maxima_m": {
+     "valor": 15,
+     "tipo": "n/d",
+     "texto": "Profundidade máxima da empena 15 m (18 m para estabelecimentos hoteleiros e equipamentos de utilização coletiva), sem contar varandas e corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+     "artigo": "43.º, n.os 1, 2, 3 e 6",
+     "condicao": "Edifícios isolados não estão sujeitos a profundidade máxima de empena (43.º, n.º 6); em banda aplica-se a regra geral."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Logradouro: Svp >= 0,5 e A >= 0,2 da área do logradouro (0,7 / 0,3 em corredores estruturantes e sistema húmido).",
+     "artigo": "44.º, n.os 6 e 7 (quadro)",
+     "condicao": ""
+    },
+    "pisos_abaixo_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Caves admitidas para terciário, equipamento, turismo, estacionamento e áreas técnicas (ventilação, iluminação, regras de logradouro e integração do acesso); um piso em cave para habitação. Sem número máximo de caves fixado.",
+     "artigo": "42.º, n.º 6, alínea e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Em banda: altura de fachada nivelada pela envolvente. Piso recuado e coberturas como no traçado B (até 3,5 m acima da altura máxima de fachada). Enquadramento nas características morfológicas e tipológicas dominantes do arruamento. Sem índice de edificabilidade para obras em parcela.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30 (só se a obra for de impacte relevante ou semelhante a loteamento)",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "87.º, n.º 1 e 88.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Altura superior a 25 m em edifício isolado: PP ou unidade de execução com repartição de benefícios e encargos; compromissos legítimos anteriores; créditos de construção com debate público.",
+     "artigo": "42.º, n.º 6, alínea b), subalíneas i) a iii)"
+    },
+    {
+     "texto": "Mudança de habitação para outros usos só nos casos do n.º 6 do art. 41.º.",
+     "artigo": "41.º, n.º 6"
+    },
+    {
+     "texto": "Demolição só nos casos do art. 45.º.",
+     "artigo": "45.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "tipologia do edifício (isolado ou em banda)",
+    "alturas da envolvente"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Há teto de 25 m para edifício isolado mas não há índice nem implantação máxima; em banda é nivelamento. A área depende da implantação admitida e dos logradouros.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Classificação como isolado ou banda e integração na envolvente são apreciadas pela Câmara; informação prévia recomendada.",
+   "artigos": [
+    "41.º",
+    "42.º, n.os 1, 2 e 6",
+    "43.º",
+    "44.º",
+    "45.º"
+   ],
+   "citacao": "Para os edifícios isolados, a altura máxima da fachada é de 25 metros",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (trace C)",
+    "avaliacao": "incompleta",
+    "diferenca": "25 m e nivelamento em banda estavam certos. Faltavam exceções aos 25 m, piso recuado, logradouro e caves."
+   }
+  },
+  {
+   "id": "lisboa-hab-tracado-d-obras",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais consolidados",
+   "subcategoria": "Traçado urbano D (moradias)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano D Consolidado"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação unifamiliar (moradias isoladas, geminadas e em banda)",
+    "compativeis": [
+     "equipamento em moradia isolada",
+     "equipamento e terciário apenas nos arruamentos listados (Restelo, Santa Cruz de Benfica, Alvalade, Encarnação)"
+    ],
+    "interditos": [
+     "mudança de uso habitacional fora dos casos do n.º 7 do art. 41.º"
+    ],
+    "artigo": "41.º, n.os 4 e 7"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": {
+      "min": 0.7,
+      "max": 1
+     },
+     "tipo": "lote",
+     "texto": "Índice de edificabilidade (Sp / área do lote ou parcela): 1,0 se a área for inferior a 150 m2; 0,7 se for igual ou superior a 150 m2, com mínimo sempre permitido de 150 m2 de Sp.",
+     "artigo": "42.º, n.º 7, alínea e)",
+     "condicao": "Só em parcelas com profundidade superior a 14 m e/ou área superior a 130 m2. Abaixo disso não há índice: só a regra morfológica."
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "lote",
+     "texto": "Índice de permeabilidade 0,3 do lote ou parcela (logo impermeabilização máxima 0,7).",
+     "artigo": "42.º, n.º 7, alínea d)",
+     "condicao": "Só em parcelas com profundidade superior a 14 m e/ou área superior a 130 m2."
+    },
+    "pisos_acima_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Mantém-se a altura dominante das fachadas; moradias de um piso podem passar a dois pisos a contar da cota de soleira.",
+     "artigo": "42.º, n.º 7, alínea a)",
+     "condicao": ""
+    },
+    "pisos_abaixo_solo": {
+     "valor": 1,
+     "tipo": "n/d",
+     "texto": "Um piso enterrado ou semienterrado, nas condições das alíneas f) e g) do n.º 3.",
+     "artigo": "42.º, n.º 7, alínea b)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Manter as características morfológicas dominantes e as tipologias (isolada, geminada, em banda) e a altura dominante das fachadas. Sótão e alteração de coberturas só a tardoz, até 3,5 m acima da altura máxima de fachada.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Moradias de um piso podem passar a dois pisos.",
+     "artigo": "42.º, n.º 7, alínea a)"
+    },
+    {
+     "texto": "Mínimo de 150 m2 de superfície de pavimento sempre permitido em lote com 150 m2 ou mais.",
+     "artigo": "42.º, n.º 7, alínea e), subalínea ii)"
+    }
+   ],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "profundidade da parcela",
+    "altura dominante e tipologia da rua"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Com área > 130 m2 (ou profundidade > 14 m): Sp máx. = área x 1,0 (área < 150 m2) ou máx(150; 0,7 x área). O resultado é teto: a morfologia e a altura dominante podem dar menos. Sp conta áreas habitáveis abaixo da soleira. Fogos: moradia unifamiliar (1 por lote na tipologia dominante).",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Regra numérica clara; reunião só se a parcela tiver até 130 m2 e até 14 m de profundidade, ou se se pretender outra tipologia ou uso.",
+   "artigos": [
+    "41.º, n.º 7",
+    "42.º, n.º 7"
+   ],
+   "citacao": "0,7 em lote ou parcela com área igual ou superior a 150 m2, sendo sempre permitido um mínimo de 150 m2 de superfície de pavimento",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (trace D), lpLisboaDScenario, lpCapacityProfile lisboaD",
+    "avaliacao": "certa",
+    "diferenca": "Índices 1,0/0,7, mínimo 150 m2, permeabilidade 0,3 e limiar 130 m2/14 m confirmados. Acrescentados pisos (1 para 2), cave única, restrição de usos e aplicação do mesmo índice ao loteamento."
+   }
+  },
+  {
+   "id": "lisboa-hab-consolidado-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais consolidados",
+   "subcategoria": "Traçados urbanos A, B e C (loteamento)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano A Consolidado",
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano B Consolidado",
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano C Consolidado"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "terciário (comércio e serviços)",
+     "turismo",
+     "equipamento",
+     "indústria compatível",
+     "micrologística (< 1500 m2)"
+    ],
+    "interditos": [
+     "usos incompatíveis com o uso habitacional (segurança, ruído, vibrações, gases, efluentes, tráfego)"
+    ],
+    "artigo": "41.º, n.os 3 e 4"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.2,
+     "tipo": "n/d",
+     "texto": "Índice de edificabilidade 1,2 (Sp / área de solo a que o índice respeita), majorável excecionalmente até 1,5.",
+     "artigo": "46.º, n.º 4, alínea b)",
+     "condicao": "Majoração até 1,5 só se: área de intervenção <= 0,5 ha e a morfologia o justificar; ou créditos de construção (art. 84.º); ou operação promovida pelo Município. Bonificação até 4 % para salas de condomínio e átrios (38.º, n.º 4). Base de área (bruta ou líquida) não definida no texto: ver dúvidas."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "liquido",
+     "texto": "Svp >= 0,4 Aref e A >= 0,2 Aref (Svp = A + 0,6 B + 0,3 C), sobre a área líquida do loteamento acrescida das áreas cedidas para espaços verdes.",
+     "artigo": "46.º, n.º 4, alínea e)",
+     "condicao": ""
+    },
+    "profundidade_maxima_m": {
+     "valor": 15,
+     "tipo": "n/d",
+     "texto": "Profundidade máxima da empena 15 m (18 m para estabelecimentos hoteleiros e equipamentos de utilização coletiva), sem contar varandas e corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+     "artigo": "43.º, n.os 1, 2, 3 e 6",
+     "condicao": "Com edifícios confinantes a manter, a profundidade alinha por eles (n.º 2); concordância a 45 graus entre empenas diferentes (n.os 4 e 5)."
+    }
+   },
+   "regra_morfologica": "Altura máxima da fachada = média da altura das fachadas (podendo usar a média das frentes urbanas convergentes até à primeira transversal). O loteamento só é admitido se a parcela confinar com arruamento público e previr novos arruamentos, equipamentos/espaços coletivos, ou criação/fecho de malha.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "88.º, n.º 1 (quadro)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "as que resultarem da operação",
+     "unidade": "n/d",
+     "artigo": "88.º, n.º 2"
+    },
+    {
+     "tipo": "estacionamento público",
+     "valor": "Anexo XI",
+     "unidade": "lugares por 100 m2 Sp",
+     "artigo": "76.º e 88.º, n.º 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Traçados urbanos A dos antigos núcleos históricos da UOPG 1 - Coroa Norte: índice de edificabilidade 0,3.",
+     "artigo": "46.º, n.º 4, alínea c)"
+    },
+    {
+     "texto": "A Câmara pode exigir unidade de execução.",
+     "artigo": "46.º, n.º 3 e 39.º, n.º 3"
+    },
+    {
+     "texto": "Compensação em vez de cedência só nas situações do art. 89.º.",
+     "artigo": "89.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "unidade de execução (se a Câmara exigir)",
+    "regulamento municipal de créditos de construção (para majoração)",
+    "RMUEL (impacte relevante)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Sp máx. = 1,2 x área (teto), mas limitada pela média das alturas, Svp e cedências; e o loteamento só é admissível nas situações do n.º 1 do art. 46.º. Nos núcleos históricos da UOPG 1 o índice é 0,3 (só visível na planta).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Admissibilidade do loteamento, eventual unidade de execução, cedências/compensações e majoração são decisões municipais.",
+   "artigos": [
+    "46.º",
+    "38.º",
+    "87.º",
+    "88.º",
+    "89.º"
+   ],
+   "citacao": "o índice de edificabilidade é de 1,2, o qual pode ser, excecionalmente, majorado até 1,5",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (index.html só avisa, nos traçados A a C, para não aplicar índice de loteamento a um edifício)",
+    "avaliacao": "nova",
+    "diferenca": "Regra de loteamento em espaço consolidado (1,2 / 1,5; 0,3 nos núcleos históricos da UOPG 1; Svp; cedência 30 m2) não existia."
+   }
+  },
+  {
+   "id": "lisboa-hab-tracado-d-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais consolidados",
+   "subcategoria": "Traçado urbano D (loteamento)",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional - Traçado Urbano D Consolidado"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação unifamiliar",
+    "compativeis": [
+     "ver regra de obras"
+    ],
+    "interditos": [],
+    "artigo": "41.º, n.º 7"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": {
+      "min": 0.7,
+      "max": 1
+     },
+     "tipo": "lote",
+     "texto": "O índice é o da alínea e) do n.º 7 do art. 42.º: 1,0 (lote < 150 m2) ou 0,7 (lote >= 150 m2, mínimo 150 m2 de Sp).",
+     "artigo": "46.º, n.º 4, alínea d)",
+     "condicao": "Aplicado por lote, nas condições do art. 42.º, n.º 7."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "liquido",
+     "texto": "Svp >= 0,4 Aref e A >= 0,2 Aref.",
+     "artigo": "46.º, n.º 4, alínea e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Altura: alíneas a) e b) do n.º 7 do art. 42.º (altura dominante; um piso pode passar a dois; mais um piso enterrado ou semienterrado).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "88.º, n.º 1 (quadro)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "as que resultarem da operação",
+     "unidade": "n/d",
+     "artigo": "88.º, n.º 2"
+    },
+    {
+     "tipo": "estacionamento público",
+     "valor": "Anexo XI",
+     "unidade": "lugares por 100 m2 Sp",
+     "artigo": "76.º e 88.º, n.º 3"
+    }
+   ],
+   "excecoes": [],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "unidade de execução (se a Câmara exigir)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Depende do desenho dos lotes (o índice é por lote) e da admissibilidade do loteamento (46.º, n.º 1).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Loteamento em bairro de moradias: admissibilidade e desenho urbano são decisão municipal.",
+   "artigos": [
+    "46.º, n.º 4, alíneas a) ii) e d)",
+    "42.º, n.º 7"
+   ],
+   "citacao": "Nos traçados urbanos D, o índice de edificabilidade é o constante da alínea e) do n.º 7 do artigo 42.º",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Não existia regra de loteamento para o traçado D."
+   }
+  },
+  {
+   "id": "lisboa-hab-consolidar-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais a consolidar",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional a Consolidar"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação (usos do art. 41.º, n.os 3 a 7)",
+    "compativeis": [
+     "terciário",
+     "turismo",
+     "equipamento",
+     "indústria compatível",
+     "micrologística"
+    ],
+    "interditos": [],
+    "artigo": "59.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.2,
+     "tipo": "n/d",
+     "texto": "Índice de edificabilidade 1,2 na generalidade das áreas e 1,7 nas polaridades urbanas (POLU); majoráveis excecionalmente até 1,5 e 2,0.",
+     "artigo": "60.º, n.º 3, alíneas e) e f)",
+     "condicao": "POLU só identificável na Planta de qualificação. Majoração: área de intervenção <= 0,5 ha e morfologia; ou créditos de construção; ou promoção municipal. Bonificação até 4 % (38.º, n.º 4)."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "liquido",
+     "texto": "Ie de 1,2 a 1,5: Svp >= 0,4 Aref e A >= 0,3 Aref. Ie de 1,7 a 2,0 (POLU): Svp >= 0,4 Aref e A >= 0,1 Aref.",
+     "artigo": "60.º, n.º 3, alínea g) (quadro)",
+     "condicao": "Não se aplica a loteamentos de reconversão de AUGI."
+    },
+    "profundidade_maxima_m": {
+     "valor": 15,
+     "tipo": "n/d",
+     "texto": "Profundidade máxima da empena 15 m (18 m para estabelecimentos hoteleiros e equipamentos de utilização coletiva), sem contar varandas e corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+     "artigo": "43.º, n.os 1, 2, 3 e 6",
+     "condicao": "Só nas situações de remate da malha (60.º, n.º 3, alínea d))."
+    }
+   },
+   "regra_morfologica": "Altura: concordância com as alturas e alinhamentos nas zonas de transição com áreas consolidadas; em colmatação, regras do traçado que se colmata; em rutura com a envolvente, transição adequada e avaliação do impacto na silhueta da cidade. Sem altura máxima numérica.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "50 (30 em POLU)",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "88.º, n.º 1 (quadro)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "as que resultarem da operação",
+     "unidade": "n/d",
+     "artigo": "88.º, n.º 2"
+    },
+    {
+     "tipo": "estacionamento público",
+     "valor": "Anexo XI",
+     "unidade": "lugares por 100 m2 Sp",
+     "artigo": "76.º"
+    },
+    {
+     "tipo": "habitação",
+     "valor": "a Câmara pode fixar número e percentagem de fogos com renda ou preço máximo nos termos de referência da unidade de execução",
+     "unidade": "n/d",
+     "artigo": "85.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Mistura de usos obrigatória: 30 % da Sp para uso diferente do predominante em POLU; 20 % em operações com mais de 1 ha; 10 % em parcelas entre 0,5 ha e 1 ha.",
+     "artigo": "59.º, n.os 3, 4 e 5"
+    },
+    {
+     "texto": "Isentos da mistura: operações para equipamentos, de iniciativa municipal, reconversão de AUGI e alteração a alvará anterior.",
+     "artigo": "59.º, n.º 6"
+    },
+    {
+     "texto": "Dispensa de unidade de execução: conservação/alteração, colmatação, parcelas contíguas ao espaço consolidado, ou operação única sobre todo o polígono.",
+     "artigo": "58.º, n.º 5"
+    },
+    {
+     "texto": "Onde não há PP nem unidade de execução com perequação aplicam-se as cedências do quadro; PP/UE podem ter parâmetros próprios.",
+     "artigo": "88.º, n.os 1 e 8"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução (regra: art. 58.º, n.º 2)",
+    "PU/PP eficaz do Anexo I",
+    "Planta de qualificação (POLU)",
+    "regulamento municipal de créditos de construção",
+    "termos de referência da unidade de execução"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Teto de Sp = 1,2 x área (1,7 em POLU), mas a execução faz-se em regra por unidade de execução com perequação, cedências de 50 m2/100 m2 Sp e mistura de usos; uma parcela isolada não tem direito automático ao índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Regra é executar por unidade de execução delimitada pela Câmara; confirmar POLU, termos de referência, cedências e quota de habitação acessível.",
+   "artigos": [
+    "58.º",
+    "59.º",
+    "60.º, n.os 1, 3, 4 e 5",
+    "88.º"
+   ],
+   "citacao": "Índice de edificabilidade é de 1,2 na generalidade das áreas e de 1,7 nas áreas onde se pretende o desenvolvimento das polaridades urbanas",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (habConsolidar)",
+    "avaliacao": "incompleta",
+    "diferenca": "Índices 1,2/1,7 e majorações 1,5/2,0 certos. Faltavam Svp, cedência 50 m2 (30 em POLU), mistura obrigatória de usos e as dispensas de unidade de execução."
+   }
+  },
+  {
+   "id": "lisboa-hab-consolidar-obras",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais e habitacionais a consolidar",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central e Habitacional a Consolidar"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação (usos do art. 41.º, n.os 3 a 7)",
+    "compativeis": [
+     "terciário",
+     "turismo",
+     "equipamento",
+     "indústria compatível",
+     "micrologística"
+    ],
+    "interditos": [],
+    "artigo": "59.º, n.º 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Às obras de construção, ampliação e alteração aplicam-se as regras do espaço consolidado contíguo de maior dimensão (ou seja, o regime do traçado A, B, C ou D vizinho). Em parcelas entre 0,5 ha e 1 ha, 10 % da Sp para uso diferente do predominante.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Obra isolada sem unidade de execução só nos casos do n.º 5 do art. 58.º (conservação/alteração, colmatação, contiguidade com espaço consolidado, operação única sobre todo o polígono) e se a Câmara considerar assegurada a articulação.",
+     "artigo": "58.º, n.º 5"
+    },
+    {
+     "texto": "Preservar e integrar imóveis ou elementos industriais do Anexo III.",
+     "artigo": "60.º, n.º 5"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução (regra) ou verificação de uma das exceções do art. 58.º, n.º 5",
+    "identificação na planta do espaço consolidado contíguo de maior dimensão e do respetivo traçado",
+    "PU/PP eficaz do Anexo I"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A regra remete para o regime de outro polígono (o consolidado contíguo maior), que a designação CRUS da parcela não identifica; e a obra isolada depende de dispensa de unidade de execução.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "É a Câmara que decide se dispensa unidade de execução e qual o espaço consolidado de referência.",
+   "artigos": [
+    "58.º, n.os 2 e 5",
+    "59.º, n.º 5",
+    "60.º, n.os 1 e 2"
+   ],
+   "citacao": "aplicam-se as regras referentes ao espaço consolidado contíguo de maior dimensão",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (habConsolidar, nota)",
+    "avaliacao": "certa",
+    "diferenca": "A nota já dizia que as obras seguem o espaço consolidado contíguo de maior dimensão; acrescentada a dependência de unidade de execução e a quota de 10 %."
+   }
+  },
+  {
+   "id": "lisboa-eco-consolidado",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas consolidados",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Actividades Económicas Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "terciário",
+     "industrial",
+     "logístico",
+     "turismo",
+     "equipamento"
+    ],
+    "interditos": [
+     "habitação (não consta dos usos admitidos)"
+    ],
+    "artigo": "47.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.2,
+     "tipo": "n/d",
+     "texto": "Índice de edificabilidade 1,2, majorável excecionalmente até 1,5; aplica-se a loteamentos e a obras de construção, ampliação e alteração.",
+     "artigo": "48.º, alínea b)",
+     "condicao": "Majoração só com créditos de construção (art. 84.º) ou operação promovida pelo Município. Bonificação até 4 % (38.º, n.º 4)."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "liquido",
+     "texto": "Ie de 1,2 a 1,5: Svp >= 0,4 Aref e A >= 0,3 Aref. Ie superior a 1,5: Svp >= 0,4 Aref e A >= 0,2 Aref.",
+     "artigo": "48.º, alínea d) (quadro)",
+     "condicao": "O texto refere a área líquida do loteamento; aplicação a obras em parcela por confirmar."
+    }
+   },
+   "regra_morfologica": "A Câmara pode impor novos alinhamentos. Sem altura máxima nem profundidade de empena fixadas para esta categoria.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "88.º, n.º 1 (quadro)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "as que resultarem da operação",
+     "unidade": "n/d",
+     "artigo": "88.º, n.º 2"
+    },
+    {
+     "tipo": "estacionamento público",
+     "valor": "Anexo XI",
+     "unidade": "lugares por 100 m2 Sp",
+     "artigo": "76.º e 88.º, n.º 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Se a ocupação existente (à data de entrada em vigor do PDML) já corresponder a índice 1,5 ou superior: aumento até 10 % da Sp existente.",
+     "artigo": "48.º, alínea c)"
+    },
+    {
+     "texto": "Não se admite demolição que afete património industrial ou elementos com interesse cultural identificados.",
+     "artigo": "48.º, alínea e)"
+    }
+   ],
+   "depende_de": [
+    "PU/PP eficaz do Anexo I (prevalece sobre o PDM, art. 5.º, n.º 3)",
+    "Planta de qualificação do espaço urbano (traçado, POLU, logradouros a preservar, Carta Municipal do Património)",
+    "Plantas de riscos, estrutura ecológica, sistema de vistas e condicionantes (regime mais restritivo, art. 10.º)",
+    "regulamento municipal de créditos de construção (majoração)",
+    "prova da Sp existente e da sua legalidade (alínea c))"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Sp máx. = 1,2 x área do solo (teto); verificar Svp, alinhamentos, estacionamento e cedências se houver impacte relevante. Sem habitação, logo sem fogos.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Alinhamentos podem ser impostos pela Câmara; majoração e regime de +10 % dependem de prova e decisão municipal.",
+   "artigos": [
+    "47.º",
+    "48.º"
+   ],
+   "citacao": "o índice de edificabilidade é de 1,2, podendo excecionalmente ser majorado até 1,5",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (ecoConsolidado)",
+    "avaliacao": "incompleta",
+    "diferenca": "Índice 1,2/1,5 certo. Faltavam: aplicação também a obras em parcela, regra dos +10 % sobre ocupação existente >= 1,5, Svp, lista de usos (sem habitação)."
+   }
+  },
+  {
+   "id": "lisboa-eco-consolidar-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas a consolidar",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Actividades Económicas a Consolidar"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "terciário",
+     "indústria",
+     "logística",
+     "habitação (até 30 % da Sp, em programa de renda ou preço máximo)",
+     "turismo",
+     "investigação",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "61.º, n.os 2 e 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.2,
+     "tipo": "n/d",
+     "texto": "Índice de edificabilidade 1,2, majorável excecionalmente até 1,5.",
+     "artigo": "62.º, n.º 3, alínea a)",
+     "condicao": "Majoração só com créditos de construção ou operação promovida pelo Município."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "liquido",
+     "texto": "Svp >= 0,3 Aref e A >= 0,2 Aref.",
+     "artigo": "62.º, n.º 3, alínea b)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes e equipamentos (conjunto)",
+     "valor": "30",
+     "unidade": "m2 por cada 100 m2 de superfície de pavimento",
+     "artigo": "88.º, n.º 1 (quadro)"
+    },
+    {
+     "tipo": "infraestruturas",
+     "valor": "as que resultarem da operação",
+     "unidade": "n/d",
+     "artigo": "88.º, n.º 2"
+    },
+    {
+     "tipo": "estacionamento público",
+     "valor": "Anexo XI",
+     "unidade": "lugares por 100 m2 Sp",
+     "artigo": "76.º"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Habitação: máximo 30 % da Sp total (da unidade de execução ou da operação) e só em programa de fogos com renda ou preço máximo; exceção para reconversão de AUGI.",
+     "artigo": "61.º, n.º 3"
+    },
+    {
+     "texto": "Dispensa de unidade de execução nos casos do art. 58.º, n.º 5.",
+     "artigo": "58.º, n.º 5"
+    },
+    {
+     "texto": "Preservar e integrar imóveis industriais do Anexo III.",
+     "artigo": "62.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução (regra: art. 58.º, n.º 2)",
+    "PU/PP eficaz do Anexo I",
+    "regulamento municipal sobre fogos de renda/preço máximo",
+    "regulamento municipal de créditos de construção"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Teto de Sp = 1,2 x área; habitação até 30 % dessa Sp. Depende de unidade de execução, cedências e Svp.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Execução por unidade de execução; habitação só em programa de renda/preço máximo definido pelo Município.",
+   "artigos": [
+    "58.º",
+    "61.º",
+    "62.º, n.os 1, 3 e 4",
+    "88.º"
+   ],
+   "citacao": "O uso habitacional não pode ultrapassar 30 % da superfície total de pavimento proposta",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisboaBox (ecoConsolidar)",
+    "avaliacao": "incompleta",
+    "diferenca": "Índice, majoração e 30 % de habitação certos. Faltavam Svp (0,3/0,2), cedência 30 m2 e a regra para obras em parcela."
+   }
+  },
+  {
+   "id": "lisboa-eco-consolidar-obras",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas a consolidar",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Actividades Económicas a Consolidar"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "atividades económicas",
+    "compativeis": [
+     "terciário",
+     "indústria",
+     "logística",
+     "habitação (até 30 % da Sp)",
+     "turismo",
+     "investigação",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "61.º, n.os 2 e 3"
+   },
+   "parametros": {
+    "profundidade_maxima_m": {
+     "valor": 15,
+     "tipo": "n/d",
+     "texto": "Profundidade máxima da empena 15 m (18 m para estabelecimentos hoteleiros e equipamentos de utilização coletiva), sem contar varandas e corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+     "artigo": "62.º, n.º 2, alínea b), e 43.º",
+     "condicao": "Com edifícios confinantes a manter, a profundidade alinha por eles (n.º 2); concordância a 45 graus entre empenas diferentes (n.os 4 e 5)."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Logradouros: regime do art. 44.º (Svp >= 0,5 e A >= 0,2 da área do logradouro nos «restantes logradouros»).",
+     "artigo": "62.º, n.º 2, alínea c), e 44.º, n.º 7",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Altura máxima das fachadas = média da altura das fachadas. Sem índice de edificabilidade para obras em parcela (o índice 1,2 é só de loteamento).",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Obra isolada sem unidade de execução só nos casos do art. 58.º, n.º 5.",
+     "artigo": "58.º, n.º 5"
+    },
+    {
+     "texto": "Habitação até 30 % da Sp de cada operação, em programa de renda/preço máximo.",
+     "artigo": "61.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução ou exceção do art. 58.º, n.º 5",
+    "alturas das fachadas da frente de rua",
+    "PU/PP eficaz do Anexo I"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Sem índice: depende da média das alturas da frente e da geometria (empena 15 m). O texto da alínea a) tem uma remissão duvidosa (ver dúvidas).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Dispensa de unidade de execução e leitura da remissão do art. 62.º, n.º 2, alínea a).",
+   "artigos": [
+    "58.º, n.º 5",
+    "61.º",
+    "62.º, n.os 1 e 2"
+   ],
+   "citacao": "A altura máxima das fachadas obedece à média da altura das fachadas",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (index.html só dizia «não aplicar automaticamente a obras individuais»)",
+    "avaliacao": "nova",
+    "diferenca": "Regra própria das obras em parcela (média das alturas, empena, logradouro) não existia."
+   }
+  },
+  {
+   "id": "lisboa-verde-recreio-producao-consolidado",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes consolidados",
+   "subcategoria": "Recreio e produção",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde de Recreio e Produção Consolidado"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "espaço verde, agricultura urbana, recreio",
+    "compativeis": [
+     "equipamentos coletivos e apoio ao recreio e lazer",
+     "restauração e bebidas",
+     "equipamentos lúdicos associados ao turismo",
+     "terciário em construções existentes"
+    ],
+    "interditos": [
+     "loteamento",
+     "construção em parcelas com menos de 2 ha"
+    ],
+    "artigo": "50.º, n.os 1, 4, 5 e 6"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.1,
+     "tipo": "parcela",
+     "texto": "Índice de edificabilidade 0,1 em parcelas com área igual ou superior a 2 ha, sem contar edifícios preexistentes a manter ou substituir nem construções amovíveis.",
+     "artigo": "50.º, n.º 7",
+     "condicao": "Parcela >= 2 ha. Abaixo de 2 ha não é permitida ocupação com construção (n.º 6)."
+    },
+    "parcela_minima_m2": {
+     "valor": 20000,
+     "tipo": "parcela",
+     "texto": "Só parcelas com 2 ha ou mais podem ter construção.",
+     "artigo": "50.º, n.os 6 e 7",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Cedência gratuita ao Município de parcela >= 2 ha: créditos de construção de 0,3 x área cedida (0,1 em zonas de risco elevado de inundação ou de movimentos de vertente), utilizáveis noutra operação; substitui o índice 0,1.",
+     "artigo": "50.º, n.os 8 e 9"
+    },
+    {
+     "texto": "Demolição de edifícios legais existentes: créditos de construção iguais à área demolida.",
+     "artigo": "50.º, n.º 10"
+    },
+    {
+     "texto": "Em zonas de muito elevada ou elevada suscetibilidade a movimentos de vertente não se admitem operações urbanísticas.",
+     "artigo": "23.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "Planta da estrutura ecológica municipal",
+    "Planta de riscos naturais e antrópicos I",
+    "regulamento municipal de créditos de construção"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Área < 20 000 m2: zero construção nova. Área >= 20 000 m2: Sp máx. = 0,1 x área, para os usos admitidos (não habitação). Sem fogos.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só interessa se a parcela tiver 2 ha ou mais, ou para negociar cedência com créditos de construção.",
+   "artigos": [
+    "14.º",
+    "49.º",
+    "50.º"
+   ],
+   "citacao": "Em parcelas com área inferior a 2 ha não é permitida a ocupação com construção",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Recreio e Produção Consolidado)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado. Acrescentados usos, créditos 0,3/0,1 e demolição."
+   }
+  },
+  {
+   "id": "lisboa-verde-recreio-producao-consolidar",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes a consolidar",
+   "subcategoria": "Recreio e produção",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde de Recreio e Produção a Consolidar"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "espaço verde, agrícola, recreio e produção (hortas urbanas, viveiros)",
+    "compativeis": [
+     "equipamentos coletivos e apoio ao recreio e lazer",
+     "restauração e bebidas",
+     "turismo"
+    ],
+    "interditos": [
+     "loteamento",
+     "construção em parcelas com menos de 2 ha"
+    ],
+    "artigo": "64.º, n.os 1 e 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.1,
+     "tipo": "parcela",
+     "texto": "Por remissão para os n.os 2 a 9 do art. 50.º: 0,1 em parcelas com 2 ha ou mais.",
+     "artigo": "64.º, n.º 2, e 50.º, n.º 7",
+     "condicao": "Parcela >= 2 ha."
+    },
+    "parcela_minima_m2": {
+     "valor": 20000,
+     "tipo": "parcela",
+     "texto": "Só parcelas com 2 ha ou mais podem ter construção.",
+     "artigo": "64.º, n.º 2, e 50.º, n.º 6",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Créditos de construção por cedência gratuita (0,3 ou 0,1 em zonas de risco).",
+     "artigo": "64.º, n.º 2, e 50.º, n.os 8 e 9"
+    },
+    {
+     "texto": "A remissão não abrange o n.º 10 do art. 50.º (créditos por demolição), embora o art. 84.º, n.º 3, alínea e), o refira para espaços a consolidar.",
+     "artigo": "64.º, n.º 2; 84.º, n.º 3, alínea e)"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução / projeto de conceção da estrutura ecológica (art. 58.º, n.º 3, alínea e))",
+    "Planta de riscos"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Igual ao consolidado: zero abaixo de 2 ha; 0,1 x área acima.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Destinam-se à estrutura ecológica; relevante só para parcelas grandes ou cedência com créditos.",
+   "artigos": [
+    "63.º",
+    "64.º",
+    "50.º, n.os 2 a 9"
+   ],
+   "citacao": "Nestes espaços aplica-se o disposto nos n.os 2 a 9 do artigo 50.º do presente Regulamento",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Recreio e Produção a Consolidar)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-verde-protecao-conservacao",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes consolidados",
+   "subcategoria": "Proteção e conservação",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde de Protecção e Conservação Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "salvaguarda de valores naturais",
+    "compativeis": [
+     "infraestruturas de apoio ao recreio e ao controlo de incêndios"
+    ],
+    "interditos": [
+     "edificação"
+    ],
+    "artigo": "51.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Non aedificandi.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Infraestruturas de apoio ao recreio e ao controle de incêndios.",
+     "artigo": "51.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade construtiva zero (non aedificandi).",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Regra clara de não edificação.",
+   "artigos": [
+    "51.º"
+   ],
+   "citacao": "Estes espaços são non aedificandi, com exceção de infraestruturas de apoio ao recreio e ao controle de incêndios",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Protecção e Conservação)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-verde-enquadramento-infraestruturas",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes consolidados",
+   "subcategoria": "Enquadramento a infraestruturas viárias",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde de Enquadramento a Infraestruturas Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "enquadramento de rodovias e ferrovias",
+    "compativeis": [
+     "instalações de apoio às infraestruturas viárias"
+    ],
+    "interditos": [
+     "edificação fora de PU/PP"
+    ],
+    "artigo": "52.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Construção pontual de edifícios só se enquadrada por plano de urbanização ou de pormenor, com os parâmetros das categorias de solo confinantes.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Construção pontual por PU/PP para quebrar o seccionamento do espaço canal.",
+     "artigo": "52.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP que enquadre a construção",
+    "alteração do PDM (ex.: Aviso 18942/2023, Bairro São João de Brito, não lido)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem PU/PP não há edificabilidade; com plano, os parâmetros são os das categorias confinantes.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só há construção com plano de urbanização ou de pormenor.",
+   "artigos": [
+    "52.º"
+   ],
+   "citacao": "pode ser admitida, desde que enquadrada por plano de urbanização ou de pormenor, a construção pontual de edifícios",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Enquadramento a Infraestruturas)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-verde-ribeirinho",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes consolidados",
+   "subcategoria": "Espaços ribeirinhos",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde Ribeirinho Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "recreio e lazer ao ar livre junto ao rio",
+    "compativeis": [
+     "restauração e bebidas",
+     "turismo",
+     "cultura",
+     "desporto",
+     "atividades náuticas",
+     "estacionamento"
+    ],
+    "interditos": [
+     "habitação (não consta dos usos admitidos)"
+    ],
+    "artigo": "53.º, n.os 1 e 2"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Novos edifícios só por substituição de preexistentes: altura de fachada máxima de dois pisos.",
+     "artigo": "53.º, n.º 2",
+     "condicao": "Só em ações de reorganização, por substituição de edifícios preexistentes."
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "tipo": "n/d",
+     "texto": "Altura de fachada não superior a 10 metros.",
+     "artigo": "53.º, n.º 2",
+     "condicao": ""
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Sem aumento da área total de construção existente (área total de construção, não superfície de pavimento).",
+     "artigo": "53.º, n.º 2",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Faixa de 25 a 20 m a contar da margem do leito do Tejo para acesso e fruição da margem (redação do n.º 2 ambígua: ver dúvidas). Admitem-se instalações que minimizem o contacto com o solo e ocupações temporárias.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Casos excecionais de programa incompatível com a faixa, se a Câmara os considerar de excecional importância para a cidade e respeitarem o sistema de vistas.",
+     "artigo": "53.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "jurisdição portuária (APL) e domínio hídrico",
+    "Planta do sistema de vistas",
+    "REN (art. 8.º-A)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Capacidade = área total de construção legal já existente (substituição); precisa do levantamento do existente.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Frente ribeirinha com domínio hídrico, APL e apreciação municipal da faixa de proteção.",
+   "artigos": [
+    "53.º",
+    "18.º"
+   ],
+   "citacao": "desde que não se verifique um aumento da área total de construção, os novos edifícios tenham uma altura de fachada máxima de dois pisos e não superior a 10 metros",
+   "confianca": "media",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Verde Ribeirinho)",
+    "avaliacao": "errada",
+    "diferenca": "O repositório diz «sem aumento da superfície de pavimento»; o artigo diz «área total de construção» (conceito mais largo: inclui estacionamento, áreas técnicas e exteriores cobertos, art. 38.º). 2 pisos / 10 m certo."
+   }
+  },
+  {
+   "id": "lisboa-equipamentos-consolidado",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial de equipamentos consolidados",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial de Equipamentos Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva, serviços públicos, instalações de segurança",
+    "compativeis": [
+     "usos complementares (até 20 % da parcela)",
+     "outros usos em edifícios isolados ou pequenas frentes urbanas já existentes (regime dos arts. 41.º a 45.º)"
+    ],
+    "interditos": [],
+    "artigo": "54.º, n.os 1 e 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.5,
+     "tipo": "parcela",
+     "texto": "Usos complementares: não ocupam mais de 20 % da parcela nem ultrapassam, para essa área, o índice de edificabilidade 1,5. O uso de equipamento não tem índice.",
+     "artigo": "54.º, n.º 1",
+     "condicao": "Aplica-se só a 20 % da parcela: teto dos usos complementares = 0,2 x área x 1,5 = 0,30 x área."
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Índice de permeabilidade mínimo 0,3 (impermeabilização máxima 0,7), podendo ser inferior por especial interesse público do programa.",
+     "artigo": "54.º, n.º 5",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Qualquer intervenção observa o enquadramento urbanístico e paisagístico da envolvente (alturas de fachada e volumetrias).",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Edifícios isolados ou pequenas frentes urbanas existentes afetos a outros usos seguem os arts. 41.º a 45.º.",
+     "artigo": "54.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "Cartas de Equipamentos municipais",
+    "Planta de servidões",
+    "enquadramento na envolvente (sem parâmetro numérico)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Só os usos complementares têm teto (0,30 x área da parcela). A área do equipamento não tem índice: depende do programa e da envolvente.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Destino a equipamento e definição de «usos complementares» dependem do Município.",
+   "artigos": [
+    "54.º"
+   ],
+   "citacao": "desde que estes não ocupem uma área superior a 20 % da parcela e não ultrapassem, para essa área, o índice de edificabilidade de 1,5",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Equipamentos Consolidado)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-equipamentos-area-verde",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial de equipamentos consolidados",
+   "subcategoria": "Com área verde associada",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial de Equipamentos com Área Verde Associada"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamento (até desafetação); depois área verde com equipamentos de recreio, desporto ou cultura",
+    "compativeis": [],
+    "interditos": [
+     "edificação fora das áreas já impermeabilizadas"
+    ],
+    "artigo": "55.º, n.os 3 e 4"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Sem edificação ou ampliação para além das áreas impermeabilizadas à data de entrada em vigor do PDML; excecionalmente até mais 10 % da área já impermeabilizada.",
+     "artigo": "55.º, n.º 1",
+     "condicao": "Exceção só com salvaguarda do património vegetal e paisagístico."
+    }
+   },
+   "regra_morfologica": "Enquadramento na envolvente (alturas e volumetrias).",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Situações excecionais até 10 % da área já impermeabilizada.",
+     "artigo": "55.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "levantamento da área impermeabilizada à data de entrada em vigor do PDML"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Limite é de implantação (área já impermeabilizada + 10 % excecional), não de área de construção; exige levantamento do existente.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Exceção de 10 % e data de referência da impermeabilização são apreciadas pela Câmara.",
+   "artigos": [
+    "54.º, n.º 6",
+    "55.º"
+   ],
+   "citacao": "salvo situações excecionais, desde que não ultrapassem 10 % da área já impermeabilizada",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Equipamentos com Área Verde Associada)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-equipamentos-ribeirinhos-consolidado",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial de equipamentos consolidados",
+   "subcategoria": "Ribeirinhos",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial de Equipamentos Ribeirinhos Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "usos conexos com a atividade portuária",
+    "compativeis": [
+     "terciário",
+     "turismo",
+     "equipamento (cultural e desportivo)",
+     "atividades náuticas",
+     "logística associada às atividades náuticas"
+    ],
+    "interditos": [
+     "habitação (não consta dos usos admitidos)"
+    ],
+    "artigo": "55.º-A, n.º 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Reutilização dos edifícios existentes; substituição só se não tiverem interesse e o projeto valorizar a área; ampliação fora da faixa de 25 a 20 m a contar da margem do Tejo. Sem índice nem altura fixados.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Casos excecionais de excecional importância para a cidade, respeitando o sistema de vistas.",
+     "artigo": "55.º-A, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "jurisdição portuária (APL)",
+    "domínio hídrico",
+    "sistema de vistas"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não há índice: regime de reutilização/substituição do existente.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Área portuária; apreciação caso a caso.",
+   "artigos": [
+    "55.º-A",
+    "57.º (revogado)"
+   ],
+   "citacao": "Nestes espaços preconiza-se a reutilização dos edifícios existentes, admitindo-se a respetiva substituição",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Equipamentos Ribeirinhos Consolidado)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado (sem métricas, como no texto)."
+   }
+  },
+  {
+   "id": "lisboa-infraestruturas-estruturantes",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial de infraestruturas estruturantes consolidados",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial de Equipamentos de Infraestruturas Estruturantes Consolidado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "infraestruturas de transporte (ferroviário, portuário, aeroportuário, rodoviário) e redes",
+    "compativeis": [
+     "usos e serviços complementares de apoio (turismo, terciário)",
+     "ocupação em subsolo e construção sobrelevada em infraestruturas rodoviárias e ferroviárias",
+     "na frente ribeirinha sob jurisdição portuária: espaços públicos, equipamentos, reconversão de edifícios para turismo e lazer"
+    ],
+    "interditos": [],
+    "artigo": "56.º, n.os 1, 3 e 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem parâmetros de edificabilidade. Após desafetação ou cessação do uso, as regras são fixadas por alteração do PDML ou novo PU/PP.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Cessação do Aeroporto: plano de pormenor com requalificação para espaço verde.",
+     "artigo": "56.º, n.º 7"
+    }
+   ],
+   "depende_de": [
+    "alteração do PDM ou PU/PP após desafetação (56.º, n.º 6)",
+    "entidade gestora da infraestrutura / APL",
+    "servidões"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não há parâmetros; solo afeto a infraestrutura.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Qualquer uso urbano exige desafetação e novo instrumento de planeamento.",
+   "artigos": [
+    "56.º"
+   ],
+   "citacao": "as condições de ocupação, uso e transformação destes espaços são estabelecidas através de uma alteração ao PDML",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Infraestruturas Estruturantes)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-equipamentos-consolidar",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial de equipamentos a consolidar",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial de Equipamentos a Consolidar"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva de maior dimensão e serviços públicos",
+    "compativeis": [
+     "outros usos (até 20 % da parcela e até 20 % da Sp total)"
+    ],
+    "interditos": [],
+    "artigo": "65.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.5,
+     "tipo": "parcela",
+     "texto": "Outros usos: não ocupam mais de 20 % da parcela, não ultrapassam o índice 1,5 aplicado a essa área, nem 20 % da superfície de pavimento total.",
+     "artigo": "65.º, n.º 2",
+     "condicao": "Teto dos outros usos = menor de (0,30 x área da parcela) e (20 % da Sp total). O equipamento não tem índice."
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "unidade de execução (art. 58.º, n.º 2)",
+    "programa de equipamento definido pelo Município"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Só os outros usos têm teto; dependem da Sp total do equipamento, que não tem índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Área programada para equipamento; execução por unidade de execução.",
+   "artigos": [
+    "58.º",
+    "65.º"
+   ],
+   "citacao": "desde que estes não ocupem mais de 20 % da parcela e não ultrapassem o índice de edificabilidade de 1,5 aplicado a tal área, nem 20 % da superfície de pavimento total",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Equipamentos a Consolidar)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado."
+   }
+  },
+  {
+   "id": "lisboa-equipamentos-ribeirinhos-consolidar",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial de equipamentos a consolidar",
+   "subcategoria": "Ribeirinhos",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial de Equipamentos Ribeirinhos a Consolidar"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "lazer, cultura e desporto na frente ribeirinha",
+    "compativeis": [
+     "terciário",
+     "turismo",
+     "equipamento",
+     "cultura",
+     "investigação",
+     "desporto",
+     "pesca",
+     "atividades náutico-turísticas e náutica de recreio"
+    ],
+    "interditos": [
+     "indústria",
+     "habitação",
+     "logística não associada às atividades náuticas"
+    ],
+    "artigo": "66.º, n.os 2 e 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.2,
+     "tipo": "n/d",
+     "texto": "O índice de edificabilidade é de 1,2.",
+     "artigo": "66.º, n.º 5",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "tipo": "n/d",
+     "texto": "Três pisos; pontualmente quatro, em função do sistema de vistas.",
+     "artigo": "66.º, n.º 4",
+     "condicao": "Quarto piso só pontualmente."
+    },
+    "altura_maxima_m": {
+     "valor": 13,
+     "tipo": "n/d",
+     "texto": "13 m (três pisos); 17 m (quatro pisos, pontual).",
+     "artigo": "66.º, n.º 4",
+     "condicao": ""
+    },
+    "afastamento_frente_m": {
+     "valor": {
+      "min": 20,
+      "max": 25
+     },
+     "tipo": "n/d",
+     "texto": "Novas construções e ampliações não podem ocupar uma faixa de 25 a 20 m a contar da margem do leito do Tejo.",
+     "artigo": "66.º, n.º 6",
+     "condicao": "Largura concreta fixada em função do enquadramento local; exceção para programas de excecional importância."
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Casos excecionais de programa incompatível com a faixa ribeirinha.",
+     "artigo": "66.º, n.º 6"
+    }
+   ],
+   "depende_de": [
+    "unidade de execução (art. 58.º, n.º 2)",
+    "desafetação do uso portuário / APL",
+    "sistema de vistas",
+    "domínio hídrico"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Sp máx. = 1,2 x área, limitada a 3 pisos/13 m e à faixa ribeirinha; sem habitação, logo sem fogos.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Zonas desafetadas do porto; execução por unidade de execução e confirmação da faixa.",
+   "artigos": [
+    "58.º",
+    "66.º"
+   ],
+   "citacao": "A altura máxima da fachada é de três pisos, permitindo-se pontualmente quatro pisos, em função do sistema de vistas, não devendo ser superior, respetivamente, a 13 metros e a 17 metros",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLegacyExtraReferences (Equipamentos Ribeirinhos a Consolidar)",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado. Acrescentada a faixa de 25 a 20 m."
+   }
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "habitação coletiva",
+   "escalao": "fogo < T3",
+   "lugares": {
+    "A": {
+     "min": 0.7,
+     "max": null
+    },
+    "B": {
+     "min": 0.9,
+     "max": null
+    },
+    "C": {
+     "min": 1,
+     "max": null
+    },
+    "D": {
+     "min": 1,
+     "max": null
+    }
+   },
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Mais de 300 fogos: Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisbonRates / lpLisbonParking",
+    "avaliacao": "certa",
+    "diferenca": "Coeficientes 0,70/0,90/1,00/1,00 e arredondamento por excesso do total confirmados no Anexo X de 2012."
+   }
+  },
+  {
+   "uso": "habitação coletiva",
+   "escalao": "fogo >= T3 ou Sp > 150 m2",
+   "lugares": {
+    "A": {
+     "min": 1,
+     "max": null
+    },
+    "B": {
+     "min": 1.25,
+     "max": null
+    },
+    "C": {
+     "min": 1.35,
+     "max": null
+    },
+    "D": {
+     "min": 1.5,
+     "max": null
+    }
+   },
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Mais de 300 fogos: Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisbonRates / lpLisbonParking",
+    "avaliacao": "certa",
+    "diferenca": "Coeficientes 1,00/1,25/1,35/1,50 confirmados."
+   }
+  },
+  {
+   "uso": "habitação unifamiliar",
+   "escalao": "Sp <= 150 m2",
+   "lugares": {
+    "A": {
+     "min": 1,
+     "max": null
+    },
+    "B": {
+     "min": 1,
+     "max": null
+    },
+    "C": {
+     "min": 1,
+     "max": null
+    },
+    "D": {
+     "min": 1,
+     "max": null
+    }
+   },
+   "por": "unidade",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisbonParking (houses)",
+    "avaliacao": "certa",
+    "diferenca": "1 lugar confirmado."
+   }
+  },
+  {
+   "uso": "habitação unifamiliar",
+   "escalao": "Sp > 150 m2",
+   "lugares": {
+    "A": {
+     "min": 2,
+     "max": null
+    },
+    "B": {
+     "min": 2,
+     "max": null
+    },
+    "C": {
+     "min": 2,
+     "max": null
+    },
+    "D": {
+     "min": 2,
+     "max": null
+    }
+   },
+   "por": "unidade",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisbonParking (houses)",
+    "avaliacao": "certa",
+    "diferenca": "2 lugares confirmado."
+   }
+  },
+  {
+   "uso": "serviços",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 0.5,
+     "max": 0.8
+    },
+    "B": {
+     "min": 0.8,
+     "max": 1.1
+    },
+    "C": {
+     "min": 0.9,
+     "max": 2
+    },
+    "D": {
+     "min": 0.9,
+     "max": 2.2
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Sp >= 2000 m2: Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "comércio retalhista (concentrado ou não)",
+   "escalao": "Sp <= 500 m2",
+   "lugares": {
+    "A": {
+     "min": 0.45,
+     "max": 0.75
+    },
+    "B": {
+     "min": 0.75,
+     "max": 0.9
+    },
+    "C": {
+     "min": 1,
+     "max": 2
+    },
+    "D": {
+     "min": 1,
+     "max": 2
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "Anexo XII: 1 lugar por 500 m2 Sp (ou fração) em unidades com Sp >= 1000 m2.",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Na impossibilidade técnica ou inconveniência urbanística, lugares de acesso público ou reservado num raio de 200 m.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "comércio retalhista (concentrado ou não)",
+   "escalao": "Sp > 500 m2 e < 2500 m2",
+   "lugares": {
+    "A": {
+     "min": 0.75,
+     "max": 1.25
+    },
+    "B": {
+     "min": 1.25,
+     "max": 1.5
+    },
+    "C": {
+     "min": 1.5,
+     "max": 2.5
+    },
+    "D": {
+     "min": 1.5,
+     "max": 2.5
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "Anexo XII: 1 lugar por 500 m2 Sp (ou fração) em unidades com Sp >= 1000 m2.",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "comércio retalhista (concentrado ou não)",
+   "escalao": "Sp >= 2500 m2",
+   "lugares": {
+    "A": {
+     "min": 1,
+     "max": 2.5
+    },
+    "B": {
+     "min": 1.5,
+     "max": 3
+    },
+    "C": {
+     "min": 2.5,
+     "max": 3.5
+    },
+    "D": {
+     "min": 2.5,
+     "max": 5
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "Anexo XII: 1 lugar por 500 m2 Sp (ou fração).",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Estudo de Impacte de Tráfego e Transportes obrigatório.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "centros comerciais",
+   "escalao": "Sp < 4000 m2",
+   "lugares": {
+    "A": {
+     "min": 1,
+     "max": 2.5
+    },
+    "B": {
+     "min": 1.5,
+     "max": 3
+    },
+    "C": {
+     "min": 2.5,
+     "max": 3.5
+    },
+    "D": {
+     "min": 2.5,
+     "max": 4
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "centros comerciais",
+   "escalao": "Sp >= 4000 m2",
+   "lugares": {
+    "A": {
+     "min": 1.25,
+     "max": 3.5
+    },
+    "B": {
+     "min": 2.5,
+     "max": 4.5
+    },
+    "C": {
+     "min": 3.5,
+     "max": 4.5
+    },
+    "D": {
+     "min": 3.5,
+     "max": 5.5
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Estudo de Impacte de Tráfego e Transportes obrigatório.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: jardins infantis, creches, escolas do 1.º, 2.º e 3.º ciclos",
+   "escalao": "valores indicativos",
+   "lugares": {
+    "A": {
+     "min": 0.4,
+     "max": null
+    },
+    "B": {
+     "min": 0.5,
+     "max": null
+    },
+    "C": {
+     "min": 0.6,
+     "max": null
+    },
+    "D": {
+     "min": 0.7,
+     "max": null
+    }
+   },
+   "por": "sala de aula",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: ensino superior",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 0.1,
+     "max": 0.1
+    },
+    "B": {
+     "min": 0.1,
+     "max": 0.2
+    },
+    "C": {
+     "min": 0.15,
+     "max": 0.25
+    },
+    "D": {
+     "min": 0.15,
+     "max": 0.3
+    }
+   },
+   "por": "aluno",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Mais de 1000 alunos: Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: salas de espetáculo (cinemas, teatros)",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 5,
+     "max": 6
+    },
+    "B": {
+     "min": 6,
+     "max": 7
+    },
+    "C": {
+     "min": 8.5,
+     "max": null
+    },
+    "D": {
+     "min": 10,
+     "max": null
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Alternativa: lugares de acesso público num raio de 200 m.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: salas de conferências/congressos",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 2.5,
+     "max": 3
+    },
+    "B": {
+     "min": 3,
+     "max": 3.5
+    },
+    "C": {
+     "min": 4,
+     "max": 5
+    },
+    "D": {
+     "min": 5,
+     "max": 6
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "Mais de 300 lugares sentados: 1 lugar de autocarro para tomada e largada.",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: museus/bibliotecas",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 0.3,
+     "max": 0.6
+    },
+    "B": {
+     "min": 0.3,
+     "max": 0.7
+    },
+    "C": {
+     "min": 0.4,
+     "max": 0.8
+    },
+    "D": {
+     "min": 0.5,
+     "max": 1
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento religioso",
+   "escalao": "valores indicativos",
+   "lugares": {
+    "A": {
+     "min": 2,
+     "max": null
+    },
+    "B": {
+     "min": 2.5,
+     "max": null
+    },
+    "C": {
+     "min": 3,
+     "max": null
+    },
+    "D": {
+     "min": 4.5,
+     "max": null
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: hospital/clínica",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 0.25,
+     "max": null
+    },
+    "B": {
+     "min": 0.45,
+     "max": null
+    },
+    "C": {
+     "min": 0.7,
+     "max": null
+    },
+    "D": {
+     "min": 0.85,
+     "max": null
+    }
+   },
+   "por": "cama",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Mais de 500 camas ou 1000 empregados: Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "equipamento: centro de saúde",
+   "escalao": "",
+   "lugares": {
+    "A": {
+     "min": 0.45,
+     "max": null
+    },
+    "B": {
+     "min": 0.75,
+     "max": null
+    },
+    "C": {
+     "min": 1.3,
+     "max": null
+    },
+    "D": {
+     "min": 1.5,
+     "max": null
+    }
+   },
+   "por": "empregado",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "turismo: estabelecimentos hoteleiros",
+   "escalao": "só zona D tem mínimo; sem prejuízo da legislação do setor",
+   "lugares": {
+    "A": {
+     "min": null,
+     "max": null
+    },
+    "B": {
+     "min": null,
+     "max": null
+    },
+    "C": {
+     "min": null,
+     "max": null
+    },
+    "D": {
+     "min": 0.3,
+     "max": null
+    }
+   },
+   "por": "unidade de alojamento",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "Mais de 80 unidades de alojamento: 1 lugar de autocarro para tomada e largada.",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias. Alternativa: lugares num raio de 200 m. Mais de 150 unidades: Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "turismo: apartamentos turísticos",
+   "escalao": "equiparados à habitação",
+   "lugares": null,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Dispensa possível pela Câmara se o total for <= 5 lugares ou em área consolidada com condicionamentos regulamentares ou físicos (75.º, n.º 4). PU/PP podem ter regras próprias.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "outros usos não previstos",
+   "escalao": "",
+   "lugares": null,
+   "por": "n/d",
+   "tipo": "privado",
+   "publico_adicional": "Em loteamentos e obras de impacte relevante acrescem os lugares públicos do Anexo XI (art. 76.º).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "Área por lugar ligeiro: 20 m2 à superfície, 25 m2 em estrutura (cave ou silo) (art. 75.º, n.º 2). Caves para estacionamento admitidas (42.º, n.º 3, alínea f)); subsolo interdito em zonas de muito elevada vulnerabilidade a inundações salvo condições do art. 22.º, n.º 2.",
+   "excecoes": "Exige Estudo de Impacte de Tráfego e Transportes.",
+   "artigo": "75.º, n.º 3, e Anexo X",
+   "citacao": "",
+   "fonte": "Anexo X (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, pp. 30375-30376)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "habitação coletiva ou unifamiliar",
+   "escalao": "loteamentos e obras de impacte relevante ou semelhante a loteamento",
+   "lugares": {
+    "A": {
+     "min": 0,
+     "max": 0.1
+    },
+    "B": {
+     "min": 0.25,
+     "max": 0.4
+    },
+    "C": {
+     "min": 0.4,
+     "max": 0.6
+    },
+    "D": {
+     "min": 0.4,
+     "max": 0.6
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "público",
+   "publico_adicional": "Acresce aos lugares privativos do Anexo X (art. 76.º, n.º 1). Contam os lugares no passeio confinante dentro do alinhamento do lote (n.º 2). Lugares à superfície são cedência obrigatória (n.º 4).",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "À superfície ou em estrutura (76.º, n.º 3).",
+   "excecoes": "Compensação possível (art. 89.º): estacionamento público em estrutura, total <= 5 lugares, ou área consolidada com condicionamentos.",
+   "artigo": "76.º e Anexo XI",
+   "citacao": "devem ser previstas, além dos lugares de estacionamento estabelecidos no artigo anterior, as dotações de lugares de uso público indicadas no Anexo XI",
+   "fonte": "Anexo XI (Aviso 11622/2012, DR 2.ª série n.º 168, 30-08-2012, p. 30377)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpLisbonRates (colunas lo/hi) e lpLisbonPublicOperation",
+    "avaliacao": "certa",
+    "diferenca": "Intervalos 0-0,10 / 0,25-0,40 / 0,40-0,60 / 0,40-0,60 confirmados; só aplicados a loteamento e impacte relevante, como no art. 76.º."
+   }
+  },
+  {
+   "uso": "serviços (edifícios e áreas de serviços)",
+   "escalao": "loteamentos e obras de impacte relevante",
+   "lugares": {
+    "A": {
+     "min": 0,
+     "max": 0.2
+    },
+    "B": {
+     "min": 0.25,
+     "max": 0.4
+    },
+    "C": {
+     "min": 0.4,
+     "max": 0.6
+    },
+    "D": {
+     "min": 0.4,
+     "max": 0.6
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "público",
+   "publico_adicional": "Acresce aos privativos.",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "À superfície ou em estrutura.",
+   "excecoes": "Compensação nos termos do art. 89.º.",
+   "artigo": "76.º e Anexo XI",
+   "citacao": "",
+   "fonte": "Anexo XI (Aviso 11622/2012, p. 30377)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "comércio retalhista",
+   "escalao": "loteamentos e obras de impacte relevante",
+   "lugares": {
+    "A": {
+     "min": 0.25,
+     "max": 0.5
+    },
+    "B": {
+     "min": 0.55,
+     "max": 0.75
+    },
+    "C": {
+     "min": 0.75,
+     "max": 1
+    },
+    "D": {
+     "min": 0.75,
+     "max": 1
+    }
+   },
+   "por": "100 m2 Sp",
+   "tipo": "público",
+   "publico_adicional": "Acresce aos privativos.",
+   "pesados": "",
+   "arredondamento": "Valores decimais arredondados para o inteiro imediatamente superior (nota do anexo).",
+   "caves": "À superfície ou em estrutura.",
+   "excecoes": "Compensação nos termos do art. 89.º.",
+   "artigo": "76.º e Anexo XI",
+   "citacao": "",
+   "fonte": "Anexo XI (Aviso 11622/2012, p. 30377)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "comércio retalhista (pesados)",
+   "escalao": "unidades com Sp >= 1000 m2",
+   "lugares": 1,
+   "por": "500 m2 Sp ou fração",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "1 lugar de pesados por cada 500 m2 de Sp (ou fração). Área por pesado: 75 m2 à superfície, 130 m2 em estrutura (75.º, n.º 2).",
+   "arredondamento": "Por fração (arredonda para cima).",
+   "caves": "",
+   "excecoes": "Dispensa possível em espaços consolidados, em situações justificadas (78.º, n.º 2).",
+   "artigo": "78.º e Anexo XII",
+   "citacao": "",
+   "fonte": "Anexo XII (Aviso 11622/2012, p. 30377)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "grossistas e unidades comerciais de dimensão relevante (pesados)",
+   "escalao": "unidades com Sp >= 2500 m2",
+   "lugares": 1,
+   "por": "500 m2 (ou fração) de Sp destinada a armazenamento",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "1 lugar de pesados por 500 m2 de Sp de armazenamento.",
+   "arredondamento": "Por fração.",
+   "caves": "",
+   "excecoes": "Dispensa possível em espaços consolidados (78.º, n.º 2).",
+   "artigo": "78.º e Anexo XII",
+   "citacao": "",
+   "fonte": "Anexo XII (Aviso 11622/2012, p. 30377)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  },
+  {
+   "uso": "indústria e armazéns (pesados)",
+   "escalao": "Sp >= 500 m2",
+   "lugares": 1,
+   "por": "500 m2 Sp ou fração",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "1 lugar de pesados por 500 m2 de Sp. O Anexo X não fixa ligeiros para indústria/logística: cai em «outros usos não previstos» (estudo de tráfego).",
+   "arredondamento": "Por fração.",
+   "caves": "",
+   "excecoes": "Dispensa possível em espaços consolidados (78.º, n.º 2).",
+   "artigo": "78.º e Anexo XII",
+   "citacao": "",
+   "fonte": "Anexo XII (Aviso 11622/2012, p. 30377)",
+   "vigencia": "por_confirmar",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Uso não tratado no código."
+   }
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "espaços verdes e de utilização coletiva + equipamentos (valor conjunto)",
+   "regra": "30 m2 por cada 100 m2 de Sp em espaços consolidados, polaridades urbanas (POLU) e espaços de atividades económicas a consolidar; 50 m2 por 100 m2 de Sp nos restantes espaços a consolidar. Só em loteamentos e operações de impacte relevante ou semelhante a loteamento (definidas no RMUEL), fora de PP ou unidade de execução com perequação.",
+   "artigo": "87.º, n.os 1 e 2; 88.º, n.º 1 (quadro)",
+   "citacao": "As operações de loteamento e as demais operações urbanísticas com impacte relevante ou semelhante a uma operação de loteamento contribuem para a dotação de áreas"
+  },
+  {
+   "tipo": "infraestruturas viárias",
+   "regra": "As que resultarem da operação, em função do projeto e da inserção urbana.",
+   "artigo": "88.º, n.º 2",
+   "citacao": "As cedências para o domínio municipal para infraestruturas viárias são as que resultarem da operação urbanística"
+  },
+  {
+   "tipo": "estacionamento de uso público",
+   "regra": "Dotações do Anexo XI; lugares à superfície são cedência obrigatória.",
+   "artigo": "76.º, n.os 1 e 4; 88.º, n.º 3",
+   "citacao": "Os lugares de estacionamento de uso público à superfície constituem cedência obrigatória para o domínio municipal"
+  },
+  {
+   "tipo": "exclusões do cálculo",
+   "regra": "Não conta na Sp a área afeta a equipamentos de ação social, saúde e educação. Só contam áreas verdes contínuas com mais de 200 m2, faixas em arruamentos com largura superior a 2 m e declive inferior a 25 graus.",
+   "artigo": "88.º, n.os 4 e 5",
+   "citacao": "só sendo contabilizadas para efeitos do n.º 1 as áreas verdes com mais de 200 m2"
+  },
+  {
+   "tipo": "compensação em vez de cedência",
+   "regra": "Só nas situações do art. 89.º (parcela já servida, estacionamento público em estrutura, total <= 5 lugares, área consolidada com condicionamentos, área exígua ou sem inserção urbanística, ou cumprimento em parcelas privadas); valor por regulamento municipal.",
+   "artigo": "89.º",
+   "citacao": "apenas pode ocorrer nas seguintes situações devidamente justificadas com suporte no contexto urbano"
+  },
+  {
+   "tipo": "habitação acessível",
+   "regra": "Nos espaços a consolidar e áreas não consolidadas em espaço consolidado a Câmara pode fixar, nos termos de referência das unidades de execução, número e percentagem de fogos com renda ou preço máximo.",
+   "artigo": "85.º, n.º 2",
+   "citacao": "a Câmara Municipal pode estabelecer através dos termos de referência das unidades de execução o número e percentagem dos fogos sujeitos a valor máximo de renda ou preço de venda"
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "classificação do solo",
+   "regra": "Todo o município é solo urbano; não há solo rústico. Prevalecem os PU e PP eficazes do Anexo I.",
+   "artigo": "9.º; 5.º, n.º 3"
+  },
+  {
+   "tema": "número de fogos",
+   "regra": "O PDML não fixa densidade nem número máximo de fogos em nenhuma categoria. Os fogos resultam da Sp admitida, das tipologias, das regras de habitabilidade e do estacionamento exigível.",
+   "artigo": "(ausência de norma)"
+  },
+  {
+   "tema": "plantas cumulativas",
+   "regra": "As várias plantas de ordenamento aplicam-se cumulativamente, prevalecendo o regime mais restritivo.",
+   "artigo": "10.º"
+  },
+  {
+   "tema": "contagem da área (Sp)",
+   "regra": "O índice mede superfície de pavimento: conta áreas de uso abaixo da soleira; não conta estacionamento, áreas técnicas, varandas nem sótão/cave sem pé-direito regulamentar.",
+   "artigo": "4.º, alínea d); 38.º"
+  },
+  {
+   "tema": "bonificação de índice",
+   "regra": "O índice (e a majoração) é bonificado até 4 % para salas de condomínio e átrios.",
+   "artigo": "38.º, n.º 4"
+  },
+  {
+   "tema": "caves",
+   "regra": "Caves admitidas para terciário, equipamento, turismo, estacionamento e áreas técnicas (ventilação, iluminação, regras de logradouro e integração do acesso); um piso em cave para habitação. Sem número máximo de caves fixado. Em zonas de muito elevada vulnerabilidade a inundações o subsolo é interdito, salvo equipamentos especiais, infraestruturas e estacionamento com projeto de drenagem e estudos; no sistema húmido a Câmara pode limitar caves.",
+   "artigo": "42.º, n.º 3, alíneas f) e g); 22.º, n.os 1 e 2; 13.º, n.º 6"
+  },
+  {
+   "tema": "alinhamentos",
+   "regra": "Manter o alinhamento do plano marginal do edificado, salvo casos especiais fundamentados.",
+   "artigo": "42.º, n.º 2"
+  },
+  {
+   "tema": "profundidade de empena",
+   "regra": "15 m (18 m hotéis e equipamentos), sem varandas nem corpos balançados; alinha pelos confinantes a manter; edifícios isolados sem limite.",
+   "artigo": "43.º"
+  },
+  {
+   "tema": "logradouros",
+   "regra": "Svp = A + 0,6 B + 0,3 C. Quadro: a preservar e quintais A >= 0,9; restantes em traçado A A >= 0,65; corredores estruturantes/sistema húmido Svp >= 0,7 e A >= 0,3; restantes Svp >= 0,5 e A >= 0,2 (sobre a área total do logradouro; prevalece o mais elevado). Logradouros com menos de 50 % de área não edificada exigem sistemas de infiltração.",
+   "artigo": "44.º, n.os 6 e 7; 19.º, n.º 5"
+  },
+  {
+   "tema": "anexos e ocupação de logradouro",
+   "regra": "Prolongamento do piso térreo a tardoz até 3,5 m de altura sobre áreas impermeabilizadas em subsolo; reordenamento de construções preexistentes com +10 % de Sp se Svp >= 0,7 e A >= 0,2.",
+   "artigo": "44.º, n.os 10 e 11"
+  },
+  {
+   "tema": "demolição",
+   "regra": "Em espaço central e habitacional consolidado só nos casos do art. 45.º (ruína, inviabilidade atestada, arruamentos, interior de quarteirão, edifício sem interesse com projeto valorizador, risco previsto em PP).",
+   "artigo": "45.º"
+  },
+  {
+   "tema": "preexistências",
+   "regra": "Direitos de informações prévias, licenças e comunicações prévias válidas mantêm-se. Reconstrução e alteração de edifícios do direito anterior não podem ser indeferidas se não agravarem desconformidades.",
+   "artigo": "91.º, n.os 1 e 3"
+  },
+  {
+   "tema": "legalização",
+   "regra": "Regime especial para operações anteriores a 1983, com prazo de dois anos a contar da entrada em vigor do PDML (ver dúvidas sobre caducidade). Estabelecimentos em áreas/eixos comerciais com título anterior podem ocupar totalmente o logradouro ao nível do piso térreo.",
+   "artigo": "91.º, n.os 4 e 5"
+  },
+  {
+   "tema": "património",
+   "regra": "Bens da Carta Municipal do Património (Anexo III): obras condicionadas, demolição restrita, vistoria e parecer patrimonial; se a reabilitação não permitir atingir a média das alturas, há crédito de construção pela diferença.",
+   "artigo": "26.º a 30.º"
+  },
+  {
+   "tema": "arqueologia",
+   "regra": "Níveis arqueológicos I, II e III (Planta de qualificação): estudo prévio, plano de trabalhos aprovado ou acompanhamento, conforme o nível.",
+   "artigo": "33.º"
+  },
+  {
+   "tema": "riscos",
+   "regra": "Inundações (subsolo interdito em vulnerabilidade muito elevada, salvo exceções), movimentos de vertente (estudo geológico-geotécnico; interdição em espaços verdes), sismos (medidas antissísmicas; estudos complementares), solos contaminados (avaliação e descontaminação prévia).",
+   "artigo": "22.º a 25.º"
+  },
+  {
+   "tema": "sistema de vistas e frente ribeirinha",
+   "regra": "Estudos de impacte visual; na frente ribeirinha, frentes contínuas até 50 m em arruamentos a 45 graus ou menos da margem, com afastamentos laterais.",
+   "artigo": "17.º e 18.º"
+  },
+  {
+   "tema": "infraestruturas (faixas de proteção)",
+   "regra": "Adutoras de água: 0,7 m / 1 m do extradorso, 3 m do eixo no Canal Tejo e adutor VFX-Telheiras; coletores: 3 m, 5 m ou 10 m ao eixo; caneiro de Alcântara 10 m.",
+   "artigo": "35.º e 36.º"
+  },
+  {
+   "tema": "unidades de execução",
+   "regra": "Em espaço a consolidar a execução faz-se por unidade de execução (com exceções do art. 58.º, n.º 5); em espaço consolidado a Câmara pode exigi-la.",
+   "artigo": "39.º, n.º 3; 58.º, n.os 2 e 5; 80.º"
+  },
+  {
+   "tema": "mudança de uso de habitação",
+   "regra": "Traçado A: só edifício inteiro ou 1.º/2.º pisos e cave com acessos independentes; B e C: edifício inteiro, metade das frações já noutro uso, acessos independentes ou pisos térreos; D: só equipamento em moradia isolada ou arruamentos listados.",
+   "artigo": "41.º, n.os 5 a 7"
+  },
+  {
+   "tema": "grandes geradores de viagens",
+   "regra": "Comércio > 25 000 m2 de Sp, terciário > 20 000 m2 ou > 10 000 viagens/dia: a menos de 400 m de estação da rede de 1.º ou 2.º nível.",
+   "artigo": "69.º"
+  },
+  {
+   "tema": "zonas de estacionamento",
+   "regra": "A: 150 m das saídas de estações de metro do Anexo IX; B: coroa de 150 a 300 m; C: tecidos muito consolidados (só na planta); D: resto. Parcela em duas zonas: conta a zona com a maior parte da área.",
+   "artigo": "74.º"
+  },
+  {
+   "tema": "frações de estacionamento",
+   "regra": "Os lugares mínimos não podem ser frações autónomas independentes das unidades a que ficam adstritos.",
+   "artigo": "75.º, n.º 5"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "UOPG 1",
+   "nome": "Coroa Norte",
+   "parametros_resumo": "Sem parâmetros de edificabilidade próprios (objetivos e programas). Única ligação a números: traçados A dos antigos núcleos históricos têm índice 0,3 em loteamento (art. 46.º, n.º 4, alínea c)).",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 2",
+   "nome": "Oriental",
+   "parametros_resumo": "Só objetivos, programas e projetos urbanos; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 3",
+   "nome": "Almirante Reis/Roma",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 4",
+   "nome": "Avenidas Novas",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 5",
+   "nome": "Benfica",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 6",
+   "nome": "Graça/Beato",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 7",
+   "nome": "Centro Histórico",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 8",
+   "nome": "Campo de Ourique/Santos",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  },
+  {
+   "id": "UOPG 9",
+   "nome": "Ocidental",
+   "parametros_resumo": "Só objetivos e programas; sem parâmetros.",
+   "artigo": "81.º, n.º 3"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "Lisboa não tem entradas em data/aml-pdm-parameter-rules.json (nem municipalities, nem rules, nem historicalTables). As regras estão em index.html: lpLisboaMatch/lpLisboaBox (traçados A a D, habitacional a consolidar, atividades económicas consolidadas e a consolidar), lpLisboaDScenario e perfis lisboaD/lisboaMean, lpLegacyExtraReferences (11 designações de verdes e uso especial, executadas antes de lpLisboaBox), lpLisbonRates/lpLisbonParking (estacionamento de habitação, Anexos X e XI) e o tratamento do «Estuário». data/aml-interpretation-review.json só revê o traçado A (arts. 4.º e 42.º). Não existe data/lisboa-legal-plan-baseline.json. Nenhuma alteração posterior registada (lpLatest sem Lisboa).",
+  "confirmado": 17,
+  "corrigido": [
+   {
+    "onde": "index.html:lpLegacyExtraReferences (Espaço Verde Ribeirinho Consolidado)",
+    "antes": "Substituição de edifícios: sem aumento da superfície de pavimento",
+    "depois": "Sem aumento da área total de construção",
+    "porque": "Art. 53.º, n.º 2, diz «área total de construção», que no art. 38.º inclui estacionamento, áreas técnicas e exteriores cobertos; não é o mesmo que superfície de pavimento."
+   },
+   {
+    "onde": "index.html:lpLisboaBox (ecoConsolidado)",
+    "antes": "IE 1,20 sem indicar a que operações se aplica; nota genérica",
+    "depois": "IE 1,2 aplica-se a loteamentos e também a obras de construção, ampliação e alteração; ocupação existente >= 1,5 permite +10 % de Sp",
+    "porque": "Proémio e alíneas b) e c) do art. 48.º."
+   },
+   {
+    "onde": "index.html:lpLisboaBox (ecoConsolidar)",
+    "antes": "«Não aplicar automaticamente a obras individuais», sem regra para obras",
+    "depois": "Obras em parcela: média da altura das fachadas, empena do art. 43.º e logradouro do art. 44.º",
+    "porque": "Art. 62.º, n.º 2."
+   },
+   {
+    "onde": "index.html:lpLisboaBox (trace A/B)",
+    "antes": "Só a média da frente edificada",
+    "depois": "Média, com exceção do confinante mais alto (habitação com 50 % de renda/preço máximo), remates de quarteirão (B) e nivelamento em conjuntos homogéneos",
+    "porque": "Art. 42.º, n.º 3, alínea b), e n.º 4, alínea b); art. 4.º."
+   }
+  ],
+  "acrescentado": 25,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:2265 (lpLisboaBox)",
+    "problema": "lpLisboaDScenario(area,null) é sempre chamado sem profundidade: em parcelas até 130 m2 o painel diz sempre «Profundidade da parcela não confirmada», mesmo que o utilizador a tenha declarado no relatório (o ramo depth>14 da função só é atingível pelo perfil lisboaD na linha 6310). Não é erro de cálculo, é ramo morto nesta chamada."
+   },
+   {
+    "onde": "index.html:6271 (perfil lisboaMean)",
+    "problema": "A média das alturas só é oferecida para os traçados A e B. O regulamento usa a mesma média em loteamentos nos traçados A, B e C (46.º, n.º 4, alínea a)) e em obras em atividades económicas a consolidar (62.º, n.º 2, alínea a)); para o traçado C em banda a regra é nivelamento. Lacuna, não erro."
+   },
+   {
+    "onde": "index.html:6778 (lpLisbonRates)",
+    "problema": "Só existem coeficientes de habitação. Serviços, comércio, centros comerciais, equipamentos, hotéis e pesados (Anexos X e XII) não são calculados."
+   },
+   {
+    "onde": "index.html:2252 (trace D)",
+    "problema": "O limiar «profundidade > 14 m e/ou área > 130 m2» é tratado como OU. É a leitura mais provável, mas o texto diz «e/ou» (ver dúvidas)."
+   },
+   {
+    "onde": "index.html:2244 e 2192-2193",
+    "problema": "lpLatest e lpLegalLinks não têm Lisboa: a alteração de 2023 (Aviso 18942/2023) não é conhecida do repositório; o alerta de versão só compara com 2020-10-16."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "4.º, alínea d); 38.º, n.º 3; 46.º, 48.º, 60.º, 62.º",
+   "questao": "A que área se aplica o índice de edificabilidade 1,2 / 1,7 num loteamento: à área total de intervenção (bruta) ou à área líquida? O texto diz só «área de solo a que o índice diz respeito». «Aref» dos quadros de Svp também não é definido.",
+   "leituras_possiveis": [
+    "Área total da parcela/área de intervenção (índice bruto), sendo as cedências retiradas depois",
+    "Área líquida do loteamento (definida no art. 4.º), o que daria menos Sp"
+   ],
+   "impacto": "Diferença de 30 % a 50 % na Sp de um loteamento.",
+   "como_resolver": "Reunião na Câmara ou consulta do Relatório do PDM / RMUEL; pedir informação prévia."
+  },
+  {
+   "artigo": "42.º, n.º 7, alíneas d) e e)",
+   "questao": "«Profundidade superior a 14 metros e/ou área superior a 130 m2»: basta uma das condições ou são precisas as duas? E em lotes que não cumprem nenhuma, não há índice nem permeabilidade (só morfologia)?",
+   "leituras_possiveis": [
+    "Basta uma (OU): leitura usada pela app",
+    "São precisas ambas (E)"
+   ],
+   "impacto": "Parcelas pequenas ou pouco profundas em bairros de moradias.",
+   "como_resolver": "Confirmar com os serviços de urbanismo (informação prévia)."
+  },
+  {
+   "artigo": "42.º, n.º 7, alínea e)",
+   "questao": "O mínimo de 150 m2 de Sp «sempre permitido» está escrito só na subalínea ii) (lotes >= 150 m2). Um lote de 131 a 149 m2 fica limitado a 1,0 x área?",
+   "leituras_possiveis": [
+    "Sim: lote < 150 m2 tem Sp máxima igual à área",
+    "O mínimo de 150 m2 vale para todos os lotes abrangidos"
+   ],
+   "impacto": "Até 19 m2 de Sp em lotes pequenos.",
+   "como_resolver": "Confirmar com a Câmara."
+  },
+  {
+   "artigo": "48.º, proémio e alínea d)",
+   "questao": "Nas atividades económicas consolidadas o índice 1,2 aplica-se também a obras de construção numa parcela (o proémio inclui-as), mas a Svp refere «área líquida do loteamento». Que parâmetro de permeabilidade se aplica a uma obra isolada?",
+   "leituras_possiveis": [
+    "Svp do quadro aplicada à parcela",
+    "Sem Svp para obras isoladas (só loteamentos)"
+   ],
+   "impacto": "Área impermeabilizável em lotes industriais/terciários.",
+   "como_resolver": "Confirmar com a Câmara."
+  },
+  {
+   "artigo": "62.º, n.º 2, alínea a)",
+   "questao": "A altura das obras em atividades económicas a consolidar «obedece à média da altura das fachadas, designadamente ao estipulado no artigo 60.º, n.º 3, alínea e)», mas essa alínea trata do índice de edificabilidade (1,2 / 1,7), não de alturas. Provável lapso de remissão.",
+   "leituras_possiveis": [
+    "Vale só a média da altura das fachadas (remissão errada, queria-se alíneas a) a c) do 60.º, n.º 3)",
+    "As obras em parcela ficam também sujeitas ao índice 1,2 / 1,7 do 60.º, n.º 3, alínea e)"
+   ],
+   "impacto": "Decide se uma obra isolada tem ou não teto por índice.",
+   "como_resolver": "Reunião na Câmara; verificar versão municipal consolidada do regulamento."
+  },
+  {
+   "artigo": "53.º, n.º 2 (e 55.º-A, n.º 3)",
+   "questao": "O texto diz que os novos edifícios «se situem a menos de uma faixa que varia entre 25 e 20 m a contar da margem», o que literalmente os obrigaria a ficar dentro da faixa; o art. 66.º, n.º 6, diz o contrário (não podem ocupar a faixa).",
+   "leituras_possiveis": [
+    "Faixa de 25 a 20 m livre de construção (sentido coerente com o art. 66.º e com a finalidade de acesso à margem)",
+    "Leitura literal: construção dentro da faixa"
+   ],
+   "impacto": "Implantação na frente ribeirinha.",
+   "como_resolver": "Reunião na Câmara e consulta à APL/domínio hídrico."
+  },
+  {
+   "artigo": "60.º, n.º 2",
+   "questao": "Obras em espaço habitacional a consolidar seguem «o espaço consolidado contíguo de maior dimensão». Qual é esse espaço e que traçado tem? A designação CRUS da parcela não o diz.",
+   "leituras_possiveis": [
+    "O polígono consolidado vizinho com maior área total",
+    "O polígono consolidado com maior extensão de contacto"
+   ],
+   "impacto": "Define todo o regime da obra (média de alturas, 25 m, ou índice de moradias).",
+   "como_resolver": "Consultar a Planta de qualificação do espaço urbano e confirmar com a Câmara."
+  },
+  {
+   "artigo": "46.º, n.º 4, alínea c); 60.º, n.º 3, alínea e); 74.º",
+   "questao": "POLU, antigos núcleos históricos da UOPG 1 (índice 0,3), logradouros a preservar, zonas de estacionamento A a D e níveis arqueológicos só existem nas plantas; a CRUS não os traz.",
+   "leituras_possiveis": [
+    "Parcela fora dessas delimitações (regra geral)",
+    "Parcela dentro (índice 0,3, ou 1,7, ou zona de estacionamento diferente)"
+   ],
+   "impacto": "Índice pode passar de 1,2 para 0,3 ou 1,7; lugares de estacionamento variam até 50 %.",
+   "como_resolver": "Consultar a Planta de qualificação do espaço urbano e a Planta de acessibilidades e transportes (Lisboa Interativa)."
+  },
+  {
+   "artigo": "Anexos IX a XII (arts. 74.º a 78.º)",
+   "questao": "Os anexos de estacionamento foram lidos na publicação de 2012; a republicação de 2020 não os reproduz. Estão em vigor sem alterações?",
+   "leituras_possiveis": [
+    "Sim, mantêm-se os de 2012 (os valores coincidem com os que o repositório usa)",
+    "Foram alterados na adaptação de 2020 ou depois"
+   ],
+   "impacto": "Todos os cálculos de estacionamento.",
+   "como_resolver": "Abrir os PDF ANEXO_X, XI e XII na página «PDM em vigor» de www.lisboa.pt (o acesso automático foi bloqueado por verificação anti-robô) e comparar."
+  },
+  {
+   "artigo": "Anexo X, nota de arredondamento",
+   "questao": "«Os valores decimais devem ser arredondados para o número inteiro imediatamente superior»: arredonda-se o total da operação, cada uso ou cada tipologia?",
+   "leituras_possiveis": [
+    "O total por uso (o que a app faz na habitação)",
+    "Cada parcela do cálculo em separado"
+   ],
+   "impacto": "Um ou dois lugares por operação.",
+   "como_resolver": "Confirmar com a Câmara / RMUEL."
+  },
+  {
+   "artigo": "46.º, 48.º, 60.º, 62.º e 84.º; 93.º",
+   "questao": "A majoração do índice (até 1,5 ou 2,0) depende de créditos de construção e do regulamento municipal do sistema de incentivos; o art. 93.º faz depender a vigência do art. 84.º desse regulamento. Em que termos está hoje operacional?",
+   "leituras_possiveis": [
+    "Regulamento em vigor: majoração disponível com créditos",
+    "Majoração só nos outros casos (<= 0,5 ha com morfologia, ou promoção municipal)"
+   ],
+   "impacto": "Mais 25 % de Sp em loteamentos.",
+   "como_resolver": "Pedir à Câmara o regulamento do sistema de incentivos em vigor."
+  },
+  {
+   "artigo": "Aviso n.º 18942/2023",
+   "questao": "A alteração de 2023 (Bairro São João de Brito) não está no repositório nem foi lida no original. Mudou só plantas ou também artigos?",
+   "leituras_possiveis": [
+    "Só plantas (qualificação e estrutura ecológica) numa área pequena de Alvalade",
+    "Também regulamento"
+   ],
+   "impacto": "Local; mas a CRUS (2020-10-16) pode estar desatualizada nessa área.",
+   "como_resolver": "Descarregar o aviso no DR com navegador e comparar com a CRUS."
+  },
+  {
+   "artigo": "91.º, n.º 5",
+   "questao": "A legalização de operações anteriores a 1983 tem prazo de dois anos «a contar da entrada em vigor do presente PDML» (2012). Com a republicação de 2020 o prazo está esgotado?",
+   "leituras_possiveis": [
+    "Esgotado desde 2014",
+    "Reaberto ou prorrogado por ato posterior"
+   ],
+   "impacto": "Legalizações de construções antigas.",
+   "como_resolver": "Confirmar com a Câmara."
+  },
+  {
+   "artigo": "54.º e 65.º",
+   "questao": "Os espaços de equipamentos não têm índice nem altura para o próprio equipamento; só para os usos complementares/outros usos. O que conta como «uso complementar»?",
+   "leituras_possiveis": [
+    "Qualquer uso não-equipamento (incluindo habitação)",
+    "Só usos de apoio ao equipamento"
+   ],
+   "impacto": "Viabilidade de usos privados em terrenos de equipamento.",
+   "como_resolver": "Reunião na Câmara."
+  }
+ ],
+ "designacoes_crus_sem_regra": [
+  {
+   "designacao": "Estuário",
+   "motivo": "Classe «Espaços não classificados», categoria «Não Atribuída»: é o plano de água do Tejo, sem categoria de uso no regulamento. Aplicam-se domínio hídrico, jurisdição portuária (APL) e REN (arts. 7.º e 8.º-A). O repositório já trata como não classificado (index.html:2577 e 5125)."
+  }
+ ],
+ "autocritica": "Li o regulamento inteiro (arts. 1.º a 93.º, 8.º-A e 55.º-A) e os cinco quadros que faltavam na extração de texto, no PDF oficial de 2020. Os Anexos IX a XII vêm da publicação de 2012 e não pude confirmá-los na versão municipal em vigor (portal com verificação anti-robô); por isso todo o estacionamento fica «por_confirmar», embora os valores de habitação coincidam com os do repositório. No campo «lugares» do estacionamento usei um objeto por zona (A, B, C, D, cada um com min e max) em vez de um número, porque o anexo dá quatro zonas com mínimo e máximo. Não li os Anexos I a VIII (lista de PU/PP, património, redes), o RMUEL (definição de impacte relevante), o regulamento de créditos de construção, nem o Aviso 18942/2023. Onde a tabela pode estar errada: (1) base de área do índice em loteamentos, que o texto não define e que deixei como n/d; (2) «indice_impermeabilizacao» guarda regras de Svp e de permeabilidade que não são exatamente um índice de impermeabilização (nos traçados A a C é requisito sobre o logradouro, não sobre o lote); (3) «indice_utilizacao» guarda sempre o índice de edificabilidade (Sp/área), que não é o «índice de utilização» do art. 38.º, n.º 1; (4) o traçado D foi marcado calculável, mas o índice é teto e a morfologia pode dar menos; (5) nos traçados A, B e C não há número possível sem medir os vizinhos. O PDML não fixa fogos em parte nenhuma: a app não deve apresentar um número de fogos como regra do plano. Contagens: confirmado = 17 regras ou linhas de estacionamento já certas no repositório; 6 incompletas foram completadas e 1 estava errada (ver «corrigido»); acrescentado = 25 regras ou linhas novas."
+}

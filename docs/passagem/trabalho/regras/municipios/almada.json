@@ -1,0 +1,3259 @@
+{
+ "municipio": "Almada",
+ "slug": "almada",
+ "versao": {
+  "estado": "republicacao_confirmada",
+  "texto_usado": "Regulamento do PDM de Almada republicado pela Declaração n.º 78/2021 (DR, 2.ª série, n.º 142, de 23-07-2021), lido na íntegra em data/legal-sections/78-2021-168180433.json; quadro do art. 91.º lido no PDF oficial do DR (pág. 277), por faltar no ficheiro do repositório.",
+  "notas": "A republicação integra o texto de 1997, a transposição do POC-ACE (capítulo VI), os arts. 56.º-A e 124.º-A e o novo capítulo VII (PPAFCC). Depois dela só há alterações cartográficas (2024 e 2026) e as medidas preventivas de 2024, que suspendem parte do art. 91.º, n.º 1, e cuja vigência em dezembro de 2026 não está confirmada."
+ },
+ "diploma_base": {
+  "designacao": "Declaração n.º 78/2021 — alteração por adaptação e republicação do regulamento do PDM de Almada (base: RCM n.º 5/97)",
+  "data": "2021-07-23",
+  "url": "https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433",
+  "ficheiro_repo": "data/legal-sections/78-2021-168180433.json"
+ },
+ "alteracoes_posteriores": [
+  {
+   "designacao": "Declaração n.º 78/2021, de 23 de julho",
+   "url": "https://www.cm-almada.pt/sites/default/files/2021-07/06_Decl78_2021_PDMA_Alteracao.pdf",
+   "efeito": "Altera os arts. 3.º e 5.º e adita os arts. 164.º a 186.º (capítulo VII, PPAFCC). Republica o regulamento.",
+   "integrada_no_texto_usado": true
+  },
+  {
+   "designacao": "Aviso n.º 22754/2024/2, de 15 de outubro — medidas preventivas por motivo da revisão do PDM",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/22754-2024-890875648",
+   "efeito": "Nos espaços urbanizáveis habitacionais de baixa densidade: proíbe novos loteamentos com tipologia de moradia (salvo ações aprovadas, informação prévia favorável e AUGI) e suspende o limite de 320 m² de área de construção por lote do art. 91.º, n.º 1. Prazo de dois anos a contar da publicação, prorrogável.",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Proposta n.º 2026-553-DPT — prorrogação das medidas preventivas (reunião de câmara de 16-11-2026, submissão à Assembleia Municipal)",
+   "url": "https://www.cm-almada.pt/sites/default/files/2026-11/Minuta_ata_26_2026.pdf",
+   "efeito": "Ato de procedimento, não é diploma publicado. Li só a página 5 da minuta: confirma o ponto na ordem do dia. Não li o texto da proposta nem encontrei publicação no DR.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 23693/2024/2, de 24 de outubro — 1.ª alteração simplificada",
+   "url": "https://www.cm-almada.pt/sites/default/files/2024-10/DR_Aviso23693_2024_2.pdf",
+   "efeito": "Só cartas de ordenamento (folhas 1 a 4): redefine o uso do solo de sete áreas antes em espaço-canal. Não altera artigos.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 30327/2026/2, de 10 de dezembro — 2.ª alteração simplificada",
+   "url": "https://www.cm-almada.pt/sites/default/files/2026-12/Aviso30327_2026_2.pdf",
+   "efeito": "Só cartas de ordenamento (folhas 1 a 3): redefine o uso do solo de quatro áreas antes em espaço-canal (Caparica e Vale Cavala). Não altera artigos.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 17333/2026/2, de 13 de julho — consulta pública de alteração simplificada",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/17333-2026-1146591858",
+   "efeito": "Não lido (a página exige JavaScript). Pelo título é o procedimento que antecedeu a 2.ª alteração simplificada.",
+   "integrada_no_texto_usado": null
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "altura da fachada (Hf)",
+   "definicao_resumida": "Dimensão vertical desde a cota média do terreno marginal até à linha de beirado ou platibanda.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, n.º 1, alínea a)"
+  },
+  {
+   "termo": "altura total (H)",
+   "definicao_resumida": "Altura acima da cota média até ao ponto mais alto da construção.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, n.º 1, alínea b)"
+  },
+  {
+   "termo": "superfície bruta (Sb)",
+   "definicao_resumida": "Soma das áreas afetas aos usos urbanos: vias, estacionamento, passeios, logradouros, equipamentos, verdes e implantação.",
+   "base_de_area": "bruta",
+   "artigo": "5.º, n.º 1, alínea d)"
+  },
+  {
+   "termo": "superfície líquida (Sl)",
+   "definicao_resumida": "Superfície bruta sem equipamentos, espaços verdes urbanos e vias principais.",
+   "base_de_area": "líquida",
+   "artigo": "5.º, n.º 1, alínea e)"
+  },
+  {
+   "termo": "área do lote (Al)",
+   "definicao_resumida": "Implantação mais logradouro privado; se o logradouro for público, coincide com a implantação.",
+   "base_de_area": "lote",
+   "artigo": "5.º, n.º 1, alínea f)"
+  },
+  {
+   "termo": "área de construção (EAj)",
+   "definicao_resumida": "Soma da área bruta de todos os pavimentos pelo extradorso das paredes. Não contam terraços descobertos nem varandas e alpendres abaixo de 5 % do piso.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, n.º 1, alínea g)"
+  },
+  {
+   "termo": "densidade habitacional (D)",
+   "definicao_resumida": "Unidades de alojamento por superfície global (Dg), bruta (Db) ou líquida (Dl).",
+   "base_de_area": "bruta",
+   "artigo": "5.º, n.º 1, alínea h)"
+  },
+  {
+   "termo": "índice de utilização (i)",
+   "definicao_resumida": "Área de construção sobre a superfície global (ig), bruta (ib), líquida (il) ou do lote (ilot). No lote não contam arrecadações e instalações técnicas do condomínio, espaços de condomínio, nem estacionamento até um lugar por 50 m² de construção em cave com pé-direito inferior a 2,5 m.",
+   "base_de_area": "bruta",
+   "artigo": "5.º, n.º 1, alínea i)"
+  },
+  {
+   "termo": "percentagem de ocupação (p)",
+   "definicao_resumida": "Área de construção ao nível do rés-do-chão sobre a superfície de referência; plot é sobre o lote.",
+   "base_de_area": "lote",
+   "artigo": "5.º, n.º 1, alínea j)"
+  },
+  {
+   "termo": "coeficiente volumétrico (v)",
+   "definicao_resumida": "Volume exterior dos edifícios, com cobertura e corpos balançados, sobre a superfície de referência.",
+   "base_de_area": "lote",
+   "artigo": "5.º, n.º 1, alínea k)"
+  },
+  {
+   "termo": "parâmetro de cedência",
+   "definicao_resumida": "Por UNOP: área de equipamentos e verdes da planta sobre a área de construção residencial prevista. Aplica-se a áreas residenciais, turísticas e de terciário.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, n.º 1, alínea l)"
+  },
+  {
+   "termo": "largura do arruamento (l)",
+   "definicao_resumida": "Distância entre os planos marginais dos edifícios, ao nível do piso térreo; em ruas variáveis usa-se a largura média do troço.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, n.º 1, alínea m)"
+  },
+  {
+   "termo": "valor modal",
+   "definicao_resumida": "O valor mais frequente.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, n.º 1, alínea n)"
+  },
+  {
+   "termo": "parâmetro de edificabilidade equivalente",
+   "definicao_resumida": "Por UNOP: compensa o proprietário cujo terreno fica afeto a equipamento ou a via principal acima da cedência devida.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, n.º 1, alínea o)"
+  },
+  {
+   "termo": "parte utilizável do terreno",
+   "definicao_resumida": "Os índices brutos só incidem na parte do terreno não afetada por condicionamentos físicos e paisagísticos da planta de condicionantes.",
+   "base_de_area": "bruta",
+   "artigo": "5.º, n.º 2"
+  }
+ ],
+ "regras": [
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "consolidado-lote-destacado",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos",
+   "subcategoria": "Áreas consolidadas",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbano - Área consolidada"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "comércio e serviços no 1.º e 2.º pisos em ruas com 12 m ou mais",
+     "edifício só de comércio e serviços em ruas com 15 m ou mais e estacionamento no lote",
+     "estabelecimentos hoteleiros"
+    ],
+    "interditos": [],
+    "artigo": "89.º, n.º 1"
+   },
+   "parametros": {
+    "altura_maxima_m": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Três limites cumulativos para a altura da fachada: (1) valor modal da frente edificada; (2) largura da rua: até 5,5 m → 3,5 m; 5,5 a 9 m → 6,5 m; 9 a 12,5 m → 9,5 m; 12,5 a 15 m → 12,5 m; mais de 15 m → art. 59.º do RGEU; (3) teto por núcleo: 18,5 m na cidade de Almada e Plano Integrado de Almada; 15,5 m em Laranjeiro, Feijó e Costa da Caparica; 12,5 m nos restantes núcleos.",
+     "artigo": "85.º, n.º 2, alíneas a), b) e c)",
+     "condicao": "Os limites (2) e (3) não se aplicam a edifícios isolados. O teto por núcleo cede perante plano de pormenor. 12,5 m pode subir a 13,4 m com dois pisos comerciais ou rua com inclinação superior a 7 %."
+    },
+    "profundidade_maxima_m": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Sem número: a que respeite os afastamentos aos confinantes e assegure exposição, insolação e ventilação; evitar ultrapassar as empenas vizinhas.",
+     "artigo": "85.º, n.º 2, alínea e)",
+     "condicao": ""
+    },
+    "pisos_abaixo_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Caves só para arrecadações, instalações técnicas e estacionamento. Cave de estacionamento pode ocupar todo o lote, após vistoria municipal.",
+     "artigo": "85.º, n.º 2, alínea f); 88.º, n.º 3",
+     "condicao": "Interditas novas caves nas faixas de salvaguarda ao galgamento e inundação costeira (art. 161.º)."
+    }
+   },
+   "regra_morfologica": "A altura da fachada é a moda das alturas da frente edificada do mesmo lado da rua, no troço entre duas transversais. Não há índice de utilização nem número de fogos para lote já destacado. Pisos recuados não admitidos, salvo se um confinante for mais alto.",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "cedência antes da licença de construção, substituível por compensação em caso de impossibilidade física",
+     "unidade": "",
+     "artigo": "94.º, n.os 4 e 5"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Parcela com mais de 0,30 ha ou que exija novas infraestruturas: aplicam-se os índices de média densidade (ver regra consolidado-loteamento).",
+     "artigo": "90.º, n.º 1"
+    },
+    {
+     "texto": "Edifícios com mais de quatro alojamentos: 1.º piso com altura mínima de 3,5 m.",
+     "artigo": "85.º, n.º 2, alínea d)"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "85.º, n.º 1; 161.º; 163.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "levantamento das alturas da frente edificada",
+    "largura do arruamento",
+    "núcleo urbano em que se situa",
+    "PP ou PU eficaz",
+    "alvará de loteamento"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A altura depende da moda da frente edificada e da largura da rua; a profundidade não tem número. A área da parcela não basta.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Convém confirmar com a câmara a altura modal e a profundidade de empena aceites para a rua.",
+   "artigos": [
+    "85.º",
+    "86.º",
+    "88.º",
+    "89.º",
+    "90.º"
+   ],
+   "citacao": "A altura da fachada será dada pelo valor modal das alturas das fachadas da frente edificada do lado do arruamento onde se integra o novo edifício",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#consolidado; index.html:2366",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente está certa mas resume os limites. Faltavam o quadro por largura de rua, a subida a 13,4 m, a regra das caves e o limiar de 0,30 ha do art. 90.º."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "consolidado-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos",
+   "subcategoria": "Áreas consolidadas — parcelas com mais de 0,30 ha ou sem infraestruturas",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbano - Área consolidada"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "comércio e serviços nos 1.º e 2.º pisos ou cave"
+    ],
+    "interditos": [],
+    "artigo": "90.º, n.º 1; 91.º, n.º 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "bruto",
+     "texto": "ib máximo 0,50 (média densidade), sobre a superfície bruta utilizável.",
+     "artigo": "90.º, n.º 1; 91.º, n.º 1",
+     "condicao": "Limitado também pelo índice líquido da UNOP (0,6 a 1,2). A área afetada por condicionantes físicas e paisagísticas não conta (art. 5.º, n.º 2)."
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "tipo": "bruto",
+     "texto": "Db máxima 50 fogos/ha; densidade líquida máxima por UNOP entre 60 e 125 fogos/ha.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "indice_ocupacao": {
+     "valor": 0.6,
+     "tipo": "lote",
+     "texto": "plot máximo 60 % do lote; 100 % em edifícios plurifamiliares sem logradouro privado.",
+     "artigo": "91.º, n.º 1, nota d)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 12.5,
+     "tipo": "n/d",
+     "texto": "Hf máxima 12,5 m.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "tipo": "n/d",
+     "texto": "Número máximo de pisos: 4.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP (15 a 170 m² de terreno por 100 m² de área de construção; ver uopg)",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "94.º, n.º 1"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "30",
+     "unidade": "m² terreno / 100 m² área de construção habitacional (equipamento local, cumulativo)",
+     "artigo": "94.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Plano de pormenor pode alterar lotes mínimos, altura, pisos e tipologia desde que a edificabilidade não varie mais de 15 %.",
+     "artigo": "92.º"
+    },
+    {
+     "texto": "Índice de comércio e serviços: il 0,05.",
+     "artigo": "91.º, n.º 1"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "90.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "UNOP (planta de ordenamento)",
+    "planta de condicionantes",
+    "PP ou PU eficaz"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área de construção = 0,50 × superfície bruta utilizável e fogos = 50 × hectares, mas é preciso conhecer a UNOP (índice e densidade líquidos, cedências) e descontar a área condicionada.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a parcela é tratada pelo art. 90.º (média densidade) ou como lote destacado do art. 85.º.",
+   "artigos": [
+    "90.º, n.º 1",
+    "91.º, n.º 1",
+    "92.º",
+    "94.º"
+   ],
+   "citacao": "ficam sujeitas às regras estabelecidas na secção II do presente capítulo, no que respeita às áreas de média densidade",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "O repositório só remetia para «normas próprias» em loteamento."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "nucleo-historico",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos",
+   "subcategoria": "Núcleos históricos",
+   "designacoes_crus": [],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "comércio e serviços em todo o edifício se o lote tiver frente de 15 m ou mais para rua com acesso automóvel, estacionamento e cargas no lote",
+     "comércio, serviços e equipamentos nos 1.º e 2.º pisos em edifícios novos ou de reabilitação profunda",
+     "só piso térreo em edifícios preexistentes sem reabilitação profunda"
+    ],
+    "interditos": [
+     "usos causadores de poluição atmosférica e sonora ou que perturbem a circulação automóvel"
+    ],
+    "artigo": "81.º"
+   },
+   "parametros": {
+    "altura_maxima_m": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Substituição: o maior entre a altura do edifício demolido e o valor modal da frente edificada. Lote vazio: pode nivelar-se pelo valor modal. Edifícios de um piso podem subir a dois.",
+     "artigo": "76.º, n.º 1, alínea c); 78.º, n.º 2",
+     "condicao": ""
+    },
+    "profundidade_maxima_m": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Sem número: a que respeite os afastamentos e a insolação, sem ultrapassar as empenas vizinhas.",
+     "artigo": "78.º, n.º 3",
+     "condicao": ""
+    },
+    "pisos_abaixo_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Caves para estacionamento sob terreno livre ou ampliações, com integração da entrada e verificação pelo serviço dos núcleos históricos.",
+     "artigo": "77.º, n.º 1, alínea d)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Manter alinhamentos, cércea, escala, volumetria e ocupação do lote tradicionais. Balanços nunca superiores a 1 m. Demolição só em condições excecionais e com projeto alternativo licenciado. Logradouros não edificáveis, salvo estacionamento ou pequenas ampliações de serviços.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Parcelas com mais de 0,30 ha ou que impliquem novas infraestruturas: regras de média densidade dos espaços urbanizáveis.",
+     "artigo": "83.º"
+    },
+    {
+     "texto": "Faixa periférica de 50 m: aplicam-se as regras dos espaços urbanizáveis mais condicionamentos de altura, morfologia e recuperação de elementos.",
+     "artigo": "84.º; 7.º, n.º 1, alínea a)"
+    },
+    {
+     "texto": "Dispensa de estacionamento em áreas históricas quando o acesso de viaturas for incompatível, com caução.",
+     "artigo": "136.º, n.º 1, alínea a) e n.º 2"
+    }
+   ],
+   "depende_de": [
+    "plano de valorização e salvaguarda",
+    "delimitação do núcleo e da faixa de 50 m na planta de ordenamento",
+    "parecer do serviço técnico dos núcleos históricos"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Regras de integração sem índice nem número de fogos.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Demolição, altura e usos dependem de apreciação do serviço municipal dos núcleos históricos.",
+   "artigos": [
+    "75.º a 84.º"
+   ],
+   "citacao": "As construções novas deverão integrar-se no tecido urbano construído, mantendo as características de alinhamento, cércea, escala, volumetria e ocupação do lote tradicionais nos núcleos históricos.",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#historico-consolidado (só por designação composta)",
+    "avaliacao": "incompleta",
+    "diferenca": "O CRUS não tem designação isolada de núcleo histórico; a regra de base faltava como entrada própria."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "historico-consolidado-composto",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos",
+   "subcategoria": "Núcleo histórico e área consolidada (designação composta)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbano Núcleo histórico e Área consolidada"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "comércio e serviços nas condições dos arts. 81.º ou 89.º"
+    ],
+    "interditos": [],
+    "artigo": "81.º; 89.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "O polígono junta dois regimes. Dentro do núcleo histórico delimitado aplica-se a regra nucleo-historico; na área consolidada aplica-se consolidado-lote-destacado; na faixa de 50 m em redor do núcleo acrescem os condicionamentos do art. 84.º.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Parcelas com mais de 0,30 ha: média densidade.",
+     "artigo": "83.º; 90.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "delimitação do núcleo histórico na planta de ordenamento à escala 1:10 000",
+    "plano de valorização e salvaguarda"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A designação não diz qual dos dois regimes incide na parcela, e ambos são morfológicos.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "É preciso saber se o prédio está dentro do núcleo histórico, na faixa de 50 m ou fora.",
+   "artigos": [
+    "7.º, n.º 1",
+    "75.º a 90.º"
+   ],
+   "citacao": "Cada núcleo histórico é constituído pelo espaço físico delimitado na planta de ordenamento e por uma faixa periférica de 50 m de largura, que o envolve e protege",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#historico-consolidado",
+    "avaliacao": "certa",
+    "diferenca": "Mantida a cautela; acrescentada a faixa de 50 m."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "por_confirmar",
+   "id": "hab-baixa-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Habitacional de baixa densidade",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbanizável - Habitação não programada de baixa densidade",
+    "Espaço urbano e urbanizável - Espaço urbanizável - Habitação programada  de baixa densidade"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "equipamentos coletivos de apoio",
+     "indústria compatível em rés-do-chão ou cave com acesso independente"
+    ],
+    "interditos": [],
+    "artigo": "7.º, n.º 2, alínea a); 91.º, n.os 3 a 5"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.35,
+     "tipo": "bruto",
+     "texto": "ib máximo 0,35 sobre a superfície bruta utilizável.",
+     "artigo": "91.º, n.º 1",
+     "condicao": "Limitado também pelo índice líquido da UNOP (0,4 a 0,6). A área afetada por condicionantes não conta (art. 5.º, n.º 2)."
+    },
+    "densidade_fogos_ha": {
+     "valor": 25,
+     "tipo": "bruto",
+     "texto": "Db máxima 25 fogos/ha; densidade líquida máxima por UNOP entre 40 e 60 fogos/ha.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "parcela_minima_m2": {
+     "valor": 400,
+     "tipo": "lote",
+     "texto": "Al: área média do lote 400 m². Na Aroeira o lote mínimo é de 800 m².",
+     "artigo": "91.º, n.º 1, nota a)",
+     "condicao": "O quadro diz «área média»; o n.º 2 trata-a como dimensão mínima. Não se aplica a lotes já constituídos nem a reconversão de bairros clandestinos com 25 % ou mais dos lotes edificados."
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 320,
+     "tipo": "lote",
+     "texto": "EAj máxima 320 m² por lote, excluindo garagens e apoios até 10 % da área de habitação.",
+     "artigo": "91.º, n.º 1, nota c)",
+     "condicao": "Limite suspenso pelas medidas preventivas do Aviso 22754/2024/2 enquanto vigorarem; vigência atual por confirmar."
+    },
+    "indice_ocupacao": {
+     "valor": 0.3,
+     "tipo": "lote",
+     "texto": "plot máximo 30 % em lotes até 3200 m²; 10 % em lotes com mais de 3200 m².",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "tipo": "n/d",
+     "texto": "Hf máxima 6,5 m.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Número máximo de pisos: 2.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP (15 a 170 m² de terreno por 100 m² de área de construção; ver uopg)",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "94.º, n.º 1"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "30",
+     "unidade": "m² terreno / 100 m² área de construção habitacional (equipamento local, cumulativo)",
+     "artigo": "94.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Medidas preventivas (Aviso 22754/2024/2): proibidas novas operações de loteamento com tipologia de moradia nestes espaços, salvo ações já aprovadas, informação prévia favorável e reconversão de AUGI. Prazo de dois anos desde 15-10-2024; prorrogação proposta em 16-11-2026, publicação não localizada.",
+     "artigo": "Aviso 22754/2024/2, arts. 3.º e 4.º"
+    },
+    {
+     "texto": "Plano de pormenor pode alterar lotes mínimos, altura, pisos e tipologia desde que a edificabilidade não varie mais de 15 % face ao índice bruto.",
+     "artigo": "92.º"
+    },
+    {
+     "texto": "Espaços não programados: o promotor assume por inteiro as infraestruturas gerais e locais.",
+     "artigo": "6.º, alínea b)"
+    },
+    {
+     "texto": "UNOP 4 (Vale Mourelos): moradia uni ou bifamiliar, máximo de dois pisos.",
+     "artigo": "30.º"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "91.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "UNOP (planta de ordenamento)",
+    "planta de condicionantes",
+    "vigência das medidas preventivas de 2024",
+    "PP ou PU eficaz",
+    "alvará ou AUGI"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área de construção = 0,35 × superfície bruta utilizável e fogos = 25 × hectares, com tetos líquidos por UNOP. Falta saber a UNOP, a área condicionada e se as medidas preventivas ainda proíbem o loteamento de moradias.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A câmara tem de confirmar se as medidas preventivas de 2024 estão em vigor e se admite o loteamento pretendido.",
+   "artigos": [
+    "91.º",
+    "92.º",
+    "94.º",
+    "Aviso 22754/2024/2"
+   ],
+   "citacao": "os índices urbanísticos a observar nos espaços urbanizáveis destinados predominantemente ao uso habitacional são os que constam do quadro seguinte",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#hab-urbanizavel; historicalTables[almada]",
+    "avaliacao": "incompleta",
+    "diferenca": "Os números estavam só na tabela histórica, marcada como texto original a não apresentar como vigente. O mesmo quadro consta da republicação de 2021 (DR 2.ª série, n.º 142, pág. 277). Faltava o conteúdo das medidas preventivas: proibição de loteamentos de moradias."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "por_confirmar",
+   "id": "hab-baixa-lote-constituido",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Habitacional de baixa densidade — lote já constituído",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbanizável - Habitação não programada de baixa densidade",
+    "Espaço urbano e urbanizável - Espaço urbanizável - Habitação programada  de baixa densidade"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "7.º, n.º 2, alínea a)"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 320,
+     "tipo": "lote",
+     "texto": "EAj máxima 320 m², excluindo garagens e apoios até 10 % da área de habitação.",
+     "artigo": "91.º, n.º 1, nota c)",
+     "condicao": "As medidas preventivas suspendem este limite para «os lotes a constituir»; não é claro se abrange lotes já constituídos. Vigência por confirmar."
+    },
+    "indice_ocupacao": {
+     "valor": 0.3,
+     "tipo": "lote",
+     "texto": "plot máximo 30 % em lotes até 3200 m²; 10 % acima de 3200 m².",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "tipo": "n/d",
+     "texto": "Hf máxima 6,5 m.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Número máximo de pisos: 2.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "cedência antes da licença de construção em lotes destacados, substituível por compensação em caso de impossibilidade física",
+     "unidade": "",
+     "artigo": "94.º, n.os 4 e 5"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "As dimensões mínimas dos lotes não se aplicam a lotes já legalmente constituídos.",
+     "artigo": "91.º, n.º 2"
+    },
+    {
+     "texto": "Áreas com alvará de loteamento ou PP eficaz regem-se pelo respetivo título.",
+     "artigo": "3.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "alvará de loteamento ou título do lote",
+    "vigência das medidas preventivas de 2024",
+    "UNOP"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Em lote isolado: implantação até 30 % do lote (10 % acima de 3200 m²), dois pisos e, se o limite estiver em vigor, 320 m² de área de construção. O índice bruto não foi escrito para o lote isolado.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se o limite de 320 m² se aplica ao lote e se existe alvará com regras próprias.",
+   "artigos": [
+    "91.º, n.os 1 e 2",
+    "94.º, n.os 4 e 5"
+   ],
+   "citacao": "as dimensões mínimas dos lotes definidas no mesmo não se aplicam aos lotes já legalmente constituídos",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "O repositório não separava loteamento de lote já constituído."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "hab-media",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Habitacional de média densidade",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbanizável - Habitação programada de média densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "comércio e serviços nos 1.º e 2.º pisos ou cave, com acesso independente",
+     "indústria compatível em rés-do-chão ou cave"
+    ],
+    "interditos": [],
+    "artigo": "91.º, n.os 3 a 5"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "bruto",
+     "texto": "ib máximo 0,50 sobre a superfície bruta utilizável.",
+     "artigo": "91.º, n.º 1",
+     "condicao": "Aplica-se à operação de urbanização. Limitado pelo índice líquido da UNOP (0,6 a 1,2)."
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "tipo": "bruto",
+     "texto": "Db máxima 50 fogos/ha; densidade líquida máxima por UNOP entre 60 e 125 fogos/ha.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "indice_ocupacao": {
+     "valor": 0.6,
+     "tipo": "lote",
+     "texto": "plot máximo 60 % do lote; 100 % em edifícios plurifamiliares sem logradouro privado.",
+     "artigo": "91.º, n.º 1, nota d)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 12.5,
+     "tipo": "n/d",
+     "texto": "Hf máxima 12,5 m.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "tipo": "n/d",
+     "texto": "Número máximo de pisos: 4.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP (15 a 170 m² de terreno por 100 m² de área de construção; ver uopg)",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "94.º, n.º 1"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "30",
+     "unidade": "m² terreno / 100 m² área de construção habitacional (equipamento local, cumulativo)",
+     "artigo": "94.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Índice líquido de comércio e serviços: 0,05.",
+     "artigo": "91.º, n.º 1"
+    },
+    {
+     "texto": "Plano de pormenor pode alterar altura, pisos e tipologia com variação de edificabilidade até 15 %.",
+     "artigo": "92.º"
+    },
+    {
+     "texto": "Em lote já constituído só contam os parâmetros do lote: ocupação, altura e pisos.",
+     "artigo": "91.º, n.os 1 e 2"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "91.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "UNOP (planta de ordenamento)",
+    "planta de condicionantes",
+    "PP ou PU eficaz",
+    "alvará"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área de construção = 0,50 × superfície bruta utilizável e fogos = 50 × hectares, com tetos líquidos por UNOP e desconto da área condicionada.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar UNOP, área bruta utilizável e cedências.",
+   "artigos": [
+    "91.º",
+    "92.º",
+    "94.º"
+   ],
+   "citacao": "os índices urbanísticos a observar nos espaços urbanizáveis destinados predominantemente ao uso habitacional são os que constam do quadro seguinte",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#hab-urbanizavel; historicalTables[almada]",
+    "avaliacao": "incompleta",
+    "diferenca": "Valores certos na tabela histórica; faltavam a ocupação do lote (60 % / 100 %) e o índice de comércio e serviços (0,05)."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "hab-alta",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Habitacional de alta densidade",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbanizável - Habitação programada de alta densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "comércio e serviços nos 1.º e 2.º pisos ou cave, com acesso independente"
+    ],
+    "interditos": [],
+    "artigo": "91.º, n.os 3 a 5"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.7,
+     "tipo": "bruto",
+     "texto": "ib máximo 0,70 sobre a superfície bruta utilizável.",
+     "artigo": "91.º, n.º 1",
+     "condicao": "O quadro remete o índice líquido para a nota b), que só tem colunas de baixa e média densidade."
+    },
+    "densidade_fogos_ha": {
+     "valor": 60,
+     "tipo": "bruto",
+     "texto": "Db máxima 60 fogos/ha.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "indice_ocupacao": {
+     "valor": 1,
+     "tipo": "lote",
+     "texto": "plot máximo 100 % do lote.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 18.5,
+     "tipo": "n/d",
+     "texto": "Hf máxima 18,5 m.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 6,
+     "tipo": "n/d",
+     "texto": "Número máximo de pisos: 6.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP (15 a 170 m² de terreno por 100 m² de área de construção; ver uopg)",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "94.º, n.º 1"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "30",
+     "unidade": "m² terreno / 100 m² área de construção habitacional (equipamento local, cumulativo)",
+     "artigo": "94.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Índice líquido de comércio e serviços: 0,10.",
+     "artigo": "91.º, n.º 1"
+    },
+    {
+     "texto": "Plano de pormenor pode alterar altura, pisos e tipologia com variação de edificabilidade até 15 %.",
+     "artigo": "92.º"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "91.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "UNOP (planta de ordenamento)",
+    "planta de condicionantes",
+    "PP ou PU eficaz",
+    "alvará"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área de construção = 0,70 × superfície bruta utilizável e fogos = 60 × hectares. Não há índice líquido publicado para alta densidade.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar o índice líquido aplicável e as cedências.",
+   "artigos": [
+    "91.º",
+    "92.º",
+    "94.º"
+   ],
+   "citacao": "os índices urbanísticos a observar nos espaços urbanizáveis destinados predominantemente ao uso habitacional são os que constam do quadro seguinte",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#hab-urbanizavel; historicalTables[almada]",
+    "avaliacao": "incompleta",
+    "diferenca": "Valores certos na tabela histórica; faltavam a ocupação do lote (100 %) e o índice de comércio e serviços (0,10)."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "misto-media-baixa",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Misto programado de média e baixa densidade (designação CRUS sem categoria no regulamento)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbanizável misto programado média baixa densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "91.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": null,
+     "tipo": "bruto",
+     "texto": "0,35 se baixa densidade; 0,50 se média. A designação não permite escolher.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "densidade_fogos_ha": {
+     "valor": null,
+     "tipo": "bruto",
+     "texto": "25 fogos/ha se baixa; 50 se média.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "2 pisos se baixa; 4 se média.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP (15 a 170 m² de terreno por 100 m² de área de construção; ver uopg)",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "94.º, n.º 1"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "30",
+     "unidade": "m² terreno / 100 m² área de construção habitacional (equipamento local, cumulativo)",
+     "artigo": "94.º, n.º 2"
+    }
+   ],
+   "excecoes": [],
+   "depende_de": [
+    "planta de ordenamento à escala 1:10 000",
+    "esclarecimento municipal"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O regulamento não tem categoria «mista»; não se sabe que parte do polígono é de média e que parte é de baixa densidade.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Pedir à câmara a densidade aplicável ao prédio.",
+   "artigos": [
+    "91.º"
+   ],
+   "citacao": "Estes espaços subdividem-se ainda em função da intensidade de uso admitida, em áreas de alta, média ou baixa densidade",
+   "confianca": "baixa",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#misto",
+    "avaliacao": "sem_suporte",
+    "diferenca": "A regra cita os arts. 107.º e 108.º (terciário); nada no regulamento liga «misto» a terciário. A cautela de não escolher índice está certa."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "industrial-previsto",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Industriais",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço industrial  previsto não programado",
+    "Espaço urbano e urbanizável - Espaço industrial  previsto programado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "indústria transformadora e serviços de apoio",
+    "compativeis": [
+     "armazéns",
+     "residência de vigilantes em perímetros fechados"
+    ],
+    "interditos": [
+     "habitação"
+    ],
+    "artigo": "7.º, n.º 2, alínea b); 98.º, n.º 1"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 3000,
+     "tipo": "lote",
+     "texto": "Lote mínimo 3000 m²; admite-se 1000 m² em até um terço dos lotes.",
+     "artigo": "97.º, n.º 1",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 8,
+     "tipo": "n/d",
+     "texto": "Altura total máxima 8 m, salvo instalações especiais justificadas.",
+     "artigo": "97.º, n.º 2",
+     "condicao": ""
+    },
+    "indice_volumetrico": {
+     "valor": 3,
+     "tipo": "lote",
+     "texto": "Coeficiente volumétrico 3 m³/m² de lote.",
+     "artigo": "97.º, n.º 3",
+     "condicao": ""
+    },
+    "indice_ocupacao": {
+     "valor": 0.5,
+     "tipo": "lote",
+     "texto": "Percentagem de ocupação 50 % do lote; 70 % em armazéns com integração paisagística.",
+     "artigo": "97.º, n.º 3",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.8,
+     "tipo": "lote",
+     "texto": "Área mínima não impermeabilizada 20 % do lote.",
+     "artigo": "97.º, n.º 3",
+     "condicao": ""
+    },
+    "afastamento_lateral_m": {
+     "valor": 5,
+     "tipo": "n/d",
+     "texto": "Afastamento mínimo de 5 m ao limite do lote, salvo construções geminadas.",
+     "artigo": "97.º, n.º 3",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "30",
+     "unidade": "% da área bruta do espaço industrial destinada a área verde",
+     "artigo": "98.º, n.º 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Faixa arborizada de pelo menos 20 m junto a áreas residenciais.",
+     "artigo": "98.º, n.º 2"
+    },
+    {
+     "texto": "Acesso por via interna com faixa de rodagem de 7 m e passeios de 1,5 m.",
+     "artigo": "98.º, n.º 4"
+    },
+    {
+     "texto": "Nenhum espaço industrial dentro da Paisagem Protegida da Arriba Fóssil.",
+     "artigo": "98.º, n.º 6"
+    }
+   ],
+   "depende_de": [
+    "projeto de loteamento industrial",
+    "legislação de licenciamento industrial",
+    "planta de condicionantes"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Por lote: implantação até 50 % e volume até 3 m³ por m² de lote. A área de pavimento depende do pé-direito; não há índice de utilização.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Espaços não programados exigem acordo sobre infraestruturas.",
+   "artigos": [
+    "96.º",
+    "97.º",
+    "98.º"
+   ],
+   "citacao": "A dimensão dos lotes industriais não poderá ser inferior a 3000 m2, admitindo-se, no entanto, uma área mínima do lote de 1000 m2",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#industrial-previsto",
+    "avaliacao": "incompleta",
+    "diferenca": "Certa. Faltavam 20 % não impermeabilizado, afastamento de 5 m, 70 % para armazéns, 30 % de área verde e a proibição de habitação."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "industrial-existente",
+   "classe_solo": "urbano",
+   "categoria": "Espaços industriais",
+   "subcategoria": "Existentes",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço industrial existente"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "indústria",
+    "compativeis": [],
+    "interditos": [
+     "habitação"
+    ],
+    "artigo": "98.º, n.º 1; 110.º; 111.º"
+   },
+   "parametros": {
+    "altura_maxima_m": {
+     "valor": 8,
+     "tipo": "n/d",
+     "texto": "Ampliações regem-se pelos arts. 96.º e 97.º: altura total 8 m.",
+     "artigo": "111.º, n.º 3; 97.º, n.º 2",
+     "condicao": ""
+    },
+    "indice_volumetrico": {
+     "valor": 3,
+     "tipo": "lote",
+     "texto": "3 m³/m² de lote.",
+     "artigo": "111.º, n.º 3; 97.º, n.º 3",
+     "condicao": ""
+    },
+    "indice_ocupacao": {
+     "valor": 0.5,
+     "tipo": "lote",
+     "texto": "50 % do lote; 70 % em armazéns.",
+     "artigo": "111.º, n.º 3; 97.º, n.º 3",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Junto a áreas residenciais só se licenciam ampliações de indústrias compatíveis com a malha urbana (tabela anexa).",
+     "artigo": "110.º, n.º 1"
+    },
+    {
+     "texto": "Frente ribeirinha do Tejo: ampliação proibida, salvo segurança, melhoria de funcionamento ou redução de impactes, com estudo de impacte e integração paisagística.",
+     "artigo": "111.º, n.os 1 e 2"
+    },
+    {
+     "texto": "UNOP 7: nenhuma ampliação antes de estudo de impacte ambiental. UNOP 3 e frente ribeirinha da UNOP 5: não se considera a expansão.",
+     "artigo": "53.º; 25.º; 38.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "localização (frente ribeirinha, vizinhança residencial, UNOP)",
+    "tabela anexa de indústrias compatíveis"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Os índices do art. 97.º só valem onde a ampliação é admitida; isso depende da localização e do tipo de indústria.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a ampliação é admissível no local.",
+   "artigos": [
+    "110.º",
+    "111.º",
+    "96.º",
+    "97.º"
+   ],
+   "citacao": "A ampliação de construções existentes nas áreas atualmente afetas ao uso industrial deverá reger-se pelo disposto nos artigos 96.º e 97.º",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#industrial-existente",
+    "avaliacao": "certa",
+    "diferenca": "Acrescentados os números do art. 97.º aplicáveis por remissão."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "terciario",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Terciário",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço terciário previsto não programado",
+    "Espaço urbano e urbanizável - Espaço terciário previsto programado"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "comércio e serviços",
+    "compativeis": [
+     "habitação até 25 % da área de construção de comércio e serviços"
+    ],
+    "interditos": [],
+    "artigo": "108.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.7,
+     "tipo": "bruto",
+     "texto": "Índices de alta densidade do art. 91.º «com as devidas adaptações»: ib 0,70. Na UNOP 4 (Vale Mourelos) aplicam-se os de média densidade: ib 0,50.",
+     "artigo": "108.º, n.º 1; 91.º, n.º 1",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 18.5,
+     "tipo": "n/d",
+     "texto": "Hf 18,5 m (alta); 12,5 m na UNOP 4.",
+     "artigo": "108.º, n.º 1; 91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 6,
+     "tipo": "n/d",
+     "texto": "6 pisos (alta); 4 na UNOP 4.",
+     "artigo": "108.º, n.º 1; 91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP; 360 na UNOP 4 para usos de terciário",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "5.º, n.º 1, alínea l); 29.º, n.º 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Sem plano de pormenor, só por projeto de loteamento conjunto de todas as parcelas, subscrito por todos os interessados, se a câmara assim deliberar.",
+     "artigo": "107.º"
+    }
+   ],
+   "depende_de": [
+    "PP",
+    "loteamento conjunto autorizado pela câmara",
+    "UNOP"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A urbanização exige plano de pormenor ou loteamento de todo o espaço; a parcela isolada não tem direito calculável.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A decisão entre plano de pormenor e loteamento conjunto é da câmara.",
+   "artigos": [
+    "107.º",
+    "108.º"
+   ],
+   "citacao": "Os índices urbanísticos a adotar nestes espaços são, com as devidas adaptações, os constantes do artigo 91.º relativos às áreas de alta densidade",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#terciario",
+    "avaliacao": "certa",
+    "diferenca": "Acrescentados os valores por remissão e a cedência de 360 m² da UNOP 4."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "turismo-costa-caparica",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Vocação turística — Costa da Caparica (núcleo urbano e expansão sul)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço de vocação turística previsto não programado",
+    "Espaço urbano e urbanizável - Espaço de vocação turística previsto programado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "empreendimentos turísticos",
+    "compativeis": [
+     "loteamento urbano até 35 % ou 50 % da urbanização",
+     "comércio e serviços com índice de alta densidade (0,10)"
+    ],
+    "interditos": [
+     "indústria e atividades incómodas"
+    ],
+    "artigo": "101.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "bruto",
+     "texto": "Índices de média densidade do art. 91.º: ib 0,50.",
+     "artigo": "100.º, n.º 1, alínea a)",
+     "condicao": ""
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "tipo": "bruto",
+     "texto": "50 unidades/ha (média densidade).",
+     "artigo": "100.º, n.º 1, alínea a); 91.º, n.º 1",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 12.5,
+     "tipo": "n/d",
+     "texto": "Hf 12,5 m.",
+     "artigo": "100.º, n.º 1, alínea a); 91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "tipo": "n/d",
+     "texto": "4 pisos.",
+     "artigo": "100.º, n.º 1, alínea a); 91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP, só sobre a parte loteada ao abrigo do RJUE",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "101.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Aumento de índices só por plano de pormenor, até alta densidade na freguesia da Costa da Caparica a norte da ribeira da Foz do Rego e a sul de Santo António.",
+     "artigo": "100.º, n.º 2"
+    },
+    {
+     "texto": "Edifícios turísticos isolados: altura máxima do art. 85.º, n.º 2, alínea c), e estudo de integração paisagística.",
+     "artigo": "100.º, n.º 3"
+    },
+    {
+     "texto": "Na UNOP 7 só se admitem hotéis e equipamentos de recreio e lazer.",
+     "artigo": "49.º, n.º 1"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "99.º, n.º 1; 100.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "localização dentro da Costa da Caparica",
+    "faixas do POC-ACE (cartas 1/1A, 1/3A, 1/4A)",
+    "PP eficaz (Polis)",
+    "legislação de empreendimentos turísticos"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Só vale se o prédio estiver na Costa da Caparica (núcleo e expansão sul) e fora das faixas de interdição costeira.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Zona com planos de pormenor e regime costeiro; a designação não distingue Costa da Caparica das restantes áreas.",
+   "artigos": [
+    "99.º",
+    "100.º",
+    "101.º",
+    "102.º"
+   ],
+   "citacao": "Costa da Caparica (núcleo urbano e expansão sul) - índices urbanísticos constantes do artigo 91.º relativos às áreas de média densidade",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#turismo",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente não tinha números."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "turismo-restantes",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Vocação turística — restantes áreas",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço de vocação turística previsto não programado",
+    "Espaço urbano e urbanizável - Espaço de vocação turística previsto programado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "empreendimentos turísticos",
+    "compativeis": [
+     "loteamento urbano até 35 % da urbanização se a superfície urbanizável exceder 50 % da parcela; até 50 % nos restantes casos",
+     "comércio e serviços só de apoio ao empreendimento"
+    ],
+    "interditos": [
+     "indústria e atividades incómodas",
+     "comércio e serviços não ligados ao empreendimento"
+    ],
+    "artigo": "101.º, n.os 1, 2, 6 e 7"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.35,
+     "tipo": "bruto",
+     "texto": "Índices de baixa densidade do art. 91.º: ib 0,35.",
+     "artigo": "100.º, n.º 1, alínea b)",
+     "condicao": ""
+    },
+    "densidade_fogos_ha": {
+     "valor": 10,
+     "tipo": "parcela",
+     "texto": "Máximo de 10 unidades de alojamento por hectare, sobre a totalidade da superfície da parcela.",
+     "artigo": "100.º, n.º 1, alínea b)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "tipo": "n/d",
+     "texto": "Hf 6,5 m (baixa densidade).",
+     "artigo": "100.º, n.º 1, alínea b); 91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "2 pisos; na UNOP 8 as cérceas são «na ordem dos dois a três pisos».",
+     "artigo": "100.º, n.º 1, alínea b); 55.º",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Garantir índice de cobertura arbórea potencial não inferior a 0,4. Baixa densidade, preservando mata, arvoredo e vistas.",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP, só sobre a parte loteada ao abrigo do RJUE",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "101.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Aumento de índices só por plano de pormenor, até média densidade.",
+     "artigo": "100.º, n.º 2"
+    },
+    {
+     "texto": "A câmara só licencia construções de loteamento até 35 % da área de construção da componente turística enquanto esta não se concretizar.",
+     "artigo": "102.º"
+    },
+    {
+     "texto": "Aroeira (UNOP 14): o texto de 1997 fixava 20 unidades de alojamento/ha; a republicação retirou esse valor do art. 74.º.",
+     "artigo": "74.º"
+    },
+    {
+     "texto": "Dentro da Paisagem Protegida da Arriba Fóssil: elementos adicionais de projeto e regime do capítulo VII.",
+     "artigo": "99.º, n.º 3; 166.º"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "99.º, n.º 1; 100.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "localização (fora da Costa da Caparica)",
+    "UNOP",
+    "faixas do POC-ACE",
+    "PPAFCC",
+    "legislação de empreendimentos turísticos"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Unidades de alojamento = 10 × hectares da parcela total; área de construção = 0,35 × superfície bruta utilizável. Depende de confirmar a localização e os regimes costeiro e da área protegida.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Programa turístico, quota de loteamento e regimes de proteção exigem acerto prévio.",
+   "artigos": [
+    "99.º",
+    "100.º",
+    "101.º",
+    "102.º",
+    "43.º",
+    "55.º",
+    "59.º",
+    "74.º"
+   ],
+   "citacao": "a qual não poderá exceder 10 unidades de alojamento por hectare, aplicada à totalidade da superfície da parcela",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#turismo",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente não tinha números: faltavam 10 unidades/ha, cobertura arbórea 0,4 e as quotas de 35 % e 50 %."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "equipamento-existente",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de equipamento",
+   "subcategoria": "Existente",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Equipamento existente"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "equipamento coletivo",
+    "compativeis": [
+     "outro equipamento público complementar",
+     "edifícios de remate de malha urbana, só com plano de pormenor"
+    ],
+    "interditos": [
+     "quaisquer outros edifícios"
+    ],
+    "artigo": "104.º, n.os 1 e 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Só ampliação ou beneficiação das edificações para o mesmo fim público e coletivo ou para melhorar a sua utilização pela população.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "UNOP 5: ocupação do espaço da Universidade Nova precedida de plano de pormenor.",
+     "artigo": "39.º, n.º 3"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "104.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "equipamento em causa",
+    "PP"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não há índice; só equipamento.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Qualquer uso que não seja o equipamento existente depende da câmara.",
+   "artigos": [
+    "103.º",
+    "104.º",
+    "105.º",
+    "109.º"
+   ],
+   "citacao": "Nestes espaços só é admitida a ampliação ou beneficiação das edificações desde que se destinem ao mesmo fim público e coletivo das existentes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#equip-existente",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "equipamento-previsto",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Equipamento previsto",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Equipamento previsto não programado",
+    "Espaço urbano e urbanizável - Equipamento previsto programado"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "equipamento coletivo",
+    "compativeis": [
+     "outro equipamento público complementar",
+     "edifícios de remate de malha urbana, só com plano de pormenor"
+    ],
+    "interditos": [
+     "quaisquer outros edifícios"
+    ],
+    "artigo": "104.º, n.os 1 e 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": null,
+     "tipo": "bruto",
+     "texto": "Edifícios de remate: índice bruto até ao «parâmetro de edificabilidade equivalente atribuível aos espaços de proteção e enquadramento» e índice líquido até ao dos espaços contíguos.",
+     "artigo": "104.º, n.º 3",
+     "condicao": "Só com plano de pormenor e sem comprometer o equipamento."
+    }
+   },
+   "regra_morfologica": "Enquanto o terreno não for da Administração: proibido construir, ampliar, alterar a topografia ou abater árvores.",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "o proprietário é compensado pelo parâmetro de edificabilidade equivalente da UNOP (0,16 a 0,56), a realizar noutro terreno",
+     "unidade": "m² de construção / m² de terreno",
+     "artigo": "5.º, n.º 1, alínea o)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "104.º, n.º 1; 105.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "PP",
+    "aquisição pela Administração",
+    "UNOP"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem direito de construção privada no prédio; a compensação faz-se por edificabilidade equivalente noutro local.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Negociar a cedência e a edificabilidade equivalente.",
+   "artigos": [
+    "103.º",
+    "104.º",
+    "105.º",
+    "5.º, n.º 1, alínea o)"
+   ],
+   "citacao": "enquanto estes espaços não vierem à posse e propriedade da Administração, não serão permitidos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#equip-previsto",
+    "avaliacao": "incompleta",
+    "diferenca": "Certa. Faltavam o regime transitório do art. 105.º e a compensação por edificabilidade equivalente."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "verde-recreio-existente",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes de recreio e lazer",
+   "subcategoria": "Existente",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço verde de recreio e lazer existente"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "recreio e lazer",
+    "compativeis": [
+     "equipamento público complementar"
+    ],
+    "interditos": [
+     "quaisquer outros edifícios"
+    ],
+    "artigo": "109.º; 104.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Só ampliação ou beneficiação para o mesmo fim público e coletivo.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Parque da Paz: segue projeto aprovado pela câmara.",
+     "artigo": "19.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "projeto municipal"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não edificável para fins privados.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "A regra é clara: sem construção privada.",
+   "artigos": [
+    "109.º",
+    "104.º",
+    "105.º"
+   ],
+   "citacao": "Nos espaços atualmente destinados a áreas verdes de recreio e lazer ou a equipamentos coletivos aplica-se o disposto nos artigos 103.º, 104.º e 105.º",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#verde-existente",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "verde-recreio-previsto",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Verdes de recreio e lazer previstos",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço verde de recreio e lazer previsto não programado",
+    "Espaço urbano e urbanizável - Espaço verde de recreio e lazer previsto programado",
+    "Espaço urbano e urbanizável - Espaço verde de recreio e lazer previsto não programado e Lagoa de retenção prevista",
+    "Espaço urbano e urbanizável - Espaço verde de recreio e lazer previsto programado e Lagoa de retenção existente"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "espaço verde de recreio e lazer",
+    "compativeis": [
+     "equipamento público complementar",
+     "uso agrícola até à concretização (UNOP 11)"
+    ],
+    "interditos": [
+     "quaisquer outros edifícios"
+    ],
+    "artigo": "106.º, n.º 1; 104.º; 65.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Enquanto o terreno não for da Administração: proibido construir, ampliar, alterar a topografia ou abater árvores.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "compensação pelo parâmetro de edificabilidade equivalente da UNOP, quando a área afeta exceder a cedência devida",
+     "unidade": "m² de construção / m² de terreno",
+     "artigo": "5.º, n.º 1, alínea o)"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "As «lagoas de retenção» das designações CRUS não têm norma no regulamento.",
+     "artigo": "n/d"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "106.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "aquisição pela Administração",
+    "UNOP",
+    "estudo paisagístico municipal"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem direito de construção privada no prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Negociar cedência ou permuta.",
+   "artigos": [
+    "106.º",
+    "104.º",
+    "105.º",
+    "65.º"
+   ],
+   "citacao": "nos espaços verdes de recreio e lazer aplica-se o disposto nos artigos 104.º e 105.º deste Regulamento",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#verde-previsto; aml-pdm-parameter-rules.json#verde-retencao",
+    "avaliacao": "incompleta",
+    "diferenca": "Certas. A referência a risco de inundação e drenagem em verde-retencao não vem do regulamento."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "investigacao-desenvolvimento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de investigação e desenvolvimento",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço de investigação e desenvolvimento previsto não programado",
+    "Espaço urbano e urbanizável - Espaço de investigação e desenvolvimento previsto programado"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "polo tecnológico ou parque de ciência e tecnologia",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "6.º, alínea e)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.35,
+     "tipo": "bruto",
+     "texto": "Índices de baixa densidade do art. 91.º: ib 0,35.",
+     "artigo": "112.º, n.º 2; 37.º",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "tipo": "n/d",
+     "texto": "Hf 6,5 m do quadro de baixa densidade; o artigo só excetua o número de pisos.",
+     "artigo": "112.º, n.º 2; 91.º, n.º 1",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "tipo": "n/d",
+     "texto": "O número de pisos pode ascender a três.",
+     "artigo": "112.º, n.º 2",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "PP"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A concretização exige sempre plano de pormenor.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Sem plano de pormenor não há operação possível.",
+   "artigos": [
+    "112.º",
+    "37.º"
+   ],
+   "citacao": "Os índices urbanísticos a adotar são os constantes do artigo 91.º relativos às áreas de baixa densidade, à exceção do número de pisos, que pode ascender a três.",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#investigacao",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "interface-transportes",
+   "classe_solo": "urbano",
+   "categoria": "Interfaces ou centros de coordenação de transportes",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Infraestruturas - Interface ou centro de coordenação de transportes"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "funções de transporte",
+    "compativeis": [
+     "comércio e serviços que melhorem a integração urbana"
+    ],
+    "interditos": [],
+    "artigo": "124.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Cacilhas: estudo funcional e urbanístico com praça fronteira ao rio. Pragal: estação concebida como centro de coordenação de transportes.",
+     "artigo": "15.º; 28.º"
+    }
+   ],
+   "depende_de": [
+    "PP"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem índices; exige plano de pormenor.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Só com plano de pormenor.",
+   "artigos": [
+    "6.º, alínea l)",
+    "124.º",
+    "15.º",
+    "28.º"
+   ],
+   "citacao": "A concretização destes espaços deve ser precedida de elaboração de plano de pormenor.",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#interface-transportes",
+    "avaliacao": "incompleta",
+    "diferenca": "Citava só o art. 15.º (Cacilhas). A regra geral é o art. 124.º, que exige plano de pormenor; o Pragal está no art. 28.º."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "por_confirmar",
+   "id": "composto-turismo-hab-baixa",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanizáveis",
+   "subcategoria": "Vocação turística programada e habitação programada de baixa densidade (designação composta)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço vocação turística prevista programada e Espaço urbanizável habitação programada baixa densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "turismo e habitação",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "91.º; 100.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.35,
+     "tipo": "bruto",
+     "texto": "Ambos os regimes remetem para ib 0,35, salvo se a parte turística for da Costa da Caparica (0,50).",
+     "artigo": "91.º, n.º 1; 100.º, n.º 1",
+     "condicao": ""
+    },
+    "densidade_fogos_ha": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "25 fogos/ha brutos na parte habitacional; 10 unidades de alojamento/ha sobre a parcela total na parte turística.",
+     "artigo": "91.º, n.º 1; 100.º, n.º 1, alínea b)",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "2 pisos em ambos os regimes de baixa densidade.",
+     "artigo": "91.º, n.º 1",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "equipamentos",
+     "valor": "parâmetro de cedência da UNOP (15 a 170 m² de terreno por 100 m² de área de construção; ver uopg)",
+     "unidade": "m² terreno / 100 m² área de construção",
+     "artigo": "94.º, n.º 1"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "30",
+     "unidade": "m² terreno / 100 m² área de construção habitacional (equipamento local, cumulativo)",
+     "artigo": "94.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Na parte habitacional de baixa densidade podem incidir as medidas preventivas de 2024.",
+     "artigo": "Aviso 22754/2024/2"
+    }
+   ],
+   "depende_de": [
+    "planta de ordenamento à escala 1:10 000",
+    "UNOP",
+    "vigência das medidas preventivas"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A densidade difere entre os dois regimes e a designação não diz qual incide em cada parte do prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Pedir a delimitação dos dois usos no prédio.",
+   "artigos": [
+    "91.º",
+    "100.º",
+    "101.º"
+   ],
+   "citacao": "Restantes áreas - índices urbanísticos constantes do artigo 91.º relativos às áreas de baixa densidade, à exceção da densidade residencial",
+   "confianca": "baixa",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#composto-turismo-hab",
+    "avaliacao": "certa",
+    "diferenca": "Acrescentados os valores comuns e a diferença de densidade."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "por_confirmar",
+   "id": "composto-historico-hab-baixa",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos e urbanizáveis",
+   "subcategoria": "Núcleo histórico e habitação programada de baixa densidade (designação composta)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbano - Núcleo histórico e Espaço urbanizável - Habitação programada de baixa densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "n/d",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "84.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Leitura provável: faixa de 50 m em redor do núcleo histórico sobreposta a espaço urbanizável. Aí as novas construções seguem as regras da categoria urbanizável (regra hab-baixa-loteamento ou hab-baixa-lote-constituido) e ainda: altimetria que não agrida o núcleo, morfologia e tipologia de transição, recuperação de elementos antigos.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Se a parcela estiver dentro do núcleo histórico delimitado, aplica-se a regra nucleo-historico.",
+     "artigo": "7.º, n.º 1, alínea a); 75.º a 83.º"
+    }
+   ],
+   "depende_de": [
+    "delimitação do núcleo histórico e da faixa de 50 m na planta de ordenamento",
+    "plano de valorização e salvaguarda"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A designação junta dois regimes e não diz qual incide na parcela.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar se o prédio está no núcleo, na faixa de 50 m ou só no espaço urbanizável.",
+   "artigos": [
+    "84.º",
+    "91.º",
+    "75.º a 83.º"
+   ],
+   "citacao": "As novas construções que se realizem na faixa periférica de 50 m de largura envolvente do núcleo histórico ficam sujeitas aos seguintes condicionamentos",
+   "confianca": "baixa",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#composto-historico-hab",
+    "avaliacao": "incompleta",
+    "diferenca": "Certa na cautela. Não referia o art. 84.º, que explica a sobreposição de núcleo histórico com espaço urbanizável."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "composto-historico-terciario",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos e urbanizáveis",
+   "subcategoria": "Núcleo histórico e terciário previsto não programado (designação composta)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbano - Núcleo histórico e Espaço terciário previsto não programado"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "n/d",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "84.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Leitura provável: faixa de 50 m em redor do núcleo histórico sobreposta a espaço urbanizável. Aí as novas construções seguem as regras da categoria urbanizável (regra terciario, com plano de pormenor) e ainda: altimetria que não agrida o núcleo, morfologia e tipologia de transição, recuperação de elementos antigos.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Se a parcela estiver dentro do núcleo histórico delimitado, aplica-se a regra nucleo-historico.",
+     "artigo": "7.º, n.º 1, alínea a); 75.º a 83.º"
+    }
+   ],
+   "depende_de": [
+    "delimitação do núcleo histórico e da faixa de 50 m na planta de ordenamento",
+    "plano de valorização e salvaguarda"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A designação junta dois regimes e não diz qual incide na parcela.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar se o prédio está no núcleo, na faixa de 50 m ou só no espaço urbanizável.",
+   "artigos": [
+    "84.º",
+    "107.º",
+    "108.º",
+    "75.º a 83.º"
+   ],
+   "citacao": "As novas construções que se realizem na faixa periférica de 50 m de largura envolvente do núcleo histórico ficam sujeitas aos seguintes condicionamentos",
+   "confianca": "baixa",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#composto-historico-terc",
+    "avaliacao": "incompleta",
+    "diferenca": "Certa na cautela. Não referia o art. 84.º, que explica a sobreposição de núcleo histórico com espaço urbanizável."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "composto-historico-equipamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos e urbanizáveis",
+   "subcategoria": "Núcleo histórico e equipamento existente (designação composta)",
+   "designacoes_crus": [
+    "Espaço urbano e urbanizável - Espaço urbano - Núcleo histórico e Espaço de Equipamento existente"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "n/d",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "84.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Leitura provável: faixa de 50 m em redor do núcleo histórico sobreposta a espaço urbanizável. Aí as novas construções seguem as regras da categoria urbanizável (regra equipamento-existente) e ainda: altimetria que não agrida o núcleo, morfologia e tipologia de transição, recuperação de elementos antigos.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Se a parcela estiver dentro do núcleo histórico delimitado, aplica-se a regra nucleo-historico.",
+     "artigo": "7.º, n.º 1, alínea a); 75.º a 83.º"
+    }
+   ],
+   "depende_de": [
+    "delimitação do núcleo histórico e da faixa de 50 m na planta de ordenamento",
+    "plano de valorização e salvaguarda"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A designação junta dois regimes e não diz qual incide na parcela.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar se o prédio está no núcleo, na faixa de 50 m ou só no espaço urbanizável.",
+   "artigos": [
+    "84.º",
+    "103.º a 105.º",
+    "109.º",
+    "75.º a 83.º"
+   ],
+   "citacao": "As novas construções que se realizem na faixa periférica de 50 m de largura envolvente do núcleo histórico ficam sujeitas aos seguintes condicionamentos",
+   "confianca": "baixa",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#composto-historico-equip",
+    "avaliacao": "incompleta",
+    "diferenca": "Certa na cautela. Não referia o art. 84.º, que explica a sobreposição de núcleo histórico com espaço urbanizável."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "agricola",
+   "classe_solo": "rustico",
+   "categoria": "Espaços agrícolas",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Espaço não urbano - Espaço agrícola"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "agricultura",
+    "compativeis": [
+     "instalações de apoio à exploração",
+     "residência dos agricultores, famílias e trabalhadores permanentes"
+    ],
+    "interditos": [
+     "loteamentos urbanos e industriais",
+     "novas explorações zootécnicas",
+     "indústrias poluentes, oficinas de pintura, parques de sucata"
+    ],
+    "artigo": "115.º, n.º 1; 116.º, n.º 2"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 350,
+     "tipo": "parcela",
+     "texto": "Habitação: máximo de 350 m².",
+     "artigo": "115.º, n.º 3",
+     "condicao": ""
+    },
+    "indice_utilizacao": {
+     "valor": 0.006,
+     "tipo": "parcela",
+     "texto": "Habitação: 0,0060 m² de construção por m² de parcela destinada à agricultura.",
+     "artigo": "115.º, n.º 3",
+     "condicao": "Cumulativo com os 350 m²: vale o menor. Os 350 m² só se atingem com cerca de 58 333 m² de parcela."
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "tipo": "n/d",
+     "texto": "Altura máxima 6,5 m, exceto silos, depósitos de água e instalações agrícolas especiais.",
+     "artigo": "115.º, n.º 4",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Construções de apoio agrícola sem índice: área justificada por projeto de exploração aprovado pela direção regional de agricultura.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Habitação para além do proprietário exige certificado da junta de freguesia de que se destina a trabalhadores da empresa agrícola.",
+     "artigo": "115.º, n.º 2"
+    },
+    {
+     "texto": "Água e esgotos por sistema autónomo, salvo se o interessado pagar a extensão das redes.",
+     "artigo": "115.º, n.º 6"
+    },
+    {
+     "texto": "Para fracionamento, os espaços agrícolas são terrenos de sequeiro.",
+     "artigo": "114.º"
+    },
+    {
+     "texto": "Dentro da PPAFCC: capítulo VII; edificações de apoio agrícola amovíveis ou ligeiras com 3 m de altura.",
+     "artigo": "185.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "RAN",
+    "REN",
+    "projeto de exploração agrícola",
+    "PPAFCC e POC-ACE se abrangido"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Habitação do agricultor = mínimo entre 350 m² e 0,006 × área da parcela agrícola. Não gera fogos para venda nem loteamento.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se a parcela estiver em RAN, REN, área protegida ou orla costeira.",
+   "artigos": [
+    "114.º",
+    "115.º",
+    "116.º"
+   ],
+   "citacao": "não poderá exceder 350 m2, não devendo ainda ultrapassar um índice de utilização de 0,0060 m2 de construção por metro quadrado de parcela destinada à agricultura",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#agricola",
+    "avaliacao": "certa",
+    "diferenca": "O texto de 1997 dizia «350m»; a republicação corrige para 350 m2."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "cultural-natural",
+   "classe_solo": "rustico",
+   "categoria": "Espaços culturais e naturais",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Espaço não urbano - Espaço cultural natural"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "proteção de recursos naturais e culturais",
+    "compativeis": [
+     "construções de apoio agrícola",
+     "habitação do proprietário ou titular da exploração"
+    ],
+    "interditos": [
+     "instalações industriais",
+     "parques de campismo",
+     "estufas",
+     "instalações pecuárias",
+     "construção de edifícios que altere a morfologia do terreno"
+    ],
+    "artigo": "117.º, n.º 2; 118.º, n.º 1"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 350,
+     "tipo": "parcela",
+     "texto": "Por remissão para o art. 115.º: habitação até 350 m² e 0,006 m²/m².",
+     "artigo": "117.º, n.º 2; 115.º, n.º 3",
+     "condicao": "Só a 500 m ou mais da linha da máxima preia-mar de águas vivas e sem conflito com a REN."
+    },
+    "indice_utilizacao": {
+     "valor": 0.006,
+     "tipo": "parcela",
+     "texto": "0,0060 m²/m² de parcela agrícola, por remissão.",
+     "artigo": "117.º, n.º 2; 115.º, n.º 3",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Novas construções com máximo de dois pisos acima do solo.",
+     "artigo": "118.º, n.º 7",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "tipo": "n/d",
+     "texto": "6,5 m por remissão para o art. 115.º.",
+     "artigo": "117.º, n.º 2; 115.º, n.º 4",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "reversão para o domínio público em cada alvará que abranja esta classe",
+     "unidade": "",
+     "artigo": "118.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Na PPAFCC: loteamentos e construção interditos fora dos espaços urbanos e urbanizáveis habitacionais; proteção total e parcial tipo I são non aedificandi; ampliação de legalizadas até mais 50 %, com máximo de 200 m² em residencial.",
+     "artigo": "166.º, alínea b); 169.º; 171.º; 185.º, n.º 3"
+    },
+    {
+     "texto": "Orla costeira: faixa de proteção costeira e margem sem novas edificações, com as exceções dos arts. 151.º a 155.º.",
+     "artigo": "152.º; 155.º"
+    },
+    {
+     "texto": "Cova do Vapor: estudo com vista à renaturalização.",
+     "artigo": "51.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "REN",
+    "domínio hídrico",
+    "cartas 1/1A a 1/4A (POC-ACE)",
+    "cartas 1/1B a 1/4B (PPAFCC)",
+    "parecer do ICNF"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A regra de base é quase sempre afastada por REN, orla costeira ou área protegida; a incidência só se vê nas cartas.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "É preciso confirmar regimes sobrepostos e pareceres (ICNF, APA).",
+   "artigos": [
+    "117.º",
+    "118.º",
+    "140.º a 163.º",
+    "164.º a 186.º"
+   ],
+   "citacao": "só serão admitidas construções de apoio à atividade agrícola e de habitação do proprietário ou titular dos direitos de exploração, desde que situadas a uma distância igual ou superior a 500 m",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural",
+    "avaliacao": "incompleta",
+    "diferenca": "Sem números. Faltavam a remissão para o art. 115.º, os 500 m, os dois pisos e o capítulo VII."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "verde-protecao-enquadramento",
+   "classe_solo": "rustico",
+   "categoria": "Espaços verdes de proteção e enquadramento",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Espaço não urbano - Espaço verde de protecção e enquadramento"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "matas e enquadramento paisagístico",
+    "compativeis": [
+     "edificações de apoio à preservação e manutenção"
+    ],
+    "interditos": [
+     "qualquer outra edificação"
+    ],
+    "artigo": "113.º, n.º 1"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.03,
+     "tipo": "parcela",
+     "texto": "Só para permuta com o município: 0,03 m² de construção por m² de parcela rústica, a realizar em lote cedido pela câmara ou no loteamento que contenha estes espaços.",
+     "artigo": "113.º, n.º 2",
+     "condicao": "Não é direito de construir no prédio. Não pode exceder o índice líquido e a cércea dos espaços contíguos."
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "O mesmo direito aplica-se às faixas de expropriação dos corredores dos espaços-canais.",
+     "artigo": "113.º, n.º 3"
+    },
+    {
+     "texto": "Na orla costeira aplicam-se cumulativamente as interdições do capítulo VI (POC-ACE), prevalecendo a regra mais restritiva.",
+     "artigo": "113.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "acordo de permuta com a câmara",
+    "disponibilidade de solo municipal"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Calcula-se o crédito de permuta (0,03 × área), não uma construção no terreno.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A permuta depende de negociação com a câmara.",
+   "artigos": [
+    "113.º"
+   ],
+   "citacao": "ser-lhes-á atribuída uma edificabilidade global de 0,03 m2 de construção por metro quadrado de parcela rústica",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#verde-protecao",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "uso-militar",
+   "classe_solo": "rustico",
+   "categoria": "Espaços de uso militar",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Espaço não urbano - Espaço de uso militar"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "instalações militares",
+    "compativeis": [
+     "fins recreativos, culturais ou turísticos nas instalações desativadas das UNOP 6 e 7"
+    ],
+    "interditos": [],
+    "artigo": "6.º, alínea j); 44.º; 52.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Arsenal do Alfeite: não se considera a expansão por novos aterros.",
+     "artigo": "18.º"
+    }
+   ],
+   "depende_de": [
+    "servidões militares (planta de condicionantes)",
+    "entidade militar"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "O regulamento não fixa parâmetros.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Qualquer uso civil depende de desafetação e de decisão pública.",
+   "artigos": [
+    "6.º, alínea j)",
+    "18.º",
+    "44.º",
+    "52.º"
+   ],
+   "citacao": "quando afetos a instalações militares vedadas e que implicam servidões especiais, referidas na planta de condicionamentos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#militar",
+    "avaliacao": "errada",
+    "diferenca": "Cita o art. 7.º, que trata das categorias de espaços urbanos e urbanizáveis. O uso militar está no art. 6.º, alínea j), e nos arts. 18.º, 44.º e 52.º."
+   }
+  },
+  {
+   "versao_artigo": "Declaração 78/2021 (republicação)",
+   "vigencia": "confirmada",
+   "id": "infraestruturas-residuos",
+   "classe_solo": "rustico",
+   "categoria": "Espaços destinados a infraestruturas",
+   "subcategoria": "Operações de gestão de resíduos (UNOP 8)",
+   "designacoes_crus": [],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "instalações de operações de gestão de resíduos",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "56.º-A; 124.º-A"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.03,
+     "tipo": "parcela",
+     "texto": "Índice de construção máximo de 0,03.",
+     "artigo": "56.º-A, alínea b)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Implantação, arruamentos, estacionamentos e áreas impermeabilizadas até 0,70 da parcela.",
+     "artigo": "56.º-A, alínea c)",
+     "condicao": ""
+    },
+    "parcela_minima_m2": {
+     "valor": null,
+     "tipo": "parcela",
+     "texto": "O texto diz que o terreno «deverá ter uma área inferior a 3300 m2» (limite máximo, não mínimo).",
+     "artigo": "56.º-A, alínea a)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "localização expressa na carta de ordenamento"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Só na localização marcada na carta, na UNOP 8.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Uso muito específico.",
+   "artigos": [
+    "56.º-A",
+    "124.º-A",
+    "6.º, alínea m)"
+   ],
+   "citacao": "A área bruta de construção não deverá exceder a área necessária para o fim a que se destina, com um índice de construção máximo de 0,03",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Sem designação CRUS correspondente na lista recebida."
+   }
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "habitação",
+   "escalao": "coletiva, fogo até 150 m² de área bruta e até T3",
+   "lugares": 1,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "Admitidas para estacionamento; podem ocupar todo o lote após vistoria (art. 88.º, n.º 3). Interditas novas caves nas faixas de galgamento costeiro (art. 161.º).",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "126.º, n.º 1",
+   "citacao": "1 lugar de estacionamento por cada fogo, exceto quando os fogos tiverem uma área bruta superior a 150 m2 ou forem de tipologia igual ou superior a T4",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7319 (lpUrbanRates.almada) e 7634-7652",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": "coletiva, fogo com mais de 150 m² de área bruta ou T4 e superior",
+   "lugares": 2,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "126.º, n.º 1",
+   "citacao": "caso em que a área de estacionamento no interior do lote será a correspondente a 2 lugares de estacionamento por fogo",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7319 (lpUrbanRates.almada) e 7634-7652",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": "moradia unifamiliar com 200 m² ou mais de área bruta edificada",
+   "lugares": 2,
+   "por": "moradia",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "126.º, n.º 2",
+   "citacao": "Nas moradias unifamiliares é obrigatória a existência de 2 lugares de estacionamento no interior do lote",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7640",
+    "avaliacao": "certa",
+    "diferenca": "Só no quadro de texto; a simulação por fogo usa os escalões da habitação coletiva."
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": "moradia unifamiliar com menos de 200 m² de área bruta edificada",
+   "lugares": 1,
+   "por": "moradia",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "126.º, n.º 2",
+   "citacao": "exceto quando a área bruta edificada for inferior a 200 m2, situação em que se admite apenas 1 lugar de estacionamento no interior do lote",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7640",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação social ou de custos controlados em loteamento",
+   "escalao": "dispensa do estacionamento no lote",
+   "lugares": 1.5,
+   "por": "fogo",
+   "tipo": "público",
+   "publico_adicional": "1 lugar por fogo para residentes mais 0,5 por fogo para visitantes, em espaço público anexo às vias",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "135.º, n.º 2",
+   "citacao": "equivalente a 1 carro por fogo para residentes e ainda 0,5 lugares por fogo para visitantes",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:7641",
+    "avaliacao": "incompleta",
+    "diferenca": "A nota manda conferir mas não dá os valores."
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "retalhista até 500 m² de superfície útil",
+   "lugares": 2.5,
+   "por": "100 m² de área útil ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "por cada 100 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "127.º, alínea a)",
+   "citacao": "a área de estacionamento será equivalente a 2,5 lugares por cada 100 m2 de área útil, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "retalhista com mais de 500 m² e menos de 2500 m²",
+   "lugares": 3,
+   "por": "100 m² de área útil ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "por cada 100 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "127.º, alínea b)",
+   "citacao": "a área de estacionamento será equivalente a 3 lugares por cada 100 m2 de área útil, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "área coberta total superior a 2500 m²",
+   "lugares": 3,
+   "por": "100 m² de área útil ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "por cada 100 m² ou fração",
+   "caves": "",
+   "excecoes": "Obrigatório estudo de tráfego.",
+   "artigo": "127.º, alínea c)",
+   "citacao": "torna-se obrigatória a apresentação à Câmara Municipal de Almada de um estudo de tráfego",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "hipermercado com mais de 2500 m² e até 4000 m² de área bruta; centros comerciais, grandes armazéns e bricolage",
+   "lugares": 5,
+   "por": "100 m² de área útil de vendas ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "1 lugar de pesado por 500 m² de área bruta de armazenamento ou exposição",
+   "arredondamento": "por cada 100 m² ou fração",
+   "caves": "",
+   "excecoes": "Estudo de tráfego obrigatório; área de cargas e descargas no lote.",
+   "artigo": "128.º, n.os 1, 3 e 4",
+   "citacao": "equivalente a 5 lugares de estacionamento, para veículos ligeiros, por cada 100 m2 de área útil de vendas, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "hipermercado ou grossista com mais de 4000 m²",
+   "lugares": null,
+   "por": "estudo específico, nunca abaixo de 5 por 100 m² de área útil de vendas",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "128.º, n.º 2",
+   "citacao": "cuja dimensão deverá ser definida por estudo específico a apresentar pelo promotor",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "serviços",
+   "escalao": "até 500 m² de superfície útil total",
+   "lugares": 2,
+   "por": "100 m² de área útil ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "por cada 100 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "129.º, alínea a)",
+   "citacao": "a área para o estacionamento será de 2 lugares por cada 100 m2 de área útil, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "index.html:7651",
+    "avaliacao": "errada",
+    "diferenca": "Para «Comércio / serviços» o código cita só o art. 127.º; os serviços estão no art. 129.º, com rácios diferentes."
+   }
+  },
+  {
+   "uso": "serviços",
+   "escalao": "mais de 500 m² de superfície útil total",
+   "lugares": 3,
+   "por": "100 m² de área útil ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "por cada 100 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "129.º, alínea b)",
+   "citacao": "a área para o estacionamento será de 3 lugares por cada 100 m2 de área útil, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "indústria",
+   "escalao": "lote até 3000 m²",
+   "lugares": 1,
+   "por": "50 m² de área coberta total de pavimento ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "número a determinar caso a caso",
+   "arredondamento": "por cada 50 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "130.º, n.os 1 e 3",
+   "citacao": "equivalente a 1 lugar por cada 50 m2 da área coberta total de pavimento, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "armazéns",
+   "escalao": "lote até 3000 m²",
+   "lugares": 1,
+   "por": "200 m² de área coberta total ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "número a determinar caso a caso",
+   "arredondamento": "por cada 200 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "130.º, n.os 1 e 3",
+   "citacao": "é de 1 lugar por cada 200 m2 de área coberta total, ou fração, no caso de armazéns",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "indústria e armazéns",
+   "escalao": "lote com mais de 3000 m²",
+   "lugares": 1.5,
+   "por": "50 m² de área coberta total de pavimento ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "número a determinar caso a caso",
+   "arredondamento": "por cada 50 m² ou fração",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "130.º, n.º 2",
+   "citacao": "a área de estacionamento obrigatória é equivalente a 1,5 lugares por cada 50 m2 da área coberta total de pavimento, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "salas de espetáculo",
+   "escalao": "",
+   "lugares": 1,
+   "por": "5 lugares sentados",
+   "tipo": "total",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "Dispensável em núcleos históricos e áreas consolidadas se houver estacionamento disponível a 250 m.",
+   "artigo": "131.º",
+   "citacao": "equivalentes a 1 lugar de estacionamento por cada 5 lugares sentados",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "turismo",
+   "escalao": "estabelecimentos hoteleiros",
+   "lugares": 1,
+   "por": "4 camas ou fração",
+   "tipo": "privado",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "1 lugar de pesado de passageiros por 70 quartos ou fração",
+   "arredondamento": "por cada 4 camas ou fração",
+   "caves": "",
+   "excecoes": "Outras atividades no edifício somam as suas necessidades.",
+   "artigo": "132.º",
+   "citacao": "1 lugar de estacionamento para veículos ligeiros por cada 4 camas, ou fração",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "equipamento",
+   "escalao": "escolar, desportivo e de saúde",
+   "lugares": null,
+   "por": "definição caso a caso",
+   "tipo": "total",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "arts. 135.º e 136.º",
+   "artigo": "133.º",
+   "citacao": "proceder-se-á, caso a caso, à definição das condições de acessibilidade e necessidade de estacionamento",
+   "origem_repo": {
+    "existia": false,
+    "onde": "index.html:7651",
+    "avaliacao": "errada",
+    "diferenca": "Para usos que não sejam habitação, comércio, indústria ou turismo o código cita o art. 125.º (área por lugar) em vez do artigo do uso."
+   }
+  },
+  {
+   "uso": "todos",
+   "escalao": "área bruta por lugar",
+   "lugares": null,
+   "por": "20 m² à superfície; 25 m² em estrutura edificada; 75 m² por pesado",
+   "tipo": "total",
+   "publico_adicional": "não fixado no PDM",
+   "pesados": "",
+   "arredondamento": "",
+   "caves": "",
+   "excecoes": "",
+   "artigo": "125.º",
+   "citacao": "Uma área bruta de 25 m2 por cada lugar de estacionamento em estrutura edificada, enterrada ou não.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "equipamentos e espaços verdes de nível superior",
+   "regra": "Parâmetro de cedência da UNOP, em m² de terreno por 100 m² de área de construção: UNOP 1: 120; UNOP 2: 120; UNOP 3: 95; UNOP 4: 360 (terciário) / 25 (habitacional); UNOP 5: 170; UNOP 6: só cedência local de 30; UNOP 7: 140; UNOP 8: 25; UNOP 9: 35; UNOP 10: 50; UNOP 11: 115; UNOP 12: 35; UNOP 13: só cedência local de 30; UNOP 14: 15.",
+   "artigo": "94.º, n.º 1; arts. 10.º a 72.º, n.º 3",
+   "citacao": "é definida, em cada unidade operativa de planeamento e gestão, pelo respetivo parâmetro de cedência"
+  },
+  {
+   "tipo": "equipamentos de nível local",
+   "regra": "Mais 30 m² de terreno por 100 m² de área de construção habitacional. Nas UNOP 6 e 13 é a única cedência.",
+   "artigo": "94.º, n.º 2; 41.º, n.º 3; 68.º, n.º 3",
+   "citacao": "há ainda lugar à cedência de 30 m2 de terreno por cada 100 m2 de área de construção destinada a fins habitacionais"
+  },
+  {
+   "tipo": "cedência em lotes",
+   "regra": "Se a cedência não couber na parcela, cedem-se lotes edificáveis em número equivalente.",
+   "artigo": "94.º, n.º 3",
+   "citacao": "haverá lugar à cedência de lotes edificáveis em número equivalente ao da área de cedência não concretizável"
+  },
+  {
+   "tipo": "compensação em dinheiro",
+   "regra": "Só em lotes destacados ou quando a cedência for inferior a um lote edificável, e havendo impossibilidade física.",
+   "artigo": "94.º, n.º 5",
+   "citacao": "é admissível a substituição da área de cedência pelo pagamento da respetiva compensação"
+  },
+  {
+   "tipo": "taxa de urbanização",
+   "regra": "Os loteamentos pagam taxa municipal de urbanização, fixada anualmente pela Assembleia Municipal; pode ser paga em espécie.",
+   "artigo": "139.º",
+   "citacao": "As operações de loteamento estão sujeitas ao pagamento de uma taxa de urbanização"
+  },
+  {
+   "tipo": "área verde industrial",
+   "regra": "Pelo menos 30 % da área bruta do espaço industrial é área verde.",
+   "artigo": "98.º, n.º 3",
+   "citacao": "No mínimo, 30 % da área bruta do espaço destinado à instalação de unidades industriais deve ser destinada a área verde."
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "âmbito",
+   "regra": "O regulamento não se aplica a áreas com PU, PP, alvará de loteamento ou projetos aprovados antes do PDM; nos PU e PP aplica-se só no que forem omissos.",
+   "artigo": "3.º, n.os 2 e 4"
+  },
+  {
+   "tema": "concorrência de normas",
+   "regra": "Normas do POC-ACE e da PPAFCC vigoram cumulativamente com o PDM; prevalece a mais restritiva.",
+   "artigo": "3.º, n.os 5 a 7"
+  },
+  {
+   "tema": "caves",
+   "regra": "Áreas consolidadas: só arrecadações, instalações técnicas e estacionamento. Estacionamento em cave pode ocupar todo o lote, após vistoria. Vale também nos urbanizáveis habitacionais.",
+   "artigo": "85.º, n.º 2, alínea f); 88.º, n.º 3; 93.º"
+  },
+  {
+   "tema": "caves na orla costeira",
+   "regra": "Interditas novas caves abaixo da cota natural nas faixas de salvaguarda ao galgamento e inundação costeira.",
+   "artigo": "161.º"
+  },
+  {
+   "tema": "contagem de área de construção",
+   "regra": "Não contam terraços descobertos nem varandas e alpendres abaixo de 5 % do piso. No índice do lote não conta estacionamento em cave até um lugar por 50 m² de construção, com pé-direito inferior a 2,5 m.",
+   "artigo": "5.º, n.º 1, alíneas g) e i)"
+  },
+  {
+   "tema": "contagem de pisos",
+   "regra": "Com cércea de 12,5 m elevada a 13,4 m, o 1.º piso em galeria não conta para o número de pisos.",
+   "artigo": "85.º, n.º 2, alínea c)"
+  },
+  {
+   "tema": "pisos recuados",
+   "regra": "Não admitidos acima da altura de fachada, salvo se um edifício confinante for mais alto.",
+   "artigo": "85.º, n.º 2, alínea g)"
+  },
+  {
+   "tema": "logradouros",
+   "regra": "Só estacionamento a céu aberto ou construções de um piso para estacionamento privativo ou comércio e serviços, após vistoria.",
+   "artigo": "88.º, n.os 1 e 2"
+  },
+  {
+   "tema": "comércio e serviços",
+   "regra": "Áreas consolidadas: edifício só de comércio e serviços em ruas com 15 m ou mais; misto com habitação só nos 1.º e 2.º pisos em ruas com 12 m ou mais. Urbanizáveis: 1.º e 2.º pisos ou cave, com acesso independente.",
+   "artigo": "89.º, n.º 1; 91.º, n.º 3"
+  },
+  {
+   "tema": "plano de pormenor",
+   "regra": "Pode alterar lotes mínimos, altura, pisos e tipologia se a edificabilidade não variar mais de 15 % face ao índice bruto.",
+   "artigo": "92.º"
+  },
+  {
+   "tema": "tipologias na Costa da Caparica",
+   "regra": "Evitar edifícios com mais de 15 % de unidades abaixo de T2 ou de apartamentos turísticos.",
+   "artigo": "48.º, n.º 1"
+  },
+  {
+   "tema": "servidões rodoviárias",
+   "regra": "Faixas sem construção: 75 m em itinerários principais; 50 m (habitação) ou 70 m (indústria) em complementares, 30 m em troços do IC 20; 30 m ou 40 m em estradas nacionais; 10 m ou 30 m em estradas municipais; 5 m ou 15 m em caminhos municipais. Sem projeto aprovado: 50 m ao eixo em vias municipais e 200 m em nacionais.",
+   "artigo": "120.º"
+  },
+  {
+   "tema": "servidões ferroviárias e elétricas",
+   "regra": "Ferrovia: 10 m para cada lado e 40 m para indústria. Linhas elétricas: 50 m acima de 60 kV, 30 m a 60 kV, 20 m abaixo.",
+   "artigo": "121.º; 122.º"
+  },
+  {
+   "tema": "orla costeira",
+   "regra": "Faixa de proteção costeira: novas edificações interditas, com exceções. Faixa complementar: loteamento e construção interditos fora dos perímetros urbanos. Perímetro urbano em faixa de salvaguarda nível I: frentes urbanas sem construção nem ampliação; fora delas, ampliação até 25 m² sem novas frações.",
+   "artigo": "152.º; 153.º; 163.º"
+  },
+  {
+   "tema": "Paisagem Protegida da Arriba Fóssil",
+   "regra": "Loteamentos e construção interditos fora dos espaços urbanos e urbanizáveis habitacionais; ampliações até cércea de 6,5 m; obras sujeitas a parecer vinculativo do ICNF; faixa de 70 m da crista da arriba sem construção.",
+   "artigo": "166.º; 167.º; 178.º"
+  },
+  {
+   "tema": "preexistências na PPAFCC",
+   "regra": "Reconstrução e ampliação de construções legalizadas: até mais 50 % da área inicial, máximo de 200 m² em residencial e 500 m² em turismo de natureza, sem mais pisos, impermeabilização até 50 % da parcela.",
+   "artigo": "185.º, n.º 3"
+  },
+  {
+   "tema": "estacionamento — dispensa",
+   "regra": "Dispensa em edifícios classificados ou históricos, locais sem acesso de viaturas, lotes com largura média inferior a 7 m (exceto moradias) e impossibilidade técnica, com caução por um ano para adquirir lugares a 500 m.",
+   "artigo": "136.º"
+  },
+  {
+   "tema": "estacionamento — loteamentos",
+   "regra": "Lugares no interior dos lotes; admite-se silo comum a vários lotes.",
+   "artigo": "135.º, n.os 1 e 3"
+  },
+  {
+   "tema": "fracionamento rústico",
+   "regra": "Os espaços agrícolas são terrenos de sequeiro para efeitos de unidade de cultura.",
+   "artigo": "114.º"
+  },
+  {
+   "tema": "achados arqueológicos",
+   "regra": "Comunicação obrigatória à câmara; a licença pode ser suspensa.",
+   "artigo": "138.º"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "UNOP 1",
+   "nome": "Almada Nascente",
+   "parametros_resumo": "Índice líquido máximo 0.6 (baixa) / 1.2 (média); densidade líquida máxima 60 / 125 fogos/ha. Cedência: 120 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.56. Caramujo-Romeira: ocupação precedida de plano de pormenor (art. 11.º, n.º 3). Cacilhas: estudo funcional e urbanístico do terminal (art. 15.º).",
+   "artigo": "10.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 2",
+   "nome": "Laranjeiro",
+   "parametros_resumo": "Índice líquido máximo 0.6 (baixa) / 1.2 (média); densidade líquida máxima 60 / 125 fogos/ha. Cedência: 120 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.36.",
+   "artigo": "16.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 3",
+   "nome": "Almada Poente",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 1 (média); densidade líquida máxima 50 / 100 fogos/ha. Cedência: 95 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.38. Urbanização a norte da via rápida dependente de plano de urbanização a acordar com o IGAPHE (art. 21.º, n.º 1).",
+   "artigo": "21.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 4",
+   "nome": "Vale Mourelos",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.7 (média); densidade líquida máxima 50 / 70 fogos/ha. Cedência: 360 (terciário) / 25 (habitacional) m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.16. Espaços não programados. Urbanizáveis: moradia uni ou bifamiliar, máximo de dois pisos (art. 30.º). Terciário com índices de média densidade (art. 108.º, n.º 1).",
+   "artigo": "29.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 5",
+   "nome": "Monte de Caparica",
+   "parametros_resumo": "Índice líquido máximo 0.6 (baixa) / 1.2 (média); densidade líquida máxima 48 / 120 fogos/ha. Cedência: 170 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.23. Espaço da Universidade Nova: ocupação precedida de plano de pormenor (art. 39.º, n.º 3). Investigação e desenvolvimento: índices de baixa densidade (art. 37.º).",
+   "artigo": "35.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 6",
+   "nome": "Pêra",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.7 (média); densidade líquida máxima 40 / 70 fogos/ha. Cedência: só cedência local de 30 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: não se aplica. Turismo só em baixa densidade (art. 43.º). Não se aplica o parâmetro de edificabilidade equivalente (art. 41.º, n.º 4).",
+   "artigo": "41.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 7",
+   "nome": "Trafaria-Costa da Caparica",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.7 (média); densidade líquida máxima 50 / 60 fogos/ha. Cedência: 140 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.29. Costa da Caparica: evitar mais de 15 % de fogos abaixo de T2 por edifício (art. 48.º, n.º 1). Só hotéis e equipamentos de recreio e lazer como empreendimentos turísticos (arts. 48.º e 49.º).",
+   "artigo": "47.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 8",
+   "nome": "Funchalinho",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.8 (média); densidade líquida máxima 40 / 77 fogos/ha. Cedência: 25 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.33. Baixa densidade, tipologia dominante moradia (art. 54.º). Turismo com cérceas de dois a três pisos (art. 55.º). Infraestruturas de gestão de resíduos: art. 56.º-A.",
+   "artigo": "54.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 9",
+   "nome": "Capuchos",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.7 (média); densidade líquida máxima 40 / 70 fogos/ha. Cedência: 35 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.35. Urbanizáveis não programados (art. 58.º). Turismo em baixa densidade, sem ocupar a faixa superior da Arriba Fóssil (art. 59.º).",
+   "artigo": "57.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 10",
+   "nome": "Charneca",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.7 (média); densidade líquida máxima 40 / 70 fogos/ha. Cedência: 50 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.34. Centro terciário da Charneca precedido de plano de pormenor (art. 61.º).",
+   "artigo": "60.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 11",
+   "nome": "Sobreda-Vales",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 1.1 (média); densidade líquida máxima 40 / 110 fogos/ha. Cedência: 115 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.26. Tipologia dominante moradia fora das expansões dos núcleos (art. 63.º). Verdes de recreio: só uso agrícola até à concretização (art. 65.º).",
+   "artigo": "62.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 12",
+   "nome": "Quintinhas-Vale Cavala",
+   "parametros_resumo": "Índice líquido máximo 0.5 (baixa) / 0.7 (média); densidade líquida máxima 40 / 70 fogos/ha. Cedência: 35 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.32. Tipologia moradia (art. 67.º). Vale Cavala condicionada à drenagem pluvial (art. 67.º, n.º 3).",
+   "artigo": "66.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 13",
+   "nome": "Matas",
+   "parametros_resumo": "Índice líquido máximo 0.4 (baixa) / 0.6 (média); densidade líquida máxima 40 / 60 fogos/ha. Cedência: só cedência local de 30 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: não se aplica. Sem espaços urbanizáveis. Fonte da Telha e núcleo junto ao RAC regulados por plano de pormenor (art. 69.º). Não se aplica o parâmetro de edificabilidade equivalente.",
+   "artigo": "68.º; 91.º, n.º 1, nota b)"
+  },
+  {
+   "id": "UNOP 14",
+   "nome": "Aroeira",
+   "parametros_resumo": "Índice líquido máximo 0.4 (baixa) / 0.6 (média); densidade líquida máxima 40 / 60 fogos/ha. Cedência: 15 m² de terreno por 100 m² de área de construção. Edificabilidade equivalente: 0.33. Tipologia moradia (art. 73.º). Lote mínimo de 800 m² em baixa densidade (art. 91.º, n.º 1, nota a). Turismo: o texto de 1997 fixava 20 unidades de alojamento/ha e 40 % de loteamento; a republicação substituiu o artigo 74.º por remissão para o POC-ACE.",
+   "artigo": "72.º; 91.º, n.º 1, nota b)"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "23 regras em data/aml-pdm-parameter-rules.json (municipio almada), todas só de referência (automaticCapacity false) e quase todas sem números; uma tabela em historicalTables com o quadro do art. 91.º e os índices líquidos por UNOP, marcada como texto de 1997 a não apresentar como vigente; em index.html, estacionamento habitacional do art. 126.º (lpUrbanRates.almada e quadro em 7634-7652) e a nota do art. 85.º, n.º 2 (linha 2366); uma entrada em aml-interpretation-review.json para a área consolidada.",
+  "confirmado": 21,
+  "notas_contagem": "Das 23 regras do repositório: 10 certas, 11 certas mas incompletas (sem números ou sem exceções), 1 com artigo errado (militar) e 1 sem suporte parcial (misto). Confirmados ainda o quadro histórico do art. 91.º e o estacionamento habitacional do art. 126.º em index.html. Acrescentado = 3 regras novas, a regra de base dos núcleos históricos e 15 linhas de estacionamento não habitacional ou especial.",
+  "corrigido": [
+   {
+    "onde": "aml-pdm-parameter-rules.json#militar",
+    "antes": "art. 7.º e disposições UNOP",
+    "depois": "art. 6.º, alínea j), e arts. 18.º, 44.º e 52.º",
+    "porque": "O art. 7.º trata das categorias de espaços urbanos e urbanizáveis."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#historicalTables[almada].status",
+    "antes": "texto_original_nao_apresentar_como_vigente (fonte: DR de 1997, pág. 178)",
+    "depois": "quadro idêntico na republicação de 2021 (DR 2.ª série, n.º 142, pág. 277): pode ser apresentado como texto em vigor, com a ressalva das medidas preventivas",
+    "porque": "Comparei linha a linha os dois PDF; os 14 pares de índices por UNOP e o quadro principal coincidem."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#hab-urbanizavel",
+    "antes": "fonte RCM 5/97; índices por remissão para o quadro; medidas preventivas descritas só pelo prazo",
+    "depois": "quatro regras (baixa em loteamento, baixa em lote constituído, média, alta) com números; medidas preventivas com o conteúdo: proibição de loteamentos de moradias e suspensão dos 320 m²",
+    "porque": "Aviso 22754/2024/2, art. 3.º."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#misto",
+    "antes": "arts. 91.º–94.º e 107.º–108.º",
+    "depois": "só art. 91.º; sem regra calculável",
+    "porque": "O regulamento não tem categoria «mista» e nada a liga ao terciário."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#interface-transportes",
+    "antes": "art. 15.º (Cacilhas)",
+    "depois": "art. 124.º (regra geral: plano de pormenor), art. 15.º (Cacilhas) e art. 28.º (Pragal)",
+    "porque": "O art. 124.º é o regime da categoria."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#turismo",
+    "antes": "sem números",
+    "depois": "duas regras: Costa da Caparica (média densidade) e restantes áreas (baixa densidade, 10 unidades de alojamento/ha)",
+    "porque": "Art. 100.º, n.º 1."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#municipalities.almada",
+    "antes": "diploma RCM 5/97, 1997-01-14; later sem a 1.ª alteração simplificada",
+    "depois": "base de trabalho: Declaração 78/2021; acrescentar Aviso 23693/2024/2",
+    "porque": "A republicação é o texto consolidado; a 1.ª alteração simplificada está na página municipal do PDM em vigor."
+   }
+  ],
+  "acrescentado": 19,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:7651",
+    "problema": "A citação do artigo de estacionamento usa art+1 para «Comércio / serviços» (127.º) e art-1 para os restantes usos (125.º). Serviços são o art. 129.º, com rácios diferentes, e equipamentos o art. 133.º."
+   },
+   {
+    "onde": "index.html:7319 e 7333-7342",
+    "problema": "lpUrbanRates.almada aplica os escalões da habitação coletiva (150 m², T4) a qualquer categoria habitacional, incluindo baixa densidade, onde a tipologia é moradia e o limiar é 200 m² de área edificada (art. 126.º, n.º 2). Não executei o código; verificar."
+   },
+   {
+    "onde": "index.html (sem linha)",
+    "problema": "Não há camada nem lógica de UNOP para Almada. Sem UNOP não se obtêm índice líquido, densidade líquida nem parâmetro de cedência."
+   },
+   {
+    "onde": "data/legal-sections/78-2021-168180433.json",
+    "problema": "O quadro do art. 91.º, n.º 1, e os anexos estão como «(ver documento original)»; os arts. 56.º-A e 124.º-A e os títulos «CAPÍTULO IV» e «UNOP 9 - Capuchos» ficaram fora de ordem no fim do ficheiro."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "Aviso 22754/2024/2, art. 4.º",
+   "questao": "As medidas preventivas de 2024 estão em vigor em dezembro de 2026?",
+   "leituras_possiveis": [
+    "Caducaram em outubro de 2026, dois anos após a publicação de 15-10-2024; a proposta de prorrogação foi à câmara em 16-11-2026, já depois desse prazo.",
+    "Foram prorrogadas por deliberação da Assembleia Municipal ainda não localizada no DR.",
+    "A página municipal do PDM em vigor continua a listá-las, sem indicar prorrogação."
+   ],
+   "impacto": "Decide se se podem lotear moradias em baixa densidade e se vale o limite de 320 m² por lote.",
+   "como_resolver": "Pedir à câmara (Departamento de Planeamento) a deliberação da Assembleia Municipal e o aviso de prorrogação; procurar no DR, 2.ª série, após 16-11-2026."
+  },
+  {
+   "artigo": "91.º, n.º 1 (quadro) e n.º 2",
+   "questao": "A um lote isolado já constituído aplica-se o índice bruto, o índice líquido da UNOP ou só os parâmetros do lote?",
+   "leituras_possiveis": [
+    "Só os parâmetros do lote: ocupação, altura, pisos e, em baixa densidade, 320 m².",
+    "O índice líquido da UNOP aplicado à área do lote.",
+    "O que constar do alvará de loteamento que criou o lote."
+   ],
+   "impacto": "Área de construção em parcela isolada de média e alta densidade.",
+   "como_resolver": "Pedir informação prévia ou o alvará de loteamento do lote."
+  },
+  {
+   "artigo": "91.º, n.º 1, nota b)",
+   "questao": "Qual é o índice líquido da alta densidade?",
+   "leituras_possiveis": [
+    "Não existe: o quadro da nota b) só tem baixa e média densidade.",
+    "Aplica-se o valor de média densidade da UNOP como teto.",
+    "Só o índice bruto de 0,70 limita."
+   ],
+   "impacto": "Tetos em alta densidade e em terciário.",
+   "como_resolver": "Reunião na câmara ou consulta do relatório do PDM."
+  },
+  {
+   "artigo": "90.º, n.º 1; 85.º",
+   "questao": "Num prédio de área consolidada com mais de 0,30 ha, a altura é a de média densidade (12,5 m) ou o teto do núcleo (até 18,5 m)?",
+   "leituras_possiveis": [
+    "12,5 m e 4 pisos, por remissão integral para a média densidade.",
+    "Os índices são os de média densidade, mas a altura segue o art. 85.º, n.º 2.",
+    "Um plano de pormenor pode fixar outra altura (art. 92.º)."
+   ],
+   "impacto": "Número de pisos e área de construção em parcelas grandes do tecido consolidado.",
+   "como_resolver": "Informação prévia."
+  },
+  {
+   "artigo": "91.º, n.º 1, linha Al",
+   "questao": "Os 400 m² são área média ou área mínima do lote?",
+   "leituras_possiveis": [
+    "Área média do conjunto dos lotes, como diz o quadro.",
+    "Dimensão mínima, como pressupõe o n.º 2 ao falar em «dimensões mínimas dos lotes»."
+   ],
+   "impacto": "Número de lotes em loteamento de baixa densidade.",
+   "como_resolver": "Esclarecimento municipal."
+  },
+  {
+   "artigo": "104.º, n.º 3",
+   "questao": "Que valor tem o «parâmetro de edificabilidade equivalente atribuível aos espaços de proteção e enquadramento»?",
+   "leituras_possiveis": [
+    "0,03 m²/m², a edificabilidade global do art. 113.º, n.º 2.",
+    "O parâmetro de edificabilidade equivalente da UNOP (0,16 a 0,56)."
+   ],
+   "impacto": "Edifícios de remate em espaços de equipamento e verdes de recreio.",
+   "como_resolver": "Esclarecimento municipal; só releva com plano de pormenor."
+  },
+  {
+   "artigo": "100.º, n.º 1; 74.º",
+   "questao": "Como distinguir «Costa da Caparica (núcleo urbano e expansão sul)» das restantes áreas turísticas, e que densidade vale na Aroeira?",
+   "leituras_possiveis": [
+    "Costa da Caparica = UNOP 7; todas as outras com 10 unidades/ha.",
+    "Só parte da UNOP 7 é núcleo e expansão sul.",
+    "Na Aroeira, com a supressão dos 20 unidades/ha de 1997, valem os 10 unidades/ha gerais."
+   ],
+   "impacto": "Densidade turística: 50 por hectare contra 10 por hectare.",
+   "como_resolver": "Consultar a planta de ordenamento e a câmara."
+  },
+  {
+   "artigo": "84.º; designações CRUS compostas",
+   "questao": "As designações «Núcleo histórico e …» correspondem à faixa de 50 m do art. 84.º ou a erro de sobreposição cartográfica?",
+   "leituras_possiveis": [
+    "Faixa periférica de 50 m sobreposta à categoria vizinha.",
+    "Polígonos que juntam duas manchas distintas da planta."
+   ],
+   "impacto": "Regime de quatro designações CRUS.",
+   "como_resolver": "Sobrepor a planta de ordenamento municipal (folhas de 2026) ao prédio."
+  },
+  {
+   "artigo": "130.º, n.º 1",
+   "questao": "A redação está truncada. Indústria 1 lugar por 50 m² e armazéns 1 por 200 m²?",
+   "leituras_possiveis": [
+    "Sim: 1 por 50 m² na indústria e 1 por 200 m² nos armazéns.",
+    "1 por 50 m² para ambos, com outra regra de 1 por 200 m² só para armazéns grandes."
+   ],
+   "impacto": "Estacionamento em indústria e logística.",
+   "como_resolver": "A redação é igual em 1997 e 2021; confirmar com a câmara."
+  },
+  {
+   "artigo": "5.º, n.º 1, alínea i)",
+   "questao": "O limite de estacionamento excluído do índice está escrito «por 50 m da área de construção».",
+   "leituras_possiveis": [
+    "Um lugar por 50 m² de área de construção (gralha de unidade)."
+   ],
+   "impacto": "Área de cave que não conta para o índice.",
+   "como_resolver": "Sem necessidade de reunião; assinalar a gralha."
+  },
+  {
+   "artigo": "56.º-A; 124.º-A; capítulo VI",
+   "questao": "Que atos introduziram os arts. 56.º-A e 124.º-A e o capítulo VI (POC-ACE)?",
+   "leituras_possiveis": [
+    "Alterações anteriores a 2021 já incorporadas na republicação; o repositório não as identifica."
+   ],
+   "impacto": "Nenhum nos números; só na cadeia de diplomas.",
+   "como_resolver": "Recolha documental (outra conversa)."
+  }
+ ],
+ "designacoes_crus_sem_regra": [
+  {
+   "designacao": "Indefinida",
+   "motivo": "Classe e categoria «Não Atribuída» no CRUS (2 polígonos, 2,5 ha). Não corresponde a nenhuma categoria do regulamento; consultar a planta de ordenamento municipal."
+  }
+ ],
+ "autocritica": "Li a republicação inteira (186 artigos mais 56.º-A e 124.º-A) e o quadro do art. 91.º nos PDF de 1997 e de 2021. Não li: a planta de ordenamento (logo, não sei a UNOP de cada designação nem o que são as manchas compostas e «mistas»); o texto da proposta de prorrogação das medidas preventivas; o Aviso 17333/2026/2; os planos de pormenor e de urbanização eficazes, que afastam o PDM (Almada Nascente, Cacilhas, Ginjal, Polis da Costa da Caparica, Charneca e outros); a tabela anexa de indústrias compatíveis. Pontos mais frágeis: a regra do lote já constituído em espaço urbanizável, que é leitura minha de um quadro escrito para loteamentos; a divisão das áreas turísticas entre Costa da Caparica e restantes; o valor de impermeabilização industrial, derivado de «área mínima não impermeabilizada 20 %». Não executei o código de index.html."
+}

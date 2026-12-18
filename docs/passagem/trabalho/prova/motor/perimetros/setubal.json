@@ -1,0 +1,227 @@
+{
+ "id": "setubal-perimetro",
+ "municipio": "setubal",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -8.771121290648658,
+     38.56147689727705
+    ],
+    [
+     -8.771126069017638,
+     38.56201736948955
+    ],
+    [
+     -8.771929158897816,
+     38.562012989617294
+    ],
+    [
+     -8.771924374515171,
+     38.56147251748901
+    ],
+    [
+     -8.771121290648658,
+     38.56147689727705
+    ]
+   ]
+  ]
+ },
+ "factos": {
+  "area_lote_m2": 4200.0,
+  "crus": [
+   {
+    "fid": 202423,
+    "designacao": "Solo Rústico - Outros Espaços Agrícolas",
+    "classe": "Solo Rústico",
+    "categoria": "Espaço Agrícola",
+    "data": "2025-01-28",
+    "deposito": "03.15.12/PDM/03/2025/20",
+    "escala": "1/25000",
+    "area_m2": 922.8
+   },
+   {
+    "fid": 202486,
+    "designacao": "Solo Urbano - Espaços Habitacionais Consolidados — Tipo I",
+    "classe": "Solo Urbano",
+    "categoria": "Espaço Habitacional",
+    "data": "2025-01-28",
+    "deposito": "03.15.12/PDM/03/2025/20",
+    "escala": "1/25000",
+    "area_m2": 3277.2
+   }
+  ],
+  "crus_vizinhas_15m": [],
+  "condicionantes": {
+   "REN (DGT/SRUP)": [],
+   "RAN (DGT/SRUP)": [],
+   "Cheia 100 anos fluvial (APA)": [],
+   "Cheia 100 anos costeira (APA)": [],
+   "Cheia 20 anos (APA)": [],
+   "Cheia 1000 anos (APA)": [],
+   "POC área (APA)": [],
+   "ZPE (ICNF)": [],
+   "ZEC/SIC (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "tipo": "ZEC"
+     }
+    }
+   ],
+   "Área protegida (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {}
+    }
+   ],
+   "AUGI (DGT)": [],
+   "Regime florestal (DGT)": [],
+   "Rede rodoviária nacional": [],
+   "Rede ferroviária": [],
+   "Rede elétrica": [],
+   "Servidão aeronáutica": [],
+   "Defesa militar (zonas)": [],
+   "Perigosidade de incêndio rural": [],
+   "Áreas protegidas (SRUP)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "RESERVA NATURAL DO ESTUÁRIO DO SADO",
+      "servidao": "ÁREAS PROTEGIDAS",
+      "tipologia": "ÁREAS PROTEGIDAS - RESERVA NATURAL",
+      "serv_lei": "DL 430/80"
+     }
+    }
+   ],
+   "ZPE (SRUP)": [],
+   "ZEC (SRUP)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "ESTUÁRIO DO SADO",
+      "servidao": "REDE NATURA 2000 - ZONAS ESPECIAIS DE CONSERVAÇÃO",
+      "tipologia": "CONSERVAÇÃO DA NATUREZA - LISTA NACIONAL DE SÍTIOS-1ª FASE",
+      "serv_lei": "DR 1/2020"
+     }
+    }
+   ],
+   "Árvores de interesse público": []
+  },
+  "planos_snit": []
+ },
+ "esperado": {
+  "validacao": "classe, condicionantes, regras, planos, loteamentos, capacidade e estacionamento revistos à mão (Claude Opus 5.5, 17/12/2026, 2 auditorias); artigos marcados «confirmar» não lidos por inteiro",
+  "classe": {
+   "resposta": "3277 m² solo urbano · Solo Urbano - Espaços Habitacionais Consolidados — Tipo I (CRUS fid 202486, 2025-01-28) / 923 m² solo rústico · Solo Rústico - Outros Espaços Agrícolas (CRUS fid 202423, 2025-01-28)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "105.º",
+    "113.º, n.os 3 e 5",
+    "123.º",
+    "126.º",
+    "95.º (outros espaços agrícolas — confirmar)"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "ZEC/SIC (ICNF): 4200 m²",
+    "Área protegida (ICNF): 4200 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Habitação coletiva: por fogo segundo a área média do fogo (1 lugar <90 m²; 1,5 de 90 a 120 m²; 2 de 120 a 300 m²; 3 >300 m²) ou pela tipologia (T0–T1 1; T2–T3 1,5; T4–T6 2); habitação a custos controlados 1/fogo. Ao total soma-se 20 % para estacionamento público (10 % nos custos controlados). Comércio/serviços 1 lugar/30 m² (<1000 m²).",
+   "artigos": [
+    "143.º, n.os 1 e 2",
+    "123.º, n.º 16"
+   ],
+   "excecoes": "143.º, n.º 5 (consolidados, alinhamento, impossibilidade técnica), com compensação ao fundo municipal (n.º 6)"
+  },
+  "reuniao_camara": "recomendada (duas zonas, exceção do PDM)",
+  "documentos_pedir": [
+   {
+    "doc": "Parecer",
+    "a_quem": "ICNF"
+   }
+  ],
+  "reuniao_origem": "gerada pelo motor scripts/avaliar.py v2 (não é teste independente do motor; validar contra os lotes escritos à mão)"
+ },
+ "esperado_automatico_original": {
+  "validacao": "automatica (factos CRUS/REN/RAN/APA/ICNF/SRUP/SNIT reproduzíveis; artigos copiados dos lotes validados à mão com a mesma designação) — falta leitura humana",
+  "classe": {
+   "resposta": "3277 m² solo urbano · Solo Urbano - Espaços Habitacionais Consolidados — Tipo I (CRUS fid 202486, 2025-01-28) / 923 m² solo rústico · Solo Rústico - Outros Espaços Agrícolas (CRUS fid 202423, 2025-01-28)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "123.º, n.os 6, 8, 9, 11 e 15",
+    "126.º, n.os 2, 4 e 6",
+    "105.º",
+    "126.º",
+    "126.º, n.os 2, 10 e 11",
+    "PP Vale Florete I (RCM 49/2002)",
+    "PDM 123.º, n.os 3, 4 e 8",
+    "PU Entrada Norte (Aviso 8775/2014; Declaração 130/2025)",
+    "PDM 123.º",
+    "95.º",
+    "113.º, n.os 3 e 5"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "ZEC/SIC (ICNF): 4200 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Áreas protegidas (SRUP): 4200 m²",
+    "ZEC (SRUP): 4200 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Habitação coletiva: por fogo segundo a área média do fogo (1 lugar <90 m²; 1,5 de 90 a 120 m²; 2 de 120 a 300 m²; 3 >300 m²) ou pela tipologia (T0–T1 1; T2–T3 1,5; T4–T6 2); habitação a custos controlados 1/fogo. Ao total soma-se 20 % para estacionamento público (10 % nos custos controlados). Comércio/serviços 1 lugar/30 m² (<1000 m²).",
+   "artigos": [
+    "143.º, n.os 1 e 2",
+    "123.º, n.º 16"
+   ],
+   "excecoes": "143.º, n.º 5 (consolidados, alinhamento, impossibilidade técnica), com compensação ao fundo municipal (n.º 6)"
+  },
+  "reuniao_camara": "recomendada (perímetro sobre limite de classe/categoria)"
+ },
+ "revisao": [
+  "retirado «Áreas protegidas (SRUP)» (duplica Área protegida (ICNF))",
+  "retirado «ZEC (SRUP)» (duplica ZEC/SIC (ICNF))",
+  "regras: Retirados «PP Vale Florete I» e «PU Entrada Norte» (o perímetro não está nesses planos).",
+  "reunião: «recomendada (perímetro sobre limite de classe/categoria)» → «recomendada (duas zonas, exceção do PDM)»"
+ ]
+}

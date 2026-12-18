@@ -1,0 +1,274 @@
+{
+ "municipio": "mafra",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Mafra (Aviso 5280/2023)",
+  "texto": "data/legal-sections/5280-2023-208531926.json"
+ },
+ "notas_gerais": [
+  "Regras conferidas com data/aml-pdm-parameter-rules.json (repo). O nível do núcleo vem da camada municipal 'sistema urbano'.",
+  "Artigo de estacionamento de Mafra não verificado nesta passagem."
+ ],
+ "lotes": [
+  {
+   "id": "mafra-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Áreas consolidadas · Núcleo de nível II (Ribamar/Palhais)",
+    "fonte": "CRUS fid 175649; sistema urbano municipal"
+   },
+   "regras": {
+    "resposta": "Núcleo II: até 3 pisos e 9,5 m; sem índice de lote nas áreas consolidadas.",
+    "artigos": [
+     "46.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Área de intervenção do POC Alcobaça–Cabo Espichel (APA) em 575 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário).",
+    "pedir": "Informação de alvará, Câmara de Mafra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: só altura (3 pisos); área depende da implantação admitida pela envolvente."
+   },
+   "estacionamento": {
+    "resposta": "Mafra: dotação do regulamento por uso (a confirmar no art. de estacionamento)."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "mafra-02",
+   "tipo": "urbano equipamento",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de uso especial · Áreas de equipamentos (Ericeira, nível I)",
+    "fonte": "CRUS fid 175869"
+   },
+   "regras": {
+    "resposta": "Índice 0,80, fachada 12,5 m, afastamento 1,5 × altura (mín. 5 m); uso de equipamento.",
+    "artigos": [
+     "54.º",
+     "55.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "ZEC Sintra-Cascais",
+     "Área de intervenção do POC Alcobaça–Cabo Espichel (APA)",
+     "Servidão da EN116 em 124 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "960 m² (0,80 × 1200) só para equipamento; uso privado habitacional 0."
+   },
+   "estacionamento": {
+    "resposta": "Caso a caso."
+   },
+   "reuniao_camara": "sim (ICNF)"
+  },
+  {
+   "id": "mafra-03",
+   "tipo": "urbano a estruturar",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Áreas a estruturar · Núcleo II (Marvão/Lagoa)",
+    "fonte": "CRUS fid 175727"
+   },
+   "regras": {
+    "resposta": "Núcleo II: índice 0,30, 40 fogos/ha, 3 pisos, 9,5 m.",
+    "artigos": [
+     "48.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "360 m² (0,30 × 1200), 4 fogos (40/ha × 0,12 = 4,8), 3 pisos.",
+    "calculo": "0,3 × 1200"
+   },
+   "estacionamento": {
+    "resposta": "Mafra: dotação do regulamento por uso (a confirmar no art. de estacionamento)."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "mafra-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaços agrícolas de produção",
+    "fonte": "CRUS fid 174987"
+   },
+   "regras": {
+    "resposta": "Habitação só em parcela ≥ 40 000 m²: 1 fogo, 300 m², 6,5 m.",
+    "artigos": [
+     "15.º a 17.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Portaria 292/2015)",
+     "RAN (Aviso 5280/2023)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m²."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "mafra-05",
+   "tipo": "aglomerado rural",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerados rurais",
+    "fonte": "CRUS fid 175041"
+   },
+   "regras": {
+    "resposta": "2 pisos, fachada até 6,5 m pela moda da frente edificada; sem índice.",
+    "artigos": [
+     "37.º a 39.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão da Base Aérea n.º 1 (Decreto 31/2007)"
+    ],
+    "notas": [
+     "Perigosidade baixa em parte"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: só altura; área pela envolvente."
+   },
+   "estacionamento": {
+    "resposta": "Mafra: dotação do regulamento por uso (a confirmar no art. de estacionamento)."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "mafra-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "689 m² solo urbano · habitacional consolidado (núcleo III, Tourinha); 511 m² solo rústico · agrícola de produção",
+    "fonte": "CRUS fids 175653 e 174987"
+   },
+   "regras": {
+    "resposta": "Parte urbana: 2 pisos, 6,5 m. Parte agrícola: sem habitação (< 4 ha).",
+    "artigos": [
+     "46.º",
+     "15.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN em 511 m²",
+     "Servidão da EN9-2 em 1079 m² (parecer da IP)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: duas classes e servidão da estrada em quase todo o lote."
+   },
+   "estacionamento": {
+    "resposta": "Mafra: dotação do regulamento por uso (a confirmar no art. de estacionamento)."
+   },
+   "reuniao_camara": "sim"
+  },
+  {
+   "id": "mafra-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Áreas consolidadas · Ericeira (nível I), a 1 m de espaço verde",
+    "fonte": "CRUS fid 175514"
+   },
+   "regras": {
+    "resposta": "Núcleo I: até 5 pisos e 15,5 m pela envolvente.",
+    "artigos": [
+     "46.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Portaria 292/2015) em 1177 m²",
+     "Área de intervenção do POC Alcobaça–Cabo Espichel (APA)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: REN em quase todo o lote urbano."
+   },
+   "estacionamento": {
+    "resposta": "Mafra: dotação do regulamento por uso (a confirmar no art. de estacionamento)."
+   },
+   "reuniao_camara": "sim (REN)"
+  }
+ ]
+}

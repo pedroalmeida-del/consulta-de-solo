@@ -1,0 +1,187 @@
+{
+ "municipio": "almada",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento Geral e Tabela de Taxas do Município de Almada (Regulamento n.º 125/2026; TMU = «taxa municipal de urbanização», Tabela item 8.13); compensação: Regulamento Urbanístico do Município de Almada (RUMA)",
+  "publicacao": "Regulamento n.º 125/2026, DR 2.ª série n.º 25, 05-02-2026 (AM 23-12-2025; CM 15-12-2025); substitui o regime do Edital 505/2016 e alterações (Aviso 14182-A/2022 etc.). RUMA: Edital 476/2008, DR n.º 93, 14-05-2008",
+  "url_oficial": "https://files.diariodarepublica.pt/2s/2026/02/025000000/0027300360.pdf",
+  "data_vigor": "dia útil seguinte à publicação (art. 39.º): 06-02-2026",
+  "versao_valores_ano": "2026 (tabela publicada em 05-02-2026; valores base de 2025/26 fundamentados no Anexo/nota justificativa: custo geral de urbanização concelhio 70,99 €/m2)",
+  "notas_atualizacao": "Art. 7.º n.º 1: atualização automática, em sede de orçamento anual, pelo IPC exceto habitação (valores de 2027 poderão mudar; não aplicado aqui). Tabela com IVA acrescido quando devido."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa municipal de urbanização — comparticipação na realização, manutenção e reforço das infraestruturas gerais (Tabela, item 8.13)",
+  "formula_texto": "Valor fixo por m2 de área de construção por UNOP. «8.13.1 Por m2 de área de construção para habitação, comércio, serviços e armazéns, incluindo arrecadações, na área que ultrapasse 50 % do uso principal: UNOP 1 70,99; UNOP 2 70,99; UNOP 3 70,99; UNOP 4 67,44; UNOP 5 70,99; UNOP 6 67,44; UNOP 7 70,99; UNOP 8 70,99; UNOP 9 70,99; UNOP 10-14 67,44». Índices sobre o valor base 8.13.1: turismo 0,20 (8.13.2); habitação a custos controlados (HCC) 0,20 (8.13.3); isento Madan Parque/IBT em espaços I&D (8.13.4); infraestruturas não asseguradas pelo loteador/lotes art. 6.º n.os 4-5 RJUE: acresce índice 0,5 ao valor de 8.13.1 (8.13.5); Área Urbana Consolidada, Núcleo Histórico e ARU, habitação/comércio/serviços, exceto alteração/ampliação em edifícios a reabilitar: índice 3 (8.13.6); outras operações materiais do solo e painéis solares: 0,5 por m2 (8.13.7-8.13.8); mudança de uso: índice 2,0 (8.13.9).",
+  "artigo": "Tabela de taxas (Reg. 125/2026), itens 8.13.1 a 8.13.9; art. 7.º (atualização)",
+  "formula_executavel": {
+   "expr": "TRIU = Ac_taxavel * VB_UNOP * indice ; indice = 1 (hab/com/serv/armaz), 0.20 (turismo; HCC), 3.0 (Área Urbana Consolidada/Núcleo Histórico/ARU, hab/com/serv, exceto reabilitação), +0.5 (infra não asseguradas; acresce ao valor base), 0.5 (outras operações do solo; painéis solares), 2.0 (mudança de uso, por m2 de área útil)",
+   "variaveis": {
+    "Ac_taxavel": "área de construção (m2); para comércio/serviços/armazéns apenas a que ultrapasse 50% do uso principal (leitura literal; a confirmar)",
+    "VB_UNOP": "valor base 8.13.1, EUR/m2 (2026)",
+    "indice": "multiplicador"
+   }
+  },
+  "coeficientes": {
+   "indices": {
+    "turismo": 0.2,
+    "habitacao_custos_controlados": 0.2,
+    "infraestruturas_nao_asseguradas_acresce": 0.5,
+    "area_urbana_consolidada_nucleo_historico_ARU": 3.0,
+    "mudanca_uso": 2.0,
+    "outras_operacoes_materiais_solo": 0.5,
+    "paineis_solares": 0.5
+   },
+   "nota": "Industria deixou de ter índice 0,20 expresso (o antigo 8.12.2 de 2016 referia turismo e indústria; o 8.13.2 de 2026 só refere turismo): tratamento da indústria por confirmar. Mudança de uso 2,0: de indústria/armazém/comércio/serviços/equipamento para habitação no piso térreo em AUC das UNOP 1, 2 e 7, e de parqueamento/arrecadações para qualquer uso em todo o concelho (8.13.9.1-2)."
+  },
+  "valores_eur_m2": {
+   "ano": 2026,
+   "fonte": "Reg. 125/2026, Tabela item 8.13.1",
+   "UNOP_1_Almada_Nascente": 70.99,
+   "UNOP_2_Laranjeiro": 70.99,
+   "UNOP_3_Almada_Poente": 70.99,
+   "UNOP_4_Vale_Mourelo": 67.44,
+   "UNOP_5_Monte_de_Caparica": 70.99,
+   "UNOP_6_Pera_e_areas_consolidadas_Trafaria": 67.44,
+   "UNOP_7_Trafaria_Costa_Caparica": 70.99,
+   "UNOP_8_Funchalinho": 70.99,
+   "UNOP_9_Capuchos": 70.99,
+   "UNOP_10_Charneca_de_Caparica": 67.44,
+   "UNOP_11_Sobreda_Vales": 67.44,
+   "UNOP_12_Quintinhas_Vale_Cavala": 67.44,
+   "UNOP_13_Matas": 67.44,
+   "UNOP_14_Aroeira": 67.44,
+   "outros_valores_fixos_2026": {
+    "participacao_equipamentos_coletivos_locais_por_fogo_8.11": 4207.12,
+    "comparticipacao_enxugo_Vale_Cavala_por_fogo_8.12": 3582.43,
+    "infraestruturas_perifericas_Aroeira_por_parcela_5000m2_8.14": 67218.92,
+    "deficit_estacionamento_por_lugar_8.15": 12024.85
+   }
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Polo Tecnológico (Madan Parque) e indústrias de base tecnológica em espaços I&D do PDMA",
+    "efeito": "Isento",
+    "artigo": "Tabela 8.13.4"
+   },
+   {
+    "condicao": "Empreendimentos turísticos",
+    "efeito": "Índice 0,20",
+    "artigo": "Tabela 8.13.2"
+   },
+   {
+    "condicao": "Habitação a custos controlados (própria permanente, arrendamento em renda condicionada ou venda ao Município)",
+    "efeito": "Índice 0,20",
+    "artigo": "Tabela 8.13.3"
+   }
+  ],
+  "atualizacao_anual": "Art. 7.º n.º 1 do Reg. 125/2026: automática, em sede de orçamento anual, por IPC (exceto habitação). Os valores acima são os publicados em 05-02-2026.",
+  "incidencia": "Operações de loteamento e edificação com área de construção (habitação, comércio, serviços, armazéns), turismo, HCC, mudanças de uso e operações materiais do solo (Tabela 8.13)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "RUMA (Edital 476/2008) art. 33.º (cedências), art. 34.º (compensação), art. 35.º (cálculo em numerário), art. 36.º (espécie); AUGI: Regulamento das Áreas de Reconversão Urbanística (Edital 229/2021) art. 22.º",
+  "formula_texto": "«C = V/14 x Ac x (2 x FLoc + 3 x FIE) x FC» (RUMA art. 35.º n.º 1)",
+  "formula_executavel": {
+   "expr": "C = V/14 * Ac * (2*FLoc + 3*FIE) * FC",
+   "variaveis": {
+    "C": "EUR",
+    "V": "preço da habitação por m2 fixado por Portaria, zona I (Almada); última encontrada: 801,06 €/m2 (Portaria 353/2013, para 2014); aplicação em 2026 não confirmada",
+    "Ac": "área (m2) total ou remanescente a ceder, segundo parâmetros do PMOT (PDM Almada) ou Portaria 216-B/2008",
+    "FLoc": "UNOP 1,2: 5; UNOP 3,5,7,9,10: 3; UNOP 4,6,8,11,12,13,14: 1",
+    "FIE": "UNOP 1,2: 1; UNOP 3,5,7,9,10: 1,5; UNOP 4,6,8,11,12,13,14: 2",
+    "FC": "índice bruto de construção: <=0,35: 1; >0,35 a 0,50: 1,2; >0,50 a 0,70: 1,4; >0,70 e áreas urbanas consolidadas: 1,6"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "PMOT (PDM de Almada) ou, supletivamente, Portaria 216-B/2008 (RUMA art. 33.º n.º 2); só são quantificáveis parcelas de espaços verdes >= 500 m2 (art. 33.º n.º 6); valores do PDM não recolhidos"
+  },
+  "numerario_ou_especie": "Numerário ou espécie; a Câmara pode optar sempre por numerário (art. 34.º n.º 2); espécie avaliada por comissão de 3 elementos (art. 36.º)",
+  "valor_m2_ou_indice": "Sem valor fixo por m2: depende de V, UNOP, FC",
+  "fonte_parametros": "RUMA art. 33.º e 35.º; PDM Almada (não lido)",
+  "notas": "AUGI: fórmula diferente C = V/14 x Ac x (Floc+FIE) x FC (Edital 229/2021 art. 22.º n.º 3, vigora 3 anos; depois (2 x Floc + FIE); depois regra geral do RUMA) com V = valor médio de construção por m2 (art. 39.º CIMI). Não confirmado se o RUMA foi alterado depois de 2008.",
+  "variaveis_nota": "V (RUMA art. 35.º): portaria do DL 141/88; última publicada 353/2013 (2014), zona I = 801,06 €/m2; DL 329-A/2000 revogado pela Lei 80/2014; sem fixação posterior encontrada."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "1000 m2 habitação (uso principal) em UNOP 1, valores 2026",
+   "entradas": {
+    "Ac": 1000,
+    "UNOP": 1,
+    "VB": 70.99
+   },
+   "esperado_eur": 70990,
+   "calculo_passo_a_passo": "1000 x 70,99 = 70.990 EUR (Reg. 125/2026, 8.13.1.1; índice 1; sem IVA)."
+  },
+  {
+   "nome": "Loteamento 20 fogos, 2400 m2 de habitação, UNOP 4",
+   "entradas": {
+    "Ac": 2400,
+    "UNOP": 4,
+    "VB": 67.44
+   },
+   "esperado_eur": 161856,
+   "calculo_passo_a_passo": "2400 x 67,44 = 161.856 EUR (só TMU 8.13.1; excluídas participação em equipamentos 8.11 e restantes taxas)."
+  },
+  {
+   "nome": "Compensação numerário: 500 m2 em falta, UNOP 2, IBC 0,80, V = 801,06 (última portaria publicada, zona I, 2014; provisório)",
+   "entradas": {
+    "V": 801.06,
+    "Ac": 500,
+    "FLoc": 5,
+    "FIE": 1,
+    "FC": 1.6
+   },
+   "esperado_eur": 595073.14,
+   "calculo_passo_a_passo": "801,06/14 = 57,2186; x 500 = 28.609,29; x (2x5+3x1)=13 -> 371.920,71; x FC 1,6 = 595.073,14 EUR. V provisório: sem portaria posterior a 2013."
+  }
+ ],
+ "incertezas": [
+  "Compensação RUMA (Edital 476/2008): não confirmado se continua em vigor/alterado após o Reg. 125/2026 (que revoga disposições incompatíveis, art. 38.º) nem qual V se aplica (última portaria 353/2013).",
+  "Interpretação do critério '50 % do uso principal' no item 8.13.1.",
+  "Índice 3 para Área Urbana Consolidada/Núcleo Histórico/ARU (8.13.6): delimitação das áreas por confirmar no PDM; muda muito o valor.",
+  "Tratamento da indústria na TMU 2026 (sem índice próprio no 8.13).",
+  "Valores 2027 serão atualizados por IPC (art. 7.º); parâmetros de cedência do PDM Almada não recolhidos.",
+  "Tabela 8.13.1.9 vem numerada «8.32.1.9» no DR (gralha evidente).",
+  "Interpretação por confirmar: o desconto de 50 % do 8.13.1 aplica-se provavelmente só às arrecadações, não a comércio/serviços/armazéns; não aplicar desconto por omissão. 8.13.6 (índice 3) pode ser adicional e não substituto. RUMA art. 35.º não revogado expressamente."
+ ],
+ "fontes": [
+  "https://files.diariodarepublica.pt/2s/2026/02/025000000/0027300360.pdf",
+  "https://diariodarepublica.pt/dr/detalhe/regulamento/125-2026-1038101139",
+  "https://diariodarepublica.pt/dr/detalhe/edital/505-2016-74716963",
+  "https://files.dre.pt/2s/2022/07/136000001/0000200016.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "verificado_parcial",
+  "notas": [
+   "Valores de 2016 desatualizados: Aviso 14182-A/2022 republicou a tabela com IPC (1,0217 em 2022) e revisão anual. Obter tabela 2026.",
+   "Compensação RUMA art. 35.º confirmada. V: portaria do DL 141/88, última encontrada de 2013."
+  ],
+  "resolvido": [
+   {
+    "data": "2026-12-18",
+    "tema": "tabela de taxas 2026 TRIU/UNOP",
+    "resultado": "RESOLVIDO: Reg. 125/2026 (DR 05-02-2026) substitui a tabela: 70,99 (UNOP 1,2,3,5,7,8,9) e 67,44 (UNOP 4,6,10-14) €/m2; novos índices 8.13.2-8.13.9; não foi preciso calcular IPC",
+    "provas": "Reg. 125/2026 Tabela 8.13 (pp. 37-38/88) e nota justificativa (CGU 70,99 €/m2, quadro de investimentos até 2027)",
+    "estado": "confirmado",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   },
+   {
+    "data": "2026-12-18",
+    "tema": "V da compensação",
+    "resultado": "sem portaria posterior a 353/2013 (801,06 zona I); mantém-se parcial",
+    "estado": "em falta",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   }
+  ],
+  "auditoria_2": {
+   "auditor": "Opus",
+   "data": "2026-12-18",
+   "notas": [
+    "Interpretação por confirmar: o desconto de 50 % do 8.13.1 aplica-se provavelmente só às arrecadações, não a comércio/serviços/armazéns; não aplicar desconto por omissão. 8.13.6 (índice 3) pode ser adicional e não substituto. RUMA art. 35.º não revogado expressamente."
+   ]
+  }
+ }
+}

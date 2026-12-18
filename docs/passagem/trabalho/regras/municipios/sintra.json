@@ -1,0 +1,2576 @@
+{
+ "municipio": "Sintra",
+ "slug": "sintra",
+ "versao": {
+  "estado": "base_com_alteracoes_por_integrar",
+  "texto_usado": "RCM 7-B/2020, de 20 de fevereiro (data/legal-sections/7-b-2020-129479947.json, 156 artigos, lidos na íntegra)",
+  "notas": "O texto do repositório é a publicação de base: o art. 80.º tem um só parágrafo, sem o n.º 2 que a Declaração 99/2020 introduziu. O Aviso 21777/2021 (correção material, DR 2.ª série n.º 224, 18/11/2021) publicou em anexo o texto do regulamento corrigido (preâmbulo e articulado), ou seja, existe uma versão posterior completa que o repositório não tem. Não consegui ler nenhum dos dois atos: a página de detalhe do DR devolve uma casca sem texto, não encontrei o endereço do PDF em files.diariodarepublica.pt, o navegador remoto ficou sem aprovação e a chamada direta ao serviço interno do DR foi bloqueada pelo modo automático. Todas as regras ficam com vigência por confirmar. O estacionamento e a forma de cálculo das cedências estão no RUES (Aviso 15347/2025/2), que também não está em data/legal-sections."
+ },
+ "diploma_base": {
+  "designacao": "Resolução do Conselho de Ministros n.º 7-B/2020 — revisão do PDM de Sintra (ratificação parcial)",
+  "data": "2020-02-20",
+  "url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/7-b-2020-129479947",
+  "ficheiro_repo": "data/legal-sections/7-b-2020-129479947.json"
+ },
+ "alteracoes_posteriores": [
+  {
+   "designacao": "Declaração n.º 99/2020 — alteração por adaptação",
+   "url": "https://diariodarepublica.pt/dr/detalhe/declaracao/99-2020-148214463",
+   "efeito": "Segundo o resumo indexado da página do DR (não o texto integral): aprovada pela Câmara em 21/07/2020 para suprir a parte não ratificada pela RCM 7-B/2020; altera o art. 80.º (espaços de equipamentos e infraestruturas em solo rústico) e a Planta de Ordenamento 01H; o novo n.º 2 trata da zona do Estabelecimento Prisional de Sintra e da Quinta do Ramalhão. Redação literal por confirmar.",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Aviso n.º 21777/2021 — correção material (com publicação do regulamento corrigido em anexo)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/21777-2021-174525580",
+   "efeito": "Segundo o resumo indexado: aprovada pela Câmara em 25/05/2021 ao abrigo do art. 122.º do RJIGT; corrige peças desenhadas e o texto do regulamento (preâmbulo e articulado). Artigos concretos por confirmar. Lapsos do texto de base que podem ter sido corrigidos: alíneas repetidas no art. 112.º n.º 1; remissão do art. 78.º n.º 6 para o n.º 3 do art. 51.º (o art. 53.º n.º 11 remete para o n.º 4); pontuação do art. 109.º n.º 1 al. d).",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Aviso n.º 15347/2025/2 — Regulamento Municipal de Urbanização e Edificação de Sintra (RUES)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/15347-2025-921941998",
+   "efeito": "Não altera o PDM, mas é para onde o PDM remete o estacionamento (art. 130.º), o cálculo das cedências (art. 135.º n.º 3), o sistema viário e as compensações. Não lido.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 16241/2026/2 — regulamento de execução programada de planos territoriais",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/16241-2026-1139824922",
+   "efeito": "Regulamento municipal sobre unidades de execução; relevante para os arts. 114.º n.º 2 e 146.º n.º 2. Não lido.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Aviso n.º 24672/2026/2 — início do procedimento de revisão do PDM",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/24672-2026-1177978853",
+   "efeito": "Procedimento; segundo o repositório não é regulamento eficaz. Não lido.",
+   "integrada_no_texto_usado": null
+  },
+  {
+   "designacao": "Declaração n.º 31/2026/2 — PU da Serra da Carregueira",
+   "url": "https://diariodarepublica.pt/dr/detalhe/declaracao/31-2026-1122041848",
+   "efeito": "Respeita só ao PU da Serra da Carregueira, que prevalece sobre o PDM na sua área (art. 4.º n.º 4). Não lido.",
+   "integrada_no_texto_usado": null
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "índice de utilização (Iu)",
+   "definicao_resumida": "Área total de construção a dividir pela área de solo a que o índice respeita (Iu = ΣAc/As).",
+   "base_de_area": "parcela",
+   "artigo": "6.º, n.º 2, al. v)"
+  },
+  {
+   "termo": "área de solo (As)",
+   "definicao_resumida": "Área total da parcela ou parcelas objeto da operação urbanística. O regulamento não distingue índice bruto, líquido ou ao lote.",
+   "base_de_area": "parcela",
+   "artigo": "6.º, n.º 2, al. e)"
+  },
+  {
+   "termo": "área de construção (Ac)",
+   "definicao_resumida": "Soma das áreas de todos os pisos, acima e abaixo da cota de soleira, excluindo sótão e cave sem pé-direito regulamentar. As caves com pé-direito contam para o índice.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 2, als. a) e c)"
+  },
+  {
+   "termo": "índice de permeabilidade (Ip)",
+   "definicao_resumida": "Áreas permeáveis (solo plantado ou natural) a dividir pela área de solo da operação; implantação acima e abaixo da soleira, anexos e pavimentos não contam como permeáveis.",
+   "base_de_area": "parcela",
+   "artigo": "6.º, n.º 2, als. d) e u)"
+  },
+  {
+   "termo": "cércea (C)",
+   "definicao_resumida": "Dimensão vertical medida em todas as fachadas, do ponto de cota média do terreno até ao beirado, platibanda ou guarda, incluindo pisos recuados.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 2, al. h)"
+  },
+  {
+   "termo": "altura da edificação (H)",
+   "definicao_resumida": "Não definida no regulamento; vale o conceito do Decreto Regulamentar 5/2019 (por remissão do art. 6.º n.º 1). É sempre superior à cércea nos artigos que fixam ambas.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 1"
+  },
+  {
+   "termo": "valor modal (Vm)",
+   "definicao_resumida": "Características morfotipológicas (dimensão da parcela, tipologia de ocupação, alinhamento, altura e profundidade) com maior frequência de observação numa área.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 2, als. g) e hh)"
+  },
+  {
+   "termo": "preexistência",
+   "definicao_resumida": "Uso, atividade ou edificação legal à data de entrada em vigor do Plano (título válido, PIP favorável, arquitetura aprovada ou construção anterior ao RGEU com certidão).",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 2, al. k); 45.º, n.º 1"
+  },
+  {
+   "termo": "construção ligeira",
+   "definicao_resumida": "Construção sobre fundação não permanente, em materiais ligeiros, desmontável.",
+   "base_de_area": "n/d",
+   "artigo": "6.º, n.º 2, al. j)"
+  }
+ ],
+ "regras": [
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "50 (a sul e nascente do sistema A16-A8/CREL) ou 20 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; só em loteamento, impacte semelhante a loteamento ou impacte relevante",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "20 (a sul e nascente) ou 30 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; idem",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Majoração da edificabilidade até 25% em ARU de reabilitação sistemática; 20% por critérios de sustentabilidade (3 de 4); até 50% em Projeto de Relevante Interesse Municipal; não cumuláveis com o PRIM e concedidas uma única vez.",
+     "artigo": "131.º, n.os 5 a 7; 132.º, n.os 2 a 4; 134.º, n.os 2 e 3"
+    },
+    {
+     "texto": "Núcleos históricos: regras cumulativas e parecer dos serviços de património.",
+     "artigo": "92.º"
+    },
+    {
+     "texto": "Loteamentos anteriores ao RJUE de 1999 sem parâmetros: valor modal do loteamento ou, na falta, art. 146.º n.º 2.",
+     "artigo": "45.º, n.º 3"
+    }
+   ],
+   "id": "urb-centrais",
+   "classe_solo": "urbano",
+   "categoria": "Espaços centrais",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano  – Espaços Centrais"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "multifuncional (sem uso dominante, art. 86.º n.º 1)",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "atividades poluentes sujeitas ao regime de prevenção de acidentes graves (salvo já instaladas com título válido)"
+    ],
+    "artigo": "90.º, n.os 1, 3 e 4; 86.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Cumprir o valor modal (características morfotipológicas mais frequentes: dimensão da parcela, tipologia de ocupação, alinhamento, altura e profundidade), aferido, pela ordem: (i) frente edificada do lado do arruamento entre duas transversais; (ii) quarteirão; (iii) frentes edificadas imediatamente envolventes do quarteirão. Não há índice numérico. Art. 87.º: manter o alinhamento do plano marginal e a profundidade de empena dos confinantes; piso recuado ou sótão só dentro de planos a 45º e até 3,5 m acima da altura máxima de fachada admitida. O art. 113.º não fixa índice de permeabilidade para os espaços centrais.",
+   "depende_de": [
+    "levantamento da frente edificada/quarteirão (valor modal)",
+    "PU/PP em vigor (art. 4.º n.º 4)",
+    "alvará de loteamento se existir",
+    "planta de ordenamento (núcleo histórico, UOPG, cheias)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "A edificabilidade resulta do valor modal da envolvente; o regulamento não dá índice, altura, pisos nem fogos. Só com as alturas, profundidades e alinhamentos dos vizinhos se pode estimar um cenário.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "O valor modal é uma apreciação dos serviços (qual a frente/quarteirão de referência, que características contam); convém PIP ou reunião antes de fixar área e fogos. Art. 113.º não prevê o que fazer quando não há valor modal.",
+   "artigos": [
+    "93.º",
+    "113.º",
+    "87.º",
+    "90.º",
+    "91.º",
+    "6.º, n.º 2, als. g) e hh)"
+   ],
+   "citacao": "Cumprir o valor modal, nos termos do Artigo 87.º, na área onde a operação urbanística deva ter lugar",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#central | index.html:lpStandardProfile kind sintraModal",
+    "avaliacao": "certa",
+    "diferenca": "Regra do repositório correta (sem índice). Acrescentados usos, incentivos, cedências e a nota de que o art. 113.º não tem índice de permeabilidade nem regra supletiva."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "50 (a sul e nascente do sistema A16-A8/CREL) ou 20 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; só em loteamento, impacte semelhante a loteamento ou impacte relevante",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "20 (a sul e nascente) ou 30 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; idem",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Sem valor modal determinável: o município pode condicionar o aproveitamento a plano municipal ou unidade de execução (preferência por unidade de execução).",
+     "artigo": "114.º, n.º 2; 146.º, n.º 2"
+    },
+    {
+     "texto": "Majorações: ARU até 25%; sustentabilidade 20%; PRIM até 50%. AUGI: acréscimos pontuais ao valor modal só para construções existentes ou a legalizar.",
+     "artigo": "131.º a 134.º"
+    },
+    {
+     "texto": "Núcleos históricos: regras cumulativas e parecer de património.",
+     "artigo": "92.º"
+    }
+   ],
+   "id": "urb-hab1",
+   "classe_solo": "urbano",
+   "categoria": "Espaços habitacionais",
+   "subcategoria": "Espaços habitacionais 1",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços habitacionais 1"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação (edifícios plurifamiliares, maior cércea; zona urbana consolidada (art. 91.º))",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "atividades poluentes sujeitas ao regime de prevenção de acidentes graves (salvo já instaladas com título válido)"
+    ],
+    "artigo": "94.º; 90.º; 35.º"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Índice de permeabilidade (Ip) mínimo de 0,30, ou seja, impermeabilização máxima de 70% da área de solo da operação; caves e pavimentos contam como impermeabilizado.",
+     "artigo": "114.º, n.º 1, al. b); 6.º, n.º 2, al. u)",
+     "condicao": "salvo impossibilidade resultante da malha urbana existente, devidamente justificada"
+    }
+   },
+   "regra_morfologica": "Cumprir o valor modal (características morfotipológicas mais frequentes: dimensão da parcela, tipologia de ocupação, alinhamento, altura e profundidade), aferido, pela ordem: (i) frente edificada do lado do arruamento entre duas transversais; (ii) quarteirão; (iii) frentes edificadas imediatamente envolventes do quarteirão. Não há índice numérico. Art. 87.º: manter o alinhamento do plano marginal e a profundidade de empena dos confinantes; piso recuado ou sótão só dentro de planos a 45º e até 3,5 m acima da altura máxima de fachada admitida.",
+   "depende_de": [
+    "levantamento da frente edificada/quarteirão (valor modal)",
+    "unidade de execução ou plano quando não há valor modal",
+    "PU/PP em vigor (art. 4.º n.º 4)",
+    "alvará de loteamento se existir"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só a área permeável mínima (30% da parcela) é calculável. Área de construção, altura, pisos e fogos dependem do valor modal da envolvente, sem número no regulamento.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar com os serviços o contexto de referência do valor modal e, se não existir, se é exigida unidade de execução (art. 114.º n.º 2).",
+   "artigos": [
+    "94.º",
+    "114.º",
+    "87.º",
+    "90.º",
+    "146.º, n.º 2"
+   ],
+   "citacao": "O índice de permeabilidade mínimo é de 0,30, salvo em casos de impossibilidade resultante da malha urbana existente, devidamente justificados.",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#habitacional-1 | index.html:lpStandardProfile kind sintraModal",
+    "avaliacao": "certa",
+    "diferenca": "Valores do repositório confirmados. Acrescentados usos, incentivos e cedências."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "50 (a sul e nascente do sistema A16-A8/CREL) ou 20 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; só em loteamento, impacte semelhante a loteamento ou impacte relevante",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "20 (a sul e nascente) ou 30 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; idem",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Sem valor modal determinável: o município pode condicionar o aproveitamento a plano municipal ou unidade de execução (preferência por unidade de execução).",
+     "artigo": "114.º, n.º 2; 146.º, n.º 2"
+    },
+    {
+     "texto": "Majorações: ARU até 25%; sustentabilidade 20%; PRIM até 50%. AUGI: acréscimos pontuais ao valor modal só para construções existentes ou a legalizar.",
+     "artigo": "131.º a 134.º"
+    },
+    {
+     "texto": "Núcleos históricos: regras cumulativas e parecer de património.",
+     "artigo": "92.º"
+    }
+   ],
+   "id": "urb-hab2",
+   "classe_solo": "urbano",
+   "categoria": "Espaços habitacionais",
+   "subcategoria": "Espaços habitacionais 2",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços habitacionais 2"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação (edifícios unifamiliares e por vezes plurifamiliares, menor cércea, reduzida densidade)",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "atividades poluentes sujeitas ao regime de prevenção de acidentes graves (salvo já instaladas com título válido)"
+    ],
+    "artigo": "94.º; 90.º; 35.º"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Índice de permeabilidade (Ip) mínimo de 0,30, ou seja, impermeabilização máxima de 70% da área de solo da operação; caves e pavimentos contam como impermeabilizado.",
+     "artigo": "114.º, n.º 1, al. b); 6.º, n.º 2, al. u)",
+     "condicao": "salvo impossibilidade resultante da malha urbana existente, devidamente justificada"
+    }
+   },
+   "regra_morfologica": "Cumprir o valor modal (características morfotipológicas mais frequentes: dimensão da parcela, tipologia de ocupação, alinhamento, altura e profundidade), aferido, pela ordem: (i) frente edificada do lado do arruamento entre duas transversais; (ii) quarteirão; (iii) frentes edificadas imediatamente envolventes do quarteirão. Não há índice numérico. Art. 87.º: manter o alinhamento do plano marginal e a profundidade de empena dos confinantes; piso recuado ou sótão só dentro de planos a 45º e até 3,5 m acima da altura máxima de fachada admitida.",
+   "depende_de": [
+    "levantamento da frente edificada/quarteirão (valor modal)",
+    "unidade de execução ou plano quando não há valor modal",
+    "PU/PP em vigor (art. 4.º n.º 4)",
+    "alvará de loteamento se existir"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só a área permeável mínima (30% da parcela) é calculável. Área de construção, altura, pisos e fogos dependem do valor modal da envolvente, sem número no regulamento.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar com os serviços o contexto de referência do valor modal e, se não existir, se é exigida unidade de execução (art. 114.º n.º 2).",
+   "artigos": [
+    "94.º",
+    "114.º",
+    "87.º",
+    "90.º",
+    "146.º, n.º 2"
+   ],
+   "citacao": "O índice de permeabilidade mínimo é de 0,30, salvo em casos de impossibilidade resultante da malha urbana existente, devidamente justificados.",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#habitacional-2 | index.html:lpStandardProfile kind sintraModal",
+    "avaliacao": "certa",
+    "diferenca": "Valores do repositório confirmados. Acrescentados usos, incentivos e cedências."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "50 (a sul e nascente do sistema A16-A8/CREL) ou 20 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; só em loteamento, impacte semelhante a loteamento ou impacte relevante",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "20 (a sul e nascente) ou 30 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; idem",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Casal da Granja: ver regra própria.",
+     "artigo": "115.º, n.º 2"
+    },
+    {
+     "texto": "Parcela com menos de 600 m² à data de aprovação do Plano: ver regra própria (160 m²).",
+     "artigo": "115.º, n.º 4"
+    },
+    {
+     "texto": "Equipamentos de utilização coletiva: ver regra própria (Iu 0,50).",
+     "artigo": "115.º, n.os 5 a 7"
+    },
+    {
+     "texto": "Majorações de 20% (sustentabilidade), 25% (ARU) e 50% (PRIM).",
+     "artigo": "131.º a 134.º"
+    }
+   ],
+   "id": "urb-baixa-densidade-geral",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos de baixa densidade",
+   "subcategoria": "regra geral",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços urbanos de baixa densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "multifuncional (sem uso dominante, art. 86.º n.º 1)",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "atividades poluentes sujeitas ao regime de prevenção de acidentes graves (salvo já instaladas com título válido)"
+    ],
+    "artigo": "95.º; 90.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.25,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,25 sobre a área de solo da operação (As). A área de construção soma todos os pisos, acima e abaixo da soleira, salvo sótão e cave sem pé-direito regulamentar.",
+     "artigo": "115.º, n.º 1, al. b); 6.º, n.º 2, als. a), e) e v)",
+     "condicao": "acresce até 20% da área total de construção só para estacionamento (acima ou abaixo da soleira) e áreas exclusivamente técnicas (n.º 3)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,50 (impermeabilização máxima de 50% da área de solo).",
+     "artigo": "115.º, n.º 1, al. c)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "tipo": "n/d",
+     "texto": "Altura da edificação até 9 m e cércea máxima de 6,5 m; não é permitido piso recuado.",
+     "artigo": "115.º, n.º 1, al. d)",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Máximo de dois pisos acima da cota de soleira.",
+     "artigo": "115.º, n.º 1, al. e)",
+     "condicao": ""
+    },
+    "parcela_minima_m2": {
+     "valor": 500,
+     "tipo": "parcela",
+     "texto": "Não é permitido fracionar em parcelas com menos de 500 m² (limite ao fracionamento/destaque; não é área mínima para construir).",
+     "artigo": "115.º, n.º 1, al. a)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "confirmar se a parcela está no Casal da Granja",
+    "área da parcela à data de aprovação do Plano",
+    "alvará de loteamento se existir"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "m² de construção = área × 0,25 (+20% só para estacionamento e áreas técnicas), 2 pisos, 50% permeável. Fogos: o regulamento não fixa número nem densidade; ficam limitados pela área, pelo estacionamento do RUES e pela tipologia. É preciso saber qual dos regimes do art. 115.º se aplica.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se houver dúvida sobre o regime aplicável (Casal da Granja, parcela preexistente) ou se se pretender mais de um fogo ou destaque.",
+   "artigos": [
+    "95.º",
+    "115.º, n.os 1 e 3"
+   ],
+   "citacao": "O índice de utilização (Iu) máximo é de 0,25",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#baixa-densidade | index.html:lpStandardProfile/lpScenario kind sintraLow (ramo general)",
+    "avaliacao": "certa",
+    "diferenca": "Valores confirmados. O cálculo da app (área × 0,25; permeável área × 0,5) está certo; não inclui o acréscimo de 20% do n.º 3, o que a própria app avisa."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "urb-baixa-densidade-casal-granja",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos de baixa densidade",
+   "subcategoria": "Casal da Granja (reparcelamento de 1963 e 1966)",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços urbanos de baixa densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "multifuncional (sem uso dominante, art. 86.º n.º 1)",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "novos equipamentos de utilização coletiva (n.º 7)"
+    ],
+    "artigo": "115.º, n.os 2 e 7; 90.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.05,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,05.",
+     "artigo": "115.º, n.º 2",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.15,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,85.",
+     "artigo": "115.º, n.º 2",
+     "condicao": ""
+    },
+    "parcela_minima_m2": {
+     "valor": 5000,
+     "tipo": "parcela",
+     "texto": "Parcela mínima de 5.000 m².",
+     "artigo": "115.º, n.º 2",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "tipo": "n/d",
+     "texto": "9 m de altura e 6,5 m de cércea, por remissão para as restantes normas da categoria.",
+     "artigo": "115.º, n.º 2 e n.º 1, al. d)",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Dois pisos acima da soleira (restantes normas da categoria).",
+     "artigo": "115.º, n.º 2 e n.º 1, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "delimitação do Casal da Granja (não está cartografada no CRUS; confirmar na câmara ou no título do reparcelamento)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Calculável (área × 0,05) se o utilizador confirmar que a parcela pertence ao reparcelamento do Casal da Granja.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "O perímetro do Casal da Granja não vem em camada própria; confirmar com os serviços.",
+   "artigos": [
+    "115.º, n.os 2 e 7"
+   ],
+   "citacao": "parcela mínima de cinco mil (5.000) metros quadrados, onde o índice de utilização (Iu) máximo é de 0,05 e o índice de permeabilidade (Ip) mínimo é de 0,85",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpScenario kind sintraLow (ramo granja); só referido nas condições de aml-pdm-parameter-rules.json#baixa-densidade",
+    "avaliacao": "incompleta",
+    "diferenca": "A app calcula área × 0,05 e exige ≥ 5.000 m² (certo). Faltava na tabela de regras como regra própria e faltava a proibição de novos equipamentos (n.º 7)."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "urb-baixa-densidade-parcela-pequena",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos de baixa densidade",
+   "subcategoria": "parcela com menos de 600 m² à data de aprovação do Plano",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços urbanos de baixa densidade"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "multifuncional (sem uso dominante, art. 86.º n.º 1)",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "atividades poluentes sujeitas ao regime de prevenção de acidentes graves (salvo já instaladas com título válido)"
+    ],
+    "artigo": "95.º; 90.º"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 160,
+     "tipo": "parcela",
+     "texto": "Área de construção máxima garantida de 160 m², em vez do Iu 0,25.",
+     "artigo": "115.º, n.º 4",
+     "condicao": "parcela com menos de 600 m² afetos à categoria à data de aprovação do Plano e desde que não comprometa a integração arquitetónica e paisagística"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,50 (a exceção só afasta a alínea b)).",
+     "artigo": "115.º, n.º 1, al. c)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "tipo": "n/d",
+     "texto": "9 m de altura e 6,5 m de cércea; sem piso recuado.",
+     "artigo": "115.º, n.º 1, al. d)",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Dois pisos acima da soleira.",
+     "artigo": "115.º, n.º 1, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "prova da área da parcela à data de aprovação do Plano (registo predial/caderneta anteriores a 2020)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "160 m² fixos se a parcela tinha menos de 600 m² na categoria à data de aprovação do Plano; a app não sabe a data de constituição da parcela.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a data de referência (aprovação pela Assembleia Municipal ou publicação) e a prova aceite.",
+   "artigos": [
+    "115.º, n.º 4"
+   ],
+   "citacao": "tenham uma área inferior a 600 m2, afeta à correspondente categoria de espaço, e para os quais é garantida uma área de construção (Ac) máxima de 160 m2",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpScenario kind sintraLow (ramo existing)",
+    "avaliacao": "certa",
+    "diferenca": "A app devolve 160 m² quando a área é < 600 m² (certo). Regra não existia como linha própria na tabela."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "urb-baixa-densidade-equipamentos",
+   "classe_solo": "urbano",
+   "categoria": "Espaços urbanos de baixa densidade",
+   "subcategoria": "equipamentos de utilização coletiva",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços urbanos de baixa densidade"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva",
+    "compativeis": [],
+    "interditos": [
+     "alteração posterior para uso habitacional (n.º 6)",
+     "novos equipamentos no Casal da Granja (n.º 7)"
+    ],
+    "artigo": "115.º, n.os 5 a 7"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,50.",
+     "artigo": "115.º, n.º 5, al. b)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,30.",
+     "artigo": "115.º, n.º 5, al. c)",
+     "condicao": "salvo comprovada impossibilidade"
+    },
+    "parcela_minima_m2": {
+     "valor": 1000,
+     "tipo": "parcela",
+     "texto": "Sem novas edificações em parcelas com menos de 1.000 m².",
+     "artigo": "115.º, n.º 5, al. a)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "tipo": "n/d",
+     "texto": "9 m de altura e 6,5 m de cércea; sem piso recuado.",
+     "artigo": "115.º, n.º 5, al. d)",
+     "condicao": ""
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "tipo": "n/d",
+     "texto": "Dois pisos acima da soleira.",
+     "artigo": "115.º, n.º 5, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Área × 0,50 para equipamento, em parcela ≥ 1.000 m². Não gera fogos.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "115.º, n.os 5 a 7"
+   ],
+   "citacao": "Não são permitidas novas edificações em parcelas com área inferior a mil (1.000) metros quadrados",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só mencionado nas condições de aml-pdm-parameter-rules.json#baixa-densidade)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "50 (a sul e nascente do sistema A16-A8/CREL) ou 20 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; só em loteamento, impacte semelhante a loteamento ou impacte relevante",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "20 (a sul e nascente) ou 30 (a norte e poente)",
+     "unidade": "m² por 100 m² de área total de construção; idem",
+     "artigo": "135.º, n.º 2; 86.º, n.º 11"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Majoração até 50% para ampliação de instalações em atividade reconhecidas como PRIM; 20% sustentabilidade; 25% ARU.",
+     "artigo": "131.º, n.º 5; 132.º; 134.º"
+    }
+   ],
+   "id": "urb-atividades-economicas",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de atividades económicas",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços de atividades económicas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "atividades económicas: indústria, armazenagem e logística, comércio e serviços",
+    "compativeis": [
+     "usos do art. 90.º n.º 1 (incluindo habitação, pela regra geral da multifuncionalidade)",
+     "indústria dos Tipos 1 e 2, excecionalmente"
+    ],
+    "interditos": [
+     "gestão de resíduos das alíneas referidas no art. 96.º n.º 2",
+     "indústrias Tipo 1 e 2 e atividades PCIP no PNSC, SIC Sintra-Cascais e orla costeira"
+    ],
+    "artigo": "96.º; 90.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.8,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,8.",
+     "artigo": "116.º, n.º 1, al. b)",
+     "condicao": "acresce até 20% da área total de construção só para estacionamento abaixo da cota de soleira e áreas exclusivamente técnicas (n.º 2)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,30.",
+     "artigo": "116.º, n.º 1, al. c)",
+     "condicao": "salvo impossibilidade resultante da malha urbana existente"
+    },
+    "altura_maxima_m": {
+     "valor": 11,
+     "tipo": "n/d",
+     "texto": "Altura pelo valor modal da envolvente e nunca superior a 11 m.",
+     "artigo": "116.º, n.º 1, als. d) e e)",
+     "condicao": "exceção fundamentada para maquinaria ou sistemas de produção, sem piso recuado; exceção não admitida no PNSC e no SIC"
+    },
+    "parcela_minima_m2": {
+     "valor": 2000,
+     "tipo": "parcela",
+     "texto": "Não é permitido fracionar em parcelas com menos de 2.000 m².",
+     "artigo": "116.º, n.º 1, al. a)",
+     "condicao": ""
+    },
+    "afastamento_lateral_m": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Afastamento ao limite da parcela igual ou superior a metade da altura da construção (todos os limites).",
+     "artigo": "116.º, n.º 1, al. h)",
+     "condicao": "salvo impossibilidade física ou construções já adossadas"
+    }
+   },
+   "regra_morfologica": "A altura e a forma e inclinação das coberturas seguem o valor modal da envolvente (frente, quarteirão, frentes envolventes).",
+   "depende_de": [
+    "altura modal da envolvente",
+    "UOPG 6 a 12 (parques empresariais) se abrangido",
+    "alvará de loteamento se existir"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "m² = área × 0,8 (+20% para estacionamento em cave e áreas técnicas); implantação limitada por 30% permeável e pelos afastamentos de metade da altura. A altura concreta depende do valor modal (teto 11 m). Não há regra de fogos; a habitação não está excluída pelo art. 90.º mas a categoria destina-se a atividades económicas.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a altura modal aceite e, se se pretender habitação, se os serviços a admitem nesta categoria.",
+   "artigos": [
+    "96.º",
+    "116.º"
+   ],
+   "citacao": "a altura da edificação (H) não pode em qualquer caso ser superior a onze (11) metros",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#economico",
+    "avaliacao": "certa",
+    "diferenca": "Valores confirmados. Acrescentados usos, âmbito do acréscimo de 20% e dúvida sobre habitação."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "urb-verdes",
+   "classe_solo": "urbano",
+   "categoria": "Espaços verdes urbanos",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços verdes urbanos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "espaço verde de utilização pública",
+    "compativeis": [
+     "instalações de apoio e dinamização",
+     "equipamentos públicos",
+     "comércio e serviços de apoio (restauração e bebidas)",
+     "equipamentos de recreio, lazer e desporto",
+     "atividade agrícola"
+    ],
+    "interditos": [
+     "fracionamento do solo, incluindo destaque (salvo infraestruturas rodoviárias públicas ou instrumentos de execução)",
+     "habitação e demais usos do art. 90.º n.º 1 (categoria excluída)"
+    ],
+    "artigo": "99.º; 90.º, n.º 1; 117.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Edificabilidade só para intervenções de natureza e fins públicos, na exata medida do interesse público, sem pôr em causa a função verde.",
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem índice; não há edificabilidade privada. Responder 0 m² e 0 fogos para promoção privada.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Salvo se a parcela privada estiver quase toda nesta categoria e se quiser discutir cedência/perequação em unidade de execução.",
+   "artigos": [
+    "97.º a 99.º",
+    "117.º"
+   ],
+   "citacao": "Os espaços verdes urbanos são sempre de utilização pública, sem prejuízo de concessão de instalações de apoio ou desportivas.",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#verde",
+    "avaliacao": "certa",
+    "diferenca": "Acrescentada a proibição de fracionamento e a exclusão dos usos do art. 90.º."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Intervenções públicas: a edificabilidade é a que resultar da exata satisfação do interesse público.",
+     "artigo": "118.º, n.º 1"
+    },
+    {
+     "texto": "Desativado o equipamento, o espaço assume a categoria mais adequada à envolvente.",
+     "artigo": "102.º"
+    }
+   ],
+   "id": "urb-uso-especial-equipamentos",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial",
+   "subcategoria": "Equipamentos",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços de uso especial – Equipamentos"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva e serviço público, públicos ou privados",
+    "compativeis": [],
+    "interditos": [
+     "habitação, comércio, serviços e demais usos do art. 90.º n.º 1 (categoria excluída)"
+    ],
+    "artigo": "101.º, n.º 1; 90.º, n.º 1"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,50, para intervenções de natureza privada.",
+     "artigo": "118.º, n.º 2, al. a)",
+     "condicao": "intervenções privadas; as públicas não têm índice (n.º 1)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,30.",
+     "artigo": "118.º, n.º 2, al. b)",
+     "condicao": "salvo impossibilidade resultante da malha urbana"
+    },
+    "altura_maxima_m": {
+     "valor": 11,
+     "tipo": "n/d",
+     "texto": "Altura até 11 m e cércea máxima de 9 m.",
+     "artigo": "118.º, n.º 2, al. c)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Área × 0,50 para equipamento privado. 0 fogos (habitação não admitida).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se se pretender invocar o art. 102.º (desativação) para outro uso.",
+   "artigos": [
+    "100.º",
+    "101.º, n.º 1",
+    "118.º"
+   ],
+   "citacao": "O índice de utilização (Iu) máximo é de 0,50",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#equip-urbano",
+    "avaliacao": "certa",
+    "diferenca": "Confirmado. Acrescentado que a habitação não é admitida e o art. 102.º."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Desativada a infraestrutura, o espaço assume a categoria mais adequada à envolvente.",
+     "artigo": "102.º"
+    }
+   ],
+   "id": "urb-uso-especial-infraestruturas",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial",
+   "subcategoria": "Infraestruturas estruturantes",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços de uso especial – Infraestruturas estruturantes"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "infraestruturas de transporte, saneamento, abastecimento de água e gás, produção e transporte de energia",
+    "compativeis": [],
+    "interditos": [
+     "usos do art. 90.º n.º 1 (categoria excluída)"
+    ],
+    "artigo": "101.º, n.º 2; 90.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Só intervenções de natureza pública, na exata medida do interesse público.",
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem índice e sem edificabilidade privada: 0 m² e 0 fogos para promoção privada.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "101.º, n.º 2",
+    "119.º",
+    "102.º"
+   ],
+   "citacao": "a edificabilidade é aquela que resultar da exata satisfação do interesse público geral da intervenção a executar",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#infraestrutura",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "urb-uso-especial-turismo",
+   "classe_solo": "urbano",
+   "categoria": "Espaços de uso especial",
+   "subcategoria": "Turismo",
+   "designacoes_crus": [
+    "Solo Urbano – Espaços de uso especial – Turismo"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "empreendimentos turísticos e usos complementares",
+    "compativeis": [],
+    "interditos": [
+     "habitação e demais usos do art. 90.º n.º 1 (categoria excluída)"
+    ],
+    "artigo": "101.º, n.º 3; 90.º, n.º 1"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,50.",
+     "artigo": "120.º, al. a)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.4,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,60.",
+     "artigo": "120.º, al. b)",
+     "condicao": "salvo impossibilidade resultante da malha urbana"
+    },
+    "altura_maxima_m": {
+     "valor": 11,
+     "tipo": "n/d",
+     "texto": "Altura até 11 m e cércea até 9 m; pontualmente 15 m e 11 m de cércea, com base no valor modal e sem piso recuado.",
+     "artigo": "120.º, al. c)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Área × 0,50 para empreendimento turístico; 60% da parcela permeável. 0 fogos (habitação não admitida); o regulamento não fixa camas.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só para a altura pontual de 15 m.",
+   "artigos": [
+    "100.º",
+    "101.º, n.º 3",
+    "120.º"
+   ],
+   "citacao": "O índice de permeabilidade (Ip) mínimo é de 0,60, salvo em casos de impossibilidade resultante da malha urbana existente",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#turismo-urbano",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Loteamento interdito em todo o solo rústico; a exceção do art. 51.º n.º 3 para aglomerados rurais só abrange as alíneas b), c) e e) (aterros, destaque/unidade de cultura, sebes e muros), não a alínea a).",
+     "artigo": "51.º, n.os 1 e 3"
+    },
+    {
+     "texto": "Sem edificação em terrenos com inclinação superior a 25% fora dos perímetros urbanos.",
+     "artigo": "34.º, n.º 1, al. c)"
+    }
+   ],
+   "id": "rus-aglomerado-rural",
+   "classe_solo": "rustico",
+   "categoria": "Aglomerados rurais",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico – Aglomerados rurais"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "multifuncional (sem uso dominante, art. 86.º n.º 1)",
+    "compativeis": [
+     "habitação",
+     "comércio",
+     "indústria do Tipo 3",
+     "serviços",
+     "turismo",
+     "equipamentos de utilização coletiva"
+    ],
+    "interditos": [
+     "operações de loteamento de qualquer natureza (solo rústico)"
+    ],
+    "artigo": "83.º; 90.º; 51.º, n.º 1, al. a)"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,30.",
+     "artigo": "111.º, al. c)",
+     "condicao": "salvo impossibilidade resultante da malha existente"
+    }
+   },
+   "regra_morfologica": "Cumprir o valor modal (características morfotipológicas mais frequentes: dimensão da parcela, tipologia de ocupação, alinhamento, altura e profundidade), aferido, pela ordem: (i) frente edificada do lado do arruamento entre duas transversais; (ii) quarteirão; (iii) frentes edificadas imediatamente envolventes do quarteirão. Não há índice numérico. Art. 87.º: manter o alinhamento do plano marginal e a profundidade de empena dos confinantes; piso recuado ou sótão só dentro de planos a 45º e até 3,5 m acima da altura máxima de fachada admitida.",
+   "depende_de": [
+    "levantamento da frente edificada/quarteirão (valor modal)",
+    "PNSC/SIC e orla costeira (regimes mais restritivos)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Valor modal sem número; só o mínimo permeável de 30% é calculável. Sem loteamento, os fogos ficam limitados ao que couber num edifício conforme a envolvente.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Valor modal a confirmar; o art. 111.º não diz o que fazer quando não há referência modal (o art. 114.º n.º 2 só se aplica aos espaços habitacionais).",
+   "artigos": [
+    "82.º",
+    "83.º",
+    "111.º",
+    "87.º",
+    "51.º"
+   ],
+   "citacao": "Na categoria de aglomerados rurais são admitidos os usos previstos no Artigo 90.º",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#aglomerado-rural | index.html kind sintraModal",
+    "avaliacao": "incompleta",
+    "diferenca": "Parâmetros certos. Faltava dizer que o loteamento é interdito (art. 51.º) e que os usos são os do art. 90.º."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Ampliação de preexistências até 20% da área de construção (não no PNSC/SIC em solo rústico).",
+     "artigo": "45.º, n.os 7 e 8"
+    },
+    {
+     "texto": "PNSC: só construções de apoio às atividades agrícolas, florestais e pecuárias, com parecer vinculativo do ICNF; fracionamento interdito.",
+     "artigo": "34.º, n.º 2, al. d); 55.º, al. b); 56.º"
+    },
+    {
+     "texto": "Sem novas edificações em terrenos com inclinação superior a 25%.",
+     "artigo": "34.º, n.º 1, al. c)"
+    },
+    {
+     "texto": "Equipamentos coletivos admitidos pelo art. 54.º seguem a edificabilidade do art. 110.º.",
+     "artigo": "54.º, n.º 6"
+    }
+   ],
+   "id": "rus-agricola",
+   "classe_solo": "rustico",
+   "categoria": "Espaços agrícolas",
+   "subcategoria": "instalações adstritas à exploração",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços agrícolas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "atividade agrícola, pecuária, florestal e silvopastoril",
+    "compativeis": [
+     "instalações comprovadamente adstritas à atividade agrícola, pecuária ou florestal",
+     "turismo em solo rústico (art. 53.º)",
+     "equipamentos coletivos com declaração de interesse público municipal (art. 54.º)",
+     "usos de diversificação da exploração",
+     "alojamento de animais de companhia (fora do PNSC/SIC)"
+    ],
+    "interditos": [
+     "habitação (salvo preexistências e legalizações dos arts. 45.º e 47.º)",
+     "loteamento"
+    ],
+    "artigo": "70.º, n.os 4 e 6; 51.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 20000,
+     "tipo": "parcela",
+     "texto": "Sem edificabilidade quando a área do prédio afeta à categoria for inferior a 2 hectares.",
+     "artigo": "106.º, n.º 1, al. a)",
+     "condicao": ""
+    },
+    "indice_utilizacao": {
+     "valor": 0.02,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,02.",
+     "artigo": "106.º, n.º 1, al. b)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 5,
+     "tipo": "n/d",
+     "texto": "Altura até 5 m e cércea até 4 m; até +50% em casos justificados de ordem tecnológica, fora do PNSC, com um só piso e sem mezaninos.",
+     "artigo": "106.º, n.º 1, al. c) e n.º 2",
+     "condicao": ""
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 1000,
+     "tipo": "parcela",
+     "texto": "Área total de construção até 1.000 m²; até 250 m² no PNSC.",
+     "artigo": "106.º, n.º 1, al. d)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Área total impermeabilizada, por exploração, até 1.200 m²; até 400 m² no PNSC.",
+     "artigo": "106.º, n.º 1, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "A edificabilidade limita-se à restrita e direta medida do que a atividade agrícola exigir; exige memória do projeto de exploração, justificação da falta de alternativa em construções existentes e fundamentação da viabilidade económica.",
+   "depende_de": [
+    "área do prédio dentro da categoria",
+    "PNSC/SIC (ICNF)",
+    "RAN e REN",
+    "projeto de exploração agrícola"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Teto = mínimo entre área × 0,02 e 1.000 m² (250 m² no PNSC), se houver ≥ 2 ha na categoria; mas só para instalações da exploração. Fogos: 0 (habitação não admitida).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se houver projeto de exploração; para habitação não vale a pena.",
+   "artigos": [
+    "69.º",
+    "70.º",
+    "106.º, n.os 1 a 3 e 6"
+   ],
+   "citacao": "Não é permitida a edificabilidade em parcelas e terrenos, cuja área afeta à correspondente categoria de espaço, seja inferior a dois hectares",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#agricola",
+    "avaliacao": "incompleta",
+    "diferenca": "Valores certos. Faltavam as pequenas construções de apoio (n.º 4), o alojamento de animais (n.º 5), o turismo (art. 112.º) e o acréscimo de 50% na altura."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "rus-agricola-pequenas-construcoes",
+   "classe_solo": "rustico",
+   "categoria": "Espaços agrícolas",
+   "subcategoria": "pequenas construções de apoio",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços agrícolas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "apoio às atividades florestais, agrícolas ou pecuárias",
+    "compativeis": [],
+    "interditos": [
+     "habitação"
+    ],
+    "artigo": "106.º, n.º 4"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 10000,
+     "tipo": "parcela",
+     "texto": "Área afeta à categoria não inferior a 1 hectare.",
+     "artigo": "106.º, n.º 4, al. a)",
+     "condicao": ""
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 25,
+     "tipo": "parcela",
+     "texto": "Área total de construção até 25 m².",
+     "artigo": "106.º, n.º 4, al. d)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 4,
+     "tipo": "n/d",
+     "texto": "Altura até 4 m e cércea até 3 m.",
+     "artigo": "106.º, n.º 4, al. c)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Área total impermeabilizada até 50 m².",
+     "artigo": "106.º, n.º 4, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Preferencialmente construção ligeira; sem alterações significativas do terreno ou do coberto vegetal; memória do projeto de exploração e viabilidade económica.",
+   "depende_de": [
+    "área do prédio dentro da categoria",
+    "PNSC/SIC (ICNF)",
+    "RAN e REN"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "25 m² fixos se houver entre 1 e 2 ha (ou mais) na categoria; 0 fogos.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "106.º, n.º 4"
+   ],
+   "citacao": "A área total de construção ((somatório)Ac) não pode ser superior a vinte e cinco (25) metros quadrados",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "rus-florestal-2-pequenas-construcoes",
+   "classe_solo": "rustico",
+   "categoria": "Espaços florestais",
+   "subcategoria": "Espaços florestais 2 · pequenas construções de apoio",
+   "designacoes_crus": [
+    "Solo Rústico –  Espaços florestais 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "apoio às atividades florestais, agrícolas ou pecuárias",
+    "compativeis": [],
+    "interditos": [
+     "habitação"
+    ],
+    "artigo": "105.º, n.º 5"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 10000,
+     "tipo": "parcela",
+     "texto": "Área afeta à categoria não inferior a 1 hectare.",
+     "artigo": "105.º, n.º 5, al. a)",
+     "condicao": ""
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 25,
+     "tipo": "parcela",
+     "texto": "Área total de construção até 25 m².",
+     "artigo": "105.º, n.º 5, al. d)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 4,
+     "tipo": "n/d",
+     "texto": "Altura até 4 m e cércea até 3 m.",
+     "artigo": "105.º, n.º 5, al. c)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Área total impermeabilizada até 50 m².",
+     "artigo": "105.º, n.º 5, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Preferencialmente construção ligeira; sem alterações significativas do terreno ou do coberto vegetal; memória do projeto de exploração e viabilidade económica.",
+   "depende_de": [
+    "área do prédio dentro da categoria",
+    "PNSC/SIC (ICNF)",
+    "RAN e REN"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "25 m² fixos se houver entre 1 e 2 ha (ou mais) na categoria; 0 fogos.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "105.º, n.º 5"
+   ],
+   "citacao": "A área total de construção ((somatório)Ac) não pode ser superior a vinte e cinco (25) metros quadrados",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [],
+   "id": "rus-agricola-alojamento-animais",
+   "classe_solo": "rustico",
+   "categoria": "Espaços agrícolas",
+   "subcategoria": "alojamento para hospedagem de animais de companhia",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços agrícolas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "equipamento de natureza especial (hospedagem de animais de companhia)",
+    "compativeis": [],
+    "interditos": [
+     "localização no PNSC ou no SIC Sintra-Cascais"
+    ],
+    "artigo": "70.º, n.º 4, al. n)"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 1000,
+     "tipo": "parcela",
+     "texto": "Área total de construção até 1.000 m².",
+     "artigo": "106.º, n.º 5, al. b)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.4,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,60.",
+     "artigo": "106.º, n.º 5, al. c)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 3,
+     "tipo": "n/d",
+     "texto": "Cércea até 3 m (o artigo não fixa altura da edificação).",
+     "artigo": "106.º, n.º 5, al. d)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Ocupa área minoritária da parcela e não prejudica o uso dominante.",
+   "depende_de": [
+    "declaração prévia de Interesse Público Municipal pela Assembleia Municipal"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Teto de 1.000 m² só após declaração de interesse público municipal.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de deliberação da Assembleia Municipal.",
+   "artigos": [
+    "70.º, n.º 4, al. n)",
+    "106.º, n.º 5"
+   ],
+   "citacao": "O índice de permeabilidade (Ip) mínimo é de 0,60",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Turismo em solo rústico: ver regra rus-turismo-art-112 (prédio ≥ 10 ha, Iu 0,01).",
+     "artigo": "112.º"
+    },
+    {
+     "texto": "Preexistências: ampliação até 20% (fora do PNSC/SIC).",
+     "artigo": "45.º, n.os 7 e 8"
+    }
+   ],
+   "id": "rus-florestal-1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços florestais",
+   "subcategoria": "Espaços florestais 1",
+   "designacoes_crus": [
+    "Solo Rústico –  Espaços florestais 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "floresta de conservação, proteção e produção",
+    "compativeis": [
+     "manutenção da atividade agrícola e silvopastoril",
+     "acessos e percursos de turismo e desporto de natureza",
+     "centros de interpretação fora do PNSC/SIC",
+     "turismo em solo rústico (art. 53.º)",
+     "equipamentos coletivos do art. 54.º"
+    ],
+    "interditos": [
+     "edificação nova (salvo arts. 53.º, 68.º, 112.º e preexistências)",
+     "loteamento"
+    ],
+    "artigo": "68.º, n.º 5; 105.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Não é admitida a edificação.",
+   "depende_de": [
+    "PNSC/SIC (ICNF)",
+    "regime florestal, perigosidade de incêndio, REN"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "0 m² e 0 fogos para construção nova; só as exceções referidas.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "67.º",
+    "68.º",
+    "105.º, n.º 1"
+   ],
+   "citacao": "Nos espaços florestais 1, não é admitida a edificação",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#florestal-1",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Ampliação de preexistências até 20% (fora do PNSC/SIC).",
+     "artigo": "45.º, n.os 7 e 8; 105.º, n.º 4"
+    }
+   ],
+   "id": "rus-florestal-2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços florestais",
+   "subcategoria": "Espaços florestais 2 · instalações adstritas à exploração",
+   "designacoes_crus": [
+    "Solo Rústico –  Espaços florestais 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "produção florestal, com sistemas silvopastoris ou agrícolas complementares",
+    "compativeis": [
+     "instalações comprovadamente adstritas à atividade agrícola, pecuária ou florestal",
+     "acessos e estacionamento exterior permeável fora do PNSC/SIC",
+     "turismo em solo rústico (art. 53.º)"
+    ],
+    "interditos": [
+     "habitação (salvo arts. 45.º e 47.º)",
+     "loteamento"
+    ],
+    "artigo": "68.º, n.os 5, 6 e 8"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 20000,
+     "tipo": "parcela",
+     "texto": "Sem edificabilidade quando a área afeta à categoria for inferior a 2 hectares.",
+     "artigo": "105.º, n.º 2, al. a)",
+     "condicao": ""
+    },
+    "indice_utilizacao": {
+     "valor": 0.02,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,02.",
+     "artigo": "105.º, n.º 2, al. b)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 5,
+     "tipo": "n/d",
+     "texto": "Altura até 5 m e cércea até 4 m; até +50% em casos justificados, fora do PNSC e do SIC, um só piso, sem mezaninos.",
+     "artigo": "105.º, n.º 2, al. c) e n.º 3",
+     "condicao": ""
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 500,
+     "tipo": "parcela",
+     "texto": "Área total de construção, por exploração, até 500 m²; até 200 m² no PNSC.",
+     "artigo": "105.º, n.º 2, al. d)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "tipo": "n/d",
+     "texto": "Área total impermeabilizada, por exploração, até 750 m²; até 400 m² no PNSC.",
+     "artigo": "105.º, n.º 2, al. e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Na restrita e direta medida do que a atividade florestal exigir; memória do projeto de exploração e viabilidade económica.",
+   "depende_de": [
+    "área do prédio dentro da categoria",
+    "PNSC/SIC (ICNF)",
+    "perigosidade de incêndio, REN"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Teto = mínimo entre área × 0,02 e 500 m² (200 m² no PNSC) com ≥ 2 ha na categoria, só para instalações da exploração; 0 fogos.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só com projeto de exploração.",
+   "artigos": [
+    "68.º",
+    "105.º, n.os 2 a 4 e 6"
+   ],
+   "citacao": "A área total de construção ((somatório)Ac) não pode ser, por exploração, superior a quinhentos (500) metros quadrados",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#florestal-2",
+    "avaliacao": "incompleta",
+    "diferenca": "Valores certos. Faltavam as pequenas construções do n.º 5 e o acréscimo de altura do n.º 3."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Quintas envolventes à Vila de Sintra no núcleo histórico: ampliação de preexistências até 20% ou até 25%/1.500 m² para turismo em imóveis com valor patrimonial.",
+     "artigo": "104.º, n.º 2, al. a); 61.º, n.º 3, al. i); 45.º, n.º 7; 53.º, n.º 10"
+    },
+    {
+     "texto": "Centros de interpretação de iniciativa pública, fora do PNSC e do SIC.",
+     "artigo": "104.º, n.º 2, al. b)"
+    },
+    {
+     "texto": "Sem ampliação de preexistências em espaços naturais na orla costeira.",
+     "artigo": "45.º, n.º 9"
+    },
+    {
+     "texto": "Áreas de proteção total: presença humana só para investigação, monitorização ou emergência.",
+     "artigo": "64.º"
+    }
+   ],
+   "id": "rus-naturais-1",
+   "classe_solo": "rustico",
+   "categoria": "Espaços naturais",
+   "subcategoria": "Espaços naturais 1",
+   "designacoes_crus": [
+    "Solo Rústico –  Espaços naturais 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "conservação da natureza (áreas de maior valor natural; regime de salvaguarda mais exigente)",
+    "compativeis": [
+     "ações de conservação e recuperação de habitats",
+     "turismo e desporto de natureza não motorizados, acessos e percursos",
+     "centros de interpretação de iniciativa pública fora do PNSC/SIC, em construção ligeira"
+    ],
+    "interditos": [
+     "edificação (art. 104.º n.º 1)",
+     "loteamento",
+     "no PNSC: edificação e ampliação, salvo apoio agrícola/florestal/pecuário e exceções dos arts. 53.º, 61.º e 66.º",
+     "na orla costeira: novas edificações e ampliações, com as exceções do art. 65.º"
+    ],
+    "artigo": "60.º; 61.º; 63.º; 65.º; 104.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Não é admitida a edificação.",
+   "depende_de": [
+    "PNSC/SIC (ICNF)",
+    "POC-ACE e faixas de salvaguarda",
+    "REN"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "0 m² e 0 fogos para construção nova privada.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "60.º a 66.º",
+    "104.º"
+   ],
+   "citacao": "Nos espaços naturais não é admitida a edificação",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Quintas envolventes à Vila de Sintra no núcleo histórico: ampliação de preexistências até 20% ou até 25%/1.500 m² para turismo em imóveis com valor patrimonial.",
+     "artigo": "104.º, n.º 2, al. a); 61.º, n.º 3, al. i); 45.º, n.º 7; 53.º, n.º 10"
+    },
+    {
+     "texto": "Centros de interpretação de iniciativa pública, fora do PNSC e do SIC.",
+     "artigo": "104.º, n.º 2, al. b)"
+    },
+    {
+     "texto": "Sem ampliação de preexistências em espaços naturais na orla costeira.",
+     "artigo": "45.º, n.º 9"
+    },
+    {
+     "texto": "Áreas de proteção total: presença humana só para investigação, monitorização ou emergência.",
+     "artigo": "64.º"
+    }
+   ],
+   "id": "rus-naturais-2",
+   "classe_solo": "rustico",
+   "categoria": "Espaços naturais",
+   "subcategoria": "Espaços naturais 2",
+   "designacoes_crus": [
+    "Solo Rústico –  Espaços naturais 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "conservação da natureza (médio valor natural; admite uso florestal)",
+    "compativeis": [
+     "ações de conservação e recuperação de habitats",
+     "turismo e desporto de natureza não motorizados, acessos e percursos",
+     "centros de interpretação de iniciativa pública fora do PNSC/SIC, em construção ligeira",
+     "criação e ampliação de bosques e reconversão para floresta de proteção (art. 61.º n.º 4)"
+    ],
+    "interditos": [
+     "edificação (art. 104.º n.º 1)",
+     "loteamento",
+     "no PNSC: edificação e ampliação, salvo apoio agrícola/florestal/pecuário e exceções dos arts. 53.º, 61.º e 66.º",
+     "na orla costeira: novas edificações e ampliações, com as exceções do art. 65.º"
+    ],
+    "artigo": "60.º; 61.º; 63.º; 65.º; 104.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Não é admitida a edificação.",
+   "depende_de": [
+    "PNSC/SIC (ICNF)",
+    "POC-ACE e faixas de salvaguarda",
+    "REN"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "0 m² e 0 fogos para construção nova privada.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "60.º a 66.º",
+    "104.º"
+   ],
+   "citacao": "Nos espaços naturais não é admitida a edificação",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra única do repositório chama-se \"Espaços naturais 1\" e é mostrada também para os naturais 2 e 3; a edificabilidade é igual (nula), mas os usos admitidos diferem (art. 61.º n.os 4 e 5) e o título fica errado na ficha."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Quintas envolventes à Vila de Sintra no núcleo histórico: ampliação de preexistências até 20% ou até 25%/1.500 m² para turismo em imóveis com valor patrimonial.",
+     "artigo": "104.º, n.º 2, al. a); 61.º, n.º 3, al. i); 45.º, n.º 7; 53.º, n.º 10"
+    },
+    {
+     "texto": "Centros de interpretação de iniciativa pública, fora do PNSC e do SIC.",
+     "artigo": "104.º, n.º 2, al. b)"
+    },
+    {
+     "texto": "Sem ampliação de preexistências em espaços naturais na orla costeira.",
+     "artigo": "45.º, n.º 9"
+    },
+    {
+     "texto": "Áreas de proteção total: presença humana só para investigação, monitorização ou emergência.",
+     "artigo": "64.º"
+    }
+   ],
+   "id": "rus-naturais-3",
+   "classe_solo": "rustico",
+   "categoria": "Espaços naturais",
+   "subcategoria": "Espaços naturais 3",
+   "designacoes_crus": [
+    "Solo Rústico –  Espaços naturais 3"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "conservação da natureza (valor natural; admite uso florestal e silvopastoril)",
+    "compativeis": [
+     "ações de conservação e recuperação de habitats",
+     "turismo e desporto de natureza não motorizados, acessos e percursos",
+     "centros de interpretação de iniciativa pública fora do PNSC/SIC, em construção ligeira",
+     "bosques e floresta de proteção (n.º 4)",
+     "criação extensiva de raças autóctones, pastoreio sazonal, sistemas agro-silvo-pastoris e manutenção da agricultura existente (n.º 5)"
+    ],
+    "interditos": [
+     "edificação (art. 104.º n.º 1)",
+     "loteamento",
+     "no PNSC: edificação e ampliação, salvo apoio agrícola/florestal/pecuário e exceções dos arts. 53.º, 61.º e 66.º",
+     "na orla costeira: novas edificações e ampliações, com as exceções do art. 65.º"
+    ],
+    "artigo": "60.º; 61.º; 63.º; 65.º; 104.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Não é admitida a edificação.",
+   "depende_de": [
+    "PNSC/SIC (ICNF)",
+    "POC-ACE e faixas de salvaguarda",
+    "REN"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "0 m² e 0 fogos para construção nova privada.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "60.º a 66.º",
+    "104.º"
+   ],
+   "citacao": "Nos espaços naturais não é admitida a edificação",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra única do repositório chama-se \"Espaços naturais 1\" e é mostrada também para os naturais 2 e 3; a edificabilidade é igual (nula), mas os usos admitidos diferem (art. 61.º n.os 4 e 5) e o título fica errado na ficha."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Esgotado o recurso, o espaço adquire a qualificação de solo rústico dominante na envolvente.",
+     "artigo": "74.º, n.º 2"
+    }
+   ],
+   "id": "rus-recursos-geologicos",
+   "classe_solo": "rustico",
+   "categoria": "Espaços de exploração de recursos geológicos",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico –Espaços de exploração de recursos geológicos"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração de recursos geológicos",
+    "compativeis": [
+     "usos dos espaços naturais, florestais e agrícolas que não comprometam o recurso",
+     "atividades de animação turística",
+     "edificações amovíveis de serviço à exploração ativa",
+     "infraestruturas de interesse público municipal"
+    ],
+    "interditos": [
+     "turismo em solo rústico e equipamentos coletivos (art. 72.º n.º 3)",
+     "edificação permanente",
+     "no PNSC e SIC: toda a exploração e extração"
+    ],
+    "artigo": "72.º; 34.º, n.º 2, al. a)"
+   },
+   "parametros": {},
+   "regra_morfologica": "Não é admitida a edificação; só edificações de serviço à exploração, sem fundações permanentes, a retirar no encerramento.",
+   "depende_de": [
+    "licença de exploração e plano de recuperação paisagística"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "0 m² e 0 fogos.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "71.º a 74.º",
+    "107.º"
+   ],
+   "citacao": "Nos espaços de exploração de recursos geológicos não é admitida a edificação",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#recursos",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Edifícios de atividades insalubres ou perigosas a 500 m (200 m justificados) de empreendimentos turísticos, equipamentos sociais ou de educação e perímetros urbanos.",
+     "artigo": "52.º"
+    }
+   ],
+   "id": "rus-atividades-industriais",
+   "classe_solo": "rustico",
+   "categoria": "Espaços de atividades industriais",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços de atividades industriais"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "indústria ligada ao aproveitamento e transformação de produtos do setor primário (agrícolas, pecuários, florestais, geológicos)",
+    "compativeis": [
+     "armazenagem complementar",
+     "instalações de apoio ao pessoal, segurança e vigilância",
+     "usos existentes enquadráveis nos arts. 45.º e 47.º"
+    ],
+    "interditos": [
+     "habitação",
+     "loteamento"
+    ],
+    "artigo": "75.º; 76.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,60.",
+     "artigo": "108.º, al. a)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "tipo": "n/d",
+     "texto": "Altura até 9 m.",
+     "artigo": "108.º, al. b)",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,30.",
+     "artigo": "108.º, al. c)",
+     "condicao": ""
+    },
+    "afastamento_lateral_m": {
+     "valor": 5,
+     "tipo": "n/d",
+     "texto": "Cortina arbórea e arbustiva com pelo menos 5 m nos limites das parcelas.",
+     "artigo": "76.º, n.º 3",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "nada"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Área × 0,60 para indústria; 0 fogos.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "75.º",
+    "76.º",
+    "108.º"
+   ],
+   "citacao": "O índice de utilização (Iu) máximo é de 0,60",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#industrial-rural",
+    "avaliacao": "certa",
+    "diferenca": "Acrescentada a cortina de 5 m e as distâncias do art. 52.º."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Parques de campismo: acampamento ≤ 50% da área, vias e equipamentos comuns ≤ 35%, espaços livres ≥ 15%; requisitos de 4 estrelas.",
+     "artigo": "109.º, n.º 2"
+    }
+   ],
+   "id": "rus-ocupacao-turistica",
+   "classe_solo": "rustico",
+   "categoria": "Espaços de ocupação turística",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços de ocupação turística"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "turismo de habitação, turismo em espaço rural, parques de campismo e caravanismo e estabelecimentos hoteleiros",
+    "compativeis": [],
+    "interditos": [
+     "habitação permanente e alojamento de carácter permanente",
+     "loteamento",
+     "edificação dispersa"
+    ],
+    "artigo": "78.º; 109.º, n.º 3"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": {
+      "min": 0.05,
+      "max": 0.075
+     },
+     "tipo": "n/d",
+     "texto": "Iu máximo 0,05 se a mancha inteira da categoria na Planta de Ordenamento tiver mais de 10 ha; 0,075 se tiver menos de 10 ha.",
+     "artigo": "109.º, n.º 1, als. a) e b)",
+     "condicao": "o critério é a área total da mancha, não a do prédio"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.1,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,90.",
+     "artigo": "109.º, n.º 1, al. c)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 5,
+     "tipo": "n/d",
+     "texto": "Altura até 5 m e cércea até 4 m; cobertura com inclinação máxima de 30%.",
+     "artigo": "109.º, n.º 1, als. d) e e)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Máximo de 20 camas por hectare (mancha > 10 ha) ou 25 camas por hectare (mancha < 10 ha) em novas edificações. Espaços ainda sem atividade: operação integrada para a totalidade da mancha, nomeadamente por unidade de execução. Preferência por preexistências e construção ligeira.",
+   "depende_de": [
+    "área total da mancha da categoria na Planta de Ordenamento",
+    "unidade de execução para a totalidade da mancha (art. 78.º n.º 2)",
+    "PNSC/SIC (ICNF)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 0,05 ou × 0,075 e camas/ha, mas o escalão depende da área da mancha (o polígono CRUS pode servir de aproximação) e a operação tem de abranger toda a mancha. 0 fogos.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Exige operação integrada/unidade de execução; o texto não resolve a mancha com exatamente 10 ha nem diz se o índice se aplica ao prédio ou à mancha.",
+   "artigos": [
+    "77.º",
+    "78.º",
+    "109.º"
+   ],
+   "citacao": "considerando a totalidade da mancha correspondente na Planta de Ordenamento, é superior a 10 hectares",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#turismo-rural",
+    "avaliacao": "certa",
+    "diferenca": "Acrescentados cobertura a 30%, campismo e exigência de operação integrada."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Aeródromo da Tojeira (PNSC): sem ampliação, salvo exigência legal.",
+     "artigo": "110.º, n.º 3"
+    },
+    {
+     "texto": "Intervenções públicas: edificabilidade na exata medida do interesse público.",
+     "artigo": "110.º, n.º 1"
+    },
+    {
+     "texto": "Desativado o equipamento, o espaço assume a categoria de solo rústico dominante na envolvente.",
+     "artigo": "81.º"
+    }
+   ],
+   "id": "rus-equipamentos-infraestruturas",
+   "classe_solo": "rustico",
+   "categoria": "Espaços de equipamentos e infraestruturas",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços de equipamentos e infraestruturas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva e infraestruturas de serviço público",
+    "compativeis": [],
+    "interditos": [
+     "habitação e demais usos",
+     "loteamento"
+    ],
+    "artigo": "80.º (redação de base; alterado pela Declaração 99/2020, não lida)"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.3,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,30, para intervenções de natureza privada.",
+     "artigo": "110.º, n.º 2, al. a)",
+     "condicao": "intervenções privadas; as públicas não têm índice (n.º 1)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,30.",
+     "artigo": "110.º, n.º 2, al. b)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "tipo": "n/d",
+     "texto": "Altura até 9 m e cércea até 6,5 m, salvo infraestruturas de abastecimento de água.",
+     "artigo": "110.º, n.º 2, al. c)",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "",
+   "depende_de": [
+    "redação em vigor do art. 80.º (Declaração 99/2020 e Planta 01H)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 0,30 para equipamento privado; 0 fogos. Sujeito a confirmar o art. 80.º alterado (zona do Estabelecimento Prisional de Sintra e Quinta do Ramalhão).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Se o prédio estiver na zona da prisão/Ramalhão ou se a nova redação do art. 80.º impuser condições.",
+   "artigos": [
+    "79.º a 81.º",
+    "110.º"
+   ],
+   "citacao": "Na categoria de espaços de equipamentos e infraestruturas são apenas admitidos usos para equipamentos de utilização coletiva e infraestruturas de serviço público.",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#equip-rural",
+    "avaliacao": "certa",
+    "diferenca": "Parâmetros do art. 110.º confirmados. O repositório diz que o art. 80.º foi alterado em 2020 mas não tem o texto novo; eu também não o consegui ler."
+   }
+  },
+  {
+   "vigencia": "por_confirmar",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Ampliação de unidades turísticas existentes até 25% da área de construção das preexistências.",
+     "artigo": "112.º, n.º 4"
+    },
+    {
+     "texto": "Reconversão de qualquer preexistência em solo rústico para turismo, sem ampliação, independentemente dos parâmetros.",
+     "artigo": "112.º, n.º 6; 53.º, n.º 5"
+    },
+    {
+     "texto": "Imóveis classificados ou com interesse patrimonial: ampliação até 25% das preexistências, máximo 1.500 m² no PNSC.",
+     "artigo": "53.º, n.º 10"
+    }
+   ],
+   "id": "rus-turismo-art-112",
+   "classe_solo": "rustico",
+   "categoria": "Espaços agrícolas e espaços florestais",
+   "subcategoria": "turismo em solo rústico (sobreposição de uso)",
+   "designacoes_crus": [
+    "Solo Rústico – Espaços agrícolas",
+    "Solo Rústico –  Espaços florestais 1",
+    "Solo Rústico –  Espaços florestais 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "turismo de habitação, turismo em espaço rural, parque de campismo ou estabelecimento hoteleiro, associado à exploração agrícola ou florestal",
+    "compativeis": [],
+    "interditos": [
+     "habitação permanente",
+     "no PNSC/SIC: só recuperação de imóveis com valor patrimonial, Quintas de Sintra e ações da orla costeira"
+    ],
+    "artigo": "53.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "tipo": "parcela",
+     "texto": "Sem nova edificação em parcelas com menos de 10 hectares, salvo preexistências; até 30% da área pode estar em espaços naturais.",
+     "artigo": "112.º, n.º 1, al. a) e n.º 3",
+     "condicao": ""
+    },
+    "indice_utilizacao": {
+     "valor": 0.01,
+     "tipo": "parcela",
+     "texto": "Iu máximo 0,01, que acresce à edificabilidade da categoria afeta à atividade agrícola ou florestal.",
+     "artigo": "112.º, n.º 1, al. b) e n.º 2",
+     "condicao": ""
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.05,
+     "tipo": "parcela",
+     "texto": "Ip mínimo 0,95.",
+     "artigo": "112.º, n.º 1, al. c)",
+     "condicao": ""
+    },
+    "altura_maxima_m": {
+     "valor": 5,
+     "tipo": "n/d",
+     "texto": "Altura até 5 m e cércea até 4 m; cobertura até 30%.",
+     "artigo": "112.º, n.º 1 (alíneas repetidas a) e b))",
+     "condicao": ""
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 1500,
+     "tipo": "parcela",
+     "texto": "Empreendimentos do art. 53.º até 1.500 m² de área de construção, incluindo ampliação.",
+     "artigo": "112.º, n.º 5",
+     "condicao": ""
+    }
+   },
+   "regra_morfologica": "Novas edificações em construção ligeira; soluções autossuficientes de água, energia e efluentes.",
+   "depende_de": [
+    "PNSC/SIC (ICNF)",
+    "exploração agrícola ou florestal associada"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área × 0,01 até 1.500 m², com prédio ≥ 10 ha; 0 fogos (sem habitação permanente).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a leitura conjunta do Iu 0,01 com o teto de 1.500 m² e com o art. 105.º n.º 1 em florestais 1.",
+   "artigos": [
+    "53.º",
+    "112.º"
+   ],
+   "citacao": "Não é permitida nova edificação em parcelas de área inferior a dez hectares, exceto no caso de preexistências nos termos do Artigo 45.º",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só referido nas condições de florestal-1 e agricola)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "todos",
+   "escalao": "",
+   "lugares": null,
+   "por": "n/d",
+   "tipo": "total",
+   "publico_adicional": "O PDM exige estacionamento privativo, livre e público, por uso, mas não fixa quantidades: remete para o RUES.",
+   "pesados": "n/d no PDM",
+   "arredondamento": "n/d no PDM",
+   "caves": "Caves interditas em zonas ameaçadas por cheias e nas faixas de salvaguarda costeira (arts. 41.º e 44.º). Em baixa densidade e atividades económicas a área de estacionamento beneficia do acréscimo de 20% (em atividades económicas só abaixo da soleira). As caves contam como área impermeabilizada.",
+   "excecoes": "Em obras de alteração ou ampliação, dispensa possível com compensação prevista no RUES, ouvida a unidade de mobilidade.",
+   "artigo": "130.º; 86.º, n.º 12; 115.º, n.º 3; 116.º, n.º 2",
+   "citacao": "devem ser dotadas de estacionamento privativo, livre e público, dimensionado para cada um dos usos previstos, nos termos do disposto no RUES",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpUrbanRates.sintra (linha 7327) e bloco m===\"sintra\" (linha 7700)",
+    "avaliacao": "sem_suporte",
+    "diferenca": "A app usa valores do anexo III do RUES (habitação coletiva: até T1 1 lugar, T2 2, T3 e T4 3, T5 ou mais 4; sem tipologia 1 por 75 m² com mínimo de 1 por fogo; 1 lugar público por 500 m² em loteamento ou impacte relevante). O texto do RUES não está em data/legal-sections e não o consegui ler, por isso não confirmei nem contestei esses números. Não entram aqui como regra."
+   }
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "espaços verdes e de utilização coletiva",
+   "regra": "Mínimo de 50 m² por 100 m² de área total de construção a sul e nascente do sistema viário A16-A8/CREL; 20 m² por 100 m² a norte e poente. Aplica-se a loteamento, impacte semelhante a loteamento e impacte relevante.",
+   "artigo": "135.º, n.º 2; 86.º, n.º 11",
+   "citacao": "Espaços verdes e de utilização coletiva - 50 m2 por 100 m2 Área Total de Construção"
+  },
+  {
+   "tipo": "equipamentos de utilização coletiva",
+   "regra": "Mínimo de 20 m² por 100 m² de área total de construção a sul e nascente do sistema A16-A8/CREL; 30 m² por 100 m² a norte e poente.",
+   "artigo": "135.º, n.º 2",
+   "citacao": "Equipamentos de utilização coletiva - 30 m2 por 100 m2 Área Total de Construção"
+  },
+  {
+   "tipo": "qualidade das áreas cedidas",
+   "regra": "Livres de servidões e ónus, sem topografia acidentada, forma regular e declive inferior a 5%. O RUES define o cálculo por uso, sem poder baixar destes mínimos.",
+   "artigo": "135.º, n.os 1 e 3",
+   "citacao": "Terrenos de forma regular e declive inferior a 5%"
+  },
+  {
+   "tipo": "compensação e perequação",
+   "regra": "Sem solo disponível para ceder, admite-se compensação urbanística; a cedência média do instrumento de execução não pode ser inferior aos mínimos do Título VIII.",
+   "artigo": "121.º, n.º 2",
+   "citacao": "é admitida a compensação urbanística"
+  },
+  {
+   "tipo": "infraestruturas viárias",
+   "regra": "Dimensionamento pelo Anexo V e pelo RUES.",
+   "artigo": "127.º, n.os 4 e 6; 136.º",
+   "citacao": "respeitando as condições previstas no ANEXO V"
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "hierarquia e planos mais específicos",
+   "regra": "PU da Serra da Carregueira e PP do Bairro Almeida Araújo, Área Central do Cacém, Pedregal e Praia Grande prevalecem sobre o PDM nas suas áreas. Entre normas cumulativas prevalece a mais restritiva.",
+   "artigo": "4.º, n.º 4; 31.º, n.º 3; 145.º, n.º 4"
+  },
+  {
+   "tema": "parcela em várias categorias",
+   "regra": "A edificabilidade localiza-se na categoria menos restritiva, pela lista ordenada do Anexo IV; em solo urbano pode ser derrogado por interesse público.",
+   "artigo": "32.º"
+  },
+  {
+   "tema": "contagem de área e caves",
+   "regra": "A área de construção inclui pisos abaixo da soleira, salvo cave sem pé-direito regulamentar; as caves contam como área impermeabilizada.",
+   "artigo": "6.º, n.º 2, als. a), d) e u)"
+  },
+  {
+   "tema": "piso recuado e sótão",
+   "regra": "Admitidos em solo urbano quando dominante na frente ou para colmatar empena, dentro de planos a 45º e até 3,5 m acima da altura máxima de fachada. Proibidos em baixa densidade e nas exceções de altura de atividades económicas e turismo.",
+   "artigo": "87.º, n.os 2 e 3; 115.º, n.º 1, al. d)"
+  },
+  {
+   "tema": "alinhamentos e profundidade",
+   "regra": "Manter o alinhamento do plano marginal e a profundidade de empena dos confinantes, salvo edifício isolado.",
+   "artigo": "87.º, n.º 1, als. f) e g)"
+  },
+  {
+   "tema": "declive",
+   "regra": "Solo urbano: sem edificações em terrenos com declive igual ou superior a 25%. Solo rústico: sem novas edificações acima de 25% e um só piso até 5 m quando os fundos estão abaixo da frente com declive superior a 15%.",
+   "artigo": "86.º, n.º 13; 34.º, n.º 1, al. c); 50.º, n.º 2, al. d)"
+  },
+  {
+   "tema": "loteamento e destaque em solo rústico",
+   "regra": "Loteamento interdito em todo o solo rústico. Destaque só cumprindo a unidade mínima de cultura; no PNSC e SIC o fracionamento fora dos perímetros urbanos é interdito. Aterros e escavações limitados a 3 m.",
+   "artigo": "51.º, n.º 1; 34.º, n.º 2, al. d)"
+  },
+  {
+   "tema": "preexistências",
+   "regra": "Direitos de PIP favorável, arquitetura aprovada e licenças válidas mantêm-se. Ampliação de preexistências até 20% da área de construção, sem ampliar anexos; não em solo rústico do PNSC/SIC nem em espaços naturais na orla costeira.",
+   "artigo": "45.º"
+  },
+  {
+   "tema": "loteamentos antigos sem parâmetros",
+   "regra": "Loteamentos anteriores ao RJUE de 1999 sem parâmetros: valor modal das edificações do loteamento ou, na falta, art. 146.º n.º 2.",
+   "artigo": "45.º, n.º 3"
+  },
+  {
+   "tema": "legalização",
+   "regra": "Construções anteriores a 4 de outubro de 1999 podem ser legalizadas mesmo com divergência de usos e parâmetros, cumprindo os requisitos do n.º 2; no PNSC/SIC rústico só com parecer vinculativo do ICNF e casos limitados.",
+   "artigo": "47.º"
+  },
+  {
+   "tema": "cheias",
+   "regra": "Zonas ameaçadas por cheias: interditas novas construções, reconstruções e ampliações; sem caves novas.",
+   "artigo": "44.º"
+  },
+  {
+   "tema": "orla costeira",
+   "regra": "Faixas de salvaguarda do POC-ACE: nível I e arriba com loteamento e construção interditos, com exceções; margem do mar sem loteamento, urbanização, construção ou ampliação.",
+   "artigo": "41.º a 43.º; 58.º"
+  },
+  {
+   "tema": "PNSC e Rede Natura",
+   "regra": "Em solo rústico do PNSC: edificação e ampliação interditas nos espaços naturais, florestais e agrícolas, salvo apoio agrícola/florestal/pecuário; obras sujeitas a parecer vinculativo do ICNF.",
+   "artigo": "34.º, n.º 2; 40.º; 55.º; 56.º"
+  },
+  {
+   "tema": "vias propostas",
+   "regra": "Faixa non aedificandi de 100 m para cada lado do eixo sem estudo prévio; 50 m com estudo prévio; 30 m do limite com projeto de execução; metade em solo urbano por decisão da Câmara.",
+   "artigo": "124.º, n.º 3"
+  },
+  {
+   "tema": "património",
+   "regra": "Imóveis do Anexo III, zonas de proteção, sítios e áreas de sensibilidade arqueológica (Sintra e Colares) exigem pareceres e estudos; geossítios com 20 m de proteção. Núcleos históricos com parecer de património.",
+   "artigo": "15.º a 29.º; 92.º"
+  },
+  {
+   "tema": "ruído",
+   "regra": "Em zonas de conflito ou não classificadas, novas construções só com demonstração de compatibilidade acústica.",
+   "artigo": "14.º, n.º 2"
+  },
+  {
+   "tema": "incentivos (majorações)",
+   "regra": "PRIM: até 50% dos parâmetros de edificabilidade para ampliação de instalações em atividade. ARU sistemática: até 25%. Sustentabilidade (3 de 4 critérios): 20%, exceto solo rústico do PNSC. Concessão única; o do PRIM não é cumulativo.",
+   "artigo": "131.º, n.os 5 a 7; 132.º; 134.º"
+  },
+  {
+   "tema": "AUGI",
+   "regra": "Reconversão no prazo máximo de 5 anos, sob pena de reversão para solo rústico das áreas não edificadas; acréscimos pontuais ao valor modal só para construções existentes.",
+   "artigo": "133.º"
+  },
+  {
+   "tema": "execução e caducidade",
+   "regra": "O município pode condicionar o aproveitamento a plano ou unidade de execução. Planos em elaboração à data do PDM não aprovados em 5 anos determinam a caducidade da classificação como solo urbano.",
+   "artigo": "86.º, n.os 9 e 10; 146.º"
+  },
+  {
+   "tema": "atividades perigosas",
+   "regra": "Agropecuárias, armazenagem de substâncias perigosas e indústrias insalubres a 500 m (200 m justificados) de turismo, equipamentos sociais ou de educação e perímetros urbanos.",
+   "artigo": "52.º"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "UOPG 1",
+   "nome": "Parque da Ribeira da Laje",
+   "parametros_resumo": "Sem parâmetros numéricos; objetivos de conectividade ecológica e parques urbanos. Edificabilidade pela categoria de solo.",
+   "artigo": "142.º, n.º 1, al. a) e n.º 8"
+  },
+  {
+   "id": "UOPG 2",
+   "nome": "Parque da Ribeira das Jardas",
+   "parametros_resumo": "Sem parâmetros numéricos; objetivos de conectividade ecológica e parques urbanos. Edificabilidade pela categoria de solo.",
+   "artigo": "142.º, n.º 1, al. a) e n.º 8"
+  },
+  {
+   "id": "UOPG 3",
+   "nome": "Parque da Carregueira - Rio Jamor",
+   "parametros_resumo": "Sem parâmetros numéricos; objetivos de conectividade ecológica e parques urbanos. Edificabilidade pela categoria de solo.",
+   "artigo": "142.º, n.º 1, al. a) e n.º 8"
+  },
+  {
+   "id": "UOPG 13",
+   "nome": "Parque Poente de Mem Martins",
+   "parametros_resumo": "Sem parâmetros numéricos; objetivos de conectividade ecológica e parques urbanos. Edificabilidade pela categoria de solo.",
+   "artigo": "142.º, n.º 1, al. a) e n.º 8"
+  },
+  {
+   "id": "UOPG 4",
+   "nome": "Praia das Maçãs - Azenhas do Mar",
+   "parametros_resumo": "Sem parâmetros numéricos; qualificação do espaço público e da frente litoral.",
+   "artigo": "142.º, n.º 1, al. b) e n.º 8, al. d)"
+  },
+  {
+   "id": "UOPG 5",
+   "nome": "Parque de Ciência e Tecnologia",
+   "parametros_resumo": "Sem parâmetros numéricos; polo de ensino superior, ciência e tecnologia.",
+   "artigo": "142.º, n.os 2 e 8, al. e)"
+  },
+  {
+   "id": "UOPG 6",
+   "nome": "Parque empresarial de Pero Pinheiro - Montelavar",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  },
+  {
+   "id": "UOPG 7",
+   "nome": "Parque empresarial de Morelena",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  },
+  {
+   "id": "UOPG 8",
+   "nome": "Parque empresarial do Ral",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  },
+  {
+   "id": "UOPG 9",
+   "nome": "Parque empresarial Mem Martins",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  },
+  {
+   "id": "UOPG 10",
+   "nome": "Parque empresarial da Abrunheira",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  },
+  {
+   "id": "UOPG 11",
+   "nome": "Parque empresarial de Linhó - Manique",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  },
+  {
+   "id": "UOPG 12",
+   "nome": "Parque empresarial da Bela Vista",
+   "parametros_resumo": "Sem parâmetros numéricos; regeneração de áreas de atividades económicas. Edificabilidade pela categoria de solo (em regra art. 116.º).",
+   "artigo": "142.º, n.os 3, 4 e 8"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "18 regras em data/aml-pdm-parameter-rules.json (uma por designação CRUS, exceto \"natural\" que cobre as três subcategorias), todas com automaticCapacity=false; metadados municipalities.sintra com 5 atos posteriores; em index.html: lpSintraBox (linha 2271), perfis de cálculo sintraLow e sintraModal (linhas 6273-6274, 6306, 6308), estacionamento lpUrbanRates.sintra (7327) e bloco de texto (7700); uma revisão em aml-interpretation-review.json (habitacionais 1); cobertura 20/20 em aml-crus-designation-coverage.json. Não existe data/sintra-legal-plan-baseline.json.",
+  "confirmado": 18,
+  "corrigido": [
+   {
+    "onde": "aml-pdm-parameter-rules.json#natural",
+    "antes": "title \"Espaços naturais 1\" com três aliases (naturais 1, 2 e 3)",
+    "depois": "três regras, uma por subcategoria, com os usos próprios do art. 61.º n.os 4 e 5",
+    "porque": "A ficha mostra o título \"Espaços naturais 1\" a quem está em naturais 2 ou 3; a edificabilidade é igual (nula) mas os usos não."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#aglomerado-rural",
+    "antes": "só valor modal e permeabilidade 0,30",
+    "depois": "acrescenta que o loteamento é interdito (art. 51.º n.º 1 al. a)) e que os usos são os do art. 90.º",
+    "porque": "A exceção do art. 51.º n.º 3 para aglomerados rurais não abrange a alínea a)."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#agricola e aml-pdm-parameter-rules.json#florestal-2",
+    "antes": "só o regime geral dos 2 ha",
+    "depois": "regras separadas para pequenas construções de apoio (1 ha, 25 m²), alojamento de animais e turismo do art. 112.º",
+    "porque": "Regimes com números próprios nos arts. 105.º n.º 5, 106.º n.os 4 e 5 e 112.º."
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#baixa-densidade",
+    "antes": "exceções só referidas em texto nas condições",
+    "depois": "quatro regras: geral, Casal da Granja, parcela < 600 m² e equipamentos",
+    "porque": "Cada regime tem índice e limites diferentes (art. 115.º n.os 1, 2, 4 e 5)."
+   }
+  ],
+  "acrescentado": 9,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:2582-2584",
+    "problema": "Confirmado por leitura do código: em lpRegulatoryBoxRaw, a linha 2582 faz return lpAdditionalRegulatoryBox(p,box) para todos os municípios de lpAdditionalMunicipalities (linha 2300), que inclui \"sintra\". A linha 2584 (if(v.m===\"sintra\")return lpSintraBox(...)) vem depois e nunca é alcançada; lpSintraBox (linha 2271) não é chamada em mais lado nenhum. Porém a conclusão do estudo anterior está só meio certa: as 18 regras de Sintra CHEGAM à ficha, pelo caminho lpAdditionalRegulatoryBox → lpLoadAdditionalRules → lpAdditionalRuleMatches, que lê data/aml-pdm-parameter-rules.json e compara pelo alias da designação. Recalculei o SHA-256 de [meta, regras] de Sintra e coincide com lpRuleIndex.sintra, pelo que o ficheiro é aceite. O que nunca aparece é só o aviso próprio de lpSintraBox (base de 2020, alteração de novembro de 2020, correção de 2021, PU da Carregueira); as ligações aos atos posteriores aparecem na mesma, no bloco \"Diploma, alterações e verificações necessárias\". Não corri a app num navegador; é leitura estática mais verificação do hash."
+   },
+   {
+    "onde": "index.html:2582 e 2629",
+    "problema": "O mesmo para a Moita: \"moita\" está em lpAdditionalMunicipalities, por isso a linha 2629 (lpMoitaRule + lpReviewedRule, regra revista do Aviso 10087/2025/2) nunca corre. As regras da Moita do ficheiro JSON chegam à ficha (hash também coincide); a regra revista de lpMoitaRule (linha 2200) é que não é mostrada."
+   },
+   {
+    "onde": "index.html:6274 e 6306 (sintraModal)",
+    "problema": "O cenário calcula a moda das alturas introduzidas e chama-lhe altura modal. O valor modal do art. 6.º n.º 2 al. hh) abrange também parcela, tipologia, alinhamento e profundidade; a app avisa, mas o resultado não permite chegar a m² nem a fogos."
+   },
+   {
+    "onde": "index.html:7327 e 7700",
+    "problema": "Os valores de estacionamento vêm do RUES (Aviso 15347/2025/2), cujo texto não está em data/legal-sections; não há no repositório evidência reproduzível para esses números."
+   },
+   {
+    "onde": "data/aml-pdm-parameter-rules.json (sintra, todas as regras)",
+    "problema": "scope diz \"com alteração e correção a confrontar\" e legalStatus \"vigencia_integral_por_validar\": o repositório nunca integrou a Declaração 99/2020 nem o texto republicado pelo Aviso 21777/2021."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "todo o regulamento (Aviso 21777/2021)",
+   "questao": "A correção material de 2021 publicou em anexo o regulamento corrigido. Que artigos mudaram?",
+   "leituras_possiveis": [
+    "Só lapsos de redação e remissões (por exemplo art. 112.º n.º 1, art. 78.º n.º 6), sem mudar parâmetros",
+    "Também corrigiu números ou condições de edificabilidade"
+   ],
+   "impacto": "Todas as regras desta tabela assentam no texto de fevereiro de 2020; qualquer parâmetro pode ter sido corrigido.",
+   "como_resolver": "Obter o PDF do Aviso 21777/2021 (DR 2.ª série n.º 224, 18/11/2021) ou o regulamento consolidado em cm-sintra.pt e comparar artigo a artigo; integrar em data/legal-sections."
+  },
+  {
+   "artigo": "80.º (Declaração 99/2020)",
+   "questao": "Qual a redação em vigor do art. 80.º e o que dispõe o n.º 2 sobre a zona do Estabelecimento Prisional de Sintra e a Quinta do Ramalhão?",
+   "leituras_possiveis": [
+    "O n.º 2 só delimita ou condiciona usos naquela zona específica",
+    "O n.º 2 altera os usos admitidos em toda a categoria"
+   ],
+   "impacto": "Regra rus-equipamentos-infraestruturas e Planta 01H (a classificação do solo naquela zona pode ter mudado).",
+   "como_resolver": "Ler a Declaração 99/2020 no DR; confirmar se o CRUS (data 2020-02-24) já reflete a Planta 01H alterada."
+  },
+  {
+   "artigo": "113.º, 114.º e 111.º (valor modal)",
+   "questao": "Como se converte o valor modal em área de construção e fogos, e o que acontece quando não há referência modal em espaços centrais e aglomerados rurais?",
+   "leituras_possiveis": [
+    "Volumetria igual à do edifício-tipo mais frequente na frente (altura, profundidade, alinhamento), sem limite de fogos",
+    "Os serviços aplicam também a dimensão de parcela e a tipologia (unifamiliar/plurifamiliar) modais, o que limita os fogos",
+    "Sem valor modal em espaços centrais/aglomerados rurais: aplicação analógica do art. 114.º n.º 2, ou simples apreciação casuística pelo art. 36.º"
+   ],
+   "impacto": "É a regra de quase todo o solo urbano habitacional de Sintra; sem isto a app não dá m² nem fogos.",
+   "como_resolver": "Reunião ou PIP na Câmara de Sintra; pedir critérios internos ou fichas de aglomerado (Volume VII) e o regulamento de execução programada (Aviso 16241/2026/2)."
+  },
+  {
+   "artigo": "105.º, 106.º, 109.º e 112.º (base do índice)",
+   "questao": "O Iu aplica-se à área total do prédio ou só à parte dentro da categoria? No art. 109.º, aplica-se ao prédio ou à mancha, e que índice vale para a mancha com exatamente 10 ha?",
+   "leituras_possiveis": [
+    "Só a área afeta à categoria conta (coerente com o limiar dos 2 ha, que usa essa expressão)",
+    "Conta toda a área de solo da operação (definição literal de As no art. 6.º)",
+    "Art. 109.º: mancha de 10 ha exatos fica sem índice expresso; aplicar o mais restritivo (0,05)"
+   ],
+   "impacto": "Muda os m² em prédios com várias categorias e em espaços de ocupação turística.",
+   "como_resolver": "Esclarecimento escrito da Câmara; até lá a app deve usar só a área dentro da categoria e o índice mais restritivo."
+  },
+  {
+   "artigo": "116.º e 90.º",
+   "questao": "É admitida habitação nos espaços de atividades económicas?",
+   "leituras_possiveis": [
+    "Sim: o art. 90.º n.º 1 só exclui espaços verdes e de uso especial, logo a habitação é uso permitido",
+    "Não, ou só residualmente: o art. 96.º destina a categoria a atividades económicas e o art. 35.º exige compatibilidade com essa função"
+   ],
+   "impacto": "Decide se a ficha pode indicar fogos em parcelas de atividades económicas (Iu 0,8).",
+   "como_resolver": "Reunião na Câmara ou PIP."
+  },
+  {
+   "artigo": "146.º, n.º 3 e 133.º, n.º 1",
+   "questao": "Houve áreas que perderam a classificação de solo urbano por caducidade ao fim de 5 anos (planos em elaboração não aprovados; AUGI não reconvertidas)?",
+   "leituras_possiveis": [
+    "Não houve ainda qualquer alteração ou suspensão: a planta de 2020 mantém-se",
+    "Houve ou está em curso alteração do PDM que reclassifica áreas como solo rústico (ver revisão iniciada pelo Aviso 24672/2026/2)"
+   ],
+   "impacto": "Uma parcela que o CRUS mostra como urbana pode já não o ser, sobretudo em áreas de planos em elaboração e AUGI.",
+   "como_resolver": "Verificar no SNIT/DR se houve suspensão parcial ou alteração após fevereiro de 2025; perguntar à Câmara quando a parcela esteja em AUGI ou em área de PU/PP em elaboração."
+  },
+  {
+   "artigo": "130.º e 135.º, n.º 3 (RUES)",
+   "questao": "Quais os lugares de estacionamento por uso e a forma de cálculo das cedências?",
+   "leituras_possiveis": [
+    "Os valores que a app já usa (anexo III do RUES) estão certos",
+    "O RUES de 2025 tem escalões ou exceções diferentes"
+   ],
+   "impacto": "O estacionamento pode ser o limite real do número de fogos; hoje não tem evidência no repositório.",
+   "como_resolver": "Integrar o texto do Aviso 15347/2025/2 em data/legal-sections e extrair o anexo III."
+  },
+  {
+   "artigo": "32.º, 127.º e 15.º (Anexos III, IV e V)",
+   "questao": "Os anexos (lista ordenada de categorias, características da rede viária, património) não estão no texto extraído.",
+   "leituras_possiveis": [
+    "Estão no PDF da RCM 7-B/2020 a seguir ao articulado"
+   ],
+   "impacto": "Sem o Anexo IV não se sabe qual a categoria \"menos restritiva\" quando a parcela tem várias; sem o Anexo V não há perfis de arruamento.",
+   "como_resolver": "Extrair os anexos do PDF do DR (1.ª série, n.º 36, 20/02/2020)."
+  },
+  {
+   "artigo": "115.º, n.º 4",
+   "questao": "Qual a data de referência (\"data da aprovação do Plano\") e os 160 m² são um teto ou um mínimo garantido?",
+   "leituras_possiveis": [
+    "160 m² substituem o índice 0,25 como máximo para parcelas com menos de 600 m²",
+    "160 m² são garantidos e o acréscimo de 20% do n.º 3 soma-se"
+   ],
+   "impacto": "Pequeno (até 32 m²), mas decide moradias em lotes pequenos.",
+   "como_resolver": "Confirmar com os serviços."
+  }
+ ],
+ "designacoes_crus_sem_regra": [],
+ "autocritica": "Li os 156 artigos do texto do repositório, que é a publicação de fevereiro de 2020. Não li a Declaração 99/2020, o Aviso 21777/2021 (que republicou o regulamento corrigido), o RUES nem os anexos III a VI; o que digo sobre o conteúdo dos dois primeiros vem de resumos de pesquisa na web, não do texto oficial. Por isso nenhuma regra está confirmada como vigente e a do art. 80.º pode estar desatualizada. Os índices de impermeabilização foram convertidos por mim a partir do índice de permeabilidade (1 − Ip); o regulamento só fixa o Ip. Os valores em parcela_minima_m2 das regras urbanas são limites ao fracionamento, não áreas mínimas para construir. O regulamento não tem qualquer regra de fogos (nem densidade, nem fogos por lote): a app não pode dar um número de fogos em Sintra a partir do PDM. A análise do código morto é estática (leitura e hash), não foi testada num navegador. A regra rus-turismo-art-112 junta três designações e a rus-ocupacao-turistica guarda o índice como intervalo; ambas pedem tratamento próprio na app."
+}

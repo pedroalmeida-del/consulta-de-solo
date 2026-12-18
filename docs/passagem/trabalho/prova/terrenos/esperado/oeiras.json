@@ -1,0 +1,273 @@
+{
+ "municipio": "oeiras",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "Aviso n.º 19629/2022 (PDM de Oeiras)",
+  "texto": "data/legal-sections/19629-2022-202198163.json"
+ },
+ "notas_gerais": [
+  "Regras conferidas com data/aml-pdm-parameter-rules.json (repo).",
+  "Oeiras não tem índice de prédio no solo urbano: quase todas as capacidades são 'não determinável' de forma legítima."
+ ],
+ "lotes": [
+  {
+   "id": "oeiras-01",
+   "tipo": "urbano habitacional/central",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço central · Áreas consolidadas",
+    "fonte": "CRUS fid 181598 (PDM 2022)"
+   },
+   "regras": {
+    "resposta": "Operação urbanística direta; sem índice de prédio (o IUS é global à UOPG); não prejudicar as características do quarteirão.",
+    "artigos": [
+     "30.º",
+     "65.º",
+     "66.º",
+     "71.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário).",
+    "pedir": "Informação de alvará, Câmara de Oeiras"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: sem índice de prédio; depende da UOPG e do quarteirão."
+   },
+   "estacionamento": {
+    "resposta": "Moradia 1 lugar/100 m² + 50 % dos fogos em lugares públicos; coletiva 1,2 lugares/80 m² (40 % públicos, incluídos).",
+    "artigos": [
+     "68.º"
+    ]
+   },
+   "reuniao_camara": "sim (UOPG)"
+  },
+  {
+   "id": "oeiras-02",
+   "tipo": "urbano equipamento",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Uso especial · Equipamentos consolidados: desporto, recreio, cultura e lazer (Jamor/Fábrica da Pólvora)",
+    "fonte": "CRUS fid 181554"
+   },
+   "regras": {
+    "resposta": "Regime do Complexo Desportivo do Jamor (art. 49.º); não calcular por índice.",
+    "artigos": [
+     "33.º, n.º 5",
+     "49.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: equipamento público."
+   },
+   "estacionamento": {
+    "resposta": "Caso a caso."
+   },
+   "reuniao_camara": "sim"
+  },
+  {
+   "id": "oeiras-03",
+   "tipo": "plano de pormenor",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Atividades económicas · Áreas de estruturação programada, dentro do PP Empresarial de Paço de Arcos",
+    "fonte": "CRUS fid 181625; SNIT idigt 4165"
+   },
+   "regras": {
+    "resposta": "Prevalece o Plano de Pormenor Empresarial de Paço de Arcos (Aviso 3274/2026/2); execução por unidades de execução.",
+    "artigos": [
+     "32.º, n.º 8",
+     "71.º, n.º 1",
+     "PP Empresarial de Paço de Arcos"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "notas": [
+     "Perigosidade baixa em 736 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "PP Empresarial de Paço de Arcos, 1.ª publicação 13-02-2026 (5/5 pontos).",
+    "fonte": "SNIT idigt 4165"
+   },
+   "loteamentos": {
+    "resposta": "Execução do PP por unidades de execução."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem o quadro de parcelas do PP (de 2026, ainda não lido)."
+   },
+   "estacionamento": {
+    "resposta": "O do PP; na falta, art. 68.º."
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "PP muito recente: confirmar se o CRUS de 2022 ainda reflete o plano."
+   ]
+  },
+  {
+   "id": "oeiras-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço agrícola (Estação Agronómica Nacional)",
+    "fonte": "CRUS fid 181597"
+   },
+   "regras": {
+    "resposta": "Usos de investigação, ciência, recreio, cultura, turismo e agricultura; sem habitação.",
+    "artigos": [
+     "27.º",
+     "40.º",
+     "57.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Regime florestal: 'Quinta do Marquês' (mata nacional)",
+     "Servidão do Aeródromo de Cascais (Tires), DR 24/90"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado (terreno do Estado)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "oeiras-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "nota": "Não existe no PDM de Oeiras."
+  },
+  {
+   "id": "oeiras-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "600 m² Espaço central consolidado (urbano); 600 m² solo rústico · Espaços para equipamentos e infraestruturas",
+    "fonte": "CRUS fids 181593 e 181642"
+   },
+   "regras": {
+    "resposta": "Cada parte com o seu regime.",
+    "artigos": [
+     "30.º",
+     "27.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão do Aeroporto de Lisboa (D 48542)",
+     "Servidão da Base Aérea n.º 1"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: duas classes."
+   },
+   "estacionamento": {
+    "resposta": "Moradia 1 lugar/100 m² + 50 % dos fogos em lugares públicos; coletiva 1,2 lugares/80 m² (40 % públicos, incluídos).",
+    "artigos": [
+     "68.º"
+    ]
+   },
+   "reuniao_camara": "recomendada"
+  },
+  {
+   "id": "oeiras-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "1090 m² Espaço verde urbano; 109 m² Espaços habitacionais consolidados",
+    "fonte": "CRUS fids 181526 e 181576"
+   },
+   "regras": {
+    "resposta": "Áreas verdes: só apoio às atividades e equipamentos que mantenham as funções da área.",
+    "artigos": [
+     "19.º",
+     "35.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Aviso 6779/2025/2) em 1090 m²"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Parte verde (1090 m², toda em REN): 0 para uso privado. Parte habitacional consolidada (108 m²): só pela regra das áreas consolidadas e se integrar uma parcela edificável com a vizinha.",
+    "partes": [
+     {
+      "parte": "verde urbano (REN)",
+      "area_m2": 1090,
+      "resposta": "0"
+     },
+     {
+      "parte": "habitacional consolidada",
+      "area_m2": 108,
+      "resposta": "regra da área consolidada (envolvente)"
+     }
+    ],
+    "revisao": "17/12/2026 Claude Opus 5.5 (após auditoria): Era «sim, 0»: a parte consolidada não está em REN e tem regime próprio."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada (duas zonas; parte habitacional pela envolvente)",
+   "capacidade_original": {
+    "determinavel": "sim",
+    "resposta": "0 m² para uso privado."
+   },
+   "reuniao_camara_original": "não"
+  }
+ ]
+}

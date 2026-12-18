@@ -1,0 +1,747 @@
+{
+ "municipio": "cascais",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Cascais, republicação pelo Aviso n.º 20120/2023 (DR 2.ª série n.º 204, 20-10-2023; RCM 118/2023)",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/20120-2023-223078678.json (artigos); Quadro 1 do art. 122.º n.º 9 lido no PDF do SNIT AVISO 20120_2023-RCM 118_2023.pdf (págs. 317-319); PP Estoril-Sol: RCM 144/2006 e Aviso 18302/2019 (SNIT)"
+ },
+ "notas_gerais": [
+  "Texto lido: arts. 4.º, 5.º, 17.º, 25.º, 40.º-B/C/O/P/Q a X, 43.º a 51.º-F, 53.º, 57.º-B, 58.º a 59.º-A, 61.º, 63.º a 65.º, 69.º, 70.º, 75.º, 77.º a 79.º, 118.º e 120.º a 124.º-A. Posterior no SNIT só o Aviso 15687/2024/2 (correção material de plantas e do art. 126.º-G), que não toca estes artigos.",
+  "Quadro 1 do art. 122.º n.º 9: habitação ≤T1 1, T2 2, ≥T3 3, ≥T5 4 lugares/fogo no interior da parcela; estacionamento público (adicional) só em loteamento: ≤30 fogos 1 lugar/fogo; >30 fogos 1 lugar/fogo + estudo de mobilidade; indústria/armazéns 1 ligeiro/100 m² SP e 1 pesado/1 000 m² (mín. 1), sem coluna pública.",
+  "O desconto de REN no índice está no art. 5.º d) e e): área de intervenção e área contabilizável excluem REN e solo rústico (p3 tem 100 % de REN).",
+  "Servidão aeronáutica do aeródromo de Cascais (Tires) e perigosidade de incêndio rural são condicionantes de parecer, não retiram área.",
+  "REN: a carta da REN de Cascais (Aviso 12668/2024/2) tem cobertura vetorial (p3 e p5 têm REN), por isso camada vazia no concelho conta como sem REN na carta; RAN vazia idem. WMS do SNIT em timeout no p7.",
+  "Auditoria 18/12 (Claude Opus 5.5): WMS do SNIT respondeu; p7 confirmado dentro do PP Estoril-Sol (parcela A, fora da Margem); tipologia REN do p3 lida na Carta da REN (SNIT); faixas de salvaguarda do POC-ACE testadas nas camadas da APA (p6 fora)."
+ ],
+ "lotes": [
+  {
+   "id": "cascais-p1",
+   "tipo": "aglomerado rural ou edificação dispersa",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaço de ocupação turística · Espaço de ocupação turística de nível 1 (dentro do Parque Natural de Sintra-Cascais)",
+    "fonte": "CRUS fid 172832 (Solo Rústico - Espaço de Ocupação Turística - Espaço de Ocupação Turística de Nível 1), PDM 2023, depósito 03.11.05/PDM/02/2023/121; arts. 43.º, 58.º, 59.º"
+   },
+   "regras": {
+    "resposta": "Solo rústico não tem vocação edificatória; novas edificações e loteamento interditos (art. 44.º n.os 2 e 3), salvo as obras admitidas em espaço de ocupação turística (n.º 4 d)). No nível 1 as operações em empreendimentos turísticos subordinam-se aos parâmetros dos títulos válidos e eficazes e aos demais IGT (art. 59.º). Habitação não é uso previsto: 0 m² de habitação nova. No PNSC, novas edificações até 2 pisos e 6,50 m (art. 40.º-O n.º 1) com parecer vinculativo do ICNF (art. 40.º-C), e empreendimentos só nas tipologias do art. 40.º-P n.º 2.",
+    "artigos": [
+     "44.º n.os 2 a 4",
+     "58.º",
+     "59.º",
+     "40.º-B",
+     "40.º-C",
+     "40.º-O",
+     "40.º-P"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural de Sintra-Cascais (ICNF/SRUP, DR 8/94) · 100 % do lote: parecer vinculativo do ICNF para obras de construção/demolição fora de perímetros urbanos (art. 40.º-C n.º 1 a)); proibida construção em declive > 25 % (art. 40.º-B b)); fracionamento interdito (40.º-B d)). Nível de proteção (parcial/complementar) não indicado nos factos.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área. Em solo rústico a ocupação observa o PMDFCI (art. 25.º n.º 3)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "POC"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Loteamento interdito em solo rústico (art. 44.º n.º 3 a)); títulos de empreendimento turístico possíveis.",
+    "pedir": "Título/alvará do empreendimento turístico e informação de loteamento anterior à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Habitação: 0 m² de construção nova (uso não admitido; nova edificação interdita). O regulamento não dá índice para o nível 1: usos turísticos seguem os parâmetros dos títulos válidos (art. 59.º), não conhecidos.",
+    "calculo": "n.a. (3500 m²; art. 59.º remete para títulos)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação não aplicável (não admitida). Se existir uso turístico (Quadro 1, art. 122.º n.º 9): apartamentos e aldeamentos turísticos ≤T3 1 lugar/UA, >T3 2 lugares/UA; estabelecimentos hoteleiros 1 lugar/4 UA (+ 50 % da dotação para restauração) e espaço de tomada e largada de passageiros; estudo de mobilidade > 150 UA.",
+    "artigos": [
+     "120.º",
+     "122.º n.º 9 e Quadro 1",
+     "124.º"
+    ]
+   },
+   "reuniao_camara": "sim (capacidade turística depende de títulos válidos e parecer vinculativo do ICNF; habitação não admitida)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "44.º n.º 2",
+     "trecho": "O solo rústico não tem por natureza vocação edificatória"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "44.º n.º 3 c)",
+     "trecho": "As obras de construção de novas edificações;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "59.º",
+     "trecho": "devem subordinar-se aos parâmetros definidos nos títulos que se mantenham válidos e eficazes"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "40.º-C n.º 1 a)",
+     "trecho": "A realização de quaisquer obras de construção ou demolição fora dos perímetros urbanos"
+    }
+   ],
+   "duvidas": [
+    "O tipo de amostra («aglomerado rural») não coincide com a CRUS (ocupação turística nível 1): seguiu-se a CRUS.",
+    "Títulos de empreendimento turístico e nível de proteção do PNSC não conhecidos.",
+    "Existência de edificação legal (ampliação até 20 %, art. 44.º n.º 4 c)) não verificada.",
+    "POPNSC (RCM 1-A/2004) não lido além da integração no PDM."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Proibição de nova edificação habitacional e remissão para títulos (art. 59.º) não reverificadas em profundidade; sem alterações."
+   }
+  },
+  {
+   "id": "cascais-p2",
+   "tipo": "atividades económicas",
+   "area_m2": 1260.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de atividades económicas",
+    "fonte": "CRUS fid 172750 (Solo Urbano - Espaço de Atividades Económicas), PDM 2023, depósito 03.11.05/PDM/02/2023/121; arts. 75.º e 77.º"
+   },
+   "regras": {
+    "resposta": "Indústria, comércio e serviços são usos preferenciais; micrologística compatível (art. 75.º). As operações seguem a morfotipologia dominante (art. 77.º n.º 1 e 63.º n.º 2); sem dominância valem os parâmetros de referência do art. 77.º n.º 2: índice de edificabilidade 0,60 (indústria: índice volumétrico 7 m³/m²), ocupação 0,50, impermeabilização 0,70, fachada 16 m, afastamentos 10 m frente, 5 m tardoz (ou metade da fachada) e laterais 5 m. Cargas e descargas no interior do lote (art. 75.º n.º 4).",
+    "artigos": [
+     "75.º",
+     "77.º",
+     "63.º n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Aeródromo Municipal de Cascais (Tires), DR 24/90 · 100 % do lote: operações urbanísticas sujeitas a parecer prévio da entidade com jurisdição (art. 118.º n.º 4); zona de proteção concreta (altura) não identificada nos factos; não retira área.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "POC"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Só se não houver dominância morfotipológica na envolvente: 756 m² de superfície de pavimento (índice 0,60) e implantação máxima 630 m²; para uso industrial o regulamento aplica índice volumétrico de 7 m³/m², isto é 8 820 m³. Com dominância, vale a envolvente (sem número).",
+    "calculo": "0,60 × 1260 = 756 m²; 0,50 × 1260 = 630 m²; 7 × 1260 = 8 820 m³ (indústria)"
+   },
+   "estacionamento": {
+    "resposta": "Indústria, armazéns e comércio grossista (Quadro 1): ligeiros 1 lugar/100 m² SP; pesados 1 lugar/1 000 m² SP (mínimo 1), no interior da parcela; o quadro não fixa estacionamento público para este uso. Para 756 m²: 8 ligeiros (7,56 arredondado) e 1 pesado. Cargas/descargas no interior do lote (art. 75.º n.º 4). Estudo de mobilidade se > 100 lugares ou > 2 000 m² (art. 120.º n.º 8).",
+    "artigos": [
+     "120.º",
+     "122.º n.º 9 e Quadro 1",
+     "124.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (dominância morfotipológica a apurar, volumetria industrial e parecer da servidão aeronáutica)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "77.º n.º 2 a)",
+     "trecho": "Índice de edificabilidade máximo - 0,60 (no caso específico de uso industrial aplica-se um índice volumétrico de 7 m3/m2)"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "77.º n.º 2 b)",
+     "trecho": "Índice de ocupação de solo máximo - 0,50;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023), PDF SNIT pág. 318",
+     "artigo": "122.º n.º 9 Quadro 1",
+     "trecho": "Ligeiros: 1 lugar/100,00 m² SP;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "118.º n.º 4",
+     "trecho": "estão sujeitas a parecer prévio da entidade com jurisdição sobre as referidas áreas de proteção."
+    }
+   ],
+   "duvidas": [
+    "Dominância morfotipológica da envolvente não avaliada.",
+    "Zona de proteção do aeródromo e DR 24/90 não lidos (altura máxima).",
+    "Se se aplica o índice 0,60 ou o volumétrico de 7 m³/m² ao uso industrial/logístico (micrologística é só compatível).",
+    "Sem subcategoria estratégica na CRUS: art. 79.º não aplicado."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Contas 756 m², 630 m², 8 820 m³ corretas; sem alterações."
+   }
+  },
+  {
+   "id": "cascais-p3",
+   "tipo": "urbano com condicionante",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional",
+    "fonte": "CRUS fid 172125 (Solo Urbano - Espaço Habitacional), PDM 2023; arts. 69.º e 70.º; junto a Espaço Verde de Proteção e Conservação (dist. 0 m)"
+   },
+   "regras": {
+    "resposta": "Habitação dominante (art. 69.º). Segue a morfotipologia dominante (art. 70.º n.º 1, 63.º n.º 2) com área permeável ≥ 40 % (prédio > 600 m²); sem dominância: índice 0,50, ocupação 0,30, impermeabilização 0,60, lote mínimo 300 m², fachada 11 m, afastamentos 3 m frente, 6 m tardoz, 3 m laterais (art. 70.º n.º 2). O índice conta só a área fora de REN e de solo rústico (art. 5.º d), e)): com 100 % de REN a área contabilizável é nula.",
+    "artigos": [
+     "5.º d) e e)",
+     "17.º",
+     "63.º",
+     "69.º",
+     "70.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN · 100 % do lote (Aviso 12668/2024/2): na Carta da REN (SNIT, folha 05) o lote está em «zonas ameaçadas pelas cheias não classificadas» e, na parte nascente/norte, em «margens dos cursos de água». PDM art. 17.º n.º 1: interdita a construção de novas edificações e loteamento/destaque; só reconstrução, ampliação e alteração de edifícios existentes sem aumentar a implantação e com piso acima da cota de máxima cheia (alínea f)); área não contabilizável no índice (art. 5.º e)).",
+     "Servidão aeronáutica · Aeródromo Municipal de Cascais (Tires), DR 24/90 · 100 % do lote: operações urbanísticas sujeitas a parecer prévio da entidade com jurisdição (art. 118.º n.º 4); zona de proteção concreta (altura) não identificada nos factos; não retira área.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "POC"
+    ],
+    "por_confirmar": [
+     "Margem do curso de água: domínio hídrico/servidão (Lei 54/2005), parecer da APA"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova: zona ameaçada pelas cheias da REN (art. 17.º n.º 1 c)) e área REN não contabilizável no índice (art. 5.º e)). Só reconstrução/ampliação/alteração dos edifícios existentes com implantação igual ou inferior à inicial (art. 17.º n.º 1 f)).",
+    "calculo": "0,50 × (875 − 875) = 0 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação, no interior da parcela (art. 122.º n.º 9, Quadro 1): até T1 1 lugar/fogo; T2 2; T3 ou mais 3; T5 ou mais 4 lugares/fogo. Estacionamento público (coluna própria, adicional ao privativo) só em operações de loteamento: até 30 fogos 1 lugar/fogo; acima de 30 fogos 1 lugar/fogo + estudo de mobilidade. Total arredondado para a unidade superior; usos cumulativos; estudo de mobilidade se > 100 lugares ou > 2 000 m² (art. 120.º n.º 8); 10 % velocípedes (mín. 2) a partir de 10 lugares e 5 % motociclos (mín. 2) a partir de 20 (art. 124.º n.os 2 e 3); lugares afetos às frações, não autónomos (art. 120.º n.º 5); dispensa/compensação em casos do art. 123.º.",
+    "artigos": [
+     "120.º",
+     "122.º n.º 9 e Quadro 1",
+     "124.º"
+    ]
+   },
+   "reuniao_camara": "sim (100 % em REN: capacidade depende de confirmação/exclusão da REN e de parecer da CCDR)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "5.º e)",
+     "trecho": "Para o cálculo do índice de edificabilidade não são contabilizáveis as áreas classificadas como solo rústico ou delimitadas como reserva ecológica nacional;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "70.º n.º 2 a)",
+     "trecho": "Índice de edificabilidade máximo - 0,50;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "17.º n.º 1 c)",
+     "trecho": "É interdita a construção de novas edificações;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "17.º n.º 1 f)",
+     "trecho": "É permitida a reconstrução, ampliação e alteração de edifícios existentes, desde que a área de implantação seja inferior ou igual à inicial"
+    }
+   ],
+   "duvidas": [
+    "Implantação dos edifícios existentes no lote (visíveis na base da Carta da REN) não medida.",
+    "Servidão aeronáutica sem zona concreta."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: tipologia de REN desconhecida → zonas ameaçadas pelas cheias + margens dos cursos de água (Carta da REN de Cascais, WMS SDISNITWMSREN_1105_1, legenda ren1105_202024_05_rb_leg)",
+     "regras/capacidade: fundamento passa a art. 17.º n.º 1 c) e f) (interdição expressa de novas edificações) além do art. 5.º e)"
+    ],
+    "nota": "Classe e «nao» com 0 m² mantidos (proibição clara)."
+   }
+  },
+  {
+   "id": "cascais-p4",
+   "tipo": "urbano consolidado",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço central (sem subcategoria histórica na CRUS)",
+    "fonte": "CRUS fid 172713 (Solo Urbano - Espaço Central), PDM 2023; arts. 64.º e 65.º"
+   },
+   "regras": {
+    "resposta": "Habitação, comércio, serviços, turismo, equipamentos, micrologística e indústria compatível (art. 64.º n.º 2). Sem índice fixo: segue as características morfotipológicas dominantes (frente edificada ou quarteirão), número de pisos pela moda, empenas até 18 m, impermeabilização dos logradouros até 70 % (art. 65.º n.º 1 a), 63.º n.os 2 a 4). Só sem dominância valem os parâmetros do art. 65.º n.º 4: índice 0,55, ocupação 0,35, impermeabilização 0,60, lote mínimo 150 m², fachada 13 m.",
+    "artigos": [
+     "63.º",
+     "64.º",
+     "65.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Aeródromo Municipal de Cascais (Tires), DR 24/90 · 787,2 m² (37 %) do lote: operações urbanísticas sujeitas a parecer prévio da entidade com jurisdição (art. 118.º n.º 4); zona de proteção concreta (altura) não identificada nos factos; não retira área.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "POC",
+     "REN: sem incidência na carta da REN de Cascais (Aviso 12668/2024/2, que cobre o concelho: outros terrenos têm REN)"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Até 1 155 m² de superfície de pavimento só se não houver dominância morfotipológica (art. 65.º n.º 4), com implantação máx. 735 m²; com dominância a capacidade resulta de pisos e implantação da envolvente, sem valor no regulamento.",
+    "calculo": "0,55 × 2100 = 1155 m²; 0,35 × 2100 = 735 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação, no interior da parcela (art. 122.º n.º 9, Quadro 1): até T1 1 lugar/fogo; T2 2; T3 ou mais 3; T5 ou mais 4 lugares/fogo. Estacionamento público (coluna própria, adicional ao privativo) só em operações de loteamento: até 30 fogos 1 lugar/fogo; acima de 30 fogos 1 lugar/fogo + estudo de mobilidade. Total arredondado para a unidade superior; usos cumulativos; estudo de mobilidade se > 100 lugares ou > 2 000 m² (art. 120.º n.º 8); 10 % velocípedes (mín. 2) a partir de 10 lugares e 5 % motociclos (mín. 2) a partir de 20 (art. 124.º n.os 2 e 3); lugares afetos às frações, não autónomos (art. 120.º n.º 5); dispensa/compensação em casos do art. 123.º. Na categoria de espaço central o estacionamento público localiza-se em regra na periferia (art. 121.º n.º 4).",
+    "artigos": [
+     "120.º",
+     "121.º n.º 4",
+     "122.º n.º 9 e Quadro 1",
+     "124.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (dominância morfotipológica a apurar pelos serviços e parecer da servidão aeronáutica)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "65.º n.º 4 a)",
+     "trecho": "Índice de edificabilidade máximo - 0,55;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "63.º n.º 2",
+     "trecho": "devem as operações urbanísticas enquadrar-se nas características morfotipológicas dominantes, existentes na envolvente mais próxima"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "65.º n.º 1 a)",
+     "trecho": "Cumprimento do índice de impermeabilidade máximo de 70 % nos logradouros"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1 (PDF SNIT pág. 317)",
+     "trecho": "T2:2 lugares/fogo"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1, coluna Estacionamento Público",
+     "trecho": "Operações de loteamento ≤30 fogos: 1 Lugar/fogo."
+    }
+   ],
+   "duvidas": [
+    "Dominância morfotipológica não avaliada.",
+    "Se o lote tem frente a espaço central histórico (a CRUS diz só «Espaço Central»).",
+    "Zona da servidão aeronáutica (altura) não lida.",
+    "REN, RAN e cheias vazias: confirmar na planta de condicionantes."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Art. 65.º (0,55; 0,35) confirmado; 1 155 m² e 735 m² corretos."
+   }
+  },
+  {
+   "id": "cascais-p5",
+   "tipo": "solo rústico",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaço florestal · Espaço florestal de nível 2",
+    "fonte": "CRUS fid 172400 (Solo Rústico - Espaço Florestal - Espaço Florestal de Nível 2), PDM 2023; arts. 51.º-D e 51.º-F"
+   },
+   "regras": {
+    "resposta": "Nesta subcategoria apenas são admitidas obras de conservação de edificações existentes e legais (art. 51.º-F n.º 3). Novas edificações e loteamento interditos em solo rústico (art. 44.º n.º 3). Habitação nova: não admitida.",
+    "artigos": [
+     "51.º-F n.º 3",
+     "44.º n.os 2 e 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN · 100 % do lote (Aviso 12668/2024/2): construção sujeita ao RJREN; reforça a interdição.",
+     "Perigosidade de incêndio rural · classe Média em 100 % do lote: o art. 25.º n.º 1 considera só alta e muito alta; em solo rústico a ocupação observa o PMDFCI (art. 25.º n.º 3). Condicionante de parecer."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "servidão aeronáutica (camada vazia)",
+     "rodovia/ferrovia/rede elétrica"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Loteamento interdito (art. 44.º n.º 3 a)).",
+    "pedir": "n.a."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova e 0 fogos; só conservação de edificação legal existente.",
+    "calculo": "n.a. (proibição, art. 51.º-F n.º 3)"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável (sem habitação admitida).",
+    "artigos": []
+   },
+   "reuniao_camara": "não (uso proibido; REN e floresta confirmam a interdição)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "51.º-F n.º 3",
+     "trecho": "Nesta subcategoria apenas são admitidas obras de conservação de edificações existentes e legais."
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "44.º n.º 3 c)",
+     "trecho": "As obras de construção de novas edificações;"
+    }
+   ],
+   "duvidas": [
+    "Existência de edificação legal no lote não verificada."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "capacidade.determinavel: sim → nao (BRIEF: uso proibido = «nao» com 0 m² de construção nova)"
+    ],
+    "nota": "Proibição do art. 51.º-F n.º 3 mantida; REN na carta de 2024 confirmada pelos factos."
+   }
+  },
+  {
+   "id": "cascais-p6",
+   "tipo": "urbano consolidado",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional",
+    "fonte": "CRUS fid 172061 (Solo Urbano - Espaço Habitacional), PDM 2023; arts. 69.º e 70.º"
+   },
+   "regras": {
+    "resposta": "Segue a morfotipologia dominante (art. 70.º n.º 1) com área permeável ≥ 25 % (prédio entre 300 e 600 m²). Sem dominância: índice 0,50, ocupação 0,30, impermeabilização 0,60, lote mínimo 300 m², fachada 11 m, afastamentos 3 m frente, 6 m tardoz e 3 m laterais (art. 70.º n.º 2). Na área de intervenção do POC-ACE aplicam-se ainda os arts. 40.º-Q a 40.º-X conforme a faixa (fora das faixas de salvaguarda; na Faixa de Proteção Costeira novas edificações interditas, art. 40.º-T n.º 2 a)).",
+    "artigos": [
+     "63.º",
+     "69.º",
+     "70.º",
+     "40.º-R",
+     "40.º-T"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "POC-ACE «Área de intervenção» · 100 % do lote. Faixas de salvaguarda da APA não incidem: as mais próximas ficam a 43,1 m (litoral de arriba para terra, Nível II), 55,8 m (Nível I) e 82,5 m (para o mar), logo os arts. 40.º-W e 40.º-X não se aplicam e a Margem (50 m a partir da crista da arriba) não deve alcançar o lote. Falta a faixa da Zona Terrestre de Proteção: se Faixa de Proteção Costeira, novas edificações interditas (art. 40.º-T n.º 2 a)); se Faixa de Proteção Complementar, sem interdição de construção (art. 40.º-T n.º 1).",
+     "Servidão aeronáutica · Aeródromo Municipal de Cascais (Tires), DR 24/90 · 100 % do lote: operações urbanísticas sujeitas a parecer prévio da entidade com jurisdição (art. 118.º n.º 4); zona de proteção concreta (altura) não identificada nos factos; não retira área.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "REN: sem incidência na carta da REN de Cascais (Aviso 12668/2024/2, que cobre o concelho: outros terrenos têm REN)"
+    ],
+    "por_confirmar": [
+     "Faixa de Proteção Costeira ou Complementar (Planta de Ordenamento - Regime de Proteção e Salvaguarda da Orla Costeira, sem vetor público)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Até 300 m² de superfície de pavimento e 180 m² de implantação, só se não houver dominância morfotipológica e se o lote não estiver na Faixa de Proteção Costeira do POC-ACE (fora das faixas de salvaguarda: verificado); com dominância, resulta da envolvente.",
+    "calculo": "0,50 × 600 = 300 m²; 0,30 × 600 = 180 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação, no interior da parcela (art. 122.º n.º 9, Quadro 1): até T1 1 lugar/fogo; T2 2; T3 ou mais 3; T5 ou mais 4 lugares/fogo. Estacionamento público (coluna própria, adicional ao privativo) só em operações de loteamento: até 30 fogos 1 lugar/fogo; acima de 30 fogos 1 lugar/fogo + estudo de mobilidade. Total arredondado para a unidade superior; usos cumulativos; estudo de mobilidade se > 100 lugares ou > 2 000 m² (art. 120.º n.º 8); 10 % velocípedes (mín. 2) a partir de 10 lugares e 5 % motociclos (mín. 2) a partir de 20 (art. 124.º n.os 2 e 3); lugares afetos às frações, não autónomos (art. 120.º n.º 5); dispensa/compensação em casos do art. 123.º.",
+    "artigos": [
+     "120.º",
+     "122.º n.º 9 e Quadro 1",
+     "124.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (faixa do POC-ACE por confirmar, dominância morfotipológica e parecer aeronáutico)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "70.º n.º 2 a)",
+     "trecho": "Índice de edificabilidade máximo - 0,50;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "70.º n.º 1 a) ii)",
+     "trecho": "Os prédios, lotes ou parcelas com área superior a 300,00 m2 e até 600,00 m2 devem prever 25 % de área permeável"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1 (PDF SNIT pág. 317)",
+     "trecho": "T2:2 lugares/fogo"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "40.º-T n.º 2 a)",
+     "trecho": "Novas edificações, exceto:"
+    }
+   ],
+   "duvidas": [
+    "Faixa de Proteção Costeira ou Complementar do POC-ACE desconhecida (decide se há construção nova).",
+    "Dominância não avaliada.",
+    "Zona da servidão aeronáutica não lida."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: faixa do POC-ACE desconhecida → fora das faixas de salvaguarda (camadas APA poc-arriba/erosao/galgamento: ≥43,1 m) e Margem improvável; resta Proteção Costeira/Complementar",
+     "regras/citações: art. 40.º-U (Margem) → 40.º-T (Faixa de Proteção Costeira)"
+    ],
+    "nota": "«condicional» mantido; contas 300 m² e 180 m² corretas (art. 70.º n.º 2)."
+   }
+  },
+  {
+   "id": "cascais-p7",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional (CRUS), dentro do PP do Hotel Estoril-Sol, parcela A (espaço de desenvolvimento singular no plano, art. 8.º n.º 1)",
+    "fonte": "CRUS fid 172994 (Solo Urbano - Espaço Habitacional); PP idigt 1023; PDM art. 4.º n.º 1 c) i) k) e n.º 2"
+   },
+   "regras": {
+    "resposta": "O PP (RCM 144/2006, alterado por adaptação ao POC-ACE, Aviso 18302/2019) mantém-se em vigor e prevalece sobre o PDM (art. 4.º n.º 2). Para a parcela A (11 600 m²), onde fica o lote: 30 000 m² de superfície bruta de pavimentos (28 800 m² habitação, 1 200 m² comércio), máx. 150 fogos, 15 pisos acima e 4 abaixo do solo, implantação só na área delimitada na planta (arts. 12.º e 14.º n.º 2). Uso misto habitação/comércio (art. 13.º).",
+    "artigos": [
+     "PP 12.º",
+     "PP 13.º",
+     "PP 14.º n.º 2",
+     "PP 18.º",
+     "PDM 4.º n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "POC-ACE «Área de intervenção» · 100 % do lote, mas fora da Margem delimitada na Planta de Implantação IX do PP (faixa junto à avenida marginal): os arts. 29.º-A e 29.º-B do PP não se aplicam ao lote. Faixas de salvaguarda da APA a 62,6 m (galgamento, Nível I) e 108,9 m (arriba, para o mar).",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área.",
+     "Outras servidões do PP (domínio hídrico, zona de proteção do Forte N.ª Sr.ª da Conceição/Palacete Palmela, Decreto 129/77): possíveis, por confirmar na planta de condicionantes do PP."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA",
+     "ZPE/ZEC/áreas protegidas",
+     "regime florestal",
+     "servidão aeronáutica (camada vazia)",
+     "rodovia/ferrovia/rede elétrica"
+    ],
+    "por_confirmar": [
+     "REN: camada da carta de 2024 vazia no lote (cobertura vetorial do concelho); confirmar na planta de condicionantes do PP"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor para a Reestruturação Urbanística dos Terrenos do Hotel Estoril-Sol e Área Envolvente (RCM 144/2006; alteração por adaptação ao POC-ACE, Aviso 18302/2019), em vigor e listado no art. 4.º n.º 1 k) do PDM: abrange o lote (9 de 9 pontos). O lote fica na parcela A, dentro da área de implantação da Planta de Implantação I; o PP prevalece sobre o PDM (art. 4.º n.º 2).",
+    "fonte": "SNIT WMS sdisnitWMSPP6_1105_1023_1, GetFeatureInfo Limite_do_IGT em 9 pontos e camadas Planta_de_Implantacao_I e IX, 18/12/2026"
+   },
+   "loteamentos": {
+    "resposta": "O PP prevê reestruturação fundiária (perequação, cedências); alvará/operação de loteamento não determinável.",
+    "pedir": "Planta de implantação e quadro síntese do PP, e informação de operação de loteamento/unidade de execução, à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem índice ao lote: os 30 000 m² e 150 fogos são da parcela A inteira (11 600 m²), com implantação fixada em planta; o ortofotomapa do SNIT mostra os edifícios do PP já construídos sobre a parcela. Para um lote de 875 m² não há capacidade própria; o fallback do PDM (0,50 × 875 = 437,5 m²) não se aplica porque o PP prevalece.",
+    "calculo": "n.a. (PP: parcela A 11 600 m²: 30 000 m², 150 fogos; planta de implantação)"
+   },
+   "estacionamento": {
+    "resposta": "PP (art. 18.º e 14.º n.º 2 o)): habitação 2,5 lugares por fogo, comércio 3 lugares por 100 m², mais 100 lugares de uso público adicionais, em cave e fração autónoma, no interior da parcela A; dimensionamento segundo o PDM (art. 122.º n.º 9: T2 2; T3 3 lugares/fogo). O art. 122.º n.º 8 do PDM permite ao interessado optar pelos rácios do PDM se mais exigentes.",
+    "artigos": [
+     "PP 14.º n.º 2 o)",
+     "PP 18.º",
+     "PDM 122.º n.os 8 e 9"
+    ]
+   },
+   "reuniao_camara": "sim (terreno em plano de pormenor: direitos dependem da parcela da planta de implantação e do quadro síntese)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "4.º n.º 2",
+     "trecho": "mantêm-se em vigor e prevalecem sobre as disposições do presente Plano, enquanto não forem alterados, revistos ou suspensos."
+    },
+    {
+     "fonte": "RCM 144/2006",
+     "artigo": "PP art. 14.º n.º 2 n)",
+     "trecho": "Número de fogos (máx.) — 150 fogos;"
+    },
+    {
+     "fonte": "RCM 144/2006",
+     "artigo": "PP art. 18.º n.º 2",
+     "trecho": "Salvaguarda-se a criação adicional de 100 lugares de estacionamento de uso público"
+    }
+   ],
+   "duvidas": [
+    "Capacidade remanescente da parcela A (30 000 m² e 150 fogos) face ao já licenciado não conhecida.",
+    "Quadro síntese anexo à planta de implantação não lido.",
+    "Texto consolidado do PP após o Aviso 18302/2019 só tem artigos alterados."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "planos: presumido no PP (timeout) → confirmado dentro do PP (9/9 pontos) e na parcela A, área de implantação (Planta de Implantação I)",
+     "condicionantes: «construção nova interdita na Margem» → lote fora da Margem da Planta IX; arts. 29.º-A/B do PP não se aplicam",
+     "regras: parâmetros confirmados no art. 14.º n.º 2 do PP (30 000 m², 150 fogos, 15 pisos, 2,5 lugares/fogo, 100 lugares públicos adicionais)"
+    ],
+    "nota": "Capacidade «nao» e reunião «sim» mantidas; estacionamento confirmado (art. 14.º n.º 2 o) e 18.º do PP)."
+   }
+  },
+  {
+   "id": "cascais-p8",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço central (sem subcategoria histórica na CRUS)",
+    "fonte": "CRUS fid 172612 (Solo Urbano - Espaço Central), PDM 2023; arts. 64.º e 65.º"
+   },
+   "regras": {
+    "resposta": "Igual ao p4: morfotipologia dominante (art. 63.º n.os 2 a 4, 65.º n.º 1), logradouros com impermeabilização até 70 %; só sem dominância valem índice 0,55, ocupação 0,35, impermeabilização 0,60, lote mínimo 150 m², fachada 13 m (art. 65.º n.º 4).",
+    "artigos": [
+     "63.º",
+     "64.º",
+     "65.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote: classe não indicada nos factos; o art. 25.º n.º 1 só considera suscetibilidade muito alta e alta e o n.º 3 aplica-se a solo rústico. Condicionante de parecer, sem retirar área."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "POC",
+     "servidão aeronáutica (camada vazia)",
+     "REN: sem incidência na carta da REN de Cascais (Aviso 12668/2024/2, que cobre o concelho: outros terrenos têm REN)"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal de Cascais"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Até 481,25 m² de superfície de pavimento só se não houver dominância morfotipológica (art. 65.º n.º 4), implantação máx. 306,25 m²; com dominância resulta da envolvente.",
+    "calculo": "0,55 × 875 = 481,25 m²; 0,35 × 875 = 306,25 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação, no interior da parcela (art. 122.º n.º 9, Quadro 1): até T1 1 lugar/fogo; T2 2; T3 ou mais 3; T5 ou mais 4 lugares/fogo. Estacionamento público (coluna própria, adicional ao privativo) só em operações de loteamento: até 30 fogos 1 lugar/fogo; acima de 30 fogos 1 lugar/fogo + estudo de mobilidade. Total arredondado para a unidade superior; usos cumulativos; estudo de mobilidade se > 100 lugares ou > 2 000 m² (art. 120.º n.º 8); 10 % velocípedes (mín. 2) a partir de 10 lugares e 5 % motociclos (mín. 2) a partir de 20 (art. 124.º n.os 2 e 3); lugares afetos às frações, não autónomos (art. 120.º n.º 5); dispensa/compensação em casos do art. 123.º. Na categoria de espaço central o estacionamento público localiza-se em regra na periferia (art. 121.º n.º 4).",
+    "artigos": [
+     "120.º",
+     "121.º n.º 4",
+     "122.º n.º 9 e Quadro 1",
+     "124.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (dominância morfotipológica a apurar pelos serviços)",
+   "citacoes": [
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "65.º n.º 4 a)",
+     "trecho": "Índice de edificabilidade máximo - 0,55;"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "63.º n.º 2",
+     "trecho": "devem as operações urbanísticas enquadrar-se nas características morfotipológicas dominantes, existentes na envolvente mais próxima"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1 (PDF SNIT pág. 317)",
+     "trecho": "T2:2 lugares/fogo"
+    },
+    {
+     "fonte": "PDM Cascais (Aviso 20120/2023)",
+     "artigo": "122.º n.º 9 Quadro 1, coluna Estacionamento Público",
+     "trecho": "Operações de loteamento ≤30 fogos: 1 Lugar/fogo."
+    }
+   ],
+   "duvidas": [
+    "Dominância morfotipológica não avaliada.",
+    "Se o lote tem frente a espaço central histórico (CRUS diz só «Espaço Central»).",
+    "REN/RAN/cheias vazias: confirmar na planta de condicionantes."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Art. 65.º (0,55; 0,35) confirmado; 481,25 m² e 306,25 m² corretos."
+   }
+  }
+ ]
+}

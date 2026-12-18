@@ -1,0 +1,184 @@
+{
+ "municipio": "setubal",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento de Taxas e Outras Receitas do Município de Setúbal - 2025 (Aviso 7926/2025/2) + Tabela de Taxas e Outras Receitas atualizada para 2026 (Edital 02/2026/CMS) e para 2027 (Edital 244/2026/CMS)",
+  "publicacao": "Aviso n.º 7926/2025/2, DR 2.ª série n.º 59, 25-03-2025 (AM 28-02-2025). Tabela 2026: Edital 02/2026/CMS (afixado 06-01-2026; em vigor 01-02-2026; art. 69.º n.º 2 do Regulamento: IPC médio anual). Tabela 2027: Edital 244/2026/CMS (afixado 03-12-2026; em vigor 01-01-2027).",
+  "url_oficial": "https://www.mun-setubal.pt/wp-content/uploads/2026/01/tabela-de-taxas-2026-atualizada.pdf",
+  "data_vigor": "Regulamento: dia útil seguinte a 25-03-2025. Tabela 2026: 01-02-2026 (até 31-12-2026 aplicam-se os valores de 2026 desde 01-02; antes, os de 2025). Tabela 2027: 01-01-2027.",
+  "versao_valores_ano": 2026,
+  "notas_atualizacao": "Texto lido: PDF 'Regulamento de Taxas e Outras Receitas 2025' no site da câmara (46 pág., imagem; OCR rapidocr) e Tabela 2026 (PDF com texto). O texto final do regulamento mantém P = 45,00 EUR nos arts. 50.º e 51.º (e 60,75 / 36,00 explícitos: «TRIU_com/serv = 45 x A1 x W x 1,35 = 60,75», «TRIU_ind/arm = 45 x A x W x 0,8 = 36,00»), enquanto a Tabela (2025: 49,50 / 67,00 / 40,00 / 42,50; 2026: 50,70 / 68,65 / 41,00 / 43,55; 2027: 52,55 / 71,15 / 42,50 / 45,15) tem valores ~10% acima: a incoerência P=45 vs tabela persiste no texto final e não foi resolvida pela câmara no texto lido. O preâmbulo diz que os valores da tabela foram atualizados pela inflação e arredondados a múltiplos de 50 cêntimos. A tabela é o valor efetivamente liquidado (item 2.2.2.3 'por cada m2'); o valor do artigo serve de limite inferior."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "Taxa de Realização, Manutenção e Reforço de Infraestruturas Urbanísticas (TRIU)",
+  "formula_texto": "Loteamento (art. 50.º): TRIU = P x A x K; P = 45,00 EUR no texto; K=1 habitação/estacionamento autónomo/arrecadações/usos não discriminados; K1=1,35 comércio, serviços, terciário e equipamentos de exploração privada; K2=0,8 indústria, armazenagem, turismo, equipamentos relevantes; fórmula final com W: TRIU = (P x A x W x K) + (P x A1 x W x K1) + (P x A2 x W x K2) + (P x A3 x W x K3). Edificação fora de loteamento (art. 51.º): TRIU = P x W x A, W1=1 áreas urbanas/urbanizáveis/para-urbanas, W2=0,5 áreas rurais; K3=0,85. Tabela 2026, item 2.2.2.3 (por m2 de área de construção): K 50,70; K1 68,65; K2 41,00; K3 43,55 EUR.",
+  "artigo": "arts. 46.º (base de incidência), 47.º n.º 4, 50.º e 51.º do Regulamento; Tabela 2.2.2.3 e 2.2.5.2",
+  "formula_executavel": {
+   "expr": "TRIU = sum_i( valor_tabela_i * A_i ) * W  (valor_tabela_i da Tabela do ano; texto do artigo: P*K_i*A_i*W com P=45)",
+   "variaveis": {
+    "P": "45 EUR no texto dos arts. 50.º/51.º; a Tabela de 2026 dá 50,70 EUR/m2 para habitação (K); usar a Tabela como valor estimado e o texto como valor mínimo",
+    "A_i": "ABC do uso i (m2), Decreto Regulamentar 9/2009; estacionamento integrado nos mínimos legais é deduzido (art. 50.º n.º 5)",
+    "W": "1 em área urbana, 0,5 em área rural (fora de loteamento)",
+    "K_i": "1; 1,35; 0,8; 0,85"
+   }
+  },
+  "coeficientes": {
+   "K": {
+    "habitacao_e_nao_discriminados": 1,
+    "comercio_servicos_equip_privados": 1.35,
+    "industria_armazenagem_turismo": 0.8,
+    "agricola_pecuaria_aquacultura": 0.85
+   },
+   "W": {
+    "urbano": 1,
+    "rural": 0.5
+   }
+  },
+  "valores_eur_m2": {
+   "tabela_2026_2.2.2.3": {
+    "habitacao_K": 50.7,
+    "comercio_servicos_K1": 68.65,
+    "industria_armazenagem_turismo_K2": 41.0,
+    "agricola_K3": 43.55,
+    "vigor": "desde 01-02-2026"
+   },
+   "tabela_2027_2.2.2.3": {
+    "habitacao_K": 52.55,
+    "comercio_servicos_K1": 71.15,
+    "industria_armazenagem_turismo_K2": 42.5,
+    "agricola_K3": 45.15,
+    "vigor": "a partir de 01-01-2027 (Edital 244/2026/CMS; lido por OCR)"
+   },
+   "tabela_2025_2.2.2.3": {
+    "habitacao_K": 49.5,
+    "comercio_servicos_K1": 67,
+    "industria_armazenagem_turismo_K2": 40,
+    "agricola_K3": 42.5
+   },
+   "texto_art_P45": {
+    "habitacao": 45,
+    "comercio_servicos": 60.75,
+    "industria": 36,
+    "agricola": 38.25
+   }
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Edifícios destinados a primeira habitação própria e permanente (cartão jovem municipal)",
+    "efeito": "redução de 20% do montante das taxas",
+    "artigo": "art. 7.º e nota c) da tabela"
+   },
+   {
+    "condicao": "Zonas ARU Setúbal e ARU Azeitão (pontos 2.2.1 a 2.2.2.2)",
+    "efeito": "incentivo de 50%; isenção para operações PARES e AUGI em divisão de coisa comum",
+    "artigo": "notas c) da tabela 2.2.2"
+   },
+   {
+    "condicao": "Empresas que se instalem na área industrial da Península da Mitrena",
+    "efeito": "redução de 50% da TRIU",
+    "artigo": "nota e) da tabela (deliberação 268/11)"
+   },
+   {
+    "condicao": "TRIU já paga no loteamento sem aumento de ABC/alteração de uso",
+    "efeito": "não é devida novamente",
+    "artigo": "art. 47.º n.º 4"
+   }
+  ],
+  "atualizacao_anual": "Art. 69.º n.º 2 do Regulamento: a Câmara atualiza a Tabela anualmente pela taxa de inflação média anual do INE (setembro); editais 02/2026 (+~2,4%, em vigor 01-02-2026) e 244/2026 (+~3,65%, em vigor 01-01-2027). Valores arredondados a múltiplos de 50 cêntimos no preâmbulo, mas a tabela tem cêntimos.",
+  "incidencia": "Loteamentos, obras de urbanização, edificação (construção, ampliação, alteração com aumento de área ou uso), legalizações; TRIU também na licença parcial (item 2.2.7.2)."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "art. 56.º; Tabela 2.2.2.4, 2.2.5.6 e 2.2.8.1 (2026: 112,65 EUR/m2; 2027: 116,75 EUR/m2)",
+  "formula_texto": "Às TRIU acresce a taxa de compensação pela área não cedida, quantificada na aprovação da operação: valor por m2 de área não cedida, Zonas I, II e III iguais: 110,00 (2025), 112,65 (2026, desde 01-02-2026), 116,75 EUR (2027, desde 01-01-2027).",
+  "formula_executavel": {
+   "expr": "Comp = 112.65 * area_nao_cedida_m2  (2026)",
+   "variaveis": {
+    "area_nao_cedida_m2": "área em falta, quantificada pelos serviços na aprovação (m2)"
+   }
+  },
+  "parametros_cedencia": {
+   "nota": "Parâmetros de cedência não extraídos (PDM de Setúbal / Portaria 216-B/2008)."
+  },
+  "numerario_ou_especie": "Taxa em numerário prevista na tabela; espécie não detalhada no texto lido",
+  "valor_m2_ou_indice": "112,65 EUR/m2 (Zonas I, II e III; 2026)",
+  "fonte_parametros": "PDM de Setúbal (não consultado)",
+  "notas": "AUGI: pagamento por proprietários dos lotes proporcional à capacidade de edificação (art. 56.º n.º 2)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "TRIU: 1000 m2 ABC habitação, zona urbana (W=1), Tabela 2026",
+   "entradas": {
+    "A": 1000,
+    "uso": "habitacao",
+    "W": 1
+   },
+   "esperado_eur": 50700,
+   "calculo_passo_a_passo": "50,70 x 1000 x 1 = 50 700,00 EUR (com P=45 do texto: 45 000)."
+  },
+  {
+   "nome": "TRIU: loteamento 20 fogos x 100 m2 = 2000 m2 habitação, Tabela 2026",
+   "entradas": {
+    "A": 2000,
+    "uso": "habitacao"
+   },
+   "esperado_eur": 101400,
+   "calculo_passo_a_passo": "50,70 x 2000 = 101 400,00 EUR."
+  },
+  {
+   "nome": "Compensação 2026: 500 m2 de área não cedida",
+   "entradas": {
+    "area_nao_cedida": 500
+   },
+   "esperado_eur": 56325,
+   "calculo_passo_a_passo": "112,65 x 500 = 56 325,00 EUR."
+  }
+ ],
+ "incertezas": [
+  "Incoerência P=45 (arts. 50.º/51.º, texto final do regulamento) vs Tabela (2026: 50,70 para habitação): persiste; a Tabela é o valor liquidado na prática (supõe-se), o texto dá 45 x 1,0 = 45 EUR/m2. Mostrar intervalo [45; 50,70] EUR/m2 para habitação ou usar a Tabela com aviso.",
+  "Texto lido do regulamento é o PDF do site da câmara (imagem, OCR) e não o DR; não se obteve o PDF do DR do Aviso 7926/2025/2 (vLex paywall, DR SPA).",
+  "Aplicação de W em loteamento não consta; em edificação fora de loteamento é multiplicativo.",
+  "Valores 2027 lidos por OCR (Edital 244/2026/CMS); valores 2026 lidos do PDF com texto.",
+  "Parâmetros de cedência do PDM não extraídos.",
+  "Nota e) (Mitrena 50 %) exclui processos de regularização; incentivo ARU (nota c) não abrange a TRIU."
+ ],
+ "fontes": [
+  "https://www.mun-setubal.pt/wp-content/uploads/2026/01/tabela-de-taxas-2026-atualizada.pdf",
+  "https://www.mun-setubal.pt/wp-content/uploads/2026/01/Regulamento-e-Tabela-Taxas.pdf",
+  "https://www.mun-setubal.pt/wp-content/uploads/2026/01/Edital-no-02.pdf",
+  "https://www.mun-setubal.pt/wp-content/uploads/2026/12/Tabela-de-Taxas-e-Outras-Receitas-rubricada-pela-Vice.pdf",
+  "https://www.mun-setubal.pt/wp-content/uploads/2026/12/Edital-no-244.pdf",
+  "https://vlex.pt/vid/aviso-n-7926-2025-1075623585",
+  "https://www.mun-setubal.pt/wp-content/uploads/2024/10/009-DAF-DICOR-119-2024-Anexo-Projeto-Regulamento-e-Tabela-Taxas-2025-1.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado",
+  "notas": [
+   "P=45 vs 49,5: a tabela bate com 49,5. Ler texto final do Aviso 7926/2025/2."
+  ],
+  "resolvido": {
+   "data": "2026-12-18",
+   "por": "Claude (subagente)",
+   "itens": [
+    "Texto final do regulamento 2025 (PDF da câmara, OCR) lido: P=45,00 nos arts. 50.º e 51.º, K1=1,35 (60,75) e K2=0,8 (36,00): o texto final mantém P=45; a tabela 2025 (49,5) e 2026 (50,70) continua ~10% acima. Incoerência não resolvida, agora documentada com valores 2026 e 2027.",
+    "Tabela 2026 (Edital 02/2026, vigor 01-02-2026): K 50,70; K1 68,65; K2 41,00; K3 43,55; compensação 112,65 EUR/m2.",
+    "Tabela 2027 (Edital 244/2026, vigor 01-01-2027) registada: 52,55; 71,15; 42,50; 45,15; 116,75."
+   ],
+   "em_falta": [
+    "PDF do DR do Aviso 7926/2025/2",
+    "resolução da incoerência P=45 vs tabela (só a câmara)",
+    "parâmetros de cedência do PDM"
+   ]
+  },
+  "auditoria_2": {
+   "auditor": "Opus",
+   "data": "2026-12-18",
+   "notas": [
+    "Nota e) (Mitrena 50 %) exclui processos de regularização; incentivo ARU (nota c) não abrange a TRIU."
+   ]
+  }
+ }
+}

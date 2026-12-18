@@ -1,0 +1,217 @@
+{
+ "id": "amadora-perimetro",
+ "municipio": "amadora",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -9.218806703234794,
+     38.75643193141238
+    ],
+    [
+     -9.218814891031066,
+     38.75697232188111
+    ],
+    [
+     -9.219620066029288,
+     38.756964839416234
+    ],
+    [
+     -9.219611872163744,
+     38.756424449091135
+    ],
+    [
+     -9.218806703234794,
+     38.75643193141238
+    ]
+   ]
+  ]
+ },
+ "factos": {
+  "area_lote_m2": 4200.0,
+  "crus": [
+   {
+    "fid": 92238,
+    "designacao": "Espaço urbano",
+    "classe": "Solo Urbano",
+    "categoria": "Não Atribuída",
+    "data": "1994-06-22",
+    "deposito": "03.11.15.00/OA-94.PD",
+    "escala": "1/10000",
+    "area_m2": 3284.7
+   },
+   {
+    "fid": 18202,
+    "designacao": "Espaço urbanizável - Misto",
+    "classe": "Solo Urbano (urbanizável – transitório)",
+    "categoria": "Não Atribuída",
+    "data": "1994-06-22",
+    "deposito": "03.11.15.00/OA-94.PD",
+    "escala": "1/10000",
+    "area_m2": 915.3
+   }
+  ],
+  "crus_vizinhas_15m": [],
+  "condicionantes": {
+   "REN (DGT/SRUP)": [],
+   "RAN (DGT/SRUP)": [],
+   "Cheia 100 anos fluvial (APA)": [],
+   "Cheia 100 anos costeira (APA)": [],
+   "Cheia 20 anos (APA)": [],
+   "Cheia 1000 anos (APA)": [],
+   "POC área (APA)": [],
+   "ZPE (ICNF)": [],
+   "ZEC/SIC (ICNF)": [],
+   "Área protegida (ICNF)": [],
+   "AUGI (DGT)": [],
+   "Regime florestal (DGT)": [],
+   "Rede rodoviária nacional": [
+    {
+     "area_m2": 42.0,
+     "atributos": {
+      "designacao": "EN249",
+      "servidao": "Estradas e Caminhos Municipais",
+      "tipologia": "Estrada Nacional",
+      "serv_lei": "DL 222_98"
+     }
+    }
+   ],
+   "Rede ferroviária": [],
+   "Rede elétrica": [],
+   "Servidão aeronáutica": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "AEROPORTO DE LISBOA",
+      "servidao": "AEROPORTOS E AERÓDROMOS",
+      "tipologia": "AERONÁUTICA - SERVIDÃO",
+      "serv_lei": "D 48542"
+     }
+    },
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "Base Aérea Nº 1",
+      "servidao": "AEROPORTOS E AERÓDROMOS",
+      "tipologia": "AERONÁUTICA - SERVIDÃO",
+      "serv_lei": "Decreto n.º 31/2007"
+     }
+    }
+   ],
+   "Defesa militar (zonas)": [],
+   "Perigosidade de incêndio rural": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural"
+     }
+    }
+   ],
+   "Áreas protegidas (SRUP)": [],
+   "ZPE (SRUP)": [],
+   "ZEC (SRUP)": [],
+   "Árvores de interesse público": []
+  },
+  "planos_snit": []
+ },
+ "esperado": {
+  "validacao": "classe, condicionantes, regras, planos, loteamentos, capacidade e estacionamento revistos à mão (Claude Opus 5.5, 17/12/2026, 2 auditorias); artigos marcados «confirmar» não lidos por inteiro",
+  "classe": {
+   "resposta": "3285 m² solo urbano · Espaço urbano (CRUS fid 92238, 1994-06-22) / 915 m² solo urbano (urbanizável – transitório) · Espaço urbanizável - Misto (CRUS fid 18202, 1994-06-22)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "31.º",
+    "57.º a 74.º (unidade operativa)",
+    "32.º (Amadora)"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "Rede rodoviária nacional: 42 m²",
+    "Servidão aeronáutica: todo o terreno (AERONÁUTICA - SERVIDÃO; só limita alturas, parecer ANAC se exceder)",
+    "Perigosidade de incêndio rural (s/ classe): só restringe fora do solo urbano (DL 82/2021, art. 60.º)"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Habitação coletiva: 2 lugares/fogo até 150 m² e abaixo de T4 (mais acima); em loteamento acrescem 2 lugares públicos por fogo e/ou 120 m² de construção.",
+   "artigos": [
+    "43.º e 52.º (Declaração 85/2003)"
+   ]
+  },
+  "reuniao_camara": "recomendada (duas zonas, urbanizável em regime transitório)",
+  "documentos_pedir": [
+   {
+    "doc": "Informação sobre a programação/reclassificação",
+    "a_quem": "Câmara Municipal"
+   }
+  ],
+  "reuniao_origem": "gerada pelo motor scripts/avaliar.py v2 (não é teste independente do motor; validar contra os lotes escritos à mão)"
+ },
+ "esperado_automatico_original": {
+  "validacao": "automatica (factos CRUS/REN/RAN/APA/ICNF/SRUP/SNIT reproduzíveis; artigos copiados dos lotes validados à mão com a mesma designação) — falta leitura humana",
+  "classe": {
+   "resposta": "3285 m² solo urbano · Espaço urbano (CRUS fid 92238, 1994-06-22) / 915 m² solo urbano (urbanizável – transitório) · Espaço urbanizável - Misto (CRUS fid 18202, 1994-06-22)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "31.º",
+    "57.º a 74.º (unidade operativa)",
+    "32.º (Amadora)"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "Rede rodoviária nacional: 42 m²",
+    "Servidão aeronáutica: 8400 m²",
+    "Perigosidade de incêndio rural: 4200 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Habitação coletiva: 2 lugares/fogo até 150 m² e abaixo de T4 (mais acima); em loteamento acrescem 2 lugares públicos por fogo e/ou 120 m² de construção.",
+   "artigos": [
+    "43.º e 52.º (Declaração 85/2003)"
+   ]
+  },
+  "reuniao_camara": "recomendada (perímetro sobre limite de classe/categoria)"
+ },
+ "revisao": [
+  "servidão aeronáutica: área 8400 m² > terreno (camadas sobrepostas) → «todo o terreno»",
+  "regras: «57.º a 74.º (unidade operativa)» mantido mas por confirmar: não há camada de unidades operativas para verificar se o perímetro está numa.",
+  "reunião: «recomendada (perímetro sobre limite de classe/categoria)» → «recomendada (duas zonas, urbanizável em regime transitório)»"
+ ]
+}
