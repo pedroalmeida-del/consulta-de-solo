@@ -2709,7 +2709,7 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
   // Reviewed article references; exact zone matching only, no automatic building capacity.
   const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","moita","odivelas","oeiras","sesimbra","sintra","vila franca de xira"]);
   // A assinatura por concelho liga cada versão do site ao catálogo que foi testado com ela.
-  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"d0f893a8800e6dd67e714d82eba8aa093ff6f1b79802762c6f7ca67585d46e9d","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"063f491cdceb33f1e5a259932a82321b6a64384ea05dd7e014ab6fd014015302","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
+  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"0c8ee51ed3671932658221f414551ec5818fb1546658b45172ee79679e59a77e","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"82c090aabd8ff2081c952ec0b7e15597588f3e3477cc9d5141d76a505cd10d91","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
   let lpAdditionalRulesPromise=null,lpRuleData=null;
   function lpLoadAdditionalRules(retry=false){
     if(lpAdditionalRulesPromise)return lpAdditionalRulesPromise;
@@ -6918,7 +6918,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(H.top==="mp"){sim.push("Há medidas preventivas ou suspensão de plano na área.");doc("Câmara Municipal","Aviso das medidas preventivas, planta, prazo e informação sobre a pretensão");}
    if(H.top==="alvara?"){sim.push("O terreno pode pertencer a um loteamento e o lote não está confirmado.");doc("Câmara Municipal","Alvará de loteamento, aditamentos e planta de síntese");}
    if(H.top==="alvara"){doc("Câmara Municipal","Certidão do alvará, aditamentos e planta de síntese");if((c.hits||[]).some(h=>h.d.scope==="lot"&&h.features.some(f=>lpEmptyLotValues(f.properties||{}))))rec.push("O lote não tem parâmetros publicados: confirmar no alvará o que vale para o lote.");}
-   if(H.top==="pp"||H.top==="pu"){doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");if(lpPlanBare(c).length)rec.push("Há um plano de pormenor ou de urbanização em vigor cujas regras a app ainda não tem.");
+   if(H.top==="pp"||H.top==="pu"){doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");if(lpPlanBare(c).length||lpPlanParams.d&&lpPlanIds(c).some(id=>!lpPlanParams.d[id]))rec.push("Há um plano de pormenor ou de urbanização em vigor cujas regras a app ainda não tem.");
+     // O plano tem regras por zona e a app não tem a planta do plano: a zona do terreno só se confirma na planta (prova cega de 18/12/2026, regra geral).
+     else if(lpPlanRules(c).some(r=>r.zonas.length>1))rec.push("O plano tem regras diferentes por zona e a app não tem a sua planta: confirme em que zona do plano fica o terreno.");
      // Terreno atravessado pelo limite do plano: uma parte segue o plano e outra o PDM (prova de 18/12/2026, setubal-09).
      const ph=(c.hits||[]).filter(h=>lpPlanKind(h)&&Number.isFinite(h.area)),pa=ph.length&&total>0?Math.max(...ph.map(h=>h.area))/total:null;
      if(pa!==null&&!allBare&&pa>=.05&&pa<=.95&&pa*total>=20&&(1-pa)*total>=20)rec.push("O limite do plano atravessa o terreno: uma parte segue o plano e a outra o PDM.");}
@@ -6956,6 +6958,18 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        const hc=(()=>{try{return typeof lpHardCenario==="function"?lpHardCenario(dom.p,c):null;}catch{return null;}})();
        if(hc?.reuniao){(hc.reuniao.nivel==="sim"?sim:rec).push(hc.reuniao.motivo);if(hc.reuniao.doc)doc("Câmara Municipal",hc.reuniao.doc);}
        if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
+       // Regras gerais da prova cega de 18/12/2026 (sem afinar a casos): núcleo histórico, regra sem índice que remete para a envolvente, solo urbanizável.
+       if(m!=="almada"&&/histori|nucleos? antigos?|centros? antigos?/.test(d)&&!bare(dom))rec.push("Núcleo ou centro histórico: a Câmara aprecia caso a caso a integração (alinhamentos, cérceas, volumetria e materiais).");
+       if(isUrban&&!bare(dom)&&!/equipament|uso especial|atividades economicas|industri|logistic/.test(d)&&!rec.some(x=>/envolvente|art\. 123\.º/.test(x))){
+         const rule=(()=>{try{if(!lpRuleData||!lpAdditionalMunicipalities.has(m))return null;const x=lpAdditionalRuleMatches(lpRuleData,m,[dom.p?.designacao_no_plano,dom.p?.categoria_2021],dom.p?.classe_2021);return x.length===1?x[0]:null;}catch{return null;}})();
+         // Índice só de loteamento não conta quando a regra remete a edificação para a envolvente (ex.: Loures, art. 65.º, n.º 1).
+         const cen=hc||rule?.cenario||null,hasIdx=o=>(Array.isArray(o?.indice)&&o.indice[1]>0&&!(o.loteamento&&rule?.envolvente))||Array.isArray(o?.indiceAlternativo)||o?.ocupacao>0&&(o?.pisos>0||o?.implMax>0),lvl=rule?.cenarioPorNivel?Object.values(rule.cenarioPorNivel):[];
+         const txt=amlNorm(JSON.stringify([rule?.metrics||[],rule?.conditions||""]));
+         const noIdx=!hasIdx(cen)&&!lvl.some(hasIdx)&&!(cen?.areaMax>0)&&!(rule?.metrics||[]).some(([k,v])=>!/^loteamento/.test(amlNorm(k))&&/indice|coeficiente|area de construcao|\bi[ue]s?\b/.test(amlNorm(k+" "+v))&&/\d/.test(String(v)));
+         const env=!!(cen&&(cen.pisosPelaEnvolvente||cen.implantacaoLivre||cen.condicaoBase==="sem_dominancia_morfotipologica"))||!!rule?.envolvente||/valor modal|\bmoda\b|cerceas? dominantes?|volumetria dominante|morfotipolog|pela envolvente/.test(txt);
+         if((cen||rule)&&noIdx&&env)rec.push("A regra do PDM não fixa índice: a área de construção resulta da envolvente (cérceas, alinhamentos, volumetria), que a Câmara aprecia.");
+       }
+       if(/(?<!nao )urbanizavel/.test(amlNorm(dom.p?.classe_2021||"")+" "+d)&&!bare(dom))rec.push("Solo urbanizável em regime transitório: a urbanização depende, em regra, de plano ou unidade de execução; confirme o enquadramento na Câmara.");
      }}
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||""))
      // Com proibição total na regra (p. ex. Sesimbra, art. 17.º: nenhuma construção enquanto não afeto ao equipamento) a resposta é fixa: não sobe a reunião (auditoria de 18/12/2026, sesimbra-02).
@@ -6980,6 +6994,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(c.pending||c.classificationPending)return "A ficha foi gerada antes do fim da consulta.";
    if(lpCadMismatch(c))return "A área do cadastro difere da área medida.";
    if(c.residuals?.length)return "Uma pequena interseção pode alterar a regra aplicável.";
+   {const b=lpBlockingCover(c);if(b)return b+": estes regimes interditam construir, salvo as exceções da lei (RJREN, art. 20.º; RAN, art. 21.º), por isso a ficha não dá o teto da regra. Confirme a exclusão ou o uso admitido antes de contar com área de construção.";}
    if(!c.zones.length||!c.complete)return "Falta confirmar a classificação de toda a seleção.";
    if(c.zones.some(z=>z.versionUnique===false))return "A cartografia devolveu versões ou limites incompatíveis.";
    if(c.zones.length>1)return "Cada zona pode ter regras diferentes. Calcule a área de construção separadamente.";
@@ -8116,7 +8131,33 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  // As contas são do motor único (lpMotor.programa e lpMotor.lugares) sobre o teto que a ficha dá. É uma simulação, nunca o número de fogos autorizado.
  // 35 m² de cave por lugar, com rampa e circulação (30 é o mínimo legal em vários regulamentos; casos reais deram 33 a 39 m²).
  const lpSimAreas={T0:50,T1:70,T2:95,T3:115,T4:135},lpSimM2Lugar=35,lpSim={token:"",t:"T2",pisos:null,caves:2,impl:.3,base:null,result:null,seq:0};
- let lpParkTable=null;
+ let lpParkTable=null,lpTaxTable=null;
+ // Taxa de infraestruturas (TRIU/TMU) por concelho: só há número onde a taxa de habitação é um valor por m² de construção (data/aml-taxas.json); nos outros, a ligação ao regulamento.
+ function lpTaxLoad(){return lpTaxTable||(lpTaxTable=fetch("./data/aml-taxas.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpTaxTable=null;return null;}));}
+ // Rampa da cave: cerca de 20 m de rampa a 15 % para vencer um piso, mais um patamar de 3 m (REUMS de Setúbal, arts. 39.º e 40.º; regras parecidas noutros regulamentos).
+ // Os 35 m² por lugar já incluem rampa e acessos: não se desconta nada. Só se avisa quando o terreno parece curto ou estreito demais para a rampa caber.
+ function lpSimDims(c){
+   const g=c?.geometry||c?.parcel?.geometry,rings=g?.type==="Polygon"?[g.coordinates[0]]:g?.type==="MultiPolygon"?g.coordinates.map(x=>x[0]):[];if(rings.length!==1)return null;
+   const r=rings[0],lat=r[0][1]*Math.PI/180,k=111320*Math.cos(lat),xy=r.map(([x,y])=>[x*k,y*110540]);let A=0,P=0;
+   for(let i=1;i<xy.length;i++){A+=xy[i-1][0]*xy[i][1]-xy[i][0]*xy[i-1][1];P+=Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]);}
+   A=Math.abs(A)/2;const h=P/2,d=h*h-4*A;if(!(A>0)||d<0)return {long:Math.sqrt(A),short:Math.sqrt(A)};const L=(h+Math.sqrt(d))/2;return {long:L,short:A/L};
+ }
+ function lpSimRampNote(dims,caves){
+   if(!dims||!(caves>0))return "";
+   if(dims.long<23||dims.short<6)return "Rampa da cave: o terreno parece "+(dims.short<6?"estreito":"curto")+" para a rampa (cerca de 20 m a 15 % por piso de cave, mais um patamar de 3 m, e pelo menos 3 m de largura, 6 m em dois sentidos). Confirme com o projetista se cabe; sem rampa, a alternativa é um elevador de automóveis ou lugares à superfície.";
+   return "";
+ }
+ // Cedências pelo quadro do PDM (Setúbal, art. 157.º, n.º 2, na redação do Aviso 24171/2026): fora de PP ou UE com perequação, em loteamento e operações de impacte relevante.
+ function lpSimCedencia(r,base){
+   const c=base.cedPdm;if(!c||!(r.abc>0))return "";const v=Math.round(r.abc*c.m2/100);
+   return "Se for loteamento ou operação de impacte relevante: cedência de "+c.m2+" m² por 100 m² de construção ("+c.area+"), cerca de "+v.toLocaleString("pt-PT")+" m² para espaços verdes, equipamentos ou habitação pública ("+c.ref+"). A construção existente a demolir pode ser deduzida; quando não se cede no terreno, em regra paga-se compensação (REUMS e RTORMS).";
+ }
+ function lpSimTax(r,base){
+   const t=base.tax;if(!t)return null;const eur=n=>Math.round(n/10)*10,f=n=>n.toLocaleString("pt-PT"),abc=r.abc;
+   if(Array.isArray(t.eur_m2)&&abc>0){const [a,b]=t.eur_m2.map(x=>eur(x*abc)),v=a===b?f(a)+" €":f(a)+" a "+f(b)+" €";
+     return {value:v,text:"Taxa de infraestruturas (estimativa): "+v+" ("+t.eur_m2.map(x=>x.toLocaleString("pt-PT")).filter((x,i,l)=>l.indexOf(x)===i).join(" a ")+" €/m² × "+f(Math.round(abc))+" m², tabela de "+t.ano+"). "+(t.nota?t.nota+" ":"")+"O valor final é liquidado pela Câmara: a base (caves, estacionamento, construção existente a deduzir) e as reduções e isenções dependem do regulamento e não estão aplicadas."};}
+   return {value:"",text:"Taxa de infraestruturas: depende de coeficientes do regulamento municipal ("+(t.artigo||"tabela de taxas")+"); peça a estimativa à Câmara."};
+ }
  function lpParkLoad(){return lpParkTable||(lpParkTable=fetch("./data/aml-estacionamento.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpParkTable=null;return null;}));}
  // Conta pura do cenário: base {abcMax, implRegra, pisosMax, fogosMax, area}, escolha {t, pisos, caves, impl}, conc = linha do concelho na tabela do estacionamento.
  function lpSimCompute(base,pick,conc){
@@ -8159,6 +8200,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const pc=lpSimCavesLine(r,pick);if(pc)rows.push(["Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves",pc]);
    const pt=(r.porTipo||[]).filter(x=>x.porFogo);
    if(pt.length)rows.push(["Lugares que a regra pede por fogo",pt.map(x=>x.t+": "+lpSimPerFogo(x)).join(" · ")+(pt.some(x=>x.porFogo.porArea)?" (por m² de construção; por fogo com "+pt.map(x=>x.area).join("/")+" m²)":"")+(r.regs?.length?" ("+r.regs.join("; ")+")":"")]);
+   {const rn=lpSimRampNote(base.dims,pick.caves);if(rn)rows.push(["Rampa da cave",rn.replace(/^Rampa da cave: /,"")]);}
+   {const ce=lpSimCedencia(r,base);if(ce)rows.push(["Cedências (se for loteamento ou impacte relevante)",ce.replace(/^Se for loteamento ou operação de impacte relevante: /,"")]);}
+   {const tx=lpSimTax(r,base);if(tx)rows.push(["Taxa de infraestruturas",tx.text.replace(/^Taxa de infraestruturas(?: \(estimativa\))?: /,"")]);}
    if(r.porTipo?.length)rows.push(["Fogos por tipologia neste cenário",r.porTipo.filter(x=>x.fogos!==null).map(x=>x.t+": "+x.fogos).join(" · ")]);
    return rows;
  }
@@ -8213,6 +8257,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    right.append(lpSimTipTable(r,pick));
    {const pc=lpSimCavesLine(r,pick);if(pc)right.append(lpEl("p","lp-sim-range","Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves: "+pc+"."));}
    right.append(lpEl("p","lp-sim-limit","O que limita: "+lpSimLimit(r,pick)));
+   {const rn=lpSimRampNote(b.dims,pick.caves);if(rn)right.append(lpEl("p","lp-note lp-sim-pending",rn));}
+   {const ce=lpSimCedencia(r,b);if(ce)right.append(lpEl("p","lp-note",ce));}
+   {const tx=lpSimTax(r,b);if(tx){const p=lpEl("p","lp-note",tx.text+" ");if(b.tax?.url&&/^https:\/\//.test(b.tax.url)){const a=lpEl("a","lp-src","Regulamento ↗");a.href=b.tax.url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);}right.append(p);}}
    if(b.pending?.length)right.append(lpEl("p","lp-note lp-sim-pending","Por confirmar antes de usar: "+b.pending.map(x=>x.replace(/\.$/,"")).join("; ")+"."));
    const reg=b.conc?.regulamento;
    if(reg?.url&&/^https:\/\//.test(reg.url)){const p=lpEl("p","lp-note","Estacionamento: ");const a=lpEl("a","lp-src",(reg.designacao||"regulamento").split(" (")[0]+" ↗");a.href=reg.url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);right.append(p);}
@@ -8249,7 +8296,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const my=++lpSim.seq;let inputs=null,host=document.createElement("div");lpSim.result=null;
    if(lpSim.token!==c.token){Object.assign(lpSim,{token:c.token,t:"T2",pisos:null,caves:2,ced:"nao",impl:.3,base:null,result:null,touched:null});lpSimRender();}
    try{inputs=lpReportInputs(c);if(!inputs)throw Error("dados");await lpBuildReport(c,{...inputs,silent:true,scenario:null},host);}catch{host=null;}
-   const table=await lpParkLoad();
+   const [table,taxes]=await Promise.all([lpParkLoad(),lpTaxLoad()]);
    if(my!==lpSim.seq||lpReportCurrent()?.token!==c.token)return;
    const th=host?.lpTheory,z=host?.lpZonal,area=Number(inputs?.area)||c.total,pend=host?.lpPending||[];
    let base;
@@ -8264,7 +8311,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    else if(z&&z.complete&&z.total>0)base={abcMax:z.total,implRegra:null,pisosMax:z.pisos||null,fogosMax:z.fogos,area};
    else base={none:(host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent||"A regra não dá, por si só, uma área de construção para este terreno.")+" Por isso não há simulação de fogos: a ficha diz o que falta e a quem pedir."};
    if(!base.none){
-     const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;
+     const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;base.tax=taxes&&m?taxes[m]||null:null;base.dims=c.point?null:lpSimDims(c);
+     {const zs=c.zones||[],d=zs.length===1?amlNorm(zs[0].p?.designacao_no_plano||""):"",plan=(c.hits||[]).some(h=>lpPlanKind(h));
+      if(m==="setubal"&&!plan&&/espacos? (habitaciona|centra)/.test(d)&&/consolidad|a consolidar/.test(d))base.cedPdm={m2:/a consolidar/.test(d)?60:50,area:/a consolidar/.test(d)?"área a consolidar":"área consolidada",ref:"PDM de Setúbal, art. 157.º, n.º 2"};}
      base.parkWhy=!table?"falha":!m?"varios":base.conc?"":"sem-regra";base.pending=pend;base.key=lpSimKey(inputs);
      // Pisos da envolvente (LiDAR) só quando a regra do PDM remete a altura para a envolvente: por defeito os dominantes, seletor até ao mais alto que a regra admite.
      // Quando a regra fixa pisos ou índice, vale a regra e a envolvente não entra no cálculo.
@@ -8433,7 +8482,26 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  // O cenário só aparece com classificação inequívoca e sem título ou instrumento específico identificado; o resto fica listado como pendente.
  // Servidão ou terreno militar sobre o terreno: nem o cenário aritmético aparece, porque a servidão pode proibir a construção (prova comparativa de 18/12/2026).
+ // REN ou RAN em pelo menos metade do solo edificável (ou no ponto): os regimes interditam construir, salvo as exceções legais
+ // (RJREN art. 20.º; RAN art. 21.º), por isso nenhum teto da regra aparece até se confirmar a exclusão ou o uso admitido.
+ // As camadas somam-se (limite superior, do lado da cautela) e medem-se como na reunião: espaços verdes, de proteção e infraestruturas não contam.
+ // As zonas inundáveis ficam fora: em solo urbano o regime é de edificação condicionada (cota, caves), não de interdição geral (auditoria de 18/12/2026).
+ function lpBlockingCover(ctx){
+   const zones=ctx?.zones||[],total=ctx?.point?null:ctx?.total;let sum=0,any=false;
+   for(const h of ctx?.hits||[]){
+     if(lpReportKind(h)!=="restriction"||h.d?.renChange==="Exclusao"||h.d?.linear||lpRenExcluded(h))continue;
+     if(!/\bren\b|\bran\b/.test(amlNorm(h.d?.label||"")))continue;
+     any=true;if(Number.isFinite(h.area))sum+=h.area;
+   }
+   if(!any)return null;
+   if(ctx.point)return "REN ou RAN no ponto escolhido";
+   const bare=z=>/verde|recreio e lazer|protec+ao e enquadramento|infraestrutur|estuario|plano de agua|nao classificad/.test(amlNorm(z.p?.designacao_no_plano||"")),bareArea=zones.filter(bare).reduce((a,z)=>a+(Number.isFinite(z.area)?z.area:0),0),build=total-bareArea;
+   if(!(total>0)||!(build>0))return null;
+   const s=Math.min(1,Math.max(0,sum-bareArea)/build);
+   return s>=.5?"REN ou RAN em "+Math.round(s*100)+" % do solo edificável":null;
+ }
  function lpRuleTheoryGate(ctx,area,dateConflict,multi=false,theory=null){
+   if(lpBlockingCover(ctx))return null;
    const g=lpInterpretGate(ctx,{area}),hard=/Classificação ou versão|Regra aplicável por identificar|Regras do PDM por confirmar|Interseção residual|Cartografia anterior|Área declarada diverge/;
    const older=(ctx.zones||[]).some(z=>{const v=lpLegalVersion(z.p||{});return !!(v.latest&&v.date&&v.date<v.latest);});   if(dateConflict||lpHierarchy(ctx).suppressPdm||g.reasons.some(x=>hard.test(x)&&!(/Cartografia anterior/.test(x)&&(!older||theory?.cartaMunicipal))&&!(multi&&/Classificação ou versão/.test(x)&&ctx.complete&&ctx.zones.length>1&&!ctx.zones.some(z=>z.versionUnique===false)))||ctx.lotOrigin||ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>/^militars?$/.test(h.d?.id||"")&&lpReportKind(h)==="restriction"||["instrument","procedure"].includes(lpReportKind(h))&&(["proposedLot","operation","commitment","cession"].includes(h.d?.scope)||(theory?.comReconversao?/licen|\bpip\b|informacao previa/:/augi|licen|\bpip\b|informacao previa|reconvers/).test(amlNorm(h.d?.label||"")))))return null;
    // Unidade operativa, área de reabilitação, AUGI ou procedimento que não suspende o PDM: o teto da regra aparece, com o instrumento à cabeça do que falta confirmar (prova de 18/12/2026).
@@ -10466,6 +10534,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // As fontes do processo precedem as cópias herdadas pelo lote, mesmo se o SIG dos lotes responder primeiro.
    const permitHits=instruments.filter(h=>lpReportIsPermit(h.d)).sort((a,b)=>Number(a.d.id==="plotes")-Number(b.d.id==="plotes")),otherInstruments=instruments.filter(h=>!lpReportIsPermit(h.d));
    if(permitHits.length){renderHits("Alvarás e loteamentos incidentes",permitHits);report.append(lpEl("p","lp-r-small","Confirmar vigência do título e correspondência ao prédio."));}if(otherInstruments.length)renderHits("Outros instrumentos específicos",otherInstruments);renderHits("Condicionantes",restrictions,true);for(const l of lpCoverageLines(lpCoverage(ctx,typeof layers!=="undefined"?layers:[])))report.append(lpEl("p","lp-r-small",l));if(!ctx.point&&restrictions.filter(h=>h.clippedGeometry).length>1){let union=null;try{union=lpRestrictionUnion(await turfLoad(),ctx);}catch{}if(union){const item=lpEl("div","lp-r-item");lpReportTable(item,[["Área com incidências (união"+(union.partial?", parcial":"")+")",m2(union.area)+" ("+fmt(union.area/ctx.total*100)+"%)"],["Área sem estas incidências devolvidas",m2(union.remaining)]]);item.append(lpEl("p","lp-r-small","Não corresponde a área edificável; cada restrição exige análise do regime."));report.append(item);}}if(contextHits.length){renderHits("Enquadramento e procedimentos a acompanhar",contextHits);}
+   // As regras dos planos entram na resposta da reunião: carregam-se antes (sem elas, um plano com zonas parecia não ter regras por resolver).
+   if(lpPlanIds(ctx).length)await lpPlanParamsLoad().catch(()=>null);
    {const m=lpMeeting(ctx,decision);if(m){report.lpMeeting=m;const box=lpEl("div","lp-meeting");box.append(lpEl("strong","","Reunião na Câmara: "+m.label),lpEl("p","lp-r-small",(m.reasons.length?m.reasons.join(" ")+" ":"")+m.text));box.append(lpEl("strong","","Documentos a pedir"));for(const l of lpMeetingDocList(m))box.append(lpEl("p","lp-r-small",l));capacity.append(box);}}
    capacity.append(lpEl("h2","","Capacidade construtiva / programa"));
    if(lpPlanIds(ctx).length){await lpPlanParamsLoad();for(const r of lpPlanRules(ctx)){capacity.append(lpEl("strong","",r.nome+" · regras por zona"));lpReportTable(capacity,lpPlanRuleRows(r));capacity.append(lpEl("p","lp-r-small",lpPlanRuleNote(r)));}

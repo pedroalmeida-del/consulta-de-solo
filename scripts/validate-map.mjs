@@ -28,16 +28,21 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
  for(const x of flagged){assert.equal(x.automaticCapacity,false,x.id);assert.match(x.envolvente.basis,/^Art\. \d+\.º/u);assert(x.article.includes(x.envolvente.basis.match(/\d+\.º/u)[0])||/–/u.test(x.article),x.id);
   if('maxFloors' in x.envolvente)assert(Number.isInteger(x.envolvente.maxFloors)&&x.envolvente.maxFloors>0);}}
 // Cenário pela regra: só valores conferidos regra a regra, que também constam do que a ficha mostra.
-{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,65);
+{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,66);
  for(const x of withScenario){const c=x.cenario,shown=x.metrics.map(m=>m.join(' ')).join(' · '),has=n=>shown.includes(String(n).replace('.',','));
   assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id);assert.equal(typeof c.loteamento,'boolean',x.id);
-  assert(c.indice||c.ocupacao||c.areaMax,x.id);if('volumetrico' in c)assert(c.volumetrico>0&&has(c.volumetrico+' m³/m²'),x.id+' volume fora das métricas');if('impermeabilizacao' in c)assert(c.impermeabilizacao>0&&c.impermeabilizacao<=1&&has(c.impermeabilizacao.toFixed(2)),x.id+' impermeabilização');if(c.recomendacao)assert(/recomend/iu.test(shown+' '+x.scope),x.id+' recomendação');if('areaMax' in c)assert(c.areaMax>=30&&has(c.areaMax),x.id+' teto');
+  // Sem índice, ocupação nem teto, só a regra que remete a altura para a envolvente (pisos pelo LiDAR, assumidos), com a implantação pela impermeabilização ou simulada; a remissão tem de constar da regra.
+  const envOnly=!!c.pisosPelaEnvolvente&&(c.implPelaImpermeabilizacao&&c.impermeabilizacao>0||!!c.implantacaoLivre)&&(!!x.envolvente||/dominante|média|modal/iu.test(shown+' '+x.conditions));
+  assert(c.indice||c.ocupacao||c.areaMax||envOnly,x.id);if('volumetrico' in c)assert(c.volumetrico>0&&has(c.volumetrico+' m³/m²'),x.id+' volume fora das métricas');if('impermeabilizacao' in c)assert(c.impermeabilizacao>0&&c.impermeabilizacao<=1&&has(c.impermeabilizacao.toFixed(2)),x.id+' impermeabilização');if(c.recomendacao)assert(/recomend/iu.test(shown+' '+x.scope),x.id+' recomendação');if('areaMax' in c)assert(c.areaMax>=30&&has(c.areaMax),x.id+' teto');
   if(c.indice){assert(c.indice[1]>0&&c.indice[1]<=5,x.id);assert(has(c.indice[1])||has(c.indice[1].toFixed(2))||has(c.indice[1].toFixed(1)),x.id+' índice fora das métricas');}
   if('ocupacao' in c)assert(c.ocupacao>0&&c.ocupacao<=1&&(has(Math.round(c.ocupacao*100)+'%')||has(c.ocupacao)||has(c.ocupacao.toFixed(2))),x.id+' ocupação');
   if('pisos' in c)assert(Number.isInteger(c.pisos)&&has(c.pisos),x.id+' pisos');
   if('densidade' in c)assert(c.densidade>0&&has(c.densidade),x.id+' densidade');
   assert(Array.isArray(c.usos)&&c.usos.length&&c.usos.every(u=>['habitacao','comercio / servicos','industria / logistica','turismo','outro / a definir'].includes(u)),x.id+' usos');
   if('base' in c)assert(['bruta','lote','categoria'].includes(c.base),x.id);}}
+// Cenários por nível do núcleo (Mafra): as mesmas exigências mínimas de cada cenário.
+for(const x of r.rules.filter(x=>x&&x.cenarioPorNivel))for(const [lv,c] of Object.entries(x.cenarioPorNivel)){assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id+' '+lv);assert.equal(typeof c.loteamento,'boolean',x.id+' '+lv);
+ assert(c.indice||c.ocupacao||c.areaMax||c.pisosPelaEnvolvente&&c.implantacaoLivre&&c.alturaMax>0,x.id+' '+lv);assert(Array.isArray(c.usos)&&c.usos.length,x.id+' '+lv+' usos');if(c.indice)assert(c.indice[1]>0&&c.indice[1]<=5,x.id+' '+lv);}
 const {records:sheets,instrumentIndex}=read('data/aml-plan-catalog.json');
 assert.equal(instrumentIndex.source,'https://snit-sgt.dgterritorio.gov.pt/api/Instrument/GetInstrumentsAsync');
 assert.equal(new Set(instrumentIndex.regionsMunicipalitiesSelected).size,18);
@@ -188,6 +193,17 @@ m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',de
 m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.equal(m.level,'sim');
 m=M({hits:[h('laugi','AUGI — delimitação municipal',1000)]});assert.equal(m.level,'sim');
 m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'recomendada');
+// Prova cega de 18/12/2026 (regras gerais): núcleo histórico e solo urbanizável recomendam a reunião; uma designação corrente não.
+m=M({zones:[z({designacao_no_plano:'Espaço Central Histórico'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/centro histórico/);
+m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/urbanizável/);
+// Prova cega (lote 2, regra geral): REN/RAN em metade do solo edificável retira o teto da regra; as camadas somam-se; cheias e exclusões não bloqueiam.
+{const T={total:500,limite:'o índice',rows:[]},g=o=>env.ruleTheoryGate(C(o),1000,false,false,T);
+assert.equal(g({hits:[h('renv','REN — área vetorial',1000)]}),null);assert.match(env.capacityReason(C({hits:[h('renv','REN — área vetorial',1000)]}),null),/REN ou RAN em 100 % do solo edificável: estes regimes interditam construir/);
+assert.equal(g({hits:[h('renv','REN — área vetorial',300),h('ranv','RAN — área vetorial',300)]}),null);
+assert.notEqual(g({hits:[h('renv','REN — área vetorial',300)]}),null);
+assert.notEqual(g({hits:[h('cheia','Zonas inundáveis',1000)]}),null);assert.notEqual(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',1000)]}),null);
+assert.doesNotMatch(env.capacityReason(C({zones:[z({designacao_no_plano:'Espaço verde'},500),z({},500)],hits:[h('renv','REN — área vetorial',500)]}),null),/REN ou RAN em/);
+assert.equal(g({point:true,total:null,hits:[h('renv','REN — área vetorial',null)]}),null);}
 m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
 m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);

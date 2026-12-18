@@ -153,3 +153,25 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
 // Condição da regra: o número aparece como «se…»
 {const t=M.teto({ocupacao:.4,implMax:250,pisos:2,condicaoBase:'lote_constituido',base:'lote',basis:'x',usos:['habitacao']},1200,'Habitação');assert.match(t.condicao,/^Se o terreno for um lote/);assert.equal(t.total,500);}
 console.log('Motor único: testes passaram');
+// Envolvente onde o PDM a manda seguir (18/12/2026): VFX art. 52.º (cércea média da frente; impermeabilização 70 % como teto da implantação) e Mafra art. 46.º (cércea dominante até ao máximo do nível do núcleo)
+{const rules=JSON.parse(fs.readFileSync(new URL('../data/aml-pdm-parameter-rules.json',import.meta.url),'utf8')).rules,get=(m,id)=>rules.find(r=>r.municipio===m&&r.id===id);
+ const env={pisos:4,pisosMax:6,h:12,hMax:18,cells:12};
+ const v=M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação',{env});assert.equal(v.total,null);assert.equal(v.implantacaoLivre,true,'implantação pela ocupação tradicional, simulada');assert.equal(v.envolvente.dominante,4);
+ assert.equal(M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação'),null,'sem LiDAR não há número');
+ const n=get('mafra','consolidado').cenarioPorNivel;let x=M.teto(n.III,800,'Habitação',{env});assert.equal(x.implantacaoLivre,true);assert.equal(x.envolvente.dominante,2,'nível III: até 6,5 m, 2 pisos');
+ x=M.teto(n.I,800,'Habitação',{env});assert.equal(x.envolvente.dominante,4);assert.equal(x.total,null);}
+console.log('Envolvente VFX e Mafra: testes passaram');
+// Taxa de infraestruturas: número só onde a tabela tem €/m² de habitação; nos outros concelhos, pedir à Câmara
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END')),c=vm.createContext({});vm.runInContext(block+';'+sim+';this.T=lpSimTax;',c);
+ const tx=JSON.parse(fs.readFileSync(new URL('../data/aml-taxas.json',import.meta.url),'utf8')).concelhos;assert.equal(Object.keys(tx).length,18);
+ assert.match(c.T({abc:600},{tax:tx.seixal}).text,/^Taxa de infraestruturas \(estimativa\): 22[\s\u00a0.]?600 € \(37,66 €\/m² × 600 m², tabela de 2026\)/);
+ assert.match(c.T({abc:600},{tax:tx.almada}).value,/a/);assert.match(c.T({abc:600},{tax:tx.sintra}).text,/peça a estimativa à Câmara/);assert.equal(c.T({abc:600},{tax:null}),null);}
+console.log('Taxas: testes passaram');
+// Rampa (só aviso em terreno curto ou estreito; nunca desconta) e cedências de Setúbal (art. 157.º, n.º 2)
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END')),c=vm.createContext({});vm.runInContext(block+';'+sim+';this.S={lpSimDims,lpSimRampNote,lpSimCedencia};',c);const S=c.S;
+ const rect=(w,h)=>{const k=111320*Math.cos(38.5*Math.PI/180),x=w/k,y=h/110540;return {geometry:{type:'Polygon',coordinates:[[[-9,38.5],[-9+x,38.5],[-9+x,38.5+y],[-9,38.5+y],[-9,38.5]]]}};};
+ let d=S.lpSimDims(rect(40,30));assert.ok(Math.abs(d.long-40)<.5&&Math.abs(d.short-30)<.5);assert.equal(S.lpSimRampNote(d,2),'');assert.equal(S.lpSimRampNote(S.lpSimDims(rect(18,12)),0),'');
+ assert.match(S.lpSimRampNote(S.lpSimDims(rect(18,12)),1),/curto/);assert.match(S.lpSimRampNote(S.lpSimDims(rect(60,5)),2),/estreito/);
+ assert.equal(S.lpSimCedencia({abc:1000},{cedPdm:{m2:50,area:'área consolidada',ref:'art. 157.º'}}).match(/cerca de ([\d\s.]+) m²/)[1].trim(),'500');assert.equal(S.lpSimCedencia({abc:1000},{}),'');}
+console.log('Rampa e cedências: testes passaram');
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END'));assert.match(sim,/consolidad\|a consolidar/,'cedências também nas áreas a consolidar');}
