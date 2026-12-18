@@ -2690,7 +2690,7 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
   // Reviewed article references; exact zone matching only, no automatic building capacity.
   const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","moita","odivelas","oeiras","sesimbra","sintra","vila franca de xira"]);
   // A assinatura por concelho liga cada versão do site ao catálogo que foi testado com ela.
-  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"d0f893a8800e6dd67e714d82eba8aa093ff6f1b79802762c6f7ca67585d46e9d","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2366765c7ac461f9a9ed81be9c8f0e0b9ceea4e9335b07117662b776a11d9dfe","vila franca de xira":"063f491cdceb33f1e5a259932a82321b6a64384ea05dd7e014ab6fd014015302","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
+  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"d0f893a8800e6dd67e714d82eba8aa093ff6f1b79802762c6f7ca67585d46e9d","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"063f491cdceb33f1e5a259932a82321b6a64384ea05dd7e014ab6fd014015302","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
   let lpAdditionalRulesPromise=null,lpRuleData=null;
   function lpLoadAdditionalRules(retry=false){
     if(lpAdditionalRulesPromise)return lpAdditionalRulesPromise;
@@ -4964,7 +4964,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       }
       if(data.mirror){areaCopies.set(s.d.label,data.mirror);areaCopyNote.textContent=areaNote();areaCopyNote.hidden=false;}
       const coverage={municipalities:[...munis]};
-      const gap=s.d.id==="ranv"?lpRanGap(coverage):s.d.id==="renv"?lpRenGap(coverage):s.d.id==="renl"&&(lpRenGap(coverage)||lpRenLineNote(coverage));
+      const gap=s.d.id==="ranv"?lpRanGap(coverage):s.d.id==="renv"?lpRenGap(coverage):s.d.id==="firev"?lpFireGap(coverage):s.d.id==="renl"&&(lpRenGap(coverage)||lpRenLineNote(coverage));
       const gapInfo=/sem vetor oficial/.test(gap)?"Sem vetor oficial · peça a delimitação":"Cobertura municipal por confirmar";
       if(s.d.linear){
         const {features,limited,unreadable}=lpLineContacts(data,parcel.geometry,t.bbox(parcel)),linearHit=features.length>0;
@@ -6627,6 +6627,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(gaps.length===1&&gaps[0]==="barreiro")return "REN · sem vetor oficial em Barreiro: a escala da carta publicada não permite confirmar o limite local. O extrato é da CCDR-LVT.";
    return "REN · sem vetor oficial em "+municipalities+". Verifique a carta em vigor.";
  }
+ // Perigosidade de incêndio rural: a carta nacional da DGT não tem registos em Setúbal (auditoria de 18/12/2026). Resposta vazia ≠ ausência: «por confirmar» com a carta municipal.
+ function lpFireGap(ctx){
+   const m=new Set((ctx.municipalities||[]).map(amlNorm));for(const z of ctx.zones||[])m.add(amlNorm(z.p?.municipio||""));
+   return m.has("setubal")?"Incêndio rural · a carta da DGT não cobre Setúbal: confirme a classe de perigosidade na carta municipal (PMDFCI/PMIIFR) em vigor.":"";
+ }
  function lpRenLineNote(ctx){
    const only=lpRenMunicipalities(ctx,lpRenOnlyAreas);
    if(!only.length||only.length===1&&ctx.municipalities?.length===1&&ctx.hits?.some(h=>h.d.id==="renl"&&!h.limited))return "";
@@ -6699,8 +6704,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  function lpReportReserveGaps(report,ctx,links){
    const flood=lpFloodGuide(report,ctx,links);
-   const warnings=[lpRanGap(ctx),lpRenGap(ctx),lpRenLineNote(ctx)].filter(Boolean);
-   if(!warnings.length)return flood;
+   const fireGap=lpFireGap(ctx),warnings=[lpRanGap(ctx),lpRenGap(ctx),lpRenLineNote(ctx)].filter(Boolean);
+   if(fireGap){const row=lpEl("div","lp-r-item");row.append(lpEl("p","lp-r-small",fireGap));report.append(row);}
+   if(!warnings.length)return flood||!!fireGap;
    const sources=lpRenLinks(ctx),ran=lpRanLinks(ctx);
    for(const notice of warnings){
      const row=lpEl("div","lp-r-item");
