@@ -153,3 +153,11 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
 // Condição da regra: o número aparece como «se…»
 {const t=M.teto({ocupacao:.4,implMax:250,pisos:2,condicaoBase:'lote_constituido',base:'lote',basis:'x',usos:['habitacao']},1200,'Habitação');assert.match(t.condicao,/^Se o terreno for um lote/);assert.equal(t.total,500);}
 console.log('Motor único: testes passaram');
+// Envolvente onde o PDM a manda seguir (18/12/2026): VFX art. 52.º (cércea média da frente; impermeabilização 70 % como teto da implantação) e Mafra art. 46.º (cércea dominante até ao máximo do nível do núcleo)
+{const rules=JSON.parse(fs.readFileSync(new URL('../data/aml-pdm-parameter-rules.json',import.meta.url),'utf8')).rules,get=(m,id)=>rules.find(r=>r.municipio===m&&r.id===id);
+ const env={pisos:4,pisosMax:6,h:12,hMax:18,cells:12};
+ const v=M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação',{env});assert.equal(v.total,2800);assert.equal(v.assumido,true);assert.equal(v.envolvente.dominante,4);
+ assert.equal(M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação').total,null,'sem LiDAR não há número');
+ const n=get('mafra','consolidado').cenarioPorNivel;let x=M.teto(n.III,800,'Habitação',{env});assert.equal(x.implantacaoLivre,true);assert.equal(x.envolvente.dominante,2,'nível III: até 6,5 m, 2 pisos');
+ x=M.teto(n.I,800,'Habitação',{env});assert.equal(x.envolvente.dominante,4);assert.equal(x.total,null);}
+console.log('Envolvente VFX e Mafra: testes passaram');
