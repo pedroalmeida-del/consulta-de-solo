@@ -1,6 +1,6 @@
 # Estado do projeto (ponto de retoma)
 
-> **Última atualização: 18/12/2026 ~22:20 UTC · `main` em `c04b926` (PR 179). A passagem foi publicada no PR 178 e completada neste PR.**
+> **Última atualização: 18/12/2026 ~22:30 UTC · `main` em `cccf087` (PR 180); meta do PA: 90 % em todos. A passagem foi publicada no PR 178 e completada neste PR.**
 > **Regra: cada PR que muda o estado do projeto atualiza este ficheiro** (linha acima, resultados das provas e a lista «O que falta») **e acrescenta um evento a `aplicacao.jsonl`**. Se a data acima for anterior ao último PR de `git log`, o ponto de retoma está desatualizado: corrige-o antes de avançar.
 
 **Ponto de retoma imediato** (18/12 ~22:00 UTC): o thread de desenvolvimento (Opus 5.5) fechou o lote «reunião por regras gerais, envolvente VFX/Mafra, taxas, cedências de Setúbal» (PR 177) e o seguinte (PR 179: envolvente de Lisboa 42.º n.º 7 e Cascais 63.º, ZOEP/ZOEC de Loures suspendem o teto, Odivelas Anexo VII e T3/T4 com 2 lugares, cenários condicionais de Setúbal; prova local 131 em 844/1048, sem regressões nos 34 casos tocados) e vai continuar. Próximos itens por ordem: [FILA-RESUMO.md](FILA-RESUMO.md). Critérios para dar a beta como concluída: [CRITERIOS-BETA.md](CRITERIOS-BETA.md).
@@ -19,7 +19,7 @@ Fonte de verdade operacional: [fila.json](../orquestracao/fila.json) e [aplicaca
 
 ### Prova de desenvolvimento: 131 terrenos reais públicos (1048 respostas)
 
-Corrida a 18/12 (PR 174): **844 de 1048 certas (≈80 %)**. Por pergunta (corrida do PR 167, 842/1048): capacidade 104/131 (79 %), classe 130 (99 %), condicionantes 89 (68 %), estacionamento 90 (69 %), loteamentos 105 (80 %), planos 128 (98 %), regras 107 (82 %), reunião 89 (68 %). Os «sem critério» (40 em estacionamento, 19 em loteamentos) e os «a rever» (condicionantes 39, reunião 35, capacidade 13) precisam de leitura humana. Relatórios por corrida em [trabalho/prova/motor/](trabalho/prova/motor/). Linha de base inicial (17/12): 696/1048; meta de capacidade: 75 %, atingida (78-79 %).
+Corrida a 18/12 (PR 174): **844 de 1048 certas (≈80 %)**. Por pergunta (corrida do PR 167, 842/1048): capacidade 104/131 (79 %), classe 130 (99 %), condicionantes 89 (68 %), estacionamento 90 (69 %), loteamentos 105 (80 %), planos 128 (98 %), regras 107 (82 %), reunião 89 (68 %). Os «sem critério» (40 em estacionamento, 19 em loteamentos) e os «a rever» (condicionantes 39, reunião 35, capacidade 13) precisam de leitura humana. Relatórios por corrida em [trabalho/prova/motor/](trabalho/prova/motor/). Linha de base inicial (17/12): 696/1048. Meta atual do PA: 90 % em todas as perguntas e concelhos ([CRITERIOS-BETA.md](CRITERIOS-BETA.md)).
 
 Atenção: o comparador é heurístico (texto). Confirma a olho os «errado» e «a_rever». As respostas esperadas foram escritas por modelos a partir do DR/SNIT e auditadas por Opus; algumas foram revistas com justificação no próprio ficheiro (`reuniao_camara_revisao`, `capacidade.partes`).
 
