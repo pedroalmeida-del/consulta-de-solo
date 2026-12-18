@@ -7615,8 +7615,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      if(livre)out.push(["Implantação",typeof c.implantacaoLivre==="string"?c.implantacaoLivre:"O PDM não fixa percentagem de implantação: depende dos afastamentos, do logradouro e da apreciação da Câmara"]);
      // Cedência em espécie (ex.: Seixal, Anexo I, UOPG 62, n.os 13 a 18): pergunta com os dois ramos, só acima do limiar de área.
      // Perto do limiar (a menos de 10 %), a pergunta aparece porque a área oficial pode ficar do outro lado.
-     const ce=c.cedenciaEspecie&&A>=(c.cedenciaEspecie.limiar||0)*.9?c.cedenciaEspecie:null,ceBaixo=ce&&A<(ce.limiar||0);
-     if(ce)out.push(["Pergunta · "+ce.q,"Sim: conta a área toda, "+m2(A)+" · Não: "+(ce.deducao>0&&A>ce.deducao?"cede "+m2(ce.deducao)+" dentro do terreno e ficam "+m2(A-ce.deducao):"")+(ce.nao?(ce.deducao>0&&A>ce.deducao?"; ":"")+ce.nao:"")+" ("+ce.ref+")"+(ceBaixo?". Só se aplica se a área oficial do prédio for de "+m2(ce.limiar)+" ou mais: a área medida é "+m2(A)+"; confirme na certidão":"")]);
+     const ce=c.cedenciaEspecie&&A0>=(c.cedenciaEspecie.limiar||0)*.9?c.cedenciaEspecie:null,ceBaixo=ce&&A0<(ce.limiar||0);
+     // Três respostas: sem pedido (regra geral de cedências, sem desconto fixo), parcela edificável dentro do terreno (desconta) ou parcela noutro ponto (área toda, a confirmar).
+     if(ce)out.push(["Pergunta · "+ce.q,"Não (por defeito): "+ce.nao+"; a área de cálculo continua "+m2(A)+" · Sim, "+ce.simB+(ce.deducao>0&&A>ce.deducao?": ficam "+m2(A-ce.deducao):"")+" · Sim, "+ce.simA+": conta a área toda, a confirmar na Câmara ("+ce.ref+")"+(ceBaixo?". Só se aplica se a área oficial do prédio for de "+m2(ce.limiar)+" ou mais: a área medida é "+m2(A0)+"; confirme na certidão":"")]);
      if(c.alinhamento&&(impl!==null||livre))out.push(["Alinhamento e afastamentos",typeof c.alinhamento==="string"?c.alinhamento:"Pode não ser possível usar toda a implantação: o alinhamento à frente de rua e os afastamentos dependem dos edifícios vizinhos"]);
      if(byVolume!==null)out.push(["Construção por implantação × pisos"+(envFloors?" (teto teórico, assumido)":""),m2(byVolume)]);
      if(volume!==null)out.push(["Volume "+(rec?"recomendado":"máximo")+" ("+fmt(vol)+" m³/m²)",fmt(Math.round(volume))+" m³"]);
@@ -7969,7 +7970,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  function lpParkLoad(){return lpParkTable||(lpParkTable=fetch("./data/aml-estacionamento.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpParkTable=null;return null;}));}
  // Conta pura do cenário: base {abcMax, implRegra, pisosMax, fogosMax, area}, escolha {t, pisos, caves, impl}, conc = linha do concelho na tabela do estacionamento.
  function lpSimCompute(base,pick,conc){
-   const area=base.cedencia?.deducao>0&&pick.ced===false?base.area-base.cedencia.deducao:base.area;
+   const area=base.cedencia?.deducao>0&&pick.ced==="b"?base.area-base.cedencia.deducao:base.area;
    const implArea=base.implRegra>0?base.implRegra:area>0?area*pick.impl:null,pisos=pick.pisos;
    const abc=implArea!==null&&pisos>0?Math.min(base.abcMax,implArea*pisos):base.abcMax;
    // Cave: a área impermeabilizável que a regra admite, quando a fixa (hipótese); senão a da implantação.
@@ -8027,7 +8028,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    left.append(group("Pisos",Array.from({length:b.pisosOpts[1]-b.pisosOpts[0]+1},(_,i)=>[b.pisosOpts[0]+i,String(b.pisosOpts[0]+i)]),"pisos",lpSimPisosMark(pick.pisos,b)));
    left.append(group("Caves",[[0,"0"],[1,"1"],[2,"2"],[3,"3"]],"caves","assumido"));
    if(!(b.implRegra>0))left.append(group("Implantação",(b.semTeto?[.3,.4,.5,.6,.7]:[.2,.3,.4]).map(v=>[v,Math.round(v*100)+"%"]),"impl","assumido"));
-   if(b.cedencia?.deducao>0)left.append(group("Parcela para ceder noutro ponto?",[[true,"Sim"],[false,"Não"]],"ced","assumido: não"));
+   if(b.cedencia?.deducao>0)left.append(group("Compensação em espécie (UOPG)",[["nao","Sem pedido"],["b","2 000 m² no terreno"],["a","Parcela noutro ponto"]],"ced","assumido: sem pedido"));
    right.append(lpEl("strong","lp-kicker","O que vai na ficha"),lead());
    if(!r){right.append(lpEl("p","lp-note","Não foi possível simular com estes valores."));box.append(left,right);return;}
    const e=r.p.estacionamento,grid=lpEl("div","lp-sim-grid"),cell=(k,v,s)=>{const c=lpEl("div","lp-sim-cell");c.append(lpEl("span","",k),lpEl("b","",v),lpEl("small","",s));grid.append(c);};
@@ -8051,7 +8052,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  async function lpSimRefresh(){
    const c=lpReportCurrent(),box=document.getElementById("lp-sim");if(!c||!box)return;
    const my=++lpSim.seq;let inputs=null,host=document.createElement("div");lpSim.result=null;
-   if(lpSim.token!==c.token){Object.assign(lpSim,{token:c.token,t:"T2",pisos:null,caves:2,ced:false,impl:.3,base:null,result:null,touched:null});lpSimRender();}
+   if(lpSim.token!==c.token){Object.assign(lpSim,{token:c.token,t:"T2",pisos:null,caves:2,ced:"nao",impl:.3,base:null,result:null,touched:null});lpSimRender();}
    try{inputs=lpReportInputs(c);if(!inputs)throw Error("dados");await lpBuildReport(c,{...inputs,silent:true,scenario:null},host);}catch{host=null;}
    const table=await lpParkLoad();
    if(my!==lpSim.seq||lpReportCurrent()?.token!==c.token)return;
@@ -8063,7 +8064,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    else if(c.pending||c.classificationPending||pend.some(x=>/Consulta territorial incompleta/.test(x)))base={none:"A consulta do terreno ainda não está completa: pode existir plano, alvará ou condicionante por ler. Por isso não há simulação de fogos; repita a consulta."};
    else if(host.lpBan&&(host.lpBan.all||!z))base={none:"A regra não admite construção nova para habitação neste terreno, ou só a admite em parte. Por isso não há simulação de fogos."};
    else if(th&&th.total>0&&!th.recomendacao)base={abcMax:th.alto?.total>th.total?th.alto.total:th.total,abcRegra:th.total,caveRegra:th.loteamento?null:th.impermeabilizacao||null,implRegra:th.implantacao>0?th.implantacao:null,pisosMax:th.pisos||null,fogosMax:th.fogos,area,lot:!!th.loteamento,envRegra:th.envolvente||null};
-   else if(th&&th.implantacaoLivre&&th.envolvente)base={abcMax:Infinity,semTeto:true,implRegra:null,pisosMax:null,fogosMax:null,area,envRegra:th.envolvente,cedencia:th.cedencia};
+   else if(th&&th.implantacaoLivre&&th.envolvente)base={abcMax:Infinity,semTeto:true,implRegra:null,pisosMax:null,fogosMax:null,area,lot:!!th.loteamento,envRegra:th.envolvente,cedencia:th.cedencia};
    else if(z&&z.complete&&z.total>0&&z.fogos===undefined)base={none:"Só algumas zonas do terreno fixam um máximo de fogos. Por isso não há simulação de fogos: veja o teto zona a zona na ficha."};
    else if(z&&z.complete&&z.total>0)base={abcMax:z.total,implRegra:null,pisosMax:z.pisos||null,fogosMax:z.fogos,area};
    else base={none:(host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent||"A regra não dá, por si só, uma área de construção para este terreno.")+" Por isso não há simulação de fogos: a ficha diz o que falta e a quem pedir."};
@@ -8207,7 +8208,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  function lpSeixalCenario(p,ctx){
       if(amlNorm(p?.municipio||"")!=="seixal"||!/^espaco residencial$/.test(amlNorm(p?.designacao_no_plano||""))||!lpSubzoneData.has("seixal")||!Array.isArray(ctx?.center)||ctx.point)return null;
    const f=lpSubzoneData.get("seixal"),g=ctx.parcel?.geometry||ctx.parcel,pts=[ctx.center];
-   if(g?.coordinates)for(const poly of g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[])pts.push(...poly[0]);
+   // Vértices, pontos a cada ~10 m nas arestas e uma grelha interior de ~15 m: uma UE ou UOPG pequena dentro do terreno não escapa.
+   if(g?.coordinates)for(const poly of g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[]){const r=poly[0],k=Math.cos(ctx.center[1]*Math.PI/180);pts.push(...r);
+     for(let i=1;i<r.length;i++){const [a,b]=[r[i-1],r[i]],d=Math.hypot((b[0]-a[0])*k,b[1]-a[1])*111320,n=Math.min(50,Math.floor(d/10));for(let j=1;j<n;j++)pts.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);}
+     const xs=r.map(q=>q[0]),ys=r.map(q=>q[1]),dx=15/(111320*k),dy=15/111320;let c=0;for(let x=Math.min(...xs)+dx/2;x<Math.max(...xs)&&c<400;x+=dx)for(let y=Math.min(...ys)+dy/2;y<Math.max(...ys)&&c<400;y+=dy)if(lpGeometryCovers({type:"Polygon",coordinates:[r]},x,y)){pts.push([x,y]);c++;}}
    const at=(x,y)=>f.filter(q=>lpGeometryCovers(q.geometry,x,y)).map(q=>q.properties),same=fn=>{const v=new Set(pts.map(([x,y])=>fn(at(x,y))));return v.size===1?[...v][0]:undefined;};
    const er=same(h=>{const q=h.filter(x=>x.camada==="qualificacao"&&/^ER[123]$/.test(x.subzona));return q.length===1?q[0].subzona+"|"+(q[0].situacao||""):"";});
       if(!er)return null;const [sub,sit]=er.split("|"),n=Number(sub[2]),h=[19,13,8][n-1];
@@ -8216,11 +8220,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // Dentro de unidade de execução delimitada ou de outra UOPG valem os termos próprios (Anexo I): sem cenário genérico.
    if(sit!=="urbanizado"||uopg===undefined||ue===undefined||ue||uopg&&uopg!=="UOPG62")return null;
    const u62=uopg==="UOPG62";
-   return {cartaMunicipal:true,pisosPelaEnvolvente:true,alturaMedia:true,alturaMax:h,implantacaoLivre:"O PDM não fixa percentagem de implantação nem índice: a implantação depende dos afastamentos, do logradouro (nas moradias, 25 % permeável, art. 41.º, n.º 5) e dos condicionamentos que a Câmara pode impor (art. 13.º, n.º 2)",
+   return {cartaMunicipal:true,pisosPelaEnvolvente:true,alturaMax:h,implantacaoLivre:"O PDM não fixa percentagem de implantação nem índice: a implantação depende dos afastamentos, do logradouro (nas moradias, 25 % permeável, art. 41.º, n.º 5; na habitação multifamiliar não se edifica no logradouro nem no interior do quarteirão, n.º 4) e dos condicionamentos que a Câmara pode impor (art. 13.º, n.º 2)",
      ...(u62&&n===2?{alinhamento:"Moradias: afastamentos laterais de 3 m e tardoz de 5 m (Anexo I, UOPG 62, n.º 11)"}:{alinhamento:"Alinhamento e altura pelos edifícios do troço do arruamento (art. 41.º, n.º 3)"}),
-     ...(u62?{cedenciaEspecie:{limiar:5000,deducao:2000,ref:"Anexo I, UOPG 62, n.os 13 a 18",q:"Há uma parcela com 5 000 m² ou mais noutro ponto da UOPG 62 para ceder à Câmara como compensação em espécie?",nao:"sem compensação em espécie pedida na discussão pública, cumprem-se as cedências do art. 77.º (n.º 17)"}}:{}),
-     loteamento:false,base:"lote",basis:"Arts. 41.º, n.º 3, 43.º, n.º 2, e 44.º, n.º 1"+(u62?"; Anexo I, UOPG 62, n.os 3, 10, 11 e 13 a 18":""),
-     nota:"Subcategoria "+sub+" ("+h+" m) e solo urbanizado lidos na planta de ordenamento PO1 da Câmara: confirme-os na planta em vigor. "+(u62?"Na UOPG 62 todas as operações contam como loteamento (n.º 3) e o loteamento em solo urbanizado depende de unidade de execução prévia (art. 44.º, n.º 2); acima de 5 000 m² a operação é delimitada como unidade de execução e vai a discussão pública (n.º 13). ":"")+"O loteamento e as operações de impacte semelhante dependem de unidade de execução prévia (art. 44.º, n.º 2).",usos:["habitacao"]};
+     ...(u62?{cedenciaEspecie:{limiar:5000,deducao:2000,ref:"Anexo I, UOPG 62, n.os 13 a 19",q:"Prédio com 5 000 m² ou mais, sem título de reconversão (Lei 91/95): na discussão pública da unidade de execução, algum proprietário de áreas de utilização coletiva pediu que a sua propriedade compense a operação (n.º 14)?",nao:"sem pedido, cumprem-se as cedências para espaços verdes e equipamentos do art. 77.º (n.º 17), que a ficha não desconta",simB:"com uma parcela edificável de 2 000 m² integrada no domínio municipal dentro do terreno (n.º 18, b))",simA:"com uma parcela de 5 000 m² ou mais noutro ponto da UOPG (n.º 18, a))"}}:{}),
+     loteamento:u62,base:"lote",basis:"Arts. 41.º, n.º 3, 43.º, n.º 2, e 44.º, n.º 1"+(u62?"; Anexo I, UOPG 62, n.os 3, 10, 11 e 13 a 18":""),
+     nota:"Subcategoria "+sub+" ("+h+" m) e solo urbanizado lidos na planta de ordenamento PO1 da Câmara (descarregada a 17/12/2026): confirme-os na planta em vigor. A altura segue a integração na envolvente (art. 44.º, n.º 1) e, no preenchimento de quarteirões ou bandas, os edifícios do troço do arruamento (art. 41.º, n.º 3, que admite passar o teto no remate de quarteirão): a ficha usa os pisos dominantes no LiDAR como aproximação. "+(u62?"Na UOPG 62 todas as operações contam como loteamento (n.º 3) e o loteamento em solo urbanizado depende de unidade de execução prévia (art. 44.º, n.º 2); com 5 000 m² ou mais, sem título de reconversão, a operação é delimitada como unidade de execução e vai a discussão pública (n.º 13). Vias e cedências reduzem a área onde se implanta. ":"")+"O loteamento e as operações de impacte semelhante dependem de unidade de execução prévia (art. 44.º, n.º 2).",usos:["habitacao"]};
  }
  function lpHardCenario(p,ctx=null){
    const c=typeof window!=="undefined"&&window.lpCascaisCenario?.(p);if(c)return c;
@@ -8235,7 +8239,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const older=(ctx.zones||[]).some(z=>{const v=lpLegalVersion(z.p||{});return !!(v.latest&&v.date&&v.date<v.latest);});   if(dateConflict||lpHierarchy(ctx).suppressPdm||g.reasons.some(x=>hard.test(x)&&!(/Cartografia anterior/.test(x)&&(!older||theory?.cartaMunicipal))&&!(multi&&/Classificação ou versão/.test(x)&&ctx.complete&&ctx.zones.length>1&&!ctx.zones.some(z=>z.versionUnique===false)))||ctx.lotOrigin||ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>/^militars?$/.test(h.d?.id||"")&&lpReportKind(h)==="restriction"||["instrument","procedure"].includes(lpReportKind(h))&&(["proposedLot","operation","commitment","cession"].includes(h.d?.scope)||(theory?.comReconversao?/licen|\bpip\b|informacao previa/:/augi|licen|\bpip\b|informacao previa|reconvers/).test(amlNorm(h.d?.label||"")))))return null;
    // Unidade operativa, área de reabilitação, AUGI ou procedimento que não suspende o PDM: o teto da regra aparece, com o instrumento à cabeça do que falta confirmar (prova de 18/12/2026).
    const specific=[...new Set((ctx.hits||[]).filter(h=>["instrument","procedure"].includes(lpReportKind(h))).map(h=>h.d?.label).filter(Boolean))];
-   return [...(specific.length?["Instrumento ou procedimento identificado no terreno ("+specific.slice(0,2).join("; ")+(specific.length>2?" e mais "+(specific.length-2):"")+"): pode fixar parâmetros diferentes dos do PDM; se for um plano em elaboração, ainda não se aplica, mas os pedidos podem ficar suspensos até 180 dias desde a discussão pública (RJIGT, art. 145.º)"]:[]),...g.reasons.filter(x=>!/Área de referência/.test(x)&&!(multi&&/Classificação ou versão/.test(x))&&!(theory?.cartaMunicipal&&/Cartografia anterior/.test(x))).map(x=>/Consulta territorial incompleta/.test(x)?"Consulta territorial incompleta: pode existir plano, alvará ou condicionante não devolvido":x),...g.caveats];
+   return [...(specific.length?["Instrumento ou procedimento identificado no terreno ("+specific.slice(0,2).join("; ")+(specific.length>2?" e mais "+(specific.length-2):"")+"): pode fixar parâmetros diferentes dos do PDM; se for um plano em elaboração, ainda não se aplica, mas os pedidos podem ficar suspensos até 180 dias desde a discussão pública (RJIGT, art. 145.º)"]:[]),...g.reasons.filter(x=>!/Área de referência/.test(x)&&!(multi&&/Classificação ou versão/.test(x))).map(x=>theory?.cartaMunicipal&&/Cartografia anterior/.test(x)?"Classificação lida na planta de ordenamento da Câmara (descarregada a 17/12/2026), porque a CRUS é anterior à última alteração do PDM: confirme a planta em vigor":x).map(x=>/Consulta territorial incompleta/.test(x)?"Consulta territorial incompleta: pode existir plano, alvará ou condicionante não devolvido":x),...g.caveats];
  }
  function lpRuleTheoryBlock(t,reasons=[]){
    const b=lpEl("div","lp-theory");b.append(lpEl("strong","",(t.recomendacao?"Referência recomendada pelo PDM":t.total===null?"Teto pela regra do PDM":t.condicao?"Cenário condicional pela regra":"Cenário pela regra")+" · não é capacidade autorizada"));if(t.condicao)b.append(lpEl("p","lp-note lp-theory-cond",t.condicao+": só nesse caso valem os números abaixo."));
