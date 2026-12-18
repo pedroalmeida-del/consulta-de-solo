@@ -828,6 +828,13 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
 #lp-report-title{font-size:22px;font-weight:800}
 @media(max-width:600px){#lp-report-title{font-size:18px}#lp-report-close{white-space:nowrap}#lp-sim .lp-sim-group{grid-template-columns:84px minmax(0,1fr)}}
 #aml-area-results .lp-pot-limit{color:#1E1E1E}
+.lp-mode{position:absolute;z-index:900;left:50%;bottom:22px;transform:translateX(-50%);display:flex;border:1px solid #CFC9C1;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.lp-mode button{height:40px;padding:0 14px;border:0;background:#fff;color:#1E1E1E;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.lp-mode button+button{border-left:1px solid #E6E2DC}
+.lp-mode button[aria-pressed=true]{background:#1E1E1E;color:#fff}
+@media(max-width:860px){.lp-mode{left:auto;right:10px;bottom:auto;top:62px;transform:none}.lp-mode button{height:34px;padding:0 9px;font-size:12.5px}}
+#lp-local .lp-map-item{border-radius:22px}
+#lp-local .lp-map-item[aria-pressed=true]{border-color:#1E1E1E}
 #lp-report-dialog{background:#F6F4F1}#lp-report-dialog>.lp-dialog-header{background:#F6F4F1}
 #lp-report-dialog>.lp-dialog-header,#lp-report-dialog>.lp-report-form{max-width:1120px}
 #aml-area-results .lp-meet-copy{border-color:#1E1E1E;color:#1E1E1E;min-height:44px;border-radius:10px;font-weight:700}
@@ -5079,7 +5086,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    msg.textContent=mapStatus.textContent;
  }
  L.DomEvent.disableClickPropagation(drawActions);L.DomEvent.disableScrollPropagation(drawActions);
- function syncDrawing(){const quick=document.getElementById("lp-open-draw"),tool=document.getElementById("aml-draw");quick.setAttribute("aria-pressed",String(drawing));tool.setAttribute("aria-pressed",String(drawing));document.getElementById("lp-draw-label").textContent=drawing?"Cancelar":"Desenhar";tool.textContent=drawing?"Cancelar desenho":"Desenhar terreno";document.getElementById("aml-finish").hidden=!drawing;drawActions.hidden=!drawing;drawFinish.disabled=pts.length<3;map.getContainer().classList.toggle("lp-drawing",drawing);}
+ function syncDrawing(){const quick=document.getElementById("lp-open-draw"),tool=document.getElementById("aml-draw");quick.setAttribute("aria-pressed",String(drawing));tool.setAttribute("aria-pressed",String(drawing));document.getElementById("lp-draw-label").textContent=drawing?"Cancelar":"Desenhar";tool.textContent=drawing?"Cancelar desenho":"Desenhar terreno";document.getElementById("aml-finish").hidden=!drawing;drawActions.hidden=!drawing;drawFinish.disabled=pts.length<3;map.getContainer().classList.toggle("lp-drawing",drawing);window.lpModeSync?.();}
  function cancelDraw(){if(!drawing)return;clear();if(selected)lpQuickRefresh();msg.textContent="Desenho cancelado. Clique no mapa para consultar uma zona.";}
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawing&&!document.querySelector("dialog[open]")){e.preventDefault();cancelDraw();}});
  function stopMeasure(reset){measuring=false;document.getElementById("lp-measure-stop").hidden=true;if(reset){measurePts=[];measureMarks.clearLayers();if(measureLine)map.removeLayer(measureLine);measureLine=null;document.getElementById("lp-measure-value").textContent="";}mapStatus.hidden=true;}
@@ -5182,6 +5189,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    if(c.explicit){document.getElementById("lp-unit-lot").dataset.declined=typeof lpReportCurrent==="function"?lpReportCurrent()?.token||"":"";}
    window.lpUnitSync?.();
    if(c.explicit)cadFrame(c.outline);
+   // Modo «Prédio» (escolha no mapa): o prédio do cadastro encontrado é analisado logo, sem a pergunta. «Só o ponto» continua a voltar atrás.
+   if(window.lpMode==="predio")setTimeout(()=>{if(cadCurrent(c)&&yes.isConnected)yes.click();},0);
    const panel=cadBox.closest(".panel");
    if(c.explicit||(!document.activeElement?.matches("input,select,textarea,dialog *,#lp-local *,#lp-point-quick *,#lp-nav *")&&!document.getElementById("lp-tools").open)){
      panel.scrollTop=0;
@@ -11006,6 +11015,29 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
   }
   place();if(mq.addEventListener)mq.addEventListener("change",place);else mq.addListener(place);
   document.addEventListener("click",function(e){var r=document.getElementById("aml-address-results");if(r&&document.body.classList.contains("lp-hdr-tools")&&!e.target.closest("#lp-hdr-search"))r.replaceChildren();});
+})();
+</script>
+<script>
+// LP_MODO (18/12/2026, protótipo): o que analisar ao tocar no mapa. Ponto = como antes (pergunta «É este o terreno?»);
+// Prédio = analisa logo o prédio do cadastro da DGT quando existe; Desenhar = abre o desenho dos limites. Guarda-se no navegador.
+(function(){
+  const host=document.getElementById("map");if(!host)return;
+  let saved="ponto";try{saved=localStorage.getItem("lp-modo")==="predio"?"predio":"ponto";}catch{}
+  window.lpMode=saved;
+  const box=document.createElement("div");box.className="lp-mode";box.setAttribute("role","group");box.setAttribute("aria-label","O que analisar");
+  const opts=[["ponto","Ponto"],["predio","Prédio"],["desenhar","Desenhar"]];
+  for(const [k,t] of opts){const b=document.createElement("button");b.type="button";b.dataset.mode=k;b.textContent=t;
+    b.title=k==="ponto"?"Toque no mapa para analisar o ponto; o prédio do cadastro é proposto":k==="predio"?"Toque no mapa para analisar logo o prédio do cadastro":"Desenhe os limites do terreno no mapa";
+    b.onclick=e=>{e.stopPropagation();const draw=document.getElementById("lp-open-draw"),drawing=draw?.getAttribute("aria-pressed")==="true";
+      if(k==="desenhar"){if(!drawing)draw?.click();return;}
+      if(drawing)draw?.click();
+      window.lpMode=k;try{localStorage.setItem("lp-modo",k);}catch{}sync();};
+    box.append(b);}
+  for(const ev of ["click","dblclick","mousedown","touchstart","pointerdown","wheel"])box.addEventListener(ev,e=>e.stopPropagation());
+  host.append(box);
+  function sync(){const drawing=document.getElementById("lp-open-draw")?.getAttribute("aria-pressed")==="true";
+    for(const b of box.children)b.setAttribute("aria-pressed",String(drawing?b.dataset.mode==="desenhar":b.dataset.mode===window.lpMode));}
+  window.lpModeSync=sync;sync();
 })();
 </script>
 </body>
