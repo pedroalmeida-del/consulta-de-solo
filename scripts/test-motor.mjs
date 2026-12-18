@@ -57,4 +57,15 @@ p=M.programa({abc:1000,mix:{T2:1},areas,fogosDensidade:5,conc:tab.setubal});asse
 p=M.programa({abc:1000,mix:{T2:1},areas,implantacao:150,caves:1,m2Lugar:30,conc:tab.setubal});assert.equal(p.lugaresPossiveis,5);assert.equal(p.fogos,3);assert.match(p.limite,/estacionamento/);
 p=M.programa({abc:2000,mix:{T1:.2,T2:.4,T3:.3,T4:.1},areas,conc:tab.cascais});assert.equal(p.porTipologia.reduce((s,f)=>s+f.n,0),p.fogos);assert.ok(p.areaFogos<=2000*.82+1);
 assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/Não determina os fogos autorizados/);
+// Afastamento uniforme: corta a implantação só quando sobra área; com 0 m² avisa e não altera o cálculo
+{const c={ocupacaoPorArea:[[2000,.6],[null,.5]],afastamento:5,pisos:2,usos:['industria / logistica'],basis:'Art. 13.º'};
+ let x=M.teto(c,1200,'Indústria / logística',{util:600});assert.equal(x.implantacao,600);assert.equal(x.total,1200);assert.match(row(x,'Implantação dentro dos afastamentos'),/600 m²/);assert.match(x.limit,/sobra dos afastamentos/);
+ x=M.teto(c,1200,'Indústria / logística',{util:900});assert.equal(x.implantacao,720);assert.equal(row(x,'Implantação dentro dos afastamentos'),undefined);
+ x=M.teto(c,1200,'Indústria / logística',{util:0});assert.equal(x.implantacao,720);assert.equal(x.total,1440);assert.match(row(x,'Implantação dentro dos afastamentos'),/salvo/);
+ x=M.teto(c,1200,'Indústria / logística');assert.equal(x.total,1440);}
+// Área mínima do prédio, área em REN fora da base e alternativa pela faixa junto à via
+{const c={indice:['IE',.1],areaMinPredio:20000,usos:['outro / a definir'],basis:'Art. 50.º'};assert.equal(M.teto(c,19999,'Outro / a definir'),null);assert.equal(M.teto(c,20000,'Outro / a definir').total,2000);
+ const r={indice:['IE',.5],ocupacao:.3,usos:['habitacao'],basis:'Art. 70.º'};let x=M.teto({...r,areaExcluida:400},1200,'Habitação');assert.equal(x.total,400);assert.match(row(x,'Área em REN'),/400 m²/);assert.match(row(x,'Área que conta'),/800 m²/);
+ assert.equal(M.teto({...r,areaExcluida:1190},1200,'Habitação'),null);assert.equal(M.teto(r,1200,'Habitação').total,600);
+ x=M.teto({indice:['IC',.5],faixa:{indice:.75,profundidade:30},usos:['habitacao'],basis:'Art. 62.º'},1200,'Habitação');assert.equal(x.total,600);assert.match(row(x,'Alternativa pela faixa'),/22,5 m² por metro de frente.*até 900 m²/);}
 console.log('Motor único: testes passaram');

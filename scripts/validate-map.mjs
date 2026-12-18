@@ -28,7 +28,7 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
  for(const x of flagged){assert.equal(x.automaticCapacity,false,x.id);assert.match(x.envolvente.basis,/^Art\. \d+\.º/u);assert(x.article.includes(x.envolvente.basis.match(/\d+\.º/u)[0])||/–/u.test(x.article),x.id);
   if('maxFloors' in x.envolvente)assert(Number.isInteger(x.envolvente.maxFloors)&&x.envolvente.maxFloors>0);}}
 // Cenário pela regra: só valores conferidos regra a regra, que também constam do que a ficha mostra.
-{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,63);
+{const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,64);
  for(const x of withScenario){const c=x.cenario,shown=x.metrics.map(m=>m.join(' ')).join(' · '),has=n=>shown.includes(String(n).replace('.',','));
   assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id);assert.equal(typeof c.loteamento,'boolean',x.id);
   assert(c.indice||c.ocupacao||c.areaMax,x.id);if('volumetrico' in c)assert(c.volumetrico>0&&has(c.volumetrico+' m³/m²'),x.id+' volume fora das métricas');if('impermeabilizacao' in c)assert(c.impermeabilizacao>0&&c.impermeabilizacao<=1&&has(c.impermeabilizacao.toFixed(2)),x.id+' impermeabilização');if(c.recomendacao)assert(/recomend/iu.test(shown+' '+x.scope),x.id+' recomendação');if('areaMax' in c)assert(c.areaMax>=30&&has(c.areaMax),x.id+' teto');
@@ -864,7 +864,7 @@ assert.equal(env.interpretRule({rows:[["Estacionamento total habitacional","2 lu
  assert.equal(env.prohibition(ban,"Habitação",20000),null);assert.equal(env.prohibition(ban,"Habitação",null),null);assert.equal(env.prohibition(ban,"Turismo",1200),null);
  assert.equal(env.prohibition({usos:["outro / a definir"],salvo:"ampliação",texto:"T."},"Outro / a definir",0).value,"0 m² · salvo ampliação");assert.equal(env.prohibition({usos:"todos",texto:"T."},"Habitação",10),null);
  assert.equal(env.prohibition({usos:["habitacao"]},"Habitação",10),null);assert.equal(env.prohibition(null,"Habitação",10),null);
- const banned=r.rules.filter(x=>x&&x.proibicao);assert.equal(banned.length,13);
+ const banned=r.rules.filter(x=>x&&x.proibicao);assert.equal(banned.length,15);
  for(const x of banned){const b=x.proibicao;assert(Array.isArray(b.usos)&&b.usos.length&&b.usos.every(u=>["habitacao","comercio / servicos","industria / logistica","turismo","outro / a definir"].includes(u)),x.id);assert(/art\. \d|arts\. \d/.test(b.texto),x.id);assert(!x.cenario||!b.usos.some(u=>x.cenario.usos.includes(u))||b.areaMin>0,x.id+": cenário e proibição para o mesmo uso");assert(b.areaMin===undefined||b.areaMin>=1000,x.id);}
  for(const [m,re,b] of vm.runInContext("("+html.slice(html.indexOf("const lpHardProhibitions=")+25,html.indexOf("];",html.indexOf("const lpHardProhibitions="))+1)+")",vm.createContext({}))){assert(re instanceof RegExp||typeof re.test==="function",m);assert(/art\. \d|arts\. \d/.test(b.texto),m);}}
 
