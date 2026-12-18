@@ -6948,7 +6948,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        if(hc?.reuniao){(hc.reuniao.nivel==="sim"?sim:rec).push(hc.reuniao.motivo);if(hc.reuniao.doc)doc("Câmara Municipal",hc.reuniao.doc);}
        if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
      }}
-   if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
+   if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||""))
+     // Com proibição total na regra (p. ex. Sesimbra, art. 17.º: nenhuma construção enquanto não afeto ao equipamento) a resposta é fixa: não sobe a reunião (auditoria de 18/12/2026, sesimbra-02).
+     &&!(typeof lpZoneProhibition==="function"&&lpProhibition(lpZoneProhibition(c.zones[0].p,lpRuleData),"habitacao",total)))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
    if(!c.point&&munis.size===1&&c.zones.filter(z=>!green(z)).length>1){const areas=c.zones.filter(z=>!green(z)).map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
    // A RAN não abrange solo urbano (DL 73/2009, art. 10.º): em terreno todo urbano só a falta da carta da REN justifica a ida à Câmara.
    // A falta da carta da REN só recomenda a reunião quando há solo rústico. Em terreno todo urbano impede o «não é preciso» e pede o extrato da planta.
