@@ -4264,6 +4264,15 @@ async function verifySetubal123({page,state,select}){
       await select(sample);await page.click("#lp-pq-pdf");
       const live=page.locator("#lp-st123-live"),check=page.locator("#lp-st123-check");
       await page.fill("#lp-report-area","1699.03");
+      // Desde 18/12/2026 os consolidados saem pelo motor, sem caixa manual: a ficha mostra o ramo «interior da parcela» calculado (índice do n.º 9).
+      if(category==="Consolidados"){
+        assert.equal(await check.isVisible(),false);
+        await page.click("#lp-report-generate");await page.locator("#lp-report-preview").waitFor();
+        // Num ponto não há cenário (o ponto continua estrito): a ficha pede o prédio ou o desenho. O cálculo com perímetro está em test-report-browser e test-motor.
+        const text=await page.innerText("#lp-preview-content");
+        assert.ok(/Selecione a parcela ou desenhe os limites/.test(text)&&!/849,52/.test(text),text.slice(0,1500));
+        continue;
+      }
       if(category==="a Consolidar"){
         assert.match(await live.innerText(),/construção avulsa comum/);
         assert.equal(await check.isVisible(),false);
