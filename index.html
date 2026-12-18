@@ -2662,7 +2662,7 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
     if(/habitacion.*singular|singular.*turistic/.test(str))return {code:"Habitacional singular e turístico",article:"73.º–74.º",items:[["Regime","Parâmetros dos títulos válidos e eficazes"]],note:"Não aplicar os índices gerais do espaço habitacional. Consultar a licença e o alvará individual."};
     if(/central.*histor/.test(str))return {code:"Central histórico",article:"66.º–68.º",items:[["Regime","Salvaguarda da morfologia, património e usos"]],note:"Consultar regras específicas de alteração de uso e demolição. Não aplicar automaticamente os índices do espaço central geral."};
     if(/estrategic|turistic|especial|verde|baixa densidade/.test(d))return null;
-    if(/habitacion/.test(str))return {code:"Espaço habitacional",article:"63.º, 69.º–70.º",cenario:{indice:["Índice de edificabilidade",0.5],ocupacao:0.3,excluiRen:true,loteamento:false,base:"lote",basis:"Art. 70.º, n.º 2",nota:"Só onde a envolvente não tem características morfotipológicas dominantes (art. 63.º, n.º 2); havendo dominância, vale a envolvente. Altura máxima da fachada de 11 m e lote mínimo de 300 m².",usos:["habitacao"]},items:[["IE de referência","0,50"],["Ocupação de referência","30%"],["Impermeabilização de referência","60%"],["Área mínima do lote","300 m²"],["Altura máxima da fachada","11 m"],["Afastamentos frente / tardoz / laterais","3 / 6 / 3 m"],["Área permeável por dimensão","15% até 300 m²; 25% até 600 m²; 40% acima de 600 m²"]],note:"Os valores do n.º 2 são aplicáveis quando não existe dominância morfotipológica. Para o índice de edificabilidade não contam as áreas em REN nem em solo rústico (art. 5.º, alíneas e) e m)). Confirmar também a regra de permeabilidade do n.º 1, exceções e âmbito de aplicação. Não se presume um direito de construção."};
+    if(/habitacion/.test(str))return {code:"Espaço habitacional",article:"63.º, 69.º–70.º",cenario:{indice:["Índice de edificabilidade",0.5],ocupacao:0.3,excluiRen:true,condicaoBase:"sem_dominancia_morfotipologica",loteamento:false,base:"lote",basis:"Art. 70.º, n.º 2",nota:"Só onde a envolvente não tem características morfotipológicas dominantes (art. 63.º, n.º 2); havendo dominância, vale a envolvente. Altura máxima da fachada de 11 m e lote mínimo de 300 m².",usos:["habitacao"]},items:[["IE de referência","0,50"],["Ocupação de referência","30%"],["Impermeabilização de referência","60%"],["Área mínima do lote","300 m²"],["Altura máxima da fachada","11 m"],["Afastamentos frente / tardoz / laterais","3 / 6 / 3 m"],["Área permeável por dimensão","15% até 300 m²; 25% até 600 m²; 40% acima de 600 m²"]],note:"Os valores do n.º 2 são aplicáveis quando não existe dominância morfotipológica. Para o índice de edificabilidade não contam as áreas em REN nem em solo rústico (art. 5.º, alíneas e) e m)). Confirmar também a regra de permeabilidade do n.º 1, exceções e âmbito de aplicação. Não se presume um direito de construção."};
     if(/atividades? economicas?/.test(str))return {code:"Atividades económicas",article:"75.º, 77.º",items:[["Habitação","Excecional: existente ou prevista/programada em AUGI (art. 75.º, n.º 2)"],["IE de referência","0,60"],["Índice volumétrico industrial","7 m³/m²"],["Ocupação de referência","50%"],["Impermeabilização de referência","70%"],["Altura de referência","16 m"],["Afastamentos frente / laterais","10 / 5 m"],["Tardoz","5 m ou metade da altura da fachada"]],note:"Aplicação condicionada à inexistência de dominância morfotipológica. Para o índice de edificabilidade não contam as áreas em REN nem em solo rústico (art. 5.º, alíneas e) e m)). Confirmar uso industrial ou não industrial, exceções e necessidade de instrumento de execução."};
     if(/espacos? centrais?|espaco central/.test(str))return {code:"Espaço central",article:"63.º, 65.º",items:[["IE de referência","0,55"],["Ocupação de referência","35%"],["Impermeabilização de referência","60%"],["Área mínima do lote","150 m²"],["Altura de referência","13 m"]],note:"Parâmetros do n.º 4, quando não existe dominância morfotipológica. Para o índice de edificabilidade não contam as áreas em REN nem em solo rústico (art. 5.º, alíneas e) e m)). Confirmar integração e regime específico, incluindo alteração de uso."};
     return null;
@@ -6856,7 +6856,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  function lpMeeting(c,decision){
    if(!c||c.pending||c.classificationPending||!(c.zones||[]).length)return null;
    // Terreno em dois concelhos: a resposta é «sim» mesmo com a classificação por fechar.
-   if(!c.complete){if(new Set(c.zones.map(z=>amlNorm(z.p?.municipio)).filter(Boolean)).size<2)return null;
+   // Uma franja de outro concelho abaixo de 20 m² e de 2 % do terreno é acerto de limites, não um terreno em dois concelhos (prova de 18/12/2026, amadora-07).
+   const real=z=>c.point||!(c.total>0)||!Number.isFinite(z.area)||z.area>=Math.min(20,.02*c.total),muniSet=new Set(c.zones.filter(real).map(z=>amlNorm(z.p?.municipio)).filter(Boolean));
+   if(!c.complete){if(muniSet.size<2)return null;
      return {level:"sim",label:lpMeetingLevels.sim[0],text:lpMeetingLevels.sim[1],reasons:["O terreno fica em dois concelhos."],docs:[["Câmara Municipal","Planta de localização e extratos das plantas de ordenamento e de condicionantes de cada concelho"]]};}
    const H=decision?.hierarchy||lpHierarchy(c),hits=(c.hits||[]).filter(h=>!["omit","context"].includes(lpReportKind(h))),n=h=>amlNorm(h.d.label),urban=lpAllUrban(c),total=c.point?null:c.total;
    const sim=[],rec=[],docs=new Map(),doc=(who,what)=>{const k=who+"|"+what;if(!docs.has(k))docs.set(k,[who,what]);};
@@ -6864,12 +6866,15 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // REN, RAN e cheias medem-se sobre o solo urbano edificável: espaços verdes, de proteção, infraestruturas e planos de água não contam (auditoria de 17/12/2026).
    const bare=z=>/verde|recreio e lazer|protec+ao e enquadramento|infraestrutur|estuario|plano de agua|nao classificad/.test(amlNorm(z.p?.designacao_no_plano||"")),allBare=c.zones.every(bare),bareArea=c.point?0:c.zones.filter(bare).reduce((a,z)=>a+(Number.isFinite(z.area)?z.area:0),0),build=c.point?null:total-bareArea;
    doc("Câmara Municipal","Planta de localização e extratos das plantas de ordenamento e de condicionantes");
-   const munis=new Set(c.zones.map(z=>amlNorm(z.p?.municipio)).filter(Boolean));
+   const munis=muniSet;
    if(munis.size>1)sim.push("O terreno fica em dois concelhos.");
    if(H.top==="mp"){sim.push("Há medidas preventivas ou suspensão de plano na área.");doc("Câmara Municipal","Aviso das medidas preventivas, planta, prazo e informação sobre a pretensão");}
    if(H.top==="alvara?"){sim.push("O terreno pode pertencer a um loteamento e o lote não está confirmado.");doc("Câmara Municipal","Alvará de loteamento, aditamentos e planta de síntese");}
    if(H.top==="alvara"){doc("Câmara Municipal","Certidão do alvará, aditamentos e planta de síntese");if((c.hits||[]).some(h=>h.d.scope==="lot"&&h.features.some(f=>lpEmptyLotValues(f.properties||{}))))rec.push("O lote não tem parâmetros publicados: confirmar no alvará o que vale para o lote.");}
-   if(H.top==="pp"||H.top==="pu"){doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");if(lpPlanBare(c).length)rec.push("Há um plano de pormenor ou de urbanização em vigor cujas regras a app ainda não tem.");}
+   if(H.top==="pp"||H.top==="pu"){doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");if(lpPlanBare(c).length)rec.push("Há um plano de pormenor ou de urbanização em vigor cujas regras a app ainda não tem.");
+     // Terreno atravessado pelo limite do plano: uma parte segue o plano e outra o PDM (prova de 18/12/2026, setubal-09).
+     const ph=(c.hits||[]).filter(h=>lpPlanKind(h)&&Number.isFinite(h.area)),pa=ph.length&&total>0?Math.max(...ph.map(h=>h.area))/total:null;
+     if(pa!==null&&pa>=.05&&pa<=.95&&pa*total>=20&&(1-pa)*total>=20)rec.push("O limite do plano atravessa o terreno: uma parte segue o plano e a outra o PDM.");}
    if(c.zones.some(z=>z.versionUnique===false))sim.push("As plantas oficiais não coincidem neste terreno.");
    if(c.zones.some(lpZoneGap)||(decision?.reasons||[]).includes("Qualificação funcional insuficiente")){sim.push("Falta saber a subcategoria que fixa os parâmetros.");doc("Câmara Municipal","Extrato da planta de ordenamento com a subcategoria do terreno");}
    for(const h of hits){
@@ -6889,6 +6894,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
          else if(ex>=.02)rec.push(reserve?"REN ou RAN em parte do terreno: confirmar a área livre.":"Zona inundável em parte do terreno.");}
      }
    }
+   // REN na maior parte de um aglomerado rural ou de edificação dispersa (solo rústico onde se pode edificar): o mesmo critério do solo urbano (prova de 18/12/2026, cascais-05).
+   if(!urban&&!c.point&&c.zones.every(z=>/aglomerados? rura|edificacao dispersa/.test(amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" "))))){
+     const rh=hits.filter(h=>/\bren\b/.test(n(h))&&lpReportKind(h)==="restriction"&&!h.d.renChange&&!lpRenExcluded(h)&&Number.isFinite(h.area)),rs=rh.length&&total>0?Math.max(...rh.map(h=>h.area))/total:0;
+     if(rs>=.5)sim.push("REN na maior parte do aglomerado rural: confirmar a exclusão ou o uso admitido.");else if(rs>=.02)rec.push("REN em parte do aglomerado rural: confirmar a área livre.");}
    // Regras de reunião das UOPG e categorias (auditadas fora do repositório a 18/12/2026: /mnt/project-files/regras/uopg/). Só sem plano, alvará ou medidas, e só na zona dominante.
    if(H.top==="pdm"){const dom=[...c.zones].sort((a,b)=>(b.area||0)-(a.area||0))[0],share0=c.point?1:total>0&&Number.isFinite(dom?.area)?dom.area/total:0;
      if(dom&&share0>=.5){const m=amlNorm(dom.p?.municipio||""),d=amlNorm([dom.p?.designacao_no_plano,dom.p?.categoria_2021].join(" ")),isUrban=/^solo urbano/i.test(dom.p?.classe_2021||"")||/^solo urbano/i.test(dom.p?.designacao_no_plano||"");
@@ -6899,7 +6908,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        else if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
      }}
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
-   if(!c.point&&munis.size===1&&c.zones.length>1){const areas=c.zones.map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
+   if(!c.point&&munis.size===1&&c.zones.filter(z=>!bare(z)).length>1){const areas=c.zones.filter(z=>!bare(z)).map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
    // A RAN não abrange solo urbano (DL 73/2009, art. 10.º): em terreno todo urbano só a falta da carta da REN justifica a ida à Câmara.
    // A falta da carta da REN só recomenda a reunião quando há solo rústico. Em terreno todo urbano impede o «não é preciso» e pede o extrato da planta.
    let renUrban=false;
@@ -7564,6 +7573,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  const lpMotor=(()=>{
    const norm=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
    const fmt=n=>Number(n).toLocaleString("pt-PT",{maximumFractionDigits:2}),m2=n=>fmt(Math.round(n))+" m²";
+   // condicaoBase: a que o número se aplica. A ficha mostra-o como «se…», nunca como direito do prédio (regras das UOPG auditadas a 18/12/2026).
+   const COND={lote_constituido:"Se o terreno for um lote de alvará ou do título de reconversão",lote_alvara:"Se o terreno for um lote de alvará já constituído",unidade_de_execucao:"Só na operação que executa a unidade",sem_dominancia_morfotipologica:"Se a envolvente não tiver características morfotipológicas dominantes",loteamento_impacte_ou_interior_da_parcela:"Em loteamento, operação de impacte relevante ou no interior da parcela"};
    function occOf(c,A){if(Array.isArray(c.ocupacaoPorArea)){for(const [max,v] of c.ocupacaoPorArea)if(A<=(max??Infinity))return v>0&&v<=1?v:null;return null;}return c.ocupacao>0&&c.ocupacao<=1?c.ocupacao:null;}
    function teto(c,area,use,geo={}){
      const A0=Number(area),u=norm(use);if(!c||!(A0>0)||!Array.isArray(c.usos)||!c.usos.includes(u))return null;
@@ -7592,7 +7603,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        if(fogosMax!==null){fogos=fogos===null?fogosMax:Math.min(fogos,fogosMax);out.push(["Fogos máximos fixados na regra",String(fogosMax)]);}
      }
      const base={bruta:"O índice aplica-se à área bruta da operação.",lote:"A regra aplica-se ao lote ou parcela.",categoria:"A regra aplica-se à área do terreno dentro desta categoria."}[c.base]||"O regulamento não indica aqui a base de área; confirme-a.";
-     return {rows:out,total,comReconversao:!!c.comReconversao,implantacao:impl,pisos:floors,volume,fogos,limit,recomendacao:rec,loteamento:!!c.loteamento,porLote:!!(c.ocupacaoPorArea||implMax),note:c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+(c.recomendacao?"O regulamento apresenta estes valores como recomendação, não como limite vinculativo. ":"")+base.replace(/^A regra/,idx?"O índice":"A regra")+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
+     return {rows:out,total,comReconversao:!!c.comReconversao,implantacao:impl,pisos:floors,volume,fogos,limit,recomendacao:rec,loteamento:!!c.loteamento,porLote:!!(c.ocupacaoPorArea||implMax),condicao:COND[c.condicaoBase]||(typeof c.condicaoBase==="string"&&c.condicaoBase.length>12?c.condicaoBase:null),note:(COND[c.condicaoBase]?COND[c.condicaoBase]+": só nesse caso valem estes números. ":"")+c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+(c.recomendacao?"O regulamento apresenta estes valores como recomendação, não como limite vinculativo. ":"")+base.replace(/^A regra/,idx?"O índice":"A regra")+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
    }
    // Cenário provável pela envolvente: pisos declarados dos vizinhos, nunca acima do teto de pisos da regra. Só dá área quando a regra fixa a implantação.
    function provavel(c,area,pisosVizinhos,maxFloors){
@@ -7605,11 +7616,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    function zonas(list,use=""){
      const rows=[];let total=0,open=0,any=false,fg=0,fgN=0,sumN=0,ps=null;const u=use?" para "+String(use).toLowerCase():"";
      for(const z of list){
-       const k=z.nome+" · "+m2(z.area),t=z.teto,cond=t&&(t.loteamento||t.recomendacao||t.porLote);
+       const k=z.nome+" · "+m2(z.area),t=z.teto,cond=t&&(t.loteamento||t.recomendacao||t.porLote||t.condicao);
        if(z.zero){rows.push([k,"0 m²"+u+" (a regra não admite)"]);any=true;}
        else if(z.outra){rows.push([k,"Regra com cenário próprio; ver os parâmetros desta zona"]);open++;}
        else if(t&&t.total!==null&&!cond){rows.push([k,m2(t.total)+" (limita "+t.limit.replace(/ \(.*$/,"")+")"]);total+=t.total;any=true;sumN++;if(Number.isInteger(t.fogos)){fg+=t.fogos;fgN++;}if(t.pisos>0)ps=ps===null?t.pisos:Math.min(ps,t.pisos);}
-       else if(t&&t.total!==null){rows.push([k,m2(t.total)+(t.loteamento?" só em loteamento":t.recomendacao?" como recomendação":" se a zona for um lote autónomo")+"; não entra na soma"]);open++;any=true;}
+       else if(t&&t.total!==null){rows.push([k,m2(t.total)+(t.condicao?" ("+t.condicao.charAt(0).toLowerCase()+t.condicao.slice(1)+")":t.loteamento?" só em loteamento":t.recomendacao?" como recomendação":" se a zona for um lote autónomo")+"; não entra na soma"]);open++;any=true;}
        else if(t&&t.implantacao!==null){rows.push([k,"Implantação até "+m2(t.implantacao)+"; área de construção sem número na regra"]);open++;any=true;}
        else{rows.push([k,"Sem número na regra; depende da envolvente, de plano ou de título"]);open++;}
      }
@@ -7848,10 +7859,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const n=x=>Math.round(x).toLocaleString("pt-PT"),u=/^Outro/.test(use||"")?"":" para "+String(use||"Habitação").toLowerCase();
    if(host.lpBan?.all)return "Pela regra do PDM, este terreno não admite construção nova"+u+".";
    const th=host.lpTheory,z=host.lpZonal;let t=null;
-   if(th&&th.total>0&&!th.recomendacao)t={total:th.total,pisos:th.pisos,fogos:th.fogos,lot:th.loteamento};
+   if(th&&th.total>0&&!th.recomendacao)t={total:th.total,pisos:th.pisos,fogos:th.fogos,lot:th.loteamento,cond:th.condicao};
    else if(z&&z.complete&&z.total>0)t={total:z.total,pisos:z.pisos,fogos:z.fogos};
    if(t){
-     let s=(t.lot?"Se lotear, pode construir até ":"Pela regra, pode construir até ")+n(t.total)+" m² de área de construção";
+     let s=(t.cond?t.cond+", pode construir até ":t.lot?"Se lotear, pode construir até ":"Pela regra, pode construir até ")+n(t.total)+" m² de área de construção";
      const extra=[];if(t.pisos>0)extra.push(t.pisos+(t.pisos>1?" pisos":" piso")+" no máximo");if(t.fogos>0)extra.push("até "+t.fogos+(t.fogos>1?" fogos":" fogo"));
      if(extra.length)s+=", com "+extra.join(" e ");
      return s+"."+(host.lpBan?" Parte do terreno não admite construção nova.":"");
@@ -8084,8 +8095,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  // Cenários das regras que estão no código (concelhos sem regras em JSON). Cada linha foi lida no artigo indicado e revista por auditor independente.
  const lpHardCenarios=[
-   ["barreiro",/^espacos urbanos habitacao em area de reconversao$/,{ocupacao:.4,implMax:250,pisos:2,fogosMax:2,comReconversao:true,loteamento:false,base:"lote",basis:"Art. 10.º",nota:"Só para lotes habitacionais do título de reconversão; sem título, nenhum número é um direito. A área de génese ilegal identificada no terreno tem de ter título de reconversão emitido.",usos:["habitacao"]}],
-   ["barreiro",/^espacos industriais espaco industrial em area de (?:reconversao|expansao)$/,{ocupacaoPorArea:[[2000,.6],[null,.5]],afastamento:5,pisos:2,loteamento:false,base:"lote",basis:"Art. 13.º",nota:"Só para lotes já constituídos; numa parcela por lotear, a área dos lotes não passa de 50% da operação. Confirme a ficha da UOPG. Impermeabilização até 85% (lotes até 2 000 m²) ou 80% (maiores), afastamentos de 5 m aos limites, salvo geminação lateral (n.º 4) e alinhamento à frente (n.º 5), e cércea até 9 m.",usos:["industria / logistica"]}],
+   ["barreiro",/^espacos urbanos habitacao em area de reconversao$/,{ocupacao:.4,implMax:250,pisos:2,fogosMax:2,comReconversao:true,condicaoBase:"lote_constituido",loteamento:false,base:"lote",basis:"Art. 10.º",nota:"Só para lotes habitacionais do título de reconversão; sem título, nenhum número é um direito. A área de génese ilegal identificada no terreno tem de ter título de reconversão emitido.",usos:["habitacao"]}],
+   ["barreiro",/^espacos industriais espaco industrial em area de (?:reconversao|expansao)$/,{ocupacaoPorArea:[[2000,.6],[null,.5]],afastamento:5,pisos:2,condicaoBase:"lote_alvara",loteamento:false,base:"lote",basis:"Art. 13.º",nota:"Só para lotes já constituídos; numa parcela por lotear, a área dos lotes não passa de 50% da operação. Confirme a ficha da UOPG. Impermeabilização até 85% (lotes até 2 000 m²) ou 80% (maiores), afastamentos de 5 m aos limites, salvo geminação lateral (n.º 4) e alinhamento à frente (n.º 5), e cércea até 9 m.",usos:["industria / logistica"]}],
    ["lisboa",/espaco verde de recreio e producao consolidado$/,{indice:["Índice de edificabilidade",.1],areaMinPredio:20000,loteamento:false,base:"lote",basis:"Art. 50.º, n.º 7",nota:"Só parcelas com 2 ha ou mais. O índice não inclui os edifícios preexistentes a manter ou substituir nem as construções amovíveis. Usos do n.º 1: agricultura urbana, equipamentos coletivos, apoio ao recreio e lazer, restauração e bebidas e equipamentos lúdicos associados ao turismo; sem habitação, escritórios, comércio geral ou alojamento turístico. Loteamento interdito (n.º 5). Com cedência ao município, o índice 0,3 dá créditos de construção a usar fora da parcela (n.os 8 e 9).",usos:["comercio / servicos","outro / a definir"]}],
    ["montijo",/^espaco industrial area industrial existente$/,{ocupacao:.5,volumetrico:5,impermeabilizacao:.6,loteamento:true,base:"lote",basis:"Art. 23.º, n.os 1 e 2 (quadro de caracterização, coluna da área industrial existente)",nota:"Só para a área industrial existente (Seixalinho e Afonsoeiro) não abrangida por alvará de loteamento; num lote de alvará valem os parâmetros do alvará. O artigo fala de urbanização: aplicar os valores à edificação direta num lote é uma leitura a confirmar na Câmara. Lote mínimo de 800 m² e 20 m de frente; afastamentos de 10 m à frente (ou alinhamento consolidado) e 5 m ao tardoz e aos lados (10 m junto a área residencial). O comércio admitido é o grossista e a grande superfície (art. 21.º).",usos:["industria / logistica","comercio / servicos"]}],
    ["palmela",/espacos habitacionais do tipo 1$/,{indice:["Índice de construção",.5],pisos:2,loteamento:false,base:"lote",basis:"Art. 62.º, n.os 1 e 2",faixa:{indice:.75,profundidade:30},nota:"A edificabilidade é a maior de duas: 0,5 × prédio (valor usado) ou 0,75 × faixa do prédio marginal à via pública infraestruturada até 30 m de profundidade. O valor usado é uma referência, não um direito: em conjunto edificado de morfotipologia reconhecível os parâmetros podem ser ultrapassados ou diminuídos (arts. 49.º, n.º 2, e 61.º, n.º 2). Fachada até 6,5 m. Aplicam-se a habitação a preço controlado (art. 61.º, n.os 4 a 6) e a perequação (arts. 144.º a 146.º, edificabilidade abstrata de 0,43).",usos:["habitacao"]}],
@@ -8108,7 +8119,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    return [...(specific.length?["Instrumento ou procedimento identificado no terreno ("+specific.slice(0,2).join("; ")+(specific.length>2?" e mais "+(specific.length-2):"")+"): pode fixar parâmetros diferentes dos do PDM; se for um plano em elaboração, ainda não se aplica, mas os pedidos podem ficar suspensos até 180 dias desde a discussão pública (RJIGT, art. 145.º)"]:[]),...g.reasons.filter(x=>!/Área de referência/.test(x)&&!(multi&&/Classificação ou versão/.test(x))).map(x=>/Consulta territorial incompleta/.test(x)?"Consulta territorial incompleta: pode existir plano, alvará ou condicionante não devolvido":x),...g.caveats];
  }
  function lpRuleTheoryBlock(t,reasons=[]){
-   const b=lpEl("div","lp-theory");b.append(lpEl("strong","",(t.recomendacao?"Referência recomendada pelo PDM":t.total===null?"Teto pela regra do PDM":"Cenário pela regra")+" · não é capacidade autorizada"));
+   const b=lpEl("div","lp-theory");b.append(lpEl("strong","",(t.recomendacao?"Referência recomendada pelo PDM":t.total===null?"Teto pela regra do PDM":t.condicao?"Cenário condicional pela regra":"Cenário pela regra")+" · não é capacidade autorizada"));if(t.condicao)b.append(lpEl("p","lp-note lp-theory-cond",t.condicao+": só nesse caso valem os números abaixo."));
    for(const [k,v] of t.rows){const row=lpEl("div","lp-theory-row");row.append(lpEl("span","",k),lpEl("b","",v));b.append(row);}
    b.append(lpEl("p","lp-note","O que limita: "+t.limit+"."),lpEl("p","lp-note",t.note));
    if(reasons.length)b.append(lpEl("p","lp-note","Por confirmar antes de usar: "+reasons.map(x=>x.replace(/\.$/,"")).join("; ")+"."));
@@ -10275,7 +10286,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    ["palmela",/areas de edificacao dispersa tipo 3$/,{usos:["habitacao","comercio / servicos","industria / logistica"],areaMin:10000,texto:"Edificação só em prédio com 2,5 ha ou mais, ou com 1 ha se já existia antes do PDM (art. 97.º, n.os 1 e 2)."}],
    ["palmela",/espacos agricolas de conservacao tipo 1$/,{usos:["habitacao","comercio / servicos","industria / logistica"],areaMin:100000,texto:"Construção nova só em prédio com 10 ha ou mais e fora do Corredor Estruturante Primário da Estrutura Ecológica Municipal (art. 84.º, n.º 3).",admite:"obras em edifícios existentes"}],
    ["palmela",/espacos agricolas de producao$/,{usos:["habitacao"],areaMin:40000,texto:"Habitação (1 fogo, só para o agricultor titular da exploração) só em prédio com 4 ha ou mais (art. 86.º, n.º 2, alínea b), e art. 83.º, n.º 3, alínea c)).",admite:"os restantes usos do art. 83.º, n.º 3, em prédio com 2,5 ha ou mais, e obras em edifícios existentes"}],
-   ["seixal",/^espaco verde$/,{usos:["habitacao","comercio / servicos","industria / logistica"],texto:"A ocupação só pode ocorrer com equipamentos públicos e estruturas de interesse municipal (art. 53.º)."}],
+   ["seixal",/^espaco verde$/,{usos:["habitacao","comercio / servicos","industria / logistica","turismo"],texto:"A ocupação só pode ocorrer com equipamentos públicos e estruturas de interesse municipal (art. 53.º).",admite:"equipamentos públicos e estruturas de interesse municipal declarado pela Câmara, de apoio ao recreio, lazer, desporto, cultura, agricultura e floresta, com impermeabilização até 20 % (arts. 52.º e 53.º)"}],
+   // Auditadas a 18/12/2026 (/mnt/project-files/dev/proibicoes-2026-12-18/): Barreiro art. 6.º («em exclusivo»), texto original da RCM 26/94 não alterado pela Deliberação 1648/2024;
+   // Montijo art. 20.º, n.º 2, da RCM 15/97, com a exceção da área verde agrícola (VA), que a CRUS não separa da VP e da VE.
+   ["barreiro",/^espaco militar$/,{usos:["habitacao","comercio / servicos","industria / logistica","turismo","outro / a definir"],salvo:"edificações afetas a atividades militares ou paramilitares",texto:"Os espaços militares estão afetos em exclusivo a atividades militares ou paramilitares (art. 6.º).",admite:"apenas construção para fins militares, sujeita às servidões militares aplicáveis"}],
+   ["montijo",/^espaco urbano verde\b/,{usos:["habitacao","comercio / servicos","industria / logistica","turismo","outro / a definir"],salvo:"se um plano de urbanização ou de pormenor delimitar no terreno área verde agrícola (VA), onde se admite a edificação do art. 31.º (art. 20.º, n.º 3, alínea c), e n.º 4)",texto:"No espaço verde urbano não é autorizada a construção de infraestruturas urbanísticas nem de edificações e é interdito o licenciamento de loteamento urbano e de construção (art. 20.º, n.º 2)."}],
    ["setubal",/espacos florestais de conservacao$/,{usos:["habitacao","comercio / servicos","industria / logistica"],texto:"Só se admitem as edificações listadas no art. 95.º, n.º 2 (prevenção e combate a incêndios, centros de interpretação da natureza e apoio a percursos)."}]
  ];
  function lpZoneProhibition(p,catalog){
@@ -10287,11 +10302,14 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  // Só com classificação inequívoca em todo o terreno e sem plano, alvará ou lote que prevaleça sobre o PDM. As condicionantes não entram: só podem restringir mais.
  function lpProhibitionSet(ctx,use,operation,catalog,area){
    if(!ctx||ctx.point||operation!=="Construção nova"||ctx.pending||ctx.classificationPending||!ctx.complete||!ctx.zones?.length||lpCadMismatch(ctx)||ctx.lotOrigin||ctx.exactLot||ctx.pointLot||(H=>{if(!H.suppressPdm)return false;if(H.top!=="mp")return true;const lab=h=>amlNorm(h.d?.label||""),isMp=h=>/medidas preventivas|suspens|normas provisorias/.test(lab(h));if((ctx.hits||[]).some(h=>isMp(h)&&/suspens|normas provisorias/.test(lab(h))&&!/revogad|caducad|terminad/.test(lab(h))))return true;return lpHierarchy({...ctx,hits:(ctx.hits||[]).filter(h=>!isMp(h))}).suppressPdm;})(lpHierarchy(ctx)))return null;
-   if(ctx.zones.some(z=>lpZoneGap(z)||lpZoneRevised(z)||z.versionUnique===false||ctx.zones.length>1&&!(z.area>=Math.max(20,.02*ctx.total))))return null;
-   const many=ctx.zones.length>1,found=[];
-   for(const z of ctx.zones){const r=lpProhibition(lpZoneProhibition(z.p,catalog),use,area);if(r)found.push({z,r});}
+   // Uma franja de outra zona abaixo de 20 m² e de 2 % do terreno (acerto de limites entre plantas) não anula a resposta: fica fora e é dita na nota (prova de 18/12/2026, seixal-07 e moita-perimetro).
+   const tiny=z=>ctx.zones.length>1&&Number.isFinite(z.area)&&z.area<Math.min(20,.02*ctx.total),zs=ctx.zones.filter(z=>!tiny(z)),rest=ctx.zones.filter(tiny);
+   if(!zs.length||zs.some(z=>lpZoneGap(z)||lpZoneRevised(z)||z.versionUnique===false||zs.length>1&&!(z.area>=Math.max(20,.02*ctx.total))))return null;
+   const many=zs.length>1,found=[];
+   for(const z of zs){const r=lpProhibition(lpZoneProhibition(z.p,catalog),use,area);if(r)found.push({z,r});}
    if(!found.length)return null;
-   return {all:found.length===ctx.zones.length,rows:found.flatMap(({z,r})=>[[(many?lpReportZoneLabel(z.p)+" · ":"")+"Construção nova pela regra",r.value],...(r.extra||[]).map(([k,v])=>[(many?lpReportZoneLabel(z.p)+" · ":"")+k,v])]),notes:[...new Set(found.map(x=>x.r.text))]};
+   const restNote=rest.length?["Fica de fora uma franja de "+Math.round(rest.reduce((a,z)=>a+z.area,0)).toLocaleString("pt-PT")+" m² de outra zona ("+[...new Set(rest.map(z=>lpReportZoneLabel(z.p)))].join("; ")+"), que resulta do acerto de limites entre plantas: confirme na planta de ordenamento."]:[];
+   return {all:found.length===zs.length,rows:found.flatMap(({z,r})=>[[(many?lpReportZoneLabel(z.p)+" · ":"")+"Construção nova pela regra",r.value],...(r.extra||[]).map(([k,v])=>[(many?lpReportZoneLabel(z.p)+" · ":"")+k,v])]),notes:[...new Set(found.map(x=>x.r.text)),...restNote]};
  }
  function lpClassUses(p){
   const rules=Array.isArray(lpRuleData?.rules)?lpRuleData.rules:[],m=amlNorm(p?.municipio||""),d=lpRuleAlias(p?.designacao_no_plano||"");
