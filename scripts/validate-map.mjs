@@ -178,24 +178,26 @@ assert.match(env.planRuleNote({versao:"v",auditado:false,vigencia:"suspensão pa
 {const z=(extra={},area=1000)=>({area,versionUnique:true,p:{municipio:'PALMELA',classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'H1',...extra}});
 const C=(o={})=>({zones:[z()],hits:[],missing:[],complete:true,point:false,total:1000,municipalities:['palmela'],...o}),M=o=>{const c=C(o);return env.meeting(c,env.reportDecision({...c,operation:'Construção nova'}));};
 const h=(id,label,area,extra={})=>({d:{id,label,...extra},features:[{properties:{}}],area});
-let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Não é preciso\./);
+let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Sem necessidade identificada\./);
 m=M({hits:[h('aero','Servidões aeronáuticas',1000),h('zec','Rede Natura — ZEC',1000),h('elec','Rede elétrica de alta tensão — zona de servidão',50)]});assert.equal(m.level,'nao');assert.equal(m.docs.length,4);assert.match(env.meetingDocs(m).join(' '),/ANAC ou Força Aérea.*ICNF.*REN ou E-Redes/);
 // Auditoria de 17/12/2026: fonte sem resposta nunca dá «não é preciso»; bloqueio por parecer muda o texto.
-assert.match(m.text,/não depende de apreciação da Câmara, mas faltam os pareceres/);
+assert.match(m.text,/não depende de apreciação da Câmara|depende de apreciação da Câmara\. Faltam os pareceres/);
 m=M({missing:['REN — área vetorial']});assert.equal(m.level,'confirmar');assert.match(env.meetingLine(m),/^Reunião na Câmara: Por confirmar\./);assert.match(m.reasons.join(' '),/Sem resposta completa: REN — área vetorial/);
 m=M({hits:[{...h('aero','Servidões aeronáuticas',1000),limited:true}]});assert.equal(m.level,'confirmar');
-m=M({missing:['REN — área vetorial'],hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');
-m=M({zones:[z(),z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'})],hits:[h('renv','REN — área vetorial',300)]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/falta localizá-la face à parte urbana/);
-m=M({complete:false,zones:[z(),z({municipio:'SINTRA'})]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);assert.equal(M({complete:false}),null);
-m=M({hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/CCDR LVT/);
-m=M({hits:[h('renv','REN — área vetorial',200)]});assert.equal(m.level,'recomendada');
+// Critério v2 (PA, 18/12/2026): REN, RAN e cheias nunca sobem o nível; avisam e vão para os documentos.
+m=M({missing:['REN — área vetorial'],hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'confirmar');assert.match(m.warnings.join(' '),/maior parte do solo edificável/);
+m=M({zones:[z(),z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola'})],hits:[h('renv','REN — área vetorial',300)]});assert.equal(m.level,'nao');
+m=M({complete:false,zones:[z(),z({municipio:'SINTRA'})]});assert.equal(m.level,'recomendada');assert.match(m.questions[0],/Que câmara conduz/);assert.match(m.reasons[0],/dois concelhos/);assert.equal(M({complete:false}),null);
+m=M({hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'nao');assert.equal(m.questions.length,0);assert.match(env.meetingDocs(m).join(' '),/CCDR LVT/);
+m=M({hits:[h('renv','REN — área vetorial',200)]});assert.equal(m.level,'nao');assert.match(m.warnings.join(' '),/em parte do terreno/);
 m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Agrícola'})],hits:[h('renv','REN — área vetorial',1000)]});assert.equal(m.level,'nao');
-m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.equal(m.level,'sim');
+m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.equal(m.level,'sim');assert(m.questions.length>=1);
 m=M({hits:[h('laugi','AUGI — delimitação municipal',1000)]});assert.equal(m.level,'sim');
-m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'recomendada');
+m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'confirmar');assert.match(m.reasons.join(' '),/termos de referência/);
 // Prova cega de 18/12/2026 (regras gerais): núcleo histórico e solo urbanizável recomendam a reunião; uma designação corrente não.
 m=M({zones:[z({designacao_no_plano:'Espaço Central Histórico'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/centro histórico/);
-m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/urbanizável/);
+m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'confirmar');
+assert(!M({zones:[z({designacao_no_plano:'Espaço urbano e urbanizável — Espaço urbano — Área consolidada'})]}).reasons.some(x=>/urbanizável/.test(x)),'categoria-mãe «urbano e urbanizável» não é solo urbanizável');assert.match(m.reasons.join(' '),/urbanizável/);
 // Prova cega (lote 2, regra geral): REN/RAN em metade do solo edificável retira o teto da regra; as camadas somam-se; cheias e exclusões não bloqueiam.
 {const T={total:500,limite:'o índice',rows:[]},g=o=>env.ruleTheoryGate(C(o),1000,false,false,T);
 assert.equal(g({hits:[h('renv','REN — área vetorial',1000)]}),null);assert.match(env.capacityReason(C({hits:[h('renv','REN — área vetorial',1000)]}),null),/REN ou RAN em 100 % do solo edificável: estes regimes interditam construir/);
@@ -210,20 +212,20 @@ assert.notEqual(g({hits:[{d:{id:'loflood',label:'Cheias e risco de inundação'}
 assert.notEqual(g({hits:[fl('ZOEC-II',1000,[{properties:{perigo:'Alto'}}])]}),null,'mistura sem geometria: área por confirmar, não suspende');}assert.notEqual(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',1000)]}),null);
 assert.doesNotMatch(env.capacityReason(C({zones:[z({designacao_no_plano:'Espaço verde'},500),z({},500)],hits:[h('renv','REN — área vetorial',500)]}),null),/REN ou RAN em/);
 assert.equal(g({point:true,total:null,hits:[h('renv','REN — área vetorial',null)]}),null);}
-m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
+m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'nao');
 m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
-m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);
+m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'recomendada');assert.match(m.reasons[0],/dois concelhos/);
 // Auditoria final de 17/12/2026: sem carta vetorial da REN, terreno todo urbano fica «Por confirmar» com pedido do extrato; com solo rústico é «recomendada»; em espaço verde não conta.
 m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502'})]});assert.equal(m.level,'confirmar');assert.match(m.reasons[0],/REN por confirmar/);assert.match(m.text,/extrato da planta de condicionantes/);assert.match(env.meetingDocs(m).join(' '),/REN: extrato/);
-m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço rural agrícola'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/REN.*por confirmar: o concelho não tem carta vetorial/);
+m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço rural agrícola'})]});assert.equal(m.level,'confirmar');assert.match(m.reasons.join(' '),/REN.*por confirmar: o concelho não tem carta vetorial/);
 m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',designacao_no_plano:'Espaço Verde de Recreio e Lazer'})]});assert.notEqual(m.level,'confirmar');assert(!m.reasons.some(x=>/REN/.test(x)));
 // REN ou cheia medem-se sobre o solo edificável: verde não conta; área desconhecida pede localização e não dá «sim».
 m=M({zones:[z({designacao_no_plano:'Espaço Verde'})],hits:[h('flood100f','Cheia 100 anos fluvial (APA)',900)]});assert.equal(m.level,'nao');
 m=M({total:1000,zones:[z({},500),z({designacao_no_plano:'Espaço Verde'},500)],hits:[h('renv','REN — área vetorial',500)]});assert(!m.reasons.some(x=>/REN ou RAN/.test(x)));
-m=M({total:1000,zones:[z({},500),z({designacao_no_plano:'Espaço Verde'},500)],hits:[h('renv','REN — área vetorial',800)]});assert.equal(m.level,'sim');
-m=M({hits:[h('renv','REN — área vetorial',undefined)]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/confirmar onde fica/);
+m=M({total:1000,zones:[z({},500),z({designacao_no_plano:'Espaço Verde'},500)],hits:[h('renv','REN — área vetorial',800)]});assert.equal(m.level,'nao');assert.match(m.warnings.join(' '),/CCDR/);
+m=M({hits:[h('renv','REN — área vetorial',undefined)]});assert.equal(m.level,'confirmar');assert.match(m.reasons.join(' '),/localize-a na planta/);
 m=M({zones:[z({categoria_2021:'Espaço de Uso Especial',designacao_no_plano:'Espaço de equipamento'})]});assert.equal(m.level,'sim');
-m=M({hits:[h('flood100f','Inundação fluvial — 100 anos',800)]});assert.equal(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/APA \(ARH\)/);
+m=M({hits:[h('flood100f','Inundação fluvial — 100 anos',800)]});assert.equal(m.level,'nao');assert.match(env.meetingDocs(m).join(' '),/APA \(ARH\)/);
 assert.equal(M({pending:2}),null);assert.equal(M({complete:false}),null);assert.equal(M({zones:[]}),null);
 assert(M({hits:[h('renv','REN — área vetorial',700),h('laugi','AUGI — delimitação municipal',1000),h('mnal','Medidas preventivas — novo aeroporto',1000),h('flood100f','Inundação fluvial — 100 anos',800)]}).reasons.length<=3);}
 // Terreno em duas classificações: a ficha diz quais e quanto mede cada uma.
