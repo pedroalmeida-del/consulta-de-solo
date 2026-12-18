@@ -8129,7 +8129,15 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  // As contas são do motor único (lpMotor.programa e lpMotor.lugares) sobre o teto que a ficha dá. É uma simulação, nunca o número de fogos autorizado.
  // 35 m² de cave por lugar, com rampa e circulação (30 é o mínimo legal em vários regulamentos; casos reais deram 33 a 39 m²).
  const lpSimAreas={T0:50,T1:70,T2:95,T3:115,T4:135},lpSimM2Lugar=35,lpSim={token:"",t:"T2",pisos:null,caves:2,impl:.3,base:null,result:null,seq:0};
- let lpParkTable=null;
+ let lpParkTable=null,lpTaxTable=null;
+ // Taxa de infraestruturas (TRIU/TMU) por concelho: só há número onde a taxa de habitação é um valor por m² de construção (data/aml-taxas.json); nos outros, a ligação ao regulamento.
+ function lpTaxLoad(){return lpTaxTable||(lpTaxTable=fetch("./data/aml-taxas.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpTaxTable=null;return null;}));}
+ function lpSimTax(r,base){
+   const t=base.tax;if(!t)return null;const eur=n=>Math.round(n/10)*10,f=n=>n.toLocaleString("pt-PT"),abc=r.abc;
+   if(Array.isArray(t.eur_m2)&&abc>0){const [a,b]=t.eur_m2.map(x=>eur(x*abc)),v=a===b?f(a)+" €":f(a)+" a "+f(b)+" €";
+     return {value:v,text:"Taxa de infraestruturas (estimativa): "+v+" ("+t.eur_m2.map(x=>x.toLocaleString("pt-PT")).filter((x,i,l)=>l.indexOf(x)===i).join(" a ")+" €/m² × "+f(Math.round(abc))+" m², tabela de "+t.ano+"). "+(t.nota?t.nota+" ":"")+"O valor final é liquidado pela Câmara; reduções e isenções não aplicadas."};}
+   return {value:"",text:"Taxa de infraestruturas: depende de coeficientes do regulamento municipal ("+(t.artigo||"tabela de taxas")+"); peça a estimativa à Câmara."};
+ }
  function lpParkLoad(){return lpParkTable||(lpParkTable=fetch("./data/aml-estacionamento.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpParkTable=null;return null;}));}
  // Conta pura do cenário: base {abcMax, implRegra, pisosMax, fogosMax, area}, escolha {t, pisos, caves, impl}, conc = linha do concelho na tabela do estacionamento.
  function lpSimCompute(base,pick,conc){
@@ -8172,6 +8180,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const pc=lpSimCavesLine(r,pick);if(pc)rows.push(["Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves",pc]);
    const pt=(r.porTipo||[]).filter(x=>x.porFogo);
    if(pt.length)rows.push(["Lugares que a regra pede por fogo",pt.map(x=>x.t+": "+lpSimPerFogo(x)).join(" · ")+(pt.some(x=>x.porFogo.porArea)?" (por m² de construção; por fogo com "+pt.map(x=>x.area).join("/")+" m²)":"")+(r.regs?.length?" ("+r.regs.join("; ")+")":"")]);
+   {const tx=lpSimTax(r,base);if(tx)rows.push(["Taxa de infraestruturas",tx.text.replace(/^Taxa de infraestruturas(?: \(estimativa\))?: /,"")]);}
    if(r.porTipo?.length)rows.push(["Fogos por tipologia neste cenário",r.porTipo.filter(x=>x.fogos!==null).map(x=>x.t+": "+x.fogos).join(" · ")]);
    return rows;
  }
@@ -8226,6 +8235,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    right.append(lpSimTipTable(r,pick));
    {const pc=lpSimCavesLine(r,pick);if(pc)right.append(lpEl("p","lp-sim-range","Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves: "+pc+"."));}
    right.append(lpEl("p","lp-sim-limit","O que limita: "+lpSimLimit(r,pick)));
+   {const tx=lpSimTax(r,b);if(tx){const p=lpEl("p","lp-note",tx.text+" ");if(b.tax?.url&&/^https:\/\//.test(b.tax.url)){const a=lpEl("a","lp-src","Regulamento ↗");a.href=b.tax.url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);}right.append(p);}}
    if(b.pending?.length)right.append(lpEl("p","lp-note lp-sim-pending","Por confirmar antes de usar: "+b.pending.map(x=>x.replace(/\.$/,"")).join("; ")+"."));
    const reg=b.conc?.regulamento;
    if(reg?.url&&/^https:\/\//.test(reg.url)){const p=lpEl("p","lp-note","Estacionamento: ");const a=lpEl("a","lp-src",(reg.designacao||"regulamento").split(" (")[0]+" ↗");a.href=reg.url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);right.append(p);}
@@ -8262,7 +8272,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const my=++lpSim.seq;let inputs=null,host=document.createElement("div");lpSim.result=null;
    if(lpSim.token!==c.token){Object.assign(lpSim,{token:c.token,t:"T2",pisos:null,caves:2,ced:"nao",impl:.3,base:null,result:null,touched:null});lpSimRender();}
    try{inputs=lpReportInputs(c);if(!inputs)throw Error("dados");await lpBuildReport(c,{...inputs,silent:true,scenario:null},host);}catch{host=null;}
-   const table=await lpParkLoad();
+   const [table,taxes]=await Promise.all([lpParkLoad(),lpTaxLoad()]);
    if(my!==lpSim.seq||lpReportCurrent()?.token!==c.token)return;
    const th=host?.lpTheory,z=host?.lpZonal,area=Number(inputs?.area)||c.total,pend=host?.lpPending||[];
    let base;
@@ -8277,7 +8287,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    else if(z&&z.complete&&z.total>0)base={abcMax:z.total,implRegra:null,pisosMax:z.pisos||null,fogosMax:z.fogos,area};
    else base={none:(host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent||"A regra não dá, por si só, uma área de construção para este terreno.")+" Por isso não há simulação de fogos: a ficha diz o que falta e a quem pedir."};
    if(!base.none){
-     const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;
+     const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;base.tax=taxes&&m?taxes[m]||null:null;
      base.parkWhy=!table?"falha":!m?"varios":base.conc?"":"sem-regra";base.pending=pend;base.key=lpSimKey(inputs);
      // Pisos da envolvente (LiDAR) só quando a regra do PDM remete a altura para a envolvente: por defeito os dominantes, seletor até ao mais alto que a regra admite.
      // Quando a regra fixa pisos ou índice, vale a regra e a envolvente não entra no cálculo.

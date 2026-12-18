@@ -161,3 +161,9 @@ console.log('Motor único: testes passaram');
  const n=get('mafra','consolidado').cenarioPorNivel;let x=M.teto(n.III,800,'Habitação',{env});assert.equal(x.implantacaoLivre,true);assert.equal(x.envolvente.dominante,2,'nível III: até 6,5 m, 2 pisos');
  x=M.teto(n.I,800,'Habitação',{env});assert.equal(x.envolvente.dominante,4);assert.equal(x.total,null);}
 console.log('Envolvente VFX e Mafra: testes passaram');
+// Taxa de infraestruturas: número só onde a tabela tem €/m² de habitação; nos outros concelhos, pedir à Câmara
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END')),c=vm.createContext({});vm.runInContext(block+';'+sim+';this.T=lpSimTax;',c);
+ const tx=JSON.parse(fs.readFileSync(new URL('../data/aml-taxas.json',import.meta.url),'utf8')).concelhos;assert.equal(Object.keys(tx).length,18);
+ assert.match(c.T({abc:600},{tax:tx.seixal}).text,/^Taxa de infraestruturas \(estimativa\): 22[\s\u00a0.]?600 € \(37,66 €\/m² × 600 m², tabela de 2026\)/);
+ assert.match(c.T({abc:600},{tax:tx.almada}).value,/a/);assert.match(c.T({abc:600},{tax:tx.sintra}).text,/peça a estimativa à Câmara/);assert.equal(c.T({abc:600},{tax:null}),null);}
+console.log('Taxas: testes passaram');
