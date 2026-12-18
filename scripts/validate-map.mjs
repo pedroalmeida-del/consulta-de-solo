@@ -201,7 +201,13 @@ m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designa
 assert.equal(g({hits:[h('renv','REN — área vetorial',1000)]}),null);assert.match(env.capacityReason(C({hits:[h('renv','REN — área vetorial',1000)]}),null),/REN ou RAN em 100 % do solo edificável: estes regimes interditam construir/);
 assert.equal(g({hits:[h('renv','REN — área vetorial',300),h('ranv','RAN — área vetorial',300)]}),null);
 assert.notEqual(g({hits:[h('renv','REN — área vetorial',300)]}),null);
-assert.notEqual(g({hits:[h('cheia','Zonas inundáveis',1000)]}),null);assert.notEqual(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',1000)]}),null);
+assert.notEqual(g({hits:[h('cheia','Zonas inundáveis',1000)]}),null);
+// Loures, arts. 171.º-173.º (lote de 18/12/2026): ZOEP/ZOEC-I/ZOEC-II suspendem o teto; o ARPSI (camada 602) não; zona menor que metade não suspende.
+{const fl=(d,a,extra=[])=>({d:{id:'loflood',label:'Cheias e risco de inundação'},features:[{properties:{Designacao:d}},...extra],area:a});
+assert.equal(g({hits:[fl('ZOEC-II',1000)]}),null);assert.match(env.capacityReason(C({hits:[fl('ZOEC-II',1000)]}),null),/cheias do PDM de Loures \(ZOEC-II\) em 100 % do solo edificável: o PDM de Loures não permite/);
+assert.equal(g({hits:[fl('ZOEP',600)]}),null);assert.notEqual(g({hits:[fl('ZOEC-I',300)]}),null);assert.match(g({hits:[fl('ZOEC-I',300)]}).join(' '),/cheias do PDM de Loures \(ZOEC-I\): aí não se admitem/);assert.equal(g({hits:[fl('ZOEC - II',1000)]}),null,'grafia com espaços');
+assert.notEqual(g({hits:[{d:{id:'loflood',label:'Cheias e risco de inundação'},features:[{properties:{perigo:'Alto - Muito Alto'}}],area:1000}]}),null,'ARPSI não suspende');
+assert.notEqual(g({hits:[fl('ZOEC-II',1000,[{properties:{perigo:'Alto'}}])]}),null,'mistura sem geometria: área por confirmar, não suspende');}assert.notEqual(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',1000)]}),null);
 assert.doesNotMatch(env.capacityReason(C({zones:[z({designacao_no_plano:'Espaço verde'},500),z({},500)],hits:[h('renv','REN — área vetorial',500)]}),null),/REN ou RAN em/);
 assert.equal(g({point:true,total:null,hits:[h('renv','REN — área vetorial',null)]}),null);}
 m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
