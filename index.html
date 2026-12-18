@@ -6960,15 +6960,16 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
        // Regras gerais da prova cega de 18/12/2026 (sem afinar a casos): núcleo histórico, regra sem índice que remete para a envolvente, solo urbanizável.
        if(m!=="almada"&&/histori|nucleos? antigos?|centros? antigos?/.test(d)&&!bare(dom))rec.push("Núcleo ou centro histórico: a Câmara aprecia caso a caso a integração (alinhamentos, cérceas, volumetria e materiais).");
-       if(isUrban&&!bare(dom)&&!/equipament|uso especial|atividades economicas|industri|logistic/.test(d)&&!rec.some(x=>/envolvente/.test(x))){
+       if(isUrban&&!bare(dom)&&!/equipament|uso especial|atividades economicas|industri|logistic/.test(d)&&!rec.some(x=>/envolvente|art\. 123\.º/.test(x))){
          const rule=(()=>{try{if(!lpRuleData||!lpAdditionalMunicipalities.has(m))return null;const x=lpAdditionalRuleMatches(lpRuleData,m,[dom.p?.designacao_no_plano,dom.p?.categoria_2021],dom.p?.classe_2021);return x.length===1?x[0]:null;}catch{return null;}})();
-         const cen=hc||rule?.cenario||null,hasIdx=o=>Array.isArray(o?.indice)&&o.indice[1]>0,lvl=rule?.cenarioPorNivel?Object.values(rule.cenarioPorNivel):[];
+         // Índice só de loteamento não conta quando a regra remete a edificação para a envolvente (ex.: Loures, art. 65.º, n.º 1).
+         const cen=hc||rule?.cenario||null,hasIdx=o=>(Array.isArray(o?.indice)&&o.indice[1]>0&&!(o.loteamento&&rule?.envolvente))||Array.isArray(o?.indiceAlternativo)||o?.ocupacao>0&&(o?.pisos>0||o?.implMax>0),lvl=rule?.cenarioPorNivel?Object.values(rule.cenarioPorNivel):[];
          const txt=amlNorm(JSON.stringify([rule?.metrics||[],rule?.conditions||""]));
-         const noIdx=!hasIdx(cen)&&!lvl.some(hasIdx)&&!(cen?.areaMax>0)&&!(rule?.metrics||[]).some(([k,v])=>/indice|coeficiente|area de construcao|\bi[ue]s?\b/.test(amlNorm(k+" "+v))&&/\d/.test(String(v)));
-         const env=!!(cen&&(cen.pisosPelaEnvolvente||cen.implantacaoLivre||cen.condicaoBase==="sem_dominancia_morfotipologica"))||!!rule?.envolvente||/valor modal|dominante|envolvente|morfotipolog/.test(txt);
+         const noIdx=!hasIdx(cen)&&!lvl.some(hasIdx)&&!(cen?.areaMax>0)&&!(rule?.metrics||[]).some(([k,v])=>!/^loteamento/.test(amlNorm(k))&&/indice|coeficiente|area de construcao|\bi[ue]s?\b/.test(amlNorm(k+" "+v))&&/\d/.test(String(v)));
+         const env=!!(cen&&(cen.pisosPelaEnvolvente||cen.implantacaoLivre||cen.condicaoBase==="sem_dominancia_morfotipologica"))||!!rule?.envolvente||/valor modal|\bmoda\b|cerceas? dominantes?|volumetria dominante|morfotipolog|pela envolvente/.test(txt);
          if((cen||rule)&&noIdx&&env)rec.push("A regra do PDM não fixa índice: a área de construção resulta da envolvente (cérceas, alinhamentos, volumetria), que a Câmara aprecia.");
        }
-       if(/urbanizavel/.test(amlNorm(dom.p?.classe_2021||"")+" "+d)&&!bare(dom))rec.push("Solo urbanizável em regime transitório: a urbanização depende, em regra, de plano ou unidade de execução; confirme o enquadramento na Câmara.");
+       if(/(?<!nao )urbanizavel/.test(amlNorm(dom.p?.classe_2021||"")+" "+d)&&!bare(dom))rec.push("Solo urbanizável em regime transitório: a urbanização depende, em regra, de plano ou unidade de execução; confirme o enquadramento na Câmara.");
      }}
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||""))
      // Com proibição total na regra (p. ex. Sesimbra, art. 17.º: nenhuma construção enquanto não afeto ao equipamento) a resposta é fixa: não sobe a reunião (auditoria de 18/12/2026, sesimbra-02).
@@ -8153,7 +8154,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  function lpSimTax(r,base){
    const t=base.tax;if(!t)return null;const eur=n=>Math.round(n/10)*10,f=n=>n.toLocaleString("pt-PT"),abc=r.abc;
    if(Array.isArray(t.eur_m2)&&abc>0){const [a,b]=t.eur_m2.map(x=>eur(x*abc)),v=a===b?f(a)+" €":f(a)+" a "+f(b)+" €";
-     return {value:v,text:"Taxa de infraestruturas (estimativa): "+v+" ("+t.eur_m2.map(x=>x.toLocaleString("pt-PT")).filter((x,i,l)=>l.indexOf(x)===i).join(" a ")+" €/m² × "+f(Math.round(abc))+" m², tabela de "+t.ano+"). "+(t.nota?t.nota+" ":"")+"O valor final é liquidado pela Câmara; reduções e isenções não aplicadas."};}
+     return {value:v,text:"Taxa de infraestruturas (estimativa): "+v+" ("+t.eur_m2.map(x=>x.toLocaleString("pt-PT")).filter((x,i,l)=>l.indexOf(x)===i).join(" a ")+" €/m² × "+f(Math.round(abc))+" m², tabela de "+t.ano+"). "+(t.nota?t.nota+" ":"")+"O valor final é liquidado pela Câmara: a base (caves, estacionamento, construção existente a deduzir) e as reduções e isenções dependem do regulamento e não estão aplicadas."};}
    return {value:"",text:"Taxa de infraestruturas: depende de coeficientes do regulamento municipal ("+(t.artigo||"tabela de taxas")+"); peça a estimativa à Câmara."};
  }
  function lpParkLoad(){return lpParkTable||(lpParkTable=fetch("./data/aml-estacionamento.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpParkTable=null;return null;}));}
@@ -8311,7 +8312,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(!base.none){
      const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;base.tax=taxes&&m?taxes[m]||null:null;base.dims=c.point?null:lpSimDims(c);
      {const zs=c.zones||[],d=zs.length===1?amlNorm(zs[0].p?.designacao_no_plano||""):"",plan=(c.hits||[]).some(h=>lpPlanKind(h));
-      if(m==="setubal"&&!plan&&/espacos? (habitaciona|centra)/.test(d)&&/consolidad/.test(d))base.cedPdm={m2:/a consolidar/.test(d)?60:50,area:/a consolidar/.test(d)?"área a consolidar":"área consolidada",ref:"PDM de Setúbal, art. 157.º, n.º 2"};}
+      if(m==="setubal"&&!plan&&/espacos? (habitaciona|centra)/.test(d)&&/consolidad|a consolidar/.test(d))base.cedPdm={m2:/a consolidar/.test(d)?60:50,area:/a consolidar/.test(d)?"área a consolidar":"área consolidada",ref:"PDM de Setúbal, art. 157.º, n.º 2"};}
      base.parkWhy=!table?"falha":!m?"varios":base.conc?"":"sem-regra";base.pending=pend;base.key=lpSimKey(inputs);
      // Pisos da envolvente (LiDAR) só quando a regra do PDM remete a altura para a envolvente: por defeito os dominantes, seletor até ao mais alto que a regra admite.
      // Quando a regra fixa pisos ou índice, vale a regra e a envolvente não entra no cálculo.

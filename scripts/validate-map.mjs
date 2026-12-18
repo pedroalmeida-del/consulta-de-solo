@@ -40,6 +40,9 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
   if('densidade' in c)assert(c.densidade>0&&has(c.densidade),x.id+' densidade');
   assert(Array.isArray(c.usos)&&c.usos.length&&c.usos.every(u=>['habitacao','comercio / servicos','industria / logistica','turismo','outro / a definir'].includes(u)),x.id+' usos');
   if('base' in c)assert(['bruta','lote','categoria'].includes(c.base),x.id);}}
+// Cenários por nível do núcleo (Mafra): as mesmas exigências mínimas de cada cenário.
+for(const x of r.rules.filter(x=>x&&x.cenarioPorNivel))for(const [lv,c] of Object.entries(x.cenarioPorNivel)){assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id+' '+lv);assert.equal(typeof c.loteamento,'boolean',x.id+' '+lv);
+ assert(c.indice||c.ocupacao||c.areaMax||c.pisosPelaEnvolvente&&c.implantacaoLivre&&c.alturaMax>0,x.id+' '+lv);assert(Array.isArray(c.usos)&&c.usos.length,x.id+' '+lv+' usos');if(c.indice)assert(c.indice[1]>0&&c.indice[1]<=5,x.id+' '+lv);}
 const {records:sheets,instrumentIndex}=read('data/aml-plan-catalog.json');
 assert.equal(instrumentIndex.source,'https://snit-sgt.dgterritorio.gov.pt/api/Instrument/GetInstrumentsAsync');
 assert.equal(new Set(instrumentIndex.regionsMunicipalitiesSelected).size,18);

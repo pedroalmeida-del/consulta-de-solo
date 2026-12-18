@@ -156,8 +156,8 @@ console.log('Motor único: testes passaram');
 // Envolvente onde o PDM a manda seguir (18/12/2026): VFX art. 52.º (cércea média da frente; impermeabilização 70 % como teto da implantação) e Mafra art. 46.º (cércea dominante até ao máximo do nível do núcleo)
 {const rules=JSON.parse(fs.readFileSync(new URL('../data/aml-pdm-parameter-rules.json',import.meta.url),'utf8')).rules,get=(m,id)=>rules.find(r=>r.municipio===m&&r.id===id);
  const env={pisos:4,pisosMax:6,h:12,hMax:18,cells:12};
- const v=M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação',{env});assert.equal(v.total,2800);assert.equal(v.assumido,true);assert.equal(v.envolvente.dominante,4);
- assert.equal(M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação').total,null,'sem LiDAR não há número');
+ const v=M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação',{env});assert.equal(v.total,null);assert.equal(v.implantacaoLivre,true,'implantação pela ocupação tradicional, simulada');assert.equal(v.envolvente.dominante,4);
+ assert.equal(M.teto(get('vila franca de xira','urbanizado').cenario,1000,'Habitação'),null,'sem LiDAR não há número');
  const n=get('mafra','consolidado').cenarioPorNivel;let x=M.teto(n.III,800,'Habitação',{env});assert.equal(x.implantacaoLivre,true);assert.equal(x.envolvente.dominante,2,'nível III: até 6,5 m, 2 pisos');
  x=M.teto(n.I,800,'Habitação',{env});assert.equal(x.envolvente.dominante,4);assert.equal(x.total,null);}
 console.log('Envolvente VFX e Mafra: testes passaram');
@@ -174,3 +174,4 @@ console.log('Taxas: testes passaram');
  assert.match(S.lpSimRampNote(S.lpSimDims(rect(18,12)),1),/curto/);assert.match(S.lpSimRampNote(S.lpSimDims(rect(60,5)),2),/estreito/);
  assert.equal(S.lpSimCedencia({abc:1000},{cedPdm:{m2:50,area:'área consolidada',ref:'art. 157.º'}}).match(/cerca de ([\d\s.]+) m²/)[1].trim(),'500');assert.equal(S.lpSimCedencia({abc:1000},{}),'');}
 console.log('Rampa e cedências: testes passaram');
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END'));assert.match(sim,/consolidad\|a consolidar/,'cedências também nas áreas a consolidar');}
