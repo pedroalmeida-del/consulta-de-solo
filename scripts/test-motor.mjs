@@ -98,6 +98,10 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  r=S.lpSimCompute({abcMax:1000,implRegra:200,pisosMax:3,fogosMax:4,area:1000},{t:'T3',pisos:2,caves:2,impl:.4},tab.setubal);assert.equal(r.abc,400);assert.equal(r.implArea,200);assert.ok(r.p.fogos<=4);
  const rows=S.lpSimRows(r,{t:'T3',pisos:2,caves:2,impl:.4},{abcMax:1000,implRegra:200,pisosMax:3});assert.match(rows[0][1],/400 m² \(abaixo do teto de 1[\s\u00a0.]?000 m²\)/);
  assert.match(S.lpSimAssumed(r,{t:'T3',pisos:2,caves:2,impl:.4},{implRegra:200,pisosMax:3}),/^Assumido: tipologia T3 com 115 m² por fogo.*É uma simulação, não o número de fogos autorizado\.$/);
+ // Sem teto na regra: implantação escolhida × pisos; a cedência em espécie muda a área de cálculo
+ {const b={abcMax:Infinity,semTeto:true,implRegra:null,area:5000,cedencia:{deducao:2000,ref:'n.º 18'}};
+  assert.equal(Math.round(S.lpSimCompute(b,{t:'T2',pisos:2,caves:1,impl:.7,ced:'b'},tab.seixal).abc),4200);assert.equal(Math.round(S.lpSimCompute(b,{t:'T2',pisos:2,caves:1,impl:.7,ced:'nao'},tab.seixal).abc),7000);
+  const q=S.lpSimCompute(b,{t:'T2',pisos:2,caves:1,impl:.7,ced:'b'},tab.seixal);assert.match(S.lpSimRows(q,{t:'T2',pisos:2,caves:1,impl:.7},b)[0][1],/70% de 3[\s\u00a0.]?000 m² × 2 pisos/);assert.match(S.lpSimAssumed(q,{t:'T2',pisos:2,caves:1,impl:.7},b),/depois de ceder 2[\s\u00a0.]?000 m²/);}
  for(const m of Object.keys(tab)){const x=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab[m]);assert.ok(x&&Number.isInteger(x.p.fogos),'simulação sem resultado em '+m);}}
 // Relevo pela grelha de declive do LiDAR (bloco LP_DECLIVE): endereço da célula, estatística e integridade dos ficheiros
 {const dec=html.slice(html.indexOf('// LP_DECLIVE_START'),html.indexOf('// LP_DECLIVE_END'));assert.ok(dec.length>1000,'bloco LP_DECLIVE em falta');
@@ -129,6 +133,10 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  assert.equal(media.alto,null);assert.equal(media.envolvente.usa,2);assert.equal(media.envolvente.alto,4,'12,5 m: no máximo 4 pisos');assert.match(row(media,'Pisos pela envolvente'),/média da envolvente/);assert.match(row(media,'Pisos pela envolvente'),/observado na envolvente: 2 a 5 pisos/);
  const lim=M.teto({...c,pisosAteMaisAlto:true,indiceMax:['índice',2.5]},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});assert.equal(lim.alto.total,2500,'o índice máximo limita o cenário alto');
  // Regra com pisos fixados: a envolvente não entra
+ // Implantação livre (Seixal ER urbanizado): há pisos e não há área; pergunta da cedência com os dois ramos perto do limiar
+ const livre={pisosPelaEnvolvente:true,alturaMedia:true,alturaMax:13,implantacaoLivre:true,cedenciaEspecie:{limiar:5000,deducao:2000,ref:'n.º 18',q:'Cede?',nao:'art. 77.º',simB:'2000 no terreno',simA:'noutro ponto'},base:'lote',basis:'x',usos:['habitacao']};
+ const lv=M.teto(livre,4989,'Habitação',{env:{h:8,pisos:2,hMax:12.5,pisosMax:3,cells:9}});assert.equal(lv.total,null);assert.equal(lv.implantacaoLivre,true);assert.equal(lv.cedencia.deducao,2000);assert.match(row(lv,'Pergunta'),/^Não \(por defeito\): art\. 77\.º; a área de cálculo continua 4989 m² · Sim, 2000 no terreno: ficam 2989 m² · Sim, noutro ponto: conta a área toda.*certidão/);assert.match(lv.limit,/não fixa/);
+ assert.equal(M.teto(livre,4000,'Habitação',{env:{h:8,pisos:2,cells:9}}).cedencia,null);assert.equal(M.teto(livre,4989,'Habitação',{}),null,'sem envolvente não há resposta');
  const fix=M.teto({ocupacao:.5,pisos:3,pisosPelaEnvolvente:true,usos:['habitacao'],basis:'x'},1000,'Habitação',{env:{h:20,pisos:5,pisosMax:7,cells:9}});assert.equal(fix.total,1500);assert.equal(fix.envolvente,null);}
 // Condição da regra: o número aparece como «se…»
 {const t=M.teto({ocupacao:.4,implMax:250,pisos:2,condicaoBase:'lote_constituido',base:'lote',basis:'x',usos:['habitacao']},1200,'Habitação');assert.match(t.condicao,/^Se o terreno for um lote/);assert.equal(t.total,500);}
