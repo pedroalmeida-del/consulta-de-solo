@@ -4756,7 +4756,6 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        lpUaeDisplay();
      };
      use.onchange=update;bar.append(use,open);top.append(bar,notice,quick,observer);update();
-     if(ctx.defaultUse)bar.after(lpEl("p","lp-note lp-default-use","A ficha abre no uso dominante desta categoria («"+ctx.requestedUse+"»). Escolha «Habitação» para ver se é admitida."));
      if(lpRulesPending(ctx)&&lpRuleCities(ctx).length===1)lpObserveRules(observer,lpRuleCities(ctx)[0],update);
    }else if(ctx.requestedUse||lpRuralCategory(ctx)){
      const notice=lpEl("div","lp-use-notice");
@@ -5061,7 +5060,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       };
       refreshGaps();
       if(exactLot)lpShow247(decision,exactLot);
-      if(!lpAreaSnapshot.requestedUse){const u=lpDefaultUse(lpMinorZones(lpAreaSnapshot));if(u){lpAreaSnapshot.requestedUse=u;lpAreaSnapshot.defaultUse=true;}}const lpView=lpMinorZones(lpAreaSnapshot);lpAreaOverview(lpView,decision,hero,method);areaReady=true;lpPdfWaiting(false);window.lpUnitSync?.();lpParcelLayers(lpAreaSnapshot,restore);lpUaeDisplay();msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";lpFinishLandDetails(decision,law,layers,areaPending,areaAudit,foot);lpPageOne(decision,lpAreaSnapshot,()=>seq===areaSeq&&selectedParcel===parcel,gapHost);
+      const lpView=lpMinorZones(lpAreaSnapshot);lpAreaOverview(lpView,decision,hero,method);areaReady=true;lpPdfWaiting(false);window.lpUnitSync?.();lpParcelLayers(lpAreaSnapshot,restore);lpUaeDisplay();msg.textContent="Análise do terreno concluída (ver cobertura das fontes).";const foot=document.createElement("p");foot.className="aml-note";foot.textContent="Consulta em "+new Date().toLocaleString("pt-PT")+" · A análise inclui as servidões nacionais vetoriais, as camadas municipais vetoriais dos concelhos identificados na CRUS e as restantes camadas ativadas. Outras condicionantes e parâmetros construtivos não estão automaticamente verificados.";lpFinishLandDetails(decision,law,layers,areaPending,areaAudit,foot);lpPageOne(decision,lpAreaSnapshot,()=>seq===areaSeq&&selectedParcel===parcel,gapHost);
       const use=decision.querySelector("#lp-area-use");
       use?.addEventListener("change",()=>{
         if(seq!==areaSeq||selectedParcel!==parcel)return;
@@ -6944,7 +6943,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        else if(m==="almada"&&/nucleo historico/.test(d)){sim.push("A designação inclui o núcleo histórico de Almada: falta saber se o terreno está no núcleo ou na área consolidada (PDM, arts. 75.º a 85.º).");doc("Câmara Municipal","Confirmação se o terreno está no núcleo histórico ou na área consolidada");}
        else if(m==="loures"&&/a reestruturar|a colmatar/.test(d)){sim.push("Em Loures, sem plano de pormenor, a operação nesta área depende em regra de unidade de execução ou de ORU; as exceções são apreciadas pela Câmara (PDM, art. 61.º, n.os 3 a 6).");doc("Câmara Municipal","Unidade de execução ou ORU que abranja o terreno, ou apreciação da exceção do art. 61.º, n.º 5");}
        else if(m==="cascais"&&/espaco habitacional/.test(d))rec.push("Em Cascais é a Câmara que aprecia se a envolvente tem características dominantes; disso depende aplicar-se a envolvente ou os valores do art. 70.º, n.º 2.");
-       else if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
+       // Regras de reunião declaradas no cenário da zona (p. ex. Seixal UOPG 62): genérico, lido de lpHardCenario.
+       const hc=(()=>{try{return typeof lpHardCenario==="function"?lpHardCenario(dom.p,c):null;}catch{return null;}})();
+       if(hc?.reuniao){(hc.reuniao.nivel==="sim"?sim:rec).push(hc.reuniao.motivo);if(hc.reuniao.doc)doc("Câmara Municipal",hc.reuniao.doc);}
+       if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
      }}
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
    if(!c.point&&munis.size===1&&c.zones.filter(z=>!green(z)).length>1){const areas=c.zones.filter(z=>!green(z)).map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
@@ -8316,6 +8318,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const u62=uopg==="UOPG62";
    return {cartaMunicipal:true,subzona:sub+" · até "+h+" m",pisosPelaEnvolvente:true,alturaMax:h,implantacaoLivre:"O PDM não fixa percentagem de implantação nem índice: a implantação depende dos afastamentos, do logradouro (nas moradias, 25 % permeável, art. 41.º, n.º 5; na habitação multifamiliar não se edifica no logradouro nem no interior do quarteirão, n.º 4) e dos condicionamentos que a Câmara pode impor (art. 13.º, n.º 2)",
      ...(u62&&n===2?{alinhamento:"Moradias: afastamentos laterais de 3 m e tardoz de 5 m (Anexo I, UOPG 62, n.º 11)"}:{alinhamento:"Alinhamento e altura pelos edifícios do troço do arruamento (art. 41.º, n.º 3)"}),
+     // Anexo I, UOPG 62: a execução faz-se por unidade de execução, loteamento ou reparcelamento que a Câmara delimita antes de se edificar (art. 44.º, n.º 2; n.os 3 e 13).
+     ...(u62?{reuniao:{nivel:"sim",motivo:"UOPG 62 do Seixal: antes de edificar, a Câmara tem de delimitar a unidade de execução (ou aprovar loteamento ou reparcelamento) que abrange o prédio (PDM, art. 44.º, n.º 2; Anexo I, UOPG 62, n.os 3 e 13).",doc:"Delimitação da unidade de execução que abrange o prédio, programação e sistema de execução"}}:{}),
      ...(u62?{cedenciaEspecie:{limiar:5000,deducao:2000,ref:"Anexo I, UOPG 62, n.os 13 a 19",q:"Prédio com 5 000 m² ou mais, sem título de reconversão (Lei 91/95): na discussão pública da unidade de execução, algum proprietário de áreas de utilização coletiva pediu que a sua propriedade compense a operação (n.º 14)?",nao:"sem pedido, cumprem-se as cedências para espaços verdes e equipamentos do art. 77.º (n.º 17), que a ficha não desconta",simB:"com uma parcela edificável de 2 000 m² integrada no domínio municipal dentro do terreno (n.º 18, b))",simA:"com uma parcela de 5 000 m² ou mais noutro ponto da UOPG (n.º 18, a))"}}:{}),
      loteamento:u62,base:"lote",basis:"Arts. 41.º, n.º 3, 43.º, n.º 2, e 44.º, n.º 1"+(u62?"; Anexo I, UOPG 62, n.os 3, 10, 11 e 13 a 18":""),
      nota:"Subcategoria "+sub+" ("+h+" m) e solo urbanizado lidos na planta de ordenamento PO1 da Câmara (descarregada a 17/12/2026): confirme-os na planta em vigor. A altura segue a integração na envolvente (art. 44.º, n.º 1) e, no preenchimento de quarteirões ou bandas, os edifícios do troço do arruamento (art. 41.º, n.º 3, que admite passar o teto no remate de quarteirão): a ficha usa os pisos dominantes no LiDAR como aproximação. "+(u62?"Na UOPG 62 todas as operações contam como loteamento (n.º 3) e o loteamento em solo urbanizado depende de unidade de execução prévia (art. 44.º, n.º 2); com 5 000 m² ou mais, sem título de reconversão, a operação é delimitada como unidade de execução e vai a discussão pública (n.º 13). Vias e cedências reduzem a área onde se implanta. ":"")+"O loteamento e as operações de impacte semelhante dependem de unidade de execução prévia (art. 44.º, n.º 2).",usos:["habitacao"]};
@@ -9076,13 +9080,6 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const cls=z=>/^solo rustico/.test(amlNorm(z.p?.classe_2021||""))?"r":"u",risky=z=>/verde|ecologic|equipament|canal|protec|infraestrutur|nao classificad|reserva/.test(amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" ")))||!!z.p?.[lpChangeKey]||typeof lpZoneProhibition==="function"&&!!lpZoneProhibition(z.p,lpRuleData);
    if(!minor.length||!major.length||new Set(zs.map(z=>amlNorm(z.p?.municipio))).size>1||minor.some(z=>z.versionUnique===false||risky(z)||!major.some(m=>cls(m)===cls(z))))return ctx;
    return {...ctx,zones:major,minorZones:minor};
- }
- // Uso com que a ficha abre: o dominante da categoria quando todas as zonas são de atividades económicas, indústria ou turismo (revisão n.º 5).
- // Abrir em «Habitação» nessas zonas dava «Habitação nova proibida» como resposta principal. O utilizador pode mudar o uso.
- function lpDefaultUse(ctx){
-   const zs=ctx?.zones||[];if(!zs.length)return "";
-   const kind=z=>{const t=amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" "));return /habita|residencia|centra|misto|mista|urbaniza/.test(amlNorm(z.p?.designacao_no_plano||""))?"":/industri|logistic|armazen/.test(t)?"Indústria / logística":/atividades economicas|actividades economicas|empresaria|terciari/.test(t)?"Comércio / serviços":/turistic|turismo/.test(t)?"Turismo":"";};
-   const ks=new Set(zs.map(kind));return ks.size===1?[...ks][0]:"";
  }
  function lpMinorText(ctx){
    return "Uma faixa de "+Math.round(ctx.minorZones.reduce((a,z)=>a+z.area,0)).toLocaleString("pt-PT")+" m² de "+[...new Set(ctx.minorZones.map(z=>String(z.p?.designacao_no_plano||z.p?.categoria_2021||"outra zona").trim()))].join("; ")+" (menos de 5 % do terreno) é tratada como acerto de limites entre a planta e o desenho e conta com as regras da zona principal: confirme na planta de ordenamento.";

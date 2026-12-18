@@ -2939,9 +2939,6 @@ async function verifyUse({page,select,state}){
         name:'limite.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(uae))),
       });
       await page.locator('.lp-area-split').waitFor();
-      // A ficha abre no uso dominante (Comércio / serviços nas UAE); este ensaio verifica a habitação.
-      if(!mixed){assert.equal(await page.locator('#lp-area-use').inputValue(),'Comércio / serviços');assert.match(await page.locator('.lp-default-use').innerText(),/uso dominante/);}
-      if(await page.locator('#lp-area-use').inputValue()!=='Habitação')await page.selectOption('#lp-area-use','Habitação');
       await page.click('#lp-open-pdf');
       assert(await page.locator('#lp-storeys').isHidden());
       await page.click('#lp-report-generate');
