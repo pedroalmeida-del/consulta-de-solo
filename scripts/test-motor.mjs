@@ -14,8 +14,8 @@ assert.equal(t.total,660);assert.equal(t.fogos,5);assert.equal(t.limit,'o índic
 // Uso fora da regra não dá cenário
 assert.equal(M.teto({indice:['Iu',.6],usos:['industria / logistica'],basis:'x'},1200,'Habitação'),null);
 // Só implantação e volume: há resposta, sem área de construção inventada
-t=M.teto({ocupacao:.5,volumetrico:8,usos:['industria / logistica'],basis:'Art. 36.º-B'},1200,'Indústria / logística');
-assert.equal(t.total,null);assert.equal(t.implantacao,600);assert.equal(t.volume,9600);assert.match(t.limit,/não fixa índice/);
+t=M.teto({ocupacao:.5,volumetrico:8,impermeabilizacao:.75,usos:['industria / logistica'],basis:'Art. 36.º-B'},1200,'Indústria / logística');
+assert.equal(t.total,null);assert.equal(t.implantacao,600);assert.equal(row(t,'Impermeabilização máxima'),'900 m²');assert.equal(t.volume,9600);assert.match(t.limit,/não fixa índice/);
 // Teto de implantação, fogos máximos e ocupação por escalão de área
 t=M.teto({ocupacao:.4,implMax:250,pisos:2,fogosMax:2,usos:['habitacao'],basis:'Art. 10.º'},1200,'Habitação');
 assert.equal(t.implantacao,250);assert.equal(t.total,500);assert.equal(t.fogos,2);
@@ -24,22 +24,25 @@ t=M.teto({ocupacaoPorArea:[[2000,.6],[null,.5]],pisos:2,usos:['industria / logis
 t=M.teto({areaMax:350,pisos:2,usos:['habitacao'],basis:'Art. 43.º'},5000,'Habitação');assert.equal(t.total,350);
 assert.match(M.teto({ocupacao:.6,volumetrico:6,recomendacao:true,usos:['industria / logistica'],basis:'Art. 33.º'},1200,'Indústria / logística').note,/recomendação/);
 // Envolvente: pisos declarados, nunca acima do teto da regra
-assert.deepEqual({...M.provavel({ocupacao:.5,pisos:4,usos:['habitacao']},1000,6)},{pisos:4,limitado:true,implantacao:500,total:2000});
+assert.deepEqual({...M.provavel({ocupacao:.5,pisos:4,usos:['habitacao']},1000,6)},{pisos:4,limitado:true,implantacao:500,total:2000});assert.equal(M.provavel({ocupacao:.5,usos:['habitacao']},1000,6).total,null);
 assert.equal(M.provavel(null,1000,3,8).total,null);assert.equal(M.provavel(null,1000,0),null);
 // Zonas: soma só com todas as respostas
 let z=M.zonas([{nome:'Verde',area:992,zero:true},{nome:'EH2',area:208,teto:M.teto({indice:['IBU',.5],usos:['habitacao'],basis:'x'},208,'Habitação')}]);
 assert.equal(z.total,104);assert.equal(z.complete,true);
 z=M.zonas([{nome:'Verde',area:992,zero:true},{nome:'Consolidado',area:208}]);assert.equal(z.complete,false);assert.match(z.rows.at(-1)[1],/falta a resposta de 1 zona/);
 assert.equal(M.zonas([{nome:'A',area:1},{nome:'B',area:2}]),null);
+z=M.zonas([{nome:'Verde',area:500,zero:true},{nome:'Lot',area:700,teto:M.teto({indice:['IE',.5],loteamento:true,usos:['habitacao'],basis:'x'},700,'Habitação')}]);assert.equal(z.total,0);assert.equal(z.complete,false);assert.match(z.rows[1][1],/só em loteamento/);
+// Programa nunca excede a área dos fogos
+{const q=M.programa({abc:300,eficiencia:1,mix:{T4:.5,T1:.5},areas:{T4:150,T1:50}});assert.ok(q.areaFogos<=300,'programa acima da área');}
 // Estacionamento: lugares por fogo, casos conferidos pelas duas auditorias da tabela
 const perFogo=(s,o)=>{const b=M.banda(tab[s],o);if(!b)return null;return typeof b.privados==='object'?b.privados[o.zona||'D']:b.privados;};
-const casos=[['setubal',{area:240,tipo:'unifamiliar'},2],['setubal',{area:120,tipo:'unifamiliar'},2],['seixal',{area:100},1.5],['seixal',{area:130},2.5],['palmela',{},2],['vila-franca-de-xira',{area:100},2],['vila-franca-de-xira',{area:200},2.5],['vila-franca-de-xira',{area:350},3],['odivelas',{t:'T2',area:90,tipo:'multifamiliar'},1.5],['cascais',{t:'T2'},2],['cascais',{t:'T5'},4],['lisboa',{t:'T3',zona:'A'},1],['sesimbra',{},1.5],['moita',{tipo:'unifamiliar',area:100},1],['loures',{t:'T2'},1.5],['sintra',{t:'T3',tipo:'coletiva'},3],['amadora',{area:100,t:'T2'},1],['amadora',{area:200,t:'T3'},2],['amadora',{area:100,t:'T4'},2],['mafra',{area:120,t:'T4'},2],['lisboa',{t:'T2',area:160,zona:'B'},1.25],['almada',{area:100,t:'T4'},2],['mafra',{tipo:'unifamiliar',area:100},1],['almada',{area:120,t:'T2'},1],['montijo',{t:'T4'},2],['barreiro',{},1],['alcochete',{},1.25],['oeiras',{tipo:'unifamiliar'},1]];
+const casos=[['setubal',{area:240,tipo:'unifamiliar'},2],['setubal',{area:120,tipo:'unifamiliar'},2],['seixal',{area:100},1.5],['seixal',{area:130},2.5],['palmela',{},2],['vila-franca-de-xira',{area:100},2],['vila-franca-de-xira',{area:200},2.5],['vila-franca-de-xira',{area:350},3],['odivelas',{t:'T2',area:90,tipo:'multifamiliar'},1.5],['cascais',{t:'T2'},2],['cascais',{t:'T5'},4],['lisboa',{t:'T3',zona:'A'},1],['sesimbra',{},1.5],['moita',{tipo:'unifamiliar',area:100},1],['loures',{t:'T2'},1.5],['sintra',{t:'T3',tipo:'coletiva'},3],['amadora',{area:100,t:'T2'},2],['amadora',{area:200,t:'T3'},3],['amadora',{area:100,t:'T4'},3],['mafra',{area:120,t:'T4'},2],['lisboa',{t:'T2',area:160,zona:'B'},1.25],['almada',{area:100,t:'T4'},2],['mafra',{tipo:'unifamiliar',area:100},1],['almada',{area:120,t:'T2'},1],['montijo',{t:'T4'},2],['barreiro',{},1],['alcochete',{},1.25],['oeiras',{tipo:'unifamiliar'},1]];
 for(const [s,o,e] of casos)assert.equal(perFogo(s,o),e,s+' '+JSON.stringify(o));
 assert.equal(Object.keys(tab).length,18);
 for(const [s,c] of Object.entries(tab)){assert.ok(c.habitacao.length,s);for(const b of c.habitacao)assert.ok(b.artigo,s+' sem artigo');}
-// Amadora: 1 lugar por fogo na habitação coletiva (2 com mais de 150 m² ou T4 ou maior); público só em loteamento
-let l=M.lugares(tab.amadora,{fogos:[{t:'T2',area:95,n:8},{t:'T4',area:135,n:2}]});assert.equal(l.privados,12);assert.equal(l.publicos,0);
-l=M.lugares(tab.amadora,{fogos:[{t:'T2',area:95,n:8}],loteamento:true});assert.equal(l.total,16);
+// Amadora (Declaração 85/2003): 2 lugares por fogo na habitação coletiva (3 com mais de 150 m² ou T4 ou maior); público só em loteamento
+let l=M.lugares(tab.amadora,{fogos:[{t:'T2',area:95,n:8},{t:'T4',area:135,n:2}]});assert.equal(l.privados,22);assert.equal(l.publicos,0);
+l=M.lugares(tab.amadora,{fogos:[{t:'T2',area:95,n:8}],loteamento:true});assert.equal(l.total,32);
 // Setúbal: 1,5 por T2 mais 20 % de público; Palmela: público incluído; Alcochete: por 100 m² de construção; Lisboa sem zona: intervalo
 l=M.lugares(tab.setubal,{fogos:[{t:'T2',area:95,n:10}]});assert.equal(l.privados,15);assert.equal(l.publicos,3);
 l=M.lugares(tab.palmela,{fogos:[{t:'T2',area:95,n:10}]});assert.equal(l.total,20);assert.ok(l.notas.some(x=>/incluídos/.test(x)));

@@ -31,7 +31,7 @@ assert.equal(new Set(b.candidates.map(p=>p.id)).size,b.candidates.length);
 {const withScenario=r.rules.filter(x=>x&&x.cenario);assert.equal(withScenario.length,63);
  for(const x of withScenario){const c=x.cenario,shown=x.metrics.map(m=>m.join(' ')).join(' · '),has=n=>shown.includes(String(n).replace('.',','));
   assert.equal(x.automaticCapacity,false,x.id);assert.match(c.basis,/^Art\. \d+\.º/u,x.id);assert.equal(typeof c.loteamento,'boolean',x.id);
-  assert(c.indice||c.ocupacao||c.areaMax,x.id);if('volumetrico' in c)assert(c.volumetrico>0&&has(c.volumetrico+' m³/m²'),x.id+' volume fora das métricas');if(c.recomendacao)assert(/recomend/iu.test(shown+' '+x.scope),x.id+' recomendação');if('areaMax' in c)assert(c.areaMax>=30&&has(c.areaMax),x.id+' teto');
+  assert(c.indice||c.ocupacao||c.areaMax,x.id);if('volumetrico' in c)assert(c.volumetrico>0&&has(c.volumetrico+' m³/m²'),x.id+' volume fora das métricas');if('impermeabilizacao' in c)assert(c.impermeabilizacao>0&&c.impermeabilizacao<=1&&has(c.impermeabilizacao.toFixed(2)),x.id+' impermeabilização');if(c.recomendacao)assert(/recomend/iu.test(shown+' '+x.scope),x.id+' recomendação');if('areaMax' in c)assert(c.areaMax>=30&&has(c.areaMax),x.id+' teto');
   if(c.indice){assert(c.indice[1]>0&&c.indice[1]<=5,x.id);assert(has(c.indice[1])||has(c.indice[1].toFixed(2))||has(c.indice[1].toFixed(1)),x.id+' índice fora das métricas');}
   if('ocupacao' in c)assert(c.ocupacao>0&&c.ocupacao<=1&&(has(Math.round(c.ocupacao*100)+'%')||has(c.ocupacao)||has(c.ocupacao.toFixed(2))),x.id+' ocupação');
   if('pisos' in c)assert(Number.isInteger(c.pisos)&&has(c.pisos),x.id+' pisos');
