@@ -2122,7 +2122,33 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
     });
     return lpInventoryPromise;
   }
-  function lpHistoricalLots(node,h){
+  // Parâmetros por lote publicados no Diário da República (data/aml-loteamentos-dr-lotes.json, auditados a 18/12/2026).
+ // Liga-se só pelo concelho e pelo n.º de alvará. Uma proposta publicada não prova a versão aprovada: mostra-se sempre a citação e a ligação ao ato.
+ let lpDrLotsP=null;
+ function lpDrLotsLoad(){return lpDrLotsP||(lpDrLotsP=fetch("./data/aml-loteamentos-dr-lotes.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.municipios&&typeof d.municipios==="object"?d.municipios:null).catch(()=>{lpDrLotsP=null;return null;}));}
+ function lpDrLotsFor(data,m,permits){if(!data||!data[m])return [];const n=x=>String(x??"").replace(/\s+/g,"").toUpperCase();const want=new Set((permits||[]).map(n).filter(Boolean));return Object.entries(data[m]).filter(([a])=>want.has(n(a))).flatMap(([a,list])=>list.map(x=>({...x,alvara:a})));}
+ function lpDrLotRow(x){
+   const v=x.valores||{},fmtN=n=>Number(n).toLocaleString("pt-PT"),parts=[];
+   if(v.area_construcao!=null)parts.push(fmtN(v.area_construcao)+" m² de construção");if(v.area_implantacao!=null)parts.push(fmtN(v.area_implantacao)+" m² de implantação");if(v.area_lote!=null)parts.push("lote com "+fmtN(v.area_lote)+" m²");
+   if(v.fogos!=null)parts.push(v.fogos+(Number(v.fogos)===1?" fogo":" fogos"));if(v.pisos_acima!=null)parts.push(v.pisos_acima+" pisos acima do solo");if(v.cave!=null)parts.push("cave: "+v.cave);if(v.uso)parts.push(String(v.uso));if(v.lugares_estac!=null)parts.push(v.lugares_estac+" lugares");
+   const year=String(x.data||"").slice(0,4),proposal=x.vigente===false;
+   const box=lpEl("section","lp-history-lot");
+   box.append(lpEl("strong","","Lote "+x.lote+(parts.length?" · "+parts.join(" · "):"")));
+   box.append(lpEl("p","lp-note",(proposal?"Proposta publicada"+(year?" em "+year:"")+": confirme na Câmara a versão aprovada.":"Ato publicado"+(year?" em "+year:"")+": confirme na Câmara os aditamentos posteriores.")+(x.alvaraAConfirmar?" O n.º do alvará tem uma gralha provável na fonte: confirme.":"")));
+   if(x.citacao)box.append(lpEl("p","lp-note","«"+String(x.citacao).slice(0,400)+"»"));
+   if(/^https:\/\//.test(x.url||""))amlLink(box,"Diário da República"+(x.ato?" · "+x.ato:""),x.url);
+   return box;
+ }
+ function lpDrLotsAppend(node,r){
+   if(!r||!(r.permits||[]).length||!r.municipio)return;
+   lpDrLotsLoad().then(data=>{const list=lpDrLotsFor(data,r.municipio,r.permits);if(!list.length||!node.isConnected||node.querySelector(".lp-dr-lots"))return;
+     const d=lpDetail("Parâmetros por lote publicados no Diário da República ("+list.length+")","lp-more lp-dr-lots");
+     d.append(lpEl("p","lp-note","Valores lidos nos atos publicados para o alvará "+[...new Set(list.map(x=>x.alvara))].join(", ")+". Não são aplicados ao mapa nem ao cálculo."));
+     for(const x of list.slice(0,40))d.append(lpDrLotRow(x));
+     if(list.length>40)d.append(lpEl("p","lp-note","Mais "+(list.length-40)+" registos: consulte os atos do alvará."));
+     node.append(d);});
+ }
+ function lpHistoricalLots(node,h){
     const detail=lpDetail("Consultar lotes históricos · "+h.lots.map(l=>l.number).join(" e "),"lp-more");
     const fmt=n=>n.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2});
     detail.append(lpEl("p","lp-note",h.title+" · "+h.date.split("-").reverse().join("/")+". Parte escrita, pp. 1, 3 e 4. Quadro da planta, p. 1."));
@@ -2188,7 +2214,7 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
       }
     }
     const hasLots=terms!==null&&!!lpInventoryLots(r).length;
-    const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length&&!hasLots?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year&&!hasLots?"Ano indicado: "+r.year:"",r.freguesia,hasLots?"":r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else if(!hasLots)node.append(lpEl("p","lp-note",r.note));if(hasLots)lpInventoryLotPicker(node,r,terms);const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
+    const node=lpEl("article","lp-plan-entry lp-library-entry");node.append(lpEl("span","lp-plan-kind",(showMunicipio?titleCase(r.municipio)+" · ":"")+r.type),lpEl("strong","",r.name));const meta=[r.permits.length&&!hasLots?"Alvará: "+r.permits.join(", "):"",r.process?"Processo: "+r.process:"",r.year&&!hasLots?"Ano indicado: "+r.year:"",r.freguesia,hasLots?"":r.ref,r.sourceDate?"Data do relatório: "+r.sourceDate:""].filter(Boolean).join(" · ");if(meta)node.append(lpEl("p","lp-note",meta));if(r.historical)lpHistoricalLots(node,r.historical);else if(!hasLots)node.append(lpEl("p","lp-note",r.note));lpDrLotsAppend(node,r);if(hasLots)lpInventoryLotPicker(node,r,terms);const links=lpEl("div","lp-docbuttons");for(const d of r.links.slice(0,3))amlLink(links,d.label,d.url);if(links.children.length)node.append(links);if(r.links.length>3){const more=lpDetail("Restantes documentos ("+(r.links.length-3)+")","lp-more");r.links.slice(3).forEach(d=>amlLink(more,d.label,d.url));node.append(more);}if(r.source&&!r.links.some(d=>d.url===r.source))amlLink(node,"Fonte original",r.source);return node;}
   // Na pesquisa manual, aceitar zeros à esquerda. A associação automática continua a exigir o identificador exato.
   function lpInventorySearch(r,terms){
     if(r.palmela){
@@ -5619,7 +5645,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  }
  const lpHitLabel=(d,fs)=>lpRenExcluded({d,features:fs})?"Área excluída da REN":d.label;
  const lpRenExcluded=h=>h?.d?.id==="renv"&&!!h.features?.length&&h.features.every(f=>f.properties?.lpExclusao);
- function lpReportKind(h){const id=h.d.id||"",label=amlNorm(h.d.label);if(h.d.renChange==="Exclusao"||lpRenExcluded(h))return "context";if(["cad","caop","cos25","orto","maPdm"].includes(id)||h.d.base||h.d.visualOnly)return "omit";if(/medidas preventivas|suspens/.test(label))return "restriction";if(/em elaboracao|em preparacao|nao eficaz|revogad/.test(label))return "procedure";if(/^(?:aru\b|aru \/ oru)|zona[s]? de pressao urbanistica|^poc — area de intervencao/.test(label))return "context";if(h.planning||lpRegimeSensitive(h.d)||/\bpip\b|licencas? de construcao|outros igt/.test(label))return "instrument";return "restriction";}
+ function lpReportKind(h){const id=h.d.id||"",label=amlNorm(h.d.label);if(h.d.renChange==="Exclusao"||lpRenExcluded(h))return "context";// Loures, PDM 2023, art. 185.º, n.º 2: até haver PU, PP ou unidade de execução, as operações regem-se pela qualificação do espaço. A UOPG/SUOPG é contexto.
+if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto","maPdm"].includes(id)||h.d.base||h.d.visualOnly)return "omit";if(/medidas preventivas|suspens/.test(label))return "restriction";if(/em elaboracao|em preparacao|nao eficaz|revogad/.test(label))return "procedure";if(/^(?:aru\b|aru \/ oru)|zona[s]? de pressao urbanistica|^poc — area de intervencao/.test(label))return "context";if(h.planning||lpRegimeSensitive(h.d)||/\bpip\b|licencas? de construcao|outros igt/.test(label))return "instrument";return "restriction";}
  // Fontes secundárias: condicionantes e levantamentos nacionais cuja incidência nunca dá pior do que «Potencial condicionado»
  // (a área de intervenção do POC é só contexto). A falha de uma delas não deve dar pior resultado do que a sua incidência: em solo urbano
  // sem outro impedimento, a ficha fica em «Potencial condicionado» e a fonte fica «por confirmar» na sua linha, sem apagar a classificação nem as regras.
@@ -6768,7 +6795,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    for(const h of hits){
      const l=n(h);
      for(const [re,who,what] of lpMeetingDocs)if(re.test(l)&&lpReportKind(h)==="restriction")doc(who,what);
-     if(/augi/.test(l)&&!lpPermitTitle(h.d)){sim.push("Área urbana de génese ilegal (AUGI): os parâmetros dependem da reconversão.");doc("Câmara Municipal e comissão de administração da AUGI","Título de reconversão e quadro do lote");}
+     // A AUGI só sobe a reunião quando não manda um alvará emitido e quando ocupa uma parte relevante do terreno (uma franja de 0,3 % não decide nada).
+     if(/augi/.test(l)&&!lpPermitTitle(h.d)&&H.top!=="alvara"&&(c.point||(share(h)??1)>=.02)){sim.push("Área urbana de génese ilegal (AUGI): os parâmetros dependem da reconversão.");doc("Câmara Municipal e comissão de administração da AUGI","Título de reconversão e quadro do lote");}
      else if(/uopg|\bunop\b|unidades? de execucao/.test(l)&&H.top==="pdm"){rec.push("Dentro de unidade operativa ou de execução: confirmar os termos de referência e a programação.");doc("Câmara Municipal","Ficha ou termos de referência da unidade (UOPG ou unidade de execução)");}
      if(lpReportKind(h)!=="restriction"||h.d.renChange||lpRenExcluded(h))continue;
      const reserve=/\bren\b|\bran\b/.test(l),flood=/inunda|cheia/.test(l)&&!/1\.?000/.test(l);
@@ -6781,7 +6809,16 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
          else if(ex>=.02)rec.push(reserve?"REN ou RAN em parte do terreno: confirmar a área livre.":"Zona inundável em parte do terreno.");}
      }
    }
-   if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
+   // Regras de reunião das UOPG e categorias (auditadas fora do repositório a 18/12/2026: /mnt/project-files/regras/uopg/). Só sem plano, alvará ou medidas, e só na zona dominante.
+   if(H.top==="pdm"){const dom=[...c.zones].sort((a,b)=>(b.area||0)-(a.area||0))[0],share0=c.point?1:total>0&&Number.isFinite(dom?.area)?dom.area/total:0;
+     if(dom&&share0>=.5){const m=amlNorm(dom.p?.municipio||""),d=amlNorm([dom.p?.designacao_no_plano,dom.p?.categoria_2021].join(" ")),isUrban=/^solo urbano/i.test(dom.p?.classe_2021||"")||/^solo urbano/i.test(dom.p?.designacao_no_plano||"");
+       if(m==="oeiras"&&isUrban&&!bare(dom)&&!/equipament|uso especial/.test(d)){sim.push("Em Oeiras o índice é da UOPG inteira e não do prédio: só a Câmara sabe quanto ainda está disponível (PDM, art. 65.º, n.os 3 a 5).");doc("Câmara Municipal","Saldo de edificabilidade da UOPG (monitorização do art. 65.º, n.º 4)");}
+       else if(m==="almada"&&/nucleo historico/.test(d)){sim.push("A designação inclui o núcleo histórico de Almada: falta saber se o terreno está no núcleo ou na área consolidada (PDM, arts. 75.º a 85.º).");doc("Câmara Municipal","Confirmação se o terreno está no núcleo histórico ou na área consolidada");}
+       else if(m==="loures"&&/a reestruturar|a colmatar/.test(d)){sim.push("Em Loures, sem plano de pormenor, a operação nesta área depende em regra de unidade de execução ou de ORU; as exceções são apreciadas pela Câmara (PDM, art. 61.º, n.os 3 a 6).");doc("Câmara Municipal","Unidade de execução ou ORU que abranja o terreno, ou apreciação da exceção do art. 61.º, n.º 5");}
+       else if(m==="cascais"&&/espaco habitacional/.test(d))rec.push("Em Cascais é a Câmara que aprecia se a envolvente tem características dominantes; disso depende aplicar-se a envolvente ou os valores do art. 70.º, n.º 2.");
+       else if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
+     }}
+   if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
    if(!c.point&&munis.size===1&&c.zones.length>1){const areas=c.zones.map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
    // A RAN não abrange solo urbano (DL 73/2009, art. 10.º): em terreno todo urbano só a falta da carta da REN justifica a ida à Câmara.
    // A falta da carta da REN só recomenda a reunião quando há solo rústico. Em terreno todo urbano impede o «não é preciso» e pede o extrato da planta.
