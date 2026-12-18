@@ -485,6 +485,8 @@ export async function openAmlBrowser() {
     const context = await browser.newContext({
       serviceWorkers: 'block', timezoneId: 'Europe/Lisbon', viewport: {width: 1440, height: 1000},
     });
+    // As opções avançadas da ficha abrem-se (os ensaios preenchem-nas) e a escolha de relatório, que é só interface, fica desligada.
+    await context.addInitScript(()=>{try{localStorage.setItem('lp-ficha-avancado','1');localStorage.setItem('lp-escolha-relatorio','0');}catch{}});
     await installRoutes(context, state, vendor);
     const page = await context.newPage();
     page.setDefaultTimeout(7500);
@@ -1712,9 +1714,24 @@ async function verifyLandSummary({page,state}){
       assert(size.scroll<=size.width+1&&size.height<760,JSON.stringify(size));
     }
     await page.locator('#aml-export').evaluate(b=>b.click());
+    // Página da ficha: o cenário aparece já calculado ou diz porque não há simulação; nunca fica por preencher.
+    await page.waitForFunction(()=>{const t=document.querySelector('#lp-sim')?.textContent||'';return /O seu cenário/.test(t)&&!/A preparar a simulação/.test(t);});
+    assert.equal(await page.locator('#lp-report-advanced').count(),1);
+    assert.equal(await page.locator('#lp-report-generate').innerText(),'Ver a ficha e descarregar o PDF');
     await page.locator('#lp-report-generate').click();
     const verdict=page.locator('#lp-preview-content .lp-r-verdict');await verdict.waitFor();
     assert.match(await verdict.innerText(),/Área de construção por confirmar[\s\S]*Confira o PDM e a carta da REN/);
+    // Escolha de relatório: só interface. Qualquer botão continua para o PDF e o email escrito não fica guardado.
+    await page.evaluate(()=>{localStorage.setItem('lp-escolha-relatorio','1');window.__printed=0;window.print=()=>{window.__printed++;};});
+    await page.locator('#lp-preview-print').click();
+    await page.locator('#lp-offer [data-offer="oferta"]').waitFor();
+    assert.match(await page.locator('#lp-offer').innerText(),/10 €[\s\S]*Grátis[\s\S]*Continuar sem escolher/);
+    await page.locator('#lp-offer-email').fill('ensaio@example.com');
+    await page.locator('#lp-offer [data-offer="oferta"]').click();
+    assert.equal(await page.evaluate(()=>window.__printed),1);
+    assert.equal(await page.locator('#lp-offer-email').inputValue(),'');
+    assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>/email|oferta/i.test(k))),false);
+    await page.evaluate(()=>localStorage.setItem('lp-escolha-relatorio','0'));
     await closeDialogs(page);
     await card.locator('.lp-land-law>summary').click();
     assert.match(await card.innerText(),/Regime de edificabilidade/);
@@ -3099,7 +3116,7 @@ async function verifyOeirasParking({page,select}){
  await select(sample);
  await page.locator("#lp-pq-pdf").click();
  const type=page.locator("#lp-oeiras-type"),live=page.locator("#lp-palm-live"),target=page.locator("#lp-report-target");
- await target.locator("xpath=ancestor::details").locator(":scope > summary").click();
+ await target.locator("xpath=ancestor::details[1]").locator(":scope > summary").click();
  assert(await type.isVisible());
  await target.fill("800");
  assert.equal(await live.innerText(),"");
