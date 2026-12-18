@@ -1593,7 +1593,8 @@ async function verifyOfferPosition({page,state}){
       await page.waitForFunction(()=>!document.querySelector('#lp-cad-offer').hasAttribute('aria-busy'));
       assert.equal(await offer.isVisible(),found);
       if(!found){
-        assert(await page.locator('#lp-local').evaluate(e=>e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().top<innerHeight));
+        // Desde 18/12 o resultado do ponto vem antes das camadas: é ele que tem de estar à vista.
+        assert(await page.locator('#lp-point-quick').evaluate(e=>e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().top<innerHeight));
         return;
       }
       assert.equal(await offer.count(),1);
@@ -1711,7 +1712,8 @@ async function verifyLandSummary({page,state}){
       assert.match(visible,/Setúbal[\s\S]*Tipo I[\s\S]*Área de construção por confirmar[\s\S]*carta da REN/);
       assert.doesNotMatch(visible,/Cálculo agregado|inventário da DGT|Regime de edificabilidade|Síntese de viabilidade/);
       const size=await card.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,height:el.offsetHeight}));
-      assert(size.scroll<=size.width+1&&size.height<760,JSON.stringify(size));
+      // 18/12: o quadro de respostas rápidas (cerca de 150 px) entrou no topo do cartão.
+      assert(size.scroll<=size.width+1&&size.height<(width<600?990:920),JSON.stringify(size));
     }
     await page.locator('#aml-export').evaluate(b=>b.click());
     // Página da ficha: o cenário aparece já calculado ou diz porque não há simulação; nunca fica por preencher.
@@ -1785,7 +1787,8 @@ async function verifyParcelLayers({page,select,state}){
     await page.locator('#lp-zone-toggle').click();
     await page.setViewportSize({width:390,height:844});
     await page.locator('#lp-open-layers').click();
-    assert(await layers.evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('.lp-toolbar .lp-mini-label').getBoundingClientRect().top+1));
+    // Desde 18/12 as camadas do terreno vêm depois do resultado: o botão leva o ecrã até elas.
+    assert(await layers.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=-1&&r.top<innerHeight;}));
     await layers.locator('[data-layer="area-firev"]').click();
     assert.equal(await layers.locator('[data-layer="area-firev"]').getAttribute('aria-pressed'),'false');
     await page.locator('#aml-clear').evaluate(el=>el.click());
@@ -4647,9 +4650,9 @@ async function verifyPointNavigation({page,select}){
       assert.equal(await local.count(),1);
       assert(await local.evaluate(el=>{
         const box=el.getBoundingClientRect();
-        return box.bottom<=document.querySelector('.lp-toolbar .lp-mini-label').getBoundingClientRect().top
-          && box.bottom<=document.querySelector('#lp-point-quick').getBoundingClientRect().top;
-      }),'As camadas devem ficar antes da localização');
+        // Desde 18/12 o resultado vem primeiro e as camadas do local logo a seguir.
+        return box.top>=document.querySelector('#lp-point-quick').getBoundingClientRect().bottom-1;
+      }),'As camadas devem ficar depois do resultado');
       await page.locator('#lp-open-layers').click();
       assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
       assert(await local.locator('#lp-zone-toggle').isVisible());
