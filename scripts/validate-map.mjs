@@ -188,6 +188,9 @@ m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',de
 m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.equal(m.level,'sim');
 m=M({hits:[h('laugi','AUGI — delimitação municipal',1000)]});assert.equal(m.level,'sim');
 m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'recomendada');
+// Prova cega de 18/12/2026 (regras gerais): núcleo histórico e solo urbanizável recomendam a reunião; uma designação corrente não.
+m=M({zones:[z({designacao_no_plano:'Espaço Central Histórico'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/centro histórico/);
+m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/urbanizável/);
 m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
 m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);
