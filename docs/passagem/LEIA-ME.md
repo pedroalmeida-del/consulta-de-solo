@@ -5,7 +5,7 @@ Escrito a 18/12/2026 para que outra IA (outra conta Claude, o Codex ou outro age
 1. **Este ficheiro**: objetivo, regras do PA e como trabalhar.
 2. [PRIMEIRA-HORA.md](PRIMEIRA-HORA.md): o que ler, que comandos correr e como confirmar que os testes passam (testado num clone limpo).
 3. [ESTADO.md](ESTADO.md): ponto de retoma, resultados das provas, o que falta. **Atualiza-o em cada PR.**
-4. [CRITERIOS-BETA.md](CRITERIOS-BETA.md): critérios objetivos e números para dar a beta como concluída (proposta para o PA validar).
+4. [CRITERIOS-BETA.md](CRITERIOS-BETA.md): critérios objetivos e números para dar a beta como concluída (meta do PA: 90 % em todas as perguntas e concelhos).
 5. [FILA-RESUMO.md](FILA-RESUMO.md): lista de trabalho ordenada e ligada à fila.
 6. [DECISOES-E-ARMADILHAS.md](DECISOES-E-ARMADILHAS.md): decisões permanentes do PA, erros já cometidos, truques técnicos.
 7. [COMPATIBILIDADE.md](COMPATIBILIDADE.md): turno de escrita (como funciona de facto), modelos, agentes e caminhos.
