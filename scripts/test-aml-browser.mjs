@@ -1712,8 +1712,8 @@ async function verifyLandSummary({page,state}){
       assert.match(visible,/Setúbal[\s\S]*Tipo I[\s\S]*Área de construção por confirmar[\s\S]*carta da REN/);
       assert.doesNotMatch(visible,/Cálculo agregado|inventário da DGT|Regime de edificabilidade|Síntese de viabilidade/);
       const size=await card.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,height:el.offsetHeight}));
-      // 18/12: o quadro de respostas rápidas (cerca de 150 px) entrou no topo do cartão.
-      assert(size.scroll<=size.width+1&&size.height<(width<600?990:920),JSON.stringify(size));
+      // 18/12: o quadro de respostas rápidas (cerca de 150 px) entrou no topo do cartão; em Setúbal a linha do incêndio rural «por confirmar» acrescenta outra.
+      assert(size.scroll<=size.width+1&&size.height<(width<600?1090:960),JSON.stringify(size));
     }
     await page.locator('#aml-export').evaluate(b=>b.click());
     // Página da ficha: o cenário aparece já calculado ou diz porque não há simulação; nunca fica por preencher.
