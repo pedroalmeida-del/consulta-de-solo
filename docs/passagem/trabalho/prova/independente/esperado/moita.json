@@ -1,0 +1,179 @@
+{
+ "municipio": "moita",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM da Moita republicado pelo Aviso n.º 10087/2025/2 (DR 2.ª série, 14-04-2025)",
+  "texto": "/mnt/project-files/prova/legal-sections/10087-2025-914926343.json (93 artigos, completo)"
+ },
+ "notas_gerais": [
+  "Usar o ficheiro de /mnt/project-files/prova/legal-sections (o do repositório não tem os arts. 10.º e 11.º).",
+  "REN revista pela 2.ª alteração (Aviso 19434/2025/2).",
+  "Definições: IUS = ΣAC/AS; IUSL sobre a parcela ou lote (art. 4.º n.º 3 k) e l)).",
+  "Rácios de estacionamento em loteamento remetem para a Portaria 75/2024, não lida nesta passagem."
+ ],
+ "lotes": [
+  {
+   "id": "moita-n1",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · Tipo 2",
+    "fonte": "CRUS fid 208154 (2025-04-14, dep. 03.15.06/PDM/02/2025/99)"
+   },
+   "regras": {
+    "resposta": "Parcela isolada: edificabilidade pela morfologia existente (tipologias, parcelamento, espaço público), sem índice. Loteamento em espaço habitacional Tipo 2: IUS ≤ 0,7 (+25 % para varandas e alpendres), 50 a 65 fogos/ha, máx. 5 pisos se a envolvente tem 4 (3 se tiver menos), alinhamento pelos confinantes.",
+    "artigos": [
+     "27.º n.os 2 e 4",
+     "28.º n.os 2 e 7",
+     "54.º",
+     "55.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural (sem classe): parecer, sem retirar área"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "servidão aeronáutica",
+     "Natura 2000",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT planos_snit vazio"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público; não determinável.",
+    "pedir": "Informação de alvarás de loteamento, Câmara Municipal da Moita"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Parcela isolada: não determinável (morfologia). Se loteamento: IUS 0,7 × 875 = 612,5 m² de área de construção (até 765,6 m² com +25 % de varandas) e 50-65 fogos/ha × 0,0875 ha = 4 a 5 fogos (4,4 a 5,7).",
+    "calculo": "0,7 × 875 = 612,5; 1,25 × 612,5 = 765,6; 50 × 0,0875 = 4,4; 65 × 0,0875 = 5,7"
+   },
+   "estacionamento": {
+    "resposta": "Fora de núcleo antigo e de loteamento: 1 lugar por fogo (ou unidade de ocupação); pode ser dispensado total ou parcialmente nos casos do n.º 6, com compensação em numerário (n.º 7). Em loteamento ou operação de impacte semelhante aplicam-se os mínimos da Portaria 75/2024 (art. 54.º n.º 1 e art. 28.º n.º 11 e 13), a confirmar. Lugares públicos: não dados pelo art. 55.º para habitação.",
+    "artigos": [
+     "55.º n.os 3, 6 e 7",
+     "54.º n.º 1",
+     "28.º n.º 13"
+    ]
+   },
+   "reuniao_camara": "não",
+   "citacoes": [
+    {
+     "fonte": "PDM Moita (Aviso 10087/2025/2)",
+     "artigo": "28.º n.º 7 a)",
+     "trecho": "IUS máximo para habitação, comércio, serviços, armazenagem e estabelecimentos industriais compatíveis com áreas habitacionais: ≤ 0,7;"
+    },
+    {
+     "fonte": "PDM Moita (Aviso 10087/2025/2)",
+     "artigo": "27.º n.º 2",
+     "trecho": "a edificabilidade resulta da observância das características morfológicas do tecido urbano existente"
+    },
+    {
+     "fonte": "PDM Moita (Aviso 10087/2025/2)",
+     "artigo": "55.º n.º 3",
+     "trecho": "deverá ser garantido 1 lugar de estacionamento por cada fogo e/ou unidade de ocupação."
+    }
+   ],
+   "duvidas": [
+    "Se a operação é loteamento (índice 0,7 e densidade) ou parcela isolada (sem índice).",
+    "Portaria 75/2024 não lida: rácio em loteamento por confirmar.",
+    "Pisos máx. 5 ou 3 depende da altura da envolvente.",
+    "UOPG: não verificadas no local.",
+    "O art. 28.º n.º 1 diz que as normas dos números seguintes se aplicam «às operações de loteamento e às obras de edificação», mas o n.º 7 (Tipo 2) só refere loteamentos: se a câmara aplicar o IUS 0,7 também à obra em parcela, a capacidade passa a 0,7 × 875 = 612,5 m² sem condição."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "duvidas: acrescentada a ambiguidade entre o art. 28.º n.º 1 e o n.º 7 (alcance do IUS 0,7)"
+    ],
+    "nota": "Arts. 27.º, 28.º n.os 1, 2 e 7, 54.º e 55.º relidos no Aviso 10087/2025/2 (ficheiro completo em prova/legal-sections). Portaria 75/2024 não legível por automação (DR em JavaScript): rácio em loteamento continua por confirmar."
+   }
+  },
+  {
+   "id": "moita-n2",
+   "tipo": "solo rústico",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaços agrícolas",
+    "fonte": "CRUS fid 208236 (2025-04-14, dep. 03.15.06/PDM/02/2025/99)"
+   },
+   "regras": {
+    "resposta": "Nos espaços agrícolas são interditas construções, exceto instalações agrícolas/pecuárias e habitação complementar dos usos dominantes (agricultura, pecuária, agroindústria, turismo, etc.): AC ≤ 300 m², fachada ≤ 6,5 m, com acesso próprio e água/esgotos autónomos, sempre sem prejuízo da REN. Habitação autónoma sem exploração não é admitida.",
+    "artigos": [
+     "10.º n.os 1 d), 2 f), 4 a) e 5",
+     "5.º",
+     "6.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN em todo o lote (600 m²; Aviso 19434/2025/2, 2.ª alteração): usos limitados ao regime da REN (RJREN); habitação normalmente não é compatível, exige verificação com a CCDR LVT",
+     "Servidão da Base Aérea n.º 6 do Montijo, área de desobstrução (D 42090): parecer da Força Aérea",
+     "Perigosidade de incêndio rural (muito baixa): parecer"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA",
+     "Natura 2000",
+     "áreas protegidas"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT planos_snit vazio"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (solo rústico, parcela de 600 m²).",
+    "pedir": "Confirmar com a Câmara se existe exploração agrícola registada e edifício legal"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Habitação nova autónoma: 0 m². Só habitação complementar de exploração agrícola existente, até 300 m² de AC (máx. 6,5 m), e ainda sujeita à REN em todo o lote, o que na prática a inviabiliza sem parecer da CCDR. Instalações agrícolas: ≤ 20 % da área (120 m²) e REN.",
+    "calculo": "0,2 × 600 = 120 (instalações); habitação: 0 sem exploração, teto 300"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável ao uso habitação autónomo (não admitido). Se houver habitação complementar, art. 55.º n.º 3 (1 lugar por fogo).",
+    "artigos": [
+     "55.º n.º 3"
+    ]
+   },
+   "reuniao_camara": "sim (REN em todo o lote em solo rústico e prova de exploração agrícola)",
+   "citacoes": [
+    {
+     "fonte": "PDM Moita (Aviso 10087/2025/2)",
+     "artigo": "10.º n.º 1",
+     "trecho": "Nestes espaços são interditas construções, com exceção de:"
+    },
+    {
+     "fonte": "PDM Moita (Aviso 10087/2025/2)",
+     "artigo": "10.º n.º 2 f)",
+     "trecho": "Para as construções previstas na alínea d) do número anterior, a AC não pode ser superior a 300 m 2 ."
+    },
+    {
+     "fonte": "PDM Moita (Aviso 10087/2025/2)",
+     "artigo": "10.º n.º 2",
+     "trecho": "Sem prejuízo do disposto nos regimes da REN e da RAN, são permitidas obras de construção e ampliação"
+    }
+   ],
+   "duvidas": [
+    "Compatibilidade com a REN (categoria e uso não lidos): decisão da CCDR LVT.",
+    "Existência de exploração agrícola/pecuária no prédio.",
+    "Dimensão mínima de parcela para habitação complementar não fixada no art. 10.º."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Art. 10.º n.os 1, 2, 4 e 5 relidos: só habitação complementar de exploração (AC ≤ 300 m², 6,5 m), sem prejuízo da REN que cobre o lote (Aviso 19434/2025/2). «Condicional» justifica-se por depender da existência de exploração e da compatibilidade com a REN."
+   }
+  }
+ ]
+}

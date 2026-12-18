@@ -1,0 +1,38 @@
+{
+ "entidade": "DGEG (pedreiras) e DGPC (património classificado)",
+ "licenca": "Reutilização de todas as entidades autorizada pelo utilizador em 2026-12-17; manter atribuição à DGEG e à DGPC",
+ "bbox": [
+  -9.6,
+  38.3,
+  -8.4,
+  39.1
+ ],
+ "nota": "Atlas DGPC devolve coordenadas 4D (x,y,0,null): a função xy() de mirror_arcgis.py já reduz a 2D. Cópias limpas em srup/dgpc_*.geojson.",
+ "layers": [
+  {
+   "slug": "pedreiras",
+   "service": "https://servergeo.dgeg.gov.pt/arcgis/rest/services/Visualizadores/PedreirasSIG/MapServer",
+   "id": 0
+  },
+  {
+   "slug": "dgpc-restricoes",
+   "service": "https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer",
+   "id": 0
+  },
+  {
+   "slug": "dgpc-imovel",
+   "service": "https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer",
+   "id": 1
+  },
+  {
+   "slug": "dgpc-zgp",
+   "service": "https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer",
+   "id": 2
+  },
+  {
+   "slug": "dgpc-zep",
+   "service": "https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer",
+   "id": 3
+  }
+ ]
+}

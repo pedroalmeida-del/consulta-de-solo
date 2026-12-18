@@ -1,0 +1,3477 @@
+{
+ "municipio": "Cascais",
+ "slug": "cascais",
+ "versao": {
+  "estado": "republicacao_confirmada",
+  "texto_usado": "Regulamento do PDM-Cascais republicado pelo Aviso n.º 20120/2023 (DR 2.ª série, n.º 204, 20-10-2023), tal como extraído em data/legal-sections/20120-2023-223078678.json (scope: republication; 184 artigos).",
+  "notas": "O Aviso n.º 15687/2024/2 (correção material) NÃO foi lido: a página do DR exige JavaScript, o sítio da câmara está fora da rede permitida e o navegador ficou sem autorização. O repositório descreve-o como incidindo em plantas de qualificação e condicionantes; uma pesquisa web indica que também corrige 'erros materiais ou omissões' da alteração de 2023 — pode tocar em texto. O art. 124.º-A faz caducar os arts. 120.º a 124.º (estacionamento) quando entrar em vigor regulamento municipal específico: não verificado se já existe. Todas as regras levam vigencia 'confirmada' apenas no sentido de virem da republicação lida."
+ },
+ "diploma_base": {
+  "designacao": "Aviso n.º 20120/2023 — Alteração do PDM de Cascais para adequação ao RJIGT, com republicação do Regulamento",
+  "data": "2023-10-20",
+  "url": "https://diariodarepublica.pt/dr/detalhe/aviso/20120-2023-223078678",
+  "ficheiro_repo": "data/legal-sections/20120-2023-223078678.json"
+ },
+ "alteracoes_posteriores": [
+  {
+   "designacao": "Aviso n.º 15687/2024/2, de 29 de julho — correção material",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/15687-2024-873755252",
+   "efeito": "Por confirmar. Repositório (index.html linha ~2603 e data/aml-legal-link-audit.json): 'plantas de qualificação e condicionantes'; não foi possível ler o ato para saber se altera artigos ou quadros.",
+   "integrada_no_texto_usado": null
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "índice de edificabilidade",
+   "definicao_resumida": "Superfície de pavimento da operação ÷ área de solo contabilizável.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, m)"
+  },
+  {
+   "termo": "área de solo contabilizável",
+   "definicao_resumida": "Área da parcela excluindo as partes classificadas como solo rústico ou delimitadas como REN.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, e)"
+  },
+  {
+   "termo": "área de intervenção",
+   "definicao_resumida": "Área do terreno, parcela ou lote sobre a qual incide a operação, excluindo solo rústico e REN.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, d)"
+  },
+  {
+   "termo": "superfície de pavimento (SP)",
+   "definicao_resumida": "Soma das áreas de construção acima e abaixo da cota de soleira, pelo extradorso das paredes, excluindo varandas, sótão/cave sem pé-direito regulamentar, parqueamento em cave, áreas técnicas em sótão/cave, terraços não encerrados, telheiros e alpendres.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, aa)"
+  },
+  {
+   "termo": "índice de ocupação",
+   "definicao_resumida": "Área total de implantação ÷ área de intervenção.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, o)"
+  },
+  {
+   "termo": "índice de impermeabilização",
+   "definicao_resumida": "Áreas impermeabilizadas ÷ área total de intervenção, incluindo aqui as partes em solo rústico ou REN.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, n)"
+  },
+  {
+   "termo": "índice volumétrico",
+   "definicao_resumida": "Volumetria total da operação ÷ área de intervenção.",
+   "base_de_area": "parcela",
+   "artigo": "5.º, p)"
+  },
+  {
+   "termo": "frente edificada",
+   "definicao_resumida": "Conjunto de edifícios do mesmo lado do arruamento, no troço de rua entre duas transversais.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, l)"
+  },
+  {
+   "termo": "quarteirão",
+   "definicao_resumida": "Unidade de tecido urbano delimitada por arruamentos ou espaços públicos.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, r)"
+  },
+  {
+   "termo": "colmatação",
+   "definicao_resumida": "Preenchimento com edificação de parcela ou lote em alinhamento já definido, entre edifícios existentes a manter.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, f)"
+  },
+  {
+   "termo": "edifício dissonante",
+   "definicao_resumida": "Edificação que se demarca do ambiente pela morfotipologia ou uso; excluída do cálculo da moda de pisos.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, j); 63.º, n.º 4, c), i)"
+  },
+  {
+   "termo": "micrologística",
+   "definicao_resumida": "Estabelecimentos logísticos com menos de 1500 m², sem licenciamento ambiental específico.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, cc), x)"
+  },
+  {
+   "termo": "usos de equipamento",
+   "definicao_resumida": "Inclui residências de estudantes, lares e coliving; espaços públicos de equipamento podem excecionalmente servir arrendamento acessível.",
+   "base_de_area": "n/d",
+   "artigo": "5.º, cc), v)"
+  },
+  {
+   "termo": "número de pisos (PNSC)",
+   "definicao_resumida": "Andares sobrepostos, com exceção de sótãos e caves sem frentes livres (só para as normas do PNSC).",
+   "base_de_area": "n/d",
+   "artigo": "5.º-A, n.º 1, j)"
+  },
+  {
+   "termo": "conceitos gerais",
+   "definicao_resumida": "No restante aplicam-se os conceitos do Decreto Regulamentar n.º 5/2019 (altura da fachada, área de construção, etc.).",
+   "base_de_area": "n/d",
+   "artigo": "5.º, proémio"
+  }
+ ],
+ "regras": [
+  {
+   "id": "cascais-central-com-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Central",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação, comércio e serviços (funções de centralidade)",
+    "compativeis": [
+     "turismo",
+     "equipamentos",
+     "micrologística",
+     "indústria compatível"
+    ],
+    "interditos": [],
+    "artigo": "64.º, n.º 2"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "texto": "Impermeabilização máxima de 70 % nos logradouros, salvo impossibilidade física ou casos justificados",
+     "artigo": "65.º, n.º 1, a)",
+     "tipo": "n/d",
+     "condicao": "Aferido ao logradouro, não à parcela"
+    },
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Profundidade máxima das empenas até 18,00 m; não se aplica a edifícios isolados",
+     "artigo": "63.º, n.º 4, e)"
+    },
+    "pisos_acima_solo": {
+     "valor": null,
+     "texto": "Valor modal do número de pisos da frente edificada (sem dissonantes nem majorados)",
+     "artigo": "63.º, n.º 4, c)"
+    }
+   },
+   "regra_morfologica": "Enquadrar a operação nas características morfotipológicas dominantes: 1.º da frente edificada do mesmo lado do arruamento, entre duas transversais; 2.º do quarteirão, se a frente não tiver dominância (art. 63.º, n.º 2). Avaliam-se tipologia, n.º de pisos/altura de fachada, dimensão do lote, alinhamentos e afastamentos (n.º 3). N.º de pisos = moda da frente edificada, excluindo edifícios dissonantes e majorados (n.º 4, c)). Profundidade de empena até 18 m (n.º 4, e)). Sem índice numérico.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "ver cedencias_gerais (Quadro 3)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Alteração de habitação para turismo só se abranger todas as frações do edifício",
+     "artigo": "65.º, n.º 2, a)"
+    },
+    {
+     "texto": "Alteração de habitação para equipamento/comércio/serviços só em cave, 1.º ou 2.º pisos e com mínimo de 30 % de uso habitacional (exceção fundamentada no n.º 3)",
+     "artigo": "65.º, n.ºs 2, b) e 3"
+    },
+    {
+     "texto": "Sótão ou piso recuado admitido se for característica dominante ou colmatar empena; máx. 3,50 m acima da cércea e dentro dos planos a 45º",
+     "artigo": "63.º, n.º 4, f)"
+    },
+    {
+     "texto": "Hotéis de 4/5 estrelas e equipamentos: majoração de +2 pisos acima da moda por deliberação da Câmara",
+     "artigo": "63.º-A, a), ii); 63.º-B, a)"
+    }
+   ],
+   "depende_de": [
+    "apreciação municipal da dominância morfotipológica",
+    "levantamento da frente edificada/quarteirão",
+    "PU/PP/unidade de execução se existir",
+    "SUB-UOPG se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Com dominância não há índice: a área e os pisos resultam da moda e dos alinhamentos da frente edificada, a medir no local e a validar pelos serviços.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A existência (ou não) de dominância e os edifícios 'dissonantes' são apreciados pelos serviços técnicos; convém PIP ou reunião.",
+   "artigos": [
+    "63.º, n.ºs 1 a 4",
+    "64.º",
+    "65.º, n.ºs 1 a 3"
+   ],
+   "citacao": "devem observar as características morfotipológicas dominantes da malha urbana onde se inserem",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Espaço central)",
+    "avaliacao": "incompleta",
+    "diferenca": "O código só mostra os parâmetros de referência do n.º 4; faltam a regra dos 70 % nos logradouros, os 30 % mínimos de habitação e a regra da moda de pisos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-central-sem-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Central",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação, comércio e serviços",
+    "compativeis": [
+     "turismo",
+     "equipamentos",
+     "micrologística",
+     "indústria compatível"
+    ],
+    "interditos": [],
+    "artigo": "64.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.55,
+     "texto": "Índice de edificabilidade máximo - 0,55. Superfície de pavimento ÷ área de solo contabilizável (exclui solo rústico e REN) — art. 5.º, e), m), aa).",
+     "artigo": "65.º, n.º 4, a)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_ocupacao": {
+     "valor": 0.35,
+     "texto": "Índice de ocupação de solo máximo - 0,35 (implantação ÷ área de intervenção)",
+     "artigo": "65.º, n.º 4, b)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de impermeabilização máximo - 0,60 (aferido à área total de intervenção, incluindo rústico/REN)",
+     "artigo": "65.º, n.º 4, c)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "parcela_minima_m2": {
+     "valor": 150.0,
+     "texto": "Área mínima do lote - 150,00 m2",
+     "artigo": "65.º, n.º 4, d)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "altura_maxima_m": {
+     "valor": 13.0,
+     "texto": "Altura máxima da fachada - 13,00 m",
+     "artigo": "65.º, n.º 4, e)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Profundidade máxima das empenas até 18,00 m (não em edifícios isolados)",
+     "artigo": "63.º, n.º 4, e)"
+    }
+   },
+   "regra_morfologica": "Mesmo sem dominância, exige-se 'adequada integração do edificado com a envolvente'.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "ver cedencias_gerais (Quadro 3)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Majoração até 15 % do índice de edificabilidade ou de ocupação como incentivo (discricionário); até 20 % em reconversão de AUGI",
+     "artigo": "129.º, n.ºs 1 e 3"
+    },
+    {
+     "texto": "Usos de turismo seguem o art. 63.º-A; usos de equipamento seguem o art. 63.º-B/84.º, n.º 2",
+     "artigo": "63.º-A; 63.º-B"
+    },
+    {
+     "texto": "Em PU/PP/unidade de execução aplicam-se os parâmetros por UOPG do Quadro 2",
+     "artigo": "127.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "confirmação municipal de que não há dominância morfotipológica",
+    "PU/PP/unidade de execução se existir",
+    "SUB-UOPG se abrangido"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área máx. = 0,55 × área contabilizável, mas só se a Câmara aceitar que não há dominância; o regulamento não fixa número de fogos nem pisos (só altura 13 m).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar a inexistência de dominância antes de usar o índice.",
+   "artigos": [
+    "65.º, n.º 4",
+    "63.º, n.º 2",
+    "5.º, e), m), aa)"
+   ],
+   "citacao": "devem as operações urbanísticas considerar os seguintes parâmetros de referência",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Espaço central) e calculadora cascaisCentral (linhas 6272/6307)",
+    "avaliacao": "certa",
+    "diferenca": "Valores 0,55 / 35 % / 60 % / 150 m² / 13 m confirmados. A calculadora não mostra a altura nem a profundidade de empena."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-central-historico",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Central",
+   "subcategoria": "Espaço Central Histórico",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central - Espaço Central Histórico"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação (manter componente residencial)",
+    "compativeis": [
+     "turismo",
+     "comércio e serviços",
+     "equipamentos",
+     "indústria compatível"
+    ],
+    "interditos": [
+     "novo comércio/serviços ou ampliação > 500 m² SP, salvo exceção com estudo económico e deliberação da Câmara"
+    ],
+    "artigo": "66.º, n.ºs 5 a 7"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.8,
+     "texto": "Construção nova e ampliação: impermeabilização máxima de 80 % da área do logradouro",
+     "artigo": "67.º, n.º 3, a)",
+     "tipo": "n/d",
+     "condicao": "Aferido ao logradouro"
+    },
+    "pisos_acima_solo": {
+     "valor": null,
+     "texto": "Moda da frente edificada; transição harmoniosa com a cércea dos confinantes",
+     "artigo": "63.º, n.º 4, c); 67.º, n.º 1, d)"
+    }
+   },
+   "regra_morfologica": "Enquadrar a operação nas características morfotipológicas dominantes: 1.º da frente edificada do mesmo lado do arruamento, entre duas transversais; 2.º do quarteirão, se a frente não tiver dominância (art. 63.º, n.º 2). Avaliam-se tipologia, n.º de pisos/altura de fachada, dimensão do lote, alinhamentos e afastamentos (n.º 3). N.º de pisos = moda da frente edificada, excluindo edifícios dissonantes e majorados (n.º 4, c)). Profundidade de empena até 18 m (n.º 4, e)). Sem índice numérico. No histórico: conservar fachada principal nas reabilitações; sótão só sem alterar a cobertura; demolição só nos casos do art. 68.º.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Demolição só em ruína iminente, edificações dissonantes/sem valor, inviabilidade de reabilitação ou ilegais, com vistoria municipal",
+     "artigo": "68.º"
+    },
+    {
+     "texto": "Alteração de habitação para outros usos (exceto turismo/equipamento) só em cave e nos dois primeiros pisos; exceção com 30 % de habitação na frente edificada",
+     "artigo": "67.º, n.ºs 4 e 5"
+    },
+    {
+     "texto": "Os parâmetros por UOPG do Quadro 2 não se aplicam ao espaço central histórico",
+     "artigo": "127.º, n.º 4, a)"
+    },
+    {
+     "texto": "Caves para estacionamento sob logradouro dependem de arqueologia, integração do acesso e árvores protegidas",
+     "artigo": "67.º, n.º 3, e)"
+    }
+   ],
+   "depende_de": [
+    "apreciação municipal caso a caso",
+    "vistoria (art. 32.º, n.º 2, se aplicável)",
+    "planta de ordenamento - património cultural",
+    "regulamentação municipal específica"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem índice; regime de salvaguarda e integração morfológica.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Intervenção em conjunto histórico: volumetria, demolição e alteração de uso dependem de apreciação e, em vários casos, de deliberação da Câmara.",
+   "artigos": [
+    "66.º",
+    "67.º",
+    "68.º",
+    "63.º",
+    "65.º"
+   ],
+   "citacao": "As operações urbanísticas devem observar as características morfotipológicas dominantes da malha urbana onde se inserem",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Central histórico)",
+    "avaliacao": "incompleta",
+    "diferenca": "O código só diz 'salvaguarda'; faltam os 80 % do logradouro, limite de 500 m² para comércio/serviços e regras de alteração de uso."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-habitacional-com-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Habitacional",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Habitacional"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "turismo",
+     "comércio",
+     "serviços",
+     "micrologística",
+     "equipamentos",
+     "indústria compatível"
+    ],
+    "interditos": [],
+    "artigo": "69.º, n.º 2"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": {
+      "max_por_escalao": [
+       {
+        "area_ate_m2": 300,
+        "valor": 0.85
+       },
+       {
+        "area_ate_m2": 600,
+        "valor": 0.75
+       },
+       {
+        "area_acima_m2": 600,
+        "valor": 0.6
+       }
+      ]
+     },
+     "texto": "Área permeável mínima aferida ao prédio/lote/parcela: 15 % se área <= 300 m²; 25 % se > 300 e <= 600 m²; 40 % se > 600 m² (logo impermeabilização máx. 85 % / 75 % / 60 %)",
+     "artigo": "70.º, n.º 1, a), i) a iii)",
+     "tipo": "parcela",
+     "condicao": "Salvo impossibilidade física ou casos justificados"
+    },
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Profundidade máxima das empenas até 18,00 m (não em edifícios isolados)",
+     "artigo": "63.º, n.º 4, e)"
+    },
+    "pisos_acima_solo": {
+     "valor": null,
+     "texto": "Valor modal do número de pisos da frente edificada",
+     "artigo": "63.º, n.º 4, c)"
+    }
+   },
+   "regra_morfologica": "Enquadrar a operação nas características morfotipológicas dominantes: 1.º da frente edificada do mesmo lado do arruamento, entre duas transversais; 2.º do quarteirão, se a frente não tiver dominância (art. 63.º, n.º 2). Avaliam-se tipologia, n.º de pisos/altura de fachada, dimensão do lote, alinhamentos e afastamentos (n.º 3). N.º de pisos = moda da frente edificada, excluindo edifícios dissonantes e majorados (n.º 4, c)). Profundidade de empena até 18 m (n.º 4, e)). Sem índice numérico.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "30 + 30 (habitação)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1, Quadro 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Comércio e serviços até 1000 m² SP não cumprem o n.º 1 (dominância): usam diretamente os parâmetros do n.º 2",
+     "artigo": "70.º, n.º 3"
+    },
+    {
+     "texto": "Sótão ou piso recuado nas condições do art. 63.º, n.º 4, f)",
+     "artigo": "63.º, n.º 4, f)"
+    },
+    {
+     "texto": "Hotéis de 4/5 estrelas e equipamentos: +2 pisos acima da moda por deliberação da Câmara",
+     "artigo": "63.º-A, a), ii); 63.º-B, a)"
+    }
+   ],
+   "depende_de": [
+    "apreciação municipal da dominância morfotipológica",
+    "levantamento da frente edificada/quarteirão",
+    "alvará de loteamento se a parcela for lote",
+    "PU/PP/unidade de execução/SUB-UOPG se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Com dominância não há índice; só a área permeável mínima é calculável a partir da área da parcela.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A dominância (e os edifícios dissonantes a excluir da moda) é apreciada pelos serviços técnicos.",
+   "artigos": [
+    "63.º",
+    "69.º",
+    "70.º, n.º 1"
+   ],
+   "citacao": "devem prever 40 % de área permeável aferida à área do prédio, lote ou parcela",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Espaço habitacional); data/aml-interpretation-review.json",
+    "avaliacao": "certa",
+    "diferenca": "Escalões de permeabilidade 15/25/40 % confirmados. Falta a exceção do n.º 3 (comércio/serviços até 1000 m²)."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-habitacional-sem-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Habitacional",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Habitacional"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "turismo",
+     "comércio",
+     "serviços",
+     "micrologística",
+     "equipamentos",
+     "indústria compatível"
+    ],
+    "interditos": [],
+    "artigo": "69.º, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "texto": "Índice de edificabilidade máximo - 0,50. Superfície de pavimento ÷ área de solo contabilizável (exclui solo rústico e REN) — art. 5.º, e), m), aa).",
+     "artigo": "70.º, n.º 2, a)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_ocupacao": {
+     "valor": 0.3,
+     "texto": "Índice de ocupação de solo máximo - 0,30",
+     "artigo": "70.º, n.º 2, b)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de impermeabilização máximo - 0,60",
+     "artigo": "70.º, n.º 2, c)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "parcela_minima_m2": {
+     "valor": 300.0,
+     "texto": "Área mínima do lote - 300,00 m2",
+     "artigo": "70.º, n.º 2, d)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "altura_maxima_m": {
+     "valor": 11.0,
+     "texto": "Altura máxima da fachada - 11,00 m",
+     "artigo": "70.º, n.º 2, f)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_frente_m": {
+     "valor": 3.0,
+     "texto": "Afastamento fronteiro - 3,00 m",
+     "artigo": "70.º, n.º 2, h), i)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_tardoz_m": {
+     "valor": 6.0,
+     "texto": "Afastamento a tardoz - 6,00 m",
+     "artigo": "70.º, n.º 2, h), ii)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_lateral_m": {
+     "valor": 3.0,
+     "texto": "Afastamentos laterais - 3,00 m",
+     "artigo": "70.º, n.º 2, h), iii)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Profundidade máxima das empenas até 18,00 m (não em edifícios isolados)",
+     "artigo": "63.º, n.º 4, e)"
+    }
+   },
+   "regra_morfologica": "Mesmo sem dominância, exige-se 'adequada integração do edificado com a envolvente'.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "30 + 30 (habitação)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1, Quadro 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "As alíneas e) e g) do n.º 2 estão revogadas: não há n.º de pisos nem densidade de fogos fixados",
+     "artigo": "70.º, n.º 2, e) e g)"
+    },
+    {
+     "texto": "Majoração até 15 % do índice de edificabilidade ou ocupação (incentivo discricionário); até 20 % em AUGI",
+     "artigo": "129.º, n.ºs 1 e 3"
+    },
+    {
+     "texto": "Reconversão de AUGI pode justificar outros parâmetros",
+     "artigo": "61.º, n.º 10"
+    },
+    {
+     "texto": "Em PU/PP/unidade de execução aplicam-se os parâmetros por UOPG do Quadro 2",
+     "artigo": "127.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "confirmação municipal de que não há dominância morfotipológica",
+    "alvará de loteamento se a parcela for lote",
+    "PU/PP/unidade de execução/SUB-UOPG se abrangido"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Área máx. = 0,50 × área contabilizável e implantação 0,30, se a Câmara aceitar que não há dominância. Fogos não são fixados: resultam da área, tipologias e estacionamento.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar a inexistência de dominância antes de usar o índice.",
+   "artigos": [
+    "70.º, n.º 2",
+    "63.º, n.º 2",
+    "5.º, e), m), aa)"
+   ],
+   "citacao": "devem as operações urbanísticas considerar os seguintes parâmetros de referência",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Espaço habitacional) e calculadora cascaisHab (linhas 6272/6307); data/aml-interpretation-review.json",
+    "avaliacao": "certa",
+    "diferenca": "Valores 0,50 / 30 % / 60 % / 300 m² / 11 m / 3-6-3 m confirmados. A calculadora mistura neste cenário a área permeável por escalão do n.º 1 (regime com dominância)."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-habitacional-singular-turistico",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Habitacional",
+   "subcategoria": "Espaço Habitacional Singular e Turístico",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Habitacional - Espaço Habitacional Singular e Turístico"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação e turismo",
+    "compativeis": [
+     "comércio e serviços",
+     "equipamentos",
+     "restauração e lazer"
+    ],
+    "interditos": [],
+    "artigo": "73.º, n.º 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Edificabilidade 'consolidada' nos parâmetros das licenças e alvarás de loteamento válidos e eficazes; área inserida no PNSC e junto à orla costeira.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Prevalecem as normas mais restritivas do PNSC e do POC-ACE",
+     "artigo": "133.º-A"
+    }
+   ],
+   "depende_de": [
+    "alvará de loteamento",
+    "licença de construção",
+    "regimes de proteção do PNSC",
+    "POC-ACE"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Os números estão no alvará/licença de cada lote, não no PDM.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Basta pedir o alvará e a licença; reunião só se o lote não tiver título válido.",
+   "artigos": [
+    "73.º",
+    "74.º"
+   ],
+   "citacao": "devem subordinar-se aos parâmetros fixados nas respetivas licenças e alvarás",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Habitacional singular e turístico)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-atividades-economicas-com-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Atividades Económicas",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Atividades Económicas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "comércio, serviços e indústria",
+    "compativeis": [
+     "micrologística",
+     "equipamentos",
+     "turismo",
+     "habitação apenas a existente ou já prevista/programada em AUGI"
+    ],
+    "interditos": [
+     "habitação nova fora de AUGI"
+    ],
+    "artigo": "75.º, n.ºs 1 e 2"
+   },
+   "parametros": {
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Profundidade máxima das empenas até 18,00 m (não em edifícios isolados)",
+     "artigo": "63.º, n.º 4, e)"
+    }
+   },
+   "regra_morfologica": "Enquadrar a operação nas características morfotipológicas dominantes: 1.º da frente edificada do mesmo lado do arruamento, entre duas transversais; 2.º do quarteirão, se a frente não tiver dominância (art. 63.º, n.º 2). Avaliam-se tipologia, n.º de pisos/altura de fachada, dimensão do lote, alinhamentos e afastamentos (n.º 3). N.º de pisos = moda da frente edificada, excluindo edifícios dissonantes e majorados (n.º 4, c)). Profundidade de empena até 18 m (n.º 4, e)). Sem índice numérico.",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "28 + 25 (comércio/serviços/turismo); 25 + 10 (indústria/logística)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1, Quadro 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Uso industrial pode ter altura de fachada superior, se justificado pela tecnologia de produção",
+     "artigo": "77.º, n.º 4"
+    },
+    {
+     "texto": "Novas unidades comerciais de dimensão relevante: preferencialmente precedidas de PU/PP ou unidade de execução",
+     "artigo": "77.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "apreciação municipal da dominância morfotipológica",
+    "PU/PP/unidade de execução/SUB-UOPG se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Com dominância não há índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Dominância apreciada pelos serviços; cargas/descargas e compatibilidade com habitação vizinha.",
+   "artigos": [
+    "75.º",
+    "77.º, n.º 1",
+    "63.º"
+   ],
+   "citacao": "nos termos do regime geral previsto no artigo 63.º",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Atividades económicas)",
+    "avaliacao": "certa",
+    "diferenca": "O código avisa que os valores dependem da inexistência de dominância."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-atividades-economicas-sem-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Atividades Económicas",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Atividades Económicas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "comércio, serviços e indústria",
+    "compativeis": [
+     "micrologística",
+     "equipamentos",
+     "turismo",
+     "habitação apenas a existente ou já prevista/programada em AUGI"
+    ],
+    "interditos": [
+     "habitação nova fora de AUGI"
+    ],
+    "artigo": "75.º, n.ºs 1 e 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de edificabilidade máximo - 0,60 (uso industrial: aplica-se antes o índice volumétrico). Superfície de pavimento ÷ área de solo contabilizável (exclui solo rústico e REN) — art. 5.º, e), m), aa).",
+     "artigo": "77.º, n.º 2, a)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_volumetrico": {
+     "valor": 7.0,
+     "texto": "No caso específico de uso industrial aplica-se um índice volumétrico de 7 m3/m2",
+     "artigo": "77.º, n.º 2, a)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'. Só uso industrial."
+    },
+    "indice_ocupacao": {
+     "valor": 0.5,
+     "texto": "Índice de ocupação de solo máximo - 0,50",
+     "artigo": "77.º, n.º 2, b)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.7,
+     "texto": "Índice de impermeabilização máximo - 0,70",
+     "artigo": "77.º, n.º 2, c)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "altura_maxima_m": {
+     "valor": 16.0,
+     "texto": "Altura máxima da fachada - 16,00 m",
+     "artigo": "77.º, n.º 2, d)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_frente_m": {
+     "valor": 10.0,
+     "texto": "Afastamento fronteiro - 10,00 m",
+     "artigo": "77.º, n.º 2, e), i)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_tardoz_m": {
+     "valor": 5.0,
+     "texto": "Afastamento a tardoz - 5,00 m ou metade da altura da fachada",
+     "artigo": "77.º, n.º 2, e), ii)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_lateral_m": {
+     "valor": 5.0,
+     "texto": "Afastamentos laterais - 5,00 m",
+     "artigo": "77.º, n.º 2, e), iii)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "28 + 25 (comércio/serviços/turismo); 25 + 10 (indústria/logística)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1, Quadro 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Outros afastamentos em casos devidamente justificados",
+     "artigo": "77.º, n.º 2, f)"
+    },
+    {
+     "texto": "Uso industrial pode ter altura de fachada superior, se justificado pela tecnologia de produção",
+     "artigo": "77.º, n.º 4"
+    },
+    {
+     "texto": "Majoração até 15 % (incentivo discricionário)",
+     "artigo": "129.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "confirmação municipal de que não há dominância morfotipológica",
+    "PU/PP/unidade de execução/SUB-UOPG se abrangido"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "0,60 × área contabilizável (ou 7 m³/m² se indústria), se não houver dominância. Habitação nova não é admitida.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar dominância e, no tardoz, qual dos dois afastamentos (5 m ou metade da altura) a Câmara aplica.",
+   "artigos": [
+    "77.º, n.º 2",
+    "75.º, n.º 2"
+   ],
+   "citacao": "Índice de edificabilidade máximo - 0,60 (no caso específico de uso industrial aplica-se um índice volumétrico de 7 m3/m2)",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisRule (Atividades económicas)",
+    "avaliacao": "certa",
+    "diferenca": "Valores confirmados; a calculadora de capacidade (linha 6272) não cobre esta categoria."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-estrategico-atividades-economicas",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Atividades Económicas",
+   "subcategoria": "Espaço Estratégico de Atividades Económicas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Atividades Económicas - Espaço Estratégico de Atividades Económicas"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "comércio/serviços, turismo e equipamento",
+    "compativeis": [
+     "habitação e restauração como usos complementares: até 10 % da SP total (parcela/loteamento < 1 ha) ou 30 % (>= 1 ha), nunca na primeira fase da obra"
+    ],
+    "interditos": [
+     "habitação/restauração acima dos limites"
+    ],
+    "artigo": "78.º, n.ºs 3 e 4"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de edificabilidade máximo - 0,60. Superfície de pavimento ÷ área de solo contabilizável (exclui solo rústico e REN) — art. 5.º, e), m), aa).",
+     "artigo": "79.º, a)",
+     "tipo": "parcela"
+    },
+    "indice_ocupacao": {
+     "valor": 0.5,
+     "texto": "Índice de ocupação de solo máximo - 0,50",
+     "artigo": "79.º, b)",
+     "tipo": "parcela"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de impermeabilização máximo - 0,60",
+     "artigo": "79.º, c)",
+     "tipo": "parcela"
+    },
+    "altura_maxima_m": {
+     "valor": 20.0,
+     "texto": "Altura máxima da fachada - 20,00 m",
+     "artigo": "79.º, d)"
+    },
+    "afastamento_frente_m": {
+     "valor": null,
+     "texto": "Afastamento a cada extrema >= altura do edifício mais próximo dessa extrema; outros afastamentos em casos justificados",
+     "artigo": "79.º, e)"
+    },
+    "afastamento_lateral_m": {
+     "valor": null,
+     "texto": "Idem: >= altura do edifício mais próximo de cada extrema",
+     "artigo": "79.º, e)"
+    },
+    "afastamento_tardoz_m": {
+     "valor": null,
+     "texto": "Idem: >= altura do edifício mais próximo de cada extrema",
+     "artigo": "79.º, e)"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "28 + 25 (comércio/serviços/turismo)",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1, Quadro 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Os limites de 10 %/30 % não prejudicam a habitação existente ou já prevista/programada em AUGI",
+     "artigo": "78.º, n.º 4"
+    },
+    {
+     "texto": "SUB-UOPG 2.6: comércio e habitação no máximo de 30 % da área contabilizável",
+     "artigo": "126.º-B, vi), d)"
+    }
+   ],
+   "depende_de": [
+    "SUB-UOPG (várias destas áreas são SUB-UOPG 2.5 a 2.10, 4.1 a 4.3, 9.1, com execução por PMOT ou unidade de execução)",
+    "PU/PP/unidade de execução"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Aqui os parâmetros são diretos (não dependem de dominância): 0,60 × área contabilizável; habitação limitada a 10 % ou 30 % da SP. Mas muitas áreas exigem plano ou unidade de execução.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Empreendimentos 'de natureza estruturante'; execução normalmente por unidade de execução.",
+   "artigos": [
+    "78.º",
+    "79.º"
+   ],
+   "citacao": "as operações urbanísticas ficam subordinadas aos seguintes parâmetros urbanísticos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 78–79, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "O repositório só citava os artigos e dizia 'parâmetros ainda por extrair'; o art. 79.º fixa 0,60 / 0,50 / 0,60 / 20 m e o art. 78.º os limites de habitação."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-equipamento-com-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Uso Especial",
+   "subcategoria": "Espaço de Equipamento",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial - Espaço de Equipamento"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva (públicos ou privados)",
+    "compativeis": [
+     "comércio",
+     "serviços",
+     "restauração",
+     "turismo",
+     "habitação apenas na SUB-UOPG 7.4"
+    ],
+    "interditos": [
+     "habitação fora da SUB-UOPG 7.4"
+    ],
+    "artigo": "83.º, n.ºs 1 e 2"
+   },
+   "parametros": {
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Profundidade máxima das empenas até 18,00 m (não em edifícios isolados)",
+     "artigo": "63.º, n.º 4, e)"
+    }
+   },
+   "regra_morfologica": "Enquadrar a operação nas características morfotipológicas dominantes: 1.º da frente edificada do mesmo lado do arruamento, entre duas transversais; 2.º do quarteirão, se a frente não tiver dominância (art. 63.º, n.º 2). Avaliam-se tipologia, n.º de pisos/altura de fachada, dimensão do lote, alinhamentos e afastamentos (n.º 3). N.º de pisos = moda da frente edificada, excluindo edifícios dissonantes e majorados (n.º 4, c)). Profundidade de empena até 18 m (n.º 4, e)). Sem índice numérico.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Equipamentos: +2 pisos acima da moda por deliberação da Câmara",
+     "artigo": "63.º-B, a)"
+    },
+    {
+     "texto": "Equipamentos públicos de iniciativa municipal: edificabilidade a que resultar do interesse público",
+     "artigo": "84.º, n.º 5"
+    }
+   ],
+   "depende_de": [
+    "apreciação municipal da dominância morfotipológica",
+    "titularidade (cedência/domínio municipal)",
+    "SUB-UOPG se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem índice com dominância; e o uso é equipamento, não habitação.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Solo reservado a equipamento: confirmar afetação, titularidade e programa.",
+   "artigos": [
+    "83.º",
+    "84.º, n.º 1",
+    "63.º"
+   ],
+   "citacao": "devem observar as características morfotipológicas dominantes da malha urbana onde se inserem",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 83–84, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "Só citava os artigos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-equipamento-sem-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Uso Especial",
+   "subcategoria": "Espaço de Equipamento",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial - Espaço de Equipamento"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "equipamentos de utilização coletiva (públicos ou privados)",
+    "compativeis": [
+     "comércio",
+     "serviços",
+     "restauração",
+     "turismo",
+     "habitação apenas na SUB-UOPG 7.4"
+    ],
+    "interditos": [
+     "habitação fora da SUB-UOPG 7.4"
+    ],
+    "artigo": "83.º, n.ºs 1 e 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 1.0,
+     "texto": "Índice de edificabilidade máximo - 1,00 (operações destinadas a equipamentos). Superfície de pavimento ÷ área de solo contabilizável (exclui solo rústico e REN) — art. 5.º, e), m), aa).",
+     "artigo": "84.º, n.º 2, a)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'. Só para equipamentos; comércio/serviços/restauração usam o art. 77.º, n.º 2 (0,60)."
+    },
+    "indice_ocupacao": {
+     "valor": 0.6,
+     "texto": "Índice de ocupação de solo máximo - 0,60",
+     "artigo": "84.º, n.º 2, b)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.8,
+     "texto": "Índice de impermeabilização máximo - 0,80",
+     "artigo": "84.º, n.º 2, c)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "altura_maxima_m": {
+     "valor": 15.0,
+     "texto": "Altura máxima da fachada - 15,00 m",
+     "artigo": "84.º, n.º 2, d)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_frente_m": {
+     "valor": 10.0,
+     "texto": "Afastamento fronteiro - 10,00 m",
+     "artigo": "84.º, n.º 2, e), i)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_tardoz_m": {
+     "valor": 5.0,
+     "texto": "Afastamento a tardoz - 5,00 m ou metade da altura da fachada",
+     "artigo": "84.º, n.º 2, e), ii)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_lateral_m": {
+     "valor": 5.0,
+     "texto": "Afastamentos laterais - 5,00 m",
+     "artigo": "84.º, n.º 2, e), iii)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Reedificação de equipamento após demolição integral pode manter parâmetros existentes superiores, por deliberação da Câmara",
+     "artigo": "84.º, n.º 3"
+    },
+    {
+     "texto": "Comércio, serviços ou restauração sem dominância: parâmetros do art. 77.º, n.º 2",
+     "artigo": "84.º, n.º 4"
+    },
+    {
+     "texto": "Outros afastamentos em casos justificados",
+     "artigo": "84.º, n.º 2, f)"
+    }
+   ],
+   "depende_de": [
+    "confirmação municipal de que não há dominância",
+    "titularidade e afetação do equipamento"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "1,00 × área contabilizável para equipamento, sem dominância. Não gera fogos (habitação só na SUB-UOPG 7.4).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Solo reservado a equipamento.",
+   "artigos": [
+    "84.º, n.ºs 2 a 5",
+    "63.º-B, b)"
+   ],
+   "citacao": "Índice de edificabilidade máximo - 1,00",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 83–84, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "Parâmetros do art. 84.º, n.º 2 não estavam extraídos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-infraestruturas-estruturantes",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Uso Especial",
+   "subcategoria": "Espaço de Infraestruturas Estruturantes",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço de Uso Especial - Espaço de Infraestruturas Estruturantes"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "infraestruturas de interesse público (ferrovia, A5/A16, ETAR, resíduos, energia, interfaces)",
+    "compativeis": [
+     "usos e serviços complementares de apoio aos utentes"
+    ],
+    "interditos": [
+     "habitação"
+    ],
+    "artigo": "85.º; 86.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Sem parâmetros numéricos; obras necessárias ao funcionamento, requalificação ou ampliação das infraestruturas.",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Se a infraestrutura cessar: >= 2 ha reconverte por PP ou unidade de execução (comércio/serviços, equipamentos ou verde); < 2 ha segue o regime do espaço verde de proteção e conservação",
+     "artigo": "86.º, n.º 4"
+    }
+   ],
+   "depende_de": [
+    "entidade gestora da infraestrutura",
+    "planta de condicionantes (servidões)",
+    "PP/unidade de execução em caso de reconversão"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não é solo para promoção imobiliária.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Só faz sentido com a entidade gestora e a Câmara.",
+   "artigos": [
+    "85.º",
+    "86.º"
+   ],
+   "citacao": "devem destinar-se preferencialmente à implantação de infraestruturas de interesse público",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 85–86)",
+    "avaliacao": "incompleta",
+    "diferenca": "Só citava os artigos; falta a regra de reconversão dos 2 ha."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-verde-recreio-producao",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Verde",
+   "subcategoria": "Espaço Verde de Recreio e Produção",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde - Espaço Verde de Recreio e Produção"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "parques, jardins, agricultura urbana",
+    "compativeis": [
+     "instalações de apoio",
+     "infraestruturas e/ou equipamentos públicos",
+     "espaços desportivos (excecional, com 80 % de permeabilidade)"
+    ],
+    "interditos": [
+     "loteamento",
+     "destaque",
+     "habitação nova"
+    ],
+    "artigo": "87.º, n.º 6; 88.º; 89.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 1,
+     "texto": "Não excedam um piso acima da cota de soleira",
+     "artigo": "89.º, n.º 1, c)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.05,
+     "texto": "Índice de impermeabilização máximo de 5 %, aferido à área total do espaço verde",
+     "artigo": "89.º, n.º 1, d)",
+     "tipo": "n/d",
+     "condicao": "Base = área total do espaço verde (não a parcela)"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Edificado licenciado: admitidas obras de alteração e conservação",
+     "artigo": "87.º, n.º 7"
+    },
+    {
+     "texto": "Espaços desportivos, a título excecional, com permeabilidade mínima de 80 %",
+     "artigo": "89.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "delimitação do espaço verde na planta de ordenamento",
+    "regulamento municipal de construção sustentável"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só apoios e equipamentos públicos; os 5 % medem-se sobre todo o espaço verde, não sobre a parcela.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se pretender apoio/equipamento; para habitação a resposta é não.",
+   "artigos": [
+    "87.º",
+    "88.º",
+    "89.º"
+   ],
+   "citacao": "Não excedam o índice de impermeabilização máximo de 5 %, aferido à área total do espaço verde",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 88–89, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltavam 1 piso, 5 % e proibição de loteamento/destaque."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-verde-protecao-conservacao",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Verde",
+   "subcategoria": "Espaço Verde de Proteção e Conservação",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde - Espaço Verde de Proteção e Conservação"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "preservação das condições naturais",
+    "compativeis": [
+     "turismo de natureza e recreio",
+     "equipamentos de utilização coletiva (condicionados)",
+     "usos admitidos no regime da REN"
+    ],
+    "interditos": [
+     "loteamento",
+     "destaque",
+     "destruição do solo e coberto vegetal",
+     "abate de árvores",
+     "alteração da topografia"
+    ],
+    "artigo": "87.º, n.º 6; 91.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 1,
+     "texto": "Os equipamentos não devem exceder um piso acima da cota de soleira",
+     "artigo": "91.º, n.º 2, c), i)"
+    },
+    "indice_ocupacao": {
+     "valor": 0.05,
+     "texto": "Índice de ocupação máximo de 0,05 com um limite máximo de ocupação de 400,00 m2",
+     "artigo": "91.º, n.º 2, c), iii)",
+     "tipo": "parcela",
+     "condicao": "Só equipamentos de utilização coletiva"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 400.0,
+     "texto": "Limite máximo de ocupação (implantação) de 400,00 m2",
+     "artigo": "91.º, n.º 2, c), iii)",
+     "condicao": "É limite de implantação, não de superfície de pavimento"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.2,
+     "texto": "Permeabilidade mínima de 80 % da área qualificada como espaço verde de proteção e conservação em cada prédio ou parcela",
+     "artigo": "91.º, n.º 2, c), ii)",
+     "tipo": "parcela"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Edificado licenciado: obras de alteração e conservação",
+     "artigo": "87.º, n.º 7"
+    }
+   ],
+   "depende_de": [
+    "REN (planta de condicionantes)",
+    "pareceres das entidades competentes"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não admite habitação; só equipamento coletivo até 5 % / 400 m² de implantação, 1 piso.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se pretender equipamento coletivo.",
+   "artigos": [
+    "90.º",
+    "91.º",
+    "87.º"
+   ],
+   "citacao": "Deve ser assegurado um índice de ocupação máximo de 0,05 com um limite máximo de ocupação de 400,00 m2",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 90–91)",
+    "avaliacao": "certa",
+    "diferenca": "1 piso / 80 % / 0,05 / 400 m² confirmados."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-verde-protecao-infraestruturas",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Verde",
+   "subcategoria": "Espaço Verde de Proteção a Infraestruturas",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Verde - Espaço Verde de Proteção a Infraestruturas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "faixa non aedificandi de enquadramento a vias de nível 1 e 2",
+    "compativeis": [
+     "barreiras acústicas/proteção física",
+     "obras das infraestruturas viárias"
+    ],
+    "interditos": [
+     "obras de construção",
+     "loteamento",
+     "destaque"
+    ],
+    "artigo": "92.º; 93.º, n.º 1; 87.º, n.º 6"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Legalização excecional de construções já erigidas à data do regulamento (sem anexos/telheiros), com parecer favorável das entidades",
+     "artigo": "93.º, n.º 2"
+    },
+    {
+     "texto": "Edificações licenciadas: só alteração e conservação",
+     "artigo": "93.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "planta de ordenamento - mobilidade",
+    "entidade com jurisdição sobre a via"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade nova = 0 (construção interdita).",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "Regra clara; só legalizações exigem contacto.",
+   "artigos": [
+    "92.º",
+    "93.º"
+   ],
+   "citacao": "Nos espaços verdes de proteção a infraestruturas são interditas as obras de construção",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 92–93)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-urbano-turismo-sem-dominancia",
+   "classe_solo": "urbano",
+   "categoria": "(transversal) uso de turismo em solo urbano",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central",
+    "Solo Urbano - Espaço Central - Espaço Central Histórico",
+    "Solo Urbano - Espaço Habitacional",
+    "Solo Urbano - Espaço de Atividades Económicas",
+    "Solo Urbano - Espaço de Uso Especial - Espaço de Equipamento"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "empreendimentos turísticos",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "61.º, n.º 11; 63.º-A"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": {
+      "hotel_4_5_estrelas": 1.5,
+      "outros_hoteis": 0.6,
+      "outros_empreendimentos": 0.3
+     },
+     "texto": "Índice de edificabilidade máximo: hotéis 4/5* 1,50; outros estabelecimentos hoteleiros 0,60; outros empreendimentos turísticos 0,30",
+     "artigo": "63.º-A, b), i)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_ocupacao": {
+     "valor": {
+      "hotel_4_5_estrelas": 0.6,
+      "outros_hoteis": 0.35,
+      "outros_empreendimentos": 0.3
+     },
+     "texto": "Índice de ocupação máximo: 0,60 / 0,35 / 0,30",
+     "artigo": "63.º-A, b), ii)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "indice_impermeabilizacao": {
+     "valor": {
+      "hotel_4_5_estrelas": 0.8,
+      "outros_hoteis": 0.65,
+      "outros_empreendimentos": 0.5
+     },
+     "texto": "Índice de impermeabilização máximo: 0,80 / 0,65 / 0,50",
+     "artigo": "63.º-A, b), iii)",
+     "tipo": "parcela",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "altura_maxima_m": {
+     "valor": {
+      "hotel_4_5_estrelas": 25.0,
+      "outros_hoteis": 15.0,
+      "outros_empreendimentos": 8.0
+     },
+     "texto": "Altura máxima da fachada: 25,00 m / 15,00 m / 8,00 m",
+     "artigo": "63.º-A, b), iv)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_frente_m": {
+     "valor": 10.0,
+     "texto": "Afastamento fronteiro - 10,00 m",
+     "artigo": "63.º-A, b), v), (a)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_tardoz_m": {
+     "valor": 5.0,
+     "texto": "Afastamento a tardoz - 5,00 m",
+     "artigo": "63.º-A, b), v), (b)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    },
+    "afastamento_lateral_m": {
+     "valor": 5.0,
+     "texto": "Afastamentos laterais - 5,00 m",
+     "artigo": "63.º-A, b), v), (c)",
+     "condicao": "Só quando a envolvente não apresenta características morfotipológicas de dominância (art. 63.º, n.º 2); parâmetro 'de referência'."
+    }
+   },
+   "regra_morfologica": "Com dominância: regime do art. 63.º + área permeável 15/25/40 % por escalão de área; hotéis de 4/5* podem ter +2 pisos acima da moda por deliberação da Câmara (63.º-A, a)).",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "28 + 25",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 1, Quadro 3"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Edifícios com majoração de pisos (hotel 4/5* ou equipamento) não podem mudar de uso sem demolir os pisos adicionais",
+     "artigo": "61.º, n.º 13"
+    },
+    {
+     "texto": "Reedificação após demolição de edifício turístico pode manter pisos e SP preexistentes se a maioria continuar turística",
+     "artigo": "61.º, n.º 12, a)"
+    },
+    {
+     "texto": "Outros afastamentos em casos justificados",
+     "artigo": "63.º-A, b), vi)"
+    }
+   ],
+   "depende_de": [
+    "confirmação municipal da dominância",
+    "classificação turística do empreendimento"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Calculável sem dominância e sabendo a tipologia/categoria do empreendimento.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Dominância e eventual majoração dependem da Câmara.",
+   "artigos": [
+    "63.º-A"
+   ],
+   "citacao": "Estabelecimentos hoteleiros, com a categoria de 4 ou 5 estrelas - 1,50",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Regime específico de turismo em solo urbano não existia no repositório."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-uopg-quadro2-planos-unidades-execucao",
+   "classe_solo": "urbano",
+   "categoria": "(transversal) UOPG 1 a 10 — Quadro 2",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Urbano - Espaço Central",
+    "Solo Urbano - Espaço Habitacional",
+    "Solo Urbano - Espaço de Atividades Económicas",
+    "Solo Urbano - Espaço de Atividades Económicas - Espaço Estratégico de Atividades Económicas",
+    "Solo Urbano - Espaço de Uso Especial - Espaço de Equipamento"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "conforme categoria de espaço e conteúdo programático da UOPG",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "126.º a 127.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": {
+      "1": 0.5,
+      "2": 1.0,
+      "3": 1.2,
+      "4": 0.8,
+      "5": 0.6,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0
+     },
+     "texto": "Índice de edificabilidade máx. por UOPG: 1: 0,50; 2: 1,00; 3: 1,20; 4: 0,80; 5: 0,60; 6: 1,00; 7: 1,00; 8: 1,00; 9: 1,00; 10: 1,00",
+     "artigo": "127.º, n.º 3, Quadro 2",
+     "tipo": "n/d",
+     "condicao": "Só em PU, PP ou operações enquadradas em unidade de execução; base de área (plano/unidade) não explicitada"
+    },
+    "indice_ocupacao": {
+     "valor": {
+      "1": 0.35,
+      "2": 0.45,
+      "3": 0.8,
+      "4": 0.4,
+      "5": 0.3,
+      "6": 0.45,
+      "7": 0.5,
+      "8": 0.5,
+      "9": 0.5,
+      "10": 0.5
+     },
+     "texto": "Índice de ocupação máx. por UOPG: 0,35; 0,45; 0,80; 0,40; 0,30; 0,45; 0,50; 0,50; 0,50; 0,50",
+     "artigo": "127.º, n.º 3, Quadro 2",
+     "tipo": "n/d"
+    },
+    "indice_volumetrico": {
+     "valor": {
+      "2": 7.0,
+      "4": 7.0
+     },
+     "texto": "Índice volumétrico máx. 7,00 m3/m2 apenas nas UOPG 2 e 4",
+     "artigo": "127.º, n.º 3, Quadro 2",
+     "tipo": "n/d"
+    },
+    "pisos_acima_solo": {
+     "valor": {
+      "1": 3,
+      "2": 7,
+      "3": 6,
+      "4": 5,
+      "5": 5,
+      "6": 6,
+      "7": 8,
+      "8": 6,
+      "9": 6,
+      "10": 7
+     },
+     "texto": "N.º máx. de pisos acima da cota de soleira por UOPG: 3; 7; 6; 5; 5; 6; 8; 6; 6; 7",
+     "artigo": "127.º, n.º 3, Quadro 2"
+    },
+    "profundidade_maxima_m": {
+     "valor": 18.0,
+     "texto": "Dimensão máxima da empena 18,00 m (não aplicável a edifícios isolados)",
+     "artigo": "127.º, n.º 3, Quadro 2"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [
+    {
+     "tipo": "espaços verdes|equipamentos",
+     "valor": "mínimos do Quadro 3 se o plano/unidade não fixar outros nem perequação",
+     "unidade": "m²/100 m² SP",
+     "artigo": "131.º, n.º 2"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Não se aplica: espaço central histórico; áreas do PNSC e do POC-ACE; quintas históricas; SUB-UOPG (exceto 2.5 a 2.10, 4.1 a 4.3, 6.1 e 9.1)",
+     "artigo": "127.º, n.º 4"
+    },
+    {
+     "texto": "PU e PP eficazes anteriores mantêm-se e prevalecem sobre o PDM",
+     "artigo": "4.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "PU",
+    "PP",
+    "unidade de execução",
+    "planta de ordenamento (limites das UOPG/SUB-UOPG — não estão no CRUS)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só vale dentro de plano ou unidade de execução, e a app precisa de saber a UOPG da parcela (camada que o CRUS não traz).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de a Câmara delimitar/aceitar unidade de execução ou plano.",
+   "artigos": [
+    "127.º, n.ºs 3 e 4",
+    "125.º, n.º 3"
+   ],
+   "citacao": "através de planos de urbanização, de planos de pormenor ou operações urbanísticas enquadradas em unidades de execução",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": "Quadro 2 não existia no repositório. Extraído de texto com o quadro 'achatado' (uma célula por linha); a ordem das colunas foi reconstruída pelo cabeçalho."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-natural-n1",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Natural",
+   "subcategoria": "Espaço Natural de Nível 1",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Natural - Espaço Natural de Nível 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "preservação de valores naturais",
+    "compativeis": [],
+    "interditos": [
+     "novas edificações",
+     "loteamento"
+    ],
+    "artigo": "46.º; 47.º; 44.º, n.º 3"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Ampliação até ao máximo de 20 % da superfície de pavimento das edificações existentes e legais (depende da área existente)",
+     "artigo": "44.º, n.º 4, c)",
+     "condicao": "Infraestruturas mínimas a menos de 50 m do limite da propriedade"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Aplicam-se primeiro os regimes específicos (PNSC, POC-ACE, REN, Rede Natura); o art. 44.º é supletivo",
+     "artigo": "47.º, n.º 1"
+    }
+   ],
+   "depende_de": [
+    "regimes de proteção do PNSC (planta de ordenamento)",
+    "POC-ACE",
+    "REN",
+    "ICNF"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem construção nova; eventual ampliação de 20 % depende da SP legal existente e do regime PNSC/POC.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só para ampliar edificação legal existente.",
+   "artigos": [
+    "45.º",
+    "46.º",
+    "47.º",
+    "44.º"
+   ],
+   "citacao": "aplicando-se supletivamente o regime previsto no artigo 44.º do presente Regulamento",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 44, 46–47)",
+    "avaliacao": "incompleta",
+    "diferenca": "Só citava artigos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-natural-n2",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Natural",
+   "subcategoria": "Espaço Natural de Nível 2",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Natural - Espaço Natural de Nível 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "conservação da natureza, recreio e lazer",
+    "compativeis": [
+     "infraestruturas de apoio a recreio e lazer (bancos, sanitários, quiosques)",
+     "conservação de edificações existentes e legais",
+     "acessos e estacionamento permeáveis"
+    ],
+    "interditos": [
+     "novas edificações",
+     "loteamento"
+    ],
+    "artigo": "49.º, n.º 1; 44.º, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Lista fechada de ações admitidas; em edifícios só 'obras de conservação'",
+     "artigo": "49.º, n.º 1, i)"
+    }
+   ],
+   "depende_de": [
+    "PNSC/POC-ACE/REN se abrangido"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade nova = 0 (só conservação e apoios ligeiros de recreio).",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "48.º",
+    "49.º",
+    "44.º"
+   ],
+   "citacao": "Obras de conservação de edificações existentes e legais",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 48–49)",
+    "avaliacao": "incompleta",
+    "diferenca": "Só citava artigos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-natural-n3",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Natural",
+   "subcategoria": "Espaço Natural de Nível 3",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Natural - Espaço Natural de Nível 3"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "áreas naturais residuais",
+    "compativeis": [
+     "o admitido no nível 2",
+     "reconstrução ou alteração de edificações legais",
+     "ampliação até 20 %",
+     "piscinas"
+    ],
+    "interditos": [
+     "novas edificações",
+     "loteamento"
+    ],
+    "artigo": "51.º; 44.º, n.º 3"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Obras de ampliação, até ao máximo de 20 % sobre a superfície de pavimento da preexistência legalmente construída",
+     "artigo": "51.º, b)"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "SP legal da preexistência (licença/caderneta)",
+    "PNSC/POC-ACE/REN se abrangido"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ampliação = 20 % da SP legal existente (dado que a app não tem); sem construção nova.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Para confirmar a preexistência legal.",
+   "artigos": [
+    "50.º",
+    "51.º",
+    "44.º"
+   ],
+   "citacao": "Obras de ampliação, até ao máximo de 20 % sobre a superfície de pavimento da preexistência legalmente construída",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 50–51)",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltava a ampliação de 20 % e as piscinas."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-agricola-n1",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Agrícola",
+   "subcategoria": "Espaço Agrícola de Nível 1",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Agrícola - Espaço Agrícola de Nível 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "agricultura e pecuária (RAN em contexto rural)",
+    "compativeis": [
+     "edificações exclusivamente relacionadas com a atividade agrícola",
+     "ampliação até 20 % da preexistência legal"
+    ],
+    "interditos": [
+     "usos que comprometam a atividade agrícola",
+     "habitação nova",
+     "loteamento"
+    ],
+    "artigo": "51.º-B, n.º 2; 44.º, n.º 3"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Obras de ampliação, até ao máximo de 20 % sobre a superfície de pavimento da preexistência legalmente construída",
+     "artigo": "51.º-B, n.º 2, d)"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Construção agrícola sem índice fixado no PDM; no PNSC aplicam-se os limites dos arts. 40.º-J/40.º-N (parcela mínima 10 000 m² ou 5 000 m² fora da RAN; máx. 250 m² e 4,50 m)",
+     "artigo": "40.º-J, n.º 3; 40.º-N, n.º 1, b)"
+    }
+   ],
+   "depende_de": [
+    "RAN (parecer da entidade regional)",
+    "PNSC se abrangido",
+    "comprovação da exploração agrícola"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem índice para construção agrícola; habitação nova não admitida.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só para apoio agrícola ou ampliação.",
+   "artigos": [
+    "51.º-A",
+    "51.º-B",
+    "44.º"
+   ],
+   "citacao": "Obras de construção, conservação, de reconstrução ou de alteração de edificações exclusivamente relacionadas com a atividade agrícola",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 51.º-B, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltavam os usos e a ampliação de 20 %."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-agricola-n2",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Agrícola",
+   "subcategoria": "Espaço Agrícola de Nível 2",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Agrícola - Espaço Agrícola de Nível 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "agricultura (RAN em contexto urbano)",
+    "compativeis": [
+     "edificações de apoio exclusivo às atividades agrícolas e conexas"
+    ],
+    "interditos": [
+     "qualquer outra construção",
+     "habitação"
+    ],
+    "artigo": "51.º-C, n.º 2"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.05,
+     "texto": "Apenas edificações para apoio exclusivo às atividades agrícolas e conexas, com um índice máximo de 0,05 (o artigo não diz de que tipo é o índice)",
+     "artigo": "51.º-C, n.º 2",
+     "tipo": "n/d",
+     "condicao": "Só apoio agrícola"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "SUB-UOPG 2.6 prevê parque urbano na zona de Espaço Agrícola de nível 2",
+     "artigo": "126.º-B, vi), b)"
+    }
+   ],
+   "depende_de": [
+    "RAN",
+    "comprovação da atividade agrícola"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "0,05 × área, só para apoio agrícola; tipo de índice por confirmar. Zero fogos.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se 0,05 é edificabilidade ou ocupação.",
+   "artigos": [
+    "51.º-C"
+   ],
+   "citacao": "apenas se admite a construção de edificações para apoio exclusivo às atividades agrícolas e conexas, com um índice máximo de 0,05",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 51.º-C)",
+    "avaliacao": "certa",
+    "diferenca": "0,05 confirmado."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-florestal-n1",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Florestal",
+   "subcategoria": "Espaço Florestal de Nível 1",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Florestal - Espaço Florestal de Nível 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "floresta de proteção e conservação (Quinta da Peninha, perímetros florestais)",
+    "compativeis": [
+     "bosques autóctones",
+     "acessos, percursos e estacionamento exterior permeáveis"
+    ],
+    "interditos": [
+     "edificação"
+    ],
+    "artigo": "51.º-E, n.º 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "PROF-LVT",
+    "regime florestal",
+    "PNSC"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "51.º-D",
+    "51.º-E"
+   ],
+   "citacao": "nesta subcategoria são admitidas as seguintes ações e utilizações",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 51.º-E)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-florestal-n2",
+   "classe_solo": "rustico",
+   "categoria": "Espaço Florestal",
+   "subcategoria": "Espaço Florestal de Nível 2",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço Florestal - Espaço Florestal de Nível 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "floresta de recreio e valorização da paisagem",
+    "compativeis": [
+     "conservação de edificações existentes e legais"
+    ],
+    "interditos": [
+     "construção nova",
+     "ampliação"
+    ],
+    "artigo": "51.º-F, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "PROF-LVT",
+    "PNSC se abrangido"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade nova = 0 (só conservação).",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "51.º-F"
+   ],
+   "citacao": "Nesta subcategoria apenas são admitidas obras de conservação de edificações existentes e legais",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 51.º-F)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-aglomerados-rurais",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Aglomerados Rurais",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Aglomerados Rurais"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "povoado rural (habitação existente e pequenas indústrias artesanais)",
+    "compativeis": [
+     "requalificação do edificado",
+     "novas construções só para equipamentos ou serviços de apoio aos equipamentos existentes"
+    ],
+    "interditos": [
+     "nova construção habitacional",
+     "loteamento"
+    ],
+    "artigo": "52.º, n.º 2; 53.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Novas edificações nas áreas do PNSC com regime de proteção: máximo de dois pisos acima do solo",
+     "artigo": "40.º-O, n.º 1",
+     "condicao": "Áreas do PNSC a que se apliquem regimes de proteção"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Cércea máxima de 6,50 m",
+     "artigo": "40.º-O, n.º 1",
+     "condicao": "Idem"
+    },
+    "afastamento_lateral_m": {
+     "valor": 6.0,
+     "texto": "Em áreas de proteção complementar do tipo I: distância de qualquer nova construção ao limite do terreno não inferior a 6,00 m",
+     "artigo": "40.º-O, n.º 4",
+     "condicao": "Só proteção complementar tipo I"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Ampliação até 20 % da SP de edificações legais (regra geral do rústico); em proteção complementar tipo I, ampliação habitacional de construções anteriores a 2004 sem exceder 250 m² de SP e 750 m² impermeabilizados",
+     "artigo": "44.º, n.º 4, c); 40.º-N, n.º 2"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Terrenos com declive > 20 % e fundos abaixo da frente: só um piso acima da cota da frente",
+     "artigo": "40.º-O, n.º 2"
+    },
+    {
+     "texto": "Edificações na linha do perímetro urbano consideram-se totalmente dentro do perímetro urbano",
+     "artigo": "52.º, n.º 3"
+    },
+    {
+     "texto": "Intervenções preferencialmente no âmbito das SUB-UOPG (1.1 a 1.8, 2.1, 2.2, 6.2)",
+     "artigo": "53.º, n.º 1; 126.º-A"
+    }
+   ],
+   "depende_de": [
+    "SUB-UOPG / unidade de execução",
+    "regime de proteção do PNSC (planta)",
+    "parecer do ICNF"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Habitação nova não é admitida; equipamentos sem índice. Ampliações dependem da SP legal existente e do regime do PNSC.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Conflito aparente entre 'só equipamentos' (53.º) e os objetivos das SUB-UOPG (que falam de expansão e programas habitacionais).",
+   "artigos": [
+    "52.º",
+    "53.º",
+    "40.º-O",
+    "40.º-N",
+    "44.º"
+   ],
+   "citacao": "as novas construções a erigir devem destinar-se apenas a equipamentos ou a serviços de apoio aos equipamentos existentes",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 52–53, 40.º-O)",
+    "avaliacao": "certa",
+    "diferenca": "Regra 'só equipamentos' confirmada; acrescentados 2 pisos / 6,50 m do art. 40.º-O."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-recursos-energeticos-geologicos",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Recursos Energéticos e Geológicos",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Recursos Energéticos e Geológicos"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "recuperação paisagística de antigas explorações e aproveitamento de recursos energéticos",
+    "compativeis": [
+     "atividades de aproveitamento energético compatíveis com o PARP"
+    ],
+    "interditos": [
+     "edificação habitacional"
+    ],
+    "artigo": "54.º; 55.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "PARP (Plano Ambiental de Recuperação Paisagística)",
+    "DGEG/entidades licenciadoras"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade habitacional = 0.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só para projetos de energia.",
+   "artigos": [
+    "54.º",
+    "55.º",
+    "44.º"
+   ],
+   "citacao": "Nesta categoria devem ser elaborados e executados os Planos Ambientais de Recuperação Paisagística (PARP)",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 54–55)",
+    "avaliacao": "incompleta",
+    "diferenca": "Só citava artigos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-equipamentos-infraestruturas",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Equipamentos e Infraestruturas",
+   "subcategoria": "",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Equipamento e Infraestruturas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "equipamentos e/ou infraestruturas",
+    "compativeis": [
+     "estruturas e ocupações compatíveis com equipamento/infraestrutura"
+    ],
+    "interditos": [
+     "habitação",
+     "loteamento"
+    ],
+    "artigo": "56.º; 57.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "entidade promotora do equipamento",
+    "PNSC se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem parâmetros numéricos; apenas equipamentos/infraestruturas.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Programa e volumetria definidos caso a caso.",
+   "artigos": [
+    "56.º",
+    "57.º"
+   ],
+   "citacao": "podem ser implementadas estruturas e ocupações compatíveis com a utilização dominante de equipamento e/ou de infraestrutura",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 56–57)",
+    "avaliacao": "incompleta",
+    "diferenca": "Só citava artigos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-protecao-infraestruturas",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Equipamentos e Infraestruturas",
+   "subcategoria": "Espaço Rústico de Proteção a Infraestruturas",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Equipamentos e Infraestruturas - Espaço Rústico de Proteção a Infraestruturas"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "faixa non aedificandi de vias de nível 1 e 2",
+    "compativeis": [
+     "barreiras acústicas",
+     "obras das infraestruturas viárias"
+    ],
+    "interditos": [
+     "obras de construção"
+    ],
+    "artigo": "57.º-A; 57.º-B, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "depende_de": [
+    "planta de ordenamento - mobilidade",
+    "concessionária"
+   ],
+   "calculavel": "sim",
+   "motivo_calculavel": "Capacidade = 0.",
+   "reuniao_camara": "nao",
+   "motivo_reuniao": "",
+   "artigos": [
+    "57.º-A",
+    "57.º-B"
+   ],
+   "citacao": "Nos espaços rústicos de proteção a infraestruturas são interditas as obras de construção",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 57.º-A–57.º-B, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltava dizer que a construção é interdita."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-turistica-n1",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Ocupação Turística",
+   "subcategoria": "Espaço de Ocupação Turística de Nível 1",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Ocupação Turística - Espaço de Ocupação Turística de Nível 1"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "empreendimentos turísticos e lazer",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "58.º; 59.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "No PNSC só hotéis, turismo de habitação/espaço rural de natureza e campismo público; ampliações limitadas (25 % / 1500 m²)",
+     "artigo": "40.º-P"
+    }
+   ],
+   "depende_de": [
+    "títulos válidos e eficazes do empreendimento (alvará/licença)",
+    "outros IGT (PNSC, POC-ACE)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Os números estão nos títulos do empreendimento.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Pedir os títulos; reunião se caducados.",
+   "artigos": [
+    "58.º",
+    "59.º"
+   ],
+   "citacao": "devem subordinar-se aos parâmetros definidos nos títulos que se mantenham válidos e eficazes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 58–59, metrics vazio)",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltava a remissão para os títulos."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  },
+  {
+   "id": "cascais-rustico-turistica-n2",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Ocupação Turística",
+   "subcategoria": "Espaço de Ocupação Turística de Nível 2",
+   "designacoes_crus": [
+    "Solo Rústico - Espaço de Ocupação Turística - Espaço de Ocupação Turística de Nível 2"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "turismo em quintas históricas do Vale de Caparide",
+    "compativeis": [
+     "usos complementares agro-rurais"
+    ],
+    "interditos": [
+     "loteamento e destaque (quintas históricas)",
+     "logística e indústria não agrícola"
+    ],
+    "artigo": "59.º-A; 40.º, n.ºs 5 e 6"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.2,
+     "texto": "Novas construções e ampliações, no seu conjunto, não podem ultrapassar o índice 0,2 (tipo de índice não indicado; não é claro se inclui o existente)",
+     "artigo": "59.º-A, n.º 2",
+     "tipo": "n/d"
+    },
+    "altura_maxima_m": {
+     "valor": null,
+     "texto": "A cércea não pode exceder a do edifício histórico principal existente",
+     "artigo": "59.º-A, n.º 2"
+    }
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Regime das quintas históricas: vistoria e estudo histórico, preservar área de vinha do Vinho de Carcavelos",
+     "artigo": "39.º, n.º 4; 40.º; 32.º"
+    }
+   ],
+   "depende_de": [
+    "PP ou unidade de execução (preferencial, art. 40.º, n.º 2)",
+    "Anexo II (quintas históricas)",
+    "levantamento do edifício principal"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "0,2 × área para novas construções + ampliações, mas base e tipo do índice não estão definidos.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Quintas históricas: privilegia-se PP/unidade de execução e há parecer de património.",
+   "artigos": [
+    "59.º-A",
+    "39.º",
+    "40.º"
+   ],
+   "citacao": "não podem ultrapassar o índice 0,2, sendo que a cércea não pode exceder a do edifício histórico principal existente",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascais2023References (art. 59.º-A)",
+    "avaliacao": "certa",
+    "diferenca": "0,2 e cércea confirmados."
+   },
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 20120/2023 (republicação)"
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "habitação",
+   "escalao": "<= T1",
+   "lugares": 1,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Só em operações de loteamento: +1 lugar público/fogo (<= 30 fogos); > 30 fogos: 1/fogo + estudo de mobilidade",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "(igual ou menor que)T1: 1 lugar/fogo",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisParking/lpShowCascais",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": "T2",
+   "lugares": 2,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Só em operações de loteamento: +1 lugar público/fogo (<= 30 fogos); > 30 fogos: 1/fogo + estudo de mobilidade",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "T2:2 lugares/fogo",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisParking/lpShowCascais",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": ">= T3 (T3 e T4)",
+   "lugares": 3,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Só em operações de loteamento: +1 lugar público/fogo (<= 30 fogos); > 30 fogos: 1/fogo + estudo de mobilidade",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "(igual ou maior que)T3: 3 lugar/fogo",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisParking/lpShowCascais",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação",
+   "escalao": ">= T5",
+   "lugares": 4,
+   "por": "fogo",
+   "tipo": "privado",
+   "publico_adicional": "Só em operações de loteamento: +1 lugar público/fogo (<= 30 fogos); > 30 fogos: 1/fogo + estudo de mobilidade",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "(igual ou maior que)T5: 4 lugares/fogo",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisParking (linha ~7511)",
+    "avaliacao": "incompleta",
+    "diferenca": "O código não calcula quando há T5+ ('rácios sobrepostos'); a leitura natural é 4 lugares/fogo para T5 ou superior."
+   }
+  },
+  {
+   "uso": "habitação (loteamento) — público",
+   "escalao": "<= 30 fogos",
+   "lugares": 1,
+   "por": "fogo",
+   "tipo": "público",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "Operações de loteamento (igual ou menor que)30 fogos: 1 Lugar/fogo.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisParking/lpShowCascais",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação (loteamento) — público",
+   "escalao": "> 30 fogos",
+   "lugares": 1,
+   "por": "fogo + estudo de mobilidade",
+   "tipo": "público",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "(maior que) 30 fogos: 1 Lugar/fogo + Estudo de mobilidade.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpCascaisParking/lpShowCascais",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "apartamentos e aldeamentos turísticos",
+   "escalao": "<= T3",
+   "lugares": 1,
+   "por": "UA",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "(igual ou menor que)T3: 1 lugar/ UA",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "apartamentos e aldeamentos turísticos",
+   "escalao": "> T3",
+   "lugares": 2,
+   "por": "UA",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "(maior que)T3: 2 lugares/ UA.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio retalhista e restauração",
+   "escalao": "ABC <= 500 m²",
+   "lugares": 1,
+   "por": "50 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "ABC > 2000 m²: 1 pesado/1000 m² SP; ABC > 1000 m²: zona de cargas e descargas",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "ABC (igual ou menor que) 500,00 m2: 1 lugar/50,00 m2 SP",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio retalhista e restauração",
+   "escalao": "ABC < 1000 m²",
+   "lugares": 1,
+   "por": "40 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "ABC > 2000 m²: 1 pesado/1000 m² SP; ABC > 1000 m²: zona de cargas e descargas",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "ABC (menor que) 1.000,00 m2: 1 lugar/40,00 m2 SP",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio retalhista e restauração",
+   "escalao": "ABC > 1000 m²",
+   "lugares": 1,
+   "por": "35 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "ABC > 2000 m²: 1 pesado/1000 m² SP; ABC > 1000 m²: zona de cargas e descargas",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "ABC (maior que) 1.000,00 m2: 1 lugar/35,00 m2 SP",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio retalhista e restauração",
+   "escalao": "ABC > 2000 m²",
+   "lugares": 1,
+   "por": "30 m² SP + estudo de mobilidade",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "ABC > 2000 m²: 1 pesado/1000 m² SP; ABC > 1000 m²: zona de cargas e descargas",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "ABC (maior que) 2.000,00 m2: 1 lugar/30,00 m2 SP + Estudo de mobilidade.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "serviços e equipamentos de saúde sem internamento",
+   "escalao": "",
+   "lugares": 1,
+   "por": "50 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "+30 % dos lugares privativos no caso de edifícios coletivos para serviços",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "+ 30 % Dos lugares privativos no caso de edifícios coletivos para serviços.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "hipermercados e centros comerciais",
+   "escalao": "ABC <= 4000 m²",
+   "lugares": 1,
+   "por": "20 m² SP + estudo de mobilidade",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "ABC > 2000 m²: 1 pesado/500 m² SP; ABC > 1000 m²: zona de cargas e descargas",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "ABC (igual ou menor que) 4.000,00 m2: 1 lugar/20,00 m2 SP + Estudo de mobilidade",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "hipermercados e centros comerciais",
+   "escalao": "ABC > 4000 m²",
+   "lugares": 1,
+   "por": "15 m² SP + estudo de mobilidade",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "ABC > 2000 m²: 1 pesado/500 m² SP; ABC > 1000 m²: zona de cargas e descargas",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "ABC (maior que) 4.000,00 m2: 1 lugar/15,00 m2 SP + Estudo de mobilidade.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "indústria, armazéns e comércio grossista",
+   "escalao": "",
+   "lugares": 1,
+   "por": "100 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "1 pesado/1000 m² SP, mínimo 1",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "Ligeiros: 1 lugar/100,00 m2 SP; Pesados (mínimo 1): 1 lugar/1.000,00 m2 SP.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpShowCascais (ramo Indústria / logística)",
+    "avaliacao": "certa",
+    "diferenca": "Fórmula SP/100 + max(1, SP/1000), arredondada para cima, confirmada."
+   }
+  },
+  {
+   "uso": "estabelecimentos hoteleiros",
+   "escalao": "",
+   "lugares": 1,
+   "por": "4 UA; + 1 lugar/50 m² SP de sala de conferências; + 50 % da dotação de restauração",
+   "tipo": "privado",
+   "publico_adicional": "Espaço para tomada e largada de passageiros (no lote ou no espaço público)",
+   "pesados": "Espaço para autocarro (tomada e largada); > 150 UA: estudo de mobilidade",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/4 UA; 1 Lugar/50,00 m2 SP de sala de conferências/congressos",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "equipamentos de saúde com internamento",
+   "escalao": "",
+   "lugares": 1,
+   "por": "4 camas; + 1 lugar/consultório",
+   "tipo": "privado",
+   "publico_adicional": "+20 % dos lugares privativos",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/4 camas; e 1 Lugar/consultório. + 20 % Dos lugares privativos.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "ginásios, piscinas, clubes de saúde, restaurantes/fast-food com drive in",
+   "escalao": "",
+   "lugares": 1,
+   "por": "15 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/15,00 m2 SP.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "ensino — jardins infantis e creches",
+   "escalao": "",
+   "lugares": 1,
+   "por": "sala de aula",
+   "tipo": "privado",
+   "publico_adicional": "1 lugar/50 m² SP (coluna pública, por confirmar)",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "Jardins Infantis e Creches. 1 Lugar/sala de aula. 1 Lugar/50,00 m2 SP.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células. Incerteza alta nesta linha.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "ensino — 1.º, 2.º e 3.º ciclos e secundário",
+   "escalao": "",
+   "lugares": null,
+   "por": "1 lugar/100 m² SP e 2 lugares/sala de aula; 6 lugares de duas rodas/sala de aula",
+   "tipo": "privado",
+   "publico_adicional": "Espaço para tomada e largada de passageiros",
+   "pesados": "> 500 alunos: estudo de mobilidade",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/100,00 m2 SP; e 2 Lugares/sala de aula; 6 Lugares para veículos de duas rodas/sala de aula",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células. Incerteza alta: células de dois níveis de ensino fundidas.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "ensino superior",
+   "escalao": "",
+   "lugares": null,
+   "por": "1 lugar/100 m² SP e 10 lugares/sala de aula",
+   "tipo": "privado",
+   "publico_adicional": "5 lugares/sala de aula; 3 lugares de duas rodas/sala de aula; tomada e largada (por confirmar a coluna)",
+   "pesados": "> 500 alunos: estudo de mobilidade",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/100,00 m2 SP; e 10 Lugares/sala de aula; (maior que) 500 Alunos: Estudo de mobilidade.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células. Incerteza alta.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "escolas de condução",
+   "escalao": "",
+   "lugares": 1,
+   "por": "veículo a operar; + 1 lugar/sala de aula",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/veículo a operar; e 1 Lugar/sala de aula.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "locais de culto, salas de espetáculo e equipamentos com público",
+   "escalao": "",
+   "lugares": 1,
+   "por": "30 m² SP",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "1 Lugar/30,00 m2 SP.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "outros usos",
+   "escalao": "",
+   "lugares": null,
+   "por": "por similitude ou estudo de mobilidade",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "Total arredondado à unidade superior (nota do Quadro 1)",
+   "caves": "Estacionamento em cave não conta para a superfície de pavimento (art. 5.º, aa)); novas caves interditas nas faixas de salvaguarda ao galgamento costeiro (art. 40.º-X, n.º 1)",
+   "excecoes": "Dispensa total/parcial e compensação em numerário nos casos do art. 123.º",
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "citacao": "Aplicam-se os parâmetros de outros usos por similitude, ou os que decorrem por estudo de mobilidade.",
+   "nota_coluna": "Quadro achatado na extração: a atribuição à coluna 'interior do lote' vs 'público' foi inferida pela ordem das células.",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "âmbito",
+   "regra": "Cedência só em loteamentos e operações com impacte semelhante a loteamento ou impacte relevante (definidos nos regulamentos municipais), fora de PU/PP/unidade de execução.",
+   "artigo": "130.º, n.º 1; 131.º, n.º 1",
+   "citacao": "são cedidas gratuitamente ao Município áreas e parcelas de terreno"
+  },
+  {
+   "tipo": "habitação",
+   "regra": "30 m² de espaços verdes públicos + 30 m² de equipamentos por cada 100 m² de SP.",
+   "artigo": "131.º, n.º 1, Quadro 3",
+   "citacao": "Habitação... 30,00 m2 30,00 m2"
+  },
+  {
+   "tipo": "comércio, serviços e turismo",
+   "regra": "28 m² (EVP) + 25 m² (EUC) por 100 m² de SP.",
+   "artigo": "131.º, n.º 1, Quadro 3",
+   "citacao": "Comércio, Serviços e Turismo... 28,00 m2 25,00 m2"
+  },
+  {
+   "tipo": "indústria ou logística",
+   "regra": "25 m² (EVP) + 10 m² (EUC) por 100 m² de SP.",
+   "artigo": "131.º, n.º 1, Quadro 3",
+   "citacao": "Indústria ou Logística... 25,00 m2 10,00 m2"
+  },
+  {
+   "tipo": "equipamentos de iniciativa privada",
+   "regra": "28 m² (EVP) por 100 m² de SP; EUC não aplicável.",
+   "artigo": "131.º, n.º 1, Quadro 3",
+   "citacao": "Equipamentos de iniciativa privada... 28,00 m2 n.a."
+  },
+  {
+   "tipo": "planos e unidades de execução",
+   "regra": "Quadro 3 vale como mínimo se o plano/unidade não fixar perequação nem cedências próprias.",
+   "artigo": "131.º, n.º 2",
+   "citacao": "aplicam-se como parâmetros mínimos os constantes no quadro anterior"
+  },
+  {
+   "tipo": "compensação",
+   "regra": "Substituição por compensação (espécie ou numerário) é solução de recurso; regime no RUEM e no Regulamento Municipal de Compensação.",
+   "artigo": "130.º, n.º 3; 131.º, n.º 6",
+   "citacao": "deverá sempre afigurar-se como uma solução de recurso"
+  },
+  {
+   "tipo": "infraestruturas",
+   "regra": "Redes dimensionadas pelo índice de edificabilidade admitido majorado em 25 %.",
+   "artigo": "131.º, n.º 4",
+   "citacao": "majorado em 25 %"
+  },
+  {
+   "tipo": "alteração de uso",
+   "regra": "Cede-se a diferença entre o devido pelo novo uso e o já cedido.",
+   "artigo": "131.º, n.º 7",
+   "citacao": "as áreas a ceder resultam da diferença"
+  },
+  {
+   "tipo": "qualidade das parcelas",
+   "regra": "Parcelas a ceder com boa acessibilidade e declive inferior a 25 %.",
+   "artigo": "130.º, n.º 4",
+   "citacao": "nomeadamente com declive inferior a 25 %"
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "solo rústico — proibições gerais",
+   "regra": "Em todo o solo rústico: interditos loteamento, destaque abaixo da unidade de cultura e construção de novas edificações (art. 44.º, n.º 3); exceções no n.º 4 (infraestruturas/equipamentos públicos, apoio agrícola, ampliação até 20 % da SP de edificações legais com infraestruturas a menos de 50 m).",
+   "artigo": "44.º, n.ºs 3 a 6"
+  },
+  {
+   "tema": "contagem de pisos",
+   "regra": "N.º de pisos = moda da frente edificada (sem dissonantes nem majorados); transição quando os confinantes diferem. O regulamento não fixa pisos por categoria (só altura de fachada nos parâmetros de referência).",
+   "artigo": "63.º, n.º 4, c)"
+  },
+  {
+   "tema": "sótão / piso recuado",
+   "regra": "Admitido se dominante no arruamento ou para colmatar empena; máx. 3,50 m acima da cércea, dentro de planos a 45º.",
+   "artigo": "63.º, n.º 4, f)"
+  },
+  {
+   "tema": "alinhamentos e empenas",
+   "regra": "Respeitar alinhamentos dominantes; empena até 18,00 m (edifícios isolados sem limite).",
+   "artigo": "63.º, n.º 4, d) e e)"
+  },
+  {
+   "tema": "caves",
+   "regra": "Estacionamento e áreas técnicas em cave não contam para a SP. Novas caves interditas nas faixas de salvaguarda ao galgamento e inundação costeira; no central histórico as caves sob logradouro são condicionadas.",
+   "artigo": "5.º, aa); 40.º-X, n.º 1; 67.º, n.º 3, e)"
+  },
+  {
+   "tema": "incentivos / majoração",
+   "regra": "Majoração até 15 % do índice de edificabilidade ou de ocupação (iniciativas de interesse relevante, p. ex. habitação municipal, sustentabilidade certificada); até 20 % dos parâmetros em AUGI. Discricionário.",
+   "artigo": "129.º"
+  },
+  {
+   "tema": "preexistências e atos válidos",
+   "regra": "PIP favoráveis, projetos aprovados e licenças anteriores mantêm-se; reconstrução/alteração de edifícios legais não pode ser indeferida se não agravar desconformidades.",
+   "artigo": "133.º"
+  },
+  {
+   "tema": "planos em vigor",
+   "regra": "PU e PP eficazes (lista do art. 4.º) prevalecem sobre o PDM; interessado pode optar pelo rácio de estacionamento do PDM se o do plano for mais exigente.",
+   "artigo": "4.º, n.º 2; 122.º, n.º 8"
+  },
+  {
+   "tema": "servidões e condicionantes",
+   "regra": "Servidões e restrições prevalecem sobre o uso do solo, mesmo que não desenhadas na planta de condicionantes.",
+   "artigo": "7.º"
+  },
+  {
+   "tema": "zonas ameaçadas por cheias",
+   "regra": "Sem loteamento/destaque nem novas edificações; reconstrução/ampliação só sem aumento da implantação e com piso acima da cota de cheia.",
+   "artigo": "17.º"
+  },
+  {
+   "tema": "ruído — zonas de conflito",
+   "regra": "Interdito licenciar novos edifícios habitacionais, escolares ou hospitalares enquanto se violarem os limites (exceções em zona urbana consolidada).",
+   "artigo": "19.º"
+  },
+  {
+   "tema": "suscetibilidades",
+   "regra": "Em áreas de suscetibilidade alta/muito alta, loteamentos e obras de construção/ampliação carecem de parecer prévio da Proteção Civil municipal; vertentes: avaliação geotécnica.",
+   "artigo": "20.º, n.º 4; 26.º"
+  },
+  {
+   "tema": "património",
+   "regra": "Imóveis classificados e zonas de proteção: parecer da tutela; bens do Anexo II: vistoria prévia, parecer municipal e estudo histórico; arqueologia nível 1/2: sondagens ou acompanhamento.",
+   "artigo": "30.º; 32.º; 34.º"
+  },
+  {
+   "tema": "quintas históricas",
+   "regra": "Sem loteamento nem destaque; até haver PP/unidade de execução, ampliação máx. 20 % da SP legal e cércea não superior à existente.",
+   "artigo": "40.º, n.ºs 2, 3 e 6"
+  },
+  {
+   "tema": "PNSC",
+   "regra": "Construção fora dos perímetros urbanos sujeita a parecer vinculativo do ICNF; interdita em declives > 25 %; novas edificações máx. 2 pisos e 6,50 m; apoios agrícolas máx. 250 m² em parcela >= 10 000 m² (5 000 m² fora da RAN em proteção complementar I).",
+   "artigo": "40.º-B; 40.º-C; 40.º-J, n.º 3; 40.º-N; 40.º-O"
+  },
+  {
+   "tema": "orla costeira (POC-ACE)",
+   "regra": "Faixa de proteção costeira: novas edificações interditas salvo exceções; faixas de salvaguarda em arriba: interditas construção, reconstrução e ampliação salvo exceções.",
+   "artigo": "40.º-T; 40.º-U; 40.º-W; 40.º-X"
+  },
+  {
+   "tema": "concorrência de normas",
+   "regra": "Entre normas do PNSC/POC-ACE e as restantes prevalece a mais restritiva.",
+   "artigo": "133.º-A"
+  },
+  {
+   "tema": "vias previstas",
+   "regra": "Servidão non aedificandi para vias previstas de nível 1 a 3: 50 m a cada lado do eixo sem estudo prévio; 30 m com estudo; 20 m com projeto; 12 m em obra.",
+   "artigo": "94.º"
+  },
+  {
+   "tema": "aeroporto e heliportos",
+   "regra": "Operações nas zonas de proteção sujeitas a parecer prévio da entidade com jurisdição.",
+   "artigo": "118.º; 119.º"
+  },
+  {
+   "tema": "estacionamento — regras gerais",
+   "regra": "Dotação preferencialmente dentro do lote; lugares mínimos integram o fogo/fração; aplica-se também a alterações de uso e ampliações; > 100 lugares ou > 2000 m²: estudo de mobilidade; pré-instalação elétrica; 10 % velocípedes (>= 10 lugares), 5 % motociclos (>= 20). Dimensionar 20 m²/lugar à superfície e 30 m²/lugar em estrutura.",
+   "artigo": "120.º; 122.º, n.º 6; 124.º"
+  },
+  {
+   "tema": "estacionamento — dispensa",
+   "regra": "Dispensa total/parcial por impossibilidade técnica, dimensão do prédio ou alteração de uso em edifício existente, com compensação em numerário.",
+   "artigo": "123.º"
+  },
+  {
+   "tema": "estacionamento — caducidade",
+   "regra": "Arts. 120.º a 124.º só valem até entrar em vigor regulamento municipal de estacionamento.",
+   "artigo": "124.º-A"
+  },
+  {
+   "tema": "AUGI",
+   "regra": "Se os parâmetros da categoria inviabilizarem a reconversão, a proposta pode justificar outros.",
+   "artigo": "61.º, n.º 10"
+  },
+  {
+   "tema": "soluções de conjunto",
+   "regra": "A Câmara pode exigir unidade de execução quando a intervenção implique reestruturação fundiária, obras de urbanização ou perequação.",
+   "artigo": "61.º, n.ºs 6 e 7"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "UOPG 1",
+   "nome": "Parque Natural Sintra-Cascais (rural/litoral)",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 0.50; IO 0.35; sem índice volumétrico; 3 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-A; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 2",
+   "nome": "Norte — Alcabideche/Hospital/Autódromo",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.00; IO 0.45; volumétrico 7 m³/m²; 7 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-B; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 3",
+   "nome": "UOPG 3",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.20; IO 0.80; sem índice volumétrico; 6 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-C; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 4",
+   "nome": "Aeroporto/Trajouce",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 0.80; IO 0.40; volumétrico 7 m³/m²; 5 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-D; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 5",
+   "nome": "Turística (golfe, equestre)",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 0.60; IO 0.30; sem índice volumétrico; 5 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-E; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 6",
+   "nome": "Residencial — Birre/Areia/Ribeira das Vinhas",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.00; IO 0.45; sem índice volumétrico; 6 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-F; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 7",
+   "nome": "Cascais/Estoril centro",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.00; IO 0.50; sem índice volumétrico; 8 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-G; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 8",
+   "nome": "S. João/S. Pedro do Estoril interior",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.00; IO 0.50; sem índice volumétrico; 6 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-H; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 9",
+   "nome": "S. Domingos de Rana",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.00; IO 0.50; sem índice volumétrico; 6 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-I; 127.º, n.º 3"
+  },
+  {
+   "id": "UOPG 10",
+   "nome": "Parede/Carcavelos",
+   "parametros_resumo": "Quadro 2 (só em PU/PP/unidade de execução): IE 1.00; IO 0.50; sem índice volumétrico; 7 pisos acima da soleira; empena 18 m.",
+   "artigo": "126.º-J; 127.º, n.º 3"
+  },
+  {
+   "id": "SUB-UOPG 1.1 a 1.8, 2.1, 2.2, 6.2",
+   "nome": "Núcleos no PNSC (Biscaia, Figueira do Guincho, Malveira/Janes, Zambujeiro, Alcorvim, Charneca, Murches, Cabreiro, Alcabideche, Areia)",
+   "parametros_resumo": "Sem parâmetros numéricos; execução por PMOT ou unidade de execução, mantendo regimes do PNSC. Quadro 2 não se aplica.",
+   "artigo": "126.º-A; 126.º-B; 126.º-F; 127.º, n.º 4, d)"
+  },
+  {
+   "id": "SUB-UOPG 1.9",
+   "nome": "Troço de costa Guincho-Guia",
+   "parametros_resumo": "Regulada pelo Projeto de Requalificação e Valorização Ambiental (Boletim Municipal de 2-3-2009) — documento não disponível no repositório.",
+   "artigo": "126.º-A, ix)"
+  },
+  {
+   "id": "SUB-UOPG 2.3",
+   "nome": "Atrozela",
+   "parametros_resumo": "Obrigatório PMOT; não há aumento da área de uso habitacional; comércio só local; parecer ICNF.",
+   "artigo": "126.º-B, iii)"
+  },
+  {
+   "id": "SUB-UOPG 2.4",
+   "nome": "Autódromo e Ribeira da Penha Longa",
+   "parametros_resumo": "Sem números; PMOT ou unidade de execução.",
+   "artigo": "126.º-B, iv)"
+  },
+  {
+   "id": "SUB-UOPG 2.5 a 2.10",
+   "nome": "Cabreiro, Cabreiro Poente/Hospital, Cruz de Pôpa, Remate Poente de Alcabideche, Alcabideche Sul, Parque Urbano da Adroana",
+   "parametros_resumo": "Quadro 2 da UOPG 2 aplica-se (IE 1,00; IO 0,45; 7 pisos). 2.6: comércio e habitação no máximo 30 % da área contabilizável. Execução por PMOT ou unidade de execução.",
+   "artigo": "126.º-B, v) a x); 127.º, n.º 4, d)"
+  },
+  {
+   "id": "SUB-UOPG 4.1 a 4.3",
+   "nome": "Eco-Parque de Trajouce; Trajouce I e II",
+   "parametros_resumo": "Quadro 2 da UOPG 4 aplica-se (IE 0,80; IO 0,40; 7 m³/m²; 5 pisos). PMOT ou unidade de execução.",
+   "artigo": "126.º-D; 127.º, n.º 4, d)"
+  },
+  {
+   "id": "SUB-UOPG 6.1",
+   "nome": "Birre/Areia",
+   "parametros_resumo": "Parque urbano e equipamentos; Quadro 2 da UOPG 6 aplica-se. PMOT ou unidade de execução.",
+   "artigo": "126.º-F, i)"
+  },
+  {
+   "id": "SUB-UOPG 7.1",
+   "nome": "Entrada nascente de Cascais (3,27 ha)",
+   "parametros_resumo": "SP máx. total 33 000 m² (habitação 22 000; comércio/serviços/restauração 11 000); impermeabilização 0,70; fachada 19,00 m.",
+   "artigo": "126.º-G, i)"
+  },
+  {
+   "id": "SUB-UOPG 7.2",
+   "nome": "Entrada nascente de Cascais II (0,75 ha)",
+   "parametros_resumo": "SP máx. total 12 950 m²; fachada 21,00 m; altura não superior à existente (cota 32,00 m); habitação acima da soleira.",
+   "artigo": "126.º-G, ii)"
+  },
+  {
+   "id": "SUB-UOPG 7.3",
+   "nome": "Marina de Cascais",
+   "parametros_resumo": "SP máx. total 25 000 m²; fachada 7,50 m acima da soleira / até à cota 10,70 m. O texto chama-lhe por lapso 'SUB-UOPG 7.4'.",
+   "artigo": "126.º-G, iii)"
+  },
+  {
+   "id": "SUB-UOPG 7.4",
+   "nome": "Envolvente do antigo Hospital de Cascais",
+   "parametros_resumo": "Por parcela: Armazém PT cércea 17 m / SP 2800 m²; Av. Ultramar 90 17 m / 2300 m²; Antigo Hospital SP 8500 m²; R. D. Francisco de Avilez 99 14 m / 1100 m²; n.º 61 16 m / 3200 m²; cérceas por rua 12 a 15 m; afastamentos ao eixo 10-11 m. Habitação admitida em espaço de equipamento.",
+   "artigo": "126.º-G, iv); 83.º, n.º 2"
+  },
+  {
+   "id": "SUB-UOPG 9.1",
+   "nome": "Conceição da Abóboda",
+   "parametros_resumo": "Atividades económicas; Quadro 2 da UOPG 9 aplica-se. PMOT ou unidade de execução.",
+   "artigo": "126.º-I, i)"
+  },
+  {
+   "id": "SUB-UOPG 9.2 / 9.3 / 10.1 / 10.2",
+   "nome": "PP Arneiro e Sassoeiros Norte; PP Villa Romana de Freiria; PP Quinta do Barão; PP Carcavelos Sul",
+   "parametros_resumo": "Valem os planos de pormenor respetivos (regulamentos fora deste ficheiro).",
+   "artigo": "126.º-I, ii) e iii); 126.º-J, i) e ii)"
+  },
+  {
+   "id": "SUB-UOPG 9.4",
+   "nome": "Bairro das Faceiras",
+   "parametros_resumo": "Altura máxima de fachada 7,5 m; manter alinhamentos; banda ou geminado; restantes parâmetros 'em consonância' (sem número).",
+   "artigo": "126.º-I, iv)"
+  },
+  {
+   "id": "SUB-UOPG 10.3",
+   "nome": "Carcavelos Sudeste (empreendimentos turísticos)",
+   "parametros_resumo": "Equipamentos, hotelaria e serviços; sem parâmetros numéricos.",
+   "artigo": "126.º-J, iii)"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "Cascais não tem entradas em data/aml-pdm-parameter-rules.json (nem em municipalities, rules ou historicalTables). As regras estão em index.html: lpCascaisRule (5 casos de solo urbano), lpCascais2023References (19 designações, a maioria só com número de artigo), calculadora de capacidade cascaisHab/cascaisCentral (linhas ~6272 e ~6307) e simulação de estacionamento lpCascaisParking/lpShowCascais (habitação e indústria). data/aml-interpretation-review.json tem uma entrada (Espaço Habitacional). data/aml-crus-designation-coverage.json marca as 25 designações como 'inline_code_audit'. Não existe data/cascais-legal-plan-baseline.json.",
+  "confirmado": 19,
+  "corrigido": [
+   {
+    "onde": "index.html:lpCascais2023References — Espaço Estratégico de Atividades Económicas",
+    "antes": "metrics vazio ('parâmetros específicos ainda por extrair')",
+    "depois": "IE 0,60; ocupação 0,50; impermeabilização 0,60; fachada 20 m; afastamento >= altura; habitação+restauração até 10 % (< 1 ha) ou 30 % (>= 1 ha) da SP",
+    "porque": "Arts. 78.º, n.º 3 e 79.º fixam parâmetros diretos, sem depender de dominância."
+   },
+   {
+    "onde": "index.html:lpCascais2023References — Espaço de Equipamento",
+    "antes": "metrics vazio",
+    "depois": "Sem dominância: IE 1,00; ocupação 0,60; impermeabilização 0,80; fachada 15 m; 10/5/5 m",
+    "porque": "Art. 84.º, n.º 2."
+   },
+   {
+    "onde": "index.html:lpCascais2023References — Espaço Verde de Recreio e Produção",
+    "antes": "metrics vazio",
+    "depois": "1 piso; impermeabilização 5 % do espaço verde; só apoios/equipamentos públicos",
+    "porque": "Art. 89.º, n.º 1."
+   },
+   {
+    "onde": "index.html:lpCascais2023References — Natural N3, Agrícola N1, Turística N1, Proteção a Infraestruturas (rústico)",
+    "antes": "metrics vazio",
+    "depois": "Ampliação 20 % (N3 e Agrícola N1); títulos válidos (Turística N1); construção interdita (Proteção a Infraestruturas)",
+    "porque": "Arts. 51.º, 51.º-B, 59.º e 57.º-B."
+   },
+   {
+    "onde": "index.html:lpCascaisParking — tipologia T5 ou superior",
+    "antes": "dotação interior 'Por confirmar' (rácios sobrepostos)",
+    "depois": "4 lugares/fogo para >= T5 (leitura natural; >= T3 cobre T3 e T4)",
+    "porque": "Quadro 1 do art. 122.º, n.º 9; manter aviso até confirmação pelo quadro original."
+   },
+   {
+    "onde": "index.html linha ~6307 — calculadora cascaisHab sem dominância",
+    "antes": "mostra impermeabilização de referência 60 % e, ao mesmo tempo, 'área permeável por dimensão' (15/25/40 %)",
+    "depois": "Sem dominância mostrar só o n.º 2 (0,60); os escalões 15/25/40 % pertencem ao n.º 1 (com dominância)",
+    "porque": "Art. 70.º, n.º 1, a) vs n.º 2, c); ver dúvida sobre cumulação."
+   }
+  ],
+  "acrescentado": 11,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:6272",
+    "problema": "A calculadora de capacidade só existe para Espaço Habitacional e Espaço Central; Atividades Económicas (0,60), Estratégico (0,60, sem condição de dominância) e Equipamento (1,00) têm parâmetros no regulamento mas ficam sem cálculo."
+   },
+   {
+    "onde": "index.html:6307",
+    "problema": "O cálculo usa área × índice sem descontar REN/solo rústico (art. 5.º, e)) e mistura a regra de permeabilidade do n.º 1 do art. 70.º no cenário 'sem dominância'. Só há aviso textual."
+   },
+   {
+    "onde": "index.html:2412",
+    "problema": "7 designações de lpCascais2023References têm metrics vazio apesar de o regulamento fixar regras (ver 'corrigido'); a ficha diz 'ainda por extrair'."
+   },
+   {
+    "onde": "index.html:7502-7512",
+    "problema": "Simulação de estacionamento só cobre habitação (construção nova/loteamento) e indústria; comércio, serviços, turismo e equipamentos do Quadro 1 não estão implementados; não aplica 10 % velocípedes / 5 % motociclos (art. 124.º)."
+   },
+   {
+    "onde": "data/aml-pdm-parameter-rules.json",
+    "problema": "Sem qualquer entrada para Cascais: as regras vivem só em código, fora da tabela comum."
+   },
+   {
+    "onde": "index.html (geral)",
+    "problema": "Nenhum código usa o Quadro 2 (UOPG), o Quadro 3 (cedências), o art. 63.º-A (turismo) nem o art. 129.º (majoração)."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "63.º, n.º 2; 65.º, n.º 4; 70.º, n.º 2; 77.º, n.º 2; 84.º, n.º 2",
+   "questao": "Quem decide se há 'características morfotipológicas de dominância', e com que critério? Os índices (0,50, 0,55, 0,60, 1,00) só valem se não houver.",
+   "leituras_possiveis": [
+    "Em tecido consolidado (a maior parte de Cascais) há quase sempre dominância: não há índice e a capacidade é a da moda da rua.",
+    "Em parcelas grandes ou frentes heterogéneas a Câmara aceita a inexistência de dominância e aplicam-se os parâmetros de referência."
+   ],
+   "impacto": "Decide se a app pode ou não calcular m² no Espaço Habitacional/Central/Atividades Económicas/Equipamento.",
+   "como_resolver": "Pedido de informação prévia ou reunião com o urbanismo; levantamento de pisos e alinhamentos da frente edificada."
+  },
+  {
+   "artigo": "127.º, n.º 3 (Quadro 2) vs 65.º/70.º/77.º",
+   "questao": "Os índices por UOPG (p. ex. 1,00 e 6-8 pisos) substituem os parâmetros de referência da categoria (0,50-0,60) quando há unidade de execução, ou são tetos cumulativos? E qual a base de área (bruta da unidade)?",
+   "leituras_possiveis": [
+    "Dentro de PU/PP/unidade de execução vale o Quadro 2 em vez dos parâmetros da categoria (leitura literal do n.º 3).",
+    "O Quadro 2 é um máximo da UOPG e os parâmetros da categoria continuam a aplicar-se a cada parcela.",
+    "Não se aplica a operações avulsas (RJUE) fora de unidade de execução."
+   ],
+   "impacto": "Pode duplicar a edificabilidade (0,50 → 1,00) em terrenos grandes com unidade de execução.",
+   "como_resolver": "Reunião na câmara; consultar unidades de execução já delimitadas (Marechal Carmona, Entrada Nascente II, Quinta de Rana) para ver a prática."
+  },
+  {
+   "artigo": "122.º, n.º 9, Quadro 1",
+   "questao": "O quadro foi achatado na extração: não se distingue com certeza a coluna 'interior do lote' da coluna 'público', sobretudo em ensino, hotéis e saúde; escalões de comércio têm lacunas (ABC entre 500 e 1000; exatamente 1000 m²) e T5 sobrepõe-se a >= T3.",
+   "leituras_possiveis": [
+    "Habitação: 1/2/3/4 lugares por fogo (T<=1, T2, T3-T4, T>=5) no lote; público só em loteamento (1/fogo).",
+    "Leitura alternativa: >= T3 = 3 e os T5+ somam 4 (não cumulativo) — igual resultado; ou cumulativo (improvável)."
+   ],
+   "impacto": "Estacionamento limita o número de fogos; erro de coluna altera lugares públicos a ceder.",
+   "como_resolver": "Ver o Quadro 1 no PDF do DR (2.ª série, n.º 204, 20-10-2023) ou na versão consolidada da câmara."
+  },
+  {
+   "artigo": "Aviso n.º 15687/2024/2",
+   "questao": "A correção material de 2024 altera só plantas ou também artigos/quadros do regulamento?",
+   "leituras_possiveis": [
+    "Só plantas de qualificação e condicionantes (como o repositório regista).",
+    "Também erros/omissões no texto republicado."
+   ],
+   "impacto": "Se tocar em artigos, alguma regra desta tabela pode estar desatualizada.",
+   "como_resolver": "Ler o aviso no DR com navegador (a página exige JavaScript) ou a compilação em vigor no sítio da câmara."
+  },
+  {
+   "artigo": "124.º-A",
+   "questao": "Já existe regulamento municipal de estacionamento que substitua os arts. 120.º a 124.º?",
+   "leituras_possiveis": [
+    "Não existe: vale o Quadro 1 do PDM.",
+    "Existe (ou está integrado no RUEM): os rácios do PDM deixaram de se aplicar."
+   ],
+   "impacto": "Toda a tabela de estacionamento.",
+   "como_resolver": "Verificar regulamentos municipais de Cascais (RUEM e eventual regulamento de estacionamento)."
+  },
+  {
+   "artigo": "70.º, n.º 1, a) vs n.º 2, c)",
+   "questao": "A área permeável mínima por escalão (15/25/40 %) aplica-se também quando não há dominância, ou aí vale só o índice de impermeabilização 0,60?",
+   "leituras_possiveis": [
+    "São regimes alternativos: n.º 1 com dominância; n.º 2 sem dominância.",
+    "Cumulam: aplica-se sempre o mais exigente."
+   ],
+   "impacto": "Em lotes até 600 m², 0,60 é mais restritivo do que 75-85 %.",
+   "como_resolver": "Esclarecimento dos serviços; mostrar ambos como cenário."
+  },
+  {
+   "artigo": "65.º, n.º 4, d); 70.º, n.º 2, d)",
+   "questao": "A 'área mínima do lote' (150/300 m²) impede construir em parcelas existentes mais pequenas ou só limita novos lotes (loteamento/destaque)?",
+   "leituras_possiveis": [
+    "Só para constituição de novos lotes.",
+    "Também condição para edificar em parcela existente sem dominância."
+   ],
+   "impacto": "Parcelas pequenas em zonas sem dominância.",
+   "como_resolver": "Reunião / PIP."
+  },
+  {
+   "artigo": "51.º-C, n.º 2; 59.º-A, n.º 2",
+   "questao": "O 'índice máximo de 0,05' e o 'índice 0,2' não dizem se são de edificabilidade ou de ocupação, nem se o 0,2 inclui o edificado existente.",
+   "leituras_possiveis": [
+    "Índice de edificabilidade (SP ÷ área).",
+    "Índice de ocupação (implantação ÷ área)."
+   ],
+   "impacto": "Dimensão de apoios agrícolas e de empreendimentos turísticos em quintas.",
+   "como_resolver": "Reunião na câmara."
+  },
+  {
+   "artigo": "53.º vs 126.º-A",
+   "questao": "Nos Aglomerados Rurais as novas construções são só para equipamentos, mas as SUB-UOPG correspondentes falam em 'expansão do aglomerado' e 'programas habitacionais'.",
+   "leituras_possiveis": [
+    "Habitação nova não é possível (art. 53.º, n.º 2 e art. 44.º, n.º 3, c)).",
+    "É possível dentro de PMOT/unidade de execução da SUB-UOPG."
+   ],
+   "impacto": "Viabilidade de moradias em Biscaia, Malveira, Murches, Zambujeiro, etc.",
+   "como_resolver": "Reunião na câmara e consulta ao ICNF; confirmar regime de proteção do PNSC na planta."
+  },
+  {
+   "artigo": "126.º-G, iii) e iv); 83.º, n.º 2",
+   "questao": "O texto da SUB-UOPG 7.3 (Marina) identifica-a como '7.4'; e na 7.4 a lista de alíneas salta de b) para e). A habitação em espaço de equipamento (83.º, n.º 2) refere-se à envolvente do antigo hospital?",
+   "leituras_possiveis": [
+    "Lapso de redação: habitação só na 7.4 (antigo hospital).",
+    "Possível perda de alíneas c) e d) na extração/publicação."
+   ],
+   "impacto": "Parâmetros de parcelas concretas no centro de Cascais.",
+   "como_resolver": "Confirmar no PDF do DR e na correção material de 2024."
+  },
+  {
+   "artigo": "67.º, n.º 3, e)",
+   "questao": "As caves no central histórico 'dependem dos seguintes pressupostos: existência de património arqueológico...': são condições a verificar (ausência) ou requisitos?",
+   "leituras_possiveis": [
+    "A cave só é admitida se não houver arqueologia a preservar nem árvores protegidas e o acesso for integrado.",
+    "Redação literal (exige existência) — sem sentido útil."
+   ],
+   "impacto": "Estacionamento em cave nos centros históricos.",
+   "como_resolver": "Reunião / parecer de património."
+  },
+  {
+   "artigo": "geral — fogos",
+   "questao": "O regulamento não fixa densidade nem número de fogos em nenhuma categoria (alíneas revogadas no art. 70.º, n.º 2).",
+   "leituras_possiveis": [
+    "Fogos = SP ÷ área média por tipologia, limitado por estacionamento e RGEU.",
+    "Em lotes de alvará, valem os fogos do alvará."
+   ],
+   "impacto": "A app só pode estimar fogos por simulação.",
+   "como_resolver": "Pedir alvará de loteamento quando exista; caso contrário cenário declarado."
+  }
+ ],
+ "designacoes_crus_sem_regra": [
+  {
+   "designacao": "Indefinido",
+   "motivo": "Classe e categoria 'Não Atribuída' no CRUS (38 polígonos): o regulamento não tem categoria correspondente. Confirmar a qualificação na Planta de Ordenamento em vigor (após a correção material de 2024) antes de aplicar qualquer regra."
+  }
+ ],
+ "autocritica": "Li o regulamento a partir do ficheiro do repositório; os capítulos de solo rústico, solo urbano, estacionamento, UOPG, cedências e disposições finais foram lidos na íntegra; nos arts. 40.º-T a 40.º-X (POC-ACE), 113.º-117.º e nos textos programáticos das UOPG 3, 5 e 8 fiz leitura por excertos. Os três quadros (1 estacionamento, 2 UOPG, 3 cedências) estão no texto mas achatados, uma célula por linha: os Quadros 2 e 3 reconstroem-se bem pelo cabeçalho; no Quadro 1 a separação entre lugares no lote e lugares públicos é inferida e pode estar errada em ensino, hotéis e saúde. Os Anexos I a III (património, quintas históricas, objetivos do POPNSC) não estão no ficheiro. Não consegui ler o Aviso 15687/2024 nem confirmar se existe regulamento municipal de estacionamento. Os limites das UOPG/SUB-UOPG, regimes do PNSC, faixas do POC-ACE, zonas de conflito de ruído e quintas históricas vêm de plantas que o CRUS não traz: sem essas camadas, as regras transversais não podem ser atribuídas automaticamente a uma parcela. A classificação dos índices como 'parcela' é minha leitura do art. 5.º (área de solo contabilizável da operação); em loteamentos e unidades de execução a base pode ser a área total da operação. A contagem 'confirmado' (19) refere-se a entradas do código cujos números/remissões coincidem com o texto, mesmo quando incompletas."
+}

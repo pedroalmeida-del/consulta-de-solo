@@ -1,0 +1,232 @@
+{
+ "municipio": "barreiro",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento Municipal e Tabela de Taxas do Município do Barreiro (Regulamento n.º 1118/2025), que substitui o regime de 2010/2012 (Avisos 8201/2010 e 6740/2012)",
+  "publicacao": "Regulamento n.º 1118/2025, DR 2.ª série n.º 190, 02-10-2025 (AM 17-09-2025; CM 27-08-2025). Anterior: Aviso 8201/2010 (DR 79, 23-04-2010) e Aviso 6740/2012 (DR 95, 16-05-2012)",
+  "url_oficial": "https://diariodarepublica.pt/dr/detalhe/regulamento/1118-2025-937675595",
+  "data_vigor": "15 dias após publicação (art. 52.º): 17-10-2025; aplica-se a todas as pretensões deduzidas após essa data, incluindo processos já abertos",
+  "versao_valores_ano": "2025 (Anexo I do Reg. 1118/2025). VU e CF da TRIU idênticos aos de 2012. Atualização anual automática pela inflação (art. 25.º), por edital; edital/valores 2026 não encontrados",
+  "notas_atualizacao": "Verificado 18/12/2026 no PDF do DR (dre.pt/application/conteudo/937675595). O Reg. 1118/2025 revoga normas em contrário (art. 50.º) e substitui o texto de 2010/2012. Aviso 15623/2025/2 (consulta pública de nova alteração, 25-06-2025) é anterior ao Reg. 1118/2025; alterações posteriores não encontradas. Art. 25.º: taxas atualizadas automaticamente pela taxa de inflação, arredondadas à unidade monetária seguinte, por edital."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TRIU - taxa pela realização, manutenção e reforço de infraestruturas urbanísticas (Capítulo V)",
+  "formula_texto": "«TRIU = Σ TRIU lote_i + TRIU urb»; «TRIU lote_i = PdomAA_i + PdomAR_i + PdomRU_i + PaeqAA_i + PaeqAR_i + PaeqRU_i»; «TRIU urb = PimpAP + PcPEVEQ + PuPEVEQ» (art. 38.º-A n.ºs 1 e 2). Cada parcela = VU x CF x variável: PdomAA/AR/RU = VU x CF x Aumento do Nr de Fogos; PaeqAA/AR/RU = VU x CF x Aumento da área de construção para uso não habitacional, atividades económicas e equipamentos; PimpAP = VUimpAP x CFimpAP x Aumento da área impermeável; PcPEVEQ = VUcPEVEQ x CFcPEVEQ x Aumento da área do domínio público; PuPEVEQ = VUuPEVEQ x CFuPEVEQ x Aumento da área de construção a manter na posse de particular.",
+  "artigo": "Reg. 1118/2025: arts. 36.º (incidência), 37.º (dedução), 41.º (reduções energéticas), 43.º n.º 4 (FL); Tabela (Anexo I) art. 51.º «TRIU» (fórmulas, VU, CF). Antes: arts. 2.º-A e 38.º-A a 38.º-D (2012)",
+  "formula_executavel": {
+   "expr": "TRIU = sum_lotes(VUdomAA*CFdomAA*dFogos + VUdomARD*CFdomARD*dFogos + VUdomRU*CFdomRU*dFogos + VUaeqAA*CFaeqAA*dAnH + VUaeqARD*CFaeqARD*dAnH + VUaeqRU*CFaeqRU*dAnH) + VUimpAP*CFimpAP*dAimp + VUcPEVEQ*CFcPEVEQ*dAdp + VUuPEVEQ*CFuPEVEQ*dAcpart",
+   "variaveis": {
+    "dFogos": "acréscimo do n.º de fogos face à situação legal preexistente",
+    "dAnH": "acréscimo de área de construção não habitacional/atividades económicas/equipamentos (m2)",
+    "dAimp": "acréscimo de área impermeável (m2): pavimentos pedonais e rodoviários e implantação de edifícios, a ceder ou a manter privados",
+    "dAdp": "acréscimo de área de domínio público (m2)",
+    "dAcpart": "acréscimo de área de construção a manter na posse de particular (m2); se houver usos mistos somam-se subparcelas com os respetivos CF",
+    "VU/CF": "ver coeficientes"
+   }
+  },
+  "coeficientes": {
+   "VU_art_38B_2012": {
+    "VUdomAA_eur_fogo": 202.46,
+    "VUdomARD_eur_fogo": 266.62,
+    "VUdomRU_eur_fogo": 251.34,
+    "VUaeqAA_eur_m2": 0.4,
+    "VUaeqARD_eur_m2": 0.53,
+    "VUaeqRU_eur_m2": 0.5,
+    "VUimpAP_eur_m2": 6.46,
+    "VUuPEVEQ_eur_m2": 0.94,
+    "VUcPEVEQ_eur_m2": 1.76
+   },
+   "CF_art_38C_habitacao": {
+    "CFdomAA": 1,
+    "CFdomARD": 1,
+    "CFdomRU": 1,
+    "CFimpAP": 1,
+    "CFuPEVEQ": 1,
+    "CFcPEVEQ": 1,
+    "aeq": "n.a."
+   },
+   "CF_art_38C_atividades_economicas_equipamentos": {
+    "CFaeqAA": 1,
+    "CFaeqARD": 1,
+    "CFaeqRU": 1,
+    "CFimpAP": 1,
+    "CFuPEVEQ": 2,
+    "CFcPEVEQ": 1,
+    "dom": "n.a."
+   },
+   "CF_linha_alteracao_uso_hab_para_AE": {
+    "CFdom_e_aeq": 0,
+    "CFimpAP": 1,
+    "CFuPEVEQ": 1,
+    "CFcPEVEQ": 0,
+    "nota": "nas alterações de uso conta-se apenas a área de construção alvo da alteração (art. 38.º-A n.º 3)"
+   },
+   "FL_fator_localizacao_art_33_n4": {
+    "UHC_FLR_VPR_UEQ_UZE": 1.0,
+    "industrial_I": 1.1,
+    "UZH_UHR": 1.5,
+    "nota": "FL é usado nas taxas administrativas do art. 11.º da Tabela, não na fórmula da TRIU"
+   },
+   "artigo": "Anexo I, art. 51.º (VU e CF); chave VU_art_38B_2012 mantida para os testes",
+   "VU_Anexo_I_art_51_2025": {
+    "VUdomAA_eur_fogo": 202.46,
+    "VUdomARD_eur_fogo": 266.62,
+    "VUdomRU_eur_fogo": 251.34,
+    "VUaeqAA_eur_m2": 0.4,
+    "VUaeqARD_eur_m2": 0.53,
+    "VUaeqRU_eur_m2": 0.5,
+    "VUimpAP_eur_m2": 6.46,
+    "VUuPEVEQ_eur_m2": 0.94,
+    "VUcPEVEQ_eur_m2": 1.76,
+    "nota": "Confirmados iguais aos de 2012 no Anexo I art. 51.º do Reg. 1118/2025; sujeitos a atualização anual pela inflação (art. 25.º) - não aplicada na tabela publicada"
+   }
+  },
+  "valores_eur_m2": {
+   "ver": "coeficientes.VU_art_38B_2012",
+   "nota": "A TRIU é composta por parcelas por fogo e por m2; não há €/m2 único"
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Particular realiza e mantém infraestruturas (art. 25.º n.ºs 1 e 3 RJUE)",
+    "efeito": "Dedução à TRIU: parte do valor + manutenção 10 anos; máximo o valor da especialidade e 50% da TRIU; sem dedução se a obra servir só a operação",
+    "artigo": "art. 37.º"
+   },
+   {
+    "condicao": "Edifícios com >=75% das unidades A+ / sistemas ativos de eficiência",
+    "efeito": "Reduções de 6% (máx. 2 500 EUR) nas taxas de licença e utilização; incentivo 50% do valor dos sistemas (máx. 2 500 EUR); o regime de 5% por solução na TRIU (art. 29.º n.º 11 de 2012) NÃO foi encontrado no texto de 2025",
+    "artigo": "art. 41.º"
+   },
+   {
+    "condicao": "Núcleos urbanos antigos (Anexo II, Barreiro Antigo) / jovem empresário",
+    "efeito": "-50% das taxas dos arts. 23.º, 24.º, 25.º, 28.º e 38.º da Tabela (não inclui expressamente o art. 51.º TRIU)",
+    "artigo": "art. 35.º n.ºs 1-2"
+   }
+  ],
+  "atualizacao_anual": "Art. 25.º Reg. 1118/2025: atualização automática pela taxa de inflação, arredondada à unidade monetária seguinte; edital. Valores 2026 não encontrados.",
+  "incidencia": "Loteamento com obras de urbanização, construção, reconstrução ou ampliação, obras de urbanização e alteração de uso habitacional para atividades económicas/equipamentos (art. 36.º n.º 1); acréscimo face à situação legal preexistente, sem ruínas (n.º 4); loteamento e edificação com taxas distintas (n.º 5); sem restituição (n.º 7). A Tabela de 2025 (art. 24.º) cobra por m2 de ABC (13,90 EUR habitação) em separado; o termo «482,22×A/N» do texto de 2010 já não existe."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "Reg. 1118/2025: arts. 45.º (fórmula em numerário), 46.º (valor do terreno por fogo, revisto anualmente), 47.º (espécie), 43.º (critérios; FL). Antes: arts. 35.º-37.º e Anexo II",
+  "formula_texto": "«C = (F × Ceq — E) × Db × V × 0,0001» (art. 45.º). Em espécie: «A = (C × 1000)/(V × Db)» (art. 47.º n.º 1); em lotes: «F = C/(V × 1,4)» (n.º 2). Db = 40 F/ha se a UOPG não definir. Art. 46.º: V revisto anualmente conforme valores de terrenos.",
+  "formula_executavel": {
+   "expr": "C = (F*Ceq - E) * Db * V * 0.0001 ; A_especie = C*1000/(V*Db)",
+   "variaveis": {
+    "C": "EUR",
+    "F": "n.º de fogos do loteamento e/ou 100 m2 ou fração de ABC para atividades económicas",
+    "Ceq": "capitação de equipamento da UOPG (m2/fogo) ou, se omissa, a da Portaria do RJUE (216-B/2008)",
+    "E": "área efetivamente cedida para equipamentos (m2)",
+    "Db": "densidade bruta limite da UOPG (fogos/ha); se omissa, 40 fogos/ha",
+    "V": "valor do terreno por fogo em solo não infraestruturado (EUR), Anexo II"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "PDM do Barreiro (capitações por UOPG, não recolhidas) ou Portaria 216-B/2008",
+   "Db_default": 40
+  },
+  "numerario_ou_especie": "Numerário pela fórmula; espécie por área calculada a partir do valor em numerário (art. 37.º)",
+  "valor_m2_ou_indice": {
+   "Anexo_II_2010_eur_por_fogo": {
+    "Freguesia do Barreiro": 20502.45,
+    "Freguesia da Verderena": 15816.17,
+    "Freguesia do Alto Seixalinho": 15816.17,
+    "Freguesia do Lavradio": 10544.11,
+    "Freguesia de Santo André": 14351.71,
+    "Freguesia de Palhais": 13180.14,
+    "Vila Chã": 14351.71,
+    "Santo António": 13473.04,
+    "Cabeço Verde": 8200.97,
+    "Fonte do Feto": 8200.97
+   },
+   "nota": "O Reg. 1118/2025 NÃO publica os valores V por freguesia (o Anexo II de 2010 desapareceu; o Anexo II atual é o mapa do Barreiro Antigo). Os valores de 2010 abaixo são os últimos conhecidos e podem estar desatualizados; art. 46.º manda revê-los anualmente. Pedir tabela V atual (ou documento de revisão) à fonte oficial."
+  },
+  "fonte_parametros": "Regulamento arts. 35.º-37.º e Anexo II; PDM (capitação Ceq) não lido",
+  "notas": "Fórmula inalterada em 2025. V atual não publicado no Regulamento."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "Edifício novo de 20 fogos (2400 m2 ABC habitação, 1500 m2 impermeáveis, 400 m2 de domínio público criado), sem loteamento",
+   "entradas": {
+    "dFogos": 20,
+    "dAcpart": 2400,
+    "dAimp": 1500,
+    "dAdp": 400,
+    "uso": "habitacao"
+   },
+   "esperado_eur": 27058.4,
+   "calculo_passo_a_passo": "TRIU lote: 20 x (202,46+266,62+251,34) = 20 x 720,42 = 14.408,40. TRIU urb: PimpAP = 6,46 x 1 x 1500 = 9.690,00; PcPEVEQ = 1,76 x 1 x 400 = 704,00; PuPEVEQ = 0,94 x 1 x 2400 = 2.256,00; soma 12.650,00. Total = 27.058,40 EUR (VU de 2012 = Anexo I 2025)."
+  },
+  {
+   "nome": "1000 m2 de comércio/serviços novos, 600 m2 impermeáveis, sem domínio público",
+   "entradas": {
+    "dAnH": 1000,
+    "dAimp": 600,
+    "dAdp": 0,
+    "uso": "atividades_economicas"
+   },
+   "esperado_eur": 7186,
+   "calculo_passo_a_passo": "Paeq = (0,40+0,53+0,50) x 1000 = 1.430,00; PimpAP = 6,46 x 600 = 3.876,00; PuPEVEQ = 0,94 x 2 x 1000 = 1.880,00; PcPEVEQ = 0. Total = 7.186,00 EUR."
+  },
+  {
+   "nome": "Compensação numerário: loteamento 20 fogos, Ceq hipotético 10 m2/fogo, E=0, Db=40, V=20.502,45 (Freguesia do Barreiro, 2010) [V de 2010, não publicado em 2025]",
+   "entradas": {
+    "F": 20,
+    "Ceq": 10,
+    "E": 0,
+    "Db": 40,
+    "V": 20502.45
+   },
+   "esperado_eur": 16401.96,
+   "calculo_passo_a_passo": "(20 x 10 - 0) = 200 m2; 200 x 40 = 8.000; 8.000 x 20.502,45 = 164.019.600; x 0,0001 = 16.401,96 EUR. Ceq é hipotético (capitação real do PDM não obtida)."
+  }
+ ],
+ "incertezas": [
+  "Valores 2026 (atualização pela inflação, art. 25.º) não encontrados; VU e Anexo I lidos são os de 2025 (iguais a 2012).",
+  "V (valor do terreno por fogo) atual não publicado no Reg. 1118/2025; valores de 2010 podem estar desatualizados (art. 46.º). Atribuição aos locais por ordem de leitura do quadro de 2010.",
+  "Ceq/Db por UOPG do PDM do Barreiro não recolhidos.",
+  "Isenções do TRIU para núcleos antigos (art. 35.º cita arts. 23-25, 28, 38, não 51) por esclarecer.",
+  "Alteração a decorrer: Aviso 15623/2025/2 (consulta pública) é anterior ao Reg. 1118/2025; alterações posteriores não pesquisadas exaustivamente.",
+  "Fórmula em espécie A = C×1000/(V×Db) (art. 47.º) é dimensionalmente incoerente com o 0,0001 do art. 45.º; provável gralha da fonte; não calcular sem aviso."
+ ],
+ "fontes": [
+  "https://diariodarepublica.pt/dr/detalhe/regulamento/1118-2025-937675595",
+  "https://dre.pt/application/conteudo/937675595",
+  "https://www.cm-barreiro.pt/wp-content/uploads/2025/10/Edital-no-533-2025-Divulgacao-Regulamento-no-1118-2025-Regulamento-Taxas.pdf",
+  "https://dre.pt/application/conteudo/2232124",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/6740-2012-2232124",
+  "https://dre.pt/application/conteudo/3591978",
+  "https://www.cm-barreiro.pt/wp-content/uploads/2023/08/Reg._de_taxas.pdf"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "nao verificado nesta auditoria",
+  "notas": [],
+  "resolvido": {
+   "data": "2026-12-18",
+   "verificado": [
+    "Reg. 1118/2025 lido (PDF DR): fórmula TRIU, VU e CF confirmados iguais a 2012",
+    "fórmula de compensação confirmada (art. 45.º)",
+    "vigência 17-10-2025"
+   ],
+   "corrigido": [
+    "regulamento em vigor passou a ser 1118/2025",
+    "V já não publicado",
+    "sem termo 482,22×A/N na tabela de 2025"
+   ],
+   "em_falta": [
+    "valores 2026 por inflação",
+    "V atual",
+    "Ceq/Db do PDM"
+   ]
+  },
+  "auditoria_2": {
+   "auditor": "Opus",
+   "data": "2026-12-18",
+   "notas": [
+    "Fórmula em espécie A = C×1000/(V×Db) (art. 47.º) é dimensionalmente incoerente com o 0,0001 do art. 45.º; provável gralha da fonte; não calcular sem aviso."
+   ]
+  }
+ }
+}

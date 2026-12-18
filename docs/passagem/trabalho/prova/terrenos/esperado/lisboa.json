@@ -1,0 +1,183 @@
+{
+ "municipio": "lisboa",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "PDM de Lisboa, Aviso 11622/2012, republicado em 2020",
+  "texto": "regras codificadas no index.html (não há texto em data/legal-sections)"
+ },
+ "notas_gerais": [
+  "Lisboa não tem solo rústico, urbanizável nem aglomerados: lisboa-03/04/05 vazios de propósito.",
+  "Não há lote urbano com REN/RAN/cheia 100 anos fora da frente ribeirinha: lisboa-06 cobre esse caso.",
+  "Todo o concelho está na ARU de Lisboa (Aviso 8391/2015) e sob servidão aeronáutica."
+ ],
+ "lotes": [
+  {
+   "id": "lisboa-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço central e habitacional · Traçado urbano C consolidado",
+    "fonte": "CRUS fid 181212 (2020)"
+   },
+   "regras": {
+    "resposta": "Altura de fachada pela média regulamentar da frente; alinhamentos e profundidade da envolvente.",
+    "artigos": [
+     "41.º",
+     "42.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542)",
+     "ARU de Lisboa (Aviso 8391/2015)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "sistema de vistas, património (planta de qualificação)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU no lote.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público.",
+    "pedir": "Informação de alvará, Câmara de Lisboa"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Depende das alturas da frente (média regulamentar, art. 42.º).",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Arts. 74.º a 76.º: dotação pela zona A/B/C/D da folha 7; a ficha precisa da carta vetorial (ZIP bloqueado, registo de lacunas).",
+    "artigos": [
+     "74.º",
+     "75.º",
+     "76.º"
+    ]
+   },
+   "reuniao_camara": "não",
+   "duvidas": []
+  },
+  {
+   "id": "lisboa-02",
+   "tipo": "urbano outra categoria",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Uso especial de equipamentos de infraestruturas estruturantes consolidado",
+    "fonte": "CRUS fid 180792"
+   },
+   "regras": {
+    "resposta": "Uso de equipamento/infraestrutura; edificação privada só nos termos do regime de uso especial.",
+    "artigos": [
+     "regime de espaços de uso especial"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidões aeronáuticas do Aeroporto de Lisboa (duas)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA"
+    ],
+    "notas": [],
+    "por_verificar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "—",
+    "pedir": "—"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável para uso privado (categoria de equipamento).",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável.",
+    "artigos": []
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "Artigo exato do regime não verificado nesta passagem."
+   ]
+  },
+  {
+   "id": "lisboa-03",
+   "tipo": "urbanizável ou expansão",
+   "nota": "Sem lote: PDM sem solo urbanizável."
+  },
+  {
+   "id": "lisboa-04",
+   "tipo": "solo rústico",
+   "nota": "Sem lote: Lisboa só tem solo urbano."
+  },
+  {
+   "id": "lisboa-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "nota": "Sem lote: Lisboa não tem aglomerados rurais."
+  },
+  {
+   "id": "lisboa-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Estuário (não classificado, 600 m²) e Uso especial de equipamentos de infraestruturas estruturantes consolidado (600 m²)",
+    "fonte": "CRUS fid 181216 e 181242"
+   },
+   "regras": {
+    "resposta": "Metade no estuário (sem edificação); metade em equipamento estruturante.",
+    "artigos": [
+     "regime de uso especial"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Aviso 10710/2019, 600 m²)",
+     "Zona inundável: cheia 20, 100 e 1000 anos (APA, ~700 m²)",
+     "Servidão aeronáutica",
+     "Domínio hídrico (provável, a confirmar)"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN"
+    ],
+    "notas": [],
+    "por_verificar": [
+     "domínio hídrico / APL"
+    ]
+   },
+   "planos": {
+    "resposta": "PU de Alcântara (Aviso 2026/2015), ~975 m² do lote.",
+    "fonte": "SNIT + CRUS"
+   },
+   "loteamentos": {
+    "resposta": "—",
+    "pedir": "—"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: estuário, REN, cheia e PU.",
+    "calculo": "—"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável.",
+    "artigos": []
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "O PU de Alcântara prevalece no que regular: ler o regulamento do PU."
+   ]
+  }
+ ]
+}

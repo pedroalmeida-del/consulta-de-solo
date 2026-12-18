@@ -1,0 +1,879 @@
+{
+ "municipio": "palmela",
+ "fonte": {
+  "diploma": "Aviso n.º 19743/2026/2 (revisão do PDM de Palmela)",
+  "url": "https://diariodarepublica.pt/dr/detalhe/aviso/19743-2026-1155135513",
+  "onde": "Regulamento, arts. 4.º, 54.º, 61.º-63.º, 86.º, 101.º, 137.º-142.º, 144.º-152.º, 161.º, 163.º (texto em data/legal-sections/19743-2026-1155135513.json)"
+ },
+ "regras_comuns": [
+  {
+   "regra": "A execução sistemática decorre de programação municipal, com delimitação de UE; cada operação integrada é inscrita em plano de atividades e, se justificado, em orçamento municipal.",
+   "ref": "art. 138.º, n.os 1-2",
+   "citacao": "A execução sistemática decorre de programação municipal."
+  },
+  {
+   "regra": "O cumprimento da programação implica, em geral, a delimitação de UE ou, quando justificável, de uma UOPG que enquadre as operações.",
+   "ref": "art. 137.º, n.º 6",
+   "citacao": "implica para a generalidade dos casos a delimitação de Unidades de Execução ou quando justificável de uma UOPG"
+  },
+  {
+   "regra": "UE: concretizada por reparcelamento da globalidade da área, com contrato de urbanização entre todos os investidores; sistemas de cooperação ou imposição administrativa.",
+   "ref": "art. 139.º, n.os 1-2",
+   "citacao": "A operação urbanística correspondente a uma unidade de execução é concretizada através de reparcelamento que abranja a globalidade da área para tal delimitada"
+  },
+  {
+   "regra": "Proprietários que não queiram participar na UE são expropriados pelo Município; encargos de urbanização proporcionais à edificabilidade (Ac); excesso nas infraestruturas gerais acima do art. 152.º pode ser suportado pelo Município.",
+   "ref": "art. 139.º, n.os 3-4",
+   "citacao": "Os proprietários que não queiram participar são expropriados por utilidade pública pelo Município"
+  },
+  {
+   "regra": "A edificação em solo urbano deve ser precedida das infraestruturas e, se o Município o entender, de estudo urbanístico; o licenciamento pode ser condicionado a associação entre proprietários, com UE de iniciativa dos interessados.",
+   "ref": "art. 142.º, n.os 1-2",
+   "citacao": "o licenciamento ou autorização de uma dada operação urbanística pode ser condicionado a associação entre proprietários"
+  },
+  {
+   "regra": "Habitação a preço controlado nos espaços H1, H2 e H3: mínimo de 20 % × [(E − 500)/100] fogos, arredondado por defeito (E = edificabilidade concreta); tipologias diversas, dominância de T3 e T2.",
+   "ref": "art. 61.º, n.os 4-7",
+   "citacao": "O número de fogos a preço controlado é, no mínimo, 20 % × [(E - 500)/100], com o resultado arredondado por defeito"
+  },
+  {
+   "regra": "Centralidades locais (EC2): sujeitas a estudo urbanístico que abranja a globalidade da centralidade e a que as operações urbanísticas devem obedecer.",
+   "ref": "art. 54.º, n.os 1-2",
+   "citacao": "As centralidades locais são sujeitas a estudo urbanístico que:"
+  },
+  {
+   "regra": "Ações estratégicas (regeneração, centralidades locais, espaços de acolhimento empresarial) enquadradas por estudo urbanístico.",
+   "ref": "art. 141.º, n.º 2",
+   "citacao": "têm de ser enquadradas por estudo urbanístico"
+  },
+  {
+   "regra": "Planos de pormenor em vigor que prevalecem sobre o PDMP: Quinta do Canastra - Terrim, Museu da Música e Bacelos (com alterações); os PP perequativos internos das UE aplicam-se em conjunto com a perequação do PDMP no PP dos Bacelos.",
+   "ref": "art. 163.º, n.os 1-2",
+   "citacao": "Não havendo coincidência, a normativa destes planos prevalece sobre a do PDMP, salvo nas alterações atrás especificadas."
+  },
+  {
+   "regra": "Definição de Ac adaptada: exclui estacionamento e áreas técnicas em cave (para as necessidades do edifício) e circulações cobertas de utilização pública.",
+   "ref": "art. 4.º, n.º 3, al. a)",
+   "citacao": "por excluir: estacionamento e áreas técnicas localizados em cave, desde que para cumprir as necessidades das funções instaladas no edifício"
+  }
+ ],
+ "unidades": [
+  {
+   "id": "UOPG perequação (solo urbano)",
+   "nome": "Todo o solo urbano, exceto Espaços Urbanos de Baixa Densidade, Espaços Verdes de Proteção privados e Espaços Turísticos, como UOPG única para perequação",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 2, al. a); arts. 144.º-147.º",
+   "execucao": {
+    "instrumento": [
+     "livre"
+    ],
+    "obrigatorio_antes_de_edificar": false,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 137.º, n.º 2; arts. 142.º, 146.º-147.º"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [
+     {
+      "valor": 0.51,
+      "tipo": "edificabilidade",
+      "base": "m² de ac por m² de terreno (média do solo urbano abrangido: 3.778 ha, 1.927 ha de ac)",
+      "condicao": "edificabilidade média",
+      "ref": "art. 146.º, n.º 1"
+     },
+     {
+      "valor": 0.43,
+      "tipo": "edificabilidade",
+      "base": "m² de ac por m² de terreno (abstrata, atribuída a cada proprietário)",
+      "condicao": "majorada em pequenas operações de colmatação até +150 m² de ac, sem ultrapassar a edificabilidade localizada",
+      "ref": "art. 146.º, n.os 3 e 4, al. a)"
+     },
+     {
+      "valor": 0.51,
+      "tipo": "edificabilidade",
+      "base": "m² de ac por m² de terreno",
+      "condicao": "edificabilidade abstrata em operações programadas pelo Município no âmbito de UE",
+      "ref": "art. 146.º, n.º 4, al. b)"
+     }
+    ],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "ver regras comuns: art. 61.º, n.os 4-7 (H1, H2, H3)",
+    "ref": ""
+   },
+   "cedencias": [
+    {
+     "tipo": "parcela edificável para o Município (FMSAU)",
+     "valor": "edificabilidade localizada que exceda a abstrata",
+     "condicao": "cedida no reparcelamento, loteamento ou destaque, salvo inexequibilidade urbanística; se não houver cedência, compensação pecuniária",
+     "ref": "art. 146.º, n.os 5-6; art. 147.º, n.º 1, al. b)"
+    }
+   ],
+   "alternativas_cedencia": [
+    {
+     "texto": "compensação pecuniária ao Município proporcional à edificabilidade concreta que exceda a abstrata (valor em regulamento municipal; redução de 20 % em Espaços Centrais e Espaços de Atividades Económicas)",
+     "ref": "art. 147.º, n.os 1 b) ii) e 3"
+    }
+   ],
+   "encargos": [
+    {
+     "a_quem": "Município",
+     "o_que": "compensação se a edificabilidade localizada for inferior à abstrata por razões urbanísticas alheias ao prédio: o Município paga ao promotor",
+     "condicao": "quando a majoração não seja adequada ou suficiente",
+     "ref": "art. 147.º, n.º 1, al. c)"
+    }
+   ],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "A edificabilidade concreta depende da articulação entre edificabilidade localizada e abstrata: cedência de parcela ou compensação pecuniária, valor em regulamento municipal.",
+    "criterio": "cedencia_em_especie"
+   },
+   "documentos_a_pedir": [
+    [
+     "Regulamento municipal do FMSAU e das compensações (valores das compensações pecuniárias)",
+     "Câmara Municipal de Palmela"
+    ]
+   ],
+   "citacoes": [
+    {
+     "ref": "art. 137.º, n.º 2",
+     "texto": "Todo o solo urbano, salvo Espaços Urbanos de Baixa Densidade, Espaços Verdes de Proteção que se mantenham privados e Espaços Turísticos, é assumido como uma única UOPG"
+    },
+    {
+     "ref": "art. 146.º, n.º 3",
+     "texto": "A cada proprietário ou conjunto de proprietários é atribuída uma edificabilidade abstrata de 0,43 m 2 de ac por m 2 de terreno."
+    },
+    {
+     "ref": "art. 147.º, n.º 1, al. b)",
+     "texto": "Quando a edificabilidade localizada for superior à abstrata: i) É cedida ao Município uma área com a edificabilidade em excesso, salvo quando razões urbanísticas ou logísticas o impeçam ou desaconselhem"
+    }
+   ],
+   "confianca": "alta",
+   "notas": "Não é uma UOPG territorial delimitada: é o mecanismo perequativo que cobre todo o solo urbano (art. 137.º n.º 2 a)). Valores das compensações fixados em regulamento municipal não incluído."
+  },
+  {
+   "id": "UOPG perequação (infraestruturas)",
+   "nome": "Todo o território municipal como UOPG para perequação dos encargos com infraestruturas",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 2, al. b); arts. 150.º, 152.º",
+   "execucao": {
+    "instrumento": [
+     "livre"
+    ],
+    "obrigatorio_antes_de_edificar": false,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 152.º"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [
+    {
+     "tipo": "terreno para infraestrutura geral",
+     "valor": "cedência média de 0,40 m² de terreno/m² de ac",
+     "condicao": "só há cedência quando o Município a considerar útil (necessariamente quando destinada às infraestruturas gerais da Planta de Ordenamento); a diferença para a cedência efetiva é compensada nos termos de regulamento municipal",
+     "ref": "art. 152.º, n.º 6"
+    }
+   ],
+   "alternativas_cedencia": [
+    {
+     "texto": "compensação pecuniária pela infraestrutura geral e contribuição mínima nos custos de obras de urbanização por prestação pecuniária (taxa pelas infraestruturas urbanísticas, em regulamento municipal)",
+     "ref": "art. 152.º, n.º 2, als. b) e c), n.º 5"
+    }
+   ],
+   "encargos": [
+    {
+     "a_quem": "Município / infraestrutura local e geral",
+     "o_que": "obras de urbanização e cedência para infraestrutura local; contribuição mínima e contribuição padrão para infraestrutura geral, proporcionais à edificabilidade concreta que exceda a preexistente legal",
+     "condicao": "em todas as operações urbanísticas",
+     "ref": "art. 152.º, n.os 1-2"
+    }
+   ],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "Edificações conformes com loteamento em vigor estão isentas de encargos já suportados pelo loteamento",
+     "ref": "art. 152.º, n.º 7"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "A cedência para infraestrutura geral só se verifica se o Município a considerar útil; valores e compensações em regulamento municipal.",
+    "criterio": "cedencia_em_especie"
+   },
+   "documentos_a_pedir": [
+    [
+     "Regulamento municipal de taxas e compensações (taxa pelas infraestruturas urbanísticas)",
+     "Câmara Municipal de Palmela"
+    ]
+   ],
+   "citacoes": [
+    {
+     "ref": "art. 152.º, n.º 6",
+     "texto": "Área de cedência média 0,40 m 2 de terreno/m 2 de ac"
+    },
+    {
+     "ref": "art. 152.º, n.º 4",
+     "texto": "não são aplicáveis as disposições da Portaria n.º 216-B/2008 , de 3 de março."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "Afasta a Portaria 216-B/2008 (cedências por parâmetros). A cedência de infraestrutura local só ocorre quando necessária (art. 152.º, n.º 3)."
+  },
+  {
+   "id": "PU Vila de Palmela e Aires",
+   "nome": "Plano de Urbanização da Vila de Palmela e Aires",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 3, a)",
+   "execucao": {
+    "instrumento": [
+     "PU"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 137.º, n.os 3-5"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PU a elaborar (cada PU corresponde a uma UOPG); delimitação exata é tarefa do plano e integra o solo urbano e o rústico envolvente. Até existir, aplica-se a normativa do PDMP",
+     "ref": "art. 137.º, n.os 3 a 5"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "PU previsto mas ainda não elaborado: aplica-se o PDMP a todas as operações; o PU deve seguir os parâmetros médios do art. 146.º e pode vir a condicionar a ocupação.",
+    "criterio": "plano_previsto"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 137.º, n.º 3, a)",
+     "texto": "Vila de Palmela e Aires - área de grande abrangência que importa qualificar e estruturar, promovendo a articulação entre dois importantes aglomerados"
+    },
+    {
+     "ref": "art. 137.º, n.º 5",
+     "texto": "A normativa do PDMP aplica-se a todas as operações urbanísticas, enquanto os PU referidos no número anterior não forem elaborados."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "UOPG de programação sem parâmetros próprios: o PU deve considerar os parâmetros médios do art. 146.º (edificabilidade média 0,51 e abstrata 0,43 m² ac/m²). Não há obrigação expressa de PU antes de edificar: o n.º 5 mantém o PDMP aplicável."
+  },
+  {
+   "id": "PU Pinhal Novo",
+   "nome": "Plano de Urbanização do Pinhal Novo",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 3, b)",
+   "execucao": {
+    "instrumento": [
+     "PU"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 137.º, n.os 3-5"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PU a elaborar (cada PU corresponde a uma UOPG); delimitação exata é tarefa do plano e integra o solo urbano e o rústico envolvente. Até existir, aplica-se a normativa do PDMP",
+     "ref": "art. 137.º, n.os 3 a 5"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "PU previsto mas ainda não elaborado: aplica-se o PDMP a todas as operações; o PU deve seguir os parâmetros médios do art. 146.º e pode vir a condicionar a ocupação.",
+    "criterio": "plano_previsto"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 137.º, n.º 3, b)",
+     "texto": "Pinhal Novo - aglomerado onde é necessário equacionar a presença da linha-férrea de forma a minimizar o seu efeito barreira"
+    },
+    {
+     "ref": "art. 137.º, n.º 5",
+     "texto": "A normativa do PDMP aplica-se a todas as operações urbanísticas, enquanto os PU referidos no número anterior não forem elaborados."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "UOPG de programação sem parâmetros próprios: o PU deve considerar os parâmetros médios do art. 146.º (edificabilidade média 0,51 e abstrata 0,43 m² ac/m²). Não há obrigação expressa de PU antes de edificar: o n.º 5 mantém o PDMP aplicável."
+  },
+  {
+   "id": "PU Olhos d'Água, Lagoinha e Vale Touros",
+   "nome": "Plano de Urbanização de Olhos d’Água, Lagoinha e Vale Touros",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 3, c)",
+   "execucao": {
+    "instrumento": [
+     "PU"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 137.º, n.os 3-5"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PU a elaborar (cada PU corresponde a uma UOPG); delimitação exata é tarefa do plano e integra o solo urbano e o rústico envolvente. Até existir, aplica-se a normativa do PDMP",
+     "ref": "art. 137.º, n.os 3 a 5"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "PU previsto mas ainda não elaborado: aplica-se o PDMP a todas as operações; o PU deve seguir os parâmetros médios do art. 146.º e pode vir a condicionar a ocupação.",
+    "criterio": "plano_previsto"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 137.º, n.º 3, c)",
+     "texto": "Olhos d’Água, Lagoinha e Vale Touros - aglomerados de caráter urbano-rural, de tecido extensivo e pouco consolidado"
+    },
+    {
+     "ref": "art. 137.º, n.º 5",
+     "texto": "A normativa do PDMP aplica-se a todas as operações urbanísticas, enquanto os PU referidos no número anterior não forem elaborados."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "UOPG de programação sem parâmetros próprios: o PU deve considerar os parâmetros médios do art. 146.º (edificabilidade média 0,51 e abstrata 0,43 m² ac/m²). Não há obrigação expressa de PU antes de edificar: o n.º 5 mantém o PDMP aplicável."
+  },
+  {
+   "id": "PU Autoeuropa e Vila Amélia",
+   "nome": "Plano de Urbanização da Zona de Atividades Económicas da Autoeuropa e Vila Amélia e aglomerados habitacionais adjacentes",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 3, d)",
+   "execucao": {
+    "instrumento": [
+     "PU"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 137.º, n.os 3-5"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PU a elaborar (cada PU corresponde a uma UOPG); delimitação exata é tarefa do plano e integra o solo urbano e o rústico envolvente. Até existir, aplica-se a normativa do PDMP",
+     "ref": "art. 137.º, n.os 3 a 5"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "PU previsto mas ainda não elaborado: aplica-se o PDMP a todas as operações; o PU deve seguir os parâmetros médios do art. 146.º e pode vir a condicionar a ocupação.",
+    "criterio": "plano_previsto"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 137.º, n.º 3, d)",
+     "texto": "Zona de Atividades Económicas da Autoeuropa e Vila Amélia e aglomerados habitacionais adjacentes - área de grande abrangência"
+    },
+    {
+     "ref": "art. 137.º, n.º 5",
+     "texto": "A normativa do PDMP aplica-se a todas as operações urbanísticas, enquanto os PU referidos no número anterior não forem elaborados."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "UOPG de programação sem parâmetros próprios: o PU deve considerar os parâmetros médios do art. 146.º (edificabilidade média 0,51 e abstrata 0,43 m² ac/m²). Não há obrigação expressa de PU antes de edificar: o n.º 5 mantém o PDMP aplicável."
+  },
+  {
+   "id": "PU Marateca",
+   "nome": "Plano de Urbanização da Zona de Atividades Económicas da Marateca",
+   "tipo": "UOPG",
+   "pai": null,
+   "ref": "art. 137.º, n.º 3, e)",
+   "execucao": {
+    "instrumento": [
+     "PU"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 137.º, n.os 3-5"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PU a elaborar (cada PU corresponde a uma UOPG); delimitação exata é tarefa do plano e integra o solo urbano e o rústico envolvente. Até existir, aplica-se a normativa do PDMP",
+     "ref": "art. 137.º, n.os 3 a 5"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "PU previsto mas ainda não elaborado: aplica-se o PDMP a todas as operações; o PU deve seguir os parâmetros médios do art. 146.º e pode vir a condicionar a ocupação.",
+    "criterio": "plano_previsto"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 137.º, n.º 3, e)",
+     "texto": "Zona de Atividades Económicas da Marateca - área localizada na charneira entre a AML e o Alentejo"
+    },
+    {
+     "ref": "art. 137.º, n.º 5",
+     "texto": "A normativa do PDMP aplica-se a todas as operações urbanísticas, enquanto os PU referidos no número anterior não forem elaborados."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "UOPG de programação sem parâmetros próprios: o PU deve considerar os parâmetros médios do art. 146.º (edificabilidade média 0,51 e abstrata 0,43 m² ac/m²). Não há obrigação expressa de PU antes de edificar: o n.º 5 mantém o PDMP aplicável."
+  },
+  {
+   "id": "PIER/PP Aglomerado Rural Lau",
+   "nome": "Aglomerado Rural de Lau",
+   "tipo": "UOP",
+   "pai": null,
+   "ref": "art. 101.º, n.os 3-4",
+   "execucao": {
+    "instrumento": [
+     "PIER",
+     "PP com efeitos registais"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 101.º, n.os 3-4"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [
+     {
+      "valor": 2,
+      "condicao": "máximo, até à aprovação do PIER/PP",
+      "ref": "art. 101.º, n.º 4, al. d)"
+     }
+    ],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "habitação, com praça ou largo e atividades centrais pelo menos ao nível do piso térreo",
+    "admitidos": [
+     "atividades centrais"
+    ],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": "art. 101.º, n.º 2"
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [
+    {
+     "a_quem": "promotor de cada operação",
+     "o_que": "execução de todas as infraestruturas urbanas necessárias, incluindo as vias de acesso",
+     "condicao": "até à aprovação do PIER/PP",
+     "ref": "art. 101.º, n.º 4, al. c)"
+    }
+   ],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PIER ou PP com efeitos registais a elaborar, abrangendo a totalidade do aglomerado e, com justificação técnica, pequenas áreas adjacentes; obedece ao art. 49.º e, sempre que adequado, ao art. 62.º (H1)",
+     "ref": "art. 101.º, n.º 3"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "O aglomerado deve ser objeto de PIER/PP; até lá aplicam-se regras transitórias (máx. 2 pisos; infraestruturas a cargo do promotor). (instrumento previsto, sem obrigação expressa de o aprovar antes: «recomendada» pela regra única de 17/12/2026)",
+    "criterio": "plano_obrigatorio",
+    "nivel_original": "sim"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 101.º, n.º 3",
+     "texto": "os aglomerados rurais devem ser objeto de PIER ou de PP com efeitos registais"
+    },
+    {
+     "ref": "art. 101.º, n.º 4",
+     "texto": "A execução de todas as infraestruturas urbanas necessárias para servir a edificação, incluindo as vias de acesso, é da responsabilidade do promotor de cada operação;"
+    }
+   ],
+   "confianca": "media",
+   "notas": "Texto comum ao Lau e à Lagoa do Calvo. Até ao PIER/PP, a edificabilidade obedece à alínea b) do n.º 3 (art. 49.º e, sempre que adequado, art. 62.º H1: índice 0,5 / 0,75 em faixa de 30 m, 6,5 m e 2 pisos), segundo a remissão do n.º 4 b). A obrigatoriedade do PIER/PP é formulada como «devem ser objeto»; o n.º 4 prevê operações antes do plano."
+  },
+  {
+   "id": "PIER/PP Aglomerado Rural Lagoa do Calvo",
+   "nome": "Aglomerado Rural de Lagoa do Calvo",
+   "tipo": "UOP",
+   "pai": null,
+   "ref": "art. 101.º, n.os 3-4",
+   "execucao": {
+    "instrumento": [
+     "PIER",
+     "PP com efeitos registais"
+    ],
+    "obrigatorio_antes_de_edificar": null,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 101.º, n.os 3-4"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [
+     {
+      "valor": 2,
+      "condicao": "máximo, até à aprovação do PIER/PP",
+      "ref": "art. 101.º, n.º 4, al. d)"
+     }
+    ],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "habitação, com praça ou largo e atividades centrais pelo menos ao nível do piso térreo",
+    "admitidos": [
+     "atividades centrais"
+    ],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": "art. 101.º, n.º 2"
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [
+    {
+     "a_quem": "promotor de cada operação",
+     "o_que": "execução de todas as infraestruturas urbanas necessárias, incluindo as vias de acesso",
+     "condicao": "até à aprovação do PIER/PP",
+     "ref": "art. 101.º, n.º 4, al. c)"
+    }
+   ],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "PIER ou PP com efeitos registais a elaborar, abrangendo a totalidade do aglomerado e, com justificação técnica, pequenas áreas adjacentes; obedece ao art. 49.º e, sempre que adequado, ao art. 62.º (H1)",
+     "ref": "art. 101.º, n.º 3"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "recomendada",
+    "motivo": "O aglomerado deve ser objeto de PIER/PP; até lá aplicam-se regras transitórias (máx. 2 pisos; infraestruturas a cargo do promotor). (instrumento previsto, sem obrigação expressa de o aprovar antes: «recomendada» pela regra única de 17/12/2026)",
+    "criterio": "plano_obrigatorio",
+    "nivel_original": "sim"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 101.º, n.º 3",
+     "texto": "os aglomerados rurais devem ser objeto de PIER ou de PP com efeitos registais"
+    },
+    {
+     "ref": "art. 101.º, n.º 4",
+     "texto": "A execução de todas as infraestruturas urbanas necessárias para servir a edificação, incluindo as vias de acesso, é da responsabilidade do promotor de cada operação;"
+    }
+   ],
+   "confianca": "media",
+   "notas": "Texto comum ao Lau e à Lagoa do Calvo. Até ao PIER/PP, a edificabilidade obedece à alínea b) do n.º 3 (art. 49.º e, sempre que adequado, art. 62.º H1: índice 0,5 / 0,75 em faixa de 30 m, 6,5 m e 2 pisos), segundo a remissão do n.º 4 b). A obrigatoriedade do PIER/PP é formulada como «devem ser objeto»; o n.º 4 prevê operações antes do plano."
+  },
+  {
+   "id": "PP AP* Poceirão",
+   "nome": "Área agrícola AP* do Poceirão (atividades económicas de grande dimensão)",
+   "tipo": "UOP",
+   "pai": null,
+   "ref": "art. 86.º, n.º 4",
+   "execucao": {
+    "instrumento": [
+     "PP com efeitos registais"
+    ],
+    "obrigatorio_antes_de_edificar": true,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 86.º, n.º 4"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [],
+    "altura_m": [],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "",
+    "admitidos": [],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": ""
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "Plano de pormenor de efeitos registais (RJIGT) e rodovias de acesso à A12-IP1 com novo nó, condições para a concretização da área de atividades económicas",
+     "ref": "art. 86.º, n.º 4"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "sim",
+    "motivo": "A concretização exige PP com efeitos registais e novo nó na A12-IP1; sem isso, mantêm-se as regras dos Espaços Agrícolas de Produção.",
+    "criterio": "plano_obrigatorio"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 86.º, n.º 4",
+     "texto": "A área agrícola AP*, localizada no Poceirão, tem vocação para a instalação de uma área de atividades económicas de grande dimensão e importância nacional"
+    }
+   ],
+   "confianca": "alta",
+   "notas": "Sem parâmetros no PDM para a futura área de atividades económicas. Até ao PP, aplica-se o regime dos Espaços Agrícolas de Produção (art. 86.º, n.os 2-3: prédio ≥ 4 ha/2,5 ha, índice ≤ 0,02)."
+  },
+  {
+   "id": "HGI (reconversão)",
+   "nome": "Espaços Habitacionais de Génese Ilegal (antigas AUGI)",
+   "tipo": "UE",
+   "pai": null,
+   "ref": "art. 63.º",
+   "execucao": {
+    "instrumento": [
+     "loteamento de reconversão",
+     "PP"
+    ],
+    "obrigatorio_antes_de_edificar": true,
+    "operacoes_tratadas_como_loteamento": null,
+    "sistema": null,
+    "ref": "art. 63.º, n.os 4-6"
+   },
+   "limiares_area": [],
+   "parametros": {
+    "indice": [
+     {
+      "valor": 0.5,
+      "tipo": "construção",
+      "base": "globalidade de cada HGI (m² ac por m²)",
+      "condicao": "",
+      "ref": "art. 63.º, n.º 4, al. c)"
+     }
+    ],
+    "altura_m": [
+     {
+      "valor": 6.5,
+      "condicao": "altura das fachadas ≤",
+      "ref": "art. 63.º, n.º 4, al. d)"
+     }
+    ],
+    "pisos": [],
+    "fogos_max": [],
+    "densidade": [],
+    "area_construcao_max_m2": [],
+    "afastamentos": [],
+    "lote_minimo_m2": [],
+    "outros": []
+   },
+   "usos": {
+    "dominante": "residencial, podendo incluir atividades centrais",
+    "admitidos": [
+     "atividades centrais"
+    ],
+    "interditos": [],
+    "habitacao_custos_controlados": "",
+    "ref": "art. 63.º, n.º 4, al. a)"
+   },
+   "cedencias": [],
+   "alternativas_cedencia": [],
+   "encargos": [],
+   "estudos_obrigatorios": [],
+   "planos_ou_titulos": [
+    {
+     "o_que": "Reconversão nos termos da lei (loteamento de reconversão ou PP municipal/intermunicipal); a Carta das AUGI de 1996 foi revogada",
+     "ref": "art. 63.º, n.os 3, 4, 6"
+    }
+   ],
+   "reuniao_camara": {
+    "nivel": "sim",
+    "motivo": "A edificação deve ser precedida de processo de reconversão; se não for concretizado em 10 anos passa a solo rústico (salvo PP).",
+    "criterio": "plano_obrigatorio"
+   },
+   "documentos_a_pedir": [],
+   "citacoes": [
+    {
+     "ref": "art. 63.º, n.º 4",
+     "texto": "Nestes espaços, a edificação deve ser precedida de processo de reconversão nos termos da lei, obedecendo às seguintes regras:"
+    },
+    {
+     "ref": "art. 63.º, n.º 5",
+     "texto": "passam a integrar a categoria do solo rústico dominante na sua envolvente."
+    }
+   ],
+   "confianca": "alta",
+   "notas": "Não é UOPG; incluído por ter exigência de reconversão prévia e índice global de 0,5. Prazo: fim do prazo da legislação específica e, em qualquer caso, 10 anos após a entrada em vigor do regulamento."
+  }
+ ],
+ "lacunas": [
+  "O PDM de Palmela não tem termos de referência por UOPG: só prevê 5 PU futuros (art. 137.º) sem parâmetros próprios, pelo que não existe anexo de UOPG a procurar.",
+  "Regulamento municipal do FMSAU, das compensações pecuniárias e da taxa de infraestruturas (art. 147.º, n.º 3; art. 152.º, n.º 5): não lido; é onde estão os valores monetários.",
+  "Planta de Ordenamento: delimitação do solo urbano e das categorias (Baixa Densidade, Turísticos, VP privados) que ficam fora da UOPG perequativa: não verificada.",
+  "Planos de pormenor mantidos (Quinta do Canastra - Terrim, Museu da Música, Bacelos): parâmetros nos respetivos regulamentos, não lidos. Art. 164.º revoga outros PP (lista não analisada).",
+  "Artigos 62.º (índices H1-H3) e 49.º lidos só para remissões; categorias de espaço não analisadas nesta extração."
+ ],
+ "regra_nivel": "sim só com citação de precedência (precedida de, obrigatoriamente, dependem da prévia, proibidas até, só após), medidas preventivas ou limiar que impõe UE, sem regime transitório aplicável à categoria; recomendada se o instrumento está só previsto/designado, há regime transitório ou discricionariedade; nao se parâmetros fixos sem instrumento pendente. Avaliar por parcela."
+}

@@ -1,0 +1,663 @@
+{
+ "municipio": "sesimbra",
+ "autor": "Claude Sonnet 5.5, 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Sesimbra (RCM 15/98) com a republicação da Declaração 9/2023 (DR 2.ª série n.º 16, 23/1/2023, 8.ª alteração por adaptação ao POC-EO). Para lotes dentro do PP da Zona Norte da Mata de Sesimbra: PP republicado pela Declaração 96/2021 (DR 2.ª série n.º 148, 2/8/2021).",
+  "texto": "/mnt/project-files/prova/legal-sections/9-2023-206417982.json (215 artigos, completo); PP: https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL%2096_2021.pdf; Edital 35/2025: https://www.sesimbra.pt/cmsesimbra/uploads/document/file/18882/edital_35_pdm.pdf"
+ },
+ "notas_gerais": [
+  "Regulamento: PDM de Sesimbra (RCM 15/98) com a republicação da Declaração 9/2023 (8.ª alteração, adaptação ao POC-EO); não encontrada alteração posterior ao regulamento. O PDM é de 1998 e usa classes de espaço anteriores ao DR 15/2015; a revisão está em curso.",
+  "O CRUS de Sesimbra (DGT, 1998, 1/25 000) só diz «Urbano/Urbanizável», «Florestal» ou «Serviços»: as categorias variam por unidade operativa (UOPG) e por subespaço (H0 a H6, U01 a U91, E, T, I, S), que só constam da planta de ordenamento 0.1 e das plantas 1.1/2.1/3.1 à escala 1:10 000. Essas plantas não estão nos factos; a unidade operativa de cada lote foi inferida pela toponímia (geocodificação inversa por coordenadas) e tem de ser confirmada.",
+  "Edital 35/2025 (declaração do art. 199.º n.º 5 do RJIGT): as áreas urbanizáveis do PDM só ficam excecionadas da suspensão do n.º 3 do art. 199.º se constarem das plantas anexas ao edital (não lidas). Para lotes «Urbano/Urbanizável» confirmar se o prédio está excecionado ou suspenso antes de contar qualquer capacidade.",
+  "REN: a camada vazia não prova ausência (sem cobertura vetorial da REN de Sesimbra nos factos): escreve-se «REN por confirmar» e não «sem REN». Servidão aeronáutica e perigosidade de incêndio são condicionantes de parecer, não retiram área.",
+  "Índice de construção (art. 6.º n.º 1, 2)) é STP/área da propriedade situada na classe de espaço (bruto, sem deduzir cedências); caves de estacionamento exigido não contam para a STP (art. 6.º n.º 1, 1) e)). Art. 115.º n.º 3 b): parcelas ≤ 600 m² confinantes com via pública, até 30 m de profundidade, têm parâmetros × 1,7 (não se aplica a nenhum destes lotes, todos > 600 m²).",
+  "O PDM não tem quadro geral de estacionamento: só fixa rácios para H3 (art. 103.º n.º 4, aplicado também a H4, art. 104.º n.º 5, a H5 no art. 81.º e à Quinta do Conde) e para equipamentos específicos. Para H1/H2/serviços o rácio vem de regulamento municipal ou legislação geral, que não foi verificada nesta prova.",
+  "Auditoria 2026-12-18: unidades operativas e subespaços confirmados na planta 0.1 (WMS SNIT) e nas plantas 1.1/2.1 (PDF municipal georreferenciado por quadrícula); faixas do POC lidas nas plantas 0.1A/0.1B (WMS SNIT). As plantas anexas ao Edital 35/2025 não foram encontradas em linha (sítio da Câmara, SNIT, DR)."
+ ],
+ "lotes": [
+  {
+   "id": "sesimbra-p1",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano (CRUS) · Urbano/Urbanizável · espaço U42 (Serra da Azoia), programa conforme H1; categoria CRUS «Não Atribuída»",
+    "fonte": "CRUS fid 15012 (PDM 1998); U42 lido na planta 0.1 do PDM por WMS SNIT (SDISNITWMSPDM1_1511_235_1, camada Planta_de_Ordenamento_-_0_1) com o polígono sobreposto"
+   },
+   "regras": {
+    "resposta": "Espaço U42 (Serra da Azoia): programa conforme H1 (art. 101.º: índice de construção 0,3, 20 fogos/ha), 1 piso (2 só com condições específicas, art. 52.º n.º 2). Sem alvará, só um edifício, em terreno com via pública (art. 115.º n.º 1). Na Faixa de Proteção Costeira da zona terrestre (POC-EO) aplica-se o art. 152.º (art. 52.º n.º 5), que interdita novas edificações.",
+    "artigos": [
+     "52.º n.os 2 e 5",
+     "101.º",
+     "115.º n.os 1 a 3",
+     "152.º n.º 4 a)",
+     "6.º n.º 1, 2)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "POC-EO (planta 0.1B por WMS SNIT): cerca de 2 090 m² em «Área Predominantemente Artificializada» e cerca de 220 m² na Faixa de Proteção Costeira da zona terrestre (art. 152.º n.º 4 a): novas edificações interditas nessa parte); o restante (≈ 1 190 m²) fica fora do limite do POC-EO",
+     "ZEC Arrábida-Espichel (Rede Natura 2000, DR 1/2020): parecer do ICNF/regime de conservação da natureza; não retira área por si (3 500 m²)",
+     "Servidão aeronáutica do radiofarol VOR do Cabo Espichel (DR 12/85) em 3 500 m²: parecer da autoridade aeronáutica sobre alturas; não retira área por si",
+     "Perigosidade de incêndio rural: 733 m² «Média» e 2 767 m² sem classe atribuída na camada; perigosidade de incêndio rural: condicionante de parecer/gestão de combustível, não retira área por si",
+     "Edital 35/2025 (art. 199.º RJIGT): confirmar se este urbanizável está excecionado da suspensão"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN (camada vazia)",
+     "cheias APA (20, 100 e 1000 anos)",
+     "Parque Natural da Arrábida (áreas protegidas SRUP e ICNF vazias)",
+     "AUGI",
+     "servidões rodoviária, ferroviária e elétrica",
+     "defesa militar"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a Carta da REN de Sesimbra no WMS SNIT (SDISNITWMSREN_1511_1, raster digitalizado a preto e branco, sem legenda no serviço) não mostra mancha no lote (indício de ausência, não prova)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (o PU da Lagoa de Albufeira não abrange o lote: 0 de 5 pontos).",
+    "fonte": "SNIT, teste de 5 pontos (planos_snit vazio no lote)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem inventário geográfico de alvarás. O art. 123.º n.º 4 manda respeitar alvarás de loteamento anteriores ao PDM.",
+    "pedir": "Informação sobre alvará de loteamento/informação prévia que abranja o prédio, Câmara Municipal de Sesimbra (DOTU)"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Até 1 050 m² de STP e 7 fogos (0,3 e 20 fogos/ha sobre 3 500 m²), 1 piso (2 se justificado), com a implantação fora dos ≈ 220 m² da Faixa de Proteção Costeira; condicionado a o prédio não estar suspenso pelo Edital 35/2025 (art. 199.º RJIGT).",
+    "calculo": "0,3 × 3 500 = 1 050 m² STP; 20 fogos/ha × 0,35 ha = 7 fogos"
+   },
+   "estacionamento": {
+    "resposta": "O PDM não fixa rácio para H1 (art. 101.º); aplica-se o regulamento municipal/legislação geral (não verificado). Se o espaço fosse H3 seriam 1,5 lugares/fogo no total, 0,5 públicos incluídos.",
+    "artigos": [
+     "101.º (sem rácio)",
+     "103.º n.º 4 (só H3)"
+    ]
+   },
+   "reuniao_camara": "sim (urbanizável sujeito ao Edital 35/2025, cujas plantas não estão publicadas em linha; parte do lote em faixa de proteção costeira)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "52.º n.º 2",
+     "trecho": "Programa: conforme H1 (artigo 101.º); número de pisos: um, só podendo atingir dois quando condições específicas o justifiquem."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "101.º n.os 1 e 2",
+     "trecho": "Densidade habitacional máxima: 20 fogos/ha."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "101.º n.º 2",
+     "trecho": "Índice de construção máximo: 0,3."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "115.º n.º 1",
+     "trecho": "só será permitida a edificação em terreno não constituído através de alvará de loteamento quando ocorrerem, simultaneamente, as seguintes condições"
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "1.º-A n.º 4",
+     "trecho": "aplicam-se cumulativamente com as de uso, ocupação e transformação do solo previstas nos Capítulos III, IV e VII, prevalecendo as mais restritivas"
+    },
+    {
+     "fonte": "Edital 35/2025 (Sesimbra)",
+     "artigo": "único",
+     "trecho": "ficam excecionadas da suspensão prevista no n.º 3 do mesmo artigo, as áreas urbanizáveis do Plano Diretor Municipal de Sesimbra identificadas nas plantas anexas"
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023",
+     "artigo": "152.º n.º 4 a)",
+     "trecho": "são interditas as seguintes atividades: a) Novas edificações, exceto"
+    }
+   ],
+   "duvidas": [
+    "Edital 35/2025: as plantas anexas (planta 0.1 e extratos 1 a 4) não estão no sítio da Câmara nem foram encontradas no SNIT/DR; não se sabe se este urbanizável está excecionado ou suspenso.",
+    "Áreas das faixas do POC-EO medidas por contagem de píxeis no raster (± 10 %).",
+    "REN: carta raster sem legenda."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "classe: U41 a U44 inferido por geocodificação → U42 (Serra da Azoia) lido na planta 0.1 por WMS SNIT",
+     "condicionantes/regras: faixa do POC desconhecida → ≈ 2 090 m² área artificializada e ≈ 220 m² Faixa de Proteção Costeira (planta 0.1B, art. 152.º n.º 4 a))",
+     "capacidade: retirada a alternativa «257 m² só fora do POC»; mantém 1 050 m² e 7 fogos, condicional ao Edital 35/2025"
+    ],
+    "nota": "Arts. 52.º, 101.º, 115.º e 152.º lidos no texto da Declaração 9/2023. Edital 35/2025 lido (1 página); as plantas anexas não foram localizadas."
+   }
+  },
+  {
+   "id": "sesimbra-p2",
+   "tipo": "solo rústico",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo rústico (CRUS) · Espaço Florestal · «Florestal» (PDM 1998); unidade operativa de Alfarim (espaços agrícolas/florestais, art. 59.º) por inferência, alternativa Costa de Sesimbra (art. 21.º)",
+    "fonte": "CRUS fid 15051 (PDM 1998); unidade operativa inferida pela toponímia (Torrões, Rua Praia Moinho de Baixo), a confirmar na planta 0.1"
+   },
+   "regras": {
+    "resposta": "Em Alfarim (arts. 59.º e 112.º a 114.º): só construção de apoio à atividade agroflorestal (índice 0,005, 1 piso) ou empreendimentos turísticos (parcelas ≥ 20 ha); sem construção na REN/RAN e sem aplicação na faixa de proteção costeira. Excecionalmente, habitação própria de população radicada: STP ≤ 0,02 × propriedade e ≤ 150 m², com 10 anos de propriedade (art. 113.º n.º 4). Se o lote estiver na Costa de Sesimbra, art. 21.º n.º 3 g) proíbe construir ou ampliar edificações (salvo recreio e lazer).",
+    "artigos": [
+     "59.º n.os 1, 2 e 4",
+     "112.º",
+     "113.º n.os 1 a 5",
+     "21.º n.º 3 g)",
+     "132.º n.º 4 a)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "POC-ACE (planta 0.1A por WMS SNIT): o lote (875 m²) está todo na Faixa de Proteção Costeira da zona terrestre de proteção: novas edificações interditas (art. 132.º n.º 4 a)); art. 112.º n.º 3 afasta o regime agroflorestal nesta faixa",
+     "ZEC Arrábida-Espichel (Rede Natura 2000, DR 1/2020): parecer do ICNF/regime de conservação da natureza; não retira área por si (875 m²)",
+     "Perigosidade de incêndio rural «Média» em 875 m²: perigosidade de incêndio rural: condicionante de parecer/gestão de combustível, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN (camada vazia)",
+     "cheias APA",
+     "Parque Natural da Arrábida",
+     "servidão aeronáutica",
+     "servidões rodoviária, ferroviária e elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a Carta da REN de Sesimbra no WMS SNIT (SDISNITWMSREN_1511_1, raster digitalizado a preto e branco, sem legenda no serviço) não mostra mancha no lote (indício de ausência, não prova)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (o PU da Lagoa de Albufeira não abrange o lote: 0 de 5 pontos).",
+    "fonte": "SNIT, teste de 5 pontos"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável: em solo rústico não são permitidas operações de loteamento (art. 117.º).",
+    "pedir": "Informação sobre alvará anterior ao PDM, Câmara Municipal de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova: lote inteiro na Faixa de Proteção Costeira do POC-ACE (art. 132.º n.º 4 a)), onde as exceções agroflorestais do art. 113.º também não se aplicam (art. 112.º n.º 3).",
+    "calculo": "proibição; sem índice aplicável"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável: sem habitação corrente admitida; o PDM não fixa rácio para o rústico.",
+    "artigos": []
+   },
+   "reuniao_camara": "recomendada (proibição clara pela faixa de proteção costeira; REN por confirmar)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "113.º n.º 1",
+     "trecho": "Índice de construção máximo: 0,005."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "112.º n.º 3",
+     "trecho": "O disposto no n.º 1 não se aplica nas faixas de proteção costeira da zona terrestre de proteção da orla costeira oeste e nas áreas de proteção da orla costeira sul."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "117.º",
+     "trecho": "Nas restantes classes de espaço em que se divide o concelho não serão permitidas operações de loteamento urbano"
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "21.º n.º 3 g)",
+     "trecho": "Construir ou ampliar edificações, salvo equipamentos de recreio ou lazer"
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023",
+     "artigo": "132.º n.º 4 a)",
+     "trecho": "são interditas as seguintes atividades: a) Novas edificações, exceto"
+    }
+   ],
+   "duvidas": [
+    "REN: carta raster sem legenda.",
+    "Unidade operativa (Alfarim ou Costa de Sesimbra) irrelevante perante a faixa de proteção costeira."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "capacidade: condicional (4 m² apoio / 17,5 m² exceção art. 113.º n.º 4) → nao, 0 m²: lote todo na Faixa de Proteção Costeira do POC-ACE (planta 0.1A por WMS SNIT; art. 132.º n.º 4 a))"
+    ],
+    "nota": "Planta 2.1 georreferenciada: lote fora de qualquer subespaço H; CRUS Florestal confirmado."
+   }
+  },
+  {
+   "id": "sesimbra-p3",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano (CRUS) · Urbano/Urbanizável (PDM 1998); o PP da Zona Norte da Mata de Sesimbra, que abrange o lote, classifica a sua área como solo rural",
+    "fonte": "CRUS fid 15048; PP idigt 1817 (5 de 5 pontos); PP art. 25.º n.º 1"
+   },
+   "regras": {
+    "resposta": "Com PP em vigor (2.ª alteração por adaptação, Decl. 96/2021), o PP prevalece e o PDM só se aplica subsidiariamente (art. 3.º n.º 3 do PP). O PP classifica a área como solo rural (categorias: espaços naturais/agroflorestais, espaços de desenvolvimento turístico, infraestruturas): nos espaços naturais/agroflorestais é proibida qualquer operação urbanística, salvo as «Quintas Ecológicas» P26 a P53 (moradia unifamiliar de habitação patronal, cércea 6,5 m, 800 m² de ocupação) e estruturas de apoio. Os parâmetros por parcela estão no Quadro Síntese de Ocupação, em imagem na planta e no Anexo I. Só se o lote ficasse fora do polígono do PP valeria o PDM (Lagoa/Mata: H1, 0,3, 15 a 20 fogos/ha).",
+    "artigos": [
+     "PP 25.º n.º 1",
+     "PP 27.º a 29.º (esp. 28.º n.os 1 a 3)",
+     "PP 3.º n.º 3",
+     "PDM 101.º (se fora do PP)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN (RCM 15/98) em 264,8 m² (30 % do lote): regime da RAN; o PP art. 7.º n.º 2 refere a RAN da Portaria 1298/93",
+     "ZEC Fernão Ferro/Lagoa de Albufeira (Rede Natura 2000) em 875 m²: parecer do ICNF; o PP art. 7.º n.º 3 identifica o sítio PTCON0054",
+     "Perigosidade de incêndio rural «Alta» em 875 m² (100 %): condicionante de parecer/restrições do regime de defesa da floresta, não retira área por si",
+     "PP: corredores ecológicos (arts. 8.º a 22.º), onde as novas edificações são proibidas salvo estruturas de apoio, a confirmar na cartografia do PGA"
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "Parque Natural da Arrábida",
+     "servidão aeronáutica",
+     "servidões rodoviária, ferroviária e elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a Carta da REN de Sesimbra no WMS SNIT (SDISNITWMSREN_1511_1, raster digitalizado a preto e branco, sem legenda no serviço) mostra mancha em parte do lote (indício de REN, sem legenda para a tipologia)"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Zona Norte da Mata de Sesimbra (Aviso 6004/2012; 1.ª alteração por adaptação Aviso 16043/2019; 2.ª alteração por adaptação Declaração 96/2021): aplica-se a todo o lote e prevalece sobre o PDM nos parâmetros.",
+    "fonte": "SNIT idigt 1817, 5 de 5 pontos; DR 2.ª série n.º 148, 2/8/2021"
+   },
+   "loteamentos": {
+    "resposta": "O PP prevê operação de transformação fundiária própria (art. 48.º, art. 5.º n.º 2 c)); sem inventário de alvarás nos factos.",
+    "pedir": "Quadro Síntese de Ocupação/Planta de Implantação do PP (parcela e parâmetros) e eventuais alvarás, Câmara Municipal de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável sem a parcela do Quadro Síntese do PP: 0 m² de construção nova de habitação se o lote cair em espaço natural/agroflorestal fora das Quintas Ecológicas P26 a P53 (art. 28.º n.º 1 do PP). Os parâmetros das Quintas Ecológicas e dos espaços turísticos só constam da planta (imagem).",
+    "calculo": "sem índice ao prédio no texto do PP"
+   },
+   "estacionamento": {
+    "resposta": "O PP só fixa rácios para turismo, comércio, serviços e equipamentos (art. 68.º); para habitação em Quinta Ecológica não há rácio no texto. Hotelaria 0,75 lugares/quarto; comércio/restauração 4 lugares/100 m²; serviços 5 lugares/100 m².",
+    "artigos": [
+     "PP 68.º"
+    ]
+   },
+   "reuniao_camara": "sim (PP em vigor com parâmetros só em planta, conflito classe CRUS urbano versus solo rural do PP, RAN, perigosidade alta)",
+   "citacoes": [
+    {
+     "fonte": "PP Zona Norte da Mata de Sesimbra, Declaração 96/2021 (republicação)",
+     "artigo": "25.º n.º 1",
+     "trecho": "A área de intervenção do Plano é classificada como solo rural."
+    },
+    {
+     "fonte": "PP Zona Norte da Mata de Sesimbra, Declaração 96/2021 (republicação)",
+     "artigo": "28.º n.º 1",
+     "trecho": "Nos Espaços Naturais/Agroflorestais é proibida a realização de quaisquer operações urbanísticas, com exceção do disposto no presente artigo."
+    },
+    {
+     "fonte": "PP Zona Norte da Mata de Sesimbra, Declaração 96/2021 (republicação)",
+     "artigo": "28.º n.º 3",
+     "trecho": "Cércea máxima: 6,5 m;"
+    },
+    {
+     "fonte": "PP Zona Norte da Mata de Sesimbra, Declaração 96/2021 (republicação)",
+     "artigo": "3.º n.º 3",
+     "trecho": "O PDM é subsidiariamente aplicável em tudo o que não esteja expressamente regulado no PPZNMS"
+    }
+   ],
+   "duvidas": [
+    "O CRUS (derivado do PDM 1998) diz solo urbano e o PP diz solo rural: prevalece o PP, mas conferir se o lote está mesmo dentro do polígono (SNIT: 5 de 5 pontos).",
+    "Quadro Síntese de Ocupação (parcelas P1 a P53) só existe como imagem; não foi lido.",
+    "Unidade operativa de base (Lagoa ou Mata) inferida; só relevante fora do PP.",
+    "REN não verificável."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "condicionantes: REN por confirmar com indício de REN parcial na carta raster do SNIT"
+    ],
+    "nota": "PP Zona Norte da Mata de Sesimbra confirmado em vigor no SNIT (última dinâmica Decl. 96/2021); arts. 25.º n.º 1, 28.º n.os 1 a 5 e 68.º lidos no PDF do SNIT e coincidem com as citações. Quadro Síntese de Ocupação não lido: capacidade «nao» mantida."
+   }
+  },
+  {
+   "id": "sesimbra-p4",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo rústico (CRUS) · Espaço Florestal · «Florestal» (Mata de Sesimbra); no PP da Zona Norte: Espaços Naturais/Agroflorestais (ou espaço de desenvolvimento turístico/infraestrutura, a confirmar na planta)",
+    "fonte": "CRUS fid 15060; PP idigt 1817 (5 de 5 pontos); PP art. 25.º n.º 3"
+   },
+   "regras": {
+    "resposta": "O PP da Zona Norte prevalece: nos Espaços Naturais/Agroflorestais é proibida qualquer operação urbanística, salvo Quintas Ecológicas (P26 a P53, moradia patronal), estruturas de apoio a habitats e edifícios de apoio agrícola/florestal. Em espaço de desenvolvimento turístico só empreendimentos turísticos, equipamentos, comércio e serviços (art. 30.º). Sem o PP seria o art. 67.º do PDM (Mata: apoio agroflorestal 0,001 e sem loteamento nem destaque).",
+    "artigos": [
+     "PP 25.º",
+     "PP 27.º, 28.º n.os 1 a 4",
+     "PP 30.º",
+     "PDM 67.º n.º 3 (subsidiário)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural «Média» (570,9 m²) e «Baixa» (29,1 m²): perigosidade de incêndio rural: condicionante de parecer/gestão de combustível, não retira área por si",
+     "PP: corredores ecológicos (arts. 8.º a 22.º) onde as novas edificações são proibidas salvo estruturas de apoio, a confirmar na cartografia do PGA"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN (camada vazia)",
+     "cheias APA",
+     "POC",
+     "Parque Natural da Arrábida",
+     "ZEC/ZPE (ICNF e SRUP vazias)",
+     "servidão aeronáutica",
+     "servidões rodoviária, ferroviária e elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a camada DGT de Sesimbra veio vazia e o concelho não tem cobertura vetorial da REN nos factos; camada vazia não prova ausência (art. 11.º remete para a planta de condicionantes)"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Pormenor da Zona Norte da Mata de Sesimbra (Aviso 6004/2012; Aviso 16043/2019; Declaração 96/2021): abrange todo o lote e prevalece. O PP da Zona Sul não abrange o lote (0 de 5 pontos).",
+    "fonte": "SNIT idigt 1817 (5/5) e 569 (0/5)"
+   },
+   "loteamentos": {
+    "resposta": "O PDM não permite loteamento ou destaque na Mata fora da legislação turística (art. 67.º n.º 3 b)); no PP a transformação fundiária segue o art. 48.º.",
+    "pedir": "Planta de Implantação e Quadro Síntese do PP, Câmara Municipal de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova de habitação, salvo se o lote integrar uma das Quintas Ecológicas P26 a P53 (parâmetros só na planta). Um lote de 600 m² não tem dimensão para estas parcelas e o art. 28.º n.º 3 c) limita a ocupação a 800 m² por Quinta.",
+    "calculo": "sem índice ao prédio; proibição geral no art. 28.º n.º 1 do PP"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável (habitação não admitida). Rácios do PP só para turismo, comércio, serviços e equipamentos (art. 68.º).",
+    "artigos": [
+     "PP 68.º"
+    ]
+   },
+   "reuniao_camara": "sim (PP com parâmetros só em planta, REN por confirmar em solo rústico)",
+   "citacoes": [
+    {
+     "fonte": "PP Zona Norte da Mata de Sesimbra, Declaração 96/2021 (republicação)",
+     "artigo": "28.º n.º 1",
+     "trecho": "Nos Espaços Naturais/Agroflorestais é proibida a realização de quaisquer operações urbanísticas, com exceção do disposto no presente artigo."
+    },
+    {
+     "fonte": "PP Zona Norte da Mata de Sesimbra, Declaração 96/2021 (republicação)",
+     "artigo": "28.º n.º 3",
+     "trecho": "Área máxima de solo a ocupar com edificações, acessos, estacionamentos e áreas envolventes: 800 m2."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "67.º n.º 3 b)",
+     "trecho": "Loteamento urbano, ou destaque de parcelas, fora do quadro da legislação turística em vigor;"
+    }
+   ],
+   "duvidas": [
+    "Categoria exata do PP no ponto (natural/agroflorestal, turístico ou infraestrutura) só na Planta de Implantação.",
+    "Quadro Síntese de Ocupação não lido (imagem).",
+    "REN não verificável."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "PP Zona Norte (Decl. 96/2021) arts. 25.º, 28.º e 68.º confirmados no PDF do SNIT. A carta raster da REN (WMS SNIT) não mostra mancha no interior do lote (encostada a uma linha); REN continua por confirmar."
+   }
+  },
+  {
+   "id": "sesimbra-p5",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano (CRUS) · Urbano/Urbanizável · espaço U54 (Alfarim - Caixas), subespaço H2; categoria CRUS «Não Atribuída»",
+    "fonte": "CRUS fid 15002; H2 lido na planta 2.1 Alfarim (1:10 000, https://www.sesimbra.pt/cmsesimbra/uploads/document/file/11773/2_1_alfarim.pdf) georreferenciada pela quadrícula de 1 km (Datum Lisboa militar, EPSG:20790; erro estimado ≈ 10-20 m)"
+   },
+   "regras": {
+    "resposta": "U54 (art. 56.º n.º 4): STP total do espaço ≤ 45 ha; subespaço H2 (art. 102.º): índice de construção 0,4, 30 fogos/ha, 2 pisos. Art. 115.º: um só edifício sem alvará, com via pública; valores máximos só em respeito pelas cérceas dominantes.",
+    "artigos": [
+     "56.º n.º 4",
+     "102.º",
+     "115.º n.os 1 a 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural: 128,3 m² «Muito Baixa» e 1 971,7 m² sem classe na camada: perigosidade de incêndio rural: condicionante de parecer/gestão de combustível, não retira área por si",
+     "Edital 35/2025: confirmar se este urbanizável está excecionado da suspensão do art. 199.º n.º 3 do RJIGT"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN (camada vazia)",
+     "cheias APA",
+     "POC",
+     "Parque Natural da Arrábida",
+     "ZEC/ZPE",
+     "servidão aeronáutica",
+     "servidões rodoviária, ferroviária e elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a Carta da REN de Sesimbra no WMS SNIT (SDISNITWMSREN_1511_1, raster digitalizado a preto e branco, sem legenda no serviço) mostra uma faixa linear a atravessar o lote (indício de leito/margem de curso de água em REN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local. O art. 122.º n.º 4 c) prevê plano de urbanização para Alfarim/Caixas, que não consta como publicado nos factos.",
+    "fonte": "SNIT, planos_snit vazio"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem inventário de alvarás (art. 123.º n.º 4 respeita os anteriores).",
+    "pedir": "Informação sobre alvará de loteamento que abranja o prédio, Câmara Municipal de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "840 m² de STP e 6 fogos (H2: 0,4 e 30 fogos/ha sobre 2 100 m²), 2 pisos; só se o prédio estiver excecionado da suspensão pelo Edital 35/2025 e respeitando as cérceas dominantes (art. 115.º n.º 2).",
+    "calculo": "0,4 × 2 100 = 840 m²; 30 × 0,21 = 6,3 → 6 fogos"
+   },
+   "estacionamento": {
+    "resposta": "O PDM não fixa rácio para H2 (o art. 103.º n.º 4 só vale para H3); aplica-se o regulamento municipal ou legislação geral (não verificado). Caves de estacionamento exigido não contam para a STP (art. 6.º n.º 1, 1) e)).",
+    "artigos": [
+     "102.º (sem rácio)",
+     "6.º n.º 1, 1) e)"
+    ]
+   },
+   "reuniao_camara": "sim (subespaço H2/H3 não identificável no CRUS e urbanizável sujeito ao Edital 35/2025)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "102.º n.os 1 e 2",
+     "trecho": "Índice de construção máximo: 0,4."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "103.º n.º 2",
+     "trecho": "Índice de construção máximo: 0,5."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "103.º n.º 4 b)",
+     "trecho": "1,5 lugares/ fogo;"
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "115.º n.º 2",
+     "trecho": "Os parâmetros máximos definidos no número seguinte correspondem a um máximo que só poderá ser atingido em respeito por este princípio."
+    }
+   ],
+   "duvidas": [
+    "Edital 35/2025: plantas anexas não localizadas.",
+    "H2 lido em planta 2.1 georreferenciada por quadrícula (erro ≈ 10-20 m); o lote não fica junto ao limite com H3.",
+    "REN: indício de faixa linear na carta raster."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "classe: H2 ou H3 → H2 (planta 2.1 Alfarim georreferenciada)",
+     "capacidade: 840 m²/6 fogos ou 1 050 m²/8 fogos → 840 m² e 6 fogos (H2), condicional ao Edital 35/2025",
+     "estacionamento: rácio H3 → sem rácio no PDM para H2"
+    ],
+    "nota": "Arts. 56.º, 102.º, 103.º e 115.º lidos na Declaração 9/2023."
+   }
+  },
+  {
+   "id": "sesimbra-p6",
+   "tipo": "atividades económicas",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano (CRUS) · Espaço de Atividades Económicas · «Serviços» (espaços S21/S22, Santana); uso atividades económicas",
+    "fonte": "CRUS fid 14966 (PDM 1998); espaço S21/S22 inferido pela designação «Serviços» e pela toponímia (Caminho Branco, Santana)"
+   },
+   "regras": {
+    "resposta": "Espaços para serviços: comércio e serviços que necessitam de grandes espaços e boa acessibilidade (stands, armazéns grossistas, recolha de camionetas); índice de construção ≤ 0,3 e cércea máxima 6 m. Mantêm-se os núcleos de habitação existentes, sem nova habitação. Indústria transformadora e logística pura não estão previstas nesta classe (o espaço industrial I1/I2 tem índice 0,35, art. 107.º).",
+    "artigos": [
+     "8.º 6)",
+     "41.º n.os 1 e 2",
+     "115.º n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural «Baixa» em 875 m²: perigosidade de incêndio rural: condicionante de parecer/gestão de combustível, não retira área por si"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN (camada vazia)",
+     "cheias APA",
+     "POC",
+     "Parque Natural da Arrábida",
+     "ZEC/ZPE",
+     "servidão aeronáutica",
+     "servidões rodoviária, ferroviária e elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a camada DGT de Sesimbra veio vazia e o concelho não tem cobertura vetorial da REN nos factos; camada vazia não prova ausência (art. 11.º remete para a planta de condicionantes)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (o PP da Zona Sul da Mata não abrange o lote: 0 de 5 pontos).",
+    "fonte": "SNIT idigt 569, 0/5"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem inventário de alvarás (art. 123.º n.º 4).",
+    "pedir": "Informação sobre alvará de loteamento, Câmara Municipal de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "262,5 m² de STP (índice 0,3), cércea 6 m; sem fator 1,7 do art. 115.º n.º 3 b) (só urbano/urbanizável e parcelas ≤ 600 m²). Para uso habitacional: 0 m² (não admitido em S21/S22).",
+    "calculo": "0,3 × 875 = 262,5 m²"
+   },
+   "estacionamento": {
+    "resposta": "O PDM não fixa rácio para S21/S22 (o art. 103.º n.º 4 só vale para H3/H4); aplica-se o regulamento municipal ou legislação geral (não verificado). Caves de estacionamento exigido não contam para a STP.",
+    "artigos": [
+     "6.º n.º 1, 1) e)"
+    ]
+   },
+   "reuniao_camara": "recomendada (espaço S21/S22 inferido sem planta; uso logístico/industrial fora da classe)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "41.º n.º 2 b)",
+     "trecho": "Índice de construção (igual ou menor que) 0,3;"
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "41.º n.º 2 c)",
+     "trecho": "Cércea máxima: 6 m, exceto instalações técnicas devidamente justificadas."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "41.º n.º 2 a)",
+     "trecho": "comércio e serviços, necessitando de grandes espaços e boa acessibilidade, tais como stands de automóveis, armazéns grossistas, recolha de camionetas de transporte público; manter-se-ão os núcleos de habitação existentes"
+    }
+   ],
+   "duvidas": [
+    "Se o lote for outro espaço do concelho com designação «Serviços», o art. 41.º só abrange Santana (S21/S22).",
+    "Estacionamento do uso comercial/serviços: sem rácio no PDM.",
+    "REN não verificável."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Lote no espaço S22 na planta 1.1 Sesimbra/Santana/Zambujal (georreferenciada); art. 41.º lido: índice ≤ 0,3, cércea 6 m: 0,3 × 875 = 262,5 m². Carta raster da REN sem mancha no lote."
+   }
+  },
+  {
+   "id": "sesimbra-p7",
+   "tipo": "urbano com condicionante",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano (CRUS) · Urbano/Urbanizável · espaço U53 (Torrões), subespaço H1 (faixa H1 de Torrões na planta 2.1, com o lote no seu limite); categoria CRUS «Não Atribuída»",
+    "fonte": "CRUS fid 15003 (100 % urbano); H1 de Torrões lido na planta 2.1 Alfarim (1:10 000, https://www.sesimbra.pt/cmsesimbra/uploads/document/file/11773/2_1_alfarim.pdf) georreferenciada pela quadrícula de 1 km (Datum Lisboa militar, EPSG:20790; erro estimado ≈ 10-20 m)"
+   },
+   "regras": {
+    "resposta": "U53 (Torrões, H1): índice 0,3, 20 fogos/ha, 2 pisos; interdita a construção de caves e as soleiras têm de ficar acima da maior cheia conhecida (art. 56.º n.º 3 c)). A RAN abrange 99,98 % do lote e o regime da RAN tem de ser cumprido, pelo que a edificação habitacional só avança com exclusão/utilização não agrícola autorizada.",
+    "artigos": [
+     "56.º n.º 3",
+     "101.º",
+     "115.º n.os 1 a 3",
+     "10.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "RAN (RCM 15/98, «RAN de Sesimbra») em 874,8 m² dos 875 m² (99,98 %): regime geral da RAN (art. 10.º); a edificação habitacional não é admitida sem exclusão ou parecer favorável da entidade regional da RAN",
+     "Perigosidade de incêndio rural: 68,2 m² «Média», 475,4 m² «Baixa» e 331,4 m² sem classe: perigosidade de incêndio rural: condicionante de parecer/gestão de combustível, não retira área por si",
+     "Edital 35/2025: confirmar se este urbanizável está excecionado"
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA (camada vazia, mas o art. 56.º n.º 3 c) trata Torrões como zona de cheia conhecida)",
+     "POC",
+     "Parque Natural da Arrábida",
+     "ZEC/ZPE",
+     "servidão aeronáutica",
+     "servidões rodoviária, ferroviária e elétrica"
+    ],
+    "por_confirmar": [
+     "REN por confirmar: a Carta da REN de Sesimbra no WMS SNIT (SDISNITWMSREN_1511_1, raster digitalizado a preto e branco, sem legenda no serviço) mostra mancha sobre o lote (indício forte de REN, coerente com a cheia do art. 56.º n.º 3 c))"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, planos_snit vazio"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem inventário de alvarás (art. 123.º n.º 4).",
+    "pedir": "Informação sobre alvará de loteamento, Câmara Municipal de Sesimbra"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Teoricamente 262,5 m² de STP e 1 fogo (0,3 e 20 fogos/ha sobre 875 m²), mas com RAN em 99,98 % do lote a capacidade efetiva é 0 m² enquanto a RAN não for desafetada ou o uso aprovado pela entidade competente.",
+    "calculo": "0,3 × 875 = 262,5 m²; 20 × 0,0875 = 1,75 → 1 fogo"
+   },
+   "estacionamento": {
+    "resposta": "O PDM não fixa rácio para H1; aplica-se o regulamento municipal/legislação geral (não verificado). Caves proibidas em Torrões (art. 56.º n.º 3), logo estacionamento à superfície.",
+    "artigos": [
+     "56.º n.º 3 c)"
+    ]
+   },
+   "reuniao_camara": "sim (RAN em quase todo o lote urbano)",
+   "citacoes": [
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "56.º n.º 3 c)",
+     "trecho": "É interdita a construção de caves seja qual for o fim; as cotas de soleira dos edifícios deverão fixar-se acima do nível da maior cheia conhecida."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "101.º n.º 3",
+     "trecho": "Número máximo de pisos: dois."
+    },
+    {
+     "fonte": "PDM de Sesimbra, Declaração 9/2023 (republicação)",
+     "artigo": "10.º",
+     "trecho": "é assinalada na planta de condicionantes e rege-se pela legislação geral aplicável"
+    }
+   ],
+   "duvidas": [
+    "RAN sobre solo urbano: confirmar na planta de condicionantes se o perímetro está excluído da RAN; o texto do PDM não resolve.",
+    "Edital 35/2025: plantas não lidas.",
+    "Lote no limite da faixa H1 de Torrões (planta 2.1 com erro ≈ 10-20 m); o CRUS dá 100 % urbano.",
+    "REN: indício forte na carta raster."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "classe: U53/H1 inferido → U53/H1 confirmado na planta 2.1 georreferenciada (lote no limite da faixa)",
+     "condicionantes: REN por confirmar com indício forte de REN na carta raster do SNIT"
+    ],
+    "nota": "Capacidade teórica 262,5 m² e 1 fogo e efetiva 0 m² com RAN mantidas (arts. 56.º n.º 3 e 101.º lidos)."
+   }
+  }
+ ]
+}

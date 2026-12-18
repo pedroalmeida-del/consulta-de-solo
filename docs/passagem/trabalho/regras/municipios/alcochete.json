@@ -1,0 +1,4645 @@
+{
+ "municipio": "Alcochete",
+ "slug": "alcochete",
+ "versao": {
+  "estado": "base_com_alteracoes_integradas",
+  "texto_usado": "Regulamento do PDM ratificado pela RCM n.º 141/97 (texto de data/legal-sections/141-1997-195831.json, 70 artigos) + art. 20.º-A e Anexo I (Avisos n.º 17956/2018 e n.º 14820/2020) + arts. 36.º-A e 36.º-B (Aviso n.º 15747/2024/2), lidos no texto oficial do DR em 2026-12-16.",
+  "notas": "Não existe republicação do regulamento. As três alterações conhecidas pelo repositório só aditam artigos/anexo e alteram plantas; não mudam a redacção de nenhum artigo de 1997. Os artigos de 1997 ficam com vigência 'por_confirmar' porque não foi feita pesquisa exaustiva de outras alterações, e porque a RCM excluiu de ratificação o art. 41.º, parte dos arts. 42.º e 47.º e a al. a) do n.º 2 do art. 64.º. O preâmbulo e a parte resolutiva da RCM não estão no ficheiro do repositório (só os artigos); foram lidos no DR."
+ },
+ "diploma_base": {
+  "designacao": "Resolução do Conselho de Ministros n.º 141/97 (ratifica o PDM de Alcochete), DR I Série-B, n.º 193, pp. 4349-4363",
+  "data": "1997-08-22",
+  "url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/141-1997-195831",
+  "ficheiro_repo": "data/legal-sections/141-1997-195831.json"
+ },
+ "alteracoes_posteriores": [
+  {
+   "designacao": "Aviso n.º 17956/2018 (DR 2.ª série, 04-12-2018) - alteração pontual, adequação ao RERAE",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/17956-2018-117228431",
+   "efeito": "Adita o art. 20.º-A (regularização de actividades económicas) e o Anexo I com os processos 1 (Baluarte) e 2 (Hortícolas Saturnino); altera plantas de ordenamento e de condicionantes nesses polígonos. Não altera outros artigos.",
+   "integrada_no_texto_usado": true
+  },
+  {
+   "designacao": "Aviso n.º 14820/2020 (DR 2.ª série, 28-09-2020) - alteração RERAE",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/14820-2020-143886396",
+   "efeito": "Nova redacção do Anexo I: altera as disposições do processo 1 (Baluarte: uso do logradouro como área impermeabilizada, em RAN) e adita o processo 3 (Alirações). Não altera outros artigos.",
+   "integrada_no_texto_usado": true
+  },
+  {
+   "designacao": "Aviso n.º 15747/2024/2 (DR 2.ª série, n.º 146, 30-07-2024) - alteração simplificada, reclassificação de solo rústico em urbano",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/15747-2024-873782733",
+   "efeito": "Adita os arts. 36.º-A (identificação e utilizações dos Espaços Urbanos de Atividades Económicas UAE1 e UAE2) e 36.º-B (regime de edificabilidade); altera a planta de ordenamento em 6 áreas (Pinheiro da Cruz, Pinheiro do Marco, Brasileiro, Batel, Vale Figueira, Passil/Fonte da Senhora). Revoga disposições incompatíveis sem as identificar.",
+   "integrada_no_texto_usado": true
+  },
+  {
+   "designacao": "Aviso n.º 26638/2026/2 (DR 2.ª série, 27-10-2026) - alteração do PP de Expansão da Área de Indústria, Comércio e Serviços do Passil",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/26638-2026-1186534832",
+   "efeito": "Não altera o regulamento do PDM. O art. 32.º do PP afasta, na área do plano, as normas do PDM relativas a montado de sobro (condicionantes), qualificação como espaço agrícola e REN. Parâmetros por lote no PP (não lidos em detalhe).",
+   "integrada_no_texto_usado": false
+  },
+  {
+   "designacao": "Aviso n.º 10603/2026/2 (DR 2.ª série, 08-05-2026) - Regulamento Municipal de Urbanização e Edificação (RMUE)",
+   "url": "https://diariodarepublica.pt/dr/detalhe/aviso/10603-2026-1114075686",
+   "efeito": "Não é alteração do PDM. Art. 42.º: 1 lugar de estacionamento por unidade habitacional acrescida, com dispensa e compensação. Só foi lido o art. 42.º.",
+   "integrada_no_texto_usado": null
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "parcela",
+   "definicao_resumida": "Terreno não resultante de loteamento, marginado por via pública e susceptível de construção ou de loteamento.",
+   "base_de_area": "parcela",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "lote",
+   "definicao_resumida": "Terreno marginado por arruamento, destinado à construção, resultante de loteamento licenciado.",
+   "base_de_area": "lote",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "densidade habitacional",
+   "definicao_resumida": "Número de fogos por hectare de uma parcela susceptível de loteamento.",
+   "base_de_area": "bruta",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "superfície de pavimento",
+   "definicao_resumida": "Soma das superfícies brutas de todos os pisos acima e abaixo do solo (incluindo escadas e elevadores), excluindo terraços descobertos, estacionamento colectivo ou em cave, serviços técnicos em cave, galerias exteriores públicas, espaços públicos cobertos e sótãos não habitáveis.",
+   "base_de_area": "n/d",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "índice de utilização bruto",
+   "definicao_resumida": "Superfície de pavimento / superfície total da parcela a lotear; se marginada por arruamento público, inclui metade do arruamento.",
+   "base_de_area": "bruta",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "índice de utilização líquido",
+   "definicao_resumida": "Superfície de pavimento / superfície total da parcela ou lote.",
+   "base_de_area": "parcela",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "índice de ocupação",
+   "definicao_resumida": "Superfície de ocupação (projecção zenital, sem varandas e platibandas) / área total da parcela ou lote.",
+   "base_de_area": "parcela",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "índice volumétrico",
+   "definicao_resumida": "Quociente entre o volume ocupado pela construção 'referido à superfície de pavimento' e a área da parcela ou lote (redacção ambígua).",
+   "base_de_area": "parcela",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "área utilizável",
+   "definicao_resumida": "Área susceptível de integrar os lotes privados edificáveis, excluindo espaços livres públicos, arruamentos, estacionamento público, equipamentos e áreas verdes.",
+   "base_de_area": "líquida",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "índice de impermeabilização",
+   "definicao_resumida": "Área impermeabilizada (edifícios, vias, passeios, estacionamentos, piscinas e demais obras) / superfície total da parcela.",
+   "base_de_area": "parcela",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "cércea",
+   "definicao_resumida": "Dimensão vertical contada da cota média do terreno no alinhamento da fachada até à linha superior do beirado, platibanda ou guarda do terraço.",
+   "base_de_area": "n/d",
+   "artigo": "9.º"
+  },
+  {
+   "termo": "área bruta de construção",
+   "definicao_resumida": "Não definida no art. 9.º; usada no estacionamento (63.º) e nas cedências (67.º), onde se excluem as caves exclusivamente de estacionamento.",
+   "base_de_area": "n/d",
+   "artigo": "63.º, n.º 1; 67.º, n.º 6"
+  }
+ ],
+ "regras": [
+  {
+   "id": "uca-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UCA - núcleo antigo da vila de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbano consolidado - Núcleo antigo de Alcochete"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "altura_maxima_m": {
+     "valor": null,
+     "texto": "Não pode ultrapassar a cércea máxima dos edifícios confinantes (sem valor numérico).",
+     "artigo": "31.º, n.º 3"
+    }
+   },
+   "regra_morfologica": "Preenchimento de parcelas livres e remodelação/ampliação admitidos desde que se integrem de forma harmoniosa no conjunto, respeitando a morfologia e a volumetria da envolvente; cércea limitada pela dos edifícios confinantes.",
+   "excecoes": [
+    {
+     "texto": "Demolição para substituição só depois de licenciada a nova construção, salvo ruína iminente comprovada por vistoria ou manutenção inconveniente.",
+     "artigo": "31.º, n.º 2"
+    },
+    {
+     "texto": "Os 'regulamentos de ocupação específicos' do n.º 1 não têm previsão legal e não podem alterar o PDM (preâmbulo da RCM 141/97).",
+     "artigo": "RCM 141/97, preâmbulo"
+    },
+    {
+     "texto": "Estacionamento: o art. 63.º, n.º 2, exclui expressamente o UCA dos rácios do PDM; aplica-se o RMUE (1 lugar por unidade habitacional acrescida, com dispensa possível no núcleo antigo).",
+     "artigo": "63.º, n.º 2; RMUE (Aviso 10603/2026/2), art. 42.º"
+    }
+   ],
+   "depende_de": [
+    "PP do núcleo antigo (se existir)",
+    "cércea dos edifícios confinantes (levantamento)",
+    "património classificado e zonas de proteção (art. 66.º)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Não há índice nem número de pisos; a capacidade resulta da cércea dos confinantes e da integração morfológica.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Regra puramente morfológica em centro histórico; cércea, alinhamento, profundidade e demolição dependem de apreciação municipal.",
+   "artigos": [
+    "31.º, n.os 1 a 3",
+    "29.º",
+    "30.º"
+   ],
+   "citacao": "respeitando a morfologia e a volumetria da zona envolvente, não podendo ultrapassar a cércea máxima dos edifícios confinantes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uca",
+    "avaliacao": "certa",
+    "diferenca": "Sem diferença de fundo; acrescentadas as regras de demolição e a nota de estacionamento."
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc1-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC1 - restante vila de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbano consolidado -  Alcochete"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número de pisos igual ou inferior ao dos edifícios confinantes, com o máximo de 4 pisos.",
+     "artigo": "32.º, n.º 5, al. a)",
+     "condicao": "Parcela já existente ou resultante de destaque; sem PU/PP."
+    },
+    "altura_maxima_m": {
+     "valor": 13,
+     "texto": "Cércea máxima = n.º máximo de pisos x 3 + 1 m (4 x 3 + 1 = 13 m).",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado por cálculo da fórmula do art. 20.º, n.º 2; o limite efectivo é o dos pisos dos confinantes."
+    },
+    "afastamento_frente_m": {
+     "valor": null,
+     "texto": "Garantir os alinhamentos estabelecidos pelas construções existentes ou fixados pela Câmara Municipal.",
+     "artigo": "32.º, n.º 5, al. b)"
+    }
+   },
+   "regra_morfologica": "Pisos limitados pelos edifícios confinantes e alinhamentos pelas construções existentes. O regulamento não fixa índice, profundidade nem número de fogos para a parcela isolada.",
+   "excecoes": [
+    {
+     "texto": "Quatro pisos mais um (o primeiro destinado a estacionamento) onde foram conferidos direitos de construção nesse sentido.",
+     "artigo": "32.º, n.º 5, al. a)"
+    },
+    {
+     "texto": "Edifícios de comércio, serviços e equipamentos num único piso: cércea máxima de 7 m; altura superior para equipamentos técnicos justificados.",
+     "artigo": "20.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "PU/PP (se existir: PP eficazes que prevalecem na respetiva área (catálogo do repositório: Quebrada Norte, Quebrada Sul, Quinta do Flamingo, Quinta dos Barris, Cerrado da Praia, Envolvente ao Quartel da GNR, Canto do Pinheiro))",
+    "n.º de pisos dos edifícios confinantes",
+    "alinhamento fixado pela Câmara",
+    "ligação obrigatória às redes públicas de água e esgotos"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só há teto de pisos (e cércea derivada). Sem índice de utilização ou ocupação para a parcela isolada, os m² e fogos dependem da implantação admitida (alinhamentos, logradouro, RGEU) e não se calculam só com a área.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar pisos dos confinantes a considerar, alinhamento e eventuais direitos anteriores; reunião recomendável quando os confinantes têm alturas diferentes ou não existem.",
+   "artigos": [
+    "32.º, n.os 1, 3 e 5",
+    "20.º, n.º 2",
+    "29.º",
+    "30.º"
+   ],
+   "citacao": "Número de pisos: igual ou inferior ao número de pisos dos edifícios confinantes, com o máximo de quatro pisos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc1 ; index.html:lpContextInputs (kind alcocheteUC, linha 6278) e linha 6304",
+    "avaliacao": "certa",
+    "diferenca": "Código e regra coincidem com o texto (teto 4 pisos). Acrescentada a cércea derivada do art. 20.º, n.º 2, e a obrigação de alinhamento."
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc1-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC1 - restante vila de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbano consolidado -  Alcochete"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "texto": "Índice de utilização bruto <= 0,5 (superfície de pavimento / superfície total da parcela a lotear, incluindo metade do arruamento público marginal).",
+     "artigo": "32.º, n.º 4, al. d)",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "texto": "Densidade máxima: 50 fogos/ha da parcela a lotear.",
+     "artigo": "32.º, n.º 4, al. c)"
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número máximo de pisos: 4.",
+     "artigo": "32.º, n.º 4, al. e)"
+    },
+    "altura_maxima_m": {
+     "valor": 13,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 13 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 5000,
+     "texto": "Parcela a lotear com área maior ou igual a 5000 m2 e articulação com o tecido consolidado; ou área menor que 5000 m2 se contígua aos espaços construídos, mantendo morfologia e tipologias sempre que o IUB médio local seja inferior ao máximo.",
+     "artigo": "32.º, n.º 4, als. a) e b)",
+     "condicao": "Não é um mínimo absoluto: a al. b) admite parcelas menores com condições morfológicas."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Parcela < 5000 m2: manter a morfologia e as tipologias dos espaços construídos contíguos quando o IUB médio aí verificado for inferior ao máximo do regulamento (o índice efectivo pode ficar abaixo de 0,5).",
+     "artigo": "32.º, n.º 4, al. b)"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "área de metade do arruamento marginal (para a base do IUB)",
+    "cedências do art. 67.º",
+    "estacionamento do art. 63.º",
+    "redes públicas de água e esgotos"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = (área da parcela + metade do arruamento público marginal) x 0,5; fogos máx. = área (ha) x 50. Falta a área do arruamento, o arredondamento dos fogos não está fixado e as cedências/estacionamento reduzem a área de lotes.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Articulação com o tecido consolidado, cedências/compensações e, abaixo de 5000 m2, o índice médio local a respeitar.",
+   "artigos": [
+    "32.º, n.os 3 e 4",
+    "9.º (definições)",
+    "20.º, n.º 2",
+    "63.º",
+    "67.º"
+   ],
+   "citacao": "Índice de utilização bruto: =< 0,5",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc1 ; index.html:lpAlcUC/lpAlcLot/lpAlcLotView (linhas 6517-6560)",
+    "avaliacao": "certa",
+    "diferenca": "Índice 0,5, densidade 50 e 4 pisos coincidem com o código. Acrescentados limiar de 5000 m2, cércea derivada e cedências."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc1-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC1 - restante vila de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbano consolidado -  Alcochete"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.7,
+     "texto": "Índice de utilização bruto <= 0,7 nos PU/PP a elaborar.",
+     "artigo": "32.º, n.º 2, al. b)",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "texto": "Densidade máxima: 50 fogos/ha.",
+     "artigo": "32.º, n.º 2, al. a)"
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número máximo de pisos: quatro, com excepção das áreas em que foram conferidos direitos de construção de quatro pisos mais um (...) e de edifícios de referência (...) máximo de seis pisos.",
+     "artigo": "32.º, n.º 2, al. c)"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Infra-estruturas, estacionamento e cedências podem ser dispensados da aplicação integral quando a conformação do tecido urbano existente a torne manifestamente impossível.",
+     "artigo": "32.º, n.º 2, als. d) e e)"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "São limites dirigidos ao plano, não a um prédio; não se aplicam a parcela isolada nem a loteamento sem plano.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Só relevante se houver plano em elaboração ou em vigor para a área.",
+   "artigos": [
+    "32.º, n.º 2"
+   ],
+   "citacao": "Os planos de urbanização e de pormenor a elaborar ficam sujeitos às seguintes regras cumulativas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc1",
+    "avaliacao": "certa",
+    "diferenca": "Valores de PU/PP coincidem; acrescentada a excepção de pisos."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc2-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC2 - Samouco",
+   "designacoes_crus": [
+    "Espaço urbano consolidado - Samouco"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número de pisos igual ou inferior ao dos edifícios confinantes, com o máximo de 3 pisos.",
+     "artigo": "33.º, n.º 5, al. a)",
+     "condicao": "Parcela já existente ou resultante de destaque; sem PU/PP."
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = n.º máximo de pisos x 3 + 1 m (3 x 3 + 1 = 10 m).",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado por cálculo da fórmula do art. 20.º, n.º 2; o limite efectivo é o dos pisos dos confinantes."
+    },
+    "afastamento_frente_m": {
+     "valor": null,
+     "texto": "Garantir os alinhamentos estabelecidos pelas construções existentes ou fixados pela Câmara Municipal.",
+     "artigo": "33.º, n.º 5, al. b)"
+    }
+   },
+   "regra_morfologica": "Pisos limitados pelos edifícios confinantes e alinhamentos pelas construções existentes. O regulamento não fixa índice, profundidade nem número de fogos para a parcela isolada.",
+   "excecoes": [
+    {
+     "texto": "Edifícios de comércio, serviços e equipamentos num único piso: cércea máxima de 7 m; altura superior para equipamentos técnicos justificados.",
+     "artigo": "20.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "PU/PP (se existir)",
+    "n.º de pisos dos edifícios confinantes",
+    "alinhamento fixado pela Câmara",
+    "ligação obrigatória às redes públicas de água e esgotos"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só há teto de pisos (e cércea derivada). Sem índice de utilização ou ocupação para a parcela isolada, os m² e fogos dependem da implantação admitida (alinhamentos, logradouro, RGEU) e não se calculam só com a área.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar pisos dos confinantes a considerar, alinhamento e eventuais direitos anteriores; reunião recomendável quando os confinantes têm alturas diferentes ou não existem.",
+   "artigos": [
+    "33.º, n.os 1, 3 e 5",
+    "20.º, n.º 2",
+    "29.º",
+    "30.º"
+   ],
+   "citacao": "Número de pisos: igual ou inferior ao número de pisos dos edifícios confinantes, com o máximo de três pisos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc2 ; index.html:lpContextInputs (kind alcocheteUC, linha 6278) e linha 6304",
+    "avaliacao": "certa",
+    "diferenca": "Código e regra coincidem com o texto (teto 3 pisos). Acrescentada a cércea derivada do art. 20.º, n.º 2, e a obrigação de alinhamento."
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc2-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC2 - Samouco",
+   "designacoes_crus": [
+    "Espaço urbano consolidado - Samouco"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.4,
+     "texto": "Índice de utilização bruto <= 0,4 (superfície de pavimento / superfície total da parcela a lotear, incluindo metade do arruamento público marginal).",
+     "artigo": "33.º, n.º 4, al. d)",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 40,
+     "texto": "Densidade máxima: 40 fogos/ha da parcela a lotear.",
+     "artigo": "33.º, n.º 4, al. c)"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: 3.",
+     "artigo": "33.º, n.º 4, al. e)"
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 10 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 5000,
+     "texto": "Parcela a lotear com área maior que 5000 m2 e articulação com o tecido consolidado; ou área menor que 5000 m2 se contígua aos espaços construídos, mantendo morfologia e tipologias sempre que o IUB médio local seja inferior ao máximo.",
+     "artigo": "33.º, n.º 4, als. a) e b)",
+     "condicao": "Não é um mínimo absoluto: a al. b) admite parcelas menores com condições morfológicas."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Parcela < 5000 m2: manter a morfologia e as tipologias dos espaços construídos contíguos quando o IUB médio aí verificado for inferior ao máximo do regulamento (o índice efectivo pode ficar abaixo de 0,4).",
+     "artigo": "33.º, n.º 4, al. b)"
+    },
+    {
+     "texto": "Lacuna literal: a al. a) exige área 'maior que 5000 m2' e a al. b) 'menor que 5000 m2'; a parcela com exactamente 5000 m2 não está prevista.",
+     "artigo": "33.º, n.º 4, als. a) e b)"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "área de metade do arruamento marginal (para a base do IUB)",
+    "cedências do art. 67.º",
+    "estacionamento do art. 63.º",
+    "redes públicas de água e esgotos"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = (área da parcela + metade do arruamento público marginal) x 0,4; fogos máx. = área (ha) x 40. Falta a área do arruamento, o arredondamento dos fogos não está fixado e as cedências/estacionamento reduzem a área de lotes.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Articulação com o tecido consolidado, cedências/compensações e, abaixo de 5000 m2, o índice médio local a respeitar.",
+   "artigos": [
+    "33.º, n.os 3 e 4",
+    "9.º (definições)",
+    "20.º, n.º 2",
+    "63.º",
+    "67.º"
+   ],
+   "citacao": "Índice de utilização bruto: =< 0,4",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc2 ; index.html:lpAlcUC/lpAlcLot/lpAlcLotView (linhas 6517-6560)",
+    "avaliacao": "certa",
+    "diferenca": "Índice 0,4, densidade 40 e 3 pisos coincidem com o código. Acrescentados limiar de 5000 m2, cércea derivada e cedências."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc2-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC2 - Samouco",
+   "designacoes_crus": [
+    "Espaço urbano consolidado - Samouco"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de utilização bruto <= 0,6 nos PU/PP a elaborar.",
+     "artigo": "33.º, n.º 2, al. b)",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 40,
+     "texto": "Densidade máxima: 40 fogos/ha.",
+     "artigo": "33.º, n.º 2, al. a)"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: três, com excepção de edifícios de referência na imagem e composição urbanas, que poderão ter, pontualmente, o máximo de quatro pisos.",
+     "artigo": "33.º, n.º 2, al. c)"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Infra-estruturas, estacionamento e cedências podem ser dispensados da aplicação integral quando a conformação do tecido urbano existente a torne manifestamente impossível.",
+     "artigo": "33.º, n.º 2, als. d) e e)"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "São limites dirigidos ao plano, não a um prédio; não se aplicam a parcela isolada nem a loteamento sem plano.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Só relevante se houver plano em elaboração ou em vigor para a área.",
+   "artigos": [
+    "33.º, n.º 2"
+   ],
+   "citacao": "Os planos de urbanização e de pormenor a elaborar ficam sujeitos às seguintes regras cumulativas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc2",
+    "avaliacao": "certa",
+    "diferenca": "Valores de PU/PP coincidem; acrescentada a excepção de pisos."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc3-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC3 - São Francisco",
+   "designacoes_crus": [
+    "Espaço urbano consolidado -  São Francisco"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número de pisos igual ou inferior ao dos edifícios confinantes, com o máximo de 3 pisos.",
+     "artigo": "34.º, n.º 5, al. a)",
+     "condicao": "Parcela já existente ou resultante de destaque; sem PU/PP."
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = n.º máximo de pisos x 3 + 1 m (3 x 3 + 1 = 10 m).",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado por cálculo da fórmula do art. 20.º, n.º 2; o limite efectivo é o dos pisos dos confinantes."
+    },
+    "afastamento_frente_m": {
+     "valor": null,
+     "texto": "Garantir os alinhamentos estabelecidos pelas construções existentes ou fixados pela Câmara Municipal.",
+     "artigo": "34.º, n.º 5, al. b)"
+    }
+   },
+   "regra_morfologica": "Pisos limitados pelos edifícios confinantes e alinhamentos pelas construções existentes. O regulamento não fixa índice, profundidade nem número de fogos para a parcela isolada.",
+   "excecoes": [
+    {
+     "texto": "Edifícios de comércio, serviços e equipamentos num único piso: cércea máxima de 7 m; altura superior para equipamentos técnicos justificados.",
+     "artigo": "20.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "PU/PP (se existir)",
+    "n.º de pisos dos edifícios confinantes",
+    "alinhamento fixado pela Câmara",
+    "ligação obrigatória às redes públicas de água e esgotos"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só há teto de pisos (e cércea derivada). Sem índice de utilização ou ocupação para a parcela isolada, os m² e fogos dependem da implantação admitida (alinhamentos, logradouro, RGEU) e não se calculam só com a área.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar pisos dos confinantes a considerar, alinhamento e eventuais direitos anteriores; reunião recomendável quando os confinantes têm alturas diferentes ou não existem.",
+   "artigos": [
+    "34.º, n.os 1, 3 e 5",
+    "20.º, n.º 2",
+    "29.º",
+    "30.º"
+   ],
+   "citacao": "Número de pisos: igual ou inferior ao número de pisos dos edifícios confinantes, com o máximo de três pisos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc3 ; index.html:lpContextInputs (kind alcocheteUC, linha 6278) e linha 6304",
+    "avaliacao": "certa",
+    "diferenca": "Código e regra coincidem com o texto (teto 3 pisos). Acrescentada a cércea derivada do art. 20.º, n.º 2, e a obrigação de alinhamento."
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc3-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC3 - São Francisco",
+   "designacoes_crus": [
+    "Espaço urbano consolidado -  São Francisco"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.3,
+     "texto": "Índice de utilização bruto <= 0,3 (superfície de pavimento / superfície total da parcela a lotear, incluindo metade do arruamento público marginal).",
+     "artigo": "34.º, n.º 4, al. d)",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 35,
+     "texto": "Densidade máxima: 35 fogos/ha da parcela a lotear.",
+     "artigo": "34.º, n.º 4, al. c)"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: 3.",
+     "artigo": "34.º, n.º 4, al. e)"
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 10 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 5000,
+     "texto": "Parcela a lotear com área maior ou igual a 5000 m2 e articulação com o tecido consolidado; ou área menor que 5000 m2 se contígua aos espaços construídos, mantendo morfologia e tipologias sempre que o IUB médio local seja inferior ao máximo.",
+     "artigo": "34.º, n.º 4, als. a) e b)",
+     "condicao": "Não é um mínimo absoluto: a al. b) admite parcelas menores com condições morfológicas."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Parcela < 5000 m2: manter a morfologia e as tipologias dos espaços construídos contíguos quando o IUB médio aí verificado for inferior ao máximo do regulamento (o índice efectivo pode ficar abaixo de 0,3).",
+     "artigo": "34.º, n.º 4, al. b)"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "área de metade do arruamento marginal (para a base do IUB)",
+    "cedências do art. 67.º",
+    "estacionamento do art. 63.º",
+    "redes públicas de água e esgotos"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = (área da parcela + metade do arruamento público marginal) x 0,3; fogos máx. = área (ha) x 35. Falta a área do arruamento, o arredondamento dos fogos não está fixado e as cedências/estacionamento reduzem a área de lotes.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Articulação com o tecido consolidado, cedências/compensações e, abaixo de 5000 m2, o índice médio local a respeitar.",
+   "artigos": [
+    "34.º, n.os 3 e 4",
+    "9.º (definições)",
+    "20.º, n.º 2",
+    "63.º",
+    "67.º"
+   ],
+   "citacao": "Índice de utilização bruto: =< 0,3",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc3 ; index.html:lpAlcUC/lpAlcLot/lpAlcLotView (linhas 6517-6560)",
+    "avaliacao": "certa",
+    "diferenca": "Índice 0,3, densidade 35 e 3 pisos coincidem com o código. Acrescentados limiar de 5000 m2, cércea derivada e cedências."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uc3-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano consolidado",
+   "subcategoria": "UC3 - São Francisco",
+   "designacoes_crus": [
+    "Espaço urbano consolidado -  São Francisco"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [
+     "actividades terciárias",
+     "indústria não poluidora compatível com habitação (art. 30.º)",
+     "armazéns sem grandes movimentações de cargas",
+     "turismo",
+     "equipamentos"
+    ],
+    "interditos": [
+     "armazenagem de produtos perigosos (art. 30.º, n.º 2)"
+    ],
+    "artigo": "29.º, n.º 2; 30.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "texto": "Índice de utilização bruto <= 0,5 nos PU/PP a elaborar.",
+     "artigo": "34.º, n.º 2, al. b)",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 35,
+     "texto": "Densidade máxima: 35 fogos/ha.",
+     "artigo": "34.º, n.º 2, al. a)"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: três.",
+     "artigo": "34.º, n.º 2, al. c)"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Infra-estruturas, estacionamento e cedências podem ser dispensados da aplicação integral quando a conformação do tecido urbano existente a torne manifestamente impossível.",
+     "artigo": "34.º, n.º 2, als. d) e e)"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "São limites dirigidos ao plano, não a um prédio; não se aplicam a parcela isolada nem a loteamento sem plano.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Só relevante se houver plano em elaboração ou em vigor para a área.",
+   "artigos": [
+    "34.º, n.º 2"
+   ],
+   "citacao": "Os planos de urbanização e de pormenor a elaborar ficam sujeitos às seguintes regras cumulativas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uc3",
+    "avaliacao": "certa",
+    "diferenca": "Valores de PU/PP coincidem; acrescentada a excepção de pisos."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "un-alvara",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano não consolidado",
+   "subcategoria": "UN - Passil (área com alvará de loteamento)",
+   "designacoes_crus": [
+    "Espaço urbano não consolidado"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação, comércio, serviços, indústria e equipamentos, conforme o alvará",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "35.º, n.º 2"
+   },
+   "parametros": {},
+   "regra_morfologica": "Aplicam-se as regras do alvará de loteamento em vigor (lote a lote).",
+   "depende_de": [
+    "alvará de loteamento do Passil (número e quadro de lotes)",
+    "PP do Passil Norte / PP de Expansão da Área de Indústria, Comércio e Serviços do Passil, se a parcela estiver na sua área"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Os parâmetros são os do alvará, que o PDM não reproduz.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Pedir o alvará e respectivos aditamentos; reunião só se o lote não constar ou houver alteração pretendida.",
+   "artigos": [
+    "35.º, n.os 1 e 2"
+   ],
+   "citacao": "a construção e a ampliação de edifícios (...) seguirão as regras estabelecidas no referido alvará",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#un",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "un-alteracao-alvara",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano não consolidado",
+   "subcategoria": "UN - Passil (alteração ao alvará)",
+   "designacoes_crus": [
+    "Espaço urbano não consolidado"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação, comércio, serviços, indústria e equipamentos",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "35.º, n.º 3"
+   },
+   "parametros": {
+    "densidade_fogos_ha": {
+     "valor": 3,
+     "texto": "Densidade máxima: três fogos/ha.",
+     "artigo": "35.º, n.º 3, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.1,
+     "texto": "Índice de utilização bruto <= 0,1.",
+     "artigo": "35.º, n.º 3, al. b)",
+     "tipo": "bruto"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois.",
+     "artigo": "35.º, n.º 3, al. c)"
+    },
+    "altura_maxima_m": {
+     "valor": null,
+     "texto": "A fórmula pisos x 3 + 1 do art. 20.º, n.º 2, refere 'espaços urbanos e urbanizáveis de expansão'; aplicada daria 7 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Aplicabilidade ao UN por confirmar (o artigo diz 'espaços urbanos')."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "alvará em vigor",
+    "deliberação de alteração do alvará"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Só se aplica à alteração do alvará (operação de loteamento), sobre a área do loteamento e não sobre um lote.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Alteração de alvará exige procedimento próprio e confirmação da base de área.",
+   "artigos": [
+    "35.º, n.º 3"
+   ],
+   "citacao": "A alteração ao alvará de loteamento em vigor (...) fica sujeita às seguintes regras cumulativas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#un",
+    "avaliacao": "certa",
+    "diferenca": "3 fogos/ha, IUB 0,10 e 2 pisos coincidem."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ur1-passil",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano a reestruturar",
+   "subcategoria": "UR1 - núcleo antigo do Passil",
+   "designacoes_crus": [
+    "Espaço urbano a reestruturar - Núcleo antigo do Passil"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "36.º, n.º 3"
+   },
+   "parametros": {},
+   "regra_morfologica": "Construção e ampliação sujeitas às regras de plano de reconversão urbanística que valorize e preserve o conjunto edificado. O PDM não fixa regime transitório para o UR1.",
+   "excecoes": [
+    {
+     "texto": "O 'plano de reconversão urbanística' deve reconduzir-se a uma figura de plano municipal (preâmbulo da RCM 141/97).",
+     "artigo": "RCM 141/97, preâmbulo"
+    }
+   ],
+   "depende_de": [
+    "plano de reconversão urbanística / PP do núcleo antigo do Passil (existência por confirmar)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem parâmetros no PDM; tudo depende de plano cuja existência não está confirmada no repositório.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Sem plano aprovado não há regra numérica; é preciso saber como a Câmara aprecia pedidos entretanto.",
+   "artigos": [
+    "36.º, n.os 1 a 3"
+   ],
+   "citacao": "ficam sujeitas às regras estabelecidas em plano de reconversão urbanística",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ur1",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ur2-macas-terroal",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano a reestruturar",
+   "subcategoria": "UR2 - Maçãs e Terroal (AUGI)",
+   "designacoes_crus": [
+    "Espaço urbano a reestruturar - Maçãs e Terroal",
+    "Espaço urbano a reestruturar - Maçãs e Terroal/Fonte da Senhora"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação, comércio, serviços, indústria e equipamentos",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "36.º, n.º 4"
+   },
+   "parametros": {},
+   "regra_morfologica": "Regras fixadas em plano de reconversão urbanística promovido nos termos da Lei n.º 91/95 (AUGI).",
+   "depende_de": [
+    "título de reconversão da AUGI (alvará de loteamento ou PP) e respectivo quadro de lotes",
+    "para a designação composta: confirmar na planta se o prédio está em UR2 ou UR3"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Parâmetros no título de reconversão da AUGI, não no PDM.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Confirmar estado da reconversão da AUGI e parâmetros do lote.",
+   "artigos": [
+    "36.º, n.os 1, 2 e 4"
+   ],
+   "citacao": "ficam sujeitas às regras estabelecidas em plano de reconversão urbanística, a promover nos termos da Lei n.º 91/95",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ur2 e #ur2-ur3",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ur3-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano a reestruturar",
+   "subcategoria": "UR3 - Fonte da Senhora",
+   "designacoes_crus": [
+    "Espaço urbano a reestruturar - Maçãs e Terroal/Fonte da Senhora"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "habitação, comércio, serviços, indústria e equipamentos",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "36.º, n.os 6 e 7"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois.",
+     "artigo": "36.º, n.º 7, al. a)",
+     "condicao": "Parcela existente ou resultante de destaque; até à aprovação de plano de reconversão."
+    },
+    "afastamento_frente_m": {
+     "valor": null,
+     "texto": "Alinhamentos estabelecidos pelas construções existentes ou fixados pela Câmara Municipal.",
+     "artigo": "36.º, n.º 7, al. b)"
+    }
+   },
+   "regra_morfologica": "Dois pisos e alinhamento pelas construções existentes; sem índice para a parcela isolada.",
+   "depende_de": [
+    "confirmar na planta de ordenamento se o prédio é UR3 (a designação CRUS junta UR2 e UR3)",
+    "PP da Quinta de Paço de Arcos - Fonte da Senhora, se abrangido",
+    "plano de reconversão urbanística, se aprovado",
+    "redes públicas de água e esgotos"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só teto de 2 pisos; sem índice nem fogos, e a designação CRUS não distingue UR2 de UR3.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "A designação cartográfica é composta (UR2/UR3); é preciso confirmar a subcategoria e o alinhamento.",
+   "artigos": [
+    "36.º, n.os 5 e 7"
+   ],
+   "citacao": "Número máximo de pisos: dois",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ur2-ur3",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava confirmar a subcategoria; faltavam os 2 pisos e alinhamentos do n.º 7."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ur3-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbano a reestruturar",
+   "subcategoria": "UR3 - Fonte da Senhora",
+   "designacoes_crus": [
+    "Espaço urbano a reestruturar - Maçãs e Terroal/Fonte da Senhora"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "habitação, comércio, serviços, indústria e equipamentos",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "36.º, n.os 6 e 7"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.3,
+     "texto": "Índice de utilização bruto: 0,3 (o texto não diz '=<').",
+     "artigo": "36.º, n.º 6, al. a)",
+     "tipo": "bruto"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois.",
+     "artigo": "36.º, n.º 6, al. b)"
+    },
+    "afastamento_frente_m": {
+     "valor": null,
+     "texto": "Alinhamentos das construções existentes ou fixados pela Câmara.",
+     "artigo": "36.º, n.º 6, al. c)"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Não é fixada densidade de fogos nem área mínima da parcela a lotear.",
+     "artigo": "36.º, n.º 6"
+    }
+   ],
+   "depende_de": [
+    "subcategoria UR3 confirmada na planta",
+    "inexistência de plano de reconversão",
+    "metade do arruamento marginal (base do IUB)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP = (área + metade do arruamento marginal) x 0,3, mas só se confirmado que o prédio é UR3; sem limite de fogos no artigo.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Subcategoria e leitura do índice ('0,3' sem '=<') a confirmar.",
+   "artigos": [
+    "36.º, n.os 5 e 6"
+   ],
+   "citacao": "Índice de utilização bruto: 0,3",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ur2-ur3",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltava o IUB 0,3 e os 2 pisos do loteamento em UR3."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "uae-edificabilidade",
+   "classe_solo": "urbano",
+   "categoria": "Espaço Urbano de Atividades Económicas",
+   "subcategoria": "UAE1 (Batel, Brasileiro, Passil/Fonte da Senhora) e UAE2 (Pinheiro da Cruz, Pinheiro do Marco, Vale Figueira)",
+   "designacoes_crus": [
+    "Espaço Urbano de Atividades Económicas - UAE1",
+    "Espaço Urbano de Atividades Económicas - UAE2",
+    "Espaços Urbanos de Atividades Económicas-UAE1"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "actividades industriais, armazenagem ou logística e serviços de apoio, ou portos secos",
+    "compativeis": [],
+    "interditos": [
+     "novos edifícios destinados a habitação (36.º-B, n.º 9)",
+     "em UAE1: novas actividades não compatíveis com o uso residencial (36.º-A, n.º 3)"
+    ],
+    "artigo": "36.º-A; 36.º-B, n.º 9"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.75,
+     "texto": "Índice de impermeabilização (máx.): 0.75, para lotes ou parcelas.",
+     "artigo": "36.º-B, n.º 1 (quadro)",
+     "tipo": "parcela"
+    },
+    "indice_ocupacao": {
+     "valor": 0.5,
+     "texto": "Índice de ocupação (máx.): 0.5 (superfície de ocupação / área total da parcela ou lote).",
+     "artigo": "36.º-B, n.º 1 (quadro)",
+     "tipo": "parcela"
+    },
+    "indice_volumetrico": {
+     "valor": 8,
+     "texto": "Índice volumétrico (máx.): 8. O quadro não indica unidade; pela definição do art. 9.º lê-se m3/m2 de parcela ou lote.",
+     "artigo": "36.º-B, n.º 1 (quadro); 9.º",
+     "tipo": "parcela",
+     "condicao": "Unidade m3/m2 inferida da definição, não escrita no quadro."
+    },
+    "altura_maxima_m": {
+     "valor": 20,
+     "texto": "Altura de fachada (máx.): 20 m.",
+     "artigo": "36.º-B, n.º 1 (quadro)"
+    },
+    "afastamento_frente_m": {
+     "valor": 10,
+     "texto": "Afastamento mínimo frontal aos limites do lote ou parcela: 10 m. Nas parcelas confinantes com a M502 e a M1004: 20,00 m ao eixo da via.",
+     "artigo": "36.º-B, n.os 2 e 3"
+    },
+    "afastamento_lateral_m": {
+     "valor": 5,
+     "texto": "Afastamento mínimo lateral: 5 m.",
+     "artigo": "36.º-B, n.º 2"
+    },
+    "afastamento_tardoz_m": {
+     "valor": 5,
+     "texto": "Afastamento mínimo de tardoz: 5 m.",
+     "artigo": "36.º-B, n.º 2"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "Área verde mínima de 10 % do lote ou parcela (parâmetro do quadro, não é cedência); cedências pelo capítulo VI (indústria: 20 m²/100 m² abc verdes)",
+     "unidade": "% / m²",
+     "artigo": "36.º-B, n.os 1 e 11; 67.º, n.º 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "Indústria: 10 m²/100 m² abc (capítulo VI)",
+     "unidade": "m²",
+     "artigo": "36.º-B, n.º 11; 67.º, n.º 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Afastamentos: excepção para construções em banda ou geminadas, parcelas contíguas a parcelas já construídas (afastamentos semelhantes) e casos aceites pela Câmara com acesso e segurança contra incêndio.",
+     "artigo": "36.º-B, n.º 2"
+    },
+    {
+     "texto": "20 m ao eixo da M502/M1004 não se aplica a portarias ou instalações técnicas.",
+     "artigo": "36.º-B, n.º 3"
+    },
+    {
+     "texto": "Regularização de actividades já instaladas: podem manter-se parâmetros actuais superiores aos do quadro, com condições cumulativas.",
+     "artigo": "36.º-B, n.º 7"
+    },
+    {
+     "texto": "Alteração, reconversão ou substituição de edifícios existentes sem agravamento dos parâmetros verificados.",
+     "artigo": "36.º-B, n.º 8"
+    },
+    {
+     "texto": "Obrigatória avaliação de riscos (sísmico, incêndio rural, matérias perigosas) e verificação de sobreiros/azinheiras e afastamentos a linhas de água.",
+     "artigo": "36.º-B, n.os 12 e 13"
+    }
+   ],
+   "depende_de": [
+    "PP de Expansão da Área de Indústria, Comércio e Serviços do Passil / PP do Passil Norte, se abrangido (quadro por lote)",
+    "alvará de loteamento (Batel), se for lote",
+    "ligação obrigatória às redes públicas",
+    "servidões (sobreiro, linhas de água)",
+    "medidas preventivas do novo aeroporto (por confirmar o perímetro)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Implantação máx. = área x 0,5; volume máx. = área x 8; impermeabilização máx. = área x 0,75; verde mín. = área x 0,10. Não há índice de utilização: a área de construção depende do pé-direito/pisos dentro do volume e dos 20 m de fachada, e dos afastamentos.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar a unidade do índice volumétrico, afastamentos aceites e, em UAE1, a compatibilidade da actividade com o uso residencial.",
+   "artigos": [
+    "36.º-A, n.os 1 a 3",
+    "36.º-B, n.os 1 a 13",
+    "9.º",
+    "63.º, n.º 3",
+    "67.º, n.º 4"
+   ],
+   "citacao": "ficam sujeitas, cumulativamente, aos parâmetros definidos no quadro seguinte, para lotes ou parcelas",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 15747/2024/2 (DR 2.ª série, n.º 146, 30-07-2024)",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#uae ; index.html:lpUseReview (linhas 6401-6406), lpUaeExample/lpUaeBreakdown (linhas 6463-6500)",
+    "avaliacao": "certa",
+    "diferenca": "Todos os valores coincidem com o quadro lido no DR. A unidade 'm3/m2' do índice volumétrico é inferida (o quadro só diz '8'). Acrescentado o afastamento de 20 m ao eixo da M502/M1004."
+   },
+   "regra_morfologica": ""
+  },
+  {
+   "id": "rerae-horticolas-saturnino",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de Atividades Económicas (polígono RERAE n.º 2)",
+   "subcategoria": "Hortícolas Saturnino, Lda. - CM 1004 (Estrada Real), Pinheiro do Marco",
+   "designacoes_crus": [
+    "Empresa: Hortícolas Saturnino L.da"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "actividade económica regularizada no âmbito do RERAE",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "20.º-A"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 4264,
+     "texto": "Área de construção total: 4264,00 m2; área de implantação total: 4197,00 m2.",
+     "artigo": "Anexo I, processo 2"
+    },
+    "indice_ocupacao": {
+     "valor": 0.35,
+     "texto": "Índice de ocupação total final: 0,35 (afecto à área da parcela inicial, sem cedências).",
+     "artigo": "Anexo I, processo 2",
+     "tipo": "parcela"
+    },
+    "indice_volumetrico": {
+     "valor": 2.12,
+     "texto": "Índice volumétrico: 2,12 m3/m2; volumetria total 25.518,00 m3.",
+     "artigo": "Anexo I, processo 2",
+     "tipo": "parcela"
+    },
+    "altura_maxima_m": {
+     "valor": 7.87,
+     "texto": "Cércea máxima: 7,87 m.",
+     "artigo": "Anexo I, processo 2"
+    },
+    "afastamento_frente_m": {
+     "valor": 10,
+     "texto": "Afastamento mínimo da construção ao eixo da via de acesso (EM1004): 10,00 m.",
+     "artigo": "Anexo I, processo 2"
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada (implantação + pavimentos exteriores): 10.638,00 m2 (valor absoluto, não índice).",
+     "artigo": "Anexo I, processo 2"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "Valores totais e fechados para o estabelecimento; não transferíveis para outros prédios. Sujeitos ao estrito cumprimento das condições da conferência decisória.",
+     "artigo": "20.º-A, n.os 1 e 2"
+    }
+   ],
+   "depende_de": [
+    "acta/deliberação da conferência decisória RERAE (processo LE.10/13)",
+    "polígono de coordenadas do Anexo I",
+    "eventual sobreposição com UAE2 (Pinheiro do Marco) desde 2024"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Os valores são totais do estabelecimento já fixados; não há cálculo por área.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se se pretender ampliar além dos totais ou invocar o regime UAE2 de 2024.",
+   "artigos": [
+    "20.º-A",
+    "Anexo I, processo 2"
+   ],
+   "citacao": "Índice de ocupação total final: 0,35 (afeto à área da parcela inicial, sem cedências)",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 17956/2018 (art. 20.º-A e Anexo I), redacção do Anexo I pelo Aviso n.º 14820/2020",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rerae-horticolas",
+    "avaliacao": "certa",
+    "diferenca": "Coincide; acrescentados índice volumétrico 2,12, afastamento 10 m ao eixo da EM1004 e área impermeabilizada."
+   },
+   "regra_morfologica": "",
+   "cedencias": []
+  },
+  {
+   "id": "rerae-baluarte",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Atividades Industriais (polígono RERAE n.º 1)",
+   "subcategoria": "Baluarte, Lda. (Saica Natur) - Parque Industrial do Batel, n.º 31",
+   "designacoes_crus": [
+    "Baluarte, L.da — Sociedade de Recolha e recuperação de desperdicio"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "actividade económica regularizada no âmbito do RERAE",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "20.º-A"
+   },
+   "parametros": {},
+   "regra_morfologica": "Admite-se apenas a utilização do logradouro como área impermeabilizada afecta à actividade industrial, com pré-tratamento das águas pluviais potencialmente contaminadas; não são fixados parâmetros de construção.",
+   "excecoes": [
+    {
+     "texto": "Solos sujeitos ao regime da RAN; em conformidade com o Despacho n.º 4675/2017.",
+     "artigo": "Anexo I, processo 1 (redacção de 2020)"
+    }
+   ],
+   "depende_de": [
+    "conferência decisória RERAE (processo 430/2001 - 450.10.30.00272.2014)",
+    "polígono de coordenadas do Anexo I",
+    "RAN"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem parâmetros de edificabilidade; regime de uso do logradouro.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Qualquer construção nova fora do admitido exige enquadramento próprio.",
+   "artigos": [
+    "20.º-A",
+    "Anexo I, processo 1"
+   ],
+   "citacao": "é admissível a utilização do espaço de logradouro como área impermeabilizada afeta à atividade industrial",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 14820/2020 (nova redacção do processo 1 do Anexo I)",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rerae-baluarte",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": []
+  },
+  {
+   "id": "rerae-aliracoes",
+   "classe_solo": "rustico",
+   "categoria": "Espaço de Atividades Industriais (polígono RERAE n.º 3)",
+   "subcategoria": "Alirações, Rações para Animais, SA - EN118, Quinta do Passil",
+   "designacoes_crus": [
+    "Alirações, Rações para Animais, SA."
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "actividade económica regularizada no âmbito do RERAE",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "20.º-A"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": 3003.8,
+     "texto": "Área de construção total: 3003,80 m2; área de implantação total: 3003,80 m2.",
+     "artigo": "Anexo I, processo 3"
+    },
+    "indice_utilizacao": {
+     "valor": 0.15,
+     "texto": "Índice líquido total final: 0,15.",
+     "artigo": "Anexo I, processo 3",
+     "tipo": "liquido"
+    },
+    "indice_volumetrico": {
+     "valor": 1.44,
+     "texto": "Índice volumétrico: 1,44 m3/m2; volumetria total (existente) 28.260,00 m3.",
+     "artigo": "Anexo I, processo 3",
+     "tipo": "parcela"
+    },
+    "altura_maxima_m": {
+     "valor": 25,
+     "texto": "Cércea máx. (parcial - torre silo existente): 25.00 m.",
+     "artigo": "Anexo I, processo 3",
+     "condicao": "Só para a torre-silo existente; não é cércea geral."
+    },
+    "indice_impermeabilizacao": {
+     "valor": null,
+     "texto": "Área impermeabilizada exterior (existente): 3.129,00 m2 (valor absoluto).",
+     "artigo": "Anexo I, processo 3"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "Valores totais do estabelecimento; não transferíveis.",
+     "artigo": "20.º-A, n.os 1 e 2"
+    }
+   ],
+   "depende_de": [
+    "conferência decisória RERAE de 06-11-2019 (processo 633/SIR, DRAP-LVT)",
+    "polígono de coordenadas do Anexo I"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Totais fechados do estabelecimento.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só para ampliação além dos totais.",
+   "artigos": [
+    "20.º-A",
+    "Anexo I, processo 3"
+   ],
+   "citacao": "Índice líquido total final: 0,15",
+   "confianca": "alta",
+   "vigencia": "confirmada",
+   "versao_artigo": "Aviso n.º 14820/2020",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rerae-aliracoes",
+    "avaliacao": "certa",
+    "diferenca": "Coincide; acrescentado índice volumétrico 1,44."
+   },
+   "regra_morfologica": "",
+   "cedencias": []
+  },
+  {
+   "id": "rl1-parcelas-edificadas",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de recreio e lazer",
+   "subcategoria": "RL1 - Alcochete (secas de bacalhau, praia dos Moinhos)",
+   "designacoes_crus": [
+    "Espaço de recreio e lazer - Alcochete"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "usos públicos de recreio e lazer, ou de carácter turístico",
+    "compativeis": [],
+    "interditos": [
+     "operações de loteamento"
+    ],
+    "artigo": "49.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Em parcelas já edificadas: áreas de implantação e cérceas não superiores às existentes.",
+   "depende_de": [
+    "ZPE do estuário do Tejo (DL 280/94 e regime que lhe sucedeu)",
+    "levantamento do existente"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limite = o existente (implantação e cércea); exige levantamento.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Zona de Protecção Especial; intervenção sujeita a pareceres (ICNF).",
+   "artigos": [
+    "49.º",
+    "50.º, n.º 1"
+   ],
+   "citacao": "manter-se-ão obrigatoriamente áreas de implantação e cérceas não superiores às existentes",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rl1",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só remetia para consulta; o art. 50.º fixa a manutenção de implantação e cércea."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "rl1-parcela-nao-edificada",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de recreio e lazer",
+   "subcategoria": "RL1 - única parcela não edificada (17 500 m2, extremo nascente)",
+   "designacoes_crus": [
+    "Espaço de recreio e lazer - Alcochete"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "usos públicos de recreio e lazer, ou de carácter turístico",
+    "compativeis": [],
+    "interditos": [
+     "operações de loteamento"
+    ],
+    "artigo": "49.º, n.º 1"
+   },
+   "parametros": {
+    "indice_impermeabilizacao": {
+     "valor": 0.25,
+     "texto": "Índice de impermeabilização <= 0,25.",
+     "artigo": "50.º, n.º 2, al. a)",
+     "tipo": "parcela"
+    },
+    "indice_utilizacao": {
+     "valor": 0.2,
+     "texto": "Índice de utilização bruto <= 0,2.",
+     "artigo": "50.º, n.º 2, al. b)",
+     "tipo": "bruto"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois, ou 6,5 m de cércea.",
+     "artigo": "50.º, n.º 2, al. c)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "6,5 m de cércea.",
+     "artigo": "50.º, n.º 2, al. c)"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "Aplica-se apenas à 'única parcela não edificada (com a área de 17500 m2)' identificada no artigo.",
+     "artigo": "50.º, n.º 2"
+    }
+   ],
+   "depende_de": [
+    "identificação da parcela de 17 500 m2 na planta",
+    "ZPE do estuário do Tejo",
+    "redes públicas"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Só para a parcela específica: 17 500 x 0,2 = 3 500 m2 de superfície de pavimento (se a base bruta for a parcela), impermeabilização até 4 375 m2.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Parcela singular em ZPE; confirmar se ainda está por edificar e os usos admitidos.",
+   "artigos": [
+    "50.º, n.º 2",
+    "49.º, n.os 1 e 2"
+   ],
+   "citacao": "Na única parcela não edificada (com a área de 17500 m2), localizada no extremo nascente do espaço de recreio e lazer RL1",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rl1",
+    "avaliacao": "incompleta",
+    "diferenca": "Faltavam os parâmetros do n.º 2 (0,25 / 0,2 / 2 pisos ou 6,5 m)."
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "rl2-samouco",
+   "classe_solo": "urbano",
+   "categoria": "Espaço de recreio e lazer",
+   "subcategoria": "RL2 - Samouco (PP 4 do Samouco, Quinta da Praia)",
+   "designacoes_crus": [
+    "Espaço de recreio e lazer - Samouco"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "usos públicos de recreio e lazer, ou de carácter turístico",
+    "compativeis": [],
+    "interditos": [
+     "operações de loteamento"
+    ],
+    "artigo": "49.º, n.º 1"
+   },
+   "parametros": {},
+   "regra_morfologica": "Qualquer intervenção respeita os usos e regras do Plano de Pormenor 4 do Samouco; novo PP não pode densificar.",
+   "depende_de": [
+    "Plano de Pormenor PP4 do Samouco (regulamento e planta de síntese)",
+    "ZPE do estuário do Tejo"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Parâmetros no PP4, não no PDM.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Pedir o PP4; reunião se o PP não tiver regulamento legível.",
+   "artigos": [
+    "49.º",
+    "51.º"
+   ],
+   "citacao": "qualquer intervenção respeitará obrigatoriamente os usos e as regras de ocupação naquele estabelecidos",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rl2",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "cultural-barroca-dalva",
+   "classe_solo": "urbano",
+   "categoria": "Espaço cultural",
+   "subcategoria": "Barroca de Alva",
+   "designacoes_crus": [
+    "Espaço cultural - Barroca d'Alva"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "habitação, comércio, serviços e equipamentos, e indústria cinematográfica",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "52.º, n.º 3"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois, ou 6,5 m de cércea.",
+     "artigo": "52.º, n.º 3, al. b)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "6,5 m de cércea; altura superior para equipamentos técnicos justificados.",
+     "artigo": "52.º, n.º 3, al. b)"
+    }
+   },
+   "regra_morfologica": "Construção e ampliação precedidas de estudo de conjunto; manter as características arquitectónicas existentes. Sem índice.",
+   "depende_de": [
+    "estudo de conjunto",
+    "ZPE do estuário do Tejo (DL 280/94)",
+    "núcleo de desenvolvimento turístico T1 - Barroca de Alva (PP obrigatório para operações turísticas, arts. 55.º e 56.º)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só pisos/cércea; exige estudo de conjunto prévio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Estudo de conjunto e ZPE.",
+   "artigos": [
+    "52.º"
+   ],
+   "citacao": "devem ser precedidas de estudo de conjunto, sujeito às seguintes regras cumulativas",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#cultural",
+    "avaliacao": "certa",
+    "diferenca": "A regra dizia 'estudo global'; o texto diz 'estudo de conjunto'."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "militar",
+   "classe_solo": "urbano",
+   "categoria": "Espaço militar",
+   "subcategoria": "Base Aérea do Montijo (parte no concelho de Alcochete)",
+   "designacoes_crus": [
+    "Espaço militar"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "uso militar",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "53.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "O artigo apenas identifica o espaço; não fixa regime de edificabilidade.",
+   "depende_de": [
+    "entidade militar / servidão aérea e militar"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem regime no PDM.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Domínio militar; não é espaço para operações particulares.",
+   "artigos": [
+    "53.º",
+    "10.º, n.º 1, als. n) e o)"
+   ],
+   "citacao": "corresponde ao espaço ocupado pela Base Aérea do Montijo no concelho de Alcochete",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#militar",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue1-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE1 - a sul de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Alcochete",
+    "Espaço urbanizável de expansão - Alcochete/São Francisco"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.8,
+     "texto": "Índice de utilização bruto <= 0,8.",
+     "artigo": "40.º, n.º 2",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "texto": "Densidade máxima: 50 fogos/ha.",
+     "artigo": "40.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número máximo de pisos: quatro, com excepção de edifícios de referência (pontualmente até seis).",
+     "artigo": "40.º, n.º 2"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Área utilizável (lotes privados) máxima: 40 % da área do plano. Pelo menos 10 % da área de construção para comércio e serviços.",
+     "artigo": "40.º, n.º 2"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limites dirigidos ao plano; não aplicáveis directamente a um prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de plano e do estatuto actual do solo urbanizável.",
+   "artigos": [
+    "40.º, n.os 1 e 2",
+    "38.º"
+   ],
+   "citacao": "Área utilizável máxima: 40%",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue1-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE1 - a sul de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Alcochete",
+    "Espaço urbanizável de expansão - Alcochete/São Francisco"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "texto": "Índice de utilização bruto <= 0,5.",
+     "artigo": "40.º, n.º 3",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 50,
+     "texto": "Densidade habitacional máxima: 50 fogos/ha.",
+     "artigo": "40.º, n.º 3"
+    },
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número máximo de pisos: 4.",
+     "artigo": "40.º, n.º 3"
+    },
+    "altura_maxima_m": {
+     "valor": 13,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 13 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 30000,
+     "texto": "Parcela a lotear com área maior ou igual a 30000 m2 e articulação com o tecido consolidado; ou menor, se contígua aos espaços construídos, mantendo morfologia e tipologias quando o IUB médio local for inferior ao máximo.",
+     "artigo": "40.º, n.º 3, als. a) e b)",
+     "condicao": "Não é mínimo absoluto."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "metade do arruamento marginal (base do IUB)",
+    "redes públicas",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP = (área + metade do arruamento marginal) x 0,5 e fogos = ha x 50, mas só depois de confirmada a subcategoria UE e que o regime do solo urbanizável continua aplicável.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Subcategoria UE não identificável pela designação CRUS e solo urbanizável transitório.",
+   "artigos": [
+    "40.º, n.º 3",
+    "9.º",
+    "20.º, n.º 2",
+    "63.º",
+    "67.º"
+   ],
+   "citacao": "Índice de utilização bruto: =< 0,5",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue1-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE1 - a sul de Alcochete",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Alcochete",
+    "Espaço urbanizável de expansão - Alcochete/São Francisco"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 4,
+     "texto": "Número de pisos idêntico ao das áreas construídas contíguas, com o máximo de 4 pisos.",
+     "artigo": "40.º, n.º 4, al. d)"
+    },
+    "altura_maxima_m": {
+     "valor": 13,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 13 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    }
+   },
+   "regra_morfologica": "Condições cumulativas: A dimensão da parcela não permita o loteamento; A parcela seja contígua e se articule com áreas construídas, mantendo as tipologias existentes; A construção tenha frente para arruamento pavimentado e infra-estruturado com redes públicas de água, esgoto e electricidade. Sem índice para a parcela isolada.",
+   "depende_de": [
+    "parcela existente ou resultante de destaque",
+    "contiguidade com áreas construídas",
+    "arruamento pavimentado e infra-estruturado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só teto de pisos e condições de admissibilidade; sem índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Admissibilidade (contiguidade, impossibilidade de loteamento) e estatuto do solo urbanizável dependem de apreciação municipal.",
+   "artigos": [
+    "40.º, n.º 4"
+   ],
+   "citacao": "Número de pisos: idêntico ao das áreas construídas contíguas, com o máximo de quatro pisos",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue2-nao-ratificado",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE2 - a nascente de Alcochete e a norte da EN 119",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Alcochete"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": null,
+     "texto": "O art. 41.º previa IUB <= 0,8, 50 fogos/ha e 4 pisos em PP obrigatório, mas o artigo e a área foram excluídos de ratificação.",
+     "artigo": "41.º; RCM 141/97, n.º 2"
+    }
+   },
+   "regra_morfologica": "Área e artigo excluídos de ratificação: mantém-se o uso actual e as regras do DL 280/94 (ZPE do estuário do Tejo) até plano de gestão da ZPE ou alteração do PDM.",
+   "depende_de": [
+    "confirmar na planta se o polígono CRUS 'Espaço urbanizável de expansão - Alcochete' corresponde ao UE1 ou ao UE2",
+    "ZPE do estuário do Tejo"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Norma não ratificada; não produz edificabilidade.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Estatuto jurídico da área excluída de ratificação tem de ser esclarecido pela Câmara/CCDR.",
+   "artigos": [
+    "41.º",
+    "RCM 141/97, n.º 2"
+   ],
+   "citacao": "Excluir de ratificação as áreas identificadas na planta de ordenamento por «espaço urbanizável de expansão UE2»",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (a regra #ue só diz 'confirmar ratificação')",
+    "avaliacao": "nova",
+    "diferenca": "A exclusão de ratificação do art. 41.º não estava registada."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue3-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE3 - a sudeste de Alcochete e a nordeste de São Francisco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Alcochete/São Francisco",
+    "Espaço urbanizável de expansão - São Francisco/Alcochete"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.35,
+     "texto": "Índice de utilização bruto <= 0,35.",
+     "artigo": "42.º, n.º 2",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 25,
+     "texto": "Densidade máxima: 25 fogos/ha.",
+     "artigo": "42.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois, excepto estabelecimentos hoteleiros (até três).",
+     "artigo": "42.º, n.º 2"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Área utilizável (lotes privados) máxima: 40 % da área do plano.",
+     "artigo": "42.º, n.º 2"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)",
+    "novos loteamentos obrigatoriamente precedidos de PP (42.º, n.º 1)",
+    "faixa a norte da EN 119 excluída de ratificação (RCM 141/97, n.º 3)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limites dirigidos ao plano; não aplicáveis directamente a um prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de plano e do estatuto actual do solo urbanizável.",
+   "artigos": [
+    "42.º, n.os 1 e 2",
+    "38.º"
+   ],
+   "citacao": "Área utilizável máxima: 40%",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue3-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE3 - a sudeste de Alcochete e a nordeste de São Francisco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Alcochete/São Francisco",
+    "Espaço urbanizável de expansão - São Francisco/Alcochete"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número de pisos idêntico ao das áreas construídas contíguas, com o máximo de 2 pisos.",
+     "artigo": "42.º, n.º 3, al. c)"
+    },
+    "altura_maxima_m": {
+     "valor": 7,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 7 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    }
+   },
+   "regra_morfologica": "Condições cumulativas: A parcela seja contígua e se articule com áreas construídas, mantendo as tipologias existentes; A construção tenha frente para arruamento pavimentado e infra-estruturado com redes públicas de água, esgoto e electricidade. Sem índice para a parcela isolada.",
+   "depende_de": [
+    "parcela existente ou resultante de destaque",
+    "contiguidade com áreas construídas",
+    "arruamento pavimentado e infra-estruturado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)",
+    "novos loteamentos obrigatoriamente precedidos de PP (42.º, n.º 1)",
+    "faixa a norte da EN 119 excluída de ratificação (RCM 141/97, n.º 3)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só teto de pisos e condições de admissibilidade; sem índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Admissibilidade (contiguidade, impossibilidade de loteamento) e estatuto do solo urbanizável dependem de apreciação municipal.",
+   "artigos": [
+    "42.º, n.º 3"
+   ],
+   "citacao": "Número de pisos: idêntico ao das áreas construídas contíguas, com o máximo de dois pisos",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue4-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE4 - a poente do Samouco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Samouco"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de utilização bruto <= 0,6.",
+     "artigo": "43.º, n.º 2",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 40,
+     "texto": "Densidade máxima: 40 fogos/ha.",
+     "artigo": "43.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: três, com excepção de edifícios de referência (pontualmente até quatro).",
+     "artigo": "43.º, n.º 2"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Área utilizável (lotes privados) máxima: 40 % da área do plano. Pelo menos 10 % da área de construção para comércio e serviços.",
+     "artigo": "43.º, n.º 2"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)",
+    "PP da Zona Poente do Samouco - Terra Nova, se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limites dirigidos ao plano; não aplicáveis directamente a um prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de plano e do estatuto actual do solo urbanizável.",
+   "artigos": [
+    "43.º, n.os 1 e 2",
+    "38.º"
+   ],
+   "citacao": "Área utilizável: 40%",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue4-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE4 - a poente do Samouco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Samouco"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.4,
+     "texto": "Índice de utilização bruto <= 0,4.",
+     "artigo": "43.º, n.º 3",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 40,
+     "texto": "Densidade habitacional máxima: 40 fogos/ha.",
+     "artigo": "43.º, n.º 3"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: 3.",
+     "artigo": "43.º, n.º 3"
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 10 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 10000,
+     "texto": "Parcela a lotear com área maior ou igual a 10000 m2 e articulação com o tecido consolidado; ou menor, se contígua aos espaços construídos, mantendo morfologia e tipologias quando o IUB médio local for inferior ao máximo.",
+     "artigo": "43.º, n.º 3, als. a) e b)",
+     "condicao": "Não é mínimo absoluto."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "metade do arruamento marginal (base do IUB)",
+    "redes públicas",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)",
+    "PP da Zona Poente do Samouco - Terra Nova, se abrangido"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP = (área + metade do arruamento marginal) x 0,4 e fogos = ha x 40, mas só depois de confirmada a subcategoria UE e que o regime do solo urbanizável continua aplicável.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Subcategoria UE não identificável pela designação CRUS e solo urbanizável transitório.",
+   "artigos": [
+    "43.º, n.º 3",
+    "9.º",
+    "20.º, n.º 2",
+    "63.º",
+    "67.º"
+   ],
+   "citacao": "Índice máximo de utilização bruto: =< 0,4",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue4-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE4 - a poente do Samouco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Samouco"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número de pisos idêntico ao das áreas construídas contíguas, com o máximo de 3 pisos.",
+     "artigo": "43.º, n.º 4, al. d)"
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 10 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    }
+   },
+   "regra_morfologica": "Condições cumulativas: A dimensão da parcela não permita o loteamento; A parcela seja contígua e se articule com áreas construídas, mantendo as tipologias existentes; A construção tenha frente para arruamento pavimentado e infra-estruturado com redes públicas de água, esgoto e electricidade. Sem índice para a parcela isolada.",
+   "depende_de": [
+    "parcela existente ou resultante de destaque",
+    "contiguidade com áreas construídas",
+    "arruamento pavimentado e infra-estruturado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)",
+    "PP da Zona Poente do Samouco - Terra Nova, se abrangido"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só teto de pisos e condições de admissibilidade; sem índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Admissibilidade (contiguidade, impossibilidade de loteamento) e estatuto do solo urbanizável dependem de apreciação municipal.",
+   "artigos": [
+    "43.º, n.º 4"
+   ],
+   "citacao": "Número de pisos: idêntico ao das áreas construídas contíguas, com o máximo de três pisos",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue5-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE5 - a nascente do Samouco (regime do UE4 com máximo de 2 pisos)",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Samouco"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.6,
+     "texto": "Índice de utilização bruto <= 0,6.",
+     "artigo": "43.º e 44.º, n.º 2",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 40,
+     "texto": "Densidade máxima: 40 fogos/ha.",
+     "artigo": "43.º e 44.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois (art. 44.º).",
+     "artigo": "43.º e 44.º, n.º 2"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Área utilizável (lotes privados) máxima: 40 % da área do plano. Pelo menos 10 % da área de construção para comércio e serviços.",
+     "artigo": "43.º e 44.º, n.º 2"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limites dirigidos ao plano; não aplicáveis directamente a um prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de plano e do estatuto actual do solo urbanizável.",
+   "artigos": [
+    "44.º",
+    "43.º"
+   ],
+   "citacao": "aplica-se o disposto no artigo anterior, com excepção do número máximo de pisos, que neste espaço é de dois",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [
+    {
+     "texto": "Ao UE5 aplica-se o disposto no art. 43.º (UE4), com excepção do número máximo de pisos, que é de dois. Não é claro se a excepção de 'edifícios de referência' do UE4 (até quatro pisos) subsiste.",
+     "artigo": "44.º"
+    }
+   ],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue5-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE5 - a nascente do Samouco (regime do UE4 com máximo de 2 pisos)",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Samouco"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.4,
+     "texto": "Índice de utilização bruto <= 0,4.",
+     "artigo": "43.º e 44.º, n.º 3",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 40,
+     "texto": "Densidade habitacional máxima: 40 fogos/ha.",
+     "artigo": "43.º e 44.º, n.º 3"
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: 2.",
+     "artigo": "43.º e 44.º, n.º 3"
+    },
+    "altura_maxima_m": {
+     "valor": 7,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 7 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 10000,
+     "texto": "Parcela a lotear com área maior ou igual a 10000 m2 e articulação com o tecido consolidado; ou menor, se contígua aos espaços construídos, mantendo morfologia e tipologias quando o IUB médio local for inferior ao máximo.",
+     "artigo": "43.º e 44.º, n.º 3, als. a) e b)",
+     "condicao": "Não é mínimo absoluto."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "metade do arruamento marginal (base do IUB)",
+    "redes públicas",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP = (área + metade do arruamento marginal) x 0,4 e fogos = ha x 40, mas só depois de confirmada a subcategoria UE e que o regime do solo urbanizável continua aplicável.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Subcategoria UE não identificável pela designação CRUS e solo urbanizável transitório.",
+   "artigos": [
+    "44.º",
+    "43.º"
+   ],
+   "citacao": "aplica-se o disposto no artigo anterior, com excepção do número máximo de pisos, que neste espaço é de dois",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [
+    {
+     "texto": "Ao UE5 aplica-se o disposto no art. 43.º (UE4), com excepção do número máximo de pisos, que é de dois. Não é claro se a excepção de 'edifícios de referência' do UE4 (até quatro pisos) subsiste.",
+     "artigo": "44.º"
+    }
+   ],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue5-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE5 - a nascente do Samouco (regime do UE4 com máximo de 2 pisos)",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - Samouco"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número de pisos idêntico ao das áreas construídas contíguas, com o máximo de 2 pisos.",
+     "artigo": "43.º, n.º 4, al. d), e 44.º"
+    },
+    "altura_maxima_m": {
+     "valor": 7,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 7 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    }
+   },
+   "regra_morfologica": "Condições cumulativas: A dimensão da parcela não permita o loteamento; A parcela seja contígua e se articule com áreas construídas, mantendo as tipologias existentes; A construção tenha frente para arruamento pavimentado e infra-estruturado com redes públicas de água, esgoto e electricidade. Sem índice para a parcela isolada.",
+   "depende_de": [
+    "parcela existente ou resultante de destaque",
+    "contiguidade com áreas construídas",
+    "arruamento pavimentado e infra-estruturado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só teto de pisos e condições de admissibilidade; sem índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Admissibilidade (contiguidade, impossibilidade de loteamento) e estatuto do solo urbanizável dependem de apreciação municipal.",
+   "artigos": [
+    "44.º",
+    "43.º"
+   ],
+   "citacao": "aplica-se o disposto no artigo anterior, com excepção do número máximo de pisos, que neste espaço é de dois",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "cedencias": [],
+   "excecoes": [
+    {
+     "texto": "Ao UE5 aplica-se o disposto no art. 43.º (UE4), com excepção do número máximo de pisos, que é de dois. Não é claro se a excepção de 'edifícios de referência' do UE4 (até quatro pisos) subsiste.",
+     "artigo": "44.º"
+    }
+   ],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue6-pu-pp",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE6 - em torno de São Francisco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - São Francisco",
+    "Espaço urbanizável de expansão - São Francisco/Alcochete"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.5,
+     "texto": "Índice de utilização bruto <= 0,5.",
+     "artigo": "45.º, n.º 2",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 35,
+     "texto": "Densidade máxima: 35 fogos/ha.",
+     "artigo": "45.º, n.º 2"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: três.",
+     "artigo": "45.º, n.º 2"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Área utilizável (lotes privados) máxima: 40 % da área do plano. Pelo menos 10 % da área de construção para comércio e serviços.",
+     "artigo": "45.º, n.º 2"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "PU ou PP aprovado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limites dirigidos ao plano; não aplicáveis directamente a um prédio.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Depende de plano e do estatuto actual do solo urbanizável.",
+   "artigos": [
+    "45.º, n.os 1 e 2",
+    "38.º"
+   ],
+   "citacao": "Área utilizável: 40%",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue6-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE6 - em torno de São Francisco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - São Francisco",
+    "Espaço urbanizável de expansão - São Francisco/Alcochete"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "indice_utilizacao": {
+     "valor": 0.3,
+     "texto": "Índice de utilização bruto <= 0,3.",
+     "artigo": "45.º, n.º 3",
+     "tipo": "bruto"
+    },
+    "densidade_fogos_ha": {
+     "valor": 35,
+     "texto": "Densidade habitacional máxima: 35 fogos/ha.",
+     "artigo": "45.º, n.º 3"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: 3.",
+     "artigo": "45.º, n.º 3"
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 10 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    },
+    "parcela_minima_m2": {
+     "valor": 10000,
+     "texto": "Parcela a lotear com área maior ou igual a 10000 m2 e articulação com o tecido consolidado; ou menor, se contígua aos espaços construídos, mantendo morfologia e tipologias quando o IUB médio local for inferior ao máximo.",
+     "artigo": "45.º, n.º 3, als. a) e b)",
+     "condicao": "Não é mínimo absoluto."
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "depende_de": [
+    "inexistência de PU/PP",
+    "metade do arruamento marginal (base do IUB)",
+    "redes públicas",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP = (área + metade do arruamento marginal) x 0,3 e fogos = ha x 35, mas só depois de confirmada a subcategoria UE e que o regime do solo urbanizável continua aplicável.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Subcategoria UE não identificável pela designação CRUS e solo urbanizável transitório.",
+   "artigos": [
+    "45.º, n.º 3",
+    "9.º",
+    "20.º, n.º 2",
+    "63.º",
+    "67.º"
+   ],
+   "citacao": "Índice de utilização bruto: =< 0,3",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "regra_morfologica": "",
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ue6-parcela",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável de expansão",
+   "subcategoria": "UE6 - em torno de São Francisco",
+   "designacoes_crus": [
+    "Espaço urbanizável de expansão - São Francisco",
+    "Espaço urbanizável de expansão - São Francisco/Alcochete"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "novos conjuntos residenciais e funções complementares",
+    "compativeis": [
+     "comércio e serviços",
+     "indústria não poluidora e armazéns compatíveis (art. 39.º)",
+     "equipamentos"
+    ],
+    "interditos": [],
+    "artigo": "38.º, n.º 1; 39.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número de pisos idêntico ao das áreas construídas contíguas, com o máximo de 3 pisos.",
+     "artigo": "45.º, n.º 4, al. d)"
+    },
+    "altura_maxima_m": {
+     "valor": 10,
+     "texto": "Cércea máxima = pisos x 3 + 1 m = 10 m.",
+     "artigo": "20.º, n.º 2",
+     "condicao": "Valor derivado da fórmula."
+    }
+   },
+   "regra_morfologica": "Condições cumulativas: A dimensão da parcela não permita o loteamento; A parcela seja contígua e se articule com áreas construídas, mantendo as tipologias existentes; A construção tenha frente para arruamento pavimentado e infra-estruturado com redes públicas de água, esgoto e electricidade. Sem índice para a parcela isolada.",
+   "depende_de": [
+    "parcela existente ou resultante de destaque",
+    "contiguidade com áreas construídas",
+    "arruamento pavimentado e infra-estruturado",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT",
+    "confirmar na planta de ordenamento a subcategoria UE (a designação CRUS não a indica)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Só teto de pisos e condições de admissibilidade; sem índice.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Admissibilidade (contiguidade, impossibilidade de loteamento) e estatuto do solo urbanizável dependem de apreciação municipal.",
+   "artigos": [
+    "45.º, n.º 4"
+   ],
+   "citacao": "Número de pisos: idêntico ao das áreas construídas contíguas, com o máximo de três pisos",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente só mandava identificar UE1-UE6 e não extrapolar índices. Os índices existem no texto de 1997 e ficam aqui registados por subcategoria; a correspondência com as designações CRUS é inferida e está em dúvidas."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ui1-ui2-pp-loteamento",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável industrial",
+   "subcategoria": "UI1 - ORMIS/Firestone (artigo não ratificado para esta área) e UI2 - Batel",
+   "designacoes_crus": [
+    "Espaço urbanizável industrial"
+   ],
+   "ambito": "loteamento",
+   "usos": {
+    "dominante": "unidades industriais, comerciais ou de serviços e funções complementares",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "46.º, n.º 1"
+   },
+   "parametros": {
+    "indice_ocupacao": {
+     "valor": 0.4,
+     "texto": "Índice de ocupação <= 0,4.",
+     "artigo": "47.º, n.º 6, al. a)",
+     "tipo": "lote"
+    },
+    "indice_volumetrico": {
+     "valor": 3.5,
+     "texto": "Índice volumétrico <= 3,5 (unidade não indicada; m3/m2 pela definição do art. 9.º).",
+     "artigo": "47.º, n.º 6, al. b)",
+     "tipo": "lote"
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "texto": "Cércea máxima do edifício industrial: 9 m; edifícios administrativos ou de apoio: 6,5 m.",
+     "artigo": "47.º, n.º 6, als. c) e d)"
+    }
+   },
+   "cedencias": [
+    {
+     "tipo": "espaços verdes",
+     "valor": "25 m²/120 m² abc (ou 25 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 20 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    },
+    {
+     "tipo": "equipamentos",
+     "valor": "35 m²/120 m² abc (ou 35 m²/fogo em moradias unifamiliares); comércio/serviços 25 m²/100 m² abc; indústria 10 m²/100 m² abc",
+     "unidade": "m² de terreno",
+     "artigo": "67.º, n.os 2 a 4"
+    }
+   ],
+   "excecoes": [
+    {
+     "texto": "Novas construções obrigatoriamente precedidas de PP ou loteamento, excepto se já existirem infra-estruturas adequadas e não for alterada a divisão da propriedade.",
+     "artigo": "47.º, n.º 2"
+    },
+    {
+     "texto": "UI1 e o art. 47.º na parte que se lhe refere foram excluídos de ratificação pela RCM 141/97.",
+     "artigo": "RCM 141/97, n.º 2"
+    },
+    {
+     "texto": "Cércea superior a 9 m para equipamentos técnicos justificados.",
+     "artigo": "47.º, n.º 6, al. c)"
+    }
+   ],
+   "depende_de": [
+    "identificar na planta se o prédio é UI1, UI2 ou UI3 (a designação CRUS é única)",
+    "PP ou alvará de loteamento (Parque Industrial do Batel)",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Implantação = área x 0,4 e volume = área x 3,5 apenas se for UI2, com PP/loteamento, e confirmada a base (o artigo dirige-se ao plano/loteamento, não diz se o índice é ao lote ou à área total).",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Subcategoria não identificável pela designação CRUS; UI1 não ratificado; base dos índices ambígua.",
+   "artigos": [
+    "46.º",
+    "47.º",
+    "RCM 141/97, n.º 2"
+   ],
+   "citacao": "Os planos de pormenor e as operações de loteamento referidos no n.º 2 do presente artigo devem obedecer às seguintes regras cumulativas",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ui",
+    "avaliacao": "incompleta",
+    "diferenca": "A regra existente não trazia parâmetros; acrescentados IO 0,4, IV 3,5 e cérceas 9 m/6,5 m, e a exclusão de ratificação do UI1."
+   },
+   "regra_morfologica": "",
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "ui3-fabrica-explosivos",
+   "classe_solo": "urbano",
+   "categoria": "Espaço urbanizável industrial",
+   "subcategoria": "UI3 - Fábrica de Explosivos",
+   "designacoes_crus": [
+    "Espaço urbanizável industrial"
+   ],
+   "ambito": "plano_pormenor",
+   "usos": {
+    "dominante": "unidades industriais, comerciais ou de serviços e funções complementares",
+    "compativeis": [],
+    "interditos": [],
+    "artigo": "46.º, n.º 1"
+   },
+   "parametros": {
+    "indice_ocupacao": {
+     "valor": 0.3,
+     "texto": "Índice de ocupação <= 0,3.",
+     "artigo": "48.º, al. a)",
+     "tipo": "n/d"
+    },
+    "indice_volumetrico": {
+     "valor": 2.5,
+     "texto": "Índice volumétrico <= 2,5.",
+     "artigo": "48.º, al. b)",
+     "tipo": "n/d"
+    },
+    "altura_maxima_m": {
+     "valor": 9,
+     "texto": "Cércea máxima do edifício industrial: 9 m; administrativos ou de apoio: 6,5 m.",
+     "artigo": "48.º, als. c) e d)"
+    }
+   },
+   "regra_morfologica": "Mantém o uso predominantemente industrial; reconversão só através da figura de parque industrial. Área afecta a indústria/armazenagem <= 70 %; serviços, equipamentos e comércio > 30 %.",
+   "depende_de": [
+    "identificar na planta se o prédio é UI3",
+    "figura de parque industrial",
+    "servidão da Fábrica de Explosivos (art. 10.º, n.º 1, al. p))",
+    "classificação 'urbanizável - transitório' no CRUS: confirmar se as normas estão suspensas ou caducadas ao abrigo do art. 199.º do RJIGT"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Reconversão depende de parque industrial; base dos índices não definida.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Regime singular e servidão de segurança.",
+   "artigos": [
+    "48.º"
+   ],
+   "citacao": "a sua reconversão só poderá realizar-se através da figura de parque industrial",
+   "confianca": "media",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#ui",
+    "avaliacao": "incompleta",
+    "diferenca": "Acrescentados os parâmetros do art. 48.º."
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agricola-habitacao-30000",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria I - agrícola",
+   "subcategoria": "Habitação e apoio agrícola/pecuário em parcela >= 30 000 m2",
+   "designacoes_crus": [
+    "Espaço rural agrícola"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agrícola e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 10)"
+    ],
+    "interditos": [
+     "parques de sucata, nitreiras, depósitos de materiais e estaleiros",
+     "lixeiras",
+     "novas explorações de inertes",
+     "campismo e caravanismo",
+     "pecuária em áreas de recarga de aquíferos",
+     "indústrias não ligadas à agricultura, floresta ou recursos naturais",
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 27.º, n.os 2 e 3; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 30000,
+     "texto": "Área mínima de parcela para a construção de habitação: 30000 m2 (salvo n.º 5).",
+     "artigo": "27.º, n.º 4, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.02,
+     "texto": "Índice de utilização líquido <= 0,02 (superfície de pavimento / superfície total da parcela).",
+     "artigo": "27.º, n.º 4, al. c)",
+     "tipo": "liquido"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 900,
+     "texto": "Área máxima de construção: 900 m2.",
+     "artigo": "27.º, n.º 4, al. d)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.014,
+     "texto": "Índice de impermeabilização <= 0,014, em áreas de recarga de aquíferos (inclui edifícios, vias, passeios, piscinas).",
+     "artigo": "27.º, n.º 4, al. b)",
+     "tipo": "parcela",
+     "condicao": "Só em áreas de recarga de aquíferos."
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois, ou 6,5 m de cércea.",
+     "artigo": "27.º, n.º 4, al. e)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "6,5 m de cércea; superior para equipamentos técnicos justificados.",
+     "artigo": "27.º, n.º 4, al. e)"
+    },
+    "fogos_por_lote": {
+     "valor": 2,
+     "texto": "Número máximo de fogos: dois (por parcela).",
+     "artigo": "27.º, n.º 4, al. f)"
+    },
+    "afastamento_frente_m": {
+     "valor": 10,
+     "texto": "Afastamento dos edifícios habitacionais ao eixo das vias de acesso: mínimo 10 m; e faixas adjacentes non aedificandi de 20/15/12 m ao eixo conforme a via municipal.",
+     "artigo": "20.º, n.º 1, al. c); 59.º a 62.º"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "As regras do n.º 4 abrangem em conjunto apoio agrícola/pecuário e habitação.",
+     "artigo": "27.º, n.º 4"
+    },
+    {
+     "texto": "Sistemas autónomos de água e esgotos, salvo rede pública a menos de 100 m.",
+     "artigo": "27.º, n.º 4, al. g)"
+    }
+   ],
+   "depende_de": [
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = min(área x 0,02; 900 m2); até 2 fogos e 2 pisos. Em recarga de aquíferos a impermeabilização total fica limitada a área x 0,014 (ex.: 30 000 m2 -> 420 m2), o que pode ser o limite efectivo. Sujeito a RAN/REN.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Confirmar se a parcela está em recarga de aquíferos/RAN/REN e como a Câmara conjuga os 900 m2 com o índice.",
+   "artigos": [
+    "27.º, n.os 1 a 4",
+    "9.º",
+    "11.º",
+    "12.º",
+    "20.º",
+    "25.º"
+   ],
+   "citacao": "Área mínima de parcela para a construção de habitação: 30000 m2, com excepção do disposto no n.º 5 do presente artigo",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rural-agricola ; index.html:lpRuralCategory/lpRuralHousing (linhas 6336-6360)",
+    "avaliacao": "incompleta",
+    "diferenca": "Valores certos (30 000 m2, IUL 0,02, 900 m2, 2 pisos/6,5 m, 2 fogos). Faltava o índice de impermeabilização 0,014 em recarga de aquíferos, que o código também não calcula."
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agricola-habitacao-parcela-pequena",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria I - agrícola",
+   "subcategoria": "Habitação em parcela < 30 000 m2 (regime de excepção)",
+   "designacoes_crus": [
+    "Espaço rural agrícola"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agrícola e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 10)"
+    ],
+    "interditos": [
+     "parques de sucata, nitreiras, depósitos de materiais e estaleiros",
+     "lixeiras",
+     "novas explorações de inertes",
+     "campismo e caravanismo",
+     "pecuária em áreas de recarga de aquíferos",
+     "indústrias não ligadas à agricultura, floresta ou recursos naturais",
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 27.º, n.os 2 e 3; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": null,
+     "texto": "Parcela constituída há mais de dois anos antes da entrada em vigor do Plano (1997) e com a área mínima de cultura nos termos da legislação em vigor.",
+     "artigo": "27.º, n.º 5, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.025,
+     "texto": "Índice de utilização líquido <= 0,025.",
+     "artigo": "27.º, n.º 5, al. c)",
+     "tipo": "liquido"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 300,
+     "texto": "Área máxima de construção (habitação e instalações de apoio): 300 m2.",
+     "artigo": "27.º, n.º 5, al. d)"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.014,
+     "texto": "Índice de impermeabilização <= 0,014, em áreas de recarga de aquíferos.",
+     "artigo": "27.º, n.º 5, al. b)",
+     "tipo": "parcela",
+     "condicao": "Só em áreas de recarga de aquíferos."
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois, ou 6,5 m de cércea.",
+     "artigo": "27.º, n.º 5, al. e)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "6,5 m de cércea.",
+     "artigo": "27.º, n.º 5, al. e)"
+    },
+    "fogos_por_lote": {
+     "valor": 1,
+     "texto": "Número máximo de fogos: um.",
+     "artigo": "27.º, n.º 5, al. f)"
+    },
+    "frente_minima_m": {
+     "valor": null,
+     "texto": "A construção tenha frente para via pública pavimentada.",
+     "artigo": "27.º, n.º 5, al. h)"
+    }
+   },
+   "depende_de": [
+    "certidão predial/matricial com data de constituição da parcela (anterior a 1995)",
+    "área mínima de cultura (unidade de cultura em vigor)",
+    "via pública pavimentada",
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = min(área x 0,025; 300 m2), 1 fogo, mas só se provada a data de constituição da parcela e a área mínima de cultura.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Qual a 'área mínima de cultura' considerada e como se prova a antiguidade da parcela.",
+   "artigos": [
+    "27.º, n.º 5"
+   ],
+   "citacao": "A parcela tenha sido constituída há mais de dois anos, anteriores à data da entrada em vigor do presente Plano, e tenha a área mínima de cultura",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "index.html:lpRuralHousing só emite aviso para área < 30 000 m2 (linha 6354); sem regra em aml-pdm-parameter-rules.json",
+    "avaliacao": "nova",
+    "diferenca": "Regime do n.º 5 (IUL 0,025, 300 m2, 1 fogo) não estava registado como regra."
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agricola-reconstrucao",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria I - agrícola",
+   "subcategoria": "Reconstrução, alteração, reconversão de uso ou substituição de edifícios existentes",
+   "designacoes_crus": [
+    "Espaço rural agrícola"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agrícola e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 10)"
+    ],
+    "interditos": [
+     "parques de sucata, nitreiras, depósitos de materiais e estaleiros",
+     "lixeiras",
+     "novas explorações de inertes",
+     "campismo e caravanismo",
+     "pecuária em áreas de recarga de aquíferos",
+     "indústrias não ligadas à agricultura, floresta ou recursos naturais",
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 27.º, n.os 2 e 3; 20.º, n.º 3"
+   },
+   "parametros": {
+    "area_construcao_maxima_m2": {
+     "valor": null,
+     "texto": "Área máxima de construção: idêntica à existente.",
+     "artigo": "27.º, n.º 6, al. a)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "Cércea máxima: 6,5 m, ou a existente.",
+     "artigo": "27.º, n.º 6, al. b)"
+    }
+   },
+   "regra_morfologica": "Mantém a área existente; reconversão admitida nomeadamente para armazenagem de produtos não poluentes, com acesso directo por via pública pavimentada.",
+   "depende_de": [
+    "prova da legalidade e da área da construção existente",
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Limite = área existente (levantamento e título).",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Só se houver dúvida sobre a legalidade do existente ou o novo uso.",
+   "artigos": [
+    "27.º, n.º 6"
+   ],
+   "citacao": "Área máxima de construção: idêntica à existente",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agricola-industria-armazenagem",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria I - agrícola",
+   "subcategoria": "Indústria ou armazenagem ligada à agricultura, floresta ou recursos naturais",
+   "designacoes_crus": [
+    "Espaço rural agrícola"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agrícola e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 10)"
+    ],
+    "interditos": [
+     "parques de sucata, nitreiras, depósitos de materiais e estaleiros",
+     "lixeiras",
+     "novas explorações de inertes",
+     "campismo e caravanismo",
+     "pecuária em áreas de recarga de aquíferos",
+     "indústrias não ligadas à agricultura, floresta ou recursos naturais",
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 27.º, n.os 2 e 3; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 30000,
+     "texto": "Área mínima de parcela: 30000 m2, excepto para exploração de recursos naturais.",
+     "artigo": "27.º, n.º 7, al. a)"
+    },
+    "indice_ocupacao": {
+     "valor": 0.025,
+     "texto": "Índice de ocupação <= 0,025.",
+     "artigo": "27.º, n.º 7, al. b)",
+     "tipo": "parcela"
+    },
+    "indice_volumetrico": {
+     "valor": 0.2,
+     "texto": "Índice volumétrico <= 0,2 m3/m2.",
+     "artigo": "27.º, n.º 7, al. c)",
+     "tipo": "parcela"
+    },
+    "afastamento_frente_m": {
+     "valor": 30,
+     "texto": "Afastamento mínimo da construção à via de acesso: 30 m.",
+     "artigo": "27.º, n.º 7, al. d)"
+    }
+   },
+   "depende_de": [
+    "licenciamento industrial",
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Implantação = área x 0,025; volume = área x 0,2 m3. Sujeito a RAN/REN e ao nexo com a actividade agrícola/florestal.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Nexo da actividade com agricultura/floresta/recursos naturais é apreciado caso a caso.",
+   "artigos": [
+    "27.º, n.º 7"
+   ],
+   "citacao": "Índice volumétrico: =< 0,2 m3/m2",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agricola-hotelaria",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria I - agrícola",
+   "subcategoria": "Hotéis, pensões, estalagens, motéis, pousadas, hospedarias e similares dos hoteleiros",
+   "designacoes_crus": [
+    "Espaço rural agrícola"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agrícola e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 10)"
+    ],
+    "interditos": [
+     "parques de sucata, nitreiras, depósitos de materiais e estaleiros",
+     "lixeiras",
+     "novas explorações de inertes",
+     "campismo e caravanismo",
+     "pecuária em áreas de recarga de aquíferos",
+     "indústrias não ligadas à agricultura, floresta ou recursos naturais",
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 27.º, n.os 2 e 3; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 30000,
+     "texto": "Área mínima de parcela: 30000 m2, excepto para os estabelecimentos similares dos hoteleiros.",
+     "artigo": "27.º, n.º 9, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.03,
+     "texto": "Índice de utilização líquido <= 0,03.",
+     "artigo": "27.º, n.º 9, al. b)",
+     "tipo": "liquido"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: três, ou 9,5 m de cércea; similares dos hoteleiros: dois, ou 6,5 m.",
+     "artigo": "27.º, n.º 9, al. c)"
+    },
+    "altura_maxima_m": {
+     "valor": 9.5,
+     "texto": "9,5 m de cércea (6,5 m para similares).",
+     "artigo": "27.º, n.º 9, al. c)"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 1500,
+     "texto": "Área máxima de construção: 1500 m2.",
+     "artigo": "27.º, n.º 9, al. d)"
+    },
+    "afastamento_frente_m": {
+     "valor": 30,
+     "texto": "Afastamento mínimo da construção à via de acesso: 30 m.",
+     "artigo": "27.º, n.º 9, al. f)"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "Turismo rural, agro-turismo e turismo de habitação seguem a legislação específica (sem parâmetros no PDM).",
+     "artigo": "27.º, n.º 8"
+    }
+   ],
+   "depende_de": [
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = min(área x 0,03; 1500 m2); estacionamento 1 lugar/1,7 camas ou 50 m2 no interior da parcela.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Enquadramento turístico e RAN/REN.",
+   "artigos": [
+    "27.º, n.os 8 e 9"
+   ],
+   "citacao": "Área máxima de construção: 1500 m2",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agroflorestal-habitacao",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria II - agro-florestal",
+   "subcategoria": "Habitação e apoio agrícola, florestal e pecuário",
+   "designacoes_crus": [
+    "Espaço rural agro-florestal"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agro-florestal e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 7)"
+    ],
+    "interditos": [
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 28.º, n.º 2; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "texto": "Área mínima de parcela para a construção de habitação: 100000 m2.",
+     "artigo": "28.º, n.º 3, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.01,
+     "texto": "Índice de utilização líquido <= 0,01.",
+     "artigo": "28.º, n.º 3, al. b)",
+     "tipo": "liquido"
+    },
+    "indice_impermeabilizacao": {
+     "valor": 0.014,
+     "texto": "Índice de impermeabilização <= 0,014, em áreas de recarga de aquíferos.",
+     "artigo": "28.º, n.º 3, al. c)",
+     "tipo": "parcela",
+     "condicao": "Só em áreas de recarga de aquíferos."
+    },
+    "pisos_acima_solo": {
+     "valor": 2,
+     "texto": "Número máximo de pisos: dois, ou 6,5 m de cércea.",
+     "artigo": "28.º, n.º 3, al. d)"
+    },
+    "altura_maxima_m": {
+     "valor": 6.5,
+     "texto": "6,5 m de cércea; superior para equipamentos técnicos justificados.",
+     "artigo": "28.º, n.º 3, al. d)"
+    },
+    "fogos_por_lote": {
+     "valor": 2,
+     "texto": "Número máximo de fogos: dois.",
+     "artigo": "28.º, n.º 3, al. e)"
+    },
+    "afastamento_frente_m": {
+     "valor": 10,
+     "texto": "Afastamento dos edifícios habitacionais ao eixo das vias de acesso: mínimo 10 m; faixas adjacentes das vias municipais.",
+     "artigo": "20.º, n.º 1, al. c); 59.º a 62.º"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "Não há área máxima de construção nem regime de excepção para parcelas menores (ao contrário do espaço agrícola).",
+     "artigo": "28.º, n.º 3"
+    },
+    {
+     "texto": "Se coexistirem instalações dos n.os 3 e 4, o índice de ocupação de 0,025 do n.º 4 abrange ambas.",
+     "artigo": "28.º, n.º 10"
+    }
+   ],
+   "depende_de": [
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)",
+    "protecção do sobreiro/montado"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = área x 0,01 (ex.: 100 000 m2 -> 1 000 m2), até 2 fogos e 2 pisos; sem teto absoluto. Sujeito a REN/RAN, recarga de aquíferos e sobreiro.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Condicionantes (REN, sobreiro, incêndio rural) costumam ser determinantes.",
+   "artigos": [
+    "28.º, n.os 1 a 3",
+    "9.º",
+    "20.º",
+    "25.º"
+   ],
+   "citacao": "Área mínima de parcela para a construção de habitação: 100000 m2",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#rural-agroflorestal",
+    "avaliacao": "certa",
+    "diferenca": "Coincide (100 000 m2, IUL 0,01, 2 pisos/6,5 m, 2 fogos). Acrescentada a impermeabilização 0,014."
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agroflorestal-industria-armazenagem",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria II - agro-florestal",
+   "subcategoria": "Indústria ou armazenagem ligada à agricultura, floresta ou recursos naturais",
+   "designacoes_crus": [
+    "Espaço rural agro-florestal"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agro-florestal e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 7)"
+    ],
+    "interditos": [
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 28.º, n.º 2; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "texto": "Área mínima de parcela: 100000 m2, excepto para exploração de recursos naturais.",
+     "artigo": "28.º, n.º 4, al. a)"
+    },
+    "indice_ocupacao": {
+     "valor": 0.025,
+     "texto": "Índice de ocupação <= 0,025 (abrange também as instalações do n.º 3 se coexistirem).",
+     "artigo": "28.º, n.º 4, al. b); n.º 10",
+     "tipo": "parcela"
+    },
+    "indice_volumetrico": {
+     "valor": 0.2,
+     "texto": "Índice volumétrico <= 0,2 m3/m2.",
+     "artigo": "28.º, n.º 4, al. c)",
+     "tipo": "parcela"
+    },
+    "afastamento_frente_m": {
+     "valor": 30,
+     "texto": "Afastamento mínimo da construção à via de acesso: 30 m.",
+     "artigo": "28.º, n.º 4, al. d)"
+    }
+   },
+   "depende_de": [
+    "licenciamento industrial",
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Implantação = área x 0,025; volume = área x 0,2 m3.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Nexo da actividade e condicionantes.",
+   "artigos": [
+    "28.º, n.os 4 e 10"
+   ],
+   "citacao": "Área mínima de parcela: 100000 m2, excepto para exploração de recursos naturais",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "agroflorestal-hotelaria",
+   "classe_solo": "rustico",
+   "categoria": "Espaço rural de categoria II - agro-florestal",
+   "subcategoria": "Hotéis, pensões, estalagens, motéis, pousadas, hospedarias e similares",
+   "designacoes_crus": [
+    "Espaço rural agro-florestal"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "exploração agro-florestal e instalações de apoio",
+    "compativeis": [
+     "habitação",
+     "indústria/armazenagem ligada à agricultura, floresta ou recursos naturais",
+     "turismo rural, agro-turismo, turismo de habitação",
+     "hotéis e similares",
+     "equipamentos colectivos e especiais (n.º 7)"
+    ],
+    "interditos": [
+     "operações de loteamento (art. 20.º, n.º 3)"
+    ],
+    "artigo": "25.º; 28.º, n.º 2; 20.º, n.º 3"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 100000,
+     "texto": "Área mínima de parcela: 100000 m2.",
+     "artigo": "28.º, n.º 6, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.02,
+     "texto": "Índice de utilização líquido <= 0,02.",
+     "artigo": "28.º, n.º 6, al. c)",
+     "tipo": "liquido"
+    },
+    "pisos_acima_solo": {
+     "valor": 3,
+     "texto": "Número máximo de pisos: três, ou 9,5 m de cércea; similares de hotelaria: dois, ou 6,5 m.",
+     "artigo": "28.º, n.º 6, al. d)"
+    },
+    "altura_maxima_m": {
+     "valor": 9.5,
+     "texto": "9,5 m de cércea (6,5 m para similares).",
+     "artigo": "28.º, n.º 6, al. d)"
+    },
+    "afastamento_frente_m": {
+     "valor": 30,
+     "texto": "Afastamento mínimo da construção à via de acesso: 30 m.",
+     "artigo": "28.º, n.º 6, al. f)"
+    }
+   },
+   "regra_morfologica": "Área arborizada >= 80 % da área da parcela.",
+   "excecoes": [
+    {
+     "texto": "Equipamentos especiais das als. d) a g) do n.º 7 (saúde, ensino, prisionais, desportivos): área arborizada >= 50 % da parcela.",
+     "artigo": "28.º, n.º 9"
+    }
+   ],
+   "depende_de": [
+    "RAN (parecer prévio favorável) e REN - em REN só habitação e apoio agrícola insusceptíveis de alterar o equilíbrio ecológico (arts. 11.º, 12.º e 25.º, n.º 3)",
+    "delimitação das áreas de recarga de aquíferos",
+    "regime do sistema de gestão integrada de fogos rurais (legislação posterior)",
+    "medidas preventivas do novo aeroporto (perímetro por confirmar)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP máx. = área x 0,02; sem teto absoluto; 80 % arborizado.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Enquadramento turístico e condicionantes.",
+   "artigos": [
+    "28.º, n.os 5 a 9"
+   ],
+   "citacao": "Área arborizada: >= 80% da área da parcela",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum",
+    "avaliacao": "nova",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "natural-i",
+   "classe_solo": "rustico",
+   "categoria": "Espaço natural",
+   "subcategoria": "Categoria I (áreas integradas na REN)",
+   "designacoes_crus": [
+    "Espaço natural I"
+   ],
+   "ambito": "todos",
+   "usos": {
+    "dominante": "preservação do ambiente, dos sistemas naturais e da paisagem",
+    "compativeis": [],
+    "interditos": [
+     "novas explorações de inertes",
+     "indústria transformadora",
+     "parques de sucata, lixeiras, nitreiras, depósitos",
+     "campismo fora dos locais próprios",
+     "novas construções, excepto as previstas no Regulamento",
+     "instalações pecuárias"
+    ],
+    "artigo": "21.º; 22.º"
+   },
+   "parametros": {},
+   "regra_morfologica": "Usos e edificabilidade segundo o regime da REN (o artigo remete para o DL 93/90, entretanto substituído; a remissão actualiza-se pelo art. 5.º, n.º 3). Interdita a colocação de painéis publicitários.",
+   "excecoes": [
+    {
+     "texto": "Estes espaços englobam também áreas de RAN, onde se aplica a legislação da RAN e o art. 12.º (preâmbulo da RCM 141/97).",
+     "artigo": "RCM 141/97, preâmbulo; 12.º"
+    }
+   ],
+   "depende_de": [
+    "regime jurídico da REN em vigor (usos compatíveis e comunicação prévia/autorização à CCDR)",
+    "RAN",
+    "ZPE/Reserva Natural do Estuário do Tejo"
+   ],
+   "calculavel": "nao",
+   "motivo_calculavel": "Sem parâmetros; novas construções interditas salvo o que o regime da REN admita.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "A entidade determinante é a CCDR/ICNF; reunião na Câmara só para usos compatíveis com a REN.",
+   "artigos": [
+    "21.º",
+    "22.º",
+    "23.º"
+   ],
+   "citacao": "Os usos permitidos e as regras de edificabilidade nos espaços naturais de categoria I obedecem ao disposto no Decreto-Lei n.º 93/90",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural-i",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "natural-ii-edificios-existentes",
+   "classe_solo": "rustico",
+   "categoria": "Espaço natural",
+   "subcategoria": "Categoria II - reconstrução, alteração e ampliação de habitação, comércio e apoio agrícola",
+   "designacoes_crus": [
+    "Espaço natural II"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "preservação do ambiente, dos sistemas naturais e da paisagem",
+    "compativeis": [],
+    "interditos": [
+     "novas explorações de inertes",
+     "indústria transformadora",
+     "parques de sucata, lixeiras, nitreiras, depósitos",
+     "campismo fora dos locais próprios",
+     "novas construções, excepto as previstas no Regulamento",
+     "instalações pecuárias"
+    ],
+    "artigo": "21.º; 22.º"
+   },
+   "parametros": {
+    "pisos_acima_solo": {
+     "valor": null,
+     "texto": "Manutenção do número de pisos dos edifícios existentes.",
+     "artigo": "24.º, n.º 2, al. a)"
+    },
+    "area_construcao_maxima_m2": {
+     "valor": 200,
+     "texto": "Superfície de pavimento <= 200 m2, excepto edifícios que já tenham área superior, caso em que não é permitido qualquer aumento.",
+     "artigo": "24.º, n.º 2, al. b)"
+    }
+   },
+   "regra_morfologica": "Só intervenção em edifícios existentes; habitação nova não está prevista.",
+   "depende_de": [
+    "prova da existência legal do edifício",
+    "sistemas autónomos de água e esgotos",
+    "condicionantes (domínio hídrico, ZPE)"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "Ampliação até perfazer 200 m2 de superfície de pavimento total, mantendo os pisos; depende do existente.",
+   "reuniao_camara": "talvez",
+   "motivo_reuniao": "Se o edifício existente não tiver título ou estiver em ruína.",
+   "artigos": [
+    "24.º, n.os 1 e 2",
+    "22.º"
+   ],
+   "citacao": "Superfície de pavimento =< 200 m2, com excepção dos edifícios que já tenham área superior",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural-ii",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "cedencias": [],
+   "excecoes": [],
+   "vigencia": "por_confirmar"
+  },
+  {
+   "id": "natural-ii-equipamentos-publicos",
+   "classe_solo": "rustico",
+   "categoria": "Espaço natural",
+   "subcategoria": "Categoria II - equipamentos públicos de cultura, recreio e lazer",
+   "designacoes_crus": [
+    "Espaço natural II"
+   ],
+   "ambito": "parcela",
+   "usos": {
+    "dominante": "preservação do ambiente, dos sistemas naturais e da paisagem",
+    "compativeis": [],
+    "interditos": [
+     "novas explorações de inertes",
+     "indústria transformadora",
+     "parques de sucata, lixeiras, nitreiras, depósitos",
+     "campismo fora dos locais próprios",
+     "novas construções, excepto as previstas no Regulamento",
+     "instalações pecuárias"
+    ],
+    "artigo": "21.º; 22.º"
+   },
+   "parametros": {
+    "parcela_minima_m2": {
+     "valor": 10000,
+     "texto": "Área mínima de parcela: 10000 m2.",
+     "artigo": "24.º, n.º 4, al. a)"
+    },
+    "indice_utilizacao": {
+     "valor": 0.02,
+     "texto": "Índice de utilização líquido <= 0,02.",
+     "artigo": "24.º, n.º 4, al. b)",
+     "tipo": "liquido"
+    },
+    "pisos_acima_solo": {
+     "valor": 1,
+     "texto": "Número máximo de pisos: um, com cércea máxima de 3,5 m.",
+     "artigo": "24.º, n.º 4, al. c)"
+    },
+    "altura_maxima_m": {
+     "valor": 3.5,
+     "texto": "Cércea máxima de 3,5 m.",
+     "artigo": "24.º, n.º 4, al. c)"
+    }
+   },
+   "excecoes": [
+    {
+     "texto": "Turismo rural, agro-turismo e turismo de habitação: legislação específica.",
+     "artigo": "24.º, n.º 3"
+    }
+   ],
+   "depende_de": [
+    "promotor público",
+    "condicionantes"
+   ],
+   "calculavel": "condicional",
+   "motivo_calculavel": "SP = área x 0,02, 1 piso; só para equipamento público.",
+   "reuniao_camara": "sim",
+   "motivo_reuniao": "Uso restrito a equipamentos públicos.",
+   "artigos": [
+    "24.º, n.os 1, 3 e 4"
+   ],
+   "citacao": "Número máximo de pisos: um, com cércea máxima de 3,5 m",
+   "confianca": "alta",
+   "origem_repo": {
+    "existia": true,
+    "onde": "aml-pdm-parameter-rules.json#natural-ii",
+    "avaliacao": "certa",
+    "diferenca": ""
+   },
+   "regra_morfologica": "",
+   "cedencias": [],
+   "vigencia": "por_confirmar"
+  }
+ ],
+ "estacionamento": [
+  {
+   "uso": "habitação",
+   "escalao": "espaços urbanos consolidados (excepto UCA) e urbanizáveis de expansão",
+   "lugares": 1.25,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 33 % da área de estacionamento afecta a habitação (e indústria) destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "O PDM não regula a admissibilidade de caves; a superfície de pavimento exclui áreas de estacionamento colectivo ou em cave (art. 9.º). Área por lugar em parque colectivo: 20 m² à superfície, 25 m² em estrutura edificada (63.º, n.º 4).",
+   "excecoes": "Em espaços urbanos consolidados pode dispensar-se por manifesta impossibilidade ou inconveniência, aplicando no mínimo 50 % dos valores (63.º, n.º 7). O UCA está excluído do n.º 2.",
+   "artigo": "63.º, n.º 2, al. a)",
+   "citacao": "Habitação: 1,25 lugares/100 m2",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html:lpAlcParking (linha 7445) e nota de estacionamento (linhas 7655-7664)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio/serviços",
+   "escalao": "espaços urbanos consolidados (excepto UCA) e urbanizáveis de expansão",
+   "lugares": 2.5,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 66 % da área de estacionamento afecta a comércio e serviços destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "O PDM não regula a admissibilidade de caves; a superfície de pavimento exclui áreas de estacionamento colectivo ou em cave (art. 9.º). Área por lugar em parque colectivo: 20 m² à superfície, 25 m² em estrutura edificada (63.º, n.º 4).",
+   "excecoes": "Em espaços urbanos consolidados pode dispensar-se por manifesta impossibilidade ou inconveniência, aplicando no mínimo 50 % dos valores (63.º, n.º 7). O UCA está excluído do n.º 2.",
+   "artigo": "63.º, n.º 2, al. b)",
+   "citacao": "Comércio/serviços: 2,5 lugares/100 m2",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html linha 7662 (nota)",
+    "avaliacao": "certa",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "indústria",
+   "escalao": "espaços urbanizáveis industriais ou estabelecimentos individualizados em qualquer classe de espaço",
+   "lugares": 0.75,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 33 % da área de estacionamento afecta a habitação (e indústria) destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "Os 0,75 lugares/100 m² repartem-se por ligeiros e pesados, sem proporção fixada; área por pesado 75 m² à superfície ou 130 m² em estrutura edificada (63.º, n.º 4).",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "O PDM não regula a admissibilidade de caves; a superfície de pavimento exclui áreas de estacionamento colectivo ou em cave (art. 9.º). Área por lugar em parque colectivo: 20 m² à superfície, 25 m² em estrutura edificada (63.º, n.º 4).",
+   "excecoes": "Sem prejuízo de legislação especial. Aplicável ao UAE por remissão do art. 36.º-B, n.º 10, para o capítulo IV (leitura por confirmar).",
+   "artigo": "63.º, n.º 3, al. a)",
+   "citacao": "Indústria: 0,75 lugares/100 m2 (a distribuir por ligeiros e pesados)",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "estabelecimento individualizado ou em espaço industrial, área inferior a 1000 m²",
+   "lugares": 2,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 66 % da área de estacionamento afecta a comércio e serviços destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "",
+   "artigo": "63.º, n.º 3, al. b)",
+   "citacao": "Estabelecimentos de área inferior a 1000 m2: 2 lugares/100 m2",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "idem, área entre 1000 m² e 2500 m²",
+   "lugares": 4,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 66 % da área de estacionamento afecta a comércio e serviços destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "",
+   "artigo": "63.º, n.º 3, al. b)",
+   "citacao": "Estabelecimentos de área entre 1000 m2 e 2500 m2: 4 lugares/100 m2",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "comércio",
+   "escalao": "idem, área superior a 2500 m²",
+   "lugares": 6.5,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 66 % da área de estacionamento afecta a comércio e serviços destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "",
+   "artigo": "63.º, n.º 3, al. b)",
+   "citacao": "Estabelecimentos de área superior a 2500 m2: 6,5 lugares/100 m2",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "serviços",
+   "escalao": "estabelecimento individualizado ou em espaço industrial, área inferior a 500 m²",
+   "lugares": 3,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 66 % da área de estacionamento afecta a comércio e serviços destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "O caso de exactamente 500 m² não está previsto (inferior / superior).",
+   "artigo": "63.º, n.º 3, al. c)",
+   "citacao": "Estabelecimentos de área inferior a 500 m2: 3 lugares/100 m2",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "serviços",
+   "escalao": "idem, área superior a 500 m²",
+   "lugares": 5,
+   "por": "100 m² de área bruta de construção",
+   "tipo": "total",
+   "publico_adicional": "Incluído, não adicional: em áreas não exclusivamente residenciais, 66 % da área de estacionamento afecta a comércio e serviços destina-se a uso público (art. 63.º, n.º 6).",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "",
+   "artigo": "63.º, n.º 3, al. c)",
+   "citacao": "Estabelecimentos de área superior a 500 m2: 5 lugares/100 m2",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "turismo (hotéis e similares em espaço rural)",
+   "escalao": "espaço rural agrícola e agro-florestal",
+   "lugares": 1,
+   "por": "1,7 camas ou 50 m² de superfície de pavimento",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "O texto não diz qual dos dois critérios prevalece ('ou').",
+   "artigo": "27.º, n.º 9, al. g); 28.º, n.º 6, al. g)",
+   "citacao": "Estacionamento: um lugar por cada 1,7 camas ou 50 m2 de superfície do pavimento, obrigatoriamente garantido no interior da parcela",
+   "origem_repo": {
+    "existia": false,
+    "onde": "nenhum (só nota genérica em index.html linhas 7662-7663)",
+    "avaliacao": "nova",
+    "diferenca": ""
+   }
+  },
+  {
+   "uso": "habitação (aumento de unidades em edifício)",
+   "escalao": "todo o município (RMUE), sem prejuízo de norma mais exigente de plano",
+   "lugares": 1,
+   "por": "unidade de utilização habitacional acrescida",
+   "tipo": "privado",
+   "publico_adicional": "",
+   "pesados": "",
+   "arredondamento": "não fixado no regulamento",
+   "caves": "",
+   "excecoes": "Dispensa por manifesta impossibilidade (nomeadamente núcleo antigo de Alcochete), com compensação. Lugar coberto colectivo mínimo 2,50 m x 5 m.",
+   "artigo": "RMUE de Alcochete (Aviso n.º 10603/2026/2), art. 42.º, n.os 1 e 2",
+   "citacao": "devem prever a criação de um novo lugar de estacionamento por cada unidade de utilização que seja acrescida às preexistentes",
+   "origem_repo": {
+    "existia": true,
+    "onde": "index.html linhas 7660-7661 e lpAlcParking",
+    "avaliacao": "certa",
+    "diferenca": "O código aplica o maior entre ABC/80 e n.º de fogos novos; o RMUE diz 'sem prejuízo de norma mais exigente', pelo que a leitura é defensável mas não está escrita como máximo dos dois."
+   },
+   "versao": "Regulamento municipal de 2026, lido no DR; não é o PDM."
+  }
+ ],
+ "cedencias_gerais": [
+  {
+   "tipo": "espaços verdes e de utilização colectiva - habitação",
+   "regra": "25 m² por 120 m² de área bruta de construção, ou 25 m²/fogo em moradias unifamiliares",
+   "artigo": "67.º, n.º 2, al. a)",
+   "citacao": "Espaços verdes e de utilização colectiva: 25 m2/120 m2 de área bruta de construção, ou 25 m2/fogo, no caso de moradias unifamiliares"
+  },
+  {
+   "tipo": "equipamentos colectivos - habitação",
+   "regra": "35 m² por 120 m² de área bruta de construção, ou 35 m²/fogo em moradias unifamiliares",
+   "artigo": "67.º, n.º 2, al. b)",
+   "citacao": "Equipamentos colectivos: 35 m2/120 m2 de área bruta de construção, ou 35 m2/fogo, no caso de moradias unifamiliares"
+  },
+  {
+   "tipo": "comércio e serviços",
+   "regra": "25 m²/100 m² abc para espaços verdes + 25 m²/100 m² abc para equipamentos",
+   "artigo": "67.º, n.º 3",
+   "citacao": "Espaços verdes e de utilização colectiva: 25 m2/100 m2 de área bruta de construção"
+  },
+  {
+   "tipo": "indústria",
+   "regra": "20 m²/100 m² abc para espaços verdes + 10 m²/100 m² abc para equipamentos; os espaços verdes privados podem ser contabilizados",
+   "artigo": "67.º, n.os 4 e 5",
+   "citacao": "Os espaços verdes de carácter privado podem ser contabilizados para efeitos do número anterior"
+  },
+  {
+   "tipo": "base de cálculo",
+   "regra": "A área bruta de construção não inclui as caves exclusivamente destinadas a estacionamento",
+   "artigo": "67.º, n.º 6",
+   "citacao": "Não se incluem na área bruta de construção as áreas em cave exclusivamente destinadas a estacionamento"
+  },
+  {
+   "tipo": "âmbito",
+   "regra": "Os arts. 67.º e 69.º aplicam-se unicamente a operações de loteamento em espaços urbanos ou urbanizáveis (nota de ratificação); para outras operações vale o RJUE/RMUE (impacte relevante)",
+   "artigo": "RCM 141/97, preâmbulo",
+   "citacao": "os artigos 67.º e 69.º do Regulamento se aplicam unicamente às intervenções nos espaços urbanos ou urbanizáveis que consistam em operações de loteamento"
+  },
+  {
+   "tipo": "compensações",
+   "regra": "Compensação em espécie pelas áreas do art. 67.º; valor fixado em regulamento municipal, entre 50 % e 100 % do valor de mercado",
+   "artigo": "68.º",
+   "citacao": "devendo o seu valor, estabelecido em regulamento municipal apropriado, ser não superior ao valor de mercado das mesmas nem inferior a 50% deste"
+  }
+ ],
+ "regras_gerais": [
+  {
+   "tema": "prevalência de condicionantes",
+   "regra": "Consideram-se cumulativamente a planta de ordenamento e a de condicionantes, prevalecendo os condicionamentos mais restritivos. A planta de condicionantes não foi publicada no DR.",
+   "artigo": "2.º, n.º 2; RCM 141/97, preâmbulo"
+  },
+  {
+   "tema": "loteamento",
+   "regra": "Operações de loteamento só em espaços urbanos e urbanizáveis; interditas em espaços de recreio e lazer.",
+   "artigo": "20.º, n.º 3; 49.º, n.º 1"
+  },
+  {
+   "tema": "cércea (contagem de altura)",
+   "regra": "Nos espaços urbanos e urbanizáveis de expansão, cércea máxima em metros = n.º máximo de pisos x 3 + 1 m. Comércio, serviços e equipamentos num único piso: 7 m. Cércea mede-se da cota média do terreno no alinhamento da fachada até ao beirado, platibanda ou guarda do terraço.",
+   "artigo": "20.º, n.º 2; 9.º"
+  },
+  {
+   "tema": "caves e contagem de área",
+   "regra": "A superfície de pavimento soma todos os pisos acima e abaixo do solo, excluindo terraços descobertos, estacionamento colectivo ou em cave, serviços técnicos em cave, galerias exteriores públicas, espaços públicos cobertos e sótãos não habitáveis. Uma cave habitável ou comercial conta para o índice. O regulamento não define 'piso' nem diz se a cave conta para o n.º de pisos.",
+   "artigo": "9.º"
+  },
+  {
+   "tema": "afastamento a vias",
+   "regra": "Edifícios habitacionais a pelo menos 10 m do eixo das vias de acesso, salvo os casos do capítulo IV. Faixas adjacentes non aedificandi: 20 m ao eixo nas municipais principais, 15 m nas secundárias, 12 m nas vias rurais locais, nunca a menos de 5 m da zona da estrada.",
+   "artigo": "20.º, n.º 1, al. c); 59.º; 60.º, n.º 2; 61.º, n.º 2; 62.º, n.º 2"
+  },
+  {
+   "tema": "redes públicas",
+   "regra": "Ligação obrigatória às redes de água e esgotos quando existam a não mais de 100 m; loteamentos e construções que devam ligar-se dependem de programação municipal se a rede não existir.",
+   "artigo": "20.º, n.º 1, als. a), b) e d)"
+  },
+  {
+   "tema": "infra-estruturas (faixas de protecção)",
+   "regra": "2 m para cada lado de condutas de água; 5 m de emissários; 200 m de ETAR; 50 m de reservatórios (fora dos espaços urbanos); 200 m de furos de captação para actividades poluentes; corredor de 100 m para vias municipais propostas; corredores de 400 m (acesso à Ponte Vasco da Gama, IC 13, IC 3).",
+   "artigo": "14.º; 16.º; 17.º; 18.º"
+  },
+  {
+   "tema": "destaque",
+   "regra": "O regulamento não tem regra própria de destaque; as parcelas 'resultantes de destaque nos termos da legislação em vigor' seguem o regime da parcela existente (pisos dos confinantes).",
+   "artigo": "32.º a 34.º, n.º 5; 36.º, n.º 7; 40.º, 43.º e 45.º, n.º 4"
+  },
+  {
+   "tema": "legalização e preexistências",
+   "regra": "O PDM de 1997 não tem norma geral de legalização. Existem: RERAE (art. 20.º-A e Anexo I, três estabelecimentos) e, em UAE, manutenção de parâmetros de actividades já instaladas (36.º-B, n.os 7 e 8).",
+   "artigo": "20.º-A; 36.º-B, n.os 7 e 8"
+  },
+  {
+   "tema": "indústria em espaço urbano",
+   "regra": "Unidades industriais não poluidoras e armazéns sem grandes movimentações de cargas são admitidos; no rés-do-chão de edifícios habitacionais com restrições.",
+   "artigo": "30.º; 39.º"
+  },
+  {
+   "tema": "turismo",
+   "regra": "Núcleos de desenvolvimento turístico T1 (Barroca de Alva) e T2 (Rio Frio): regras e delimitação só por PP prévio.",
+   "artigo": "55.º a 57.º"
+  },
+  {
+   "tema": "património",
+   "regra": "Imóveis classificados listados no art. 66.º; zona arqueológica de Porto dos Cacos com interdição de aterros/escavações sem parecer prévio.",
+   "artigo": "65.º; 66.º"
+  },
+  {
+   "tema": "anexos, profundidade, logradouro",
+   "regra": "O regulamento não tem regras de anexos, profundidade de empena, logradouro ou afastamentos laterais em espaço urbano (excepto UAE); aplica-se o RGEU e o RMUE de 2026.",
+   "artigo": "n/d (omissão do regulamento)"
+  },
+  {
+   "tema": "condicionantes supervenientes conhecidas pelo repositório",
+   "regra": "Medidas preventivas do novo aeroporto (RCM 30/2026, citada em index.html) e proposta de revisão do PDM de 2026 em curso; nenhuma foi lida nesta tarefa.",
+   "artigo": "index.html linhas 2576 e 5526"
+  }
+ ],
+ "uopg": [
+  {
+   "id": "UOP 1",
+   "nome": "Alcochete",
+   "parametros_resumo": "Unidade indicativa para elaboração de PU/PP; corresponde ao perímetro urbano. Sem parâmetros próprios.",
+   "artigo": "70.º"
+  },
+  {
+   "id": "UOP 2",
+   "nome": "Samouco",
+   "parametros_resumo": "Unidade indicativa para elaboração de PU/PP; corresponde ao perímetro urbano. Sem parâmetros próprios.",
+   "artigo": "70.º"
+  },
+  {
+   "id": "UOP 3",
+   "nome": "São Francisco",
+   "parametros_resumo": "Unidade indicativa para elaboração de PU/PP; corresponde ao perímetro urbano. Sem parâmetros próprios.",
+   "artigo": "70.º"
+  },
+  {
+   "id": "UOP 4",
+   "nome": "Passil",
+   "parametros_resumo": "Unidade indicativa para elaboração de PU/PP; corresponde ao perímetro urbano. Sem parâmetros próprios.",
+   "artigo": "70.º"
+  },
+  {
+   "id": "UOP 5",
+   "nome": "Fonte da Senhora",
+   "parametros_resumo": "Unidade indicativa para elaboração de PU/PP; corresponde ao perímetro urbano. Sem parâmetros próprios.",
+   "artigo": "70.º"
+  }
+ ],
+ "cruzamento_repo": {
+  "existia": "22 regras em data/aml-pdm-parameter-rules.json (municipio alcochete), todas com automaticCapacity=false; cobertura CRUS 30/30 em data/aml-crus-designation-coverage.json; uma entrada em data/aml-interpretation-review.json (UC3); código em index.html: lpContextInputs/kind alcocheteUC (linhas 6278 e 6304), lpRuralCategory/lpRuralHousing (6336-6360), lpUseReview para UAE (6401-6406), lpUaeExample/lpUaeDisplay/lpUaeBreakdown (6463-6500), lpAlcUC/lpAlcLot/lpAlcLotView (6517-6560), lpAlcHousing/lpAlcParking (7440-7453), nota de estacionamento (7655-7664). Não existe data/alcochete-legal-plan-baseline.json.",
+  "confirmado": 22,
+  "corrigido": [
+   {
+    "onde": "aml-pdm-parameter-rules.json#ue",
+    "antes": "Só 'identificar subcategoria UE1-UE6', sem parâmetros",
+    "depois": "Parâmetros por subcategoria (PU/PP, loteamento, parcela) e registo de que o art. 41.º (UE2) e parte do 42.º não foram ratificados",
+    "porque": "Os arts. 40.º a 45.º fixam índices, densidades e pisos; a RCM 141/97 exclui áreas de ratificação"
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#ui",
+    "antes": "Só 'identificar UI1, UI2 ou UI3 e PP eficaz'",
+    "depois": "UI1/UI2: IO 0,4, IV 3,5, cércea 9 m/6,5 m; UI3: IO 0,3, IV 2,5; UI1 não ratificado",
+    "porque": "Arts. 47.º e 48.º e n.º 2 da RCM"
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#rl1",
+    "antes": "'RL1 - consultar condições'",
+    "depois": "Parcelas edificadas: manter implantação e cércea; parcela livre de 17 500 m2: impermeabilização 0,25, IUB 0,2, 2 pisos ou 6,5 m; loteamento interdito",
+    "porque": "Arts. 49.º e 50.º"
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#ur2-ur3",
+    "antes": "Só 'confirmar subcategoria'",
+    "depois": "UR3: loteamento IUB 0,3 e 2 pisos; parcela 2 pisos e alinhamentos",
+    "porque": "Art. 36.º, n.os 6 e 7"
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#rural-agricola e index.html:lpRuralHousing",
+    "antes": "IUL 0,02, 900 m2, 2 fogos; sem impermeabilização nem regime do n.º 5",
+    "depois": "Acrescentados impermeabilização 0,014 (recarga de aquíferos) e regime de parcela < 30 000 m2 (IUL 0,025, 300 m2, 1 fogo), indústria e hotelaria",
+    "porque": "Art. 27.º, n.os 4, al. b), 5, 7 e 9"
+   },
+   {
+    "onde": "aml-pdm-parameter-rules.json#uae (métrica 'Índice volumétrico máx. 8 m³/m²')",
+    "antes": "Unidade m3/m2 apresentada como se constasse do quadro",
+    "depois": "Valor 8 confirmado; unidade assinalada como inferida do art. 9.º",
+    "porque": "O quadro do art. 36.º-B, n.º 1, não tem unidade"
+   }
+  ],
+  "acrescentado": 14,
+  "codigo_nunca_executado_ou_bugs": [
+   {
+    "onde": "index.html:6355-6359 (lpRuralHousing)",
+    "problema": "Não é erro de valor, mas o limite teórico min(área x 0,02; 900) ignora o índice de impermeabilização 0,014 do art. 27.º, n.º 4, al. b), que em recarga de aquíferos pode ser mais restritivo; só é mencionado em texto."
+   },
+   {
+    "onde": "index.html:6336-6339 (lpRuralCategory)",
+    "problema": "Só cobre 'Espaço rural agrícola'; o 'Espaço rural agro-florestal' (3 738 ha, art. 28.º, regra igualmente calculável: área x 0,01, mínimo 100 000 m2, 2 fogos) não tem cálculo."
+   },
+   {
+    "onde": "index.html:6304 e 6525",
+    "problema": "Teto de 4 pisos em UC1 não contempla a excepção 'quatro pisos mais um' (art. 32.º, n.º 5, al. a)); está só na nota de texto."
+   },
+   {
+    "onde": "data/aml-pdm-parameter-rules.json#ue e #ui",
+    "problema": "Não registam que UE2 (art. 41.º), UI1 (art. 47.º) e a faixa do UE3 a norte da EN 119 foram excluídos de ratificação; a ficha pode apresentar essas áreas como urbanizáveis com regime."
+   }
+  ]
+ },
+ "duvidas": [
+  {
+   "artigo": "41.º, 42.º, 47.º; RCM 141/97, n.os 2 e 3",
+   "questao": "A RCM excluiu de ratificação o UE2 e o art. 41.º, o UI1 e o art. 47.º nessa parte, e a faixa do UE3 a norte da EN 119. O CRUS mostra polígonos 'urbanizável industrial' e 'expansão - Alcochete' sem distinguir se incluem essas áreas.",
+   "leituras_possiveis": [
+    "Essas áreas continuam sem regime de edificabilidade do PDM (uso actual + regime da ZPE)",
+    "Foram entretanto regularizadas por alteração/PP que o repositório não conhece"
+   ],
+   "impacto": "Pode anular toda a edificabilidade indicada para UE2/UI1 e parte do UE3.",
+   "como_resolver": "Pedir à Câmara a planta de ordenamento em vigor com as áreas excluídas de ratificação e a dinâmica do PDM no SNIT."
+  },
+  {
+   "artigo": "38.º, n.º 3; 40.º a 45.º",
+   "questao": "As designações CRUS de expansão ('Alcochete', 'Alcochete/São Francisco', 'São Francisco/Alcochete', 'Samouco', 'São Francisco') não indicam UE1 a UE6, e os índices variam (IUB de loteamento 0,5 / PP obrigatório / 0,4 / 0,3; 50, 25, 40 ou 35 fogos/ha; 4, 2 ou 3 pisos).",
+   "leituras_possiveis": [
+    "'Alcochete' = UE1 ou UE2; 'Alcochete/São Francisco' e 'São Francisco/Alcochete' = UE3 (ou UE1/UE6 em parte); 'Samouco' = UE4 (poente) e UE5 (nascente); 'São Francisco' = UE6",
+    "A correspondência só se resolve por geometria sobre a planta de ordenamento"
+   ],
+   "impacto": "Sem a subcategoria não se pode calcular m² nem fogos em nenhum prédio de expansão.",
+   "como_resolver": "Consultar a planta de ordenamento (1:25 000) e georreferenciar os limites UE1-UE6; ou pedir planta de localização com extracto do PDM à Câmara."
+  },
+  {
+   "artigo": "37.º a 48.º; RJIGT art. 199.º",
+   "questao": "Todos os espaços urbanizáveis aparecem no CRUS como 'urbanizável - transitório'. O PDM de 1997 não foi adaptado ao novo regime de classificação do solo.",
+   "leituras_possiveis": [
+    "Normas das áreas urbanizáveis suspensas/sem aplicação por força do art. 199.º do RJIGT, salvo PP, loteamentos e unidades de execução já eficazes",
+    "Continuam aplicáveis por prorrogação legal ou excepção"
+   ],
+   "impacto": "Condiciona todas as regras UE e UI (cerca de 520 ha).",
+   "como_resolver": "Reunião na Câmara / pedido de informação prévia; confirmar o ponto de situação da revisão do PDM (proposta de 2026)."
+  },
+  {
+   "artigo": "32.º a 34.º, n.º 5",
+   "questao": "Na parcela isolada em UC1-UC3 só há teto de pisos pelos 'edifícios confinantes' e alinhamentos; não há índice, profundidade nem n.º de fogos.",
+   "leituras_possiveis": [
+    "Capacidade = implantação admitida pelos alinhamentos x pisos dos confinantes (sem aplicar o IUB de loteamento)",
+    "A Câmara aplica supletivamente o IUB/densidade do n.º 4 a parcelas grandes",
+    "Quando não há confinantes edificados ou têm pisos diferentes, vale o máximo do artigo ou o menor dos confinantes"
+   ],
+   "impacto": "A app não consegue dar m² nem fogos em solo consolidado; só pisos e cércea.",
+   "como_resolver": "Reunião na Câmara ou PIP; levantar os pisos dos confinantes."
+  },
+  {
+   "artigo": "32.º, 33.º, 34.º, n.º 4, als. a) e b); 40.º, 43.º, 45.º, n.º 3",
+   "questao": "As alíneas a) e b) são dadas como 'cumulativas' mas descrevem situações alternativas (parcela >= limiar / parcela < limiar contígua). No UC2 a al. a) diz 'maior que 5000 m2' (nos outros 'maior ou igual'), deixando sem regra os 5000 m2 exactos.",
+   "leituras_possiveis": [
+    "a) e b) são alternativas: abaixo do limiar pode lotear-se se contíguo, com índice possivelmente reduzido ao médio local",
+    "O limiar é área mínima e a al. b) é excepção restritiva"
+   ],
+   "impacto": "Índice efectivo de loteamento em parcelas pequenas pode ser inferior ao máximo.",
+   "como_resolver": "Confirmar prática municipal; a app já assinala o caso de 5000 m2 no Samouco."
+  },
+  {
+   "artigo": "9.º; 63.º; 67.º",
+   "questao": "Os índices usam 'superfície de pavimento' (definida), mas estacionamento e cedências usam 'área bruta de construção' e os arts. 27.º e 40.º usam 'área de construção', termos não definidos no art. 9.º.",
+   "leituras_possiveis": [
+    "abc = superfície de pavimento (mesmas exclusões)",
+    "abc inclui áreas excluídas da superfície de pavimento, excepto caves de estacionamento (67.º, n.º 6)"
+   ],
+   "impacto": "Altera o n.º de lugares e as cedências; nos 900 m2/300 m2 rurais altera o que conta (anexos, caves).",
+   "como_resolver": "Confirmar com a Câmara ou pelo RMUE de 2026 (definições)."
+  },
+  {
+   "artigo": "63.º, n.º 2; 35.º, n.º 3, al. d); 36.º, n.º 6, al. d)",
+   "questao": "Os rácios de habitação e comércio/serviços do n.º 2 aplicam-se literalmente só a espaços urbanos consolidados (excepto UCA) e urbanizáveis de expansão. UN, UR3, recreio e lazer e espaço cultural remetem para o capítulo IV sem rácio próprio.",
+   "leituras_possiveis": [
+    "Aplicam-se por analogia os rácios do n.º 2",
+    "Só se aplica o RMUE (1 lugar por fogo novo) e o n.º 3 a estabelecimentos individualizados"
+   ],
+   "impacto": "Número mínimo de lugares em UN/UR/UCA incerto.",
+   "como_resolver": "Confirmar com a Câmara; ler o RMUE (Aviso 10603/2026/2) na parte de operações de impacte relevante."
+  },
+  {
+   "artigo": "27.º, n.º 4, als. b) a d); n.º 5",
+   "questao": "Conjugação do índice 0,02 com o teto de 900 m2 e com a impermeabilização 0,014: não é dito se os 900 m2 incluem instalações de apoio agrícola nem como se delimita a 'recarga de aquíferos' (planta de condicionantes/REN não publicada). No n.º 5, 'área mínima de cultura' e parcela constituída mais de dois anos antes do Plano.",
+   "leituras_possiveis": [
+    "900 m2 é teto conjunto de habitação + apoio (como diz expressamente o n.º 5 para os 300 m2)",
+    "900 m2 só para habitação",
+    "Impermeabilização 0,014 aplica-se a quase todo o espaço agrícola (o art. 26.º diz 'quase sempre coincidentes com áreas de recarga')"
+   ],
+   "impacto": "Em 30 000 m2 a impermeabilização limitaria a 420 m2 todo o solo impermeabilizado, abaixo do que o índice permite.",
+   "como_resolver": "Pedir extracto da planta de condicionantes/REN; confirmar leitura com a Câmara."
+  },
+  {
+   "artigo": "36.º-B, n.º 1 (quadro); 9.º",
+   "questao": "O índice volumétrico '8' não tem unidade e a definição do art. 9.º é confusa ('volume ... referido à superfície de pavimento e à área da parcela ou lote'). 'Altura de fachada' (20 m) não é a 'cércea' definida no art. 9.º.",
+   "leituras_possiveis": [
+    "8 m3 por m2 de parcela/lote (leitura do repositório)",
+    "8 m3 por m2 de superfície de pavimento (pé-direito médio)"
+   ],
+   "impacto": "Na primeira leitura o volume limita a ocupação de 50 % a 16 m de altura média; na segunda não limita a implantação.",
+   "como_resolver": "Confirmar com a Câmara (ou relatório da alteração simplificada de 2024)."
+  },
+  {
+   "artigo": "20.º-A e Anexo I, processo 2; 36.º-A",
+   "questao": "O polígono Hortícolas Saturnino (Pinheiro do Marco) surge no CRUS como solo urbano de actividades económicas com data de 2024; Pinheiro do Marco é UAE2.",
+   "leituras_possiveis": [
+    "Prevalecem os totais fechados do Anexo I (RERAE)",
+    "Aplica-se também o regime UAE2 (IO 0,5, 20 m), mais permissivo, para novas ampliações"
+   ],
+   "impacto": "Ocupação 0,35 vs 0,5.",
+   "como_resolver": "Confirmar na planta de ordenamento alterada em 2024 e com a Câmara."
+  },
+  {
+   "artigo": "36.º, n.os 2 e 4 a 7",
+   "questao": "A designação CRUS 'Maçãs e Terroal/Fonte da Senhora' junta UR2 (AUGI, depende de plano de reconversão) e UR3 (regras transitórias: IUB 0,3, 2 pisos).",
+   "leituras_possiveis": [
+    "O polígono é UR3 (Fonte da Senhora) com nome composto",
+    "O polígono mistura as duas subcategorias"
+   ],
+   "impacto": "Num caso há parâmetros, no outro não.",
+   "como_resolver": "Planta de ordenamento; PP da Quinta de Paço de Arcos - Fonte da Senhora."
+  },
+  {
+   "artigo": "40.º, n.º 2, al. g); 41.º, n.º 2, al. f); 42.º, n.º 2, al. e)",
+   "questao": "Remissões trocadas no texto publicado: cedências remetidas para o capítulo IV (40.º) e infra-estruturas/estacionamento para o capítulo VI (41.º e 42.º).",
+   "leituras_possiveis": [
+    "Lapso: estacionamento = capítulo IV, cedências = capítulo VI",
+    "Leitura literal"
+   ],
+   "impacto": "Baixo; só formal.",
+   "como_resolver": "Ler como lapso; confirmar se houve declaração de rectificação."
+  },
+  {
+   "artigo": "RCM 141/97 (todo o regulamento de 1997)",
+   "questao": "Não existe republicação. O repositório conhece três alterações (2018, 2020, 2024), todas lidas e integradas; não foi feita pesquisa exaustiva de outras alterações, rectificações ou suspensões entre 1997 e 2018.",
+   "leituras_possiveis": [
+    "Não há outras alterações ao regulamento",
+    "Há alterações não identificadas (ex.: adaptações, medidas preventivas, suspensões parciais)"
+   ],
+   "impacto": "Qualquer artigo de 1997 pode ter redacção diferente.",
+   "como_resolver": "Consultar a dinâmica do PDM de Alcochete no SNIT/DGT e a página municipal de IGT."
+  }
+ ],
+ "designacoes_crus_sem_regra": [],
+ "autocritica": "Li os 70 artigos do regulamento de 1997 no ficheiro do repositório, o preâmbulo e a parte resolutiva da RCM no DR, e o texto integral dos Avisos 17956/2018, 14820/2020 e 15747/2024/2 (obtidos pelo serviço de dados do diariodarepublica.pt, não por PDF). Não vi nenhuma planta: a correspondência entre designações CRUS e subcategorias (UE1-UE6, UI1-UI3, UR2/UR3) é inferida dos nomes e pode estar errada; por isso cada designação de expansão está ligada a mais de uma regra candidata e a escolha fica em dúvidas. As cérceas em metros dos espaços urbanos são valores derivados da fórmula do art. 20.º, n.º 2, não escritos artigo a artigo. Não confirmei se há alterações ao PDM entre 1997 e 2018 nem o efeito actual do art. 199.º do RJIGT sobre o solo urbanizável. Não li os regulamentos dos 12 planos de pormenor do catálogo nem o alvará do Passil, que prevalecem nas respectivas áreas. Do RMUE de 2026 só li o art. 42.º; pode conter definições (abc, pisos, caves, anexos) que resolvam parte das dúvidas. O quadro do art. 36.º-B foi extraído de HTML e conferido com as métricas do repositório. O final do regulamento de 1997 no repositório termina em '(ver documento original)', que corresponde às plantas, não a quadros de parâmetros."
+}

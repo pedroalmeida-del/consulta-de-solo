@@ -1,0 +1,184 @@
+{
+ "municipio": "lisboa",
+ "estado": "parcial",
+ "regulamento": {
+  "titulo": "Regulamento Municipal de Taxas Relacionadas com a Atividade Urbanística e Operações Conexas (RMTRAUOC), texto alterado e republicado em 2012",
+  "publicacao": "Aviso n.º 13293/2012, DR 2.ª série, n.º 193, 4-10-2012 (original: Aviso n.º 11983/2009, DR 2.ª série n.º 129, 7-7-2009)",
+  "url_oficial": "https://diariodarepublica.pt/dr/detalhe/aviso/13293-2012-1095246",
+  "data_vigor": "30 dias após a publicação (art. 40.º): c. 3-11-2012",
+  "versao_valores_ano": "2012 (anexo I republicado). Os VU são atualizados anualmente pelo Regulamento do Orçamento do Município (art. 12.º n.º 4); valores 2025/2026 não obtidos (tabelaprecosoutrasreceitasmunicipais2025.pdf em dados.cm-lisboa.pt devolve 403)",
+  "notas_atualizacao": "Não foram encontradas alterações posteriores a 2012 do RMTRAUOC no DR. O Regulamento Geral de Taxas (7.ª alteração, Aviso 18684/2024/2) exclui expressamente os atos do RMTRAUOC (art. 4.º n.º 2)."
+ },
+ "triu": {
+  "existe": true,
+  "nome_no_regulamento": "TRIU - taxa pela realização, manutenção e reforço de infraestruturas urbanísticas",
+  "formula_texto": "Anexo III: «TRIU = ∑ (A x C3) x VUtriu». A: superfície de pavimento (m2) acrescida pela operação de loteamento, edificação ou utilização, por categoria de espaço urbano. C3: coeficiente por qualificação de espaço urbano do PDM (Matriz C3). Art. 20.º n.º 2: «O valor das taxas ... é determinado multiplicando o VUtriu aplicável às diferenças de superfície de pavimento, medidas em m2, e ponderadas pelos fatores referidos no n.º 3 do artigo 17.º, pelos coeficientes previstos no anexo III».",
+  "artigo": "arts. 17.º (incidência), 18.º (isenções e reduções), 19.º (redução por realização de infraestruturas), 20.º (fórmulas), 30.º; Anexos I e III",
+  "formula_executavel": {
+   "expr": "TRIU = sum(A_i * C3_i) * VUtriu",
+   "variaveis": {
+    "A_i": "acréscimo de superfície de pavimento (m2) por categoria de espaço urbano (diferença face à situação legal preexistente, art. 17.º n.º 3 a))",
+    "C3_i": "coeficiente do anexo III: 4,0 espaços consolidados; 3,0 espaços a consolidar (todos os usos: habitação, turismo, equipamento, terciário, indústria, logística)",
+    "VUtriu": "EUR/m2; 19,35 no anexo I republicado em 2012 (atualizado anualmente, valor atual não confirmado)"
+   }
+  },
+  "coeficientes": {
+   "C3_anexo_III": {
+    "Espaços a Consolidar": 3.0,
+    "Espaços Consolidados": 4.0,
+    "nota": "A matriz extraída do PDF tem uma única coluna de uso (Habitação, Turismo, Equipamento, Terciário, Indústria, Logística); não há outras categorias de espaço no texto extraído"
+   },
+   "artigo": "Anexo III"
+  },
+  "valores_eur_m2": {
+   "VUtriu_2012": 19.35,
+   "TRIU_consolidado_eur_m2_com_VU_2012": 77.4,
+   "TRIU_a_consolidar_eur_m2_com_VU_2012": 58.05,
+   "nota": "Valores derivados de 4,0×19,35 e 3,0×19,35; sujeitos à atualização anual do VUtriu. VUtriu 2026 = 20,23 € (RMTRAUOC_Valores_2026.pdf, citado pela auditoria Opus; NÃO verificado nesta sessão: lisboa.pt/dados.cm-lisboa.pt devolvem 403 e a pesquisa web só devolveu a página da tabela de 2025). Com 20,23: consolidado 80,92 €/m2; a consolidar 60,69 €/m2.",
+   "VUtriu_2026_nao_confirmado": 20.23
+  },
+  "isencoes_reducoes": [
+   {
+    "condicao": "Ampliação de edifício por aproveitamento de sótão ou construção de piso elevado para habitação dentro da cércea/altura do PDM",
+    "efeito": "Isenção de TRIU até 250 m2 de área de construção acrescentada ou um fogo criado",
+    "artigo": "art. 18.º n.º 1"
+   },
+   {
+    "condicao": "Soluções técnicas: reciclagem de águas cinzentas; retenção/aproveitamento de águas pluviais; energias alternativas/renováveis",
+    "efeito": "Redução de 5% da TRIU por solução, máximo 10%",
+    "artigo": "art. 18.º n.º 2"
+   },
+   {
+    "condicao": "Início de obras no prazo de 6 meses (edificação) ou 18 meses (loteamento sem obras de urbanização) / obras de urbanização em 6 meses, com caução",
+    "efeito": "Redução de 25%, mas só para licenças/comunicações notificadas nos 2 anos seguintes à entrada em vigor (até c. nov. 2014): provavelmente caducada",
+    "artigo": "art. 18.º n.ºs 3 a 5"
+   },
+   {
+    "condicao": "Particular realiza e mantém infraestruturas (art. 25.º n.ºs 1 e 3 RJUE)",
+    "efeito": "Dedução ao valor da TRIU, nunca superior a 75% do valor da infraestrutura nem a 75% da TRIU; valor da infraestrutura inclui encargos de conservação e funcionamento a 10 anos",
+    "artigo": "art. 19.º"
+   },
+   {
+    "condicao": "Obras exclusivamente de conservação, reabilitação e alteração interior",
+    "efeito": "Isentas das taxas da subsecção II (atividade administrativa); TRIU só incide sobre acréscimo de superfície de pavimento (art. 17.º)",
+    "artigo": "art. 15.º n.º 1 e art. 17.º"
+   }
+  ],
+  "atualizacao_anual": "VU (VUa, VUo, VUt, VUtriu) atualizados anualmente através do Regulamento do Orçamento do Município de Lisboa (art. 12.º n.º 4 e anexo I).",
+  "incidencia": "Loteamentos, construção, reconstrução, ampliação e alteração de usos que provoquem sobrecargas urbanísticas (art. 17.º n.º 1); devida nos atos do art. 26.º n.º 1 a) e b), art. 27.º n.º 1 a) e b) e art. 29.º n.º 1 (art. 30.º). Base: superfície de pavimento acrescida face ao último projeto aprovado."
+ },
+ "compensacao_cedencias": {
+  "existe": true,
+  "artigo": "RMUEL (Deliberação 107/AML/2008) arts. 11.º, 63.º-A a 63.º-D e Anexos I-II, na redação do Aviso n.º 16520/2021 (DR 2.ª série n.º 169, 31-08-2021, Deliberação 355/AML/2021); PDM arts. 87.º-89.º",
+  "formula_texto": "RMUEL art. 63.º-B n.º 1: «C = Vu × Ie × CL × T × F × Acc». Vu = valor base dos prédios (art. 39.º CIMI; custo médio de construção/m2 fixado por portaria, art. 62.º CIMI); Ie = índice de edificabilidade (plano de urbanização ou RPDML); CL = coeficiente de localização (art. 42.º CIMI; média entre máximo e mínimo para uso habitacional); T = percentagem de terreno urbanizado para construção (art. 45.º CIMI); F = fator de ponderação fixado pela AM, por 4 anos, com fundamentação no Anexo II; Acc = área de cedência objeto de compensação. Anexo II: F = 0,3 em área consolidada; F = 0,5 em área a consolidar (opção estabilizada na fundamentação). Art. 11.º n.º 5: para a compensação não conta a superfície de pavimento de estacionamento e só 50% da de equipamentos privados com servidão.",
+  "formula_executavel": {
+   "expr": "C = Vu*Ie*CL*T*F*Acc ; F = 0.3 (consolidado) | 0.5 (a consolidar)",
+   "variaveis": {
+    "Vu": "712,50 €/m2 em 2026 (570 × 1,25; Portaria 471/2025/1 — valor da auditoria, não relido)",
+    "Ie": "índice de edificabilidade do local (PDM/PU)",
+    "CL": "coeficiente de localização CIMI art. 42.º (média máx./mín. habitação)",
+    "T": "% terreno urbanizado, CIMI art. 45.º",
+    "F": "0,3 consolidado; 0,5 a consolidar (Anexo II RMUEL 2021)",
+    "Acc": "m2 de área de cedência compensada (parâmetros PDM arts. 76.º/88.º RPDML)"
+   }
+  },
+  "parametros_cedencia": {
+   "fonte": "RMUEL art. 11.º n.os 2-4: planos territoriais; na falta, arts. 76.º e 88.º do RPDML; texto do PDM não lido"
+  },
+  "numerario_ou_especie": "Ambos admitidos (compensação em espécie referida em propostas CML com base no art. 89.º b) do PDM)",
+  "valor_m2_ou_indice": "Sem valor fixo: Vu×Ie×CL×T×F por m2 de Acc",
+  "fonte_parametros": "RMUEL arts. 11.º, 63.º-B (Aviso 16520/2021); PDM de Lisboa arts. 76.º, 87.º-89.º (não lidos)",
+  "notas": "Isenção de compensações para habitação a custos controlados/renda acessível e autoconstrução municipal (art. 63.º-C). Pagamento em regra em numerário, prestações até 12 (art. 63.º-D). Anexo I do RMUEL (Tabela de cálculo) é imagem no DR, não extraível. F foi 'estabilizado' na fundamentação de 2021; fixação formal para 4 anos (2021-2025) e eventual novo F para 2025/26 NÃO verificados. Ie, CL e T não calculados (dependem do local)."
+ },
+ "exemplos_teste": [
+  {
+   "nome": "1000 m2 habitação nova (acréscimo) em espaço consolidado",
+   "entradas": {
+    "A_m2": 1000,
+    "C3": 4.0,
+    "VUtriu": 19.35,
+    "reducoes": 0
+   },
+   "esperado_eur": 77400,
+   "calculo_passo_a_passo": "TRIU = 1000 x 4,0 x 19,35 = 4000 x 19,35 = 77.400 €. Usa VUtriu de 2012 (anexo I republicado)."
+  },
+  {
+   "nome": "1000 m2 habitação em espaço a consolidar com 2 soluções técnicas (redução 10%)",
+   "entradas": {
+    "A_m2": 1000,
+    "C3": 3.0,
+    "VUtriu": 19.35,
+    "reducao": 0.1
+   },
+   "esperado_eur": 52245,
+   "calculo_passo_a_passo": "Bruto = 1000 x 3,0 x 19,35 = 58.050 €; redução 2x5% = 10% (art. 18.º n.º 2): 58.050 x 0,90 = 52.245 €."
+  },
+  {
+   "nome": "Ampliação de 200 m2 de habitação por aproveitamento de sótão",
+   "entradas": {
+    "A_m2": 200,
+    "tipo": "sotao_habitacao"
+   },
+   "esperado_eur": 0,
+   "calculo_passo_a_passo": "200 m2 <= 250 m2 de área acrescentada: isenção total de TRIU (art. 18.º n.º 1)."
+  }
+ ],
+ "incertezas": [
+  "VUtriu atual (2025/2026) não obtido; usado 19,35 € do anexo I republicado em 2012. O valor real pode ser diferente.",
+  "Matriz C3 extraída com apenas 2 linhas (consolidado 4,0 e a consolidar 3,0); pesquisas secundárias indicam matrizes anteriores com zonas diferenciadas (2009); validar contra tabela 2025 no site CML.",
+  "Redução de 25% do art. 18.º n.º 3 aplicava-se apenas a licenciamentos nos 2 anos seguintes a 2012.",
+  "VUtriu 2026 (20,23) por confirmar na fonte (sites CML bloqueados); atualização do RMTRAUOC de 30-09-2026 (DL 108/2026): pesquisa no DR não encontrou alteração ao RMTRAUOC em 2025/2026.",
+  "Compensação: Anexo I do RMUEL (tabela) não extraível; F formalmente fixado pela AM para 2021-2025 não confirmado; valor de F 2025/26 desconhecido.",
+  "Omissão: art. 6.º n.º 4 do RMTRAUOC: redução de 50 % de todas as taxas para habitação a custos controlados/acessíveis; n.os 1-2 isenções/50 % a associações. Vigência desde publicação (4-10-2012). F e art. 63.º-B só lidos na ronda 2, não na auditoria 2."
+ ],
+ "fontes": [
+  "https://diariodarepublica.pt/dr/detalhe/aviso/13293-2012-1095246",
+  "https://dre.pt/application/conteudo/1095246",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/11983-2009-890669",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/18684-2024-885605326",
+  "https://dados.cm-lisboa.pt/en/dataset/e0230f4a-c05f-43a8-80bb-b9b5531f2823/resource/bea484cf-cdf8-4f6b-8541-c314d5b9275e",
+  "https://diariodarepublica.pt/dr/detalhe/aviso/16520-2021-170514529",
+  "https://dre.pt/application/conteudo/170514529"
+ ],
+ "auditoria": {
+  "auditor": "Opus (independente)",
+  "data": "2026-12-18",
+  "veredicto": "corrigir_parcial",
+  "notas": [
+   "VUtriu 2026 = 20,23 € (RMTRAUOC_Valores_2026.pdf, lido só em excerto; 2012 = 19,35). Consolidado 4,0×20,23=80,92 €/m²; a consolidar 3,0×20,23=60,69 €/m². Os exemplos mantêm os valores de 2012.",
+   "Vigor: desde publicação 4-10-2012 (Aviso 13293/2012 art. 5.º), não 3-11-2012.",
+   "Compensação: RMUEL art. 63.º-B (Aviso 5147/2013): C = Vu×Ie×CL×T×F×Acc; Vu = valor base art. 39.º CIMI = 570×1,25 = 712,50 €/m² (2026); F (Anexo II RMUEL) não obtido; alterado pelo Aviso 16520/2021 (não lido).",
+   "Matriz C3 de 2 linhas confirmada. Novo RJUE (DL 108/2026) pode ter atualizado o regulamento a 30-09-2026 (não verificado)."
+  ],
+  "resolvido": [
+   {
+    "data": "2026-12-18",
+    "tema": "fórmula da compensação e fator F (Anexo II RMUEL)",
+    "resultado": "RESOLVIDO: C = Vu×Ie×CL×T×F×Acc; F=0,3 consolidado / 0,5 a consolidar (Anexo II, Aviso 16520/2021, DR 31-08-2021, pp. 353-354, 385-391)",
+    "estado": "confirmado (F por 4 anos: renovação não verificada)",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   },
+   {
+    "data": "2026-12-18",
+    "tema": "VUtriu 2026 = 20,23",
+    "resultado": "não verificável: lisboa.pt e dados.cm-lisboa.pt devolvem 403; não contornado",
+    "estado": "em falta",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   },
+   {
+    "data": "2026-12-18",
+    "tema": "atualização RMTRAUOC 30-09-2026 (DL 108/2026)",
+    "resultado": "nenhuma alteração do RMTRAUOC encontrada no DR (pesquisa); DL 108/2026 (29-05-2026) existe mas o efeito nas taxas de Lisboa não foi verificado",
+    "estado": "em falta",
+    "resolvido_por": "Claude (Sonnet 5.5), 2026-12-18"
+   }
+  ],
+  "auditoria_2": {
+   "auditor": "Opus",
+   "data": "2026-12-18",
+   "notas": [
+    "Omissão: art. 6.º n.º 4 do RMTRAUOC: redução de 50 % de todas as taxas para habitação a custos controlados/acessíveis; n.os 1-2 isenções/50 % a associações. Vigência desde publicação (4-10-2012). F e art. 63.º-B só lidos na ronda 2, não na auditoria 2."
+   ]
+  }
+ }
+}

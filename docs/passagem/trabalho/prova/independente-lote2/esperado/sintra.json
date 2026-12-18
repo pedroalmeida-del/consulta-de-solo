@@ -1,0 +1,751 @@
+{
+ "municipio": "sintra",
+ "autor": "Claude Sonnet 5.5, 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Sintra, RCM 7-B/2020 (20-02-2020); PU da Serra da Carregueira (Aviso 12900/2015, alterado por adaptação pela Decl. 31/2026/2); RUES de Sintra (Aviso 15347/2025/2) para o estacionamento",
+  "texto": "data/legal-sections/7-b-2020-129479947.json; PU: snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 31_2026_2.pdf; RUES: https://dre.pt/application/conteudo/921941998 (pdftotext)"
+ },
+ "notas_gerais": [
+  "Estacionamento: o RUES (Aviso 15347/2025/2, DR 20-06-2025) revogou expressamente o RMUE de 2017 (Aviso 1267/2017; art. 145.º) e o art. 130.º do PDM remete para o RUES. Dentro do PU da Serra da Carregueira, o art. 64.º n.º 1 do PU remete a quantificação para o regulamento municipal (hoje o RUES) e o n.º 2 fixa uma dotação mínima por tipologia «sem prejuízo do n.º 1»; o RUES aplica-se «sem prejuízo do disposto em IGT(s)» (art. 32.º n.º 1). Leitura adotada: cumprem-se ambos, prevalecendo o valor mais exigente.",
+  "Sintra 2020 não tem solo urbanizável. Em espaços urbanos de baixa densidade do PDM a edificabilidade é por Iu 0,25 (art. 115.º); nos aglomerados rurais, por valor modal.",
+  "O PU da Serra da Carregueira foi alterado por adaptação em 2026 (Decl. 31/2026/2), com renumeração dos artigos posteriores ao 28.º; as referências são à numeração atual.",
+  "Servidão aeronáutica e perigosidade de incêndio são condicionantes de parecer; REN só quando o polígono é REN (a camada «Áreas de exclusão» não conta).",
+  "Não foi pesquisada exaustivamente alteração posterior ao PDM de 2020 no DR."
+ ],
+ "lotes": [
+  {
+   "id": "sintra-p1",
+   "tipo": "urbano consolidado",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano de baixa densidade · Espaços urbanos de baixa densidade (PDM 2020)",
+    "fonte": "CRUS fid 110790 (Solo Urbano – Espaços urbanos de baixa densidade; depósito 03.11.11/PDM/03/2020/38, escala 1/10000), 100 % do lote; vizinha a 10,6 m: Espaços de atividades económicas"
+   },
+   "regras": {
+    "resposta": "Habitação é uso admitido (art. 90.º n.º 1 a)). Edificabilidade cumulativa (art. 115.º n.º 1): Iu máx. 0,25 (Ac/área do solo), Ip mín. 0,50, altura ≤9 m e cércea ≤6,5 m (sem piso recuado), máx. 2 pisos acima da cota de soleira; acréscimo de 20 % da Ac só para estacionamento e áreas técnicas (n.º 3). Fracionamento em parcelas <500 m² interdito.",
+    "artigos": [
+     "90.º",
+     "115.º",
+     "87.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural: todo o lote (600 m²; classe não indicada na camada DGT). Perigosidade de incêndio é condicionante de parecer (PMDFCI; art. 8.º n.º 6 do PDM).",
+     "Rede rodoviária (ER19, Estrada Regional; PRN, DL 222/98; zonas de servidão pelo Estatuto das Estradas da Rede Rodoviária Nacional, Lei 34/2015): 201,2 m² do lote; parecer da entidade gestora; condiciona implantação e acessos, não retira índice.",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), todo o lote: condicionante de parecer (alturas/obstáculos); não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia; Sintra tem REN vetorial, Despacho 3993/2025, vista noutros lotes)",
+     "cheias APA (20, 100 e 1000 anos, fluvial e costeira)",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "AUGI",
+     "regime florestal",
+     "rede ferroviária",
+     "rede elétrica",
+     "defesa militar",
+     "árvores de interesse público",
+     "RAN (camada vazia; cobertura da RAN em Sintra por confirmar)",
+     "área protegida/PNSC"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (teste de 5 pontos sem resultados). O art. 141.º do PDM prevê PU de Agualva-Cacém, Queluz, Algueirão-Mem Martins e plano da Vila de Sintra; nenhum abrange o lote.",
+    "fonte": "SNIT (planos_snit vazio no bruto); PDM art. 141.º"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "150 m² de área total de construção (Iu 0,25 × 600 m²), mais até 20 % (30 m²) só para estacionamento e áreas técnicas (art. 115.º n.º 3); mínimo 300 m² permeáveis (Ip 0,50). O n.º 4 do art. 115.º (Ac máx. 160 m² para parcelas <600 m² à data do Plano) não se aplica à letra a 600,0 m².",
+    "calculo": "0,25 × 600 = 150 m² (Ip ≥ 0,50 × 600 = 300 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2; art. 130.º do PDM remete para o RUES), Anexo III, habitação: unifamiliar ≤T1 ou Ac ≤75 m² 1 lug/fogo; T2 ou Ac 76–150 m² 2; T3–T4 ou Ac 151–300 m² 3; ≥T5 ou Ac ≥301 m² 4 lug/fogo; coletiva com tipologia ≤T1 1, T2 2, T3–T4 3, ≥T5 4; coletiva sem tipologia 1 lug/75 m² Ac (mínimo 1/fogo); loteamento 1 lug/75 m² Ac. Lugares privados no interior da parcela (art. 34.º n.º 3). Lugares públicos 1 lug/500 m² Ac são adicionais e só em loteamento ou operação com impacte relevante/semelhante a loteamento (art. 36.º n.º 3). Arredondamento à unidade mais próxima (art. 14.º n.º 3). Dispensa só com compensação (arts. 33.º e 138.º). O estacionamento não determina os fogos. Nota: a exceção por estudo de mobilidade não se aplica à categoria espaços urbanos de baixa densidade (art. 32.º n.º 3 do RUES).",
+    "artigos": [
+     "130.º (PDM)",
+     "14.º, 32.º, 34.º a 36.º, 39.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "recomendada (ER19 a afetar 1/3 do lote; área exatamente no limiar de 600 m² do art. 115.º n.º 4)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "115.º n.º 1 b)",
+     "trecho": "O índice de utilização (Iu) máximo é de 0,25"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "115.º n.º 1 c)",
+     "trecho": "O índice de permeabilidade (Ip) mínimo é de 0,50"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "115.º n.º 4",
+     "trecho": "parcelas ou terrenos que à data da aprovação do Plano tenham uma área inferior a 600 m2"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "90.º n.º 1 a)",
+     "trecho": "são permitidos, à exceção das categorias de espaços verdes e de espaços de uso especial, os seguintes usos: a) Habitação"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "36.º n.º 3",
+     "trecho": "O estacionamento público para habitação, serviços e novos equipamentos, de saúde, sociais, recreativos e culturais aplica-se, apenas, em operações de loteamento ou sua alteração, operações urbanísticas com impacte relevante e com impacte semelhante a loteamento"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "130.º n.º 1",
+     "trecho": "devem ser dotadas de estacionamento privativo, livre e público, dimensionado para cada um dos usos previstos, nos termos do disposto no RUES"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "32.º n.º 3",
+     "trecho": "A situação prevista no número anterior não se aplica à categoria de espaços urbanos de baixa densidade, constantes do PDM."
+    }
+   ],
+   "duvidas": [
+    "Área do lote 600,0 m² é arredondada: se a parcela tivesse <600 m² em 2020, valeria Ac máx. 160 m² (art. 115.º n.º 4).",
+    "Classe de perigosidade de incêndio não indicada na camada DGT; confirmar na carta do PMDFCI.",
+    "Efeito da ER19 (faixa non aedificandi/ acessos): confirmar com a entidade gestora da via.",
+    "RAN: camada vazia, mas cobertura da RAN em Sintra não demonstrada.",
+    "Não foi verificada alteração posterior ao PDM de 2020; não pesquisada exaustivamente no DR."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: ER19 «DL 222/98» → acrescentada a Lei 34/2015 (EERRN) como regime das zonas de servidão (DL 222/98 é o PRN, não fixa a servidão)."
+    ],
+    "nota": "Verificado contra o texto oficial: PDM (RCM 7-B/2020, data/legal-sections), RUES (Aviso 15347/2025/2, PDF do DR conteudo/921941998: arts. 14.º n.º 3, 32.º, 34.º, 36.º, 145.º e Anexo III) e PU da Serra da Carregueira republicado (Decl. 31/2026/2, PDF SNIT: arts. 16.º, 47.º, 48.º, 64.º, 65.º). Pesquisa de alteração posterior ao PDM: só a alteração por adaptação Decl. 99/2020 (art. 80.º e planta 01H, espaços de equipamentos), sem efeito neste lote."
+   }
+  },
+  {
+   "id": "sintra-p2",
+   "tipo": "com plano de pormenor ou urbanização",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano de baixa densidade (PDM) · PU da Serra da Carregueira: Espaços urbanos de baixa densidade 5 (BD5)",
+    "fonte": "CRUS fid 110182, 100 % do lote; SNIT PU idigt 2787 (5 pontos dentro); planta de zonamento do PU, folha 01A (ssaigt.dgterritorio.pt/i/PZon_85241_1111_PUSC_PZ_01.jpg), georreferenciada pela quadrícula PT-TM06 e conferida com o eixo da Rua do Lago de Prata (OSM): lote dentro da mancha BD5"
+   },
+   "regras": {
+    "resposta": "O PU prevalece sobre o PDM (art. 4.º n.º 4 a) do PDM). BD5 (art. 47.º n.º 5 do PU): I.C. máx. 0,70, I.O. máx. 0,40, impermeabilização máx. 0,60, Ac máx. 500 m², 2 pisos e 7 m, afastamento 3 m (5 m com compartimentos habitáveis); fracionamento mínimo 300 m² (banda) / 400 m² (geminadas). Uso habitacional (art. 48.º n.º 1); moradias isoladas e, fundamentadamente, em banda (art. 47.º n.º 7); projeto de arquitetura paisagista obrigatório (n.º 10).",
+    "artigos": [
+     "47.º (PU)",
+     "48.º (PU)",
+     "64.º e 65.º (PU)",
+     "4.º (PDM)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural: todo o lote; condicionante de parecer. O art. 16.º do PU proíbe habitação fora de áreas edificadas consolidadas só em classes alta/muito alta (a camada não indica classe).",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) e da Base Aérea n.º 1 (Decreto n.º 31/2007), todo o lote: condicionantes de parecer (alturas/obstáculos); não retiram área por si.",
+     "REN: a camada só dá «Áreas de exclusão» (600 m²), que não é REN; não se afirma REN.",
+     "Servidão militar do Campo de Tiro da Carregueira: a planta de condicionantes do PU (folha 02A, alteração por adaptação 2026) mostra o lote dentro da trama da zona de servidão (aparentemente a 2.ª zona), junto ao seu limite nascente; a camada «Defesa militar» do bruto está vazia, mas camada vazia não prova ausência. Condicionante de parecer/licença da Defesa Nacional (art. 10.º 3.3 e 11.º do PU)."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (só áreas de exclusão)",
+     "cheias APA (20, 100 e 1000 anos)",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "área protegida/PNSC",
+     "AUGI",
+     "regime florestal",
+     "rede rodoviária nacional",
+     "rede ferroviária",
+     "rede elétrica",
+     "árvores de interesse público",
+     "RAN (camada vazia; cobertura por confirmar)",
+     "REN confirmada ausente também na planta de condicionantes do PU (folha 02A)"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Urbanização da Serra da Carregueira (Aviso 12900/2015; 1.ª alteração por adaptação, Decl. 31/2026/2, DR 14-05-2026, em vigor no dia útil seguinte). O PDM mantém-no em vigor e com prevalência (art. 4.º n.º 4 a) do PDM). Lote em BD5 na planta de zonamento; as SRUP prevalecem (art. 11.º n.º 2 do PU).",
+    "fonte": "SNIT: PU idigt 2787, 5 pontos dentro; Decl. 31/2026/2"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "420 m² de área de construção (I.C. 0,70 × 600 m², abaixo do teto de 500 m² do BD5); implantação máx. 240 m² (I.O. 0,40); impermeabilização máx. 360 m² (0,60). Sujeito a parecer da servidão militar.",
+    "calculo": "0,70 × 600 = 420 m² (≤ 500 m²); 0,40 × 600 = 240 m²; 0,60 × 600 = 360 m²"
+   },
+   "estacionamento": {
+    "resposta": "PU art. 64.º n.º 2 (dotação mínima em novas construções habitacionais): 1 lug/fogo T0–T1; 2 lug/fogo T2–T3; 3 lug/fogo T4–T5; 4 lug/fogo >T5. O n.º 1 remete a quantificação para o regulamento municipal (hoje RUES, Aviso 15347/2025/2, Anexo III, que revogou o RMUE de 2017 no art. 145.º): o mínimo do PU vale «sem prejuízo» dele, pelo que se aplica o mais exigente (RUES: T3–T4 3 lug/fogo; unifamiliar com Ac ≥301 m² 4 lug/fogo — 420 m² de moradia unifamiliar = 4 lugares). Via pública: ≥20 % da dotação interior (art. 65.º n.º 3 do PU), adicional e fora da dotação privada (n.º 5). O estacionamento não determina os fogos.",
+    "artigos": [
+     "64.º e 65.º (PU)",
+     "14.º, 32.º, 36.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "recomendada (subcategoria BD5 lida em planta raster georreferenciada; confirmar e tratar a servidão militar do Campo de Tiro da Carregueira)",
+   "citacoes": [
+    {
+     "fonte": "PU Serra da Carregueira, Aviso 12900/2015 com alteração por adaptação Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026)",
+     "artigo": "48.º n.º 1",
+     "trecho": "Os usos permitidos nas construções referidas no artigo anterior são o uso habitacional."
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Aviso 12900/2015 com alteração por adaptação Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026)",
+     "artigo": "64.º n.º 2",
+     "trecho": "em novas construções com uso habitacional, deve ser previsto estacionamento em função da respetiva tipologia e com a seguinte dotação mínima"
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Aviso 12900/2015 com alteração por adaptação Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026)",
+     "artigo": "65.º n.º 3",
+     "trecho": "o estacionamento na via pública corresponderá pelo menos a 20 % da dotação obrigatória no interior dos edifícios"
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026), regulamento republicado",
+     "artigo": "47.º n.º 5 d) e e)",
+     "trecho": "O índice máximo de construção (I.C.) é de 0,70"
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026), regulamento republicado",
+     "artigo": "47.º n.º 5 e)",
+     "trecho": "A área máxima de construção encontra-se limitada aos 500 m2"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "4.º n.º 4 a)",
+     "trecho": "mantêm-se em vigor e prevalecem sobre as disposições do presente Plano, os planos territoriais eficazes à data da entrada em vigor deste plano"
+    }
+   ],
+   "duvidas": [
+    "BD5 lido na planta de zonamento raster (folha 01A). Reconferido pelo auditor com georreferenciação própria pelas cruzes da quadrícula PT-TM06 (lote em x −99 486, y −95 083): cai na mancha tracejada BD5 entre a Rua do Lago de Prata e a curva nascente, junto ao limite com BD2; erro do método ~10–20 m, por isso confirmar na certidão de zonamento.",
+    "Servidão militar do Campo de Tiro da Carregueira: lote junto ao limite da trama; zona (1.ª/2.ª) e diploma da servidão por confirmar.",
+    "Art. 47.º n.º 9 do PU («não prejudica ... parâmetros definidos para a respetiva classe de espaço») — leitura conjunta com o PDM não fechada; o art. 4.º n.º 4 a) do PDM dá prevalência ao PU.",
+    "Classe de perigosidade de incêndio não indicada; art. 16.º do PU.",
+    "RAN: camada vazia; planta de condicionantes do PU não mostra RAN no local."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Subcategoria BD5 reconferida independentemente na folha 01A (resultado igual, junto ao limite BD5/BD2). Parâmetros do art. 47.º n.º 5 (I.C. 0,70; I.O. 0,40; imperm. 0,60; Ac máx. 500 m²) lidos no PU republicado (Decl. 31/2026/2): 0,70 × 600 = 420 m² ≤ 500 m². Art. 64.º n.os 1–2 e 65.º n.os 3 e 5 do PU e Anexo III do RUES conferidos (unifamiliar Ac ≥301 m² = 4 lug/fogo). REN: só «Áreas de exclusão» — correto não a afirmar. Servidão militar do Campo de Tiro da Carregueira: planta de condicionantes não reconferida pelo auditor; mantém-se como dúvida aberta. Art. 47.º n.º 9 do PU continua por interpretar."
+   }
+  },
+  {
+   "id": "sintra-p3",
+   "tipo": "aglomerado rural ou edificação dispersa",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo rústico · Aglomerado rural · Aglomerados rurais",
+    "fonte": "CRUS fid 109927 (Solo Rústico – Aglomerados rurais; depósito 03.11.11/PDM/03/2020/38), 100 % do lote; vizinha a 5 m: Espaços florestais 2"
+   },
+   "regras": {
+    "resposta": "Aglomerado rural admite os usos do art. 90.º (habitação incluída; art. 83.º). A edificabilidade não tem índice: cumprir o valor modal (frente edificada entre transversais, depois quarteirão, depois frentes envolventes) e Ip mín. 0,30 (art. 111.º). Loteamento interdito em solo rústico (art. 51.º n.º 1 a); as exceções do n.º 3 não o abrangem); não são admitidos padrões de ocupação dispersa (art. 51.º n.º 4).",
+    "artigos": [
+     "83.º",
+     "90.º",
+     "111.º",
+     "87.º",
+     "51.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural: todo o lote (2 000 m²; classe não indicada). Perigosidade de incêndio é condicionante de parecer (PMDFCI; art. 8.º n.º 6 do PDM).",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), todo o lote: condicionante de parecer (alturas/obstáculos); não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia; Sintra tem REN vetorial, Despacho 3993/2025, vista noutros lotes)",
+     "cheias APA (20, 100 e 1000 anos, fluvial e costeira)",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "AUGI",
+     "regime florestal",
+     "rede ferroviária",
+     "rede elétrica",
+     "defesa militar",
+     "árvores de interesse público",
+     "RAN (camada vazia; cobertura por confirmar)",
+     "área protegida/PNSC",
+     "rede rodoviária nacional"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (teste de 5 pontos sem resultados). O art. 141.º do PDM prevê PU de Agualva-Cacém, Queluz, Algueirão-Mem Martins e plano da Vila de Sintra; nenhum abrange o lote.",
+    "fonte": "SNIT (planos_snit vazio no bruto); PDM art. 141.º"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: o art. 111.º não fixa índice nem área máxima; a área de construção resulta do valor modal da frente/quarteirão (levantamento da envolvente). Só o Ip mín. 0,30 é numérico (≥600 m² permeáveis).",
+    "calculo": "Ip ≥ 0,30 × 2000 = 600 m² permeáveis; sem índice de construção"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2; art. 130.º do PDM remete para o RUES), Anexo III, habitação: unifamiliar ≤T1 ou Ac ≤75 m² 1 lug/fogo; T2 ou Ac 76–150 m² 2; T3–T4 ou Ac 151–300 m² 3; ≥T5 ou Ac ≥301 m² 4 lug/fogo; coletiva com tipologia ≤T1 1, T2 2, T3–T4 3, ≥T5 4; coletiva sem tipologia 1 lug/75 m² Ac (mínimo 1/fogo); loteamento 1 lug/75 m² Ac. Lugares privados no interior da parcela (art. 34.º n.º 3). Lugares públicos 1 lug/500 m² Ac são adicionais e só em loteamento ou operação com impacte relevante/semelhante a loteamento (art. 36.º n.º 3). Arredondamento à unidade mais próxima (art. 14.º n.º 3). Dispensa só com compensação (arts. 33.º e 138.º). O estacionamento não determina os fogos.",
+    "artigos": [
+     "130.º (PDM)",
+     "32.º a 36.º, 39.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "recomendada (valor modal só determinável pela câmara; solo rústico com perigosidade de incêndio)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "111.º b)",
+     "trecho": "Cumprir o valor modal, nos termos do Artigo 87.º, na área onde a operação urbanística deva ter lugar"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "111.º c)",
+     "trecho": "O índice de permeabilidade mínimo é de 0,30, salvo em casos de impossibilidade resultante da malha urbana existente, devidamente justificados."
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "83.º",
+     "trecho": "Na categoria de aglomerados rurais são admitidos os usos previstos no Artigo 90.º"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "51.º n.º 4",
+     "trecho": "No solo rústico não são admitidas, ainda que dentro dos limites de edificabilidade estabelecidos no Plano, operações urbanísticas que possam conduzir a padrões de ocupação dispersa"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "36.º n.º 3",
+     "trecho": "O estacionamento público para habitação, serviços e novos equipamentos, de saúde, sociais, recreativos e culturais aplica-se, apenas, em operações de loteamento ou sua alteração, operações urbanísticas com impacte relevante e com impacte semelhante a loteamento"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "130.º n.º 1",
+     "trecho": "devem ser dotadas de estacionamento privativo, livre e público, dimensionado para cada um dos usos previstos, nos termos do disposto no RUES"
+    }
+   ],
+   "duvidas": [
+    "Valor modal por levantar.",
+    "Classe de perigosidade de incêndio não indicada.",
+    "RAN: camada vazia, cobertura por confirmar.",
+    "Alterações posteriores ao PDM de 2020 não pesquisadas exaustivamente."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Verificado contra o texto oficial: PDM (RCM 7-B/2020, data/legal-sections), RUES (Aviso 15347/2025/2, PDF do DR conteudo/921941998: arts. 14.º n.º 3, 32.º, 34.º, 36.º, 145.º e Anexo III) e PU da Serra da Carregueira republicado (Decl. 31/2026/2, PDF SNIT: arts. 16.º, 47.º, 48.º, 64.º, 65.º). Pesquisa de alteração posterior ao PDM: só a alteração por adaptação Decl. 99/2020 (art. 80.º e planta 01H, espaços de equipamentos), sem efeito neste lote."
+   }
+  },
+  {
+   "id": "sintra-p4",
+   "tipo": "atividades económicas",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de atividades económicas · Espaços de atividades económicas",
+    "fonte": "CRUS fid 111409 (Solo Urbano – Espaços de atividades económicas; depósito 03.11.11/PDM/03/2020/38), 100 % do lote; vizinha a 12,7 m: Espaços de uso especial – Equipamentos"
+   },
+   "regras": {
+    "resposta": "Uso industrial/armazenagem/logística é o uso preferencial (art. 96.º n.º 1); indústria tipo 1 e 2 só excecionalmente (n.º 2). Art. 116.º n.º 1: Iu máx. 0,8; Ip mín. 0,30; altura pelo valor modal e nunca >11 m (exceção fundamentada para maquinaria); afastamento aos limites ≥ metade da altura; acréscimo de 20 % da Ac só para estacionamento abaixo da soleira e áreas técnicas (n.º 2).",
+    "artigos": [
+     "96.º",
+     "116.º",
+     "90.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural: todo o lote (875 m²; classe não indicada). Perigosidade de incêndio é condicionante de parecer (PMDFCI; art. 8.º n.º 6 do PDM).",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), todo o lote: condicionante de parecer (alturas/obstáculos); não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia; Sintra tem REN vetorial, Despacho 3993/2025, vista noutros lotes)",
+     "cheias APA (20, 100 e 1000 anos, fluvial e costeira)",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "AUGI",
+     "regime florestal",
+     "rede ferroviária",
+     "rede elétrica",
+     "defesa militar",
+     "árvores de interesse público",
+     "RAN (camada vazia; cobertura por confirmar)",
+     "área protegida/PNSC",
+     "rede rodoviária nacional"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (teste de 5 pontos sem resultados). O art. 141.º do PDM prevê PU de Agualva-Cacém, Queluz, Algueirão-Mem Martins e plano da Vila de Sintra; nenhum abrange o lote.",
+    "fonte": "SNIT (planos_snit vazio no bruto); PDM art. 141.º"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "700 m² de área total de construção (Iu 0,8 × 875 m²), mais até 20 % (175 m²) só para estacionamento abaixo da soleira e áreas técnicas; ≥262,5 m² permeáveis; altura ≤11 m. O fracionamento mínimo de 2 000 m² (n.º 1 a)) não se aplica a um prédio existente.",
+    "calculo": "0,8 × 875 = 700 m² (Ip ≥ 0,30 × 875 = 262,5 m²)"
+   },
+   "estacionamento": {
+    "resposta": "RUES, Anexo III, indústria/armazéns/logística, Ac ≤1 000 m²: ligeiros 1 lug/150 m² Ac privado mais 1 lug/200 m² Ac de uso livre; pesados: área de cargas e descargas (sem rácio). Para 700 m²: 5 + 4 = 9 lugares ligeiros (arredondamento à unidade mais próxima). Estacionamento público em armazém/indústria só após estudo de mobilidade (art. 36.º n.º 4), por isso não é exigido por regra. Privados no interior da parcela (art. 34.º n.º 3). Dispensa só com compensação.",
+    "artigos": [
+     "130.º (PDM)",
+     "32.º a 36.º, 39.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "não (regras diretas; confirmar apenas o parecer da servidão aeronáutica)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "116.º n.º 1 b)",
+     "trecho": "O índice de utilização (Iu) máximo é de 0,8"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "116.º n.º 1 e)",
+     "trecho": "a altura da edificação (H) não pode em qualquer caso ser superior a onze (11) metros"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "96.º n.º 1",
+     "trecho": "destinam-se preferencialmente ao acolhimento de atividades económicas com especiais necessidades de afetação e organização do espaço urbano, nomeadamente atividades industriais, de armazenagem e logística, comércio e serviços"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "36.º n.º 4",
+     "trecho": "Nas afetações para armazém/indústria, o estacionamento público, depende de prévia demonstração da necessidade, a aferir através de estudo de mobilidade"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "Anexo III (Indústria, armazéns, logística)",
+     "trecho": "Ac ≤ 1.000 m2 Ligeiro 1 lug/150 m2 Ac | 1 lug/200 m2 Ac (uso livre)"
+    }
+   ],
+   "duvidas": [
+    "Ac para o cálculo de lugares exclui a área de estacionamento (nota do Anexo III).",
+    "Se o uso for indústria tipo 1 ou 2, aplica-se o art. 96.º n.º 2 e o regime SIR, com parecer próprio.",
+    "Parecer da servidão aeronáutica por tratar com a ANAC/entidade militar.",
+    "RAN: camada vazia, cobertura por confirmar.",
+    "Estacionamento «uso livre» somado ao privado (art. 32.º n.º 5 do RUES, pressupõe privado, livre e público); confirmar com os serviços."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Verificado contra o texto oficial: PDM (RCM 7-B/2020, data/legal-sections), RUES (Aviso 15347/2025/2, PDF do DR conteudo/921941998: arts. 14.º n.º 3, 32.º, 34.º, 36.º, 145.º e Anexo III) e PU da Serra da Carregueira republicado (Decl. 31/2026/2, PDF SNIT: arts. 16.º, 47.º, 48.º, 64.º, 65.º). Pesquisa de alteração posterior ao PDM: só a alteração por adaptação Decl. 99/2020 (art. 80.º e planta 01H, espaços de equipamentos), sem efeito neste lote. Estacionamento conferido: 700/150 = 4,67 → 5 e 700/200 = 3,5 → 4 (art. 14.º n.º 3 do RUES) = 9 lugares."
+   }
+  },
+  {
+   "id": "sintra-p5",
+   "tipo": "urbano com condicionante",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano de baixa densidade (PDM) · PU da Serra da Carregueira: Espaços urbanos de baixa densidade 1 (BD1)",
+    "fonte": "CRUS fid 110179, 1 999,8 m²; SNIT PU idigt 2787 (5 pontos dentro); planta de zonamento do PU, folha 01D (PZon_85241_1111_PUSC_PZ_04.jpg), georreferenciada e conferida com a estrada principal (OSM): lote em BD1, junto ao limite com EF-R/ENP2"
+   },
+   "regras": {
+    "resposta": "O PU prevalece sobre o PDM (art. 4.º n.º 4 a) do PDM). BD1 (art. 47.º n.º 1 do PU): I.C. 0,10, I.O. 0,10, impermeabilização 0,11, Ac máx. 650 m², 2 pisos e 7 m, afastamento 1,5 × altura; uso habitacional (art. 48.º). Mas a REN (prevalece, art. 11.º n.º 2 do PU) cobre 99,6 % do lote e a perigosidade «Alta» (61 %) proíbe habitação fora de áreas edificadas consolidadas (art. 16.º n.º 1 do PU).",
+    "artigos": [
+     "47.º (PU)",
+     "48.º (PU)",
+     "11.º (PU)",
+     "16.º (PU)",
+     "64.º (PU)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN: 1 992,1 m² (99,6 %) em «Reserva Ecológica Nacional» e 7,9 m² em «Áreas de exclusão» (Despacho 3993/2025). A planta de condicionantes do PU (folha 02D, adaptada à REN em 2026) mostra no lote as tipologias «Áreas de instabilidade de vertentes» e «Áreas de elevado risco de erosão hídrica do solo». Regime da REN (DL 166/2008): obras de construção interditas salvo usos compatíveis; prevalece sobre o zonamento (art. 11.º n.º 2 do PU).",
+     "Perigosidade de incêndio rural: 1 226,8 m² (61 %) com classe «Alta» e 773,2 m² sem classe. Alta: art. 16.º n.º 1 do PU proíbe habitação fora de áreas edificadas consolidadas; condicionante de parecer (PMDFCI).",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542) e da Base Aérea n.º 1 (Decreto n.º 31/2007), todo o lote: condicionantes de parecer; não retiram área por si.",
+     "Povoamentos florestais percorridos por incêndios (2009) assinalados na planta de condicionantes do PU sobre o lote; restrição temporária, provavelmente esgotada pelo prazo — confirmar."
+    ],
+    "sem_incidencia_verificada": [
+     "cheias APA",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "área protegida/PNSC",
+     "AUGI",
+     "regime florestal",
+     "rede rodoviária nacional",
+     "rede ferroviária",
+     "rede elétrica",
+     "defesa militar",
+     "árvores de interesse público",
+     "RAN (camada vazia; cobertura por confirmar)"
+    ]
+   },
+   "planos": {
+    "resposta": "Plano de Urbanização da Serra da Carregueira (Aviso 12900/2015; 1.ª alteração por adaptação, Decl. 31/2026/2, DR 14-05-2026, em vigor no dia útil seguinte). O PU disciplina o uso do solo na sua área (zonamento e parâmetros próprios das subcategorias BD1 a BD6); o PDM aplica-se subsidiariamente (art. 5.º n.º 1 do PU) e as RUP prevalecem sobre o zonamento (art. 11.º n.º 2 do PU).",
+    "fonte": "SNIT: PU idigt 2787, 5 pontos dentro; Decl. 31/2026/2"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Condicional à REN e à perigosidade de incêndio: pelo PU (BD1) seriam 200 m² de área de construção (I.C. 0,10 × 2 000 m², abaixo do teto de 650 m²), mas 99,6 % do lote é REN (instabilidade de vertentes e erosão hídrica) e 61 % tem perigosidade alta: sem uso compatível da REN, 0 m² de construção nova.",
+    "calculo": "0,10 × 2000 = 200 m² (≤ 650 m²); I.O. 0,10 × 2000 = 200 m²; área fora da REN 7,9 m²"
+   },
+   "estacionamento": {
+    "resposta": "PU art. 64.º n.º 2 (mínimo): 1 lug/fogo T0–T1; 2 T2–T3; 3 T4–T5; 4 >T5; o n.º 1 remete para o regulamento municipal (RUES, Anexo III), aplicando-se o mais exigente (moradia de 200 m² = T3–T4 ou Ac 151–300 m² → 3 lugares). Via pública ≥20 % da dotação interior, adicional (art. 65.º n.º 3). Só relevante se a REN admitir a edificação.",
+    "artigos": [
+     "64.º e 65.º (PU)",
+     "14.º, 32.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "sim (REN em 99,6 % do lote e perigosidade de incêndio alta: capacidade depende de parecer da CCDR e da câmara)",
+   "citacoes": [
+    {
+     "fonte": "PU Serra da Carregueira, Aviso 12900/2015 com alteração por adaptação Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026)",
+     "artigo": "16.º n.º 1",
+     "trecho": "A construção de edificações para habitação, comércio, serviços e indústria fora das áreas edificadas consolidadas é proibida nos terrenos classificados nos PMDFCI com perigosidade de incêndio das classes alta ou muito alta"
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Aviso 12900/2015 com alteração por adaptação Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026)",
+     "artigo": "11.º n.º 2",
+     "trecho": "fica condicionada às disposições que regulamentam tais servidões ou restrições, e que prevalecem sobre as disposições de ordenamento do Plano"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "8.º n.º 2",
+     "trecho": "Nas áreas abrangidas por servidões administrativas e restrições de utilidade pública, os respetivos regimes prevalecem sobre as demais disposições dos regimes de uso e transformação do solo."
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Aviso 12900/2015 com alteração por adaptação Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026)",
+     "artigo": "64.º n.º 2",
+     "trecho": "em novas construções com uso habitacional, deve ser previsto estacionamento em função da respetiva tipologia e com a seguinte dotação mínima"
+    },
+    {
+     "fonte": "PU Serra da Carregueira, Decl. 31/2026/2 (DR 2.ª série n.º 93, 14-05-2026), regulamento republicado",
+     "artigo": "47.º n.º 1 d) e e)",
+     "trecho": "O índice máximo de construção (I.C.) é de 0,10"
+    }
+   ],
+   "duvidas": [
+    "BD1 lido na planta raster (folha 01D) georreferenciada; o lote está junto ao limite nascente do BD1.",
+    "Usos compatíveis com AIV/AERHS (anexo II do RJREN) não relidos no texto oficial nesta auditoria.",
+    "Se o lote está em «área edificada consolidada» (art. 16.º n.º 1 do PU) — confirmar.",
+    "RAN: camada vazia; planta do PU sem RAN no local."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "BD1 reconferido independentemente na folha 01D (lote no canto sudeste da mancha BD1, encostado a EF-R/ENP2; coerente com a CRUS vizinha «Espaços florestais 1» a 0 m). Art. 47.º n.º 1 (I.C. 0,10; Ac máx. 650 m²) e art. 16.º n.º 1 do PU lidos no texto republicado. REN: 1 992,1 m² com tipologia «Reserva Ecológica Nacional» (Despacho 3993/2025) nos factos — efeito correto; a conclusão (0 m² sem uso compatível da REN) não depende da subcategoria. Tipologias AIV/AERHS e usos compatíveis do anexo II do RJREN não reconferidos pelo auditor."
+   }
+  },
+  {
+   "id": "sintra-p6",
+   "tipo": "urbano consolidado",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano de baixa densidade · Espaços urbanos de baixa densidade (PDM), no Parque Natural de Sintra-Cascais",
+    "fonte": "CRUS fid 110189 (depósito 03.11.11/PDM/03/2020/38), 100 % do lote; SRUP áreas protegidas: Parque Natural de Sintra-Cascais (DR 8/94), 3 500 m²"
+   },
+   "regras": {
+    "resposta": "Habitação admitida (art. 90.º n.º 1 a)). Art. 115.º n.º 1: Iu máx. 0,25; Ip mín. 0,50; H ≤9 m, C ≤6,5 m, sem piso recuado; máx. 2 pisos; +20 % de Ac para estacionamento e áreas técnicas. O n.º 2 (Casal da Granja, Iu 0,05) não se aplica por ter menos de 5 000 m². No PNSC a viabilização do uso exige Avaliação de Incidências Ambientais com parecer vinculativo do ICNF (art. 33.º n.º 1).",
+    "artigos": [
+     "90.º",
+     "115.º",
+     "33.º",
+     "40.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural de Sintra-Cascais (DR 8/94; SRUP e ICNF, todo o lote): o POPNSC foi integrado no PDM (art. 4.º n.º 2); em solo urbano o uso pode exigir Avaliação de Incidências Ambientais com parecer vinculativo do ICNF (art. 33.º n.º 1; art. 40.º n.º 4). As interdições dos arts. 55.º a 57.º aplicam-se só ao solo rústico.",
+     "Perigosidade de incêndio rural: 113,3 m² «Muito Baixa» e 3 386,7 m² sem classe. Perigosidade de incêndio é condicionante de parecer (PMDFCI; art. 8.º n.º 6 do PDM).",
+     "Servidão aeronáutica da Base Aérea n.º 1 (Decreto n.º 31/2007), todo o lote: condicionante de parecer (alturas/obstáculos); não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia; Sintra tem REN vetorial, Despacho 3993/2025, vista noutros lotes)",
+     "cheias APA (20, 100 e 1000 anos, fluvial e costeira)",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "AUGI",
+     "regime florestal",
+     "rede ferroviária",
+     "rede elétrica",
+     "defesa militar",
+     "árvores de interesse público",
+     "RAN (camada vazia; cobertura por confirmar)",
+     "rede rodoviária nacional",
+     "ZEC/SIC (ICNF e SRUP vazios)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (teste de 5 pontos sem resultados). O art. 141.º do PDM prevê PU de Agualva-Cacém, Queluz, Algueirão-Mem Martins e plano da Vila de Sintra; nenhum abrange o lote.",
+    "fonte": "SNIT (planos_snit vazio no bruto); PDM art. 141.º"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "875 m² de área total de construção (Iu 0,25 × 3 500 m²), mais até 20 % (175 m²) para estacionamento e áreas técnicas; ≥1 750 m² permeáveis. Sujeito a parecer vinculativo do ICNF no PNSC.",
+    "calculo": "0,25 × 3500 = 875 m² (Ip ≥ 0,50 × 3500 = 1 750 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2; art. 130.º do PDM remete para o RUES), Anexo III, habitação: unifamiliar ≤T1 ou Ac ≤75 m² 1 lug/fogo; T2 ou Ac 76–150 m² 2; T3–T4 ou Ac 151–300 m² 3; ≥T5 ou Ac ≥301 m² 4 lug/fogo; coletiva com tipologia ≤T1 1, T2 2, T3–T4 3, ≥T5 4; coletiva sem tipologia 1 lug/75 m² Ac (mínimo 1/fogo); loteamento 1 lug/75 m² Ac. Lugares privados no interior da parcela (art. 34.º n.º 3). Lugares públicos 1 lug/500 m² Ac são adicionais e só em loteamento ou operação com impacte relevante/semelhante a loteamento (art. 36.º n.º 3). Arredondamento à unidade mais próxima (art. 14.º n.º 3). Dispensa só com compensação (arts. 33.º e 138.º). O estacionamento não determina os fogos. Exemplo: 875 m² em coletiva sem tipologia = 1 lug/75 m² = 12 lugares (11,67 arredondado), mínimo 1/fogo; moradia com Ac ≥301 m² = 4 lug/fogo. Exceção por estudo de mobilidade não aplicável a espaços urbanos de baixa densidade (art. 32.º n.º 3).",
+    "artigos": [
+     "130.º (PDM)",
+     "14.º, 32.º, 34.º a 36.º, 39.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "recomendada (lote no PNSC com parecer vinculativo do ICNF)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "115.º n.º 1 b)",
+     "trecho": "O índice de utilização (Iu) máximo é de 0,25"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "33.º n.º 1",
+     "trecho": "através de um procedimento de Avaliação de Incidências Ambientais, particularmente, quando integrado em áreas do PNSC ou do SIC Sintra-Cascais, sujeita a parecer vinculativo do ICNF"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "4.º n.º 2",
+     "trecho": "integra as normas de salvaguarda que em função da sua incidência territorial urbanística condicionem a ocupação, uso e transformação do solo, do Plano de Ordenamento do Parque Natural Sintra-Cascais"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "115.º n.º 2",
+     "trecho": "parcela mínima de cinco mil (5.000) metros quadrados, onde o índice de utilização (Iu) máximo é de 0,05"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "36.º n.º 3",
+     "trecho": "O estacionamento público para habitação, serviços e novos equipamentos, de saúde, sociais, recreativos e culturais aplica-se, apenas, em operações de loteamento ou sua alteração, operações urbanísticas com impacte relevante e com impacte semelhante a loteamento"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "130.º n.º 1",
+     "trecho": "devem ser dotadas de estacionamento privativo, livre e público, dimensionado para cada um dos usos previstos, nos termos do disposto no RUES"
+    }
+   ],
+   "duvidas": [
+    "Não foi confirmado se o art. 4.º n.º 2 elimina qualquer exigência adicional do ICNF além do art. 33.º (conferido com o texto do PDM).",
+    "Classe de perigosidade de incêndio em 3 386,7 m² não indicada.",
+    "RAN: camada vazia, cobertura por confirmar.",
+    "Alterações posteriores ao PDM não pesquisadas exaustivamente."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Verificado contra o texto oficial: PDM (RCM 7-B/2020, data/legal-sections), RUES (Aviso 15347/2025/2, PDF do DR conteudo/921941998: arts. 14.º n.º 3, 32.º, 34.º, 36.º, 145.º e Anexo III) e PU da Serra da Carregueira republicado (Decl. 31/2026/2, PDF SNIT: arts. 16.º, 47.º, 48.º, 64.º, 65.º). Pesquisa de alteração posterior ao PDM: só a alteração por adaptação Decl. 99/2020 (art. 80.º e planta 01H, espaços de equipamentos), sem efeito neste lote."
+   }
+  },
+  {
+   "id": "sintra-p7",
+   "tipo": "solo rústico",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaços agrícolas",
+    "fonte": "CRUS fid 110760 (Solo Rústico – Espaços agrícolas; depósito 03.11.11/PDM/03/2020/38), 100 % do lote"
+   },
+   "regras": {
+    "resposta": "Espaços agrícolas têm restrições à edificabilidade (art. 70.º n.º 2). Não é admitida edificação em parcelas com menos de 2 ha (art. 106.º n.º 1 a)); as pequenas construções de apoio agrícola exigem ≥1 ha e 25 m² (n.º 4). O uso habitacional não está entre os usos admitidos (art. 70.º n.º 4, nomeadamente alínea m): «sem que tal inclua o uso habitacional»). Loteamento interdito (art. 51.º n.º 1 a)).",
+    "artigos": [
+     "70.º",
+     "106.º",
+     "51.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural: 39,6 m² «Média» e 835,4 m² «Baixa». Perigosidade de incêndio é condicionante de parecer (PMDFCI; art. 8.º n.º 6 do PDM).",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542), todo o lote: condicionante de parecer (alturas/obstáculos); não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia; Sintra tem REN vetorial, Despacho 3993/2025, vista noutros lotes)",
+     "cheias APA (20, 100 e 1000 anos, fluvial e costeira)",
+     "POC",
+     "ZPE",
+     "ZEC/SIC",
+     "AUGI",
+     "regime florestal",
+     "rede ferroviária",
+     "rede elétrica",
+     "defesa militar",
+     "árvores de interesse público",
+     "área protegida/PNSC",
+     "rede rodoviária nacional"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (teste de 5 pontos sem resultados). O art. 141.º do PDM prevê PU de Agualva-Cacém, Queluz, Algueirão-Mem Martins e plano da Vila de Sintra; nenhum abrange o lote.",
+    "fonte": "SNIT (planos_snit vazio no bruto); PDM art. 141.º"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação: parcela de 875 m² é inferior ao mínimo de 2 ha (art. 106.º n.º 1 a)) e a habitação não é uso admitido em espaços agrícolas (art. 70.º n.º 4). Só ampliação de preexistências nos termos do art. 45.º (até 20 % da Ac).",
+    "calculo": "875 m² < 20 000 m²; Iu 0,02 × 875 = 17,5 m² seria o teto teórico, não aplicável"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável: habitação não admitida. Se houvesse preexistência habitacional, o RUES (Anexo III, art. 130.º do PDM) fixa 1 a 4 lug/fogo pela tipologia.",
+    "artigos": [
+     "130.º (PDM)",
+     "Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "não (proibição direta)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "106.º n.º 1 a)",
+     "trecho": "Não é permitida a edificabilidade em parcelas e terrenos, cuja área afeta à correspondente categoria de espaço, seja inferior a dois hectares"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "70.º n.º 4 m)",
+     "trecho": "sem que tal inclua o uso habitacional"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "70.º n.º 2",
+     "trecho": "As áreas afetas à categoria de espaços agrícolas constituem espaços com restrições à edificabilidade."
+    }
+   ],
+   "duvidas": [
+    "Preexistências (art. 45.º) por verificar: sem informação sobre edificação no lote.",
+    "RAN: camada vazia, mas Espaços agrícolas costumam coincidir com RAN: cobertura por confirmar.",
+    "Alterações posteriores ao PDM não pesquisadas exaustivamente."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5 (auditor independente), 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Verificado contra o texto oficial: PDM (RCM 7-B/2020, data/legal-sections), RUES (Aviso 15347/2025/2, PDF do DR conteudo/921941998: arts. 14.º n.º 3, 32.º, 34.º, 36.º, 145.º e Anexo III) e PU da Serra da Carregueira republicado (Decl. 31/2026/2, PDF SNIT: arts. 16.º, 47.º, 48.º, 64.º, 65.º). Pesquisa de alteração posterior ao PDM: só a alteração por adaptação Decl. 99/2020 (art. 80.º e planta 01H, espaços de equipamentos), sem efeito neste lote."
+   }
+  }
+ ],
+ "auditoria": {
+  "auditor": "Claude Opus 5.5, 2026-12-18",
+  "estado": "corrigido",
+  "alteracoes": [
+   "sintra-p2 classe/capacidade: subcategoria BD por confirmar, capacidade condicional 60–400 m² → BD5, sim, 420 m² (0,70 × 600), pela planta de zonamento do PU (Decl. 31/2026/2, folha 01A) georreferenciada e conferida com OSM",
+   "sintra-p2 condicionantes: acrescentada servidão militar do Campo de Tiro da Carregueira (planta de condicionantes do PU, folha 02A); camada militar do bruto vazia",
+   "sintra-p5 classe/capacidade: BD por confirmar → BD1 (folha 01D); teórico 200 m² (0,10 × 2000), condicional; REN identificada como instabilidade de vertentes + erosão hídrica (planta de condicionantes 02D)",
+   "sintra-p2/p5 estacionamento: 'usar o do PU' → aplica-se o mais exigente entre o mínimo do PU (art. 64.º n.º 2) e o RUES (remissão do n.º 1)",
+   "sintra-p1/p6 estacionamento: citação RUES art. 31.º n.º 3 → 32.º n.º 3 (texto do Aviso 15347/2025/2)",
+   "planos p2/p5: acrescentada a prevalência do PU sobre o PDM (art. 4.º n.º 4 a) do PDM)"
+  ],
+  "nota": "Confirmados: RUES em vigor (art. 145.º revoga o RMUE 2017; PDM art. 6.º q) e 130.º remetem para o regulamento municipal); arts. 115.º, 116.º, 106.º, 70.º, 111.º do PDM; rácios do Anexo III; arredondamento art. 14.º n.º 3. p1, p3, p4, p6, p7 sem alterações de fundo. Servidão militar fora do PU (p1, p3, p4, p6, p7) não verificada na planta de condicionantes do PDM."
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "id": "sesimbra-perimetro",
+ "municipio": "sesimbra",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -9.173783254831298,
+     38.43889597047417
+    ],
+    [
+     -9.173791014556533,
+     38.439436398242385
+    ],
+    [
+     -9.1745926616743,
+     38.439429275171754
+    ],
+    [
+     -9.174584895974311,
+     38.43888884754064
+    ],
+    [
+     -9.173783254831298,
+     38.43889597047417
+    ]
+   ]
+  ]
+ },
+ "factos": {
+  "area_lote_m2": 4200.0,
+  "crus": [
+   {
+    "fid": 15055,
+    "designacao": "Agrícola",
+    "classe": "Solo Rústico",
+    "categoria": "Espaço Agrícola",
+    "data": "1998-02-02",
+    "deposito": "03.15.11.00/OA-98.PD",
+    "escala": "1/25000",
+    "area_m2": 2862.1
+   },
+   {
+    "fid": 15044,
+    "designacao": "Transição",
+    "classe": "Solo Urbano",
+    "categoria": "Não Atribuída",
+    "data": "1998-02-02",
+    "deposito": "03.15.11.00/OA-98.PD",
+    "escala": "1/25000",
+    "area_m2": 1337.9
+   }
+  ],
+  "crus_vizinhas_15m": [],
+  "condicionantes": {
+   "REN (DGT/SRUP)": [],
+   "RAN (DGT/SRUP)": [
+    {
+     "area_m2": 1173.8,
+     "atributos": {
+      "designacao": "RAN de SESIMBRA",
+      "tipologia": "RESERVA AGRÍCOLA NACIONAL",
+      "serv_data": "1998-02-02T00:00:00",
+      "serv_lei": "RCM 15/98",
+      "municipio": "SESIMBRA"
+     }
+    }
+   ],
+   "Cheia 100 anos fluvial (APA)": [],
+   "Cheia 100 anos costeira (APA)": [],
+   "Cheia 20 anos (APA)": [],
+   "Cheia 1000 anos (APA)": [],
+   "POC área (APA)": [],
+   "ZPE (ICNF)": [],
+   "ZEC/SIC (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "tipo": "ZEC"
+     }
+    }
+   ],
+   "Área protegida (ICNF)": [],
+   "AUGI (DGT)": [],
+   "Regime florestal (DGT)": [],
+   "Rede rodoviária nacional": [],
+   "Rede ferroviária": [],
+   "Rede elétrica": [],
+   "Servidão aeronáutica": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "RADIOFAROL VOR DO CABO ESPICHEL",
+      "servidao": "AEROPORTOS E AERÓDROMOS",
+      "tipologia": "AERONÁUTICA - SERVIDÃO",
+      "serv_lei": "DR 12/85"
+     }
+    }
+   ],
+   "Defesa militar (zonas)": [],
+   "Perigosidade de incêndio rural": [
+    {
+     "area_m2": 625.0,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Muito Baixa"
+     }
+    },
+    {
+     "area_m2": 2755.1,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural"
+     }
+    },
+    {
+     "area_m2": 89.8,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Muito Baixa"
+     }
+    },
+    {
+     "area_m2": 730.1,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural",
+      "tipologia": "Média"
+     }
+    }
+   ],
+   "Áreas protegidas (SRUP)": [],
+   "ZPE (SRUP)": [],
+   "ZEC (SRUP)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "ARRÁBIDA-ESPICHEL",
+      "servidao": "REDE NATURA 2000 - ZONAS ESPECIAIS DE CONSERVAÇÃO",
+      "tipologia": "CONSERVAÇÃO DA NATUREZA - LISTA NACIONAL DE SÍTIOS-1ª FASE",
+      "serv_lei": "DR 1/2020"
+     }
+    }
+   ],
+   "Árvores de interesse público": []
+  },
+  "planos_snit": []
+ },
+ "esperado": {
+  "validacao": "classe, condicionantes, regras, planos, loteamentos, capacidade e estacionamento revistos à mão (Claude Opus 5.5, 17/12/2026, 2 auditorias); artigos marcados «confirmar» não lidos por inteiro",
+  "classe": {
+   "resposta": "2862 m² solo rústico · Agrícola (CRUS fid 15055, 1998-02-02) / 1338 m² solo urbano · Transição (CRUS fid 15044, 1998-02-02)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "109.º",
+    "110.º",
+    "111.º"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "RAN (DGT/SRUP): 1174 m²",
+    "ZEC/SIC (ICNF): 4200 m²",
+    "Servidão aeronáutica: todo o terreno (AERONÁUTICA - SERVIDÃO; só limita alturas, parecer ANAC se exceder)",
+    "Perigosidade de incêndio rural (Muito Baixa/Média/s/ classe): só restringe fora do solo urbano (DL 82/2021, art. 60.º)"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Depende do subespaço (ex.: H3 0,5 público + 1,5 privado por fogo).",
+   "artigos": [
+    "103.º, n.º 4"
+   ]
+  },
+  "reuniao_camara": "recomendada (REN/RAN por localizar, duas zonas, REN por confirmar)",
+  "documentos_pedir": [
+   {
+    "doc": "Extrato da planta de condicionantes (RAN)",
+    "a_quem": "Câmara Municipal"
+   },
+   {
+    "doc": "Extrato da planta de condicionantes (REN)",
+    "a_quem": "Câmara Municipal / CCDR LVT"
+   },
+   {
+    "doc": "Parecer",
+    "a_quem": "ICNF"
+   }
+  ],
+  "reuniao_origem": "gerada pelo motor scripts/avaliar.py v2 (não é teste independente do motor; validar contra os lotes escritos à mão)"
+ },
+ "esperado_automatico_original": {
+  "validacao": "automatica (factos CRUS/REN/RAN/APA/ICNF/SRUP/SNIT reproduzíveis; artigos copiados dos lotes validados à mão com a mesma designação) — falta leitura humana",
+  "classe": {
+   "resposta": "2862 m² solo rústico · Agrícola (CRUS fid 15055, 1998-02-02) / 1338 m² solo urbano · Transição (CRUS fid 15044, 1998-02-02)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "109.º",
+    "110.º",
+    "111.º"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "RAN (DGT/SRUP): 1174 m²",
+    "ZEC/SIC (ICNF): 4200 m²",
+    "Servidão aeronáutica: 4200 m²",
+    "Perigosidade de incêndio rural: 4200 m²",
+    "ZEC (SRUP): 4200 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Depende do subespaço (ex.: H3 0,5 público + 1,5 privado por fogo).",
+   "artigos": [
+    "103.º, n.º 4"
+   ]
+  },
+  "reuniao_camara": "recomendada (perímetro sobre limite de classe/categoria)"
+ },
+ "revisao": [
+  "retirado «ZEC (SRUP)» (duplica ZEC/SIC (ICNF))",
+  "reunião: «recomendada (perímetro sobre limite de classe/categoria)» → «recomendada (REN/RAN por localizar, duas zonas, REN por confirmar)»"
+ ]
+}

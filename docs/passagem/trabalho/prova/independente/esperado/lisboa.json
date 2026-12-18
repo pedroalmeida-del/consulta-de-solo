@@ -1,0 +1,200 @@
+{
+ "municipio": "lisboa",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Lisboa (Aviso 11622/2012), texto republicado pela Declaração de Retificação n.º 703/2020 (DR 2.ª série, n.º 202, 16-10-2020), com a alteração por adaptação (Declaração 70/2020)",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/703-2020-145585233.json; PDF https://dre.pt/application/conteudo/145585233; Anexo X: https://recrutamento.cm-lisboa.pt/cmlisboa-wirerecruit/uploads/writer_file/document/266/anexo_x_regulamento_do_pdml.pdf (versão de julho de 2011)"
+ },
+ "notas_gerais": [
+  "Todo o concelho é solo urbano (art. 9.º n.º 1); o CRUS dá a classe e o regulamento a categoria/traçado.",
+  "Todo o concelho está na ARU de Lisboa (Aviso 8391/2015) e na servidão aeronáutica do Aeroporto (D 48542): parecer, não retira área.",
+  "Perigosidade de incêndio rural é condicionante de parecer, não retira área.",
+  "O texto do DR não inclui os anexos (imagens no SNIT). Os rácios do Anexo X vêm de cópia da CML de julho de 2011: confirmar que não foi alterado em 2020.",
+  "O art. 38.º define o índice de edificabilidade (Ie) sobre superfície de pavimento (Sp), não sobre área total de construção."
+ ],
+ "lotes": [
+  {
+   "id": "lisboa-n1",
+   "tipo": "urbano consolidado",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços centrais e habitacionais · Espaço consolidado · Traçado urbano C (implantação livre)",
+    "fonte": "CRUS fid 180698 (2020-10-16, dep. 03.11.06/PDM/04/2020/131)"
+   },
+   "regras": {
+    "resposta": "Uso habitacional admitido (predominante). Obra em parcela: altura máxima da fachada de 25 m em edifícios isolados (nivelamento pela envolvente se for em banda), sem índice; caves permitidas (um piso para habitação). Loteamento (só se abrir arruamento, criar equipamento/espaço de utilização coletiva ou fechar malha e confinar com arruamento público): Ie 1,2 sobre Sp, excecionalmente até 1,5 se área de intervenção ≤ 0,5 ha e morfologia o justificar; Svp ≥ 0,4 Aref.",
+    "artigos": [
+     "37.º",
+     "41.º",
+     "42.º n.os 6 e 3 f)-g)",
+     "43.º n.º 6",
+     "44.º",
+     "46.º n.os 1 e 4"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542): parecer da ANAC/NAV para alturas",
+     "ARU de Lisboa (Aviso 8391/2015): benefícios e regime de reabilitação, não limita índices",
+     "Perigosidade de incêndio rural: condicionante de parecer, sem efeito sobre a área"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "Rede Natura 2000",
+     "áreas protegidas",
+     "AUGI"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (PP da Avenida José Malhoa testado: 0 de 5 pontos dentro).",
+    "fonte": "SNIT planos_snit; bruto/lisboa.json"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público de alvarás de loteamento; não determinável.",
+    "pedir": "Informação sobre alvarás de loteamento e pré-existências do prédio, à Câmara Municipal de Lisboa (Urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Obra em parcela: não há índice, a edificabilidade resulta da altura (25 m, isolado), alinhamentos e logradouros, logo não determinável por fórmula. Se for loteamento: Ie 1,2 × 2000 = 2 400 m² de superfície de pavimento (até 3 000 m² com majoração excecional a 1,5).",
+    "calculo": "1,2 × 2000 = 2400; 1,5 × 2000 = 3000"
+   },
+   "estacionamento": {
+    "resposta": "Habitação coletiva (Anexo X, lugares por fogo, mínimos, sem máximo): zona A 0,70 (<T3) ou 1,00 (≥T3 ou Sp>150 m²); B 0,90 / 1,25; C 1,00 / 1,35; D 1,00 / 1,50. Unifamiliar: 1 lugar (Sp ≤150 m²) ou 2 (>150 m²) em todas as zonas. Zona pela maioria da área do prédio (art. 74.º n.º 3), a confirmar na Planta de acessibilidades e transportes. Lugares de uso público (Anexo XI) são adicionais, só em loteamento ou operação de impacte relevante. Câmara pode dispensar se o total for ≤ 5 lugares.",
+    "artigos": [
+     "74.º",
+     "75.º",
+     "76.º",
+     "Anexo X",
+     "Anexo XI"
+    ]
+   },
+   "reuniao_camara": "não",
+   "citacoes": [
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "42.º n.º 6 b)",
+     "trecho": "Para os edifícios isolados, a altura máxima da fachada é de 25 metros"
+    },
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "46.º n.º 4 b)",
+     "trecho": "o índice de edificabilidade é de 1,2, o qual pode ser, excecionalmente, majorado até 1,5"
+    },
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "41.º n.º 4",
+     "trecho": "Admitem-se os usos de habitação, terciário, turismo, equipamento, indústria compatível e micro logística"
+    },
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "75.º n.º 4",
+     "trecho": "A Câmara Municipal pode dispensar a aplicação do estabelecido no número anterior se o total de lugares de estacionamento daí resultante for igual ou inferior a 5 lugares"
+    }
+   ],
+   "duvidas": [
+    "Zona de estacionamento (A–D) não determinada: precisa da Planta de acessibilidades e transportes vetorial.",
+    "Anexo X lido na cópia da CML de julho de 2011, não no DR de 2020 (anexos em imagem).",
+    "Se o prédio já tiver edificação, o art. 91.º (preexistências) e a edificabilidade existente podem prevalecer.",
+    "Não verificado o sistema de vistas, património arqueológico e logradouros a preservar (plantas do PDML não vetoriais aqui)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Arts. 41.º, 42.º n.º 6, 46.º n.os 1 e 4, 74.º a 76.º relidos na republicação (Decl. Ret. 703/2020). Anexo X conferido no PDF da CML (julho 2011): rácios de habitação iguais aos indicados (mínimos, máximo n.a.). Única alteração posterior conhecida (Aviso 18942/2023) só abrange parte do Bairro São João de Brito. Zona de estacionamento continua por determinar (estações Praça de Espanha e Jardim Zoológico a mais de 300 m do centro do lote, por estimativa: provavelmente zona C ou D, não confirmado)."
+   }
+  },
+  {
+   "id": "lisboa-n2",
+   "tipo": "urbano com condicionante",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços de uso especial de equipamentos · Equipamentos ribeirinhos a consolidar",
+    "fonte": "CRUS fid 180851 (2020-10-16); a 12,7 m do Estuário"
+   },
+   "regras": {
+    "resposta": "Admitidos terciário, turismo, equipamento e atividades de cultura, desporto, pesca e náutica. Habitação, indústria e logística não associada à náutica NÃO são admitidas. Altura 3 pisos (pontualmente 4; 13 m / 17 m), Ie 1,2, e faixa de 20 a 25 m da margem do Tejo sem construção nova.",
+    "artigos": [
+     "37.º",
+     "66.º n.os 2 a 6",
+     "22.º",
+     "8.º-A"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Cheia APA 20, 100 e 1000 anos fluvial em todo o lote (2000 m²): art. 22.º (vulnerabilidade a inundações) e n.º 7 do art. 13.º; interdita ocupação do subsolo nas áreas de muito elevada vulnerabilidade, salvo exceções com projeto de drenagem",
+     "Faixa de 20-25 m da margem do rio (art. 66.º n.º 6)",
+     "Servidão aeronáutica do Aeroporto de Lisboa (D 48542)",
+     "Perigosidade de incêndio rural: parecer"
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "Rede Natura 2000",
+     "áreas protegidas",
+     "ARU de Lisboa (camada municipal sem interseção com o lote)"
+    ],
+    "notas": [
+     "REN: camada DGT vazia, mas o art. 8.º-A inclui na REN as zonas ameaçadas pelas cheias, margens e águas de transição; por confirmar na Planta de condicionantes/REN de Lisboa"
+    ],
+    "por_confirmar": [
+     "Margem do domínio público hídrico do estuário do Tejo (águas navegáveis, 50 m) e jurisdição portuária da APL: o lote está a 12,7 m do Estuário; confirmar"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT planos_snit vazio; lisboa:planos-pormenor e planos-urbanizacao vazios"
+   },
+   "loteamentos": {
+    "resposta": "Sem inventário público.",
+    "pedir": "Informação sobre alvarás e licenças portuárias/domínio público, à Câmara Municipal de Lisboa e à APL"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de habitação nova: uso habitacional não admitido nesta subcategoria (art. 66.º n.º 3). Para os usos admitidos o Ie é 1,2 (2 400 m² de Sp em 2000 m²), mas limitado pela faixa ribeirinha, pela cheia e pelo REN a confirmar.",
+    "calculo": "habitação: 0; usos admitidos: 1,2 × 2000 = 2400 (teto, não aplicável ao uso pedido)"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável à habitação (uso proibido). Para os usos admitidos aplica-se o Anexo X conforme a zona (art. 74.º-75.º).",
+    "artigos": [
+     "66.º n.º 3",
+     "75.º"
+    ]
+   },
+   "reuniao_camara": "sim (uso habitacional proibido; cheia e REN a confirmar)",
+   "citacoes": [
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "66.º n.º 3",
+     "trecho": "Não são admitidos os usos de indústria, habitação e logística não associada às atividades náuticas"
+    },
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "66.º n.º 5",
+     "trecho": "O índice de edificabilidade é de 1,2."
+    },
+    {
+     "fonte": "PDM Lisboa (Decl. Ret. 703/2020)",
+     "artigo": "8.º-A n.º 1",
+     "trecho": "zonas ameaçadas pelas cheias, que se encontram identificadas na Planta de Servidões Administrativas e Restrições de Utilidade Pública"
+    }
+   ],
+   "duvidas": [
+    "REN por confirmar (camada DGT sem polígonos mas o concelho tem REN ribeirinha).",
+    "Domínio público hídrico/portuário não verificado."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes.resposta: retirada a linha «ARU de Lisboa (não ativa…)» → passada para sem_incidencia_verificada, porque a camada lisboa:aru do bruto não interseta o lote (não é condicionante incidente)",
+     "condicionantes.por_confirmar: acrescentada a margem do domínio público hídrico/APL (lote a 12,7 m do Estuário, CRUS vizinhas)",
+     "duvidas: retirada a dúvida sobre a subcategoria, resolvida: o título do art. 66.º («Espaços de uso especial de equipamentos ribeirinhos a consolidar») coincide com a designação CRUS fid 180851"
+    ],
+    "nota": "Art. 66.º n.os 2-6, 22.º e 8.º-A relidos na Decl. Ret. 703/2020: habitação não admitida (n.º 3), capacidade 0 m² para habitação confirmada."
+   }
+  }
+ ]
+}

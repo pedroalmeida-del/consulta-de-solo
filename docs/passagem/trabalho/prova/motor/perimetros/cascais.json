@@ -1,0 +1,270 @@
+{
+ "id": "cascais-perimetro",
+ "municipio": "cascais",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -9.462724338112231,
+     38.703014464008845
+    ],
+    [
+     -9.462734346011434,
+     38.70355481081144
+    ],
+    [
+     -9.463538849218748,
+     38.70354565876294
+    ],
+    [
+     -9.463528835268523,
+     38.70300531213609
+    ],
+    [
+     -9.462724338112231,
+     38.703014464008845
+    ]
+   ]
+  ]
+ },
+ "factos": {
+  "area_lote_m2": 4200.0,
+  "crus": [
+   {
+    "fid": 173501,
+    "designacao": "Solo Rústico - Espaço Natural - Espaço Natural de Nível 1",
+    "classe": "Solo Rústico",
+    "categoria": "Espaço Natural e Paisagístico",
+    "data": "2023-10-20",
+    "deposito": "03.11.05/PDM/02/2023/121",
+    "escala": "1/15000",
+    "area_m2": 2708.6
+   },
+   {
+    "fid": 173519,
+    "designacao": "Solo Urbano - Espaço Habitacional - Espaço Habitacional Singular e Turístico",
+    "classe": "Solo Urbano",
+    "categoria": "Espaço Habitacional",
+    "data": "2023-10-20",
+    "deposito": "03.11.05/PDM/02/2023/121",
+    "escala": "1/15000",
+    "area_m2": 1491.4
+   }
+  ],
+  "crus_vizinhas_15m": [],
+  "condicionantes": {
+   "REN (DGT/SRUP)": [
+    {
+     "area_m2": 1491.6,
+     "atributos": {
+      "designacao": "DELIMITAÇÃO DA REN DO CONCELHO - 1ª ALTERAÇÃO SIMPLIFICADA",
+      "tipologia": "Áreas de exclusão",
+      "municipio": "CASCAIS",
+      "serv_lei": "AVISO 12668/2024/2",
+      "serv_data": "2024-06-20T00:00:00+00:00"
+     }
+    },
+    {
+     "area_m2": 2708.4,
+     "atributos": {
+      "designacao": "DELIMITAÇÃO DA REN DO CONCELHO - 1ª ALTERAÇÃO SIMPLIFICADA",
+      "tipologia": "Reserva Ecológica Nacional",
+      "municipio": "CASCAIS",
+      "serv_lei": "AVISO 12668/2024/2",
+      "serv_data": "2024-06-20T00:00:00+00:00"
+     }
+    }
+   ],
+   "RAN (DGT/SRUP)": [],
+   "Cheia 100 anos fluvial (APA)": [],
+   "Cheia 100 anos costeira (APA)": [],
+   "Cheia 20 anos (APA)": [],
+   "Cheia 1000 anos (APA)": [],
+   "POC área (APA)": [
+    {
+     "area_m2": 1688.5,
+     "atributos": {
+      "legenda_1": "Área de intervenção"
+     }
+    }
+   ],
+   "ZPE (ICNF)": [],
+   "ZEC/SIC (ICNF)": [],
+   "Área protegida (ICNF)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {}
+    }
+   ],
+   "AUGI (DGT)": [],
+   "Regime florestal (DGT)": [],
+   "Rede rodoviária nacional": [],
+   "Rede ferroviária": [],
+   "Rede elétrica": [],
+   "Servidão aeronáutica": [],
+   "Defesa militar (zonas)": [],
+   "Perigosidade de incêndio rural": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "Planeamento de Defesa da Floresta Contra Incêndios",
+      "servidao": "Perigosidade de Incêndio Rural"
+     }
+    }
+   ],
+   "Áreas protegidas (SRUP)": [
+    {
+     "area_m2": 4200.0,
+     "atributos": {
+      "designacao": "PARQUE NATURAL DE SINTRA-CASCAIS",
+      "servidao": "ÁREAS PROTEGIDAS",
+      "tipologia": "ÁREAS PROTEGIDAS - PARQUE NATURAL",
+      "serv_lei": "DR 8/94"
+     }
+    }
+   ],
+   "ZPE (SRUP)": [],
+   "ZEC (SRUP)": [],
+   "Árvores de interesse público": []
+  },
+  "planos_snit": []
+ },
+ "esperado": {
+  "validacao": "classe, condicionantes, regras, planos, loteamentos, capacidade e estacionamento revistos à mão (Claude Opus 5.5, 17/12/2026, 2 auditorias); artigos marcados «confirmar» não lidos por inteiro",
+  "classe": {
+   "resposta": "2709 m² solo rústico · Solo Rústico - Espaço Natural - Espaço Natural de Nível 1 (CRUS fid 173501, 2023-10-20) / 1491 m² solo urbano · Solo Urbano - Espaço Habitacional - Espaço Habitacional Singular e Turístico (CRUS fid 173519, 2023-10-20)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "51.º-A",
+    "51.º-B",
+    "52.º",
+    "53.º",
+    "40.º-N",
+    "40.º-O",
+    "92.º",
+    "93.º",
+    "63.º",
+    "69.º",
+    "70.º",
+    "75.º",
+    "77.º",
+    "5.º, aa)"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "REN (DGT/SRUP): 2708 m² (mais 1492 m² excluídos da REN)",
+    "POC área (APA): 1688 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Perigosidade de incêndio rural (s/ classe): só restringe fora do solo urbano (DL 82/2021, art. 60.º)"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—",
+   "partes": "A REN (2708 m²) coincide com a parte rústica; a parte urbana (1491 m²) é área excluída da REN e segue as regras do espaço habitacional singular e turístico (área protegida e POC acrescem)."
+  },
+  "estacionamento": {
+   "resposta": "Por tipologia (T0/T1 1 lugar; T2 2 lugares; …); em loteamento +1 lugar público por fogo até 30 fogos.",
+   "artigos": [
+    "122.º, n.º 9, Quadro 1"
+   ]
+  },
+  "reuniao_camara": "recomendada (REN/RAN por localizar, duas zonas, exceção do PDM)",
+  "documentos_pedir": [
+   {
+    "doc": "Extrato da planta de condicionantes (REN)",
+    "a_quem": "Câmara Municipal"
+   },
+   {
+    "doc": "Parecer",
+    "a_quem": "APA – ARH do Tejo e Oeste"
+   },
+   {
+    "doc": "Parecer",
+    "a_quem": "ICNF"
+   },
+   {
+    "doc": "Carta de perigosidade de incêndio rural (classe)",
+    "a_quem": "Câmara Municipal"
+   }
+  ],
+  "reuniao_origem": "gerada pelo motor scripts/avaliar.py v2 (não é teste independente do motor; validar contra os lotes escritos à mão)"
+ },
+ "esperado_automatico_original": {
+  "validacao": "automatica (factos CRUS/REN/RAN/APA/ICNF/SRUP/SNIT reproduzíveis; artigos copiados dos lotes validados à mão com a mesma designação) — falta leitura humana",
+  "classe": {
+   "resposta": "2709 m² solo rústico · Solo Rústico - Espaço Natural - Espaço Natural de Nível 1 (CRUS fid 173501, 2023-10-20) / 1491 m² solo urbano · Solo Urbano - Espaço Habitacional - Espaço Habitacional Singular e Turístico (CRUS fid 173519, 2023-10-20)",
+   "fonte": "CRUS DGT (OGC), interseção calculada em PT-TM06"
+  },
+  "regras": {
+   "resposta": "Regras de cada zona separadamente; não aplicar um único índice ao perímetro.",
+   "artigos": [
+    "51.º-A",
+    "51.º-B",
+    "52.º",
+    "53.º",
+    "40.º-N",
+    "40.º-O",
+    "92.º",
+    "93.º",
+    "63.º",
+    "69.º",
+    "70.º",
+    "75.º",
+    "77.º",
+    "5.º, aa)"
+   ]
+  },
+  "condicionantes": {
+   "resposta": [
+    "REN (DGT/SRUP): 4200 m²",
+    "POC área (APA): 1688 m²",
+    "Área protegida (ICNF): 4200 m²",
+    "Perigosidade de incêndio rural: 4200 m²",
+    "Áreas protegidas (SRUP): 4200 m²"
+   ],
+   "sem_incidencia_verificada": []
+  },
+  "planos": {
+   "resposta": "Nenhum PP/PU.",
+   "fonte": "SNIT (GetFeatureInfo em 5 pontos)"
+  },
+  "loteamentos": {
+   "resposta": "—",
+   "pedir": "—"
+  },
+  "capacidade": {
+   "determinavel": "nao",
+   "resposta": "Não somar nem aplicar um índice ao perímetro: mostrar cada parte com a sua regra.",
+   "calculo": "—"
+  },
+  "estacionamento": {
+   "resposta": "Por tipologia (T0/T1 1 lugar; T2 2 lugares; …); em loteamento +1 lugar público por fogo até 30 fogos.",
+   "artigos": [
+    "122.º, n.º 9, Quadro 1"
+   ]
+  },
+  "reuniao_camara": "recomendada (perímetro sobre limite de classe/categoria)"
+ },
+ "revisao": [
+  "REN: retiradas «Áreas de exclusão» (1492 m²), que não são REN",
+  "retirado «Áreas protegidas (SRUP)» (duplica Área protegida (ICNF))",
+  "capacidade: A REN (2708 m²) coincide com a parte rústica; a parte urbana (1491 m²) é área excluída da REN e segue as regras do espaço habitacional singular e turístico (área protegida e POC acrescem).",
+  "reunião: «recomendada (perímetro sobre limite de classe/categoria)» → «recomendada (REN/RAN por localizar, duas zonas, exceção do PDM)»"
+ ]
+}

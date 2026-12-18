@@ -1,0 +1,274 @@
+{
+ "municipio": "alcochete",
+ "autor": "Claude (Opus 5.5), 2026-12-17",
+ "regulamento": {
+  "diploma": "RCM 141/97 com alterações de 2018, 2020 e 2024 (sem republicação)",
+  "texto": "data/legal-sections/141-1997-195831.json"
+ },
+ "notas_gerais": [
+  "Artigos do rascunho regras/municipios/alcochete.json conferidos por amostragem.",
+  "CRUS mistura datas (1997, 2018, 2024): mostrar sempre a data do polígono."
+ ],
+ "lotes": [
+  {
+   "id": "alcochete-01",
+   "tipo": "urbano habitacional",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano consolidado UC3 · São Francisco (UOP3)",
+    "fonte": "CRUS fid 149238; subzona UC3"
+   },
+   "regras": {
+    "resposta": "Parcela existente: pisos iguais ou inferiores aos confinantes, máximo 3 (cércea 10 m). Loteamento: índice bruto 0,3, 35 fogos/ha, 3 pisos.",
+    "artigos": [
+     "34.º, n.os 3 a 5",
+     "20.º, n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Área de desobstrução da Base Aérea n.º 6 (Montijo), Decreto 42090: alturas acima dos planos de desobstrução precisam de parecer da Força Aérea"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN",
+     "cheias APA",
+     "Natura"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público).",
+    "pedir": "Informação de alvará, Câmara de Alcochete"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Parcela: não há índice, só até 3 pisos conforme os vizinhos. Se for loteamento: 0,3 × 1200 = 360 m² e 4 fogos (35/ha × 0,12 ha = 4,2).",
+    "calculo": "0,3 × 1200; 35 × 0,12"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,25 lugares por 100 m² de área bruta de construção; um terço é de uso público em zonas não exclusivamente residenciais.",
+    "artigos": [
+     "63.º"
+    ]
+   },
+   "reuniao_camara": "não"
+  },
+  {
+   "id": "alcochete-02",
+   "tipo": "urbano atividades económicas",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano de atividades económicas UAE2",
+    "fonte": "CRUS fid 149268 (alteração 2024)"
+   },
+   "regras": {
+    "resposta": "Ocupação até 50 %, impermeabilização 75 %, índice volumétrico 8 m³/m², fachada até 20 m; afastamentos 10 m à frente (20 m ao eixo da M502/M1004), 5 m laterais e tardoz.",
+    "artigos": [
+     "36.º-A",
+     "36.º-B (Aviso 15747/2024/2)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Área de desobstrução da Base Aérea n.º 6 (Montijo), Decreto 42090: alturas acima dos planos de desobstrução precisam de parecer da Força Aérea"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário)."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "Implantação até 600 m² (0,5 × 1200), limitada pelos afastamentos (30×40 m → 20×25 = 500 m² se a frente for o lado de 30 m); volume até 9600 m³; impermeabilização ≤ 900 m².",
+    "calculo": "min(0,5 × 1200; área dentro dos afastamentos)"
+   },
+   "estacionamento": {
+    "resposta": "Indústria/armazém pelo art. 63.º do PDM (a confirmar no regulamento municipal)."
+   },
+   "reuniao_camara": "não",
+   "duvidas": [
+    "Unidade do índice volumétrico (m³/m²) inferida da definição."
+   ]
+  },
+  {
+   "id": "alcochete-03",
+   "tipo": "urbanizável",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável, transitório) · Espaço urbanizável de expansão UE5 · Samouco (UOP2)",
+    "fonte": "CRUS fid 149249"
+   },
+   "regras": {
+    "resposta": "Por PU/PP: índice 0,6, 40 fogos/ha, 2 pisos. Por loteamento: índice 0,4, 40 fogos/ha, 2 pisos (7 m). Parcela isolada só se não permitir loteamento e for contígua a área construída.",
+    "artigos": [
+     "43.º",
+     "44.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "ZEC Estuário do Tejo em 164 m² (DR 1/2020): parecer do ICNF",
+     "Servidão do Aeroporto de Lisboa e área de desobstrução da BA6"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável."
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Em loteamento: 0,4 × 1200 = 480 m² e 4 fogos (40/ha × 0,12 ha = 4,8), 2 pisos; parte em ZEC sem construção.",
+    "calculo": "0,4 × 1200"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,25 lugares por 100 m² de área bruta de construção; um terço é de uso público em zonas não exclusivamente residenciais.",
+    "artigos": [
+     "63.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (ZEC)"
+  },
+  {
+   "id": "alcochete-04",
+   "tipo": "solo rústico",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo rústico · Espaço rural agrícola (a 7–8 m de espaço urbano não consolidado e espaço natural II)",
+    "fonte": "CRUS fid 149264 (alteração 2018)"
+   },
+   "regras": {
+    "resposta": "Habitação só em parcela ≥ 30 000 m² (índice 0,02, máximo 900 m²), ou parcela anterior a 1995 com a unidade de cultura (0,025, máximo 300 m²).",
+    "artigos": [
+     "27.º, n.os 4 e 5"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão da EN4 em 144 m² (parecer da IP)"
+    ],
+    "sem_incidencia_verificada": [
+     "REN",
+     "RAN"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m² num prédio de 1200 m² (abaixo da unidade de cultura)."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "recomendada (REN por confirmar em solo rústico: o concelho não tem carta vetorial)",
+   "reuniao_camara_revisao": {
+    "anterior": "não",
+    "data": "2026-12-17",
+    "motivo": "Decisão do coordenador: vale a especificação auditada da reunião na câmara (REN por confirmar em solo rústico: o concelho não tem carta vetorial)."
+   }
+  },
+  {
+   "id": "alcochete-05",
+   "tipo": "aglomerado ou edificação dispersa",
+   "nota": "Não existe no PDM de Alcochete."
+  },
+  {
+   "id": "alcochete-06",
+   "tipo": "fronteira entre classes",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço urbano a reestruturar UR2 Maçãs e Terroal (AUGI) / solo rústico · Espaço rural agrícola: CRUS 600/600 m², planta municipal 352/848 m²",
+    "fonte": "CRUS fids 149255 e 149276"
+   },
+   "regras": {
+    "resposta": "Parte UR2: regras do plano ou título de reconversão da AUGI (Lei 91/95). Parte agrícola: art. 27.º.",
+    "artigos": [
+     "36.º",
+     "27.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [],
+    "notas": [
+     "Perigosidade muito baixa"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU publicado.",
+    "fonte": "SNIT"
+   },
+   "loteamentos": {
+    "resposta": "AUGI: título de reconversão não identificado.",
+    "pedir": "Título de reconversão da AUGI Maçãs e Terroal, Câmara de Alcochete"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável: duas classes, divergência de 250 m² entre CRUS (2024) e planta municipal, e AUGI."
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 1,25 lugares por 100 m² de área bruta de construção; um terço é de uso público em zonas não exclusivamente residenciais.",
+    "artigos": [
+     "63.º"
+    ]
+   },
+   "reuniao_camara": "sim",
+   "duvidas": [
+    "CRUS e planta municipal divergem: a alteração de 2024 mudou o limite?"
+   ]
+  },
+  {
+   "id": "alcochete-07",
+   "tipo": "urbano com condicionante",
+   "area_m2": 1200,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de recreio e lazer RL2 · Samouco, dentro do PP4 do Samouco",
+    "fonte": "CRUS fid 149243; SNIT idigt 725"
+   },
+   "regras": {
+    "resposta": "Segue o PP4 do Samouco (1991); novo PP não pode densificar.",
+    "artigos": [
+     "49.º",
+     "51.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Cheias APA 20, 100 e 1000 anos (quase todo o lote)",
+     "ZEC Estuário do Tejo",
+     "Servidão militar zona 1 da BA6 (Montijo)",
+     "Servidão do Aeroporto de Lisboa"
+    ]
+   },
+   "planos": {
+    "resposta": "PP4 do Samouco (Declaração de 23-09-1991).",
+    "fonte": "https://snit-mais.dgterritorio.gov.pt/SNIT/Diplomas/DECL 23_09_91.pdf"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável."
+   },
+   "capacidade": {
+    "determinavel": "sim",
+    "resposta": "0 m²: zona de cheia de 20 anos, ZEC e servidão militar."
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável."
+   },
+   "reuniao_camara": "não"
+  }
+ ]
+}

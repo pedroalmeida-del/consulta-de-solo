@@ -1,0 +1,263 @@
+{
+ "municipio": "sintra",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "PDM de Sintra, RCM 7-B/2020 (20-02-2020), mais RUES de Sintra, Aviso 15347/2025/2 (DR 2.ª série n.º 117, 20-06-2025) para o estacionamento",
+  "texto": "data/legal-sections/7-b-2020-129479947.json (156 artigos); RUES em https://dre.pt/application/conteudo/921941998 (pdftotext)"
+ },
+ "notas_gerais": [
+  "O art. 130.º do PDM remete a dotação de estacionamento para o RUES; o RUES de 2025 revogou expressamente o RMUE de 2017 (Aviso 1267/2017) e o seu Anexo III dá os rácios.",
+  "Sintra 2020 não tem solo urbanizável. Edificabilidade urbana corrente: valor modal (art. 114.º), sem índice.",
+  "O texto do DR do PDM no repositório é o original de 2020; não se confirmou nenhuma alteração ao regulamento (ver dúvidas).",
+  "Servidão aeronáutica e perigosidade de incêndio são condicionantes de parecer; REN só quando o polígono é REN (a camada 'Área de exclusão' não conta)."
+ ],
+ "lotes": [
+  {
+   "id": "sintra-n1",
+   "tipo": "urbano consolidado",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços habitacionais 2",
+    "fonte": "CRUS fid 109732 (Solo Urbano – Espaços habitacionais 2; depósito 03.11.11/PDM/03/2020/38, escala 1/10000), 100 % do lote; sem classe vizinha a 15 m"
+   },
+   "regras": {
+    "resposta": "Sem índice de utilização: a edificabilidade resulta do valor modal (frente edificada do arruamento entre duas transversais; se não der, o quarteirão; depois as frentes envolventes) para altura, alinhamento e profundidade, e de permeabilidade mínima 0,30. Habitação é uso dominante (art. 94.º). Piso recuado até 3,5 m acima da altura de fachada se dominante na frente (art. 87.º n.º 2). Se não for possível determinar o valor modal, aplica-se o art. 146.º n.º 2 (unidade de execução/plano).",
+    "artigos": [
+     "87.º",
+     "90.º",
+     "94.º",
+     "114.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Parque Natural de Sintra-Cascais (DR 8/94; SRUP áreas protegidas e ICNF, todo o lote): o POPNSC deixou de vincular diretamente os particulares, porque as suas normas foram transpostas para o PDM (art. 4.º n.º 2 b)); em solo urbano a viabilização do uso pode exigir Avaliação de Incidências Ambientais com parecer vinculativo do ICNF (art. 33.º n.º 1). As interdições específicas do PNSC (arts. 55.º a 57.º) aplicam-se só ao solo rústico.",
+     "Perigosidade de incêndio rural: 2 068,5 m² 'Muito Baixa' e 31,5 m² sem classe (PMDFCI; art. 8.º n.º 6 e art. 7.º n.º 2 c) v) do PDM). Condicionante de parecer; não retira área e não impede por si a edificação em solo urbano."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (camada DGT vazia no lote; Sintra tem REN vetorial, Despacho 3993/2025)",
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos, fluvial e costeira)",
+     "POC",
+     "ZPE/ZEC-SIC",
+     "AUGI",
+     "regime florestal",
+     "rede rodoviária nacional",
+     "ferrovia",
+     "rede elétrica",
+     "servidão aeronáutica",
+     "defesa militar",
+     "árvores de interesse público"
+    ],
+    "notas": [
+     "O SIC Sintra-Cascais (ICNF/SRUP) não incide no lote."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local (teste de 5 pontos sem resultados). O PDM prevê PU de Agualva-Cacém, Queluz, Algueirão-Mem Martins e plano da Vila de Sintra (art. 141.º): nenhum abrange o lote.",
+    "fonte": "SNIT (planos_snit vazio no bruto); PDM art. 141.º"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás de loteamento para este prédio. O DR publica avisos de alvarás de Sintra sem georreferenciação fiável.",
+    "pedir": "Certidão/informação sobre alvará de loteamento ou operação urbanística anterior do prédio, Câmara Municipal de Sintra (urbanismo)"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Não determinável com os dados públicos: o PDM não fixa índice nem área máxima para Espaços habitacionais 2; a edificabilidade é morfológica (valor modal da frente/quarteirão, art. 114.º n.º 1 a)) com permeabilidade mínima 0,30 (n.º 1 b)), ou seja pelo menos 630 m² permeáveis em 2 100 m². Exige levantamento da envolvente (pisos, alinhamento, profundidade) e verificação do ICNF no PNSC.",
+    "calculo": "Ip ≥ 0,30 × 2100 = 630 m² permeáveis; sem índice de construção"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2, em vigor 5 dias após 20-06-2025; art. 130.º do PDM remete para o RUES). Anexo III, habitação: unifamiliar ≤T1 ou Ac ≤75 m² 1 lug/fogo; T2 ou 76–150 m² 2 lug/fogo; T3–T4 ou 151–300 m² 3 lug/fogo; ≥T5 ou >300 m² 4 lug/fogo; coletiva com tipologia ≤T1 1, T2 2, T3–T4 3, ≥T5 4 lug/fogo; coletiva sem tipologia 1 lug/75 m² Ac (mínimo 1 lug/fogo); ampliações 1 lug/≥50 m² Ac; loteamento 1 lug/75 m² Ac. Lugares privados no interior da parcela (art. 34.º n.º 3). Lugares públicos de 1 lug/500 m² Ac são ADICIONAIS e só se exigem em loteamento, impacte relevante ou semelhante a loteamento (art. 36.º n.º 3). Dispensa só com compensação (art. 33.º e 138.º RUES; art. 130.º n.º 2 PDM). Estacionamento não basta para fixar fogos.",
+    "artigos": [
+     "130.º (PDM)",
+     "32.º a 36.º, 39.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "recomendada (valor modal só determinável pela câmara; lote dentro do PNSC; lote de 2 100 m² pode implicar loteamento/impacte relevante)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "94.º n.º 2 b)",
+     "trecho": "Espaços habitacionais 2 - correspondem a áreas de uso dominante habitacional em edifícios unifamiliares e por vezes plurifamiliares, onde se verifica uma menor cércea"
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "114.º n.º 1 a) e b)",
+     "trecho": "Cumprir o valor modal, nos termos do Artigo 87.º, na área onde a operação urbanística deva ter lugar"
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "114.º n.º 1 b)",
+     "trecho": "O índice de permeabilidade mínimo é de 0,30, salvo em casos de impossibilidade resultante da malha urbana existente, devidamente justificados."
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "6.º n.º 2 hh)",
+     "trecho": "\"Valor modal\" (Vm) - Características morfotipológicas, nos termos da alínea g) que apresentam maior frequência de observação numa determinada área"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "39.º n.º 2",
+     "trecho": "A dotação de estacionamento, sem prejuízo de dever garantir, no mínimo, um lugar privado por fogo, fração ou unidade de utilização independente"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2",
+     "artigo": "36.º n.º 3",
+     "trecho": "O estacionamento público para habitação, serviços e novos equipamentos, de saúde, sociais, recreativos e culturais aplica-se, apenas, em operações de loteamento ou sua alteração, operações urbanísticas com impacte relevante e com impacte semelhante a loteamento"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020",
+     "artigo": "4.º n.º 2",
+     "trecho": "integra as normas de salvaguarda que em função da sua incidência territorial urbanística condicionem a ocupação, uso e transformação do solo, do Plano de Ordenamento do Parque Natural Sintra-Cascais"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020",
+     "artigo": "33.º n.º 1",
+     "trecho": "através de um procedimento de Avaliação de Incidências Ambientais, particularmente, quando integrado em áreas do PNSC ou do SIC Sintra-Cascais, sujeita a parecer vinculativo do ICNF"
+    }
+   ],
+   "duvidas": [
+    "Valor modal por levantar (frente do arruamento, quarteirão): sem ele não há número de pisos nem área de construção.",
+    "Carta municipal de perigosidade de incêndio (PMDFCI) é a referida no PDM; a camada DGT é a nacional, confirmar.",
+    "Lote com 2 100 m²: se houver divisão em lotes, aplicam-se as regras de loteamento do RUES (1 lug/75 m² Ac mais 1 lug público/500 m² Ac).",
+    "Não foi verificada alteração posterior ao PDM de 2020 (RCM 7-B/2020): nenhuma alteração ao regulamento encontrada nas fontes consultadas, mas não foi pesquisada exaustivamente no DR."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes.resposta (PNSC): «parecer/autorização do ICNF conforme o programa especial do PNSC (não lido)» → o POPNSC foi transposto para o PDM e deixou de vincular os particulares (art. 4.º n.º 2); em solo urbano aplica-se a Avaliação de Incidências Ambientais com parecer vinculativo do ICNF (art. 33.º n.º 1)",
+     "citacoes: acrescentados os arts. 4.º n.º 2 e 33.º n.º 1",
+     "duvidas: retirada a dúvida sobre o regime do PNSC em solo urbano, resolvida pelos arts. 4.º e 33.º"
+    ],
+    "nota": "Arts. 8.º, 86.º, 87.º, 94.º, 114.º, 130.º e 146.º relidos na RCM 7-B/2020. Anexo III, arts. 36.º n.º 3 e 39.º n.º 2 do RUES (Aviso 15347/2025/2) conferidos no PDF do DR: rácios de habitação e lugares públicos adicionais (1 lug/500 m² Ac, só em loteamento ou operação de impacte) corretos."
+   }
+  },
+  {
+   "id": "sintra-n2",
+   "tipo": "urbano com condicionante",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços habitacionais 2 (a 9,1 m de Solo Rústico – Espaços naturais 1)",
+    "fonte": "CRUS fid 111216 (depósito 03.11.11/PDM/03/2020/38), 100 % do lote"
+   },
+   "regras": {
+    "resposta": "Mesmas regras de Espaços habitacionais 2 (valor modal; Ip ≥ 0,30), mas o lote está inteiramente em REN: os regimes das servidões e restrições de utilidade pública prevalecem sobre o regime de uso do solo do PDM (art. 8.º n.º 2). Em solo urbano confinante com rústico, a transição de morfotipologia e pisos deve ser assegurada (art. 86.º n.º 5).",
+    "artigos": [
+     "8.º",
+     "86.º",
+     "87.º",
+     "94.º",
+     "114.º"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Delimitação da REN do concelho de Sintra, 1.ª correção material, Despacho 3993/2025): 875 m², todo o lote. Construção e loteamento ficam sujeitos ao regime jurídico da REN (DL 166/2008), que prevalece sobre o PDM (art. 8.º n.º 2); em regra interdita novas construções salvo usos compatíveis/isenções e autorização da CCDR.",
+     "Parque Natural de Sintra-Cascais (DR 8/94; SRUP áreas protegidas e ICNF, todo o lote): o POPNSC deixou de vincular diretamente os particulares, porque as suas normas foram transpostas para o PDM (art. 4.º n.º 2 b)); em solo urbano a viabilização do uso pode exigir Avaliação de Incidências Ambientais com parecer vinculativo do ICNF (art. 33.º n.º 1). As interdições específicas do PNSC (arts. 55.º a 57.º) aplicam-se só ao solo rústico.",
+     "Rede rodoviária nacional EN375 (DL 222/98): 874,4 m² do lote na camada de servidão; faixa non aedificandi e parecer da entidade gestora (IP ou Câmara se desclassificada, PDM art. 124.º e 125.º n.º 2).",
+     "Perigosidade de incêndio rural (PMDFCI) em 875 m², sem classe atribuída na camada: condicionante de parecer; não retira área."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (todas)",
+     "POC",
+     "ZPE/ZEC-SIC",
+     "AUGI",
+     "regime florestal",
+     "ferrovia",
+     "rede elétrica",
+     "servidão aeronáutica",
+     "defesa militar"
+    ],
+    "notas": [
+     "O n.º 4 do art. 8.º do PDM reintegra áreas excluídas da REN que não tenham tido o fim da exclusão; não se aplica aqui: o polígono é REN, não área de exclusão."
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT (planos_snit vazio no bruto)"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável: sem geometria pública de alvarás para este prédio.",
+    "pedir": "Certidão de alvará de loteamento ou pedido anterior e confirmação da REN, Câmara Municipal de Sintra e CCDR-LVT"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Condicional à REN. Com REN confirmada em todo o lote, habitação nova não é admissível sem autorização/isenção ao abrigo do regime da REN: tratar como 0 m² de construção nova até a CCDR/município confirmarem a delimitação ou um uso compatível. Sem REN, aplica-se o valor modal (art. 114.º), sem índice numérico: Ip ≥ 0,30 = 262,5 m² permeáveis.",
+    "calculo": "Ip ≥ 0,30 × 875 = 262,5 m² permeáveis; sem índice de construção"
+   },
+   "estacionamento": {
+    "resposta": "Dotação do RUES (Aviso 15347/2025/2, em vigor 5 dias após 20-06-2025; art. 130.º do PDM remete para o RUES). Anexo III, habitação: unifamiliar ≤T1 ou Ac ≤75 m² 1 lug/fogo; T2 ou 76–150 m² 2 lug/fogo; T3–T4 ou 151–300 m² 3 lug/fogo; ≥T5 ou >300 m² 4 lug/fogo; coletiva com tipologia ≤T1 1, T2 2, T3–T4 3, ≥T5 4 lug/fogo; coletiva sem tipologia 1 lug/75 m² Ac (mínimo 1 lug/fogo); ampliações 1 lug/≥50 m² Ac; loteamento 1 lug/75 m² Ac. Lugares privados no interior da parcela (art. 34.º n.º 3). Lugares públicos de 1 lug/500 m² Ac são ADICIONAIS e só se exigem em loteamento, impacte relevante ou semelhante a loteamento (art. 36.º n.º 3). Dispensa só com compensação (art. 33.º e 138.º RUES; art. 130.º n.º 2 PDM). Estacionamento não basta para fixar fogos.",
+    "artigos": [
+     "130.º (PDM)",
+     "32.º a 36.º, 39.º e Anexo III (RUES)"
+    ]
+   },
+   "reuniao_camara": "sim (lote todo em REN em solo urbano, EN375 e PNSC; capacidade depende de decisão da CCDR/município)",
+   "citacoes": [
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020 (data/legal-sections/7-b-2020-129479947.json)",
+     "artigo": "94.º n.º 2 b)",
+     "trecho": "Espaços habitacionais 2 - correspondem a áreas de uso dominante habitacional em edifícios unifamiliares e por vezes plurifamiliares, onde se verifica uma menor cércea"
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "114.º n.º 1 a) e b)",
+     "trecho": "Cumprir o valor modal, nos termos do Artigo 87.º, na área onde a operação urbanística deva ter lugar"
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "114.º n.º 1 b)",
+     "trecho": "O índice de permeabilidade mínimo é de 0,30, salvo em casos de impossibilidade resultante da malha urbana existente, devidamente justificados."
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "8.º n.º 2",
+     "trecho": "Nas áreas abrangidas por servidões administrativas e restrições de utilidade pública, os respetivos regimes prevalecem sobre as demais disposições dos regimes de uso e transformação do solo."
+    },
+    {
+     "fonte": "PDM Sintra",
+     "artigo": "124.º n.º 2",
+     "trecho": "A rede rodoviária existente integra-se em espaços canais que têm por objetivo garantir as adequadas condições de funcionamento ou de execução da rede, e que compreendem a plataforma da via e as faixas de proteção non aedificandi que a lei estipula para cada caso concreto."
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2 (dre.pt/application/conteudo/921941998)",
+     "artigo": "39.º n.º 2",
+     "trecho": "A dotação de estacionamento, sem prejuízo de dever garantir, no mínimo, um lugar privado por fogo, fração ou unidade de utilização independente"
+    },
+    {
+     "fonte": "RUES Sintra, Aviso 15347/2025/2",
+     "artigo": "36.º n.º 3",
+     "trecho": "O estacionamento público para habitação, serviços e novos equipamentos, de saúde, sociais, recreativos e culturais aplica-se, apenas, em operações de loteamento ou sua alteração, operações urbanísticas com impacte relevante e com impacte semelhante a loteamento"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020",
+     "artigo": "4.º n.º 2",
+     "trecho": "integra as normas de salvaguarda que em função da sua incidência territorial urbanística condicionem a ocupação, uso e transformação do solo, do Plano de Ordenamento do Parque Natural Sintra-Cascais"
+    },
+    {
+     "fonte": "PDM Sintra, RCM 7-B/2020",
+     "artigo": "33.º n.º 1",
+     "trecho": "através de um procedimento de Avaliação de Incidências Ambientais, particularmente, quando integrado em áreas do PNSC ou do SIC Sintra-Cascais, sujeita a parecer vinculativo do ICNF"
+    }
+   ],
+   "duvidas": [
+    "Texto do DL 166/2008 (arts. 20.º e 22.º e anexos) não foi lido na fonte oficial nesta prova (DR inacessível por automação): o efeito da REN é indicado pelo princípio do art. 8.º n.º 2 do PDM e deve ser confirmado.",
+    "Verificar se a REN do polígono é de facto 'sistema' incidente (a camada indica a delimitação do concelho; as tipologias REN do lote não vêm no bruto).",
+    "EN375: confirmar se é estrada nacional sob gestão IP ou desclassificada municipal, e largura da faixa non aedificandi; a camada cobre 874,4 m² (provável buffer de servidão, não plataforma).",
+    "Valor modal por levantar."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes.resposta (PNSC): «parecer/autorização do ICNF conforme o programa especial do PNSC (não lido)» → o POPNSC foi transposto para o PDM e deixou de vincular os particulares (art. 4.º n.º 2); em solo urbano aplica-se a Avaliação de Incidências Ambientais com parecer vinculativo do ICNF (art. 33.º n.º 1)",
+     "citacoes: acrescentados os arts. 4.º n.º 2 e 33.º n.º 1",
+     "duvidas: retirada a dúvida sobre o regime do PNSC em solo urbano, resolvida pelos arts. 4.º e 33.º"
+    ],
+    "nota": "Arts. 8.º, 86.º, 87.º, 94.º, 114.º, 130.º e 146.º relidos na RCM 7-B/2020. Anexo III, arts. 36.º n.º 3 e 39.º n.º 2 do RUES (Aviso 15347/2025/2) conferidos no PDF do DR: rácios de habitação e lugares públicos adicionais (1 lug/500 m² Ac, só em loteamento ou operação de impacte) corretos. REN em todo o lote e EN375 em 874,4 m² mantêm a capacidade condicional; o regime da faixa da EN375 (Estatuto das Estradas) continua por confirmar."
+   }
+  }
+ ]
+}

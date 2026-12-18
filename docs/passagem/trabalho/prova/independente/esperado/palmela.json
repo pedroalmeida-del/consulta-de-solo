@@ -1,0 +1,190 @@
+{
+ "municipio": "palmela",
+ "autor": "Claude Sonnet 5.5, 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "Aviso 19743/2026/2 (DR 2.ª série n.º 153, 10/08/2026): revisão do PDM de Palmela, revoga a RCM 115/1997",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/19743-2026-1155135513.json (texto do DR por artigo)"
+ },
+ "notas_gerais": [
+  "Diploma em vigor confirmado pela camada municipal «plantas de localização» (fase Em Vigor, Aviso 19743/2026/2).",
+  "REN da DGT é de 2021 (Aviso 2963/2021, 1.ª alteração simplificada), anterior à revisão do PDM de 2026: pode estar desatualizada face à planta de condicionantes nova.",
+  "O quadro do art. 51.º dá a dotação total (público + privado) e, em coluna própria, a parte pública; o público está incluído no total.",
+  "Perigosidade de incêndio rural só condiciona se alta ou muito alta (art. 17.º n.º 1)."
+ ],
+ "lotes": [
+  {
+   "id": "palmela-n1",
+   "tipo": "urbano consolidado",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços habitacionais · tipo H1",
+    "fonte": "CRUS fid 235882 (depósito 03.15.08/PDM/03/2026/110, 10/08/2026, 1:25 000). Vizinha a 10,2 m: espaço de uso especial, equipamentos e infraestruturas (infraestruturas)."
+   },
+   "regras": {
+    "resposta": "Edificabilidade é a maior de duas: índice de construção 0,5 sobre todo o prédio ou 0,75 sobre a faixa marginal à via pública infraestruturada até 30 m de profundidade. Máximo 2 pisos e 6,5 m de fachada. Em conjunto edificado com morfotipologia reconhecível aplica-se o art. 49.º (os parâmetros podem ser ultrapassados ou reduzidos); sem morfotipologia reconhecível, estudo urbanístico. Parte da edificabilidade é a preço controlado: nº mínimo de fogos = 20 % × (E − 500)/100, por defeito.",
+    "artigos": [
+     "49.º n.º 2",
+     "61.º n.os 2 a 6",
+     "62.º n.os 1 e 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Perigosidade de incêndio rural «muito baixa» em todo o lote: abaixo de alta/muito alta, o art. 17.º n.º 1 não impõe condicionamentos."
+    ],
+    "sem_incidencia_verificada": [
+     "REN (DGT, 2021, sem interseção)",
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "POC",
+     "Rede Natura 2000/áreas protegidas/ZPE",
+     "AUGI",
+     "servidões rodoviária, ferroviária, elétrica e aeronáutica",
+     "regime florestal"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local. (Planos mantidos pelo art. 163.º: PP Quinta do Canastra-Terrim, PP Museu da Música, PP dos Bacelos; nenhum cobre o lote segundo o SNIT.)",
+    "fonte": "SNIT, teste de 5 pontos (planos_snit vazio)"
+   },
+   "loteamentos": {
+    "resposta": "Nenhum processo de loteamento do geoportal da Câmara de Palmela intersecta o prédio (camadas gestão urbanística sem resultados). Se existisse alvará anterior ao PDM, as regras de uso do solo do Título IV não se lhe aplicam (art. 160.º n.º 2).",
+    "pedir": "Se houver dúvida: certidão/informação de loteamento, Câmara Municipal de Palmela (Divisão de Gestão Urbanística)"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Entre 1 000 m² (0,5 × 2 000, sempre garantido) e 1 500 m² de área de construção adaptada (0,75 × 2 000, se todo o prédio estiver na faixa de 30 m da via infraestruturada; se só parte estiver, vale o maior de 0,5 × 2 000 e 0,75 × área na faixa). A Ac exclui estacionamento e áreas técnicas em cave. Nº de fogos sem teto no PDM (depende da tipologia). Fogos a preço controlado: 1 se E = 1 000 m²; 2 se E = 1 500 m².",
+    "calculo": "max(0,5 × 2000; 0,75 × A_faixa30m) = max(1000; 0,75 × A_faixa), com A_faixa ≤ 2000, logo 1000 a 1500 m²"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: mínimo de 2 lugares de ligeiros por fogo, em total (público + privado), dos quais 0,5 lugar/fogo são públicos (o público está incluído no total). Mais lugares para mobilidade condicionada e, em habitação coletiva, bicicletas: 0,4 lugares por 50 m² de ac no interior do lote. Pode não ser cumprido em solo consolidado se demonstrativamente impossível ou inconveniente, ou em prédios com frente < 10 m sujeitos a alinhamento (art. 51.º n.º 4). Caves: o estacionamento privado em zonas de maior densidade deve localizar-se preferencialmente em cave.",
+    "artigos": [
+     "51.º n.os 1, 2 b), 3 d) e 4"
+    ]
+   },
+   "reuniao_camara": "recomendada (faixa de 30 m e morfotipologia da envolvente decidem o índice aplicável)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 19743/2026/2, art. 62.º n.º 1",
+     "artigo": "62.º n.º 1",
+     "trecho": "A edificabilidade admitida para cada uma das subcategorias de Espaço Habitacional é, em cada operação urbanística, a maior das duas seguintes: ... H1 ... 0,5 ... 0,75"
+    },
+    {
+     "fonte": "Aviso 19743/2026/2, art. 62.º n.º 2",
+     "artigo": "62.º n.º 2",
+     "trecho": "Altura máxima da fachada (m) H1 6,5; Número máximo de pisos 2"
+    },
+    {
+     "fonte": "Aviso 19743/2026/2, art. 51.º n.º 1",
+     "artigo": "51.º n.º 1",
+     "trecho": "Habitação: 2 lugares para ligeiros/fogo (total público + privado); 0,5 lugar para ligeiros/fogo (público)"
+    },
+    {
+     "fonte": "Aviso 19743/2026/2, art. 61.º n.º 6",
+     "artigo": "61.º n.º 6",
+     "trecho": "O número de fogos a preço controlado é, no mínimo, 20 % × [(E - 500)/100], com o resultado arredondado por defeito"
+    }
+   ],
+   "duvidas": [
+    "Profundidade do prédio medida a partir da via infraestruturada: a geometria da via não faz parte dos factos; o índice efetivo vai de 0,5 a 0,75.",
+    "Índice sobre «globalidade do prédio»: se o terreno for parte de um prédio maior, a base muda.",
+    "Se o conjunto tem morfotipologia reconhecível (art. 49.º, 61.º n.º 2) os parâmetros podem ser ultrapassados ou diminuídos: não verificado no terreno.",
+    "Plantas do PDM novo (10/08/2026) não confrontadas com a classe CRUS (a DGT depositou a CRUS na mesma data).",
+    "Cálculo de Ac segue a definição adaptada do art. 4.º (exclui estacionamento e áreas técnicas em cave).",
+    "Geometria do lote (cerca de 40 m × 50 m): com uma só frente de 40 m, a faixa de 30 m dá 0,75 × 1200 = 900 m² < 1000 m², logo vale 1000 m²; com frente de 50 m, 0,75 × 1500 = 1125 m²; 1500 m² só com frentes opostas."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Aviso 19743/2026/2 conferido: arts. 49.º n.º 2, 51.º (2 lugares/fogo total, 0,5 público incluído), 61.º n.º 6 e 62.º (H1: 0,5 global ou 0,75 na faixa de 30 m; 6,5 m; 2 pisos). Contas certas (1000 a 1500 m²; 1 ou 2 fogos a preço controlado). Acrescentada só uma dúvida sobre a geometria."
+   }
+  },
+  {
+   "id": "palmela-n2",
+   "tipo": "urbano com condicionante",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaços urbanos de uso especial · Espaços turísticos (OT; subcategoria OT1/OT2/OT3 não resolvida nos factos)",
+    "fonte": "CRUS fid 236123 (depósito 03.15.08/PDM/03/2026/110, 10/08/2026); art. 75.º"
+   },
+   "regras": {
+    "resposta": "Espaços turísticos: destinam-se a empreendimentos turísticos, admitindo habitação como uso não dominante. Índice de construção ≤ 0,25; 2 pisos (3 em hotel/pousada); índice de impermeabilização ≤ 0,4. O conjunto OT1+OT2+OT3 tem de destinar ≥ 51 % da área de construção a turismo: em OT1 admite-se turismo e habitação, em OT2 só turismo, em OT3 ≥ 70 % turismo. Os alvarás de loteamento anteriores (alvará 197, L-38/92) prevalecem sobre as regras de uso do solo (art. 160.º n.º 2); o art. 75.º n.º 4 prevê alterar o alvará 254 da OT1.",
+    "artigos": [
+     "75.º",
+     "160.º n.º 2"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN (Delimitação da REN do concelho, 1.ª alteração simplificada, Aviso 2963/2021) em 600 m², todo o lote: construção depende do regime da REN (RJREN) e da CCDR; REN anterior à revisão do PDM de 2026, a confirmar.",
+     "Alvará de loteamento 197 (L-38/92, Herdade de Algeruz, habitação e turismo, 154 lotes, 276 fogos, 22 alterações) sobre o prédio, com lotes 149, 150 e 1 a intersetar 580 m² do terreno.",
+     "Perigosidade de incêndio rural presente sem classe indicada: art. 17.º só condiciona alta/muito alta."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100 e 1000 anos)",
+     "POC",
+     "Rede Natura 2000/áreas protegidas",
+     "AUGI",
+     "servidões rodoviária, ferroviária, elétrica e aeronáutica"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos (planos_snit vazio)"
+   },
+   "loteamentos": {
+    "resposta": "Sim: o prédio sobrepõe-se ao loteamento L-38/92 (alvará 197, de 1995, golfe Herdade de Algeruz, uso habitação e turismo), a L-19/91 e L-33A/91 (informação não disponível) e a L-18/91 (anulado). Os lotes 149 (34 m²), 150 (292 m²) e 1 (254 m²) do L-38/92 ocupam 580 dos 600 m². Valem as regras do alvará (art. 160.º n.º 2); se omisso, as do PDM.",
+    "pedir": "Alvará 197 e as 22 alterações, planta síntese e quadro de lotes (uso, pisos, fogos, área de implantação), à Câmara Municipal de Palmela (geoportal e Divisão de Gestão Urbanística)"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "Não determinável sem o alvará de loteamento 197 e sem confirmar a REN. Valor de referência do PDM: 150 m² de área de construção (0,25 × 600) e só se a habitação for admitida (OT1); em OT2 a habitação é proibida (0 m² habitacionais).",
+    "calculo": "0,25 × 600 = 150 m² (referência PDM, só OT1/OT3 no que couber)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: 2 lugares de ligeiros por fogo em total (0,5 lugar/fogo, incluído, é público). Empreendimento turístico: 1 lugar de ligeiros por unidade de alojamento e 1 lugar de pesados por 20 unidades. O alvará de loteamento pode fixar dotação própria.",
+    "artigos": [
+     "51.º n.os 1 e 4"
+    ]
+   },
+   "reuniao_camara": "sim (alvará de loteamento sobreposto, subcategoria OT e REN em todo o lote)",
+   "citacoes": [
+    {
+     "fonte": "Aviso 19743/2026/2, art. 75.º n.º 2",
+     "artigo": "75.º n.º 2",
+     "trecho": "Índice de construção ≤ 0,25 m2 ac por m2; Edifícios até 2 pisos, exceto no caso de hotel ou pousada em que se admitem edifícios até 3 pisos; Índice de impermeabilização ≤ 0,4."
+    },
+    {
+     "fonte": "Aviso 19743/2026/2, art. 75.º n.º 3",
+     "artigo": "75.º n.º 3",
+     "trecho": "Em OT1 admite-se tanto empreendimentos turísticos, como o uso habitacional ... Em OT2 o uso destina-se exclusivamente a empreendimentos turísticos"
+    },
+    {
+     "fonte": "Aviso 19743/2026/2, art. 160.º n.º 2",
+     "artigo": "160.º n.º 2 a)",
+     "trecho": "Aos alvarás de loteamento em vigor anteriores ao PDMP: a) Não se aplicam as disposições constantes no Título IV, relativas ao uso do solo;"
+    },
+    {
+     "fonte": "Geoportal Palmela, camada gestão urbanística",
+     "artigo": "L-38/92",
+     "trecho": "Alvará 197; usodominante «habitação e turismo»; 154 lotes; 276 fogos; 22 alterações"
+    }
+   ],
+   "duvidas": [
+    "Subcategoria OT1/OT2/OT3 do prédio: a CRUS não distingue; decide se há habitação.",
+    "Alvará 197 e alterações: não lidos; estado atual (várias alterações, sobreposição com L-19/91, L-18/91 e L-33A/91 de «informação não disponível»).",
+    "REN de 2021 face a PDM de 2026 e REN integralmente sobre solo urbano.",
+    "Segundo o art. 75.º n.º 4 o alvará 254 (OT1) pode ser alterado: não confirmado se o prédio está nele.",
+    "Perigosidade de incêndio sem classe (campo tipologia em falta)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [],
+    "nota": "Arts. 75.º (Iu ≤ 0,25; 2 pisos; Iimp 0,4; OT1/OT2/OT3) e 160.º n.º 2 conferidos; 0,25 × 600 = 150 m² certo. Alvará 197 (L-38/92) prevalece; «condicional» e reunião «sim» corretas."
+   }
+  }
+ ]
+}

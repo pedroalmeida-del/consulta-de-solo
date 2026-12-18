@@ -1,0 +1,709 @@
+{
+ "municipio": "barreiro",
+ "autor": "Claude (Sonnet 5.5), 2026-12-18 (prova independente)",
+ "regulamento": {
+  "diploma": "Deliberação n.º 1648/2024 (republicação do PDM do Barreiro, DR 2.ª série n.º 248, 23-12-2024)",
+  "texto": "/home/user/consulta-de-solo/data/legal-sections/1648-2024-901016934.json (artigos); Anexo I: https://files.diariodarepublica.pt/2s/2024/12/248000000/0033300491.pdf (pdftotext, fichas 53, 72, 89, 99, 117, 176 lidas)"
+ },
+ "notas_gerais": [
+  "Regulamento em vigor: Deliberação 1648/2024 (republicação com integração do PGRI-RH5A, capítulo VI, arts. 34.º a 66.º). Fichas das UOPG lidas no PDF do DR (Anexo I); polígonos das UOPG derivados da planta da câmara (prova/barreiro).",
+  "Perigosidade de incêndio e servidão aeronáutica são condicionantes de parecer, não retiram área. REN: a DGT não tem REN vetorial do Barreiro; camada vazia não prova ausência (REN por confirmar).",
+  "Estacionamento do PDM do Barreiro é pouco prescritivo (art. 23.º «deverá procurar-se»); fichas de expansão fixam CESTH.",
+  "WMS do SNIT em timeout nos testes de 5 pontos (p2); resolver o p2 exige confirmar a geometria do PP da Quinta da Lomba (1989).",
+  "Auditoria 18/12 (Claude Opus 5.5): o WMS do SNIT respondeu; plantas do PDM em vigor lidas no WMS sdisnitWMSPDM1_1504_228_1 com legendas oficiais: Condicionantes I (servidões militares), II (REN/RAN 1993) e Regimes de Proteção e Salvaguarda (perigosidade PGRI). REN deixa de ser «por confirmar»: confirmada só no p6."
+ ],
+ "lotes": [
+  {
+   "id": "barreiro-p1",
+   "tipo": "urbano consolidado",
+   "area_m2": 875.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços urbanos · Habitação em área consolidada (UHC)",
+    "fonte": "CRUS fid 15119 (Espaços Urbanos - Habitação em Área Consolidada); arts. 6.º, 7.º e 9.º"
+   },
+   "regras": {
+    "resposta": "Habitação, comércio, serviços e equipamentos admitidos (art. 9.º n.os 5, 6 e 8). Sem índice numérico: a cércea atende à cércea predominante dos edifícios mais recentes e não deve exceder 8 pisos (art. 9.º n.os 2 e 3; ultrapassagem só por plano de pormenor, n.º 4). Caves preferencialmente para estacionamento/arrecadações (n.º 7); logradouros não destacáveis (n.º 9). O terreno não cai em nenhuma UOPG poligonizada, por isso não há ficha própria.",
+    "artigos": [
+     "9.º",
+     "8.º n.º 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Aeroporto de Lisboa (Decreto 48542) · 100 % do lote: operações urbanísticas sujeitas a parecer/limitações de altura da entidade aeronáutica (condicionante de parecer; não retira área).",
+     "Perigosidade de incêndio rural (PMDFCI, DGT) · 100 % do lote: em solo urbano é condicionante de parecer, sem interdição por si (art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados, em APPS alta e muito alta; carta da DGT é a do DL 124/2006)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem valor numérico no regulamento: a edificabilidade resulta da cércea predominante da envolvente (máx. 8 pisos) e da implantação/logradouros existentes. Não há índice nem número de fogos aplicável ao prédio.",
+    "calculo": "n.a. (regra morfológica, art. 9.º n.os 2 e 3; área do terreno 875 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: na construção ou reconstrução deve procurar-se a proporção mínima de 1 lugar por fogo, mais 1 lugar por cada 30 m² de atividades económicas (art. 23.º n.º 1). Caves de parqueamento: acesso interno ao núcleo de acessos verticais, não compartimentadas, ficam como parte comum (art. 23.º n.os 2 a 5). O regulamento não distingue tipologias nem lugares públicos adicionais para habitação em áreas consolidadas; não há máximo de lugares.",
+    "artigos": [
+     "23.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (cércea a fixar pela predominância da envolvente e parecer da servidão aeronáutica)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "9.º n.º 2",
+     "trecho": "A definição de cérceas deverá atender à cércea predominante dos edifícios mais recentes, ou a soluções de enquadramento de volumes dissonantes."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "9.º n.º 3",
+     "trecho": "A cércea máxima dos edifícios não deverá exceder a altura correspondente a 8 pisos, sem prejuízo do que se encontrar fixado na ficha de caracterização da respetiva UOPG."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "23.º n.º 1",
+     "trecho": "proporção mínima de 1 lugar por cada fogo"
+    }
+   ],
+   "duvidas": [
+    "O polígono não cai em nenhuma das 167 UOPG vetorizadas; 10 UOPG (1, 2, 9, 10, 47, 52, 76, 90, 108, 109) não têm polígono público e podem abranger o terreno (a ficha poderia fixar limite de fogos/pisos).",
+    "Cércea concreta depende da envolvente edificada, não avaliada.",
+    "Caves e estacionamento: art. 23.º usa «deverá procurar-se»; confirmar se a câmara aplica como mínimo obrigatório.",
+    "Limitação de altura da servidão aeronáutica não lida (Decreto 48542)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: REN por confirmar → sem mancha de REN na Planta de Condicionantes II do PDM (SNIT)"
+    ],
+    "nota": "Classe, art. 9.º, art. 23.º e capacidade «nao» (regra morfológica) confirmados no texto da Deliberação 1648/2024. Lote fora da trama da servidão militar do Montijo na Planta de Condicionantes I."
+   }
+  },
+  {
+   "id": "barreiro-p2",
+   "tipo": "urbano consolidado",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços urbanos · Habitação em área consolidada (UHC) · UOPG 89 Bairro do Açorda",
+    "fonte": "CRUS fid 15137; UOPG 89 (ficha do Anexo I, Santo André, UHC); arts. 7.º, 8.º e 9.º"
+   },
+   "regras": {
+    "resposta": "Ficha da UOPG 89: preenchimento das parcelas desocupadas com moradias de dois pisos com logradouros privados e ampliação das habitações existentes para dois pisos; limite da unidade 90 fogos (unidade de 1,79 ha, não do prédio). Aplicam-se também as normas gerais do art. 9.º.",
+    "artigos": [
+     "8.º n.os 3 e 4",
+     "9.º",
+     "Anexo I, ficha UOPG 89"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão militar do Aeródromo do Montijo · o lote está na trama pontilhada da Planta de Condicionantes I do PDM (SNIT): operações sujeitas a parecer/licença da autoridade militar; não retira área por si. Faixa de proteção ao IC 21 e linha AT 60 kV LI 60-03 indicadas na ficha UOPG 89, sem geometria.",
+     "Perigosidade de incêndio rural (PMDFCI, DGT) · 100 % do lote: em solo urbano é condicionante de parecer, sem interdição por si (art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados, em APPS alta e muito alta; carta da DGT é a do DL 124/2006)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "servidão aeronáutica (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor com efeito no lote. O PP da Quinta da Lomba (Decl. 28-7-89; limite SNIT dep. 03.15.04.02/01-92) só toca a franja norte do lote (≈9 %, ≈55 m²), ao longo da via que o delimita; diferença compatível com o rigor do limite analógico 1:1 000. Vale o PDM (UOPG 89).",
+    "fonte": "SNIT WMS sdisnitWMSPP6_1504_697_1, GetFeatureInfo Limite_do_IGT em 9 pontos (2 dentro, ambos na aresta norte) e grelha de 88 pontos, 18/12/2026; Planta de Síntese do PP"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público); o bairro é um conjunto habitacional de moradias em banda, provavelmente com alvará/plano anterior ao PDM.",
+    "pedir": "Informação de alvará de loteamento do Bairro do Açorda e confirmação de que o lote fica fora do PP da Quinta da Lomba, à Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem índice aplicável ao prédio: a ficha UOPG 89 fixa só a tipologia (moradias de dois pisos com logradouro) e um teto de 90 fogos para a unidade. O PP da Quinta da Lomba não abrange o lote (só toca a franja norte).",
+    "calculo": "n.a. (ficha sem ib; 600 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: na construção ou reconstrução deve procurar-se a proporção mínima de 1 lugar por fogo, mais 1 lugar por cada 30 m² de atividades económicas (art. 23.º n.º 1). Caves de parqueamento: acesso interno ao núcleo de acessos verticais, não compartimentadas, ficam como parte comum (art. 23.º n.os 2 a 5). O regulamento não distingue tipologias nem lugares públicos adicionais para habitação em áreas consolidadas; não há máximo de lugares.",
+    "artigos": [
+     "23.º"
+    ]
+   },
+   "reuniao_camara": "sim (UOPG 89 sem índice ao prédio; confirmar o limite do PP da Quinta da Lomba na franja norte)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 89",
+     "trecho": "Conjunto habitacional de pequenas moradias em banda de um piso com logradouros privados."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 89 (gestão)",
+     "trecho": "Preenchimento das parcelas desocupadas com moradias de dois pisos com logradouros privados e ampliação das habitações existentes para dois pisos."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "2.º n.º 2",
+     "trecho": "Consideram-se em vigor os Planos de Pormenor e Alvarás de Loteamento plenamente eficazes"
+    }
+   ],
+   "duvidas": [
+    "Franja norte (≈55 m²) dentro do limite digitalizado do PP da Quinta da Lomba: provável imprecisão do limite analógico; regulamento do PP não publicado no SNIT.",
+    "A ficha descreve moradias «de um piso» existentes mas admite dois pisos nas novas.",
+    "Faixa do IC 21 e linha AT sem geometria."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "planos: possível sobreposição com o PP da Quinta da Lomba → PP não abrange o lote (só ≈9 % da franja norte, no limite da via), GetFeatureInfo SNIT 18/12",
+     "condicionantes: servidão militar do Montijo sem geometria → confirmada na Planta de Condicionantes I; REN por confirmar → sem mancha na Planta de Condicionantes II",
+     "reuniao_camara: motivo passa a UOPG 89 sem índice"
+    ],
+    "nota": "Capacidade «nao» e art. 23.º confirmados."
+   }
+  },
+  {
+   "id": "barreiro-p3",
+   "tipo": "atividades económicas",
+   "area_m2": 3500.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço de atividades económicas · Espaços industriais · Espaço industrial em área consolidada (IC) · UOPG 117 Seca do Bacalhau",
+    "fonte": "CRUS fid 15171 (Espaços Industriais - Espaço Industrial em Área Consolidada); UOPG 117 (Palhais, IC); arts. 6.º, 7.º e 12.º"
+   },
+   "regras": {
+    "resposta": "Uso dominante da UOPG: indústria (ficha). Atividades económicas localizam-se nos espaços industriais (art. 12.º). O art. 13.º (60 %/50 % de implantação, 2 pisos, 9 m, 45.º) regula a «reconversão ou expansão» de espaços industriais e não se aplica literalmente a áreas consolidadas (IC); para IC o regulamento não fixa índices nem a ficha 117 traz parâmetros. Habitação: só o limite da unidade (5 fogos).",
+    "artigos": [
+     "12.º",
+     "8.º n.os 3 e 4",
+     "Anexo I, ficha UOPG 117",
+     "13.º (só por analogia, reconversão/expansão)"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão militar do Aeródromo do Montijo · o lote está na trama pontilhada da Planta de Condicionantes I do PDM (SNIT): operações sujeitas a parecer/licença da autoridade militar; não retira área por si. Acresce trama de riscas verticais da mesma planta (zona de proteção ao Hospital/heliporto ou servidão do Centro Transmissor Cinciberlant: padrões semelhantes na legenda). A ficha UOPG 117 refere ainda a servidão do Vale do Zebro.",
+     "Perigosidade de incêndio rural (PMDFCI) · 100 % do lote (classes muito baixa e baixa em ~55 % e sem classe no resto): condicionante de parecer; em solo urbano não interdita por si."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "servidão aeronáutica (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público).",
+    "pedir": "Informação de alvará de loteamento/licença da instalação industrial à Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "O regulamento não dá índice nem área máxima para espaço industrial consolidado. Referência meramente indicativa, se a câmara aplicasse por analogia o art. 13.º a um lote > 2 000 m²: implantação 50 % = 1 750 m² e 2 pisos (≈3 500 m² de construção); não é direito do promotor.",
+    "calculo": "0,50 × 3500 = 1750 m² de implantação × 2 pisos (analogia, art. 13.º n.os 2 e 7)"
+   },
+   "estacionamento": {
+    "resposta": "Indústria e armazéns: 1 lugar por cada 100 m² de área bruta de construção para pessoal e visitantes, pelo menos 30 % desses lugares no exterior do lote; carga/descarga e estacionamento de pesados dentro do lote, em número adequado. Lugares públicos: a parte exterior ao lote (≥ 30 %) é pública/exterior, não adicional.",
+    "artigos": [
+     "29.º"
+    ]
+   },
+   "reuniao_camara": "sim (espaço industrial consolidado sem índice no regulamento; servidões militares)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "29.º n.º 1",
+     "trecho": "equivalente a 1 lugar por cada 100 m 2 de área bruta de construção, devendo situar-se no exterior do lote, pelo menos 30 % destes lugares"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "13.º (proémio)",
+     "trecho": "A Reconversão ou Expansão de espaços destinados à instalação de atividades económicas obedecerá às seguintes disposições"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 117",
+     "trecho": "Uso dominante: indústria."
+    }
+   ],
+   "duvidas": [
+    "Se o art. 13.º se aplica também às áreas consolidadas (IC): leitura literal diz que não.",
+    "Natureza do lote (constituído ou parcela) e licença industrial desconhecidas.",
+    "Servidão de riscas verticais da Planta de Condicionantes I não identificada com certeza (Hospital ou Cinciberlant).",
+    "A REN que a ficha 117 refere não cobre o lote na Planta de Condicionantes II (manchas a sudoeste)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: REN da ficha por confirmar → sem mancha de REN no lote (Planta de Condicionantes II); servidão militar do Montijo confirmada na Planta de Condicionantes I",
+     "reuniao_camara: motivo sem REN"
+    ],
+    "nota": "Art. 13.º (reconversão/expansão) e art. 29.º (1 lugar/100 m², ≥30 % exterior) confirmados; capacidade «nao» mantida."
+   }
+  },
+  {
+   "id": "barreiro-p4",
+   "tipo": "urbano com condicionante",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços urbanos · Habitação em área consolidada (UHC) · UOPG 53 Lavradio/Centro",
+    "fonte": "CRUS fid 15141; UOPG 53 (Lavradio, UHC); arts. 7.º, 8.º e 9.º"
+   },
+   "regras": {
+    "resposta": "Ficha UOPG 53: renovação por substituição e preenchimento de parcelas desocupadas, quarteirão fechado com logradouros privados, cércea pela predominância e máximo de 4 pisos (3 pisos ou menos em algumas ruas). Sem índice por prédio; limite da unidade 1 572 fogos. Perigosidade de inundação Baixa/Muito Baixa: arts. 59.º e 62.º (sem caves; sem quartos abaixo da cota de cheia).",
+    "artigos": [
+     "8.º n.º 6",
+     "9.º",
+     "59.º",
+     "62.º",
+     "Anexo I, ficha UOPG 53"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Zona inundável (APA, cheia de 20, 100 e 1000 anos em 100 % do lote) · na Planta de Ordenamento - Regimes de Proteção e Salvaguarda o lote está na classe de perigosidade Baixa/Muito Baixa (mancha verde do Lavradio): construção nova admitida com soluções resistentes à inundação e sem aumentar a perigosidade, sem caves e sem quartos de dormir abaixo da cota de cheia (arts. 59.º e 62.º); as regras do PGRI prevalecem se mais restritivas (art. 2.º n.º 4).",
+     "Servidão aeronáutica · Aeroporto de Lisboa (Decreto 48542) · 100 % do lote: operações urbanísticas sujeitas a parecer/limitações de altura da entidade aeronáutica (condicionante de parecer; não retira área). Acresce a área de desobstrução da Base Aérea n.º 6 (Montijo, Decreto 42090) em 100 %.",
+     "Perigosidade de incêndio rural (PMDFCI, DGT) · 100 % do lote: em solo urbano é condicionante de parecer, sem interdição por si (art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados, em APPS alta e muito alta; carta da DGT é a do DL 124/2006).",
+     "Servidão militar do Aeródromo do Montijo · o lote está na trama pontilhada da Planta de Condicionantes I do PDM (SNIT): operações sujeitas a parecer/licença da autoridade militar; não retira área por si."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": [
+     "Cota de cheia definida para o local (art. 62.º n.º 1 b))"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem índice ao prédio: cércea máx. de 4 pisos (ficha UOPG 53), implantação pela envolvente. A classe Baixa/Muito Baixa não interdita construção nova, mas proíbe caves e quartos abaixo da cota de cheia (art. 62.º).",
+    "calculo": "n.a. (ficha sem ib; 600 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: deve procurar-se 1 lugar por fogo, mais 1 lugar por cada 30 m² de atividades económicas (art. 23.º n.º 1). Caves de parqueamento com acesso interno e parte comum (art. 23.º n.os 2 a 5), mas na área inundável não são permitidas caves (art. 62.º n.º 1 c)): lugares à superfície ou em piso acima da cota de cheia. Sem lugares públicos adicionais nem máximo.",
+    "artigos": [
+     "23.º",
+     "62.º"
+    ]
+   },
+   "reuniao_camara": "sim (UOPG 53 sem índice ao prédio; cota de cheia e solução sem caves em área inundável)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 53",
+     "trecho": "Cércea máxima: quatro pisos"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "62.º n.º 1 c)",
+     "trecho": "Não é permitida a construção de caves em área inundável."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "62.º n.º 1 b)",
+     "trecho": "Não é permitida a localização de quartos de dormir no piso inferior à cota de cheia definida para o local."
+    }
+   ],
+   "duvidas": [
+    "Cota de cheia do local não publicada na planta.",
+    "Servidões aeronáuticas (Aeroporto de Lisboa e BA6) sem zona/altura concretas."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: classe de perigosidade desconhecida, provável Muito Alta/Alta (art. 60.º) → Baixa/Muito Baixa (art. 62.º), lida na Planta de Ordenamento - Regimes de Proteção e Salvaguarda (WMS SNIT PDM 1504 e legenda pdm1504_2122024_or_rps_leg)",
+     "regras/estacionamento/citações: arts. 60.º e 61.º → 59.º e 62.º",
+     "condicionantes: REN por confirmar → sem mancha na Planta de Condicionantes II; servidão militar do Montijo confirmada"
+    ],
+    "nota": "Capacidade continua «nao» (ficha sem índice), mas deixa de depender de interdição por inundação."
+   }
+  },
+  {
+   "id": "barreiro-p5",
+   "tipo": "urbano consolidado",
+   "area_m2": 2100.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços urbanos · Habitação em área consolidada (UHC) · UOPG 72 Quinta da Lomba",
+    "fonte": "CRUS fid 15138; UOPG 72 (Santo André, UHC); arts. 7.º, 8.º e 9.º"
+   },
+   "regras": {
+    "resposta": "Ficha UOPG 72: renovação por substituição e preenchimento de parcelas desocupadas; cérceas edifício a edifício pela predominância; cumprimento do esquema de permutas e distribuição dos direitos de construção em execução na zona do mercado e envolvente (zona «Quinta do Nicola», plano de pormenor dos anos 60). Sem índice por prédio; limite da unidade 3 740 fogos. Art. 9.º geral (máx. 8 pisos).",
+    "artigos": [
+     "8.º n.os 3 e 4",
+     "9.º",
+     "Anexo I, ficha UOPG 72"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão militar do Aeródromo do Montijo · o lote está na trama pontilhada da Planta de Condicionantes I do PDM (SNIT): operações sujeitas a parecer/licença da autoridade militar; não retira área por si. A ficha UOPG 72 refere ainda a faixa de proteção ao equipamento escolar (UOPG 69), sem geometria; a REN que a ficha indica não cobre o lote na Planta de Condicionantes II.",
+     "Perigosidade de incêndio rural (PMDFCI, DGT) · 100 % do lote: em solo urbano é condicionante de parecer, sem interdição por si (art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados, em APPS alta e muito alta; carta da DGT é a do DL 124/2006)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "servidão aeronáutica (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local: o PP da Quinta da Lomba (Decl. 28-7-89) não abrange o lote (0 de 9 pontos no limite do SNIT). A ficha UOPG 72 refere um plano antigo («Quinta do Nicola», anos 60) em execução na zona do mercado, que não consta do SNIT.",
+    "fonte": "SNIT WMS sdisnitWMSPP6_1504_697_1, GetFeatureInfo Limite_do_IGT em 9 pontos, 18/12/2026; ficha UOPG 72"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável; a zona do mercado tem esquema de permutas/direitos de construção em execução.",
+    "pedir": "Informação do esquema de permutas e direitos de construção da Quinta do Nicola e de alvará de loteamento, Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem índice nem número de fogos aplicável ao prédio: a ficha remete para cérceas edifício a edifício e para o esquema de permutas em execução; o limite de 3 740 fogos é da unidade (33,11 ha).",
+    "calculo": "n.a. (2100 m²; ficha sem ib)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: na construção ou reconstrução deve procurar-se a proporção mínima de 1 lugar por fogo, mais 1 lugar por cada 30 m² de atividades económicas (art. 23.º n.º 1). Caves de parqueamento: acesso interno ao núcleo de acessos verticais, não compartimentadas, ficam como parte comum (art. 23.º n.os 2 a 5). O regulamento não distingue tipologias nem lugares públicos adicionais para habitação em áreas consolidadas; não há máximo de lugares.",
+    "artigos": [
+     "23.º"
+    ]
+   },
+   "reuniao_camara": "sim (esquema de permutas da Quinta do Nicola em execução; UOPG sem índice ao prédio)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 72",
+     "trecho": "Cumprimento do esquema de permutas e distribuição dos direitos de construção em execução na zona do mercado e zona envolvente."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 72",
+     "trecho": "Cérceas a definir edifício a edifício, atendendo à cércea predominante dos edifícios mais recentes ou a soluções de enquadramento de volumes dissonantes"
+    }
+   ],
+   "duvidas": [
+    "Se o lote está na zona do mercado/permutas (Quinta do Nicola)."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "planos: fora do PP da Quinta da Lomba por bbox → confirmado fora por GetFeatureInfo (0/9 pontos)",
+     "condicionantes: REN da ficha por confirmar → sem mancha no lote (Planta de Condicionantes II); servidão militar do Montijo confirmada (Planta de Condicionantes I)"
+    ],
+    "nota": "Capacidade «nao» e estacionamento confirmados."
+   }
+  },
+  {
+   "id": "barreiro-p6",
+   "tipo": "solo rústico",
+   "area_m2": 600.0,
+   "classe": {
+    "resposta": "Solo rústico · Espaço agrícola (AGR) · estrutura verde · UOPG 99 Vale da Mina",
+    "fonte": "CRUS fid 15151 (Espaço Agrícola); UOPG 99 (Santo António, AGR); arts. 6.º, 14.º e 15.º"
+   },
+   "regras": {
+    "resposta": "Prédio com menos de 2 000 m²: só instalações de apoio à atividade agrícola ou pecuária, com índice de utilização máximo 0,03 e 1 piso. Habitação não admitida (art. 15.º n.º 2). Loteamento urbano interdito (art. 14.º n.º 4).",
+    "artigos": [
+     "14.º n.º 4",
+     "15.º n.os 2, 4 e 5"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "REN · o lote está na trama diagonal «cabeceiras de linhas de água» da Planta de Condicionantes II do PDM (SNIT, 1:25 000), coerente com a ficha UOPG 99 («quase totalidade integrada na REN»): edificação sujeita ao RJREN (DL 166/2008); só usos compatíveis, com comunicação prévia/parecer da CCDR.",
+     "Perigosidade de incêndio rural · classe Média em 443,9 m² e Baixa em 156,1 m²: em solo rústico o DL 82/2021 pode interditar edificação nas APPS alta e muito alta; a classe Média não está nesse âmbito (confirmar APPS em vigor).",
+     "Servidão militar do Aeródromo do Montijo · o lote está na trama pontilhada da Planta de Condicionantes I do PDM (SNIT): operações sujeitas a parecer/licença da autoridade militar; não retira área por si. A ficha refere ainda via alternativa à EM 510 e linhas AT 60 e 150 kV, sem geometria."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "servidão aeronáutica (camada vazia)"
+    ],
+    "por_confirmar": [
+     "Delimitação de REN posterior a 1994 não identificada no SNIG; tipologia atual (cabeceiras → áreas estratégicas de infiltração e recarga de aquíferos no RJREN)"
+    ]
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não aplicável (loteamento interdito em solo rústico).",
+    "pedir": "n.a."
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "0 m² de construção nova para habitação (uso proibido em prédio < 2 000 m², art. 15.º n.º 2). Só apoio agrícola até 18 m² de área de utilização, 1 piso, sujeito ao RJREN.",
+    "calculo": "0,03 × 600 = 18 m²"
+   },
+   "estacionamento": {
+    "resposta": "Não aplicável (sem habitação; o regulamento não fixa dotação para apoio agrícola).",
+    "artigos": [
+     "23.º a 29.º (não aplicáveis)"
+    ]
+   },
+   "reuniao_camara": "recomendada (REN em solo rústico: apoio agrícola depende do RJREN)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "15.º n.º 2",
+     "trecho": "Nos prédios com área inferior a 2.000 m 2 apenas poderá autorizar-se a construção de instalações de apoio à atividade agrícola ou pecuária."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "15.º n.º 4",
+     "trecho": "não devendo ultrapassar um índice de utilização de 0.03"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "14.º n.º 4",
+     "trecho": "É interdito o loteamento urbano."
+    }
+   ],
+   "duvidas": [
+    "Vigência de delimitação de REN posterior ao PDM de 1994 não confirmada.",
+    "Classe da APPS vigente (DL 82/2021) para a perigosidade Média.",
+    "«Índice de utilização» 0,03 aplicado à área do prédio (600 m²) por leitura direta."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: REN por confirmar → REN (cabeceiras de linhas de água) confirmada na Planta de Condicionantes II do PDM (SNIT)",
+     "capacidade.determinavel: sim → nao (BRIEF: uso proibido = «nao» com 0 m² de construção nova)",
+     "condicionantes: servidão militar do Montijo confirmada (Planta de Condicionantes I)"
+    ],
+    "nota": "Arts. 14.º n.º 4 e 15.º n.os 2 e 4 confirmados; 0,03 × 600 = 18 m² correto."
+   }
+  },
+  {
+   "id": "barreiro-p7",
+   "tipo": "urbanizável ou expansão",
+   "area_m2": 1260.0,
+   "classe": {
+    "resposta": "Solo urbano (urbanizável transitório na CRUS) · Espaço habitacional · Espaços urbanizáveis · Habitação em área de expansão (UZH) · UOPG 176 Escavadeira",
+    "fonte": "CRUS fid 15147 (Espaços Urbanizáveis - Habitação em Área de Expansão); UOPG 176 (Seixalinho, UZH); arts. 7.º, 11.º"
+   },
+   "regras": {
+    "resposta": "Os índices são os da ficha da UOPG 176, gerida por plano de pormenor (não publicado): ib 0,5 máx., p 25 % máx., Db 40 F/ha, Dlq 63 F/ha, 400 fogos e 1 200 habitantes máx. para a unidade (Sb 9,92 ha), Ceq 90 m²/fogo, Ccom 10 m²/fogo, CESTH 2 L/F. Cércea até 8 pisos (art. 11.º n.º 2 com art. 9.º n.º 3). Substituição de habitação por outro uso só se a habitação ficar ≥ 70 % da Stp (art. 11.º n.º 4).",
+    "artigos": [
+     "11.º",
+     "9.º n.os 3 e 4",
+     "Anexo I, ficha UOPG 176"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão aeronáutica · Aeroporto de Lisboa (Decreto 48542) · 100 % do lote: operações urbanísticas sujeitas a parecer/limitações de altura da entidade aeronáutica (condicionante de parecer; não retira área).",
+     "Perigosidade de incêndio rural (PMDFCI, DGT) · 100 % do lote: em solo urbano é condicionante de parecer, sem interdição por si (art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados, em APPS alta e muito alta; carta da DGT é a do DL 124/2006).",
+     "Linhas de AT de 15 kV subterrâneas · indicadas na ficha UOPG 176, sem geometria."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "defesa militar (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local; a ficha exige plano de pormenor da UOPG 176, não publicado.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia; ficha UOPG 176"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "condicional",
+    "resposta": "O ib 0,5 é da superfície bruta da unidade (9,92 ha) e só se concretiza por plano de pormenor; para um prédio isolado serve de referência indicativa: 630 m² de superfície total de pavimentos e implantação até 25 % (315 m²). Densidade indicativa 40 F/ha × 0,126 ha ≈ 5 fogos. Sem plano aprovado não há direito de construir.",
+    "calculo": "0,5 × 1260 = 630 m² (indicativo); 0,25 × 1260 = 315 m²; 40 × 0,126 ≈ 5 fogos"
+   },
+   "estacionamento": {
+    "resposta": "Ficha UOPG 176 (art. 25.º n.º 1): habitação 2 lugares por fogo (CESTH, mín.), mais, para comércio/serviços, 1 lugar por 30 m² (CESTPU, estacionamento público, adicional). Caves: acesso interno aos acessos verticais, parte comum, não compartimentadas (art. 25.º n.º 2 e 23.º n.os 2 a 5). Para 5 fogos indicativos: 10 lugares. A ficha prevê estacionamento em socalcos junto à Rua de 28 de Setembro.",
+    "artigos": [
+     "25.º",
+     "Anexo I, ficha UOPG 176"
+    ]
+   },
+   "reuniao_camara": "sim (UOPG em área de expansão gerida por plano de pormenor ainda não publicado)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 176",
+     "trecho": "gestão através de plano de pormenor"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 176",
+     "trecho": "ib (índice de utilização bruto): 0,5 (máx.)"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "Anexo I, ficha UOPG 176",
+     "trecho": "CESTH (capitação de áreas para estacionamento habitacional): 2 L/F (mín.)"
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "25.º n.º 1",
+     "trecho": "A proporção de lugares de estacionamento a criar em cada UOPG, é a que consta da respetiva ficha de caracterização."
+    }
+   ],
+   "duvidas": [
+    "A CRUS chama-lhe «urbanizável transitório»: aplicabilidade do regime de expansão após o art. 199.º do RJIGT não confirmada.",
+    "Estimativas do prédio isolado (630 m², 5 fogos) são indicativas, não direitos.",
+    "Servidão aeronáutica sem altura concreta."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "confirmado",
+    "alteracoes": [
+     "condicionantes: REN «ficha não refere» → sem mancha na Planta de Condicionantes II (SNIT)"
+    ],
+    "nota": "Ficha UOPG 176 (ib 0,5; p 25 %; 40 F/ha; CESTH 2 L/F) e contas 630 m², 315 m², ≈5 fogos, 10 lugares corretas; «condicional» adequado (plano de pormenor por publicar). Lote fora da trama militar do Montijo e fora das áreas de perigosidade de inundação."
+   }
+  },
+  {
+   "id": "barreiro-p8",
+   "tipo": "urbano consolidado",
+   "area_m2": 2000.0,
+   "classe": {
+    "resposta": "Solo urbano · Espaço habitacional · Espaços urbanos · Habitação em área consolidada (UHC)",
+    "fonte": "CRUS fid 15134 (Espaços Urbanos - Habitação em Área Consolidada); arts. 6.º, 7.º e 9.º"
+   },
+   "regras": {
+    "resposta": "Igual ao p1: habitação, comércio, serviços e equipamentos; sem índice numérico; cércea pela predominância da envolvente, máx. 8 pisos (art. 9.º n.os 2 e 3); caves preferencialmente para estacionamento (n.º 7). Sem UOPG poligonizada.",
+    "artigos": [
+     "9.º",
+     "8.º n.º 3"
+    ]
+   },
+   "condicionantes": {
+    "resposta": [
+     "Servidão militar do Aeródromo do Montijo · o lote está na trama pontilhada da Planta de Condicionantes I do PDM (SNIT): operações sujeitas a parecer/licença da autoridade militar; não retira área por si.",
+     "Perigosidade de incêndio rural (PMDFCI, DGT) · 100 % do lote: em solo urbano é condicionante de parecer, sem interdição por si (art. 60.º do DL 82/2021 só interdita edificação em solo rústico fora de aglomerados, em APPS alta e muito alta; carta da DGT é a do DL 124/2006)."
+    ],
+    "sem_incidencia_verificada": [
+     "RAN",
+     "cheias APA (20, 100, 1000 anos)",
+     "POC",
+     "ZPE/ZEC/áreas protegidas",
+     "AUGI",
+     "regime florestal",
+     "rodovia/ferrovia/rede elétrica",
+     "servidão aeronáutica (camada vazia)",
+     "REN: sem mancha na Planta de Condicionantes II do PDM (raster 1:25 000 no SNIT, WMS sdisnitWMSPDM1_1504_228_1), lida em 18/12"
+    ],
+    "por_confirmar": []
+   },
+   "planos": {
+    "resposta": "Nenhum PP/PU em vigor no local.",
+    "fonte": "SNIT, teste de 5 pontos: lista planos_snit vazia"
+   },
+   "loteamentos": {
+    "resposta": "Não determinável (sem inventário público de alvarás).",
+    "pedir": "Certidão/informação de alvará de loteamento e condicionamentos urbanísticos à Câmara Municipal do Barreiro"
+   },
+   "capacidade": {
+    "determinavel": "nao",
+    "resposta": "Sem valor numérico no regulamento: edificabilidade pela cércea predominante e implantação da envolvente (máx. 8 pisos). Não há índice nem número de fogos ao prédio.",
+    "calculo": "n.a. (regra morfológica, art. 9.º n.os 2 e 3; 2 000 m²)"
+   },
+   "estacionamento": {
+    "resposta": "Habitação: na construção ou reconstrução deve procurar-se a proporção mínima de 1 lugar por fogo, mais 1 lugar por cada 30 m² de atividades económicas (art. 23.º n.º 1). Caves de parqueamento: acesso interno ao núcleo de acessos verticais, não compartimentadas, ficam como parte comum (art. 23.º n.os 2 a 5). O regulamento não distingue tipologias nem lugares públicos adicionais para habitação em áreas consolidadas; não há máximo de lugares.",
+    "artigos": [
+     "23.º"
+    ]
+   },
+   "reuniao_camara": "recomendada (cércea a fixar pela predominância da envolvente; parecer militar)",
+   "citacoes": [
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "9.º n.º 3",
+     "trecho": "A cércea máxima dos edifícios não deverá exceder a altura correspondente a 8 pisos, sem prejuízo do que se encontrar fixado na ficha de caracterização da respetiva UOPG."
+    },
+    {
+     "fonte": "PDM Barreiro (Deliberação n.º 1648/2024)",
+     "artigo": "23.º n.º 1",
+     "trecho": "proporção mínima de 1 lugar por cada fogo"
+    }
+   ],
+   "duvidas": [
+    "Pode pertencer a uma das 10 UOPG sem polígono público (1, 2, 9, 10, 47, 52, 76, 90, 108, 109).",
+    "Cércea concreta depende da envolvente."
+   ],
+   "auditoria": {
+    "auditor": "Claude Opus 5.5, 2026-12-18",
+    "estado": "corrigido",
+    "alteracoes": [
+     "condicionantes: acrescentada servidão militar do Aeródromo do Montijo (trama pontilhada da Planta de Condicionantes I; a camada nacional de defesa está vazia)",
+     "condicionantes: REN por confirmar → sem mancha na Planta de Condicionantes II"
+    ],
+    "nota": "Capacidade «nao» (art. 9.º) e art. 23.º confirmados."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1752 @@
+{
+ "version": "2026-12-18",
+ "purpose": "Regras executáveis para os casos da prova que falham por UOPG, subzona ou envolvente. Formato de data/aml-pdm-parameter-rules.json com os campos novos de ESQUEMA.md. Nada disto está no repositório.",
+ "rules": [
+  {
+   "municipio": "barreiro",
+   "id": "uhr",
+   "title": "UHR — habitação em áreas de reconversão",
+   "article": "10.º",
+   "aliases": [
+    "UHR",
+    "Habitação em áreas de reconversão"
+   ],
+   "metrics": [
+    [
+     "Lote habitacional",
+     "2 pisos e no máximo 2 fogos"
+    ],
+    [
+     "Implantação",
+     "Até 40 % do lote e nunca mais de 250 m²"
+    ],
+    [
+     "Afastamentos",
+     "4 m à frente, 3 m laterais, 6 m ao tardoz (3 m nos volumes de 1 piso)"
+    ],
+    [
+     "Lote não habitacional",
+     "2 pisos; cércea 8 m (indústria) ou 6,5 m"
+    ],
+    [
+     "Lote de atividades económicas",
+     "Afastamento de 5 m a todos os limites, salvo geminação ou banda (n.º 9)"
+    ]
+   ],
+   "scope": "Lotes do título de reconversão (áreas loteadas ilegalmente)",
+   "conditions": "Só vale para um lote constituído pelo título de reconversão. Numa parcela ainda por reconverter nenhum número é um direito. A ficha da UOPG fixa o limite de fogos da unidade e manda gerir por plano de pormenor. As classes de perigosidade da Planta de Ordenamento (capítulo VI) sobrepõem-se a estas regras e à ficha da UOPG.",
+   "diploma": "Deliberação 1648/2024 (republicação do PDM do Barreiro, 23/12/2024)",
+   "source": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "sourceDate": "2024-12-23",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpBarreiroRule (ramo UHR)",
+   "cenario": {
+    "ocupacao": 0.4,
+    "implantacaoMax": 250,
+    "pisos": 2,
+    "fogosMax": 2,
+    "loteamento": false,
+    "base": "lote",
+    "condicaoBase": "lote_constituido",
+    "afastamentos": {
+     "frente": 4,
+     "laterais": 3,
+     "tardoz": 6
+    },
+    "basis": "Art. 10.º, n.os 3 e 8",
+    "nota": "Só se o terreno for um lote habitacional do título de reconversão. Cave admitida se a topografia o permitir (n.º 7), sem alterar os 2 pisos acima do solo. Exceções do n.º 10 para legalizações.",
+    "usos": [
+     "habitacao"
+    ],
+    "rotuloTotal": "Teto teórico (implantação × 2 pisos); o texto não fixa a área de construção. A cave não conta.",
+    "tetoFogosDaUnidade": "ficha da UOPG (fogos_lim em data/barreiro-uopg.geojson)"
+   },
+   "citacoes": [
+    [
+     "10.º, n.º 3",
+     "Os lotes habitacionais destinam-se à construção de edifícios com dois pisos e o máximo de dois fogos."
+    ],
+    [
+     "10.º, n.º 8, a)",
+     "a área total de implantação não poderá exceder 250 m 2 e 40 % do lote."
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "lote_por_confirmar",
+    "quando": "não há título de reconversão ou alvará identificado para o terreno",
+    "senao": "recomendada",
+    "motivo": "Confirmar se o terreno é um lote do título de reconversão e se há plano de pormenor da UOPG."
+   },
+   "casosProva": [
+    "barreiro-01"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "teto de 2 × implantação rotulado como teórico; teto de fogos da ficha ligado; n.º 9 acrescentado"
+   }
+  },
+  {
+   "municipio": "barreiro",
+   "id": "ir-ix",
+   "title": "IR / IX — indústria em reconversão ou expansão",
+   "article": "12.º–13.º",
+   "aliases": [
+    "IR",
+    "IX",
+    "Indústria em área de reconversão",
+    "Indústria em área de expansão"
+   ],
+   "metrics": [
+    [
+     "Soma dos lotes na operação",
+     "Até 50 % da área total"
+    ],
+    [
+     "Implantação por lote",
+     "60 % até 2 000 m²; 50 % acima"
+    ],
+    [
+     "Impermeabilização por lote",
+     "85 % até 2 000 m²; 80 % acima"
+    ],
+    [
+     "Pisos / cércea",
+     "2 / 9 m"
+    ],
+    [
+     "Afastamento a cada limite",
+     "5 m, salvo geminação"
+    ],
+    [
+     "Habitação",
+     "Até 2 fogos, só para vigilância"
+    ],
+    [
+     "Frente do lote",
+     "Afastamento menor admitido quando se trate de definir o alinhamento (n.º 5)"
+    ],
+    [
+     "Altura junto ao vizinho",
+     "Não ultrapassar um plano a 45.º a partir da construção do lote adjacente (n.º 6)"
+    ]
+   ],
+   "scope": "Lotes de atividades económicas; operação de loteamento",
+   "conditions": "Num lote constituído aplica-se a implantação por escalão. Numa parcela por lotear, os lotes só podem somar 50 % da área. Exceções admitidas quando justificadas (n.º 13). As classes de perigosidade da Planta de Ordenamento (capítulo VI) sobrepõem-se a estas regras e à ficha da UOPG (n.º 14). Aplica-se também a ficha da UOPG.",
+   "diploma": "Deliberação 1648/2024 (republicação do PDM do Barreiro, 23/12/2024)",
+   "source": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "sourceDate": "2024-12-23",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpBarreiroRule (ramo industrial)",
+   "cenario": {
+    "ocupacaoEscaloes": [
+     [
+      2000,
+      0.6
+     ],
+     [
+      null,
+      0.5
+     ]
+    ],
+    "impermeabilizacaoEscaloes": [
+     [
+      2000,
+      0.85
+     ],
+     [
+      null,
+      0.8
+     ]
+    ],
+    "pisos": 2,
+    "alturaMax": 9,
+    "loteamento": false,
+    "base": "lote",
+    "condicaoBase": "lote_constituido",
+    "afastamentos": {
+     "frente": 5,
+     "laterais": 5,
+     "tardoz": 5
+    },
+    "lotesMaxDaOperacao": 0.5,
+    "fogosMax": 2,
+    "fogosSo": "vigilância",
+    "basis": "Art. 13.º, n.os 1 a 4, 7 e 8",
+    "nota": "Os afastamentos de 5 m podem deixar menos área do que a percentagem de implantação: vale o menor. Numa parcela por lotear, só 50 % da área pode ser lote (n.º 1). Os 5 m são o mínimo conservador: a lei admite geminação lateral (n.º 4) e menos à frente por alinhamento (n.º 5).",
+    "usos": [
+     "industria / logistica"
+    ]
+   },
+   "proibicao": {
+    "usos": [
+     "habitacao"
+    ],
+    "texto": "Nestes espaços a habitação só é admitida para o pessoal de vigilância, até 2 fogos por lote (art. 13.º, n.º 8).",
+    "admite": "até 2 fogos de vigilância por lote"
+   },
+   "citacoes": [
+    [
+     "13.º, n.º 2",
+     "A área da implantação máxima em cada lote não poderá ser superior a: 60 % da área do lote, em lotes de área inferior ou igual a 2 000 m 2 50 % da área do lote, em lotes de área superior a 2 000 m 2"
+    ],
+    [
+     "13.º, n.º 7",
+     "Os edifícios não poderão exceder 2 pisos e a cércea máxima de 9 m."
+    ],
+    [
+     "13.º, n.º 1",
+     "A soma das áreas dos lotes não poderá ser superior a 50 % da área total."
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "lote_por_confirmar",
+    "quando": "não há lote constituído identificado",
+    "senao": "recomendada",
+    "motivo": "Confirmar se o terreno é lote e se há plano de pormenor da UOPG em preparação."
+   },
+   "casosProva": [
+    "barreiro-03"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "n.os 5, 6 e 14 acrescentados"
+   }
+  },
+  {
+   "municipio": "barreiro",
+   "id": "agricola-florestal",
+   "title": "Espaços agrícolas e florestais",
+   "article": "14.º–15.º",
+   "aliases": [
+    "Espaço florestal",
+    "Espaço agrícola",
+    "FLR",
+    "AGR"
+   ],
+   "metrics": [
+    [
+     "Prédio com menos de 2 000 m²",
+     "Só instalações de apoio agrícola ou pecuário"
+    ],
+    [
+     "Habitação ligada à exploração",
+     "Índice de utilização 0,06 e implantação até 350 m²; 2 pisos"
+    ],
+    [
+     "Instalações de apoio",
+     "Índice de utilização 0,03; 1 piso"
+    ]
+   ],
+   "scope": "Edificação diretamente ligada à exploração agrícola ou pecuária",
+   "conditions": "Sem prejuízo da RAN, da REN e do regime de incêndio rural. Loteamento interdito (art. 14.º, n.º 4). As classes de perigosidade da Planta de Ordenamento (capítulo VI) sobrepõem-se a estas regras e à ficha da UOPG (art. 15.º, n.º 6).",
+   "diploma": "Deliberação 1648/2024 (republicação do PDM do Barreiro, 23/12/2024)",
+   "source": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "sourceDate": "2024-12-23",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpBarreiroRule (ramo novo, solo rústico) + lpHardProhibitions (já existe a proibição de habitação abaixo de 2 000 m²)",
+   "cenarios": [
+    {
+     "indice": [
+      "Índice de utilização",
+      0.03
+     ],
+     "pisos": 1,
+     "loteamento": false,
+     "base": "predio",
+     "basis": "Art. 15.º, n.os 4 e 5",
+     "rotulo": "Instalações de apoio agrícola ou pecuário",
+     "nota": "Só o que a exploração precisar; instalações especiais justificadas podem exceder.",
+     "usos": [
+      "outro / a definir"
+     ]
+    },
+    {
+     "indice": [
+      "Índice de utilização",
+      0.06
+     ],
+     "implantacaoMax": 350,
+     "pisos": 2,
+     "loteamento": false,
+     "base": "predio",
+     "areaMinPredio": 2000,
+     "fogosMax": null,
+     "basis": "Art. 15.º, n.os 1 a 3 e 5",
+     "nota": "Só habitação diretamente ligada à exploração agrícola ou pecuária, em prédio com 2 000 m² ou mais. O limite que manda é o índice de 0,06; o teto de 350 m² de implantação só pesa em prédios grandes.",
+     "usos": [
+      "habitacao"
+     ],
+     "condicaoBase": "habitacao_ligada_a_exploracao"
+    }
+   ],
+   "citacoes": [
+    [
+     "15.º, n.º 2",
+     "Nos prédios com área inferior a 2.000 m 2 apenas poderá autorizar-se a construção de instalações de apoio à atividade agrícola ou pecuária."
+    ],
+    [
+     "15.º, n.º 3",
+     "A área de implantação das construções destinadas a habitação não poderá exceder 350 m 2 , não devendo ser ultrapassado um índice de utilização de 0.06."
+    ],
+    [
+     "15.º, n.º 4",
+     "não devendo ultrapassar um índice de utilização de 0.03"
+    ]
+   ],
+   "casosProva": [
+    "barreiro-04"
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "uso_por_excecao",
+    "motivo": "A edificação só é admitida se estiver diretamente ligada à exploração agrícola ou pecuária, o que a câmara aprecia."
+   },
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "base passa a prédio; condição da exploração; n.º 6; reunião"
+   }
+  },
+  {
+   "municipio": "barreiro",
+   "id": "uzh",
+   "title": "UZH — habitação em áreas de expansão",
+   "article": "11.º e ficha da UOPG",
+   "aliases": [
+    "UZH",
+    "Habitação em áreas de expansão"
+   ],
+   "metrics": [
+    [
+     "Índices",
+     "Os da ficha da UOPG, para a unidade inteira"
+    ],
+    [
+     "Cércea",
+     "Até 8 pisos, salvo a ficha da UOPG (art. 9.º, n.º 3)"
+    ],
+    [
+     "Usos",
+     "Habitação ≥ 70 % da superfície de pavimentos (art. 11.º, n.º 4)"
+    ]
+   ],
+   "scope": "Unidade operativa inteira; não o prédio",
+   "conditions": "Os índices da ficha valem para a UOPG. A repartição por prédio só resulta do plano de pormenor, do loteamento ou da unidade de execução. As classes de perigosidade da Planta de Ordenamento (capítulo VI) sobrepõem-se a estas regras e à ficha da UOPG (art. 11.º, n.º 7).",
+   "diploma": "Deliberação 1648/2024 (republicação do PDM do Barreiro, 23/12/2024)",
+   "source": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "sourceDate": "2024-12-23",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpBarreiroRule (ramo UZH) + data/barreiro-uopg.geojson",
+   "porta": {
+    "tipo": "indice_global_uopg",
+    "efeito": "sem_cenario_do_predio",
+    "texto": "Os índices são da unidade inteira e não de cada prédio (art. 11.º, n.º 1). A parte de cada terreno só fica definida no plano de pormenor ou no loteamento da UOPG.",
+    "indicativo": {
+     "permitido": true,
+     "rotulo": "Repartição proporcional, só indicativa",
+     "formula": "área do terreno × índice bruto da ficha; área (ha) × densidade bruta da ficha",
+     "aviso": "Não é um direito do proprietário."
+    },
+    "mostrarTambem": "teto de fogos e densidade da ficha da UOPG (tetosDaUnidade em uopg-unidades-classificadas.json)"
+   },
+   "citacoes": [
+    [
+     "11.º, n.º 1",
+     "Os índices urbanísticos a observar nas áreas de expansão destinadas predominantemente ao uso habitacional, são em cada UOPG, os que constam da respetiva ficha de caracterização."
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "indice_global_uopg",
+    "salvo": "plano de pormenor, alvará ou lote com parâmetros que cubra o terreno",
+    "motivo": "A capacidade do terreno depende do que a UOPG ainda tem disponível e do plano ou loteamento que a reparte."
+   },
+   "casosProva": [
+    "barreiro-08"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "n.º 7 e teto de fogos da ficha"
+   }
+  },
+  {
+   "municipio": "barreiro",
+   "id": "uhc",
+   "title": "UHC — habitação em áreas consolidadas",
+   "article": "9.º",
+   "aliases": [
+    "UHC",
+    "Habitação em áreas consolidadas"
+   ],
+   "metrics": [
+    [
+     "Cércea",
+     "A predominante dos edifícios mais recentes"
+    ],
+    [
+     "Limite geral",
+     "8 pisos, salvo a ficha da UOPG"
+    ],
+    [
+     "Logradouro",
+     "Pode ser ocupado pelo 1.º piso não habitacional (n.º 12)"
+    ]
+   ],
+   "scope": "Substituição de edifícios e preenchimento de parcelas",
+   "conditions": "Sem índice: a área depende da cércea de referência e da implantação admitida. Acima de 8 pisos só por plano de pormenor (n.º 4). As classes de perigosidade da Planta de Ordenamento (capítulo VI) sobrepõem-se a estas regras e à ficha da UOPG (art. 9.º, n.º 13). A ficha da UOPG pode fixar um teto de fogos para a unidade (há unidades com limite de 0 fogos): mostrar esse teto.",
+   "diploma": "Deliberação 1648/2024 (republicação do PDM do Barreiro, 23/12/2024)",
+   "source": "https://diariodarepublica.pt/dr/detalhe/deliberacao/1648-2024-901016934",
+   "sourceDate": "2024-12-23",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpBarreiroRule (ramo UHC)",
+   "cenario": null,
+   "envolvente": {
+    "basis": "Art. 9.º, n.º 2: cércea predominante dos edifícios mais recentes; teto de 8 pisos (n.º 3), salvo a ficha da UOPG.",
+    "label": "Pisos predominantes dos edifícios mais recentes da rua (opcional)",
+    "tetoPisos": 8,
+    "tetoFogosDaUnidade": "ficha da UOPG (fogos_lim em data/barreiro-uopg.geojson)"
+   },
+   "citacoes": [
+    [
+     "9.º, n.º 2",
+     "A definição de cérceas deverá atender à cércea predominante dos edifícios mais recentes, ou a soluções de enquadramento de volumes dissonantes."
+    ],
+    [
+     "9.º, n.º 3",
+     "A cércea máxima dos edifícios não deverá exceder a altura correspondente a 8 pisos, sem prejuízo do que se encontrar fixado na ficha de caracterização da respetiva UOPG."
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "capacidade_pela_envolvente",
+    "motivo": "A cércea de referência é fixada caso a caso."
+   },
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "n.º 13 e teto de fogos da ficha"
+   }
+  },
+  {
+   "municipio": "oeiras",
+   "id": "porta-ius-global",
+   "title": "Solo urbano — o IUS é da UOPG, não do prédio",
+   "article": "65.º e 66.º",
+   "aliases": [],
+   "metrics": [
+    [
+     "Índice do prédio",
+     "Não existe: o IUS é global à UOPG"
+    ],
+    [
+     "Sem PU nem PP",
+     "A câmara verifica se a UOPG ainda tem índice disponível"
+    ],
+    [
+     "Limite morfológico",
+     "Características dominantes do quarteirão e dos quarteirões fronteiros"
+    ],
+    [
+     "Uso",
+     "A operação tem de cumprir o uso dominante da categoria de solo (art. 65.º, n.º 5)"
+    ],
+    [
+     "Áreas de estruturação e/ou colmatação e de estruturação programada",
+     "Execução por unidades de execução; operação avulsa só nos casos do art. 71.º, n.º 2"
+    ]
+   ],
+   "scope": "Todas as operações em solo urbano sem plano de urbanização ou de pormenor",
+   "conditions": "Pedido instruído com a caracterização das envolventes próxima e alargada (art. 66.º, n.os 2 e 3).",
+   "diploma": "Aviso 19629/2022",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/19629-2022-202198163",
+   "sourceDate": "2022-10-13",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "json:alterar a regra existente «solo-urbano» (acrescentar porta e reuniao); as cinco regras uopg-* mantêm target=instrument",
+   "matchClass": "solo urbano",
+   "porta": {
+    "tipo": "indice_global_uopg",
+    "efeito": "sem_cenario_do_predio",
+    "texto": "O índice de utilização é da UOPG inteira e não dá direitos a cada prédio (art. 65.º, n.º 3). Sem plano de urbanização ou de pormenor, a câmara verifica se a UOPG ainda tem índice disponível para a operação (n.º 5).",
+    "indicativo": {
+     "permitido": false,
+     "motivo": "O texto exclui expressamente a aplicação ao prédio; uma multiplicação pela área do terreno induziria em erro."
+    }
+   },
+   "citacoes": [
+    [
+     "65.º, n.º 3",
+     "são aplicáveis à totalidade da área da UOPG, e não a cada prédio individualmente considerado, pelo que a sua definição não confere quaisquer direitos aos proprietários dos terrenos integrados naquela unidade"
+    ],
+    [
+     "65.º, n.º 5",
+     "deve ser expressamente verificada a disponibilidade dos referidos indicadores ao nível da UOPG, para acomodar a operação urbanística em causa"
+    ],
+    [
+     "66.º, n.º 1",
+     "não devem prejudicar as características dominantes da área urbana envolvente e, nomeadamente, do quarteirão a que respeitem ou dos quarteirões fronteiros"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "indice_global_uopg",
+    "salvo": "plano de urbanização, plano de pormenor ou alvará com parâmetros que cubra o terreno; ou relatório de monitorização publicado pela câmara que mostre saldo de índice na UOPG (art. 65.º, n.º 4), caso em que desce a «recomendada»",
+    "motivo": "Só a câmara sabe quanto índice a UOPG ainda tem disponível (art. 65.º, n.os 4 e 5).",
+    "pedir": [
+     [
+      "Saldo de edificabilidade da UOPG (monitorização do art. 65.º, n.º 4)",
+      "Câmara Municipal de Oeiras"
+     ]
+    ]
+   },
+   "casosProva": [
+    "oeiras-01",
+    "oeiras-perimetro"
+   ],
+   "portasPorSubcategoria": [
+    {
+     "quando": "subcategoria «áreas de estruturação e/ou colmatação» ou «áreas de estruturação programada»",
+     "tipo": "execucao_previa",
+     "texto": "Nestas áreas a execução do plano faz-se sobretudo por unidades de execução (art. 71.º, n.º 1). A câmara só pode autorizar operações avulsas quando a unidade de execução for impossível ou desnecessária, na colmatação entre edifícios existentes, ou numa operação única que estruture uma parte significativa da área (n.º 2).",
+     "citacao": [
+      "71.º, n.º 1",
+      "a execução do Plano é, dominantemente, sistemática, com o recurso a unidades de execução"
+     ]
+    }
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "uso dominante do n.º 5; porta do art. 71.º nas áreas de estruturação; exceção do relatório de monitorização. O auditor considera «sim» mais defensável do que «recomendada»."
+   }
+  },
+  {
+   "municipio": "seixal",
+   "id": "er-urbanizavel",
+   "title": "Espaços residenciais urbanizáveis (em UOPG)",
+   "article": "42.º e 45.º",
+   "aliases": [
+    "Espaço residencial (urbanizável)"
+   ],
+   "metrics": [
+    [
+     "Índice de edificabilidade",
+     "0,35, salvo o que os termos de referência da UOPG fixarem"
+    ],
+    [
+     "Altura",
+     "ER 1: 19 m; ER 2: 13 m; ER 3: 8 m"
+    ],
+    [
+     "Antes da execução da UOPG",
+     "Só obras isentas de controlo prévio nas construções existentes"
+    ]
+   ],
+   "scope": "Operação de urbanização da UOPG (plano de urbanização, plano de pormenor ou unidade de execução)",
+   "conditions": "O índice aplica-se à expansão programada, não a um prédio isolado antes de a UOPG estar executada. Sujeito à ressalva do art. 199.º do RJIGT (solo urbanizável).",
+   "diploma": "Aviso 2388/2015, com os Avisos 9183/2018 e 12219/2021 e as Declarações 58/2024/2 e 131/2025/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805",
+   "sourceDate": "2015-03-04",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpSeixalRule (solo urbanizável)",
+   "cenario": {
+    "indice": [
+     "Índice de edificabilidade",
+     0.35
+    ],
+    "loteamento": true,
+    "base": "bruta",
+    "condicaoBase": "unidade_de_execucao",
+    "alturaPorSubzona": {
+     "ER1": 19,
+     "ER2": 13,
+     "ER3": 8
+    },
+    "basis": "Art. 45.º, n.º 1",
+    "nota": "Só na operação que executa a UOPG. Até lá só se admitem obras isentas nas construções existentes (art. 42.º, n.º 4). Os termos de referência da UOPG podem fixar índice maior (art. 45.º, n.º 2).",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   "porta": {
+    "tipo": "execucao_previa",
+    "efeito": "cenario_so_na_operacao_da_unidade",
+    "texto": "Neste solo a urbanização é sempre precedida de programação: plano de urbanização, plano de pormenor ou unidade de execução da UOPG (art. 42.º, n.os 1 e 3). Até lá só se admitem obras isentas nas construções existentes (n.º 4).",
+    "salvo": "lote de alvará de loteamento ou de reconversão em vigor"
+   },
+   "citacoes": [
+    [
+     "42.º, n.º 4",
+     "Até à execução das UOPG, apenas se admite a manutenção temporária das construções existentes, que apenas podem ser alvo de obras isentas de controlo prévio."
+    ],
+    [
+     "45.º, n.º 1",
+     "A expansão dos ER cumprirá um índice de edificabilidade de 0,35, sendo a altura máxima das edificações determinada pela respetiva subcategoria de solo."
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "ue_por_delimitar",
+    "salvo": "lote de alvará em vigor com quadro de lotes claro (então «não»)",
+    "motivo": "A urbanização depende da execução da UOPG."
+   },
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "retirada a citação do art. 41.º, n.º 2, que só trata do solo urbanizado"
+   }
+  },
+  {
+   "municipio": "seixal",
+   "id": "uopg-66",
+   "title": "UOPG 66 — Pinhal do General",
+   "article": "Anexo I, UOPG 66; 42.º e 45.º, n.º 2",
+   "aliases": [],
+   "metrics": [
+    [
+     "Índice de edificabilidade",
+     "0,50, com as regras de ER 2 (13 m)"
+    ],
+    [
+     "Execução",
+     "Uma unidade de execução para toda a UOPG, com loteamento; sistema de compensação"
+    ],
+    [
+     "Cedências",
+     "Reduzidas, no limite, até à Portaria 216-B/2008 (n.º 3)"
+    ],
+    [
+     "Ruído",
+     "Área de proteção sem recetores sensíveis, com projeto de enquadramento paisagístico (n.os 5 e 6)"
+    ]
+   ],
+   "scope": "Unidade de execução que abrange toda a UOPG (área de reconversão)",
+   "conditions": "O índice vale para a operação de loteamento da unidade. Num lote do alvará de reconversão vale o quadro do alvará.",
+   "diploma": "Aviso 2388/2015, com os Avisos 9183/2018 e 12219/2021 e as Declarações 58/2024/2 e 131/2025/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805",
+   "sourceDate": "2015-03-04",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "unidade:seixal UOPG 66 (data/subzonas/seixal.geojson, camada uopg)",
+   "unidade": "UOPG 66",
+   "cenario": {
+    "indice": [
+     "Índice de edificabilidade",
+     0.5
+    ],
+    "loteamento": true,
+    "base": "bruta",
+    "condicaoBase": "unidade_de_execucao",
+    "alturaMax": 13,
+    "basis": "Anexo I, UOPG 66, n.º 2, e Execução, n.º 1",
+    "nota": "Teto da operação de loteamento da UOPG, não de um prédio isolado. Havendo alvará de reconversão, vale o quadro do lote.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   "porta": {
+    "tipo": "execucao_previa",
+    "efeito": "cenario_so_na_operacao_da_unidade",
+    "texto": "A UOPG 66 executa-se por uma unidade de execução que abrange toda a UOPG, sujeita a loteamento (Anexo I, Execução, n.º 1).",
+    "salvo": "lote de alvará de reconversão em vigor"
+   },
+   "citacoes": [
+    [
+     "Anexo I, UOPG 66, n.º 2",
+     "a edificabilidade permitida é a que resulta da aplicação das regras estabelecidas para os ER 2, com um índice de edificabilidade de 0,50"
+    ],
+    [
+     "Anexo I, UOPG 66, Execução, n.º 1",
+     "será executada através da delimitação de uma Unidade de Execução, abrangendo a totalidade da área da UOPG em causa, sujeita a uma operação de loteamento"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "ue_por_delimitar",
+    "salvo": "o terreno é um lote do alvará de reconversão (então «não»)",
+    "motivo": "Fora de um lote do alvará, a capacidade depende da unidade de execução."
+   },
+   "casosProva": [
+    "seixal-03"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada",
+    "correcoes": "redação do n.º 3; n.os 5 e 6 acrescentados"
+   }
+  },
+  {
+   "municipio": "seixal",
+   "id": "uopg-62",
+   "title": "UOPG 62 — Laranjeiras / Redondos / Foros da Catrapona",
+   "article": "Anexo I, UOPG 62; 44.º e 80.º",
+   "aliases": [],
+   "metrics": [
+    [
+     "Todas as operações",
+     "Contam como loteamento (n.º 3)"
+    ],
+    [
+     "Edificabilidade",
+     "A da categoria de solo; em ER 2 sem índice, até 13 m, pela envolvente (n.º 10)"
+    ],
+    [
+     "Moradias em ER 2",
+     "Afastamentos mínimos de 3 m e tardoz de 5 m (n.º 11)"
+    ],
+    [
+     "Parcela com 5 000 m² ou mais, sem título de reconversão",
+     "Unidade de execução e discussão pública (n.º 13)"
+    ],
+    [
+     "Loteamento em área de reconversão",
+     "Cedência de 25 % a 60 % conforme a área inicial (n.º 26)"
+    ],
+    [
+     "Reconversão inviável com as regras gerais",
+     "ER 2: índice 0,70; EAE 1: 8 m, 5 m de afastamento e 4 m³/m² (n.º 23)"
+    ],
+    [
+     "UE 62.4 — Morgados Novos",
+     "Índice dos ER: 0,45 (n.º 32)"
+    ],
+    [
+     "UE 62.5 e UE 62.6",
+     "Vale o alvará de loteamento 26/2007 (n.º 30)"
+    ],
+    [
+     "UE 62.7 — Foros da Catrapona",
+     "Estudos de contaminação do solo antes de qualquer intervenção (n.º 35)"
+    ],
+    [
+     "Zonas inundáveis (ARPSI)",
+     "Aplicam-se as normas do PGRI (n.º 12)"
+    ],
+    [
+     "Ruído",
+     "Área de proteção sem recetores sensíveis na zona de conflito (n.os 36 e 37)"
+    ]
+   ],
+   "scope": "Toda a UOPG; números próprios para unidades de execução a delimitar e áreas de reconversão",
+   "conditions": "Numeração do Anexo I depois da Declaração 131/2025/2 (o n.º 12 é novo; os antigos n.os 12 a 36 passaram a 13 a 37). Encargos de infraestruturas pagos à associação de moradores (n.os 4 a 6).",
+   "diploma": "Aviso 2388/2015, com os Avisos 9183/2018 e 12219/2021 e as Declarações 58/2024/2 e 131/2025/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/2388-2015-66657805",
+   "sourceDate": "2015-03-04",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "unidade:seixal UOPG 62 (data/subzonas/seixal.geojson, camadas uopg e ue)",
+   "unidade": "UOPG 62",
+   "cenario": null,
+   "cenariosCondicionais": [
+    {
+     "rotulo": "Loteamento de reconversão, só se as regras gerais o inviabilizarem",
+     "indice": [
+      "Índice de edificabilidade",
+      0.7
+     ],
+     "loteamento": true,
+     "base": "bruta",
+     "condicaoBase": "unidade_de_execucao",
+     "subzona": "ER2",
+     "alturaMax": 13,
+     "basis": "Anexo I, UOPG 62, n.º 23, a)",
+     "nota": "Índice excecional: depende de a câmara reconhecer que os parâmetros gerais inviabilizam a reconversão.",
+     "usos": [
+      "habitacao"
+     ],
+     "naoMostrarEm": [
+      "UE 62.4",
+      "UE 62.5",
+      "UE 62.6"
+     ],
+     "so": "operações de loteamento em áreas de reconversão urbanística (n.os 22 e 23)"
+    }
+   ],
+   "limiares": [
+    {
+     "areaMin": 5000,
+     "condicao": "operação que não importe a emissão de um título de reconversão",
+     "efeito": "delimitação como unidade de execução e discussão pública",
+     "ref": "Anexo I, UOPG 62, n.º 13"
+    }
+   ],
+   "cedencias": {
+    "tipo": "escaloes_area_inicial",
+    "aplicaA": "operações de loteamento em áreas de reconversão urbanística delimitadas como unidade de execução",
+    "base": "área inicialmente detida por cada proprietário (avos ou m²)",
+    "ref": "Anexo I, UOPG 62, n.º 26",
+    "escaloes": [
+     [
+      500,
+      0.25
+     ],
+     [
+      1500,
+      0.3
+     ],
+     [
+      2500,
+      0.35
+     ],
+     [
+      3500,
+      0.4
+     ],
+     [
+      4500,
+      0.45
+     ],
+     [
+      5500,
+      0.5
+     ],
+     [
+      10500,
+      0.55
+     ],
+     [
+      null,
+      0.6
+     ]
+    ],
+    "onde": "dentro da área da operação quando a área inicial é de 1 500 m² ou mais, salvo se a associação de moradores assumir a obrigação (n.os 27 e 28)",
+    "leitura": "percentagem do escalão aplicada a toda a área inicial (não é marginal)"
+   },
+   "afastamentos": {
+    "subzona": "ER2",
+    "tipologia": "moradias",
+    "laterais": 3,
+    "tardoz": 5,
+    "ref": "Anexo I, UOPG 62, n.º 11"
+   },
+   "encargos": [
+    {
+     "aQuem": "Associação de moradores da zona (Redondos, Laranjeiras, Morgados Novos ou Foros da Catrapona)",
+     "oQue": "despesas das infraestruturas da UOPG",
+     "condicao": "o pagamento é condição para usar as infraestruturas e não dispensa as taxas",
+     "ref": "Anexo I, UOPG 62, n.os 4 e 5"
+    }
+   ],
+   "citacoes": [
+    [
+     "Anexo I, UOPG 62, n.º 3",
+     "Todas as operações urbanísticas a desenvolver no âmbito desta UOPG são consideradas com impacto semelhante a uma operação de loteamento."
+    ],
+    [
+     "Anexo I, UOPG 62, n.º 13",
+     "As operações urbanísticas a realizar em parcelas com a área mínima de 5 000 m 2 e que não importem a emissão de um título de reconversão, nos termos da Lei n.º 91/95, de 2 de setembro, são delimitadas como unidades de execução e submetidas a discussão pública."
+    ],
+    [
+     "44.º, n.º 2",
+     "As operações urbanísticas referidas no número anterior dependem da prévia delimitação de uma unidade de execução, sendo-lhes aplicável o disposto no artigo 80.º"
+    ],
+    [
+     "Anexo I, UOPG 62, n.º 23, a)",
+     "Nos ER 2, será considerado o índice de edificabilidade de 0,70;"
+    ],
+    [
+     "Anexo I, UOPG 62, n.º 32",
+     "No caso da UE 62.4 – Morgados Novos, o índice de edificabilidade a aplicar aos ER é de 0,45"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "ue_por_delimitar",
+    "salvo": "lote do alvará 26/2007 (UE 62.5 e 62.6) ou de outro alvará ou título de reconversão com parâmetros (então «não»)",
+    "motivo": "Todas as operações contam como loteamento (n.º 3) e, nos espaços residenciais urbanizados, o loteamento depende de unidade de execução prévia (art. 44.º, n.º 2).",
+    "pedir": [
+     [
+      "Estado da unidade de execução que abrange o terreno",
+      "Câmara Municipal do Seixal"
+     ],
+     [
+      "Declaração de não dívida das despesas de infraestruturas",
+      "Associação de moradores da zona"
+     ]
+    ]
+   },
+   "casosProva": [
+    "seixal-real-uopg62"
+   ],
+   "compensacaoEmEspecie": {
+    "aplicaA": "unidades de execução a delimitar em parcelas com 5 000 m² ou mais (n.os 13 a 21); nas áreas de reconversão só nas permutas (n.º 25)",
+    "ref": "Anexo I, UOPG 62, n.os 14 a 18",
+    "opcoes": [
+     "parcela com 5 000 m² ou mais dentro da UOPG",
+     "parcela edificável de 2 000 m² dentro da área da operação"
+    ],
+    "condicao": "só existe se, na discussão pública, um proprietário de áreas de utilização coletiva ainda não cedidas (com 5 000 m² ou mais) requerer que a sua propriedade conte como compensação (n.º 14); quem requer não é o promotor. Sem pedido, o promotor cumpre os parâmetros gerais do Regulamento (n.º 17)."
+   },
+   "unidadesDeExecucao": [
+    {
+     "id": "UE 62.1",
+     "nome": "Laranjeiras Norte",
+     "regra": "Regras da categoria de solo (n.º 31); 50 000 m² de equipamento, podendo os verdes ser compensados em solo rural na parte EAF da unidade (n.º 33)",
+     "cenarioCondicional070": true
+    },
+    {
+     "id": "UE 62.2",
+     "nome": "Laranjeiras Centro",
+     "regra": "Regras da categoria de solo (n.º 31)",
+     "cenarioCondicional070": true
+    },
+    {
+     "id": "UE 62.3",
+     "nome": "Laranjeiras Sul",
+     "regra": "Regras da categoria de solo (n.º 31)",
+     "cenarioCondicional070": true
+    },
+    {
+     "id": "UE 62.4",
+     "nome": "Morgados Novos",
+     "regra": "Índice de edificabilidade dos ER: 0,45; cedências reduzidas até à Portaria 216-B/2008 (n.º 32)",
+     "cenarioCondicional070": false,
+     "cenario": {
+      "indice": [
+       "Índice de edificabilidade",
+       0.45
+      ],
+      "loteamento": true,
+      "base": "bruta",
+      "condicaoBase": "unidade_de_execucao",
+      "basis": "Anexo I, UOPG 62, n.º 32",
+      "nota": "Índice da operação da unidade de execução, não de um prédio isolado.",
+      "usos": [
+       "habitacao"
+      ]
+     }
+    },
+    {
+     "id": "UE 62.5",
+     "nome": "Morgados III",
+     "regra": "Abrangida pelo alvará de loteamento 26/2007: vale o alvará (n.os 30 e 31)",
+     "titulo": "Alvará 26/2007, de 17 de dezembro",
+     "cenarioCondicional070": false
+    },
+    {
+     "id": "UE 62.6",
+     "nome": "AUGI FF 83",
+     "regra": "Abrangida pelo alvará de loteamento 26/2007: vale o alvará (n.os 30 e 31)",
+     "titulo": "Alvará 26/2007, de 17 de dezembro",
+     "cenarioCondicional070": false
+    },
+    {
+     "id": "UE 62.7",
+     "nome": "Foros da Catrapona",
+     "regra": "Regras da categoria de solo (n.º 31); qualquer intervenção é precedida de estudos de contaminação do solo e, havendo risco, de plano de descontaminação (n.º 35)",
+     "estudoPrevio": "contaminação do solo",
+     "cenarioCondicional070": true
+    }
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção (grave)",
+    "correcoes": "faltavam as unidades de execução delimitadas (n.os 29 a 35): 0,45 na UE 62.4 e alvará 26/2007 nas UE 62.5 e 62.6; compensação em espécie separada das cedências de reconversão; n.os 12, 35 e 36"
+   }
+  },
+  {
+   "municipio": "mafra",
+   "id": "consolidado",
+   "title": "Habitacionais — áreas consolidadas, por nível do núcleo",
+   "article": "46.º",
+   "aliases": [],
+   "metrics": [
+    [
+     "Regra",
+     "Alinhamentos, cércea e volumetria dominantes"
+    ],
+    [
+     "Nível I",
+     "Até 5 pisos e 15,5 m"
+    ],
+    [
+     "Nível II",
+     "Até 3 pisos e 9,5 m"
+    ],
+    [
+     "Nível III",
+     "Até 2 pisos e 6,5 m"
+    ]
+   ],
+   "scope": "Áreas consolidadas dos espaços habitacionais",
+   "conditions": "Sem índice: a área depende da implantação admitida pela envolvente. A câmara pode fixar novo alinhamento, cércea e volumetria (n.º 2, alínea b)). As regras próprias de uma UOPG delimitada prevalecem sobre estes valores (art. 45.º, n.º 7).",
+   "diploma": "Aviso 5280/2023",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/5280-2023-208531926",
+   "sourceDate": "2023-03-13",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "json:alterar a regra existente «consolidado» (acrescentar niveis, envolvente e reuniao); nível lido de data/subzonas/mafra.geojson",
+   "cenario": null,
+   "niveis": {
+    "chave": "nivel_nucleo",
+    "fonte": "data/subzonas/mafra.geojson (camada nivel_nucleo; anexo I do regulamento)",
+    "nivel_I": {
+     "pisos": 5,
+     "alturaMax": 15.5
+    },
+    "nivel_II": {
+     "pisos": 3,
+     "alturaMax": 9.5
+    },
+    "nivel_III": {
+     "pisos": 2,
+     "alturaMax": 6.5
+    },
+    "semNivel": {
+     "efeito": "sem_teto_de_pisos",
+     "texto": "O nível do núcleo urbano não foi identificado para este ponto. Os limites de pisos e de altura dependem dele (art. 46.º, n.º 3)."
+    }
+   },
+   "envolvente": {
+    "basis": "Art. 46.º, n.º 2, al. a): cércea e volumetria dominantes; teto de pisos pelo nível do núcleo (n.º 3).",
+    "label": "Pisos dominantes na rua (opcional)",
+    "tetoPisosPorNivel": {
+     "nivel_I": 5,
+     "nivel_II": 3,
+     "nivel_III": 2
+    }
+   },
+   "citacoes": [
+    [
+     "46.º, n.º 3",
+     "b) Em núcleo urbano de nível II: i) Número máximo de pisos: 3; ii) Altura máxima da fachada: 9,5 m."
+    ],
+    [
+     "46.º, n.º 2, a)",
+     "Integração harmoniosa no tecido urbano existente, mantendo os alinhamentos existentes, a cércea e a volumetria dominantes;"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "capacidade_pela_envolvente",
+    "quando": "o nível do núcleo foi lido da cartografia",
+    "senao": "sim",
+    "motivo": "A área depende da cércea e da volumetria dominantes, e a câmara pode fixar outras (art. 46.º, n.º 2).",
+    "motivo_senao": "Falta saber o nível do núcleo urbano (I, II ou III), de que dependem os pisos e a altura (art. 46.º, n.º 3)."
+   },
+   "casosProva": [
+    "mafra-01",
+    "mafra-06"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "reunião passa de «não» a «recomendada»; art. 45.º, n.º 7. Nota: a resposta esperada de mafra-01 na prova diz «não»; o auditor considera «recomendada» mais coerente."
+   }
+  },
+  {
+   "municipio": "mafra",
+   "id": "estruturar",
+   "title": "Habitacionais — áreas a estruturar, por nível do núcleo",
+   "article": "48.º",
+   "aliases": [],
+   "metrics": [
+    [
+     "Sem plano nem unidade de execução · nível I",
+     "Índice 0,50; 50 fogos/ha; 4 pisos; 15,5 m"
+    ],
+    [
+     "Sem plano nem unidade de execução · nível II",
+     "Índice 0,30; 40 fogos/ha; 3 pisos; 9,5 m"
+    ],
+    [
+     "Sem plano nem unidade de execução · nível III",
+     "Índice 0,30; 30 fogos/ha; 2 pisos; 6,5 m"
+    ],
+    [
+     "Com plano ou unidade de execução eficaz",
+     "I: 1,0, 60 fogos/ha, 5 pisos, 18,5 m · II: 0,80, 50 fogos/ha, 3 pisos, 12,5 m · III: 0,50, 30 fogos/ha, 2 pisos, 6,5 m"
+    ]
+   ],
+   "scope": "Operações urbanísticas nas áreas a estruturar",
+   "conditions": "Preferencialmente precedidas de PU, PP ou unidade de execução. As operações devem ainda observar os objetivos programáticos do art. 106.º (n.º 3, c)). Terreno com menos de 2 000 m²: se a câmara verificar que é um espaço livre intersticial e que estes valores descaracterizam a integração na envolvente, aplica-se o regime das áreas consolidadas (art. 46.º: cércea e volumetria dominantes, com o teto de pisos do nível), sem índice (art. 48.º, n.º 4). As regras próprias de uma UOPG delimitada prevalecem (art. 45.º, n.º 7).",
+   "diploma": "Aviso 5280/2023",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/5280-2023-208531926",
+   "sourceDate": "2023-03-13",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "json:alterar a regra existente «estruturar» (acrescentar niveis e reuniao); nível lido de data/subzonas/mafra.geojson",
+   "cenario": null,
+   "niveis": {
+    "chave": "nivel_nucleo",
+    "fonte": "data/subzonas/mafra.geojson (camada nivel_nucleo; anexo I do regulamento)",
+    "nivel_I": {
+     "cenario": {
+      "indice": [
+       "Índice de utilização do solo",
+       0.5
+      ],
+      "densidade": 50,
+      "pisos": 4,
+      "alturaMax": 15.5,
+      "loteamento": false,
+      "base": "lote",
+      "basis": "Art. 48.º, n.º 2, al. a)",
+      "usos": [
+       "habitacao"
+      ]
+     }
+    },
+    "nivel_II": {
+     "cenario": {
+      "indice": [
+       "Índice de utilização do solo",
+       0.3
+      ],
+      "densidade": 40,
+      "pisos": 3,
+      "alturaMax": 9.5,
+      "loteamento": false,
+      "base": "lote",
+      "basis": "Art. 48.º, n.º 2, al. b)",
+      "usos": [
+       "habitacao"
+      ]
+     }
+    },
+    "nivel_III": {
+     "cenario": {
+      "indice": [
+       "Índice de utilização do solo",
+       0.3
+      ],
+      "densidade": 30,
+      "pisos": 2,
+      "alturaMax": 6.5,
+      "loteamento": false,
+      "base": "lote",
+      "basis": "Art. 48.º, n.º 2, al. c)",
+      "usos": [
+       "habitacao"
+      ]
+     }
+    },
+    "semNivel": {
+     "efeito": "sem_cenario",
+     "texto": "O nível do núcleo urbano não foi identificado para este ponto. O índice, a densidade e os pisos dependem dele (art. 48.º, n.º 2)."
+    },
+    "notaComum": "Parâmetros até existir PU, PP ou unidade de execução eficaz. Terreno com menos de 2 000 m²: se a câmara verificar que é um espaço livre intersticial e que estes valores descaracterizam a integração na envolvente, aplica-se o regime das áreas consolidadas (art. 46.º: cércea e volumetria dominantes, com o teto de pisos do nível), sem índice (art. 48.º, n.º 4).",
+    "comPlano": {
+     "nivel_I": {
+      "indice": 1.0,
+      "densidade": 60,
+      "pisos": 5,
+      "alturaMax": 18.5
+     },
+     "nivel_II": {
+      "indice": 0.8,
+      "densidade": 50,
+      "pisos": 3,
+      "alturaMax": 12.5
+     },
+     "nivel_III": {
+      "indice": 0.5,
+      "densidade": 30,
+      "pisos": 2,
+      "alturaMax": 6.5
+     },
+     "basis": "Art. 48.º, n.º 5",
+     "uso": "só para mostrar, não para calcular (depende de plano ou unidade de execução eficaz)"
+    }
+   },
+   "ressalvas": [
+    {
+     "areaMax": 2000,
+     "texto": "Terreno com menos de 2 000 m²: se a câmara verificar que é um espaço livre intersticial e que estes valores descaracterizam a integração na envolvente, aplica-se o regime das áreas consolidadas (art. 46.º: cércea e volumetria dominantes, com o teto de pisos do nível), sem índice (art. 48.º, n.º 4).",
+     "efeitoReuniao": "recomendada"
+    }
+   ],
+   "citacoes": [
+    [
+     "48.º, n.º 2",
+     "Até à existência de PU, PP ou unidade de execução eficaz, as operações urbanísticas são sujeitas aos seguintes parâmetros urbanísticos"
+    ],
+    [
+     "48.º, n.º 2, b)",
+     "ii) Índice máximo de utilização do solo: 0,30; iii) Densidade habitacional: 40 fogos/ha;"
+    ],
+    [
+     "48.º, n.º 4",
+     "em espaços livres intersticiais com área inferior a 2.000 m2, quando se verifique que a aplicabilidade dos parâmetros urbanísticos definidos no n.º 2 do presente artigo poderá descaracterizar significativamente a correta integração morfológica das novas edificações"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "nao",
+    "criterio": "nivel_do_nucleo",
+    "quando": "o nível do núcleo foi lido da cartografia e o terreno tem 2 000 m² ou mais",
+    "senao": "sim",
+    "intermedio": {
+     "nivel": "recomendada",
+     "quando": "nível lido e terreno com menos de 2 000 m² (art. 48.º, n.º 4)",
+     "motivo": "A câmara decide se o terreno é um espaço intersticial sujeito ao regime das áreas consolidadas."
+    },
+    "motivo_senao": "Falta saber o nível do núcleo urbano (I, II ou III), de que dependem o índice, a densidade e os pisos (art. 48.º, n.º 2)."
+   },
+   "casosProva": [
+    "mafra-03"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "n.º 4 é vinculativo depois de a câmara verificar a descaracterização («ficam sujeitas»); art. 45.º, n.º 7 e n.º 3, c). mafra-03: mostrar 360 m² e 4 fogos com o aviso do n.º 4 e reunião «recomendada»."
+   }
+  },
+  {
+   "municipio": "almada",
+   "id": "historico-consolidado",
+   "title": "Núcleo histórico e área consolidada — designação composta",
+   "article": "75.º–90.º",
+   "aliases": [],
+   "metrics": [
+    [
+     "No núcleo histórico",
+     "Altura do edifício demolido ou valor modal da frente, o maior (art. 76.º, n.º 1, c))"
+    ],
+    [
+     "Na área consolidada",
+     "Valor modal da frente, com os tetos da largura da rua e do núcleo urbano (art. 85.º, n.º 2)"
+    ],
+    [
+     "Faixa de 50 m em volta do núcleo histórico (fora dele)",
+     "Regras dos espaços urbanizáveis, mais altura, morfologia e tipologia de transição (art. 84.º)"
+    ],
+    [
+     "No núcleo histórico, parcela com mais de 3 000 m² ou sem infraestruturas",
+     "Regras das áreas urbanizáveis de média densidade (art. 83.º)"
+    ]
+   ],
+   "scope": "Designação composta da carta: o regime depende de o terreno estar no núcleo histórico ou na área consolidada",
+   "conditions": "Não aplicar a cércea da área consolidada sem saber em qual das duas subzonas está o terreno.",
+   "diploma": "Declaração 78/2021",
+   "source": "https://diariodarepublica.pt/dr/detalhe/declaracao/78-2021-168180433",
+   "sourceDate": "2021-07-23",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "json:alterar a regra existente «historico-consolidado» (acrescentar subzonas e reuniao); precisa de /mnt/project-files/cartografia/dados/almada.geojson em data/subzonas/",
+   "cenario": null,
+   "subzonas": {
+    "chave": "subzona",
+    "fonte": "/mnt/project-files/cartografia/dados/almada.geojson (SNIT 1503_Del_Orde; ainda não está no repositório)",
+    "nucleo_historico": {
+     "artigos": "75.º–84.º",
+     "regra": "Substituição de edifício demolido: altura da fachada igual à do edifício demolido ou ao valor modal da frente edificada, o maior; edifícios de 1 piso podem subir a 2 (art. 76.º, n.º 1, c)). Lote ou parcela sem edificação: integração no tecido construído, com cércea, escala e ocupação do lote tradicionais (art. 78.º). Demolição só nas condições do art. 75.º.",
+     "reuniao": "sim",
+     "limiares": [
+      {
+       "areaAcimaDe": 3000,
+       "estrito": true,
+       "efeito": "regras das áreas urbanizáveis de média densidade (secção II)",
+       "ref": "art. 83.º",
+       "nota": "também quando o novo aproveitamento exige criar infraestruturas urbanas"
+      }
+     ]
+    },
+    "area_consolidada": {
+     "artigos": "85.º–90.º",
+     "regra": "Regra da regra existente «consolidado» (valor modal, largura da rua e teto do núcleo urbano).",
+     "usarRegra": "consolidado"
+    },
+    "semSubzona": {
+     "efeito": "sem_cenario",
+     "texto": "Falta saber se o terreno está no núcleo histórico ou na área consolidada (arts. 75.º a 85.º).",
+     "reuniao": "sim"
+    },
+    "faixa50m": {
+     "quando": "terreno fora do núcleo histórico e a 50 m ou menos do seu limite",
+     "distancia_m": 50,
+     "regra": "Além das regras da secção II (espaços urbanizáveis), altura, morfologia e tipologia de transição para o núcleo histórico (art. 84.º).",
+     "reuniao": "sim"
+    }
+   },
+   "citacoes": [
+    [
+     "76.º, n.º 1, c)",
+     "os novos edifícios a construir terão uma altura da fachada principal que é dada pelo maior dos seguintes valores: altura da fachada principal do edifício demolido ou valor modal das alturas das fachadas da frente edificada do lado do arruamento onde se integra o novo edifício"
+    ],
+    [
+     "84.º",
+     "As novas construções que se realizem na faixa periférica de 50 m de largura envolvente do núcleo histórico ficam sujeitas aos seguintes condicionamentos, para além dos que decorram da aplicação do disposto na secção II, «Espaços urbanizáveis», do presente Regulamento"
+    ],
+    [
+     "83.º",
+     "As parcelas cujo novo aproveitamento implique a criação de infraestruturas urbanas ou tenham área superior a 0,30 ha ficam sujeitas às regras estabelecidas na secção II, «Espaços urbanizáveis», do presente capítulo no que respeita às áreas de média densidade."
+    ]
+   ],
+   "reuniao": {
+    "nivel": "sim",
+    "criterio": "nucleo_historico",
+    "quando": "o terreno está no núcleo histórico, a menos de 50 m dele, ou a subzona não foi identificada",
+    "senao": "recomendada",
+    "motivo": "No núcleo histórico as demolições e as novas construções são apreciadas pelo serviço técnico dos núcleos históricos (arts. 75.º a 77.º)."
+   },
+   "casosProva": [
+    "almada-01"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "limiar do art. 83.º passa para o núcleo histórico e é estrito (> 3 000 m²); faixa de 50 m sai da área consolidada e remete para a secção II; art. 78.º para lotes vazios"
+   }
+  },
+  {
+   "municipio": "cascais",
+   "id": "habitacional",
+   "title": "Espaço habitacional — a envolvente manda; os valores só valem sem dominância",
+   "article": "63.º, 69.º–70.º",
+   "aliases": [],
+   "metrics": [
+    [
+     "Com dominância na frente de rua ou no quarteirão",
+     "Tipologia, pisos, alinhamentos e afastamentos dominantes; pisos pelo valor modal"
+    ],
+    [
+     "Sem dominância",
+     "Índice de edificabilidade 0,50; ocupação 0,30; impermeabilização 0,60; lote mínimo 300 m²; fachada até 11 m"
+    ],
+    [
+     "Área permeável",
+     "15 % até 300 m²; 25 % até 600 m²; 40 % acima"
+    ],
+    [
+     "Comércio e serviços até 1 000 m² de pavimento",
+     "Seguem os valores do n.º 2, mesmo havendo dominância (art. 70.º, n.º 3)"
+    ]
+   ],
+   "scope": "Operações urbanísticas em espaço habitacional",
+   "conditions": "A dominância é apreciada primeiro na frente edificada do mesmo lado da rua, entre duas transversais, e só depois no quarteirão (art. 63.º, n.º 2).",
+   "diploma": "Aviso 20120/2023",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/20120-2023-223078678",
+   "sourceDate": "2023-10-20",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpCascaisRule (ramo habitacional): acrescentar condicaoBase e reuniao ao cenario que já existe",
+   "cenario": {
+    "indice": [
+     "Índice de edificabilidade",
+     0.5
+    ],
+    "ocupacao": 0.3,
+    "alturaMax": 11,
+    "loteamento": false,
+    "base": "lote",
+    "condicaoBase": "sem_dominancia_morfotipologica",
+    "afastamentos": {
+     "frente": 3,
+     "laterais": 3,
+     "tardoz": 6
+    },
+    "basis": "Art. 70.º, n.º 2",
+    "nota": "Só onde a envolvente não tem características morfotipológicas dominantes (art. 63.º, n.º 2); havendo dominância, vale a envolvente. Não contam para o índice as áreas em REN nem em solo rústico (art. 5.º, alíneas e) e m)).",
+    "usos": [
+     "habitacao"
+    ],
+    "impermeabilizacao": 0.6
+   },
+   "citacoes": [
+    [
+     "70.º, n.º 2",
+     "Quando inseridas em áreas de espaço habitacional que não apresentem características morfotipológicas de dominância nos termos referidos no n.º 2 do artigo 63.º, devem as operações urbanísticas considerar os seguintes parâmetros de referência"
+    ],
+    [
+     "63.º, n.º 4, c)",
+     "O número de pisos deve ser determinado pelo valor modal do número de pisos da frente edificada do lado do arruamento onde se integra a operação urbanística"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "dominancia_morfotipologica",
+    "motivo": "É a câmara que aprecia se a envolvente tem características dominantes; disso depende aplicar-se a envolvente ou os valores do art. 70.º, n.º 2."
+   },
+   "casosProva": [
+    "cascais-01"
+   ],
+   "ressalvas": [
+    {
+     "areaAbaixoDe": 300,
+     "texto": "A área mínima de referência para um lote é de 300 m² (art. 70.º, n.º 2, d)). Num lote existente mais pequeno, confirmar com a câmara como se aplicam os valores.",
+     "efeitoReuniao": "recomendada"
+    }
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "área mínima do lote deixa de anular o cenário e passa a ressalva; impermeabilização 0,60; n.º 3"
+   }
+  },
+  {
+   "municipio": "setubal",
+   "id": "habitacional-consolidado-tipo-ii",
+   "title": "Espaços habitacionais consolidados — Tipo II",
+   "article": "123.º, n.os 6 a 9 e 11",
+   "aliases": [
+    "Espaços Habitacionais Consolidados - Tipo II"
+   ],
+   "metrics": [
+    [
+     "Altura da fachada",
+     "Até à do edifício mais alto da frente ou do quarteirão, nunca acima de 28 m"
+    ],
+    [
+     "Impermeabilização",
+     "Até 70 %"
+    ],
+    [
+     "Majoração",
+     "Até 20 % para varandas e espaços exteriores cobertos"
+    ],
+    [
+     "Índice de utilização",
+     "1,5, só na construção que se prolonga para o interior da parcela (n.º 9)"
+    ]
+   ],
+   "scope": "Obra corrente em frente de rua: sem índice. Índice só no caso do n.º 9",
+   "conditions": "Em frente de rua comum a capacidade depende da altura dos vizinhos e da profundidade das empenas.",
+   "diploma": "Aviso 24171/2026/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",
+   "sourceDate": "2026-09-30",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpSetubalOperationScenario / lpSetubal2026References",
+   "cenario": {
+    "indice": [
+     "Índice de utilização",
+     1.5
+    ],
+    "majoracao": {
+     "fator": 0.2,
+     "so": "varandas cobertas e espaços exteriores cobertos, com registo de não encerramento",
+     "ref": "art. 123.º, n.º 11"
+    },
+    "alturaMax": 28,
+    "impermeabilizacao": 0.7,
+    "loteamento": false,
+    "base": "lote",
+    "condicaoBase": "construcao_no_interior_da_parcela",
+    "basis": "Art. 123.º, n.º 9, com o quadro do n.º 8",
+    "nota": "Só quando a construção se prolonga para o interior da parcela, para lá da faixa marginal à rua (n.º 9). Na obra corrente em frente de rua não há índice: a capacidade depende da altura de referência da envolvente.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   "envolvente": {
+    "basis": "Art. 123.º, n.º 6, al. b): altura do edifício mais alto da frente edificada ou do quarteirão; teto de 28 m.",
+    "label": "Altura do edifício mais alto da frente de rua (opcional)",
+    "tetoAltura": 28
+   },
+   "citacoes": [
+    [
+     "123.º, n.º 9",
+     "cujo novo aproveitamento permita a implantação e o prolongamento da edificação no seu interior, para além da faixa marginal ao arruamento com que confinam, ficam sujeitas ao cumprimento do índice de utilização máximo previsto no quadro do número anterior"
+    ],
+    [
+     "123.º, n.º 11",
+     "Pode ser aceite a majoração da área de construção resultante da aplicação do índice de utilização máximo, definido pelo presente artigo, até ao limite de 20 %"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "dominancia_morfotipologica",
+    "motivo": "A altura de referência e a aplicação do índice do n.º 9 são apreciadas caso a caso."
+   },
+   "casosProva": [
+    "setubal-01"
+   ],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "separada da subcategoria «a consolidar»: nos consolidados o índice só vale no caso do n.º 9"
+   },
+   "porVerificar": "A altura máxima e os 70 % do quadro do n.º 8 foram lidos como comuns às duas subcategorias (células fundidas); o auditor não viu o quadro no PDF. Confirmar na imagem do quadro antes de integrar."
+  },
+  {
+   "municipio": "setubal",
+   "id": "habitacional-consolidado-tipo-i",
+   "title": "Espaços habitacionais consolidados — Tipo I",
+   "article": "123.º, n.os 3 a 5, 8, 9 e 11",
+   "aliases": [
+    "Espaços Habitacionais Consolidados - Tipo I"
+   ],
+   "metrics": [
+    [
+     "Altura da fachada",
+     "Média da envolvente, sem exceder o edifício mais alto da frente ou do quarteirão, nunca acima de 12,5 m"
+    ],
+    [
+     "Impermeabilização",
+     "Até 70 %"
+    ],
+    [
+     "Edifícios isolados",
+     "Afastamentos laterais de 3 m ou mais"
+    ],
+    [
+     "Índice de utilização",
+     "0,5, só na construção que se prolonga para o interior da parcela (n.º 9)"
+    ]
+   ],
+   "scope": "Obra corrente em frente de rua: sem índice. Índice só no caso do n.º 9",
+   "conditions": "Em frente de rua comum a capacidade depende da altura média da envolvente.",
+   "diploma": "Aviso 24171/2026/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",
+   "sourceDate": "2026-09-30",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpSetubalOperationScenario / lpSetubal2026References",
+   "cenario": {
+    "indice": [
+     "Índice de utilização",
+     0.5
+    ],
+    "majoracao": {
+     "fator": 0.2,
+     "so": "varandas cobertas e espaços exteriores cobertos, com registo de não encerramento",
+     "ref": "art. 123.º, n.º 11"
+    },
+    "alturaMax": 12.5,
+    "impermeabilizacao": 0.7,
+    "loteamento": false,
+    "base": "lote",
+    "condicaoBase": "construcao_no_interior_da_parcela",
+    "basis": "Art. 123.º, n.º 9, com o quadro do n.º 8",
+    "nota": "Só quando a construção se prolonga para o interior da parcela, para lá da faixa marginal à rua (n.º 9). Na obra corrente em frente de rua não há índice: a capacidade depende da altura de referência da envolvente.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   "envolvente": {
+    "basis": "Art. 123.º, n.º 4: média da altura da fachada na envolvente da mesma subcategoria, sem exceder o edifício mais alto; teto de 12,5 m.",
+    "label": "Altura média das fachadas na envolvente (opcional)",
+    "tetoAltura": 12.5
+   },
+   "citacoes": [
+    [
+     "123.º, n.º 4, a)",
+     "A média da altura da fachada que se verifique na área envolvente com a mesma subcategoria;"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "dominancia_morfotipologica",
+    "motivo": "A altura de referência é apreciada caso a caso."
+   },
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "separada da subcategoria «a consolidar»: nos consolidados o índice só vale no caso do n.º 9"
+   },
+   "porVerificar": "A altura máxima e os 70 % do quadro do n.º 8 foram lidos como comuns às duas subcategorias (células fundidas); o auditor não viu o quadro no PDF. Confirmar na imagem do quadro antes de integrar."
+  },
+  {
+   "municipio": "setubal",
+   "id": "habitacional-a-consolidar-tipo-ii",
+   "title": "Espaços habitacionais a consolidar — Tipo II",
+   "article": "123.º, n.os 7, 8 e 11",
+   "aliases": [
+    "Espaços Habitacionais a Consolidar - Tipo II"
+   ],
+   "metrics": [
+    [
+     "Altura da fachada",
+     "Até à do edifício mais alto da frente ou do quarteirão, nunca acima de 28 m"
+    ],
+    [
+     "Impermeabilização",
+     "Até 70 %"
+    ],
+    [
+     "Majoração",
+     "Até 20 % para varandas e espaços exteriores cobertos"
+    ],
+    [
+     "Índice de utilização",
+     "1,5, só em loteamento ou operação de impacte relevante ou semelhante (n.º 8)"
+    ]
+   ],
+   "scope": "Tipologia das áreas confinantes; índice só em loteamento ou operação de impacte relevante",
+   "conditions": "Em frente de rua comum a capacidade depende da altura dos vizinhos e da profundidade das empenas.",
+   "diploma": "Aviso 24171/2026/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",
+   "sourceDate": "2026-09-30",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpSetubalOperationScenario / lpSetubal2026References",
+   "cenario": {
+    "indice": [
+     "Índice de utilização",
+     1.5
+    ],
+    "majoracao": {
+     "fator": 0.2,
+     "so": "varandas cobertas e espaços exteriores cobertos, com registo de não encerramento",
+     "ref": "art. 123.º, n.º 11"
+    },
+    "alturaMax": 28,
+    "impermeabilizacao": 0.7,
+    "loteamento": true,
+    "base": "lote",
+    "condicaoBase": "loteamento_ou_impacte_relevante",
+    "basis": "Art. 123.º, n.º 8",
+    "nota": "Só em operações de loteamento e em operações urbanísticas de impacte relevante ou semelhante (quadro do n.º 8). Nas restantes obras segue-se a tipologia das áreas confinantes, sem índice.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   "envolvente": {
+    "basis": "Art. 123.º, n.º 6, al. b): altura do edifício mais alto da frente edificada ou do quarteirão; teto de 28 m.",
+    "label": "Altura do edifício mais alto da frente de rua (opcional)",
+    "tetoAltura": 28
+   },
+   "citacoes": [
+    [
+     "123.º, n.º 8 (quadro)",
+     "Índice de utilização máximo em operações de loteamento e operações urbanísticas de impacte relevante ou semelhante Iu"
+    ],
+    [
+     "123.º, n.º 11",
+     "Pode ser aceite a majoração da área de construção resultante da aplicação do índice de utilização máximo, definido pelo presente artigo, até ao limite de 20 %"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "dominancia_morfotipologica",
+    "motivo": "A altura de referência e a aplicação do índice do n.º 9 são apreciadas caso a caso."
+   },
+   "casosProva": [],
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "separada da subcategoria «a consolidar»: nos consolidados o índice só vale no caso do n.º 9"
+   },
+   "porVerificar": "A altura máxima e os 70 % do quadro do n.º 8 foram lidos como comuns às duas subcategorias (células fundidas); o auditor não viu o quadro no PDF. Confirmar na imagem do quadro antes de integrar."
+  },
+  {
+   "municipio": "setubal",
+   "id": "habitacional-a-consolidar-tipo-i",
+   "title": "Espaços habitacionais a consolidar — Tipo I",
+   "article": "123.º, n.os 5, 7, 8 e 11",
+   "aliases": [
+    "Espaços Habitacionais a Consolidar - Tipo I"
+   ],
+   "metrics": [
+    [
+     "Altura da fachada",
+     "Média da envolvente, sem exceder o edifício mais alto da frente ou do quarteirão, nunca acima de 12,5 m"
+    ],
+    [
+     "Impermeabilização",
+     "Até 70 %"
+    ],
+    [
+     "Edifícios isolados",
+     "Afastamentos laterais de 3 m ou mais"
+    ],
+    [
+     "Índice de utilização",
+     "0,5, só em loteamento ou operação de impacte relevante ou semelhante (n.º 8)"
+    ]
+   ],
+   "scope": "Tipologia das áreas confinantes; índice só em loteamento ou operação de impacte relevante",
+   "conditions": "Em frente de rua comum a capacidade depende da altura média da envolvente.",
+   "diploma": "Aviso 24171/2026/2",
+   "source": "https://diariodarepublica.pt/dr/detalhe/aviso/24171-2026-1175177087",
+   "sourceDate": "2026-09-30",
+   "legalStatus": "referencia_artigo_extraido_vigencia_integral_por_validar",
+   "automaticCapacity": false,
+   "integrar": "codigo:lpSetubalOperationScenario / lpSetubal2026References",
+   "cenario": {
+    "indice": [
+     "Índice de utilização",
+     0.5
+    ],
+    "majoracao": {
+     "fator": 0.2,
+     "so": "varandas cobertas e espaços exteriores cobertos, com registo de não encerramento",
+     "ref": "art. 123.º, n.º 11"
+    },
+    "alturaMax": 12.5,
+    "impermeabilizacao": 0.7,
+    "loteamento": true,
+    "base": "lote",
+    "condicaoBase": "loteamento_ou_impacte_relevante",
+    "basis": "Art. 123.º, n.º 8",
+    "nota": "Só em operações de loteamento e em operações urbanísticas de impacte relevante ou semelhante (quadro do n.º 8). Nas restantes obras segue-se a tipologia das áreas confinantes, sem índice.",
+    "usos": [
+     "habitacao"
+    ]
+   },
+   "envolvente": {
+    "basis": "Art. 123.º, n.º 4: média da altura da fachada na envolvente da mesma subcategoria, sem exceder o edifício mais alto; teto de 12,5 m.",
+    "label": "Altura média das fachadas na envolvente (opcional)",
+    "tetoAltura": 12.5
+   },
+   "citacoes": [
+    [
+     "123.º, n.º 8 (quadro)",
+     "Índice de utilização máximo em operações de loteamento e operações urbanísticas de impacte relevante ou semelhante Iu"
+    ],
+    [
+     "123.º, n.º 11",
+     "Pode ser aceite a majoração da área de construção resultante da aplicação do índice de utilização máximo, definido pelo presente artigo, até ao limite de 20 %"
+    ]
+   ],
+   "reuniao": {
+    "nivel": "recomendada",
+    "criterio": "dominancia_morfotipologica",
+    "motivo": "A altura de referência é apreciada caso a caso."
+   },
+   "auditoria": {
+    "por": "Claude Opus 5.5, auditor independente, 18/12/2026",
+    "veredicto": "aprovada com correção",
+    "correcoes": "separada da subcategoria «a consolidar»: nos consolidados o índice só vale no caso do n.º 9"
+   },
+   "casosProva": [],
+   "porVerificar": "A altura máxima e os 70 % do quadro do n.º 8 foram lidos como comuns às duas subcategorias (células fundidas); o auditor não viu o quadro no PDF. Confirmar na imagem do quadro antes de integrar."
+  }
+ ],
+ "reuniaoUopg": [
+  {
+   "id": "indice_global_uopg",
+   "nivel": "sim",
+   "quando": "a regra da zona ou da unidade tem porta.tipo = indice_global_uopg e não há PP, PU, alvará ou lote com parâmetros sobre o terreno",
+   "texto": "A capacidade do terreno depende do que a unidade ainda tem disponível: só a câmara o sabe.",
+   "base": "Oeiras art. 65.º, n.os 3 e 5; Barreiro art. 11.º, n.º 1",
+   "natureza": "norma_do_pdm"
+  },
+  {
+   "id": "ue_por_delimitar",
+   "nivel": "sim",
+   "quando": "porta.tipo = execucao_previa e o terreno não é lote de alvará ou de título de reconversão em vigor",
+   "texto": "A operação depende de plano ou de unidade de execução da UOPG.",
+   "base": "Seixal arts. 42.º e 44.º, n.º 2; Anexo I",
+   "natureza": "norma_do_pdm"
+  },
+  {
+   "id": "uopg_por_atributo",
+   "nivel": "recomendada",
+   "quando": "a UOPG foi lida de um atributo da carta ou de uma planta georreferenciada (Barreiro: correspondência por atributo ou limite a menos de 15 m), ou o concelho tem unidades sem consulta automática",
+   "texto": "A unidade operativa foi identificada por aproximação; confirmar na câmara em que unidade está o terreno.",
+   "regraNegativa": "uma delimitação que não foi consultada nunca permite responder «não»",
+   "base": "item 5 do relatório do auditor",
+   "natureza": "criterio_da_app"
+  },
+  {
+   "id": "regime_do_pdm_por_resolver",
+   "nivel": "recomendada",
+   "quando": "a verificação do regime falha por causa do PDM (subzona, nível, envolvente, UOPG, uso por exceção) e não só por condicionantes",
+   "texto": "Falta um dado do próprio PDM para aplicar a regra.",
+   "base": "item 1a do relatório do auditor",
+   "natureza": "criterio_da_app"
+  }
+ ]
+}
