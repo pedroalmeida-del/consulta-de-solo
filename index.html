@@ -7718,8 +7718,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      return {rows,total,complete:!open,fogos:fgN===0?null:fgN===sumN?fg:undefined,pisos:ps};
    }
    // Estacionamento exigido pela tabela única. fogos: [{t:"T2",area:95,n:4}]; tipo: coletiva, unifamiliar ou multifamiliar; zona: A a D (Lisboa).
+   // Em loteamento valem primeiro as bandas próprias do loteamento (Moita e Montijo: quadro da Portaria), depois as gerais.
    function banda(conc,{t=null,area=null,tipo="coletiva",loteamento=false}={}){
-     for(const b of conc?.habitacao||[]){
+     const all=conc?.habitacao||[],lotOnly=b=>/em loteamento|loteamento urbano/.test(b.condicao||"");
+     for(const b of loteamento?[...all.filter(lotOnly),...all.filter(b=>!lotOnly(b))]:all){
        // «coletiva» e «multifamiliar» são o mesmo tipo com nomes diferentes nos regulamentos (Odivelas diz multifamiliar).
        const multi=x=>x==="coletiva"||x==="multifamiliar";
        if(b.habitacao!==tipo&&b.habitacao!=="todas"&&!(multi(b.habitacao)&&multi(tipo)))continue;
@@ -8011,7 +8013,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const chip=box.querySelector(".lp-state"),st=lpStateLabel(host,chip.dataset.status||(chip.dataset.status=chip.textContent),card.querySelector("#lp-area-use")?.value);
    chip.textContent=st[0];chip.className="lp-state lp-state-"+st[1];chip.title=st[0]===chip.dataset.status?"":"Estado da ficha: "+chip.dataset.status;
    lpMobileSummary(card,st[0],s);
-   {const num=String(s||"").match(/até ([\d\s.\u00a0]+ m²)/)?.[1];window.lpShapeTag?.(num?"até "+num.trim():host?.lpBan?.all?st[0]:"");}
+   {const num=String(s||"").match(/até ([\d\s.\u00a0]+ m²)/)?.[1];const th=host?.lpTheory,q=th?.loteamento?"se lotear, ":th?.condicao?"com condição, ":"";window.lpShapeTag?.(num?q+"até "+num.trim():host?.lpBan?.all?st[0]:"");}
  }
  // Telemóvel: barra fixa com o estado e o número principal até a resposta entrar no ecrã.
  let lpMobObs=null;
@@ -8076,8 +8078,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  // Modo ponto: quatro cartões de resposta no topo (solo, regra, condicionantes, reunião), lidos da ficha gerada em silêncio.
  // Sem área do terreno, o número da regra é dado para um terreno de referência de 1 000 m² neste ponto e diz-se assim. Não cria regra nova.
- let lpPointAnsSeq=0,lpPointAnsTimer=0;
- const lpPointRefArea=1000;
+ // var: lpQuickRefresh pode correr antes desta linha durante o carregamento.
+ var lpPointAnsSeq=0,lpPointAnsTimer=0,lpPointRefArea=1000;
  function lpPointAnswersSoon(){clearTimeout(lpPointAnsTimer);lpPointAnsTimer=setTimeout(()=>lpPointAnswers().catch(e=>console.warn("Cartões do ponto",e)),400);}
  async function lpPointAnswers(){
    const card=document.getElementById("lp-point-quick"),old=document.getElementById("lp-pq-answers");
@@ -8094,14 +8096,15 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const z=c.zones[0],cl=String(z?.p?.classe_2021||"").replace(/\s*\(.*$/,"").trim(),parts=z?lpFrameParts(z.p):[];
    box.append(tile("Solo",c.zones.length>1?"Várias zonas":cl||"Por confirmar",c.zones.length>1?"o ponto toca "+c.zones.length+" zonas":parts.length>1?parts[parts.length-1]:"",document.getElementById("lp-pq-zone"),cl&&c.zones.length===1?"":"open"));
    const use=document.getElementById("lp-pq-use").value,given=Number(document.getElementById("lp-pq-area").value)>0,th=host?.lpTheory,n=x=>Math.round(x).toLocaleString("pt-PT");
-   let v="Por confirmar",sub="ver o que falta",tone="open";
+   let v="Por confirmar",sub=given?"ver o que falta":"indique a área ou analise o terreno",tone="open";
    if(host?.lpBan?.all){v="Não admite";sub="construção nova para "+String(use).toLowerCase().replace(/ \/ .*/,"");tone="block";}
-   else if(th&&th.total>0){v=(th.recomendacao?"≈ ":"até ")+n(th.total)+" m²";tone="";sub=(given?"na área indicada":"num terreno de "+n(lpPointRefArea)+" m² aqui (referência)")+(th.pisos>0?" · "+th.pisos+(th.pisos>1?" pisos":" piso"):"")+(th.loteamento?" · se lotear":th.condicao?" · com condição":th.assumido?" · pela envolvente":"");}
+   else if(th&&th.total>0){v=(th.recomendacao?"≈ ":"até ")+n(th.total)+" m²";tone="";sub=(given?"na área indicada":"num terreno de "+n(lpPointRefArea)+" m² aqui (referência; não é proporcional à área)")+(th.pisos>0?" · "+th.pisos+(th.pisos>1?" pisos":" piso"):"")+(th.loteamento?" · se lotear":th.condicao?" · com condição":th.assumido?" · pela envolvente":"");}
    else if(host?.lpZonal)sub="depende da zona";
    box.append(tile("Teto pela regra",v,sub,document.getElementById("lp-pq-capacity"),tone));
    let cn=0,worst="";
-   if(host){const ks=lpEcraItems(host,/^Condicionantes$/).map(lpCondKind);cn=ks.length;worst=ks.sort((a,b)=>a.rank-b.rank)[0]?.label||"";}
-   box.append(tile("Condicionantes",!host?"Por confirmar":cn?String(cn):"Nenhuma devolvida",!host?"":cn?worst+(cn>1&&worst!=="Por confirmar"?" (a mais grave)":""):"não prova ausência",document.getElementById("lp-pq-findings"),worst==="Pode impedir"?"block":!host||worst==="Por confirmar"?"open":""));
+   let open=0;
+   if(host){const ks=lpEcraItems(host,/^Condicionantes$/).map(lpCondKind),firm=ks.filter(k=>k.label!=="Por confirmar");cn=firm.length;open=ks.length-cn;worst=firm.sort((a,b)=>a.rank-b.rank)[0]?.label||(open?"Por confirmar":"");}
+   box.append(tile("Condicionantes",!host?"Por confirmar":cn?String(cn):open?"Por confirmar":"Nenhuma devolvida",!host?"":cn?worst+(cn>1?" (a mais grave)":"")+(open?" · mais "+open+" por confirmar":""):open?open+(open>1?" consultas":" consulta")+" por confirmar":"não prova ausência",document.getElementById("lp-pq-findings"),worst==="Pode impedir"?"block":!host||worst==="Por confirmar"?"open":""));
    const m=host?.lpMeeting;
    box.append(tile("Reunião na câmara",m?m.label:"Por confirmar",m&&m.docs?.length?m.docs.length+(m.docs.length>1?" documentos a pedir":" documento a pedir"):"",document.getElementById("lp-pq-next"),m?.level==="sim"?"warn":!m||m.level==="confirmar"?"open":""));
    document.getElementById("lp-pq-answers")?.remove();
@@ -8140,7 +8143,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const park=q0.lugaresPossiveis!==null&&conc&&!q0.estacionamentoPorDeterminar?q0.lugaresPossiveis:null;
    const fits=()=>{if(ts.reduce((s,t)=>s+n[t]*lpSimAreas[t],0)>abc*.82+1e-6)return false;if(park===null)return true;
      const l=lpMotor.lugares(conc,{fogos:ts.map(t=>({t,area:lpSimAreas[t],n:n[t]})),tipo:"coletiva",loteamento:lot,eficiencia:.82});return !!l&&!l.semRegra.length&&l.privadosMax<=park;};
-   for(let moved=true,guard=0;moved&&guard<5000;guard++){moved=false;for(let i=0;i<ts.length-1;i++){if(!n[ts[i]])continue;n[ts[i]]--;n[ts[i+1]]++;if(fits()){moved=true;break;}n[ts[i]]++;n[ts[i+1]]--;}}
+   for(let moved=true,guard=0,cap=4*q0.fogos+10;moved&&guard<cap;guard++){moved=false;for(let i=0;i<ts.length-1;i++){if(!n[ts[i]])continue;n[ts[i]]--;n[ts[i+1]]++;if(fits()){moved=true;break;}n[ts[i]]++;n[ts[i+1]]--;}}
    const out={};for(const t of ts)if(n[t])out[t]=n[t];return out;
  }
  function lpSimMixText(p){return (p?.porTipologia||[]).filter(f=>f.n>0).map(f=>f.n+" "+f.t).join(" · ");}
@@ -8229,6 +8232,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      body.append(tr);}
    t.append(head,body);w.append(t);
    const notes=[];
+   {const hs=(lpSim.base?.conc?.habitacao||[]).filter(b=>b.habitacao==="todas"&&b.condicao);if(hs.length>1)notes.push("Neste concelho os lugares dependem da zona do PDM; o quadro usa a regra de «"+hs[0].condicao.split(/[;(]/)[0].trim()+"»: confirme a da sua zona.");}
+   if(pt.some(x=>!x.porFogo))notes.push("«sem regra»: a tabela não tem banda para essa tipologia com a área assumida; confirme no regulamento.");
    if(pt.some(x=>x.porFogo?.porArea))notes.push("Aqui os lugares contam-se por m² de construção: o fogo maior pede mais lugares.");
    if(pt.some(x=>x.porFogo?.pub>1e-9))notes.push("Os lugares públicos ficam fora da cave.");
    if(pt.some(x=>x.parque))notes.push("«(lugares)»: limitado pelos lugares que cabem nas caves.");

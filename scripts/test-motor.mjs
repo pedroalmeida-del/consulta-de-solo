@@ -85,6 +85,8 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
   // Estacionamento apertado: a mistura nunca passa os lugares que cabem
   const q=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,area:400},{t:'M',pisos:10,caves:1,impl:.3},tab.cascais),q0=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,area:400},{t:'T0',pisos:10,caves:1,impl:.3},tab.cascais);
   assert.equal(q.p.fogos,q0.p.fogos);assert.ok(q.p.estacionamento.privados<=q.p.lugaresPossiveis);assert.match(S.lpSimAssumed(q,{t:'M',pisos:10,caves:1,impl:.3},{implRegra:200,pisosMax:10}),/^Assumido: a mistura com mais fogos \(\d+ T/);}
+ // Em loteamento valem as bandas da Portaria (Moita: T2 1,5 e T4 2), fora dele a regra geral (1 por fogo)
+ assert.equal(S.M.banda(tab.moita,{t:'T4',area:135,tipo:'coletiva',loteamento:true}).privados,2);assert.equal(S.M.banda(tab.moita,{t:'T4',area:135,tipo:'coletiva'}).privados,1);
  // Odivelas chama «multifamiliar» à habitação coletiva: o simulador (coletiva) tem de encontrar a regra
  assert.equal(S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab.odivelas).p.estacionamento.privados,8);assert.equal(S.lpSimLimit(r,{caves:1}),'a área de construção.');
  // Sem tabela do estacionamento, a frase diz que o estacionamento não foi verificado e a linha diz porquê
