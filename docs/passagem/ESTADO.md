@@ -1,4 +1,9 @@
-# Estado do projeto em 18/12/2026 (noite)
+# Estado do projeto (ponto de retoma)
+
+> **Última atualização: 18/12/2026 ~22:20 UTC · `main` em `c04b926` (PR 179). A passagem foi publicada no PR 178 e completada neste PR.**
+> **Regra: cada PR que muda o estado do projeto atualiza este ficheiro** (linha acima, resultados das provas e a lista «O que falta») **e acrescenta um evento a `aplicacao.jsonl`**. Se a data acima for anterior ao último PR de `git log`, o ponto de retoma está desatualizado: corrige-o antes de avançar.
+
+**Ponto de retoma imediato** (18/12 ~22:00 UTC): o thread de desenvolvimento (Opus 5.5) fechou o lote «reunião por regras gerais, envolvente VFX/Mafra, taxas, cedências de Setúbal» (PR 177) e o seguinte (PR 179: envolvente de Lisboa 42.º n.º 7 e Cascais 63.º, ZOEP/ZOEC de Loures suspendem o teto, Odivelas Anexo VII e T3/T4 com 2 lugares, cenários condicionais de Setúbal; prova local 131 em 844/1048, sem regressões nos 34 casos tocados) e vai continuar. Próximos itens por ordem: [FILA-RESUMO.md](FILA-RESUMO.md). Critérios para dar a beta como concluída: [CRITERIOS-BETA.md](CRITERIOS-BETA.md).
 
 Fonte de verdade operacional: [fila.json](../orquestracao/fila.json) e [aplicacao.jsonl](../orquestracao/aplicacao.jsonl). Este ficheiro é o resumo para quem chega de fora. Se divergir da fila, a fila manda; confirma com `git log`.
 
@@ -29,7 +34,7 @@ Atenção: o comparador é heurístico (texto). Confirma a olho os «errado» e 
 ## O que falta para a beta (ordem aproximada; a lista completa e atualizada está no fim do campo `proximo_passo` da PDM-023 em `fila.json`)
 
 1. **Reunião na câmara** (68 %): plano que prevalece, centro histórico, regra sem índice, REN em rústico, ZOEC-II de Loures por ler, critérios `plano_obrigatorio`, `capacidade_pela_envolvente`, `estacionamento_excecao`, `pdm_estudo`, `reserva_solo`. Regras gerais em `trabalho/reuniao-camara/` e `trabalho/dev/reuniao-auditoria-final.md`.
-2. **Capacidade** (≈27 casos): carta do Barreiro de 1994 «anterior ao diploma» esconde o cenário (decidir com auditor), Montijo (verde com designação composta, medidas preventivas do aeroporto, RCM 30/2026), VFX indústria (carta de 2009 anterior à Declaração 106/2024), planos de pormenor que mandam, regras de Lisboa 42.º n.º 7 e Cascais 63.º (envolvente), 2 números falsos da prova cega.
+2. **Capacidade** (≈27 casos): carta do Barreiro de 1994 «anterior ao diploma» esconde o cenário (decidir com auditor), Montijo (verde com designação composta, medidas preventivas do aeroporto, RCM 30/2026), VFX indústria (carta de 2009 anterior à Declaração 106/2024), planos de pormenor que mandam, 2 números falsos da prova cega.
 3. **Condicionantes** (39 a rever): interpretação das camadas, frases repetidas, sítios arqueológicos a 50 m, faixas de gestão de combustível municipais, ARU de Lisboa.
 4. **Estacionamento**: Odivelas Anexo VII (T4 sem banda), Lisboa zonas A-D (folha 7) e Anexos XI/XII, Montijo em loteamento (Portaria 1182/92 revogada: intervalo), Sesimbra e Barreiro por zona, Portaria 75/2024 (comércio sem público), alternativa «por fogo e/ou 120 m²» da Amadora, moradias e lugares à superfície no simulador. Confirmar os outros usos da Amadora contra a Declaração 85/2003.
 5. **Regras** (21 casos com artigo em falta) e **regras das UOPG**: 17 regras executáveis e 679 unidades classificadas ([trabalho/regras-uopg-executaveis/](trabalho/regras-uopg-executaveis/)); Seixal 62 e 66 já integradas, faltam Barreiro (teto de fogos das unidades), Almada (subzonas), Mafra (níveis nas áreas consolidadas), quadro do art. 123.º n.º 8 de Setúbal (imagem), 19 unidades com base desconhecida.

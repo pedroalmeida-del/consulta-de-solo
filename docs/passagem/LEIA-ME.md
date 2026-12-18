@@ -3,10 +3,16 @@
 Escrito a 18/12/2026 para que outra IA (outra conta Claude, o Codex ou outro agente) pegue neste projeto **só a partir deste repositório público**. Tudo o que precisas para retomar está aqui ou aponta daqui. Lê por esta ordem:
 
 1. **Este ficheiro**: objetivo, regras do PA e como trabalhar.
-2. [ESTADO.md](ESTADO.md): onde estamos, resultados das provas, o que falta para a beta.
-3. [DECISOES-E-ARMADILHAS.md](DECISOES-E-ARMADILHAS.md): decisões permanentes do PA, erros já cometidos, truques técnicos.
-4. [MAPA-FICHEIROS.md](MAPA-FICHEIROS.md): o trabalho de apoio (regras, UOPG, estacionamento, taxas, provas, cartografia…) copiado para [trabalho/](trabalho/), o que ficou de fora e como regenerar.
-5. Depois, os ficheiros operacionais que já existiam: [AGENTS.md](../../AGENTS.md), [docs/orquestracao/README.md](../orquestracao/README.md), [fila.json](../orquestracao/fila.json) (a fila de trabalho, com critérios), [aplicacao.jsonl](../orquestracao/aplicacao.jsonl) (diário de decisões e resultados; os últimos eventos são o ponto de retoma) e os registos de lacunas em [docs/](..).
+2. [PRIMEIRA-HORA.md](PRIMEIRA-HORA.md): o que ler, que comandos correr e como confirmar que os testes passam (testado num clone limpo).
+3. [ESTADO.md](ESTADO.md): ponto de retoma, resultados das provas, o que falta. **Atualiza-o em cada PR.**
+4. [CRITERIOS-BETA.md](CRITERIOS-BETA.md): critérios objetivos e números para dar a beta como concluída (proposta para o PA validar).
+5. [FILA-RESUMO.md](FILA-RESUMO.md): lista de trabalho ordenada e ligada à fila.
+6. [DECISOES-E-ARMADILHAS.md](DECISOES-E-ARMADILHAS.md): decisões permanentes do PA, erros já cometidos, truques técnicos.
+7. [COMPATIBILIDADE.md](COMPATIBILIDADE.md): turno de escrita (como funciona de facto), modelos, agentes e caminhos.
+8. [SERVICOS-EXTERNOS.md](SERVICOS-EXTERNOS.md): serviços que a app usa, os que bloqueiam o contentor e as alternativas.
+9. [MAOS-DO-PA.md](MAOS-DO-PA.md): o que só o PA pode fazer (registo de lacunas).
+10. [MAPA-FICHEIROS.md](MAPA-FICHEIROS.md): o trabalho de apoio copiado para [trabalho/](trabalho/), o que ficou de fora e como regenerar.
+11. Depois, os ficheiros operacionais que já existiam: [AGENTS.md](../../AGENTS.md), [docs/orquestracao/README.md](../orquestracao/README.md), [fila.json](../orquestracao/fila.json) (a fila, com critérios), [aplicacao.jsonl](../orquestracao/aplicacao.jsonl) (diário de decisões; os últimos eventos são o ponto de retoma) e os registos de lacunas em [docs/](..).
 
 «PA» é o dono do projeto (Pedro Almeida). Escreve em português europeu, de forma simples. Responde-lhe sempre em português europeu.
 
@@ -37,7 +43,7 @@ Quando falta um dado, a ficha diz **que documento falta e a quem pedi-lo**. Nunc
 
 ## Regras de trabalho (permanentes)
 
-- **Um único orquestrador com escrita de cada vez** (Codex ou Claude). Antes de editar: `node scripts/pdm-turn.mjs status`; para escrever: `node scripts/pdm-turn.mjs start claude` (ou `codex`) a partir de `main` limpa e sincronizada, guarda o ID, renova com `check ID` (a reserva caduca aos **10 minutos** sem sinal) e liberta com `finish ID`. Se ocupado, só leitura. Detalhe em [AGENTS.md](../../AGENTS.md) e no manual.
+- **Um único orquestrador com escrita de cada vez** (Codex ou Claude). Antes de editar: `node scripts/pdm-turn.mjs status`; para escrever: `node scripts/pdm-turn.mjs start claude` (ou `codex`) a partir de `main` limpa e sincronizada, guarda o ID, renova com `check ID` (a reserva caduca aos **10 minutos** sem sinal) e liberta com `finish ID`. A reserva vive num ramo remoto do GitHub (`codex/pdm-turno`) e a chave fica só no `.git` do clone que a pediu: ver [COMPATIBILIDADE.md](COMPATIBILIDADE.md). Se ocupado, só leitura. Detalhe em [AGENTS.md](../../AGENTS.md) e no manual.
 - **Ao retomar depois de qualquer pausa**, antes de editar: estado do turno, `git log` e `git diff` de `main`, fila, últimos eventos de `aplicacao.jsonl` e registo de lacunas. O outro orquestrador pode ter trabalhado.
 - **Trabalhar sem parar entre passos** enquanto houver tarefas úteis e quota. Perante um bloqueio: procurar alternativa ou passar a outra tarefa independente. Só envolver o PA para informação, autorização ou decisão realmente indispensável.
 - **Não contactar nem enviar nada a entidades externas** (câmaras, CCDR, etc.) sem autorização expressa do PA, que por agora **não** a deu. Rascunhos para o PA rever e enviar em nome próprio são aceitáveis.
@@ -60,10 +66,6 @@ Quando falta um dado, a ficha diz **que documento falta e a quem pedi-lo**. Nunc
 
 Os dois orquestradores partilham o repositório. A reserva está em `.git` do clone de quem a pediu e é lida pelo `pdm-turn.mjs`. Enquanto o outro tem o turno, trabalha fora do repositório nas áreas menos desenvolvidas (documentação, loteamentos, cartografia, validação de casos reais) e entrega por notas de integração. Quando tens o turno, assumes o desenvolvimento, revês criticamente o existente e integras os resultados validados mantendo a compatibilidade entre plataformas. Nunca inicies o outro orquestrador como subagente.
 
-## Como começar (checklist para a nova IA)
+## Como começar
 
-1. `git clone` do repositório, `git status -sb`, `node scripts/pdm-turn.mjs status`.
-2. `node scripts/validate-orchestration.mjs --sessao`.
-3. Lê [ESTADO.md](ESTADO.md) e os últimos 5 eventos de `docs/orquestracao/aplicacao.jsonl` (`tail -5`), e o fim do campo `proximo_passo` da tarefa PDM-023 em `fila.json` (é a lista ordenada do que falta).
-4. Prepara o ambiente de testes (ver [DECISOES-E-ARMADILHAS.md](DECISOES-E-ARMADILHAS.md)).
-5. Reserva o turno, trabalha num ramo, abre PR, espera pelo CI, faz squash, confirma o site publicado, atualiza `aplicacao.jsonl`/`fila.json` e liberta o turno.
+Segue [PRIMEIRA-HORA.md](PRIMEIRA-HORA.md). Em resumo: clone, `pdm-turn status`, `validate-orchestration --sessao`, testes do CI, ler ESTADO e os últimos eventos, reservar o turno, trabalhar num ramo, PR, CI, squash, confirmar o site, **atualizar ESTADO.md e `aplicacao.jsonl`**, libertar o turno.
