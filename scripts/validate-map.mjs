@@ -259,6 +259,8 @@ assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpu','PU ind
  r=env.hierarchy({hits:[hit('lplanHist','PU / PP — elaboração, alteração ou revogados')]},T);assert.equal(r.top,'pdm');assert.match(r.notes[0],/^Procedimento de plano registado/);
  r=env.hierarchy({hits:[hit('lpp','PP indicados como eficazes pela Câmara',{},[{properties:{NOME:'A'}},{properties:{NOME:'B'}}])]},T);assert.match(r.line,/2 planos neste local \(A; B\)/);
  {const free={...base,municipalities:['moita']};assert.notEqual(env.ruleTheoryGate(free,1000,false),null,'controlo: sem medidas preventivas o cenário não é suprimido');}
+ // Servidão militar sobre o terreno: o cenário aritmético não aparece (as duas coleções da DGT).
+ {const free={...base,municipalities:['moita']};for(const [id,label] of [['militars','Defesa militar — servidão'],['militar','Defesa militar — zonas']])assert.equal(env.ruleTheoryGate({...free,hits:[...(free.hits||[]),{d:{id,label,group:'Condicionantes vetoriais DGT'},features:[{properties:{}}]}]},1000,false),null,'servidão militar tem de suprimir o cenário: '+id);}
  const mpCtx={...base,hits:[{d:{id:'mnal',label:'Medidas preventivas — novo aeroporto'},features:[{properties:{}}]}]};
  assert.equal(env.reportDecision(mpCtx).status,'Regime restritivo — admissibilidade por confirmar');
  assert.equal(env.ruleTheoryGate({...mpCtx,municipalities:['montijo']},1000,false),null);
@@ -484,7 +486,7 @@ assert.match(env.reportDecision({...base,missing:['REN']}).status,/Viabilidade n
   // A lista é fechada: ids existentes, de âmbito nacional, sem REN nem RAN (as zonas de servidão de estradas, ferrovia e alta tensão entraram em 17/12/2026), com etiqueta única.
   {
     const ids=[...html.match(/const lpSecondaryIds=new Set\((\[[^\]]+\])\)/)[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);
-    assert.equal(ids.length,25);
+    assert.equal(ids.length,29);
     const labels=new Set();
     for(const id of ids){
       const line=html.split('\n').find(l=>l.includes('{"id":"'+id+'","group":'));

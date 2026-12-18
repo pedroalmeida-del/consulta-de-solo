@@ -2902,6 +2902,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const fill=features=>{
      const {rows,found,mismatch,code,state,level}=lpSubzoneRows(m,features,lon,lat,p.designacao_no_plano);box.replaceChildren();
      lpSubzoneMap.selected={m,lon,lat,code};lpSubzoneMapRefresh();
+     // Seixal: com a subzona lida na planta municipal, a nota «a carta não distingue ER1, ER2 e ER3» deixa de fazer sentido.
+     if(m==="seixal"&&found&&code&&!mismatch){let a=host;for(let i=0;i<4&&a;i++,a=a.parentElement){const old=a.querySelectorAll?.("[data-seixal-carta]");if(old?.length){old.forEach(x=>{x.textContent="Em colmatação urbana, verifique o alinhamento e as alturas do troço de rua. O remate de quarteirão admite exceções.";});break;}}}
      // A situação da planta municipal só conta quando coincide com a classe CRUS.
      const cls=amlNorm(p.classe_2021||""),built=state==="urbanizado"&&cls==="solo urbano",agrees=built||state==="urbanizavel"&&cls.includes("urbanizavel");
      if(m==="seixal"&&found&&rows[0]){if(!agrees&&state){rows[0][1]=rows[0][1].replace(/ · solo urbaniz(?:ado|ável)$/,"");rows.splice(1,0,["Situação","Urbanizado ou urbanizável por confirmar: a planta municipal e a CRUS não coincidem"]);}}
@@ -3024,8 +3026,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    }
    if(lpLegacyExtraBox(p,box)){
      if(v.m==="seixal"&&label==="espaco residencial"&&amlNorm(p.classe_2021)==="solo urbano"){
-       box.append(lpEl("p","lp-note","A carta consultada não distingue ER1, ER2 e ER3. As alturas de referência são 19, 13 e 8 m, respetivamente. Em colmatação urbana, verifique o alinhamento e as alturas do troço de rua. O remate de quarteirão admite exceções."),
-         lpEl("p","lp-note","O índice 0,35 é de expansão em solo urbanizável, sujeito à programação e à ficha da UOPG. Não permite calcular a construção de uma parcela urbanizada."),
+       const sxNote=lpEl("p","lp-note","A carta consultada não distingue ER1, ER2 e ER3. As alturas de referência são 19, 13 e 8 m, respetivamente. Em colmatação urbana, verifique o alinhamento e as alturas do troço de rua. O remate de quarteirão admite exceções.");sxNote.dataset.seixalCarta="1";
+           box.append(sxNote,
+           lpEl("p","lp-note","O índice 0,35 é de expansão em solo urbanizável, sujeito à programação e à ficha da UOPG. Não permite calcular a construção de uma parcela urbanizada."),
          lpEl("p","lp-rule-ref","Loteamento ou impacto semelhante em espaços residenciais urbanizados · verificar unidade de execução e cedências nos arts. 44.º e 80.º"));
        amlLink(box,"Seixal · arts. 41.º a 45.º e anexo I","https://www.cm-seixal.pt/sites/default/files/documents/regulamento_pdm_junho2025.pdf#page=28");
      }
@@ -3207,6 +3210,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  {"id":"snitpp","group":"Instrumentos nacionais","label":"Planos de pormenor em vigor (SNIT)","source":"DGT · SNIT, limites dos planos em vigor copiados do serviço oficial em 17/12/2026 (precisão de cerca de 1 m)","type":"local","url":"data/aml-pp-limites.geojson","minFeatures":100,"documentUrl":"https://snit-mais.dgterritorio.gov.pt/","planKind":"pp","color":"#a76731","min":12},
  {"id":"snitpu","group":"Instrumentos nacionais","label":"Planos de urbanização em vigor (SNIT)","source":"DGT · SNIT, limites dos planos em vigor copiados do serviço oficial em 17/12/2026 (precisão de cerca de 1 m)","type":"local","url":"data/aml-pu-limites.geojson","minFeatures":15,"documentUrl":"https://snit-mais.dgterritorio.gov.pt/","planKind":"pu","color":"#7a5aa6","min":12},
  {"id":"augiDgt","group":"Instrumentos nacionais","label":"AUGI — levantamento DGT 2024","source":"DGT · levantamento municipal 2024 / relatório 2025, cobertura parcial","type":"arc","url":"https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/dgt_augi/FeatureServer","ids":[0],"documentUrl":"https://siaugi.dgterritorio.gov.pt/","color":"#a84b5f","min":12},
+ {"id":"pcImovel","group":"Condicionantes nacionais","label":"Património classificado ou em vias de classificação — imóvel","source":"Património Cultural, I. P. · Atlas do património classificado e em vias de classificação","type":"arc","url":"https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer","ids":[1],"outFields":"OBJECTID,NINV,Designacao,Situacao_A,Categoria,Classifica,Dip_Clas","documentUrl":"https://www.patrimoniocultural.gov.pt/","color":"#a43b3b","min":13},
+ {"id":"pcZgp","group":"Condicionantes nacionais","label":"Património classificado — zona geral de proteção","source":"Património Cultural, I. P. · Atlas do património classificado e em vias de classificação","type":"arc","url":"https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer","ids":[2],"outFields":"OBJECTID,NINV,Designacao,Situacao_A,Categoria,Classifica","documentUrl":"https://www.patrimoniocultural.gov.pt/","color":"#a43b3b","min":13},
+ {"id":"pcZep","group":"Condicionantes nacionais","label":"Património classificado — zona especial de proteção","source":"Património Cultural, I. P. · Atlas do património classificado e em vias de classificação","type":"arc","url":"https://geo.patrimoniocultural.gov.pt/arcgis/rest/services/PatrimonioClassificadoEmViasClassificacao/Atlas_Patrimonio_Servicos/MapServer","ids":[3],"outFields":"OBJECTID,NINV,Designacao,Classifica,Dip_ZEP,Restricoes","documentUrl":"https://www.patrimoniocultural.gov.pt/","color":"#a43b3b","min":13},
  {"id":"forestDgt","group":"Condicionantes nacionais","label":"Regime florestal","source":"DGT · serviço vetorial Regime florestal","type":"arc","url":"https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/Regime_florestal/FeatureServer","ids":[1562],"color":"#446b39","min":12},
  {"id":"maPdm","group":"Mafra","label":"PDM — classificação e qualificação municipal","source":"Câmara Municipal de Mafra · Carta 1.A; confirmar versão","type":"arc","url":"https://services6.arcgis.com/6QrJnrdzuaUY7qqJ/ArcGIS/rest/services/Carta_1A_Classificação_e_Qualificação_do_Solo/FeatureServer","ids":[22],"documentUrl":"https://www.cm-mafra.pt/pages/812","color":"#b77a51","min":13},
  {"id":"maPoc","group":"Mafra","label":"Programa da Orla Costeira Alcobaça–Cabo Espichel — representação municipal","source":"Câmara Municipal de Mafra · Carta 1.A; confirmar programa eficaz","type":"arc","url":"https://services6.arcgis.com/6QrJnrdzuaUY7qqJ/ArcGIS/rest/services/Carta_1A_Classificação_e_Qualificação_do_Solo/FeatureServer","ids":[51],"color":"#357f9c","min":13},
@@ -3254,6 +3260,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  {"id":"arvores","group":"Condicionantes vetoriais DGT","label":"Árvores de interesse público — áreas","source":"DGT · SRUP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/srup_arvores_areal/items","color":"#527338","min":14,"mirror":true},
  {"id":"aero","group":"Condicionantes vetoriais DGT","label":"Servidões aeronáuticas","source":"DGT · SRUP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/srup_aeronautica/items","color":"#6d5892","min":14,"mirror":true},
  {"id":"militar","group":"Condicionantes vetoriais DGT","label":"Defesa militar — zonas","source":"DGT · SRUP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/srup_defesa_militar_zonas/items","color":"#725641","min":14,"mirror":true},
+ {"id":"militars","group":"Condicionantes vetoriais DGT","label":"Defesa militar — servidão","source":"DGT · SRUP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/srup_defesa_militar/items","color":"#8a5a3a","min":14,"mirror":true},
  {"id":"caop","group":"Limites administrativos","label":"Municípios — CAOP 2025","source":"DGT · CAOP","type":"ogc","url":"https://ogcapi.dgterritorio.gov.pt/collections/municipios/items","color":"#555555","min":10},
  {"id":"lpp","group":"Lisboa","label":"PP indicados como eficazes pela Câmara","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[0],"color":"#a76731","min":12,"where":"ESTADO = 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS"},
  {"id":"lpu","group":"Lisboa","label":"PU indicados como eficazes pela Câmara","source":"Câmara Municipal de Lisboa · serviço público validado","type":"arc","url":"https://services.arcgis.com/1dSrzEWVQn5kHHyK/ArcGIS/rest/services/Planeamento/FeatureServer","ids":[1],"color":"#596dbe","min":12,"where":"ESTADO = 'Eficaz'","outFields":"OBJECTID,COD_SIG,NOME,ESTADO,PUBLICACAO,DATAPUBLICACAO,TIPO,FREGUESIA,AREA_M2,PUBLIC_ANTIGAS"},
@@ -4227,7 +4234,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    function placePlanning(){const pad=document.querySelector("#out .pad");if(!pad||!last||Math.abs(last.lat-p.lat)>1e-8||Math.abs(last.lon-p.lng)>1e-8)return;if(planning.parentElement!==pad)pad.insertBefore(planning,pad.querySelector(".lp-rule-card")||pad.querySelector(":scope > .lp-more")||null);}
    placePlanning();
   const isPlan=s=>s.d.scope==="commitment"||(!/^POC\b/i.test(s.d.label)&&/uopg|execu|pormenor|urbaniza|\bpu\b|\bpp\b|\baru\b|augi|loteament|pmot|alvar|ced.ncia/i.test(s.d.label));
-  let active=Object.values(state).filter(s=>s.d.id!=="cad"&&!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality.length&&(["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group)||["augiDgt","forestDgt","snitpp","snitpu"].includes(s.d.id)))||(currentMunicipality.length&&!s.d.manualOnly&&currentMunicipality.includes(amlNorm(s.d.group))&&["arc","arcDiscover","ogc","local","wfs"].includes(s.d.type))));
+  let active=Object.values(state).filter(s=>s.d.id!=="cad"&&!s.d.base&&!s.d.visualOnly&&(s.active||(currentMunicipality.length&&(["Condicionantes vetoriais DGT","Condicionantes APA"].includes(s.d.group)||["augiDgt","forestDgt","pcImovel","pcZgp","pcZep","snitpp","snitpu"].includes(s.d.id)))||(currentMunicipality.length&&!s.d.manualOnly&&currentMunicipality.includes(amlNorm(s.d.group))&&["arc","arcDiscover","ogc","local","wfs"].includes(s.d.type))));
   active.sort((a,b)=>Number(isPlan(b))-Number(isPlan(a)));
   let done=0,plans=0,conds=0,fail=0,partial=0;const pointData=new Map(),pointIssues=new Map(),pointCards=new Map();
   let pEmpty=lpEl("p","lp-note","A verificar instrumentos…"),cEmpty=lpEl("p","lp-note","A verificar condicionantes…");pList.append(pEmpty);cList.append(cEmpty);
@@ -4624,7 +4631,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
         return response;
       }catch(error){if(error?.sourceIssue==="auth")restricted.set(id,error);else failures.add(id);throw error;}
     }
-    const required=["renv","renl","ranv","apv","zpe","zec","firev","agua","albuf","arvores","aero","militar","road","rail","elec","flood20","flood100f","flood100c","flood1000","augiDgt","forestDgt","snitpp","snitpu","pocArea","pocInund","pocEros","pocArriba","pocCrit","pocTerra","pocReserva"];
+    const required=["renv","renl","ranv","apv","zpe","zec","firev","agua","albuf","arvores","aero","militar","militars","road","rail","elec","flood20","flood100f","flood100c","flood1000","augiDgt","forestDgt","pcImovel","pcZgp","pcZep","snitpp","snitpu","pocArea","pocInund","pocEros","pocArriba","pocCrit","pocTerra","pocReserva"];
     let crusData=null,crusError;
     const munis=new Set();
     try{crusData=await readLayer("crus",()=>ogcFeatures({d:{id:"crus",url:sourceDGT+"crus/items"}},bb,signal));
@@ -5453,7 +5460,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // A falha nunca melhora o estado. O cálculo estrito continua suspenso; o cenário pela regra lista a pendência (a AUGI da DGT tem cobertura parcial
  // e as AUGI municipais continuam essenciais).
  // Ficam de fora a classificação (CRUS), a REN, a RAN, as camadas municipais e os traçados lineares: a falha destas continua a suspender a conclusão.
- const lpSecondaryIds=new Set(["apv","zpe","zec","firev","agua","albuf","arvores","aero","militar","road","rail","elec","flood20","flood100f","flood100c","flood1000","augiDgt","forestDgt","pocArea","pocInund","pocEros","pocArriba","pocCrit","pocTerra","pocReserva"]);
+ const lpSecondaryIds=new Set(["apv","zpe","zec","firev","agua","albuf","arvores","aero","militar","militars","road","rail","elec","flood20","flood100f","flood100c","flood1000","augiDgt","forestDgt","pcImovel","pcZgp","pcZep","pocArea","pocInund","pocEros","pocArriba","pocCrit","pocTerra","pocReserva"]);
  function lpSecondaryLabels(sources){return sources.filter(x=>lpSecondaryIds.has(x.d.id)).map(x=>x.d.label);}
  function lpUnconfirmed(c){const sec=new Set(c.secondary||[]);return [...new Set([...(c.missing||[]).filter(n=>sec.has(n)),...(c.hits||[]).filter(h=>h.limited&&lpSecondaryIds.has(h.d.id)).map(h=>h.d.label)])];}
  function lpEssentialGap(c){const sec=new Set(c.secondary||[]);return (c.missing||[]).some(n=>!sec.has(n))||(c.hits||[]).some(h=>h.limited&&!lpSecondaryIds.has(h.d.id)&&lpReportKind(h)!=="omit");}
@@ -7247,7 +7254,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const done=id=>ids.has(id)&&!(c.missing||[]).includes(byId.get(id)?.label),hit=id=>(c.hits||[]).some(h=>h.d.id===id),floods=["flood20","flood100f","flood100c","flood1000"];
    if(floods.every(done)&&!floods.some(hit))out.noData.push("cheias fora das zonas de risco cartografadas pela APA");
    if(done("augiDgt")&&!hit("augiDgt"))out.noData.push("AUGI (o levantamento da DGT é parcial)");
-   {const srup=["aero","militar","arvores","agua","road","rail","elec"].filter(done);if(srup.some(id=>!hit(id)))out.noData.push("servidões da DGT (inventário não exaustivo)");}
+   {const srup=["aero","militar","militars","arvores","agua","road","rail","elec"].filter(done);if(srup.some(id=>!hit(id)))out.noData.push("servidões da DGT (inventário não exaustivo)");}
    return out;
  }
  function lpCoverageLines(v){const l=[];if(v.noData.length)l.push("Sem dados oficiais completos · "+v.noData.join("; ")+". Não ter resultado não prova que não existe.");if(v.unqueried.length)l.push("Sem consulta automática · "+v.unqueried.join("; ")+". Veja no mapa ou confirme na Câmara.");return l;}
@@ -7287,9 +7294,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return {rows:out,total,limit,note:c.basis+". Cenário aritmético"+(c.loteamento?" de loteamento ou operação equiparada":"")+", só se esta regra se aplicar ao terreno e à operação. Não é capacidade autorizada. "+base+" Se houver plano de pormenor, plano de urbanização ou alvará de loteamento em vigor, contam os parâmetros desse instrumento nas matérias que regula. Cedências, afastamentos, estacionamento e condicionantes podem reduzir o resultado."+(c.nota?" "+c.nota:"")};
  }
  // O cenário só aparece com classificação inequívoca e sem título ou instrumento específico identificado; o resto fica listado como pendente.
+ // Servidão ou terreno militar sobre o terreno: nem o cenário aritmético aparece, porque a servidão pode proibir a construção (prova comparativa de 18/12/2026).
  function lpRuleTheoryGate(ctx,area,dateConflict){
    const g=lpInterpretGate(ctx,{area}),hard=/Classificação ou versão|Regra aplicável por identificar|Regras do PDM por confirmar|Interseção residual|Cartografia anterior|Área declarada diverge/;
-   if(dateConflict||lpHierarchy(ctx).suppressPdm||g.reasons.some(x=>hard.test(x))||ctx.lotOrigin||ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>["instrument","procedure"].includes(lpReportKind(h))))return null;
+   if(dateConflict||lpHierarchy(ctx).suppressPdm||g.reasons.some(x=>hard.test(x))||ctx.lotOrigin||ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>["instrument","procedure"].includes(lpReportKind(h))||/^militars?$/.test(h.d?.id||"")&&lpReportKind(h)==="restriction"))return null;
    return [...g.reasons.filter(x=>!/Área de referência/.test(x)).map(x=>/Consulta territorial incompleta/.test(x)?"Consulta territorial incompleta: pode existir plano, alvará ou condicionante não devolvido":x),...g.caveats];
  }
  function lpRuleTheoryBlock(t,reasons=[]){
