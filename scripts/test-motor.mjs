@@ -68,4 +68,20 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  const r={indice:['IE',.5],ocupacao:.3,usos:['habitacao'],basis:'Art. 70.º'};let x=M.teto({...r,areaExcluida:400},1200,'Habitação');assert.equal(x.total,400);assert.match(row(x,'Área em REN'),/400 m²/);assert.match(row(x,'Área que conta'),/800 m²/);
  assert.equal(M.teto({...r,areaExcluida:1190},1200,'Habitação'),null);assert.equal(M.teto(r,1200,'Habitação').total,600);
  x=M.teto({indice:['IC',.5],faixa:{indice:.75,profundidade:30},usos:['habitacao'],basis:'Art. 62.º'},1200,'Habitação');assert.equal(x.total,600);assert.match(row(x,'Alternativa pela faixa'),/22,5 m² por metro de frente.*até 900 m²/);}
+// Simulador da página «Ficha PDF» (bloco LP_SIM): contas puras sobre o motor
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END'));assert.ok(sim.length>1000,'bloco LP_SIM em falta');
+ const c2=vm.createContext({});vm.runInContext(block+';'+sim+';this.S={lpSimCompute,lpSimRows,lpSimLimit,lpSimAssumed,lpSimAreas};',c2);const S=c2.S;
+ const base={abcMax:599,implRegra:null,pisosMax:4,fogosMax:null,area:1199};
+ let r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab.loures);
+ assert.equal(Math.round(r.abc),599);assert.equal(r.reduced,false);assert.equal(r.p.fogos,5);assert.equal(r.p.estacionamento.privados,8);assert.equal(r.p.estacionamento.publicos,2);assert.equal(r.p.lugaresPossiveis,11);
+ assert.equal(r.min,3);assert.equal(r.max,7);assert.equal(S.lpSimLimit(r),'a área de construção.');
+ // Um piso com 30 % de implantação fica abaixo do teto: o cenário é do utilizador
+ r=S.lpSimCompute(base,{t:'T2',pisos:1,caves:1,impl:.3},tab.loures);assert.equal(Math.round(r.abc),360);assert.equal(r.reduced,true);assert.equal(r.p.fogos,3);
+ // Sem caves, o estacionamento passa a limitar e a frase diz o que experimentar
+ r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:0,impl:.3},tab.loures);assert.equal(r.p.fogos,0);assert.match(S.lpSimLimit(r),/^o estacionamento\. Pela área caberiam 5 fogos, mas só há lugar para os carros de 0\. Experimente mais uma cave ou menos pisos\.$/);
+ // A regra que fixa a implantação manda: a escolha de implantação não entra
+ r=S.lpSimCompute({abcMax:1000,implRegra:200,pisosMax:3,fogosMax:4,area:1000},{t:'T3',pisos:2,caves:2,impl:.4},tab.setubal);assert.equal(r.abc,400);assert.equal(r.implArea,200);assert.ok(r.p.fogos<=4);
+ const rows=S.lpSimRows(r,{t:'T3',pisos:2,caves:2,impl:.4},{abcMax:1000,implRegra:200,pisosMax:3});assert.match(rows[0][1],/400 m² \(abaixo do teto de 1[\s\u00a0.]?000 m²\)/);
+ assert.match(S.lpSimAssumed(r,{t:'T3',pisos:2,caves:2,impl:.4},{implRegra:200,pisosMax:3}),/^Assumido: tipologia T3 com 115 m² por fogo.*É uma simulação, não o número de fogos autorizado\.$/);
+ for(const m of Object.keys(tab)){const x=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab[m]);assert.ok(x&&Number.isInteger(x.p.fogos),'simulação sem resultado em '+m);}}
 console.log('Motor único: testes passaram');
