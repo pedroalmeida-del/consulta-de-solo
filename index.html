@@ -761,6 +761,77 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
 .panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #lp-local .lp-local-here{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 @media(max-width:420px){.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #lp-local .lp-local-here{grid-template-columns:1fr}}
 </style>
+<style>
+/* Protótipo 18/12 (tarde): cores, estado + frase, potencial em linhas, próximo passo, zonas com barras, condicionantes com selos, secções +/–, página da ficha. Só aspeto. */
+.panel{background:#F6F4F1}
+#aml-area-results a,#aml-area-results .lp-src,.lp-report-dialog .lp-src{color:#9A4A2C}
+#aml-area-results .lp-decision{background:#fff;border:1px solid #E6E2DC;border-radius:14px;padding:18px}
+#aml-area-results .lp-frame{background:#FBF5F1;border:0;border-radius:10px;padding:12px 14px}
+#aml-area-results .lp-frame>.lp-kicker{font-size:12px;font-weight:700;color:#5E5E5E;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.lp-head{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.lp-head-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lp-state{display:inline-flex;align-items:center;min-height:30px;padding:3px 12px;border-radius:15px;font-size:14px;font-weight:800;line-height:1.25;color:#fff;background:#1F5F7A}
+.lp-state-cond{background:#8A5200}.lp-state-doc{background:#1F5F7A}.lp-state-cam{background:#9A4A2C}.lp-state-zero{background:#3F3F3F}
+.lp-state-hint{font:inherit;font-size:13px;min-height:30px;padding:0;border:0;background:none;color:#9A4A2C;text-decoration:underline;cursor:pointer}
+.lp-sentence{margin:0;font-size:18px;line-height:1.35;font-weight:600;color:#1E1E1E}
+#aml-area-results .lp-potential{border:0;border-left:0;border-radius:0;padding:4px 0 0;background:none;margin-top:10px}
+#aml-area-results .lp-potential>.lp-kicker,#aml-area-results .lp-conds>.lp-kicker,#aml-area-results .lp-area-split>.lp-kicker{font-size:16px;font-weight:800}
+.lp-pot-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 0;border-top:1px solid #EEE9E2}
+.lp-pot-row>span:first-child{flex:0 0 118px;font-size:14px;color:#3F3F3F}
+.lp-pot-row b{flex:1 1 150px;text-align:left;font-size:15px;line-height:1.35;font-weight:700;max-width:none}
+.lp-pot-row a.lp-src{grid-column:auto;justify-self:auto;font-size:13px;font-weight:600;white-space:nowrap;color:#9A4A2C}
+.lp-pot-limit{font-size:15px;line-height:1.45;margin:8px 0 0}
+#aml-area-results .lp-decision:has(.lp-head) .lp-area-next{background:#FBF5F1;border:0;border-left:0;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45;color:#1E1E1E;margin:10px 0}
+#aml-area-results .lp-decision:has(.lp-head) .lp-area-next>strong:first-child{display:none}
+#aml-area-results .lp-decision:has(.lp-head) .lp-area-next::before{content:"Próximo passo: ";font-weight:800}
+#aml-area-results .lp-zone-row .lp-zone-target{color:#9A4A2C;font-weight:600;font-size:15px;line-height:1.35}
+#aml-area-results .lp-zone-row .lp-zone-target[aria-pressed=true]{background:none;font-weight:800}
+.lp-zone-row meter{height:8px;border-radius:4px}
+.lp-zone-row meter::-webkit-meter-bar{background:#E9E5DF;border-radius:4px}
+.lp-zone-row meter::-webkit-meter-optimum-value{background:#C9A493;border-radius:4px}
+.lp-zone-row:has([aria-pressed=true]) meter::-webkit-meter-optimum-value{background:#9A4A2C}
+.lp-zone-row meter::-moz-meter-bar{background:#C9A493}
+#aml-area-results .lp-conds{border:0;border-radius:0;background:none;padding:4px 0 0;margin-top:14px}
+#aml-area-results .lp-cond .lp-chip{flex:0 0 auto;min-width:92px;box-sizing:border-box;align-self:flex-start;text-align:center;font-size:12px;line-height:1.3;font-weight:800;border-radius:6px;padding:4px 8px;border:1px solid #1E1E1E;color:#1E1E1E;background:#fff}
+#aml-area-results .lp-cond .lp-chip-block{background:#1E1E1E;color:#fff}
+#aml-area-results .lp-cond .lp-chip-open{border-style:dashed}
+#aml-area-results .lp-cond b{font-size:15px}
+#aml-area-results .lp-land-detail{border-top:1px solid #E6E2DC;font-size:14px}
+#aml-area-results .lp-land-detail>summary{list-style:none;display:flex;align-items:center;min-height:44px;padding:4px 0;font-size:15px;font-weight:700;color:#1E1E1E}
+#aml-area-results .lp-land-detail>summary::-webkit-details-marker{display:none}
+#aml-area-results .lp-land-detail>summary::before{content:"+";display:inline-block;flex:0 0 22px;font-weight:800;color:#9A4A2C}
+#aml-area-results .lp-land-detail[open]>summary::before{content:"–"}
+#aml-area-results .lp-land-actions button,.lp-report-dialog #lp-report-generate{background:#1E1E1E;border-color:#1E1E1E;color:#fff;border-radius:12px;min-height:52px;font-size:16px;font-weight:700}
+.lp-report-dialog .lp-report-form,.lp-report-dialog{background:#F6F4F1}
+#lp-report-selection{font-size:15px;font-weight:600;color:#3F3F3F;line-height:1.4}
+#lp-sim{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;padding:0;border:0;background:none}
+#lp-sim>.lp-sim-controls,#lp-sim>.lp-sim-out{flex:1 1 320px;min-width:0;background:#fff;border:1px solid #E6E2DC;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#lp-sim>.lp-sim-out{flex:1.3 1 380px}
+#lp-sim .lp-kicker{font-size:17px;font-weight:800;text-transform:none;letter-spacing:0;color:#1E1E1E}
+.lp-sim-head{display:flex;flex-direction:column;gap:8px}.lp-sim-head .lp-state{align-self:flex-start}
+#lp-sim .lp-sim-btns button{min-width:44px;height:44px;padding:0 12px;border-radius:10px;border:1px solid #CFC9C1;background:#fff;color:#1E1E1E;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#lp-sim .lp-sim-btns button[aria-pressed=true]{background:#1E1E1E;border-color:#1E1E1E;color:#fff}
+#lp-sim .lp-sim-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){#lp-sim .lp-sim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#lp-sim .lp-sim-cell{background:#FBF5F1;border:0;border-radius:10px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#lp-sim .lp-sim-cell>span{font-size:12px;color:#5E5E5E;font-weight:600}
+#lp-sim .lp-sim-cell>b{font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap}
+#lp-sim .lp-sim-cell>small{font-size:12px;font-weight:600;color:#9A4A2C}
+#lp-sim .lp-sim-limit{font-size:15px}
+#lp-sim .lp-sim-cell>b{color:#1E1E1E}
+#aml-area-results .lp-pot-row b{color:#1E1E1E}#aml-area-results .lp-pot-kind{color:#5E5E5E;font-size:13px}
+#lp-sim .lp-note{font-size:13px;color:#5E5E5E;line-height:1.45}
+#lp-sim .lp-sim-group{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:2px 10px;margin:0}
+#lp-sim .lp-sim-label{font-size:14px;font-weight:600;color:#3F3F3F;margin:0}
+#lp-sim .lp-sim-group small{grid-column:2}
+#lp-report-dialog .lp-dialog-header{justify-content:flex-start;gap:16px}
+#lp-report-title{font-size:22px;font-weight:800}
+@media(max-width:600px){#lp-report-title{font-size:18px}#lp-report-close{white-space:nowrap}#lp-sim .lp-sim-group{grid-template-columns:84px minmax(0,1fr)}}
+#aml-area-results .lp-pot-limit{color:#1E1E1E}
+#lp-report-dialog{background:#F6F4F1}#lp-report-dialog>.lp-dialog-header{background:#F6F4F1}
+#lp-report-dialog>.lp-dialog-header,#lp-report-dialog>.lp-report-form{max-width:1120px}
+#aml-area-results .lp-meet-copy{border-color:#1E1E1E;color:#1E1E1E;min-height:44px;border-radius:10px;font-weight:700}
+</style>
 </head>
 <style>
 @media screen{
@@ -7717,7 +7788,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      pot.append(row);
    }
    if(lead&&!rows.length)pot.append(lpEl("p","lp-pot-lead",lead.textContent));
-   if(host.lpTheory?.limit&&rows.length)pot.append(lpEl("p","lp-pot-limit","O que limita: "+host.lpTheory.limit.replace(/ \(único limite[^)]*\)/,"")+"."));
+   if(host.lpTheory?.limit&&rows.length){const p=lpEl("p","lp-pot-limit");p.append(lpEl("b","","O que limita: "),host.lpTheory.limit.replace(/ \(único limite[^)]*\)/,"")+".");pot.append(p);}
    const notes=[...cap.querySelectorAll(":scope > p")].filter(p=>p!==lead&&p.textContent.trim());
    if(notes.length){
      const d=lpDetail(rows.length?"Pressupostos e o que falta confirmar":"Porquê","lp-more lp-pot-notes");
@@ -7762,35 +7833,49 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    d.append(copy);
    (card.querySelector(".lp-land-law")||card.querySelector(".lp-coverage"))?.before(d);
  }
- // Quadro de respostas rápidas no topo do resultado: solo, teto pela regra, condicionantes e reunião. Só lê o que os blocos já mostram.
- function lpAnswers(card,ctx,pot,conds,host){
-   card.querySelector(".lp-answers")?.remove();
-   const box=lpEl("div","lp-answers");box.setAttribute("role","group");box.setAttribute("aria-label","Respostas rápidas");
-   const tile=(k,v,sub,target,tone)=>{const b=lpEl("button","lp-ans"+(tone?" lp-ans-"+tone:""));b.type="button";b.append(lpEl("span","lp-ans-k",k),lpEl("b","lp-ans-v",v));if(sub)b.append(lpEl("span","lp-ans-s",sub));
-     b.onclick=()=>{const t=typeof target==="function"?target():target;if(!t)return;if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});};return b;};
-   const zs=[...ctx.zones].sort((a,b)=>(b.area||0)-(a.area||0)),z=zs[0],cl=String(z?.p?.classe_2021||"").replace(/\s*\(.*$/,"").trim();
-   const parts=z?lpFrameParts(z.p):[];
-   box.append(tile("Solo",cl||"Por confirmar",zs.length>1?zs.length+" zonas no terreno":parts.length>1?parts[parts.length-1]:"",card.querySelector(".lp-frame"),cl?"":"open"));
-   const rows=[...pot.querySelectorAll(".lp-pot-row")].map(r=>[r.firstChild?.textContent||"",r.querySelector("b")?.textContent||""]);
-   const num=x=>(x.match(/\d[\d\s\u00a0.]*(?:,\d+)?\s?m²/)||[""])[0].trim();
-   let v="Por confirmar",sub="ver o que falta",tone="open";
-   if(host?.lpBan?.all){v="0 m²";sub="a regra não admite construção nova";tone="block";}
-   else{const a=rows.find(([k,x])=>/soma das zonas$|constru|área de construção|abc|teto/i.test(k)&&num(x)&&!/só em loteamento|não entra|como recomendação|lote autónomo/.test(x));
-     if(a){v=num(a[1]);tone="";const f=rows.find(([k,x])=>/fogos/i.test(k)&&/^\s*\d/.test(x));sub=f?f[1].match(/\d+/)[0]+" fogos · não é direito adquirido":"teto pela regra · não é direito adquirido";}
-     else if(rows.length){sub="depende da zona: ver o quadro";}}
-   box.append(tile("Teto pela regra",v,sub,pot,tone));
-   const chips=[...conds.querySelectorAll(".lp-cond .lp-chip")].map(c=>c.textContent),worst=chips.includes("Pode impedir")?"Pode impedir":chips.includes("Condiciona")?"Condiciona":chips.length?"Por confirmar":"";
-   box.append(tile("Condicionantes",chips.length?String(chips.length):"Nenhuma devolvida",chips.length?worst+(chips.length>1?" (a mais grave)":""):"não prova ausência",conds,worst==="Pode impedir"?"block":worst==="Por confirmar"?"open":""));
-   const m=host?.lpMeeting;
-   box.append(tile("Reunião na câmara",m?m.label:"Por confirmar",m&&m.docs.length?m.docs.length+(m.docs.length>1?" documentos a pedir":" documento a pedir"):"",()=>card.querySelector(".lp-meet"),m?.level==="sim"?"warn":m?.level==="confirmar"?"open":""));
-   (card.querySelector(".lp-frame")||card.querySelector(".lp-area-hero"))?.before(box);
+ // Frase principal do terreno, como no protótipo: lida do teto que a ficha calculou (lpTheory, lpZonal, lpBan). Não cria regra nova.
+ function lpSentence(host,use){
+   if(!host)return "";
+   const n=x=>Math.round(x).toLocaleString("pt-PT"),u=/^Outro/.test(use||"")?"":" para "+String(use||"Habitação").toLowerCase();
+   if(host.lpBan?.all)return "Pela regra do PDM, este terreno não admite construção nova"+u+".";
+   const th=host.lpTheory,z=host.lpZonal;let t=null;
+   if(th&&th.total>0&&!th.recomendacao)t={total:th.total,pisos:th.pisos,fogos:th.fogos,lot:th.loteamento};
+   else if(z&&z.complete&&z.total>0)t={total:z.total,pisos:z.pisos,fogos:z.fogos};
+   if(t){
+     let s=(t.lot?"Se lotear, pode construir até ":"Pela regra, pode construir até ")+n(t.total)+" m² de área de construção";
+     const extra=[];if(t.pisos>0)extra.push(t.pisos+(t.pisos>1?" pisos":" piso")+" no máximo");if(t.fogos>0)extra.push("até "+t.fogos+(t.fogos>1?" fogos":" fogo"));
+     if(extra.length)s+=", com "+extra.join(" e ");
+     return s+"."+(host.lpBan?" Parte do terreno não admite construção nova.":"");
+   }
+   if(th&&th.total>0&&th.recomendacao)return "O PDM dá uma referência de "+n(th.total)+" m², como recomendação e não como teto: o número final é da câmara.";
+   const lead=host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent.trim()||"",ss=lead.split(/(?<=\.)\s+/);
+   if(ss[0])return ss[0].length<45&&ss[1]?ss[0]+" "+ss[1]:ss[0];
+   if(z)return "O teto depende da zona: veja o quadro zona a zona.";
+   return "";
+ }
+ // Estado do terreno (o mesmo título que a ficha dá) e frase principal, por baixo do enquadramento.
+ function lpStateKind(t){
+   return /Regime restritivo|não admite/i.test(t)?"cam":/^Potencial/.test(t)?"cond":/Viabilidade não determinada|Qualificação funcional/.test(t)?"cam":"doc";
+ }
+ function lpHeadline(card,next){
+   const box=lpEl("div","lp-head"),row=lpEl("div","lp-head-row"),title=next?.querySelector(":scope > strong")?.textContent.trim()||"";
+   const chip=lpEl("span","lp-state lp-state-"+lpStateKind(title),title||"Por confirmar"),hint=lpEl("button","lp-state-hint","Ver condicionantes");
+   hint.type="button";hint.hidden=true;hint.onclick=()=>card.querySelector(".lp-conds")?.scrollIntoView({behavior:"smooth",block:"start"});
+   row.append(chip,hint);box.append(row,lpEl("p","lp-sentence"));
+   return box;
+ }
+ function lpFillHeadline(card,conds,host){
+   const box=card.querySelector(".lp-head");if(!box)return;
+   const n=conds.querySelectorAll(".lp-cond").length,worst=conds.querySelector(".lp-chip-block")?"pode impedir":"",hint=box.querySelector(".lp-state-hint");
+   hint.hidden=!n;hint.textContent=worst?"Ver o que pode impedir":"Ver condicionantes ("+n+")";
+   const p=box.querySelector(".lp-sentence"),s=lpSentence(host,card.querySelector("#lp-area-use")?.value);p.textContent=s;p.hidden=!s;
  }
  function lpPageOne(card,ctx,alive,gapHost){
    const split=card.querySelector(".lp-area-split"),hero=card.querySelector(".lp-area-hero"),next=split?.querySelector(":scope > .lp-area-next");
    if(!split||!hero||!next||card.querySelector(".lp-frame"))return;
-   const frame=lpFrame(ctx);hero.after(frame);
+   const frame=lpFrame(ctx);hero.after(frame);frame.after(lpHeadline(card,next));
    const pot=lpEl("section","lp-potential"),conds=lpEl("section","lp-conds");
-   pot.append(lpEl("strong","lp-kicker","Potencial máximo pela regra"),lpEl("p","lp-note","A calcular…"));next.after(pot);
+   pot.append(lpEl("strong","lp-kicker","Potencial máximo pela regra"),lpEl("p","lp-note","A calcular…"));next.before(pot);
    const none=lpEl("p","lp-note lp-cond-none","Nenhuma condicionante devolvida pelas fontes consultadas. Não prova que não existam: veja «Cobertura das consultas».");none.hidden=true;
    conds.append(lpEl("strong","lp-kicker","Condicionantes"),lpEl("div","lp-cond-list"),none);split.after(conds);
    if(gapHost)conds.append(gapHost);
@@ -7807,7 +7892,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      const my=++lpEcraSeq;let host=document.createElement("div");
      try{lpPrepareReport(c);const inputs=lpReportInputs(c);if(!inputs)throw Error("dados");await lpBuildReport(c,{...inputs,silent:true},host);}catch{host=null;}
      if(my!==lpEcraSeq||!alive()||!card.isConnected)return;
-     try{lpFillPotential(pot,host);const overlays=lpFillFrame(frame,host,ctx)||0;lpFillConds(conds,host,card,overlays);lpFillMeeting(card,host);try{lpAnswers(card,ctx,pot,conds,host);}catch(e){console.warn("Respostas rápidas",e);}}
+     try{lpFillPotential(pot,host);const overlays=lpFillFrame(frame,host,ctx)||0;lpFillConds(conds,host,card,overlays);lpFillMeeting(card,host);try{lpFillHeadline(card,conds,host);}catch(e){console.warn("Frase principal",e);}}
      catch(e){console.warn("Página do mapa: leitura da ficha falhou",e);lpFillPotential(pot,null);try{lpFillConds(conds,null,card);}catch{}}
      card.dataset.ecra="1";
    };
@@ -7850,7 +7935,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  function lpSimRender(){
    const box=document.getElementById("lp-sim"),b=lpSim.base;box.replaceChildren();lpSim.result=null;
-   if(!b||b.none){box.append(lpEl("strong","lp-kicker","O seu cenário"),lpEl("p","lp-note",b?.none||"A preparar a simulação…"));return;}
+   const lead=()=>{const h=lpEl("div","lp-sim-head");if(b?.state){h.append(lpEl("span","lp-state lp-state-"+lpStateKind(b.state),b.state));}if(b?.sentence)h.append(lpEl("p","lp-sentence",b.sentence));return h;};
+   if(!b||b.none){const l=lpEl("div","lp-sim-controls");l.append(lpEl("strong","lp-kicker","O seu cenário"),lpEl("p","lp-note",b?.none||"A preparar a simulação…"));box.append(l);if(b?.sentence){const r=lpEl("div","lp-sim-out");r.append(lpEl("strong","lp-kicker","O que vai na ficha"),lead());box.append(r);}return;}
    const pick={t:lpSim.t,pisos:lpSim.pisos,caves:lpSim.caves,impl:lpSim.impl},r=lpSimCompute(b,pick,b.conc);
    const group=(label,opts,key,mark)=>{
      const g=lpEl("div","lp-sim-group");g.setAttribute("role","group");g.setAttribute("aria-label",label);g.append(lpEl("span","lp-sim-label",label));
@@ -7863,7 +7949,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    left.append(group("Pisos",Array.from({length:b.pisosMax||6},(_,i)=>[i+1,String(i+1)]),"pisos",b.pisosMax?"máximo da regra":"assumido"));
    left.append(group("Caves",[[0,"0"],[1,"1"],[2,"2"]],"caves","assumido"));
    if(!(b.implRegra>0))left.append(group("Implantação",[[.2,"20%"],[.3,"30%"],[.4,"40%"]],"impl","assumido"));
-   right.append(lpEl("strong","lp-kicker","O que vai na ficha"));
+   right.append(lpEl("strong","lp-kicker","O que vai na ficha"),lead());
    if(!r){right.append(lpEl("p","lp-note","Não foi possível simular com estes valores."));box.append(left,right);return;}
    const e=r.p.estacionamento,grid=lpEl("div","lp-sim-grid"),cell=(k,v,s)=>{const c=lpEl("div","lp-sim-cell");c.append(lpEl("span","",k),lpEl("b","",v),lpEl("small","",s));grid.append(c);};
    cell("Construção",Math.round(r.abc).toLocaleString("pt-PT")+" m²",!r.reduced?(b.lot?"pela regra, em loteamento":"pela regra"):lpSim.touched?.has("pisos")||lpSim.touched?.has("impl")?"cenário seu":"limitada pela implantação assumida");
@@ -7905,6 +7991,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      base.parkWhy=!table?"falha":!m?"varios":base.conc?"":"sem-regra";base.pending=pend;base.key=lpSimKey(inputs);
      if(!lpSim.pisos||base.pisosMax&&lpSim.pisos>base.pisosMax)lpSim.pisos=base.pisosMax||2;
    }
+   if(host){base.sentence=lpSentence(host,inputs?.use);base.state=host.querySelector(".lp-r-verdict strong")?.textContent.trim()||"";}
    lpSim.base=base;lpSimRender();
  }
  // LP_SIM_END
@@ -10318,7 +10405,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  function lpSelectionLabel(c){
    document.getElementById("lp-report-point-help").hidden=!c.point;
-   document.getElementById("lp-report-selection").textContent=(c.point?"Ponto selecionado — ":c.lotOrigin?"Limite municipal · lote "+c.lotOrigin.number+" — ":"Terreno delimitado — ")+c.municipalities.map(titleCase).join(" / ")+(c.pending?" · consulta parcial em curso ("+c.pending+" fontes pendentes)":"");
+   const zs=[...(c.zones||[])].sort((a,b)=>(b.area||0)-(a.area||0)),fr=zs[0]&&typeof lpFrameParts==="function"?lpFrameParts(zs[0].p).join(" › "):"";
+   document.getElementById("lp-report-selection").textContent=(c.point?"Ponto selecionado — ":c.lotOrigin?"Limite municipal · lote "+c.lotOrigin.number+" — ":"Terreno delimitado — ")+c.municipalities.map(titleCase).join(" / ")+(!c.point&&c.total>0?" · "+lpAreaLabel(c.total):"")+(fr?" · "+fr+(zs.length>1?" (zona maior; "+zs.length+" zonas)":""):"")+(c.pending?" · consulta parcial em curso ("+c.pending+" fontes pendentes)":"");
  }
  function lpSyncContext(){
    const c=lpReportCurrent(),host=document.getElementById("lp-report-context-inputs");
