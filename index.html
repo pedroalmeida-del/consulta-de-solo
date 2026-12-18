@@ -2709,7 +2709,7 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
   // Reviewed article references; exact zone matching only, no automatic building capacity.
   const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","moita","odivelas","oeiras","sesimbra","sintra","vila franca de xira"]);
   // A assinatura por concelho liga cada versão do site ao catálogo que foi testado com ela.
-  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"d0f893a8800e6dd67e714d82eba8aa093ff6f1b79802762c6f7ca67585d46e9d","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"063f491cdceb33f1e5a259932a82321b6a64384ea05dd7e014ab6fd014015302","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
+  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"0c8ee51ed3671932658221f414551ec5818fb1546658b45172ee79679e59a77e","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"bc7e9c4432f40fb45f09b1f03cd4b1e54e0d750bc70cc3311ae5ba3897bd86cc","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
   let lpAdditionalRulesPromise=null,lpRuleData=null;
   function lpLoadAdditionalRules(retry=false){
     if(lpAdditionalRulesPromise)return lpAdditionalRulesPromise;
@@ -6994,6 +6994,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(c.pending||c.classificationPending)return "A ficha foi gerada antes do fim da consulta.";
    if(lpCadMismatch(c))return "A área do cadastro difere da área medida.";
    if(c.residuals?.length)return "Uma pequena interseção pode alterar a regra aplicável.";
+   {const b=lpBlockingCover(c);if(b)return b+": o regime em regra proíbe edificar, por isso a ficha não dá o teto da regra. Confirme a exclusão ou o uso admitido antes de contar com área de construção.";}
    if(!c.zones.length||!c.complete)return "Falta confirmar a classificação de toda a seleção.";
    if(c.zones.some(z=>z.versionUnique===false))return "A cartografia devolveu versões ou limites incompatíveis.";
    if(c.zones.length>1)return "Cada zona pode ter regras diferentes. Calcule a área de construção separadamente.";
@@ -8481,7 +8482,21 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  // O cenário só aparece com classificação inequívoca e sem título ou instrumento específico identificado; o resto fica listado como pendente.
  // Servidão ou terreno militar sobre o terreno: nem o cenário aritmético aparece, porque a servidão pode proibir a construção (prova comparativa de 18/12/2026).
+ // REN, RAN ou zona inundável de probabilidade elevada (ou municipal) em pelo menos metade do terreno: o regime em regra proíbe edificar,
+ // por isso nenhum teto da regra aparece até se confirmar a exclusão ou o uso admitido (prova cega de 18/12/2026, regra geral).
+ function lpBlockingCover(ctx){
+   const total=ctx?.point?null:ctx?.total;
+   for(const h of ctx?.hits||[]){
+     if(lpReportKind(h)!=="restriction"||h.d?.renChange||h.d?.linear||lpRenExcluded(h))continue;
+     const l=amlNorm(h.d?.label||""),reserve=/\bren\b|\bran\b/.test(l),flood=/inunda|cheia/.test(l)&&!/1\.?000|100 anos|probabilidade (baixa|media)/.test(l);
+     if(!reserve&&!flood)continue;
+     const s=ctx.point?1:total>0&&Number.isFinite(h.area)?h.area/total:null;
+     if(s!==null&&s>=.5)return reserve?"REN ou RAN em "+Math.round(s*100)+" % do terreno":"Zona inundável em "+Math.round(s*100)+" % do terreno";
+   }
+   return null;
+ }
  function lpRuleTheoryGate(ctx,area,dateConflict,multi=false,theory=null){
+   if(lpBlockingCover(ctx))return null;
    const g=lpInterpretGate(ctx,{area}),hard=/Classificação ou versão|Regra aplicável por identificar|Regras do PDM por confirmar|Interseção residual|Cartografia anterior|Área declarada diverge/;
    const older=(ctx.zones||[]).some(z=>{const v=lpLegalVersion(z.p||{});return !!(v.latest&&v.date&&v.date<v.latest);});   if(dateConflict||lpHierarchy(ctx).suppressPdm||g.reasons.some(x=>hard.test(x)&&!(/Cartografia anterior/.test(x)&&(!older||theory?.cartaMunicipal))&&!(multi&&/Classificação ou versão/.test(x)&&ctx.complete&&ctx.zones.length>1&&!ctx.zones.some(z=>z.versionUnique===false)))||ctx.lotOrigin||ctx.exactLot||ctx.pointLot||(ctx.hits||[]).some(h=>/^militars?$/.test(h.d?.id||"")&&lpReportKind(h)==="restriction"||["instrument","procedure"].includes(lpReportKind(h))&&(["proposedLot","operation","commitment","cession"].includes(h.d?.scope)||(theory?.comReconversao?/licen|\bpip\b|informacao previa/:/augi|licen|\bpip\b|informacao previa|reconvers/).test(amlNorm(h.d?.label||"")))))return null;
    // Unidade operativa, área de reabilitação, AUGI ou procedimento que não suspende o PDM: o teto da regra aparece, com o instrumento à cabeça do que falta confirmar (prova de 18/12/2026).
@@ -10514,6 +10529,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // As fontes do processo precedem as cópias herdadas pelo lote, mesmo se o SIG dos lotes responder primeiro.
    const permitHits=instruments.filter(h=>lpReportIsPermit(h.d)).sort((a,b)=>Number(a.d.id==="plotes")-Number(b.d.id==="plotes")),otherInstruments=instruments.filter(h=>!lpReportIsPermit(h.d));
    if(permitHits.length){renderHits("Alvarás e loteamentos incidentes",permitHits);report.append(lpEl("p","lp-r-small","Confirmar vigência do título e correspondência ao prédio."));}if(otherInstruments.length)renderHits("Outros instrumentos específicos",otherInstruments);renderHits("Condicionantes",restrictions,true);for(const l of lpCoverageLines(lpCoverage(ctx,typeof layers!=="undefined"?layers:[])))report.append(lpEl("p","lp-r-small",l));if(!ctx.point&&restrictions.filter(h=>h.clippedGeometry).length>1){let union=null;try{union=lpRestrictionUnion(await turfLoad(),ctx);}catch{}if(union){const item=lpEl("div","lp-r-item");lpReportTable(item,[["Área com incidências (união"+(union.partial?", parcial":"")+")",m2(union.area)+" ("+fmt(union.area/ctx.total*100)+"%)"],["Área sem estas incidências devolvidas",m2(union.remaining)]]);item.append(lpEl("p","lp-r-small","Não corresponde a área edificável; cada restrição exige análise do regime."));report.append(item);}}if(contextHits.length){renderHits("Enquadramento e procedimentos a acompanhar",contextHits);}
+   // As regras dos planos entram na resposta da reunião: carregam-se antes (sem elas, um plano com zonas parecia não ter regras por resolver).
+   if(lpPlanIds(ctx).length)await lpPlanParamsLoad().catch(()=>null);
    {const m=lpMeeting(ctx,decision);if(m){report.lpMeeting=m;const box=lpEl("div","lp-meeting");box.append(lpEl("strong","","Reunião na Câmara: "+m.label),lpEl("p","lp-r-small",(m.reasons.length?m.reasons.join(" ")+" ":"")+m.text));box.append(lpEl("strong","","Documentos a pedir"));for(const l of lpMeetingDocList(m))box.append(lpEl("p","lp-r-small",l));capacity.append(box);}}
    capacity.append(lpEl("h2","","Capacidade construtiva / programa"));
    if(lpPlanIds(ctx).length){await lpPlanParamsLoad();for(const r of lpPlanRules(ctx)){capacity.append(lpEl("strong","",r.nome+" · regras por zona"));lpReportTable(capacity,lpPlanRuleRows(r));capacity.append(lpEl("p","lp-r-small",lpPlanRuleNote(r)));}
