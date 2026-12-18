@@ -196,11 +196,14 @@ m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'recomendada');
 // Prova cega de 18/12/2026 (regras gerais): núcleo histórico e solo urbanizável recomendam a reunião; uma designação corrente não.
 m=M({zones:[z({designacao_no_plano:'Espaço Central Histórico'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/centro histórico/);
 m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/urbanizável/);
-// Prova cega (lote 2, regra geral): REN/RAN ou cheia de probabilidade elevada em metade do terreno retira o teto da regra; a de 100 e 1000 anos não.
+// Prova cega (lote 2, regra geral): REN/RAN em metade do solo edificável retira o teto da regra; as camadas somam-se; cheias e exclusões não bloqueiam.
 {const T={total:500,limite:'o índice',rows:[]},g=o=>env.ruleTheoryGate(C(o),1000,false,false,T);
-assert.equal(g({hits:[h('renv','REN — área vetorial',1000)]}),null);assert.match(env.capacityReason(C({hits:[h('renv','REN — área vetorial',1000)]}),null),/REN ou RAN em 100 % do terreno: o regime em regra proíbe edificar/);
-assert.equal(g({hits:[h('cheia','Cheias e risco de inundação · ZOEC-II',700)]}),null);assert.equal(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',600)]}),null);
-assert.notEqual(g({hits:[h('ari','Inundação fluvial — 100 anos',1000)]}),null);assert.notEqual(g({hits:[h('ari','Inundação — 1.000 anos (probabilidade baixa)',1000)]}),null);assert.notEqual(g({hits:[h('renv','REN — área vetorial',300)]}),null);}
+assert.equal(g({hits:[h('renv','REN — área vetorial',1000)]}),null);assert.match(env.capacityReason(C({hits:[h('renv','REN — área vetorial',1000)]}),null),/REN ou RAN em 100 % do solo edificável: estes regimes interditam construir/);
+assert.equal(g({hits:[h('renv','REN — área vetorial',300),h('ranv','RAN — área vetorial',300)]}),null);
+assert.notEqual(g({hits:[h('renv','REN — área vetorial',300)]}),null);
+assert.notEqual(g({hits:[h('cheia','Zonas inundáveis',1000)]}),null);assert.notEqual(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',1000)]}),null);
+assert.doesNotMatch(env.capacityReason(C({zones:[z({designacao_no_plano:'Espaço verde'},500),z({},500)],hits:[h('renv','REN — área vetorial',500)]}),null),/REN ou RAN em/);
+assert.equal(g({point:true,total:null,hits:[h('renv','REN — área vetorial',null)]}),null);}
 m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,'recomendada');
 m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
 m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'sim');assert.match(m.reasons[0],/dois concelhos/);

@@ -2709,7 +2709,7 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
   // Reviewed article references; exact zone matching only, no automatic building capacity.
   const lpAdditionalMunicipalities=new Set(["alcochete","almada","amadora","loures","mafra","moita","odivelas","oeiras","sesimbra","sintra","vila franca de xira"]);
   // A assinatura por concelho liga cada versão do site ao catálogo que foi testado com ela.
-  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"0c8ee51ed3671932658221f414551ec5818fb1546658b45172ee79679e59a77e","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"bc7e9c4432f40fb45f09b1f03cd4b1e54e0d750bc70cc3311ae5ba3897bd86cc","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
+  const lpRuleIndex={"alcochete":"c5efa62f06551360126d2f349fc0e462fe8f92c288a63bf1206ed8f25b8ea33a","almada":"049b586f62a8761e82edebb25be51f6775f2666b32e20a1f9cc9e90c3d8b9fb1","amadora":"a4e5cd23c224261f3ba9f588ec184ca23682a1cd759045746a1d4c6c5563ca56","loures":"ab33b3280525af42ea39003a5e27867dd0669db8734ad617cfac690d13f92cc3","mafra":"0c8ee51ed3671932658221f414551ec5818fb1546658b45172ee79679e59a77e","odivelas":"3d912001967e358fd1cef49fb432d8f907485ad0a2fe3b5ffbacbf494e626dd3","oeiras":"022a377e30117eb75fbbe577d79ee73b89c7dc02bec951e263e81223c4a0ba42","sesimbra":"2aa7982ce04544262eaee13ea42a74280cefeefdfb771de1614a9d73b8ba733d","vila franca de xira":"82c090aabd8ff2081c952ec0b7e15597588f3e3477cc9d5141d76a505cd10d91","sintra":"600db0f94070965787ed580bf4302922cd32c8df44252f235cb3215d9a4e9f47","moita":"5bb703691ced6d6a6f6399da3f934d54ee7a764ff4b859a6e55feabd599f9a23"};
   let lpAdditionalRulesPromise=null,lpRuleData=null;
   function lpLoadAdditionalRules(retry=false){
     if(lpAdditionalRulesPromise)return lpAdditionalRulesPromise;
@@ -6994,7 +6994,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(c.pending||c.classificationPending)return "A ficha foi gerada antes do fim da consulta.";
    if(lpCadMismatch(c))return "A área do cadastro difere da área medida.";
    if(c.residuals?.length)return "Uma pequena interseção pode alterar a regra aplicável.";
-   {const b=lpBlockingCover(c);if(b)return b+": o regime em regra proíbe edificar, por isso a ficha não dá o teto da regra. Confirme a exclusão ou o uso admitido antes de contar com área de construção.";}
+   {const b=lpBlockingCover(c);if(b)return b+": estes regimes interditam construir, salvo as exceções da lei (RJREN, art. 20.º; RAN, art. 21.º), por isso a ficha não dá o teto da regra. Confirme a exclusão ou o uso admitido antes de contar com área de construção.";}
    if(!c.zones.length||!c.complete)return "Falta confirmar a classificação de toda a seleção.";
    if(c.zones.some(z=>z.versionUnique===false))return "A cartografia devolveu versões ou limites incompatíveis.";
    if(c.zones.length>1)return "Cada zona pode ter regras diferentes. Calcule a área de construção separadamente.";
@@ -8482,18 +8482,23 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  // O cenário só aparece com classificação inequívoca e sem título ou instrumento específico identificado; o resto fica listado como pendente.
  // Servidão ou terreno militar sobre o terreno: nem o cenário aritmético aparece, porque a servidão pode proibir a construção (prova comparativa de 18/12/2026).
- // REN, RAN ou zona inundável de probabilidade elevada (ou municipal) em pelo menos metade do terreno: o regime em regra proíbe edificar,
- // por isso nenhum teto da regra aparece até se confirmar a exclusão ou o uso admitido (prova cega de 18/12/2026, regra geral).
+ // REN ou RAN em pelo menos metade do solo edificável (ou no ponto): os regimes interditam construir, salvo as exceções legais
+ // (RJREN art. 20.º; RAN art. 21.º), por isso nenhum teto da regra aparece até se confirmar a exclusão ou o uso admitido.
+ // As camadas somam-se (limite superior, do lado da cautela) e medem-se como na reunião: espaços verdes, de proteção e infraestruturas não contam.
+ // As zonas inundáveis ficam fora: em solo urbano o regime é de edificação condicionada (cota, caves), não de interdição geral (auditoria de 18/12/2026).
  function lpBlockingCover(ctx){
-   const total=ctx?.point?null:ctx?.total;
+   const zones=ctx?.zones||[],total=ctx?.point?null:ctx?.total;let sum=0,any=false;
    for(const h of ctx?.hits||[]){
-     if(lpReportKind(h)!=="restriction"||h.d?.renChange||h.d?.linear||lpRenExcluded(h))continue;
-     const l=amlNorm(h.d?.label||""),reserve=/\bren\b|\bran\b/.test(l),flood=/inunda|cheia/.test(l)&&!/1\.?000|100 anos|probabilidade (baixa|media)/.test(l);
-     if(!reserve&&!flood)continue;
-     const s=ctx.point?1:total>0&&Number.isFinite(h.area)?h.area/total:null;
-     if(s!==null&&s>=.5)return reserve?"REN ou RAN em "+Math.round(s*100)+" % do terreno":"Zona inundável em "+Math.round(s*100)+" % do terreno";
+     if(lpReportKind(h)!=="restriction"||h.d?.renChange==="Exclusao"||h.d?.linear||lpRenExcluded(h))continue;
+     if(!/\bren\b|\bran\b/.test(amlNorm(h.d?.label||"")))continue;
+     any=true;if(Number.isFinite(h.area))sum+=h.area;
    }
-   return null;
+   if(!any)return null;
+   if(ctx.point)return "REN ou RAN no ponto escolhido";
+   const bare=z=>/verde|recreio e lazer|protec+ao e enquadramento|infraestrutur|estuario|plano de agua|nao classificad/.test(amlNorm(z.p?.designacao_no_plano||"")),bareArea=zones.filter(bare).reduce((a,z)=>a+(Number.isFinite(z.area)?z.area:0),0),build=total-bareArea;
+   if(!(total>0)||!(build>0))return null;
+   const s=Math.min(1,Math.max(0,sum-bareArea)/build);
+   return s>=.5?"REN ou RAN em "+Math.round(s*100)+" % do solo edificável":null;
  }
  function lpRuleTheoryGate(ctx,area,dateConflict,multi=false,theory=null){
    if(lpBlockingCover(ctx))return null;
