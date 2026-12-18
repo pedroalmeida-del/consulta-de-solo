@@ -9,7 +9,8 @@ const {municipalities} = JSON.parse(await read('data/aml-crus-designation-covera
 const {records} = JSON.parse(await read('data/aml-pdm-ren-source-catalog.json'));
 const metadata = new Set(records.filter(r=>r.type==='REN').map(r=>normalize(r.municipio)));
 const html=await read('index.html');
-const app = JSON.parse(html.match(/const lpRenReview = (\{[^\n]+\});/)[1]);
+// A DGT continua sem polígonos nos concelhos com carta municipal em vetor (lpRenMunicipalVector): contam como «sem registos» na comparação.
+const app = {...JSON.parse(html.match(/const lpRenReview = (\{[^\n]+\});/)[1]),...JSON.parse(html.match(/const lpRenMunicipalVector = (\{[^\n]+\});/)[1])};
 const onlyAreas = JSON.parse(html.match(/const lpRenOnlyAreas = (\{[^\n]+\});/)[1]);
 assert.equal(municipalities.length,18);
 for (const kind of ['areal','linear']) {

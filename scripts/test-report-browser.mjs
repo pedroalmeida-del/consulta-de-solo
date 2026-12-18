@@ -123,12 +123,15 @@ const fixture=String.raw`
  check(map.textContent.includes("Ortofotografia DGT 2025"),"atribuição cartográfica");
  const fallback=await lpReportLocationMap(setCtx,async()=>{throw Error("tile indisponível");});
  check(fallback.textContent.includes("Fotografia aérea DGT indisponível"),"falha de fotografia aérea explícita");
- const loures={...ctx,total:2000,municipalities:["loures"],exactLot:null,hits:[],zones:[{p:{municipio:"loures",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Habitacional de teste"},area:2000,versionUnique:true}],covered:2000};
+ // Loures passou a ter a REN em vetor da Câmara (18/12/2026): a lacuna ensaia-se num concelho fictício sem vetor, com a mesma tabela de teste.
+ lpRenReview["0000"]="simulado";lpRenSources.simulado=["Simulado · carta da REN (ensaio)","https://snit-sgt.dgterritorio.gov.pt/ren"];
+ const loures={...ctx,total:2000,municipalities:["simulado"],exactLot:null,hits:[],zones:[{p:{municipio:"simulado",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Habitacional de teste"},area:2000,versionUnique:true}],covered:2000};
  await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Loteamento"});
- check(root.textContent.includes("REN · sem vetor oficial em Loures. Verifique a carta em vigor."),"lacuna vetorial identificada");
+ check(root.textContent.includes("REN · sem vetor oficial em Simulado. Verifique a carta em vigor."),"lacuna vetorial identificada");
  check(root.textContent.includes("Construção por IUS máximo (loteamento)")&&root.textContent.includes("Com ressalva · REN por confirmar: não sabemos se o terreno está na REN"),"cenário com ressalva expressa quando a REN está por confirmar");
  check(!root.textContent.includes("Sem incidências"),"não excluir REN por consulta vazia");
  // Isolate the arithmetic regression using a fictitious district with the same test table.
+ delete lpRenReview["0000"];delete lpRenSources.simulado;
  const control={...loures,municipalities:["simulado"],zones:loures.zones.map(z=>({...z,p:{...z.p,municipio:"simulado"}}))};
  await lpBuildReport(control,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Loteamento"});
  check(root.textContent.includes("Construção por IUS máximo (loteamento)"),"motor incluído no PDF");

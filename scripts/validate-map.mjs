@@ -313,9 +313,6 @@ assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpu','PU ind
    ["am1",-95641,-101898,-95634,-101914],
    ["am2",-93906,-103899,-93890,-103906],
    ["am3",-96465,-99839,-96453,-99850],
-   ["lo1",-92962,-83967,-92962,-83969],
-   ["lo2",-91411,-94109,-91407,-94111],
-   ["lo3",-84190,-95868,-84188,-95870],
    ["se1",-86748,-136568,-86728,-136545],
    ["se2",-94263,-138335,-94213,-138338],
    ["se3",-87498,-125758,-87488,-125744]
@@ -333,6 +330,8 @@ assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpu','PU ind
    assert.equal(p.get("LAYERS"),"Carta_da_REN_-_"+city[0].toUpperCase()+city.slice(1));
  }
  assert.equal(env.lpReserveCharts({municipalities:["barreiro","alcochete","montijo"]}).length,0);
+ // Loures tem a REN de 2025 em vetor da Câmara (loRen): sem folha de imagem.
+ assert.equal(env.lpReserveCharts({municipalities:["loures"]}).length,0);
  // Dez cruzes de controlo fora do ajuste, centros de píxel em cada recorte SNIT 129/2026.
  // SHA-256 C2.1 9ef4537f131ebaca721cf8d1cc5fa7d7fa89b63806c43c40311b37d83beaf879
  // SHA-256 C3.6 73650db6d20350643fa98eeb137670e5ca4254855b9933004b0df1a4ca6b4e4d
@@ -638,7 +637,7 @@ const residualOnly={...gateBase,residuals:['CRUS · outra classificação']};
 assert(!env.interpretGate(residualOnly,{area:1000}).ok);
 assert.match(env.reportDecision(residualOnly).status,/Viabilidade não determinada/);
 assert.match(env.reportDecision(residualOnly).reasons.join(' '),/Interseção residual/);
-for(const m of ['Alcochete','Amadora','Barreiro','Loures','Montijo','Sesimbra']){
+for(const m of ['Alcochete','Amadora','Barreiro','Montijo','Sesimbra']){
  const noRen={...gateBase,municipalities:['palmela',m]};
  // Sem carta vetorial publicada, o cenário não fica suspenso: passa a ter a ressalva expressa da REN por confirmar (decisão de 17/12/2026).
  for(const g of [env.interpretGate(noRen,{area:1000}),env.interpretGate({...noRen,point:true},{area:1000})]){assert(g.ok);assert(g.caveats.some(x=>/REN por confirmar/.test(x)));}
@@ -668,7 +667,7 @@ assert(env.interpretGate({...rustic,hits:[h('aero','Servidões aeronáuticas')]}
 const low=h('firev','Perigosidade de incêndio rural',{},{tipologia:'Baixa'});
 assert.equal(env.parecer(low,true),'');assert.equal(env.parecer(low,false),null);assert.equal(env.parecer(h('firev','Perigosidade de incêndio rural',{},{tipologia:'Alta'}),true),null);assert.equal(env.parecer(h('firev','Perigosidade de incêndio rural',{},{tipologia:null}),true),null);
 assert(!env.interpretGate({...rustic,hits:[low]},{area:1000}).ok);assert(env.interpretGate({...gateBase,hits:[low]},{area:1000}).ok);
-for(const m of ['Alcochete','Loures','Montijo','Sesimbra']){const r=env.interpretGate({...rustic,municipalities:[m]},{area:1000});assert(!r.ok,m);assert.match(r.reasons.join(' '),/territorial da REN/);assert(!r.caveats.some(x=>/REN/.test(x)));assert.equal(env.ruleTheoryGate({...rustic,municipalities:[m]},1000,false).some(x=>/REN/.test(x)),true);}
+for(const m of ['Alcochete','Montijo','Sesimbra']){const r=env.interpretGate({...rustic,municipalities:[m]},{area:1000});assert(!r.ok,m);assert.match(r.reasons.join(' '),/territorial da REN/);assert(!r.caveats.some(x=>/REN/.test(x)));assert.equal(env.ruleTheoryGate({...rustic,municipalities:[m]},1000,false).some(x=>/REN/.test(x)),true);}
 const d=env.reportDecision({...gateBase,hits:[h('aero','Servidões aeronáuticas'),low]});assert.match(d.status,/Potencial condicionado/);
 assert.match(env.capacityReason({...gateBase,hits:[h('aero','Servidões aeronáuticas'),low]},d),/Falta o parecer ou a autorização da ANAC ou da Força Aérea.*perigosidade de incêndio/);
 assert.match(env.interpretGate({...gateBase,planEdge:['x']},{area:1000}).caveats.join(' '),/Limite de um plano a menos de 2 m/);
@@ -1445,3 +1444,21 @@ for(const mu of c.municipalities){
  assert.ok(al.pontos.every(p=>/^https:\/\/diariodarepublica\.pt\//.test(p[6])));
 }
 console.log(JSON.stringify({status:'passed',plans:b.candidates.length,rules:r.rules.length,engineCases,designationCases,manualMunicipalityChecks:review.municipalities.length,realDocumentCases:review.realDocumentCases.length,inventoryRecords:inventory.length,coverage:out},null,2));
+
+// REN municipal de Loures (18/12/2026): camadas loRen/loRenL, exclusões subtraídas, Loures fora da lista «sem vetor» e vigiado no inventário municipal.
+{
+ const lo=html.slice(html.indexOf('{"id":"loRen",'));const def=JSON.parse(lo.slice(0,lo.indexOf('},\n')+1));
+ assert.deepEqual(def.renExclusionIds,[504]);assert(def.ids.includes(504)&&def.renMunicipal);
+ for(const id of [83,84,85,86,87,88,89,90,91,100,103,105,107,501])assert(def.ids.includes(id),'loRen sem a camada '+id);
+ assert(!def.ids.includes(106)&&!def.ids.includes(93),'106 é incêndio e 93 é RAN');
+ assert.match(html,/const lpRenMunicipalVector = \{"1107":"loures"\};/);
+ assert(!/const lpRenReview = [^\n]*loures/.test(html));
+ const {createRequire}=await import('node:module');let turf=null;try{turf=createRequire(import.meta.url)('@turf/turf');}catch{}
+ if(turf){
+  const minus=new Function(html.slice(html.indexOf(' function lpRenMinus('),html.indexOf(' function clipUnion('))+'return lpRenMinus;')();
+  const sq=(x0,y0,x1,y1)=>turf.polygon([[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]);
+  const ren=sq(-9.2,38.8,-9.199,38.801),ex=sq(-9.2,38.8,-9.1995,38.801);
+  const r=minus(turf,ren,ex);assert(Math.abs(turf.area(r)/turf.area(ren)-.5)<.01,'metade excluída');
+  assert.equal(minus(turf,ex,ren),null,'tudo excluído');
+ }else console.log('validate-map: @turf/turf indisponível; diferença da REN municipal não testada.');
+}

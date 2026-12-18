@@ -360,10 +360,10 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert(await page.locator('.leaflet-amlOverlay-pane path').count()<drawn);
   }
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
-  const gap = ['alcochete','amadora','barreiro','loures','montijo','sesimbra'].includes(fixture.municipio);
+  const gap = ['alcochete','amadora','barreiro','montijo','sesimbra'].includes(fixture.municipio);
   const warning = 'REN · sem vetor oficial';
   // O ponto 18153 fica fora da janela da peça 828. Em 18224 testamos as duas folhas.
-  const sheets=({amadora:1,loures:1,sesimbra:1})[fixture.municipio]??0;
+  const sheets=({amadora:1,sesimbra:1})[fixture.municipio]??0;
   const ranGap=['lisboa','amadora'].includes(fixture.municipio);
   for(const scope of [page.locator('#lp-pq-findings'),report]){
     assert.equal((await scope.innerText()).includes('RAN · sem vetor oficial'),ranGap);
@@ -652,16 +652,17 @@ async function verifyRen(harness) {
 
 async function verifyReserveSheet({page,select}){
   // Projeção simulada e imagem sintética. Os nove controlos em ortofoto são independentes deste ensaio.
-  const source=fixtures.find(f=>f.municipio==='loures');
+  // Loures passou a ter a REN em vetor da Câmara (18/12/2026): a folha de imagem ensaia-se em Sesimbra.
+  const source=fixtures.find(f=>f.municipio==='sesimbra');
   const proj='**/proj4@2.15.0/dist/proj4.js',wms='https://servicos.dgterritorio.pt/SDISNITWMSREN_*/service.svc/get?*';
   const image=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=800;c.height=470;return c.toDataURL();});
-  const project=r=>r.fulfill({contentType:'text/javascript',body:'window.proj4=(_f,_t,p)=>p||{forward:([x,y])=>[-93000+100000*(x-('+source.pt[0]+')),-84000+100000*(y-('+source.pt[1]+'))]}'});
+  const project=r=>r.fulfill({contentType:'text/javascript',body:'window.proj4=(_f,_t,p)=>p||{forward:([x,y])=>[-86000+100000*(x-('+source.pt[0]+')),-130000+100000*(y-('+source.pt[1]+'))]}'});
   let calls=0;
   const draw=r=>{
     const params=new URL(r.request().url()).searchParams;
-    assert.equal(params.get('LAYERS'),'Carta_da_REN_-_Loures');
+    assert.equal(params.get('LAYERS'),'Carta_da_REN_-_Sesimbra');
     assert.equal(params.get('CRS'),'EPSG:3763');
-    assert.deepEqual(params.get('BBOX').split(',').map(Number),calls===2?[-93799,-84470,-92199,-83530]:[-93800,-84470,-92200,-83530]);
+    assert.deepEqual(params.get('BBOX').split(',').map(Number),calls===2?[-86799,-130470,-85199,-129530]:[-86800,-130470,-85200,-129530]);
     return ++calls===1?r.fulfill({status:503,body:'temporário'}):r.fulfill({contentType:'image/png',body:Buffer.from(image.split(',')[1],'base64')});
   };
   await page.route(proj,project);await page.route(wms,draw);
@@ -671,7 +672,7 @@ async function verifyReserveSheet({page,select}){
     await preview(page);
     assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
     assert.equal((await pdf.innerText()).includes("Não foi possível abrir a imagem agora."),failed);
-    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem vetor oficial'}).locator('a[href$="REN1107_642025.jpg"]').count(),1);
+    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem vetor oficial'}).locator('a[href$="REN1511_262020_A1.jpg"]').count(),1);
     assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado/);
     await closeDialogs(page);
   };
@@ -695,7 +696,7 @@ async function verifyReserveSheet({page,select}){
     await card.locator('.lp-area-split').waitFor();
     await card.locator('.lp-coverage>summary').click();
     await card.getByText('Confirmar a carta da REN',{exact:true}).click();
-    await card.getByText('Localizar terreno · Loures · 2025',{exact:true}).click();
+    await card.getByText('Localizar terreno · Sesimbra · alteração de 2020',{exact:true}).click();
     await card.locator('.lp-lx-locator canvas').waitFor();
     assert.equal(calls,3);
   }finally{await closeDialogs(page);await page.unroute(wms,draw);await page.unroute(proj,project);await page.reload({waitUntil:'domcontentloaded'});}
@@ -1703,7 +1704,7 @@ async function verifyLandSummary({page,state}){
     assert.match(await card.locator('.lp-potential').innerText(),/POTENCIAL MÁXIMO PELA REGRA/i);
     assert.match(await card.locator('.lp-conds').innerText(),/CONDICIONANTES/i);
     assert.match(await card.locator('.lp-meet > summary').innerText(),/^Reunião na câmara: (sim|recomendada|não é preciso|por confirmar)/);
-    assert.equal(await card.locator('.lp-land-actions button').innerText(),'Simular e gerar a ficha PDF');
+    assert.equal(await card.locator('.lp-land-actions button').innerText(),'Ver ficha completa e PDF');
     assert.equal(await page.locator('#lp-report-dialog').evaluate(d=>d.open),false);
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:844});
@@ -3353,7 +3354,6 @@ async function verifyLouresAccess({page,select,state}){
     await preview(page);
     const pdf=page.locator('#lp-preview-content');
     assert.match(await pdf.innerText(),notice);
-    assert(await pdf.locator('a[href$="1107_PLANTA_TEMA_7t7oqati.zip"]').count());
     assert.doesNotMatch(await pdf.innerText(),/7[ .\u202f]?666,67|6[ .\u202f]?279,32/);
     await closeDialogs(page);
     state.renFeature={...feature(sample),geometry:null};
