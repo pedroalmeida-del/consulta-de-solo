@@ -3575,6 +3575,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  {"id":"loRenEx","group":"Loures","label":"REN · exclusão municipal","source":"Município de Loures · carta de condicionantes 2025","type":"arc","url":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer","ids":[504],"color":"#984500","min":13,"manualOnly":false,"renChange":"Exclusao","documentUrl":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer/504","outFields":"OBJECTID,Exclusao,Publ_DR"},
  {"id":"loRenIn","group":"Loures","label":"REN · inclusão municipal","source":"Município de Loures · carta de condicionantes 2025","type":"arc","url":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer","ids":[515],"color":"#046457","min":13,"manualOnly":false,"renChange":"Inclusa","documentUrl":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer/515","outFields":"OBJECTID,Inclusa,Publ_DR"},
  {"id":"loRenRe","group":"Loures","label":"REN · reintegração municipal","source":"Município de Loures · carta de condicionantes 2025","type":"arc","url":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer","ids":[516],"color":"#4d3896","min":13,"manualOnly":false,"renChange":"Reintegrac","documentUrl":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer/516","outFields":"OBJECTID,Reintegrac,Publ_DR"},
+{"id":"loRen","group":"Loures","label":"REN — carta municipal de 2025","source":"Câmara Municipal de Loures · carta da REN de 2025 (Aviso 30872/2025/2, depósito SNIT 64/2025), serviço público","type":"arc","url":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer","ids":[83,84,85,86,87,88,89,90,91,100,103,105,107,501,504],"renExclusionIds":[504],"renMunicipal":true,"color":"#178d79","min":13,"manualOnly":false,"documentUrl":"https://diariodarepublica.pt/dr/detalhe/aviso/30872-2025-989596130","outFields":"*"},
+{"id":"loRenL","linear":true,"renMunicipal":true,"group":"Loures","label":"REN — cursos de água (domínio hídrico), carta municipal de 2025","source":"Câmara Municipal de Loures · carta da REN de 2025 (Aviso 30872/2025/2, depósito SNIT 64/2025), serviço público","type":"arc","url":"https://geoweb1.cm-loures.pt/arcgis/rest/services/Publica/PDM_Condicionantes_2025_WMS/MapServer","ids":[104],"color":"#006c95","min":13,"manualOnly":false,"documentUrl":"https://diariodarepublica.pt/dr/detalhe/aviso/30872-2025-989596130","outFields":"OBJECTID,tipologia"},
  {"id":"ppmot","group":"Palmela","label":"Limites PMOT em vigor — segundo a fonte","source":"Câmara Municipal de Palmela","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[5],"color":"#713dad","min":12},
  {"id":"pparu","group":"Palmela","label":"ARU","source":"Câmara Municipal de Palmela","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/PlantasLocalizacao/MapServer","ids":[0],"color":"#cc842b","min":12},
  {"id":"plot","group":"Palmela","label":"Processos de loteamento — alvarás e plantas","source":"Câmara Municipal de Palmela · REST público validado","type":"arc","url":"https://geoportal.cm-palmela.pt/arcgis/rest/services/GestaoUrbanistica/MapServer","ids":[0],"color":"#776043","min":14,"scope":"operation","outFields":"objectid,nprocesso,anoentrada,areaimplprop,usodominante,sitproc,numlotes,areatotallotes,numtotalfogos,numalvara,dataalvara,docalvara,plantasintesedwf,plantasintesepdf,cedencias,alteracoes,desgrafico,elemgraficos,obs,metadados"},
@@ -3643,7 +3645,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const layerKeys=new Map([
    ["agua",["#0062be",null]],["firev",["#c20d40","10 7"]],["mcap",["#58109c","0.1 13"]],
    ["loRenEx",["#984500","7 5"]],["loRenIn",["#046457",null]],["loRenRe",["#4d3896","9 4 2 4"]],
-   ["renv",["#00705a",null]],["renl",["#005774","8 5 1 5"]],["ranv",["#965500","12 5 3 5"]]
+   ["renv",["#00705a",null]],["renl",["#005774","8 5 1 5"]],["loRen",["#00705a",null]],["loRenL",["#005774","8 5 1 5"]],["ranv",["#965500","12 5 3 5"]]
  ]);
  const strokes=[null,"10 7","1 6","9 5 1 5","16 6","4 6"],colorCounts=new Map();
  for(const d of layers){
@@ -3879,12 +3881,17 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
      }).map(f=>{if(s.d.renChange)return lpRenProps(f,s.d,type==="esriGeometryPoint"?geom.split(",").map(Number):null);if(!s.d.fieldMap)return f;const src=f.properties||{},out={};for(const [k,v] of Object.entries(src))if(s.d.fieldMap[k])out[s.d.fieldMap[k]]=v;return {...f,properties:out};});
      // Um servidor que ignore o filtro ou omita geometrias não pode atestar ausência de incidência.
      const cultural=s.d.id==="mcult"?j.features.filter(f=>!f.geometry?.type).map(f=>f.properties||{}):[];
-     return {features,cultural,mirror:j.lpMirror||null,confirm:j.lpConfirm,limited:!!s.d.renChange&&features.some(f=>!f.properties.codigo||!f.properties.diploma)||features.length!==j.features.length||!!j.exceededTransferLimit||!!j.properties?.exceededTransferLimit||!j.lpMirror&&j.features.length>=1000};
+     // Carta municipal da REN (Loures 2025): as exclusões vêm sobrepostas às tipologias (99,7 % dentro, conferido com o SNIT a 18/12/2026) e subtraem-se.
+     // Ficam fora das features (não se desenham nem se listam: a camada de exclusões já as mostra) e servem só para subtrair.
+     const exclusion=!!s.d.renExclusionIds?.includes(Number(id));
+     return {features:exclusion?[]:features,exclusions:exclusion?features:[],cultural,mirror:j.lpMirror||null,confirm:j.lpConfirm,limited:!!s.d.renChange&&features.some(f=>!f.properties.codigo||!f.properties.diploma)||features.length!==j.features.length||!!j.exceededTransferLimit||!!j.properties?.exceededTransferLimit||!j.lpMirror&&j.features.length>=1000};
    }));
    if(signal?.aborted)throw new DOMException("Cancelado","AbortError");
    const data=settled.filter(x=>x.status==="fulfilled").map(x=>x.value);
    if(!data.length)throw settled[0]?.reason||Error("Sem resposta vetorial");
-   return {cultural:data.flatMap(x=>x.cultural),features:data.flatMap(x=>x.features),mirror:data.find(x=>x.mirror)?.mirror||null,confirm:data.some(x=>x.confirm)?Promise.all(data.map(x=>x.confirm)).then(v=>!v.includes(false)):null,limited:data.length!==ids.length||data.some(x=>x.limited)};
+   const exclusions=data.flatMap(x=>x.exclusions||[]);
+   // Um ponto dentro de uma exclusão não está na REN da carta municipal.
+   return {cultural:data.flatMap(x=>x.cultural),features:type==="esriGeometryPoint"&&exclusions.length?[]:data.flatMap(x=>x.features),exclusions,mirror:data.find(x=>x.mirror)?.mirror||null,confirm:data.some(x=>x.confirm)?Promise.all(data.map(x=>x.confirm)).then(v=>!v.includes(false)):null,limited:data.length!==ids.length||data.some(x=>x.limited)};
  }
  let lpProjPromise=null;
  function lpProjLoad(){
@@ -3995,7 +4002,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // Botão do mapa principal: alterna entre o mapa base e a ortofotografia da DGT (a mesma camada da lista, sem chave nem custo).
  if(state.orto){const C=L.Control.extend({options:{position:"topleft"},onAdd(){const b=L.DomUtil.create("button","lp-sat-toggle");b.type="button";b.id="lp-sat-toggle";const sync=()=>{const on=state.orto.box.checked;b.textContent=on?"Mapa":"Satélite";b.setAttribute("aria-pressed",String(on));b.title=on?"Voltar ao mapa base":"Ver a ortofotografia da DGT de 2025";window.lpZoneSat?.(on);};b.style.cssText="padding:6px 10px;border:1px solid #9aa5a3;border-radius:6px;background:#fff;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)";L.DomEvent.disableClickPropagation(b);b.addEventListener("click",()=>{state.orto.box.checked=!state.orto.box.checked;state.orto.box.dispatchEvent(new Event("change",{bubbles:true}));sync();});state.orto.box.addEventListener("change",sync);sync();return b;}});map.addControl(new C());}
  groupTitle("Cobertura municipal adicional");
- const note=document.createElement("p");note.className="aml-note";note.textContent="AML: 18 concelhos com consulta CRUS e documentação municipal. A cobertura vetorial é desigual. Palmela, Seixal, Lisboa e Loures incluem serviços públicos com consultas testadas; em Loures, as cartas municipais disponíveis não asseguram cobertura integral da REN. Almada tem WFS vetorial testado em EPSG:3763 e Sintra limites atualizados de PP/PU. Odivelas e Oeiras têm fontes a validar. Nenhuma lista é uma confirmação de cobertura urbanística integral.";currentGroup.append(note);
+ const note=document.createElement("p");note.className="aml-note";note.textContent="AML: 18 concelhos com consulta CRUS e documentação municipal. A cobertura vetorial é desigual. Palmela, Seixal, Lisboa e Loures incluem serviços públicos com consultas testadas; em Loures, a REN vem da carta municipal de 2025 (igual ao depósito SNIT 64/2025). Almada tem WFS vetorial testado em EPSG:3763 e Sintra limites atualizados de PP/PU. Odivelas e Oeiras têm fontes a validar. Nenhuma lista é uma confirmação de cobertura urbanística integral.";currentGroup.append(note);
  const lpMunicipalAudit={"alcochete":"Instrumentos municipais identificados; REST exige autenticação. Incidência automática por confirmar.","almada":"ARU e zona de pressão urbanística testadas no navegador; AUGI/loteamentos confirmados na fonte, validação visual a concluir.","amadora":"Catálogo e documentação identificados; serviço vetorial municipal não confirmado.","barreiro":"Documentação municipal e SNIG; serviço municipal sem resposta na verificação.","cascais":"AUGI em dados abertos; outros instrumentos têm lacunas de cobertura vetorial.","lisboa":"Camadas municipais de planos e operações urbanísticas; confirmar cobertura e vigência por instrumento.","loures":"Camadas municipais de planeamento identificadas; cobertura não exaustiva.","mafra":"Serviço municipal com PDM e POC identificado; unidades de execução por confirmar geometricamente.","moita":"Metadados SNIG de PDM, REN e CRUS; não identificámos PU/PP no catálogo consultado.","montijo":"ARU e cedências: consulta de atributos confirmada, incluindo processos e referências documentais; validação visual a concluir.","odivelas":"Documentação identificada; serviço municipal sem resposta na verificação.","oeiras":"Fontes GeoJSON indisponíveis (HTTP 517 na verificação); consulta manual disponível.","palmela":"Loteamentos e lotes testados; PIP e licenças de construção em consulta opcional, validade a confirmar.","seixal":"UE e UOPG com designação e código confirmados; camadas de loteamentos e AUGI configuradas.","sesimbra":"Documentação identificada; serviço vetorial municipal não confirmado.","setubal":"Documentação e catálogo identificados; geoportal sem resposta utilizável na verificação.","sintra":"Fontes públicas de PP/PU e suspensão parcial configuradas; serviço UE exige autenticação.","vila franca de xira":"Catálogo documental municipal; serviço vetorial específico ainda não confirmado."};
  const coverage=lpDetail("Cobertura dos 18 municípios","lp-layer-group");coverage.append(lpEl("p","lp-note","Versão da consulta: 15/12/2026 · triagem jurídica documental e correção do PDM de Sintra."));const coverageTable=lpEl("div","lp-coverage-grid");const municipalNames=Object.keys(cities).sort((a,b)=>a.localeCompare(b,"pt"));for(const name of municipalNames){const cell=lpEl("div","lp-coverage-cell");const configured=layers.filter(d=>d.group===name);const testedIds=new Set(["plot","plotes","pcanlotes","pcanue","pbacue","pimplant","slot","saugi","lpp","lpu","laru","laugi","louopg","losuopg","almAru","almAugi","almZpu","snpp","snpu","snSusp","maru","mced","sue","suopg","pPip"]);const tested=configured.filter(d=>testedIds.has(d.id)).length;cell.append(lpEl("strong","",name),lpEl("small","",configured.length?configured.length+" camadas configuradas"+(tested?" · "+tested+" com consulta ou esquema testado":" · validação a completar"):"Documentação disponível · integração vetorial municipal por confirmar"));cell.append(lpEl("p","lp-note",lpMunicipalAudit[amlNorm(name)]||"Validação em curso."));const list=amlDocs[amlNorm(name)]||[];if(list.length){let more=lpDetail("Documentos oficiais","lp-more");list.forEach(([label,url])=>amlLink(more,label,url));cell.append(more);}coverageTable.append(cell);}coverage.append(lpEl("p","lp-note","Todos os concelhos têm CRUS e acesso às condicionantes nacionais. A contagem indica configuração, não cobertura exaustiva ou validação jurídica."),coverageTable);root.append(coverage);
  const filter=document.getElementById("lp-layer-filter");filter.oninput=()=>{let q=amlNorm(filter.value);for(const [name,group] of layerGroups){let n=0;for(const row of group.querySelectorAll(".aml-layer")){row.hidden=!!q&&!amlNorm(name+" "+row.textContent).includes(q);if(!row.hidden)n++;}group.hidden=!!q&&!n&&!amlNorm(name).includes(q);if(q&&n)group.open=true;}};
@@ -4176,7 +4183,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    const box=v.ring.getBounds().pad(.01).toBBoxString();
    const sources=[{d:{id:"crus",type:"ogc",label:"Classificação do solo",url:sourceDGT+"crus/items"}},...Object.values(state).filter(({d})=>
      !d.manualOnly&&!d.base&&!d.visualOnly&&["ogc","local","wfs","arc","arcDiscover"].includes(d.type)&&
-     (["renv","renl","ranv","augiDgt","flood20","flood100f","flood100c","flood1000"].includes(d.id)||
+     (["renv","renl","ranv","augiDgt","flood20","flood100f","flood100c","flood1000"].includes(d.id)||d.renMunicipal&&v.municipalities.includes(amlNorm(d.group))||
        (v.municipalities.includes(amlNorm(d.group))&&lpRegimeSensitive(d)&&!String(d.url).includes("geoportal.cm-palmela.pt"))))];
    const progress=lpEl("p","lp-note","A procurar até "+radius+" m…"),rows=[],limited=[];
    v.output.append(progress);
@@ -4616,6 +4623,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  const fmtArea=n=>Math.round(n).toLocaleString("pt-PT")+" m²";
  function areaLine(title,info){const div=hitRow(title,info);areaOut.append(div);return div;}
  function polyFeatures(features){return features.filter(f=>f.geometry&&["Polygon","MultiPolygon"].includes(f.geometry.type));}
+ // Diferença de duas áreas já recortadas ao terreno (REN municipal menos exclusões). null quando não sobra nada.
+ function lpRenMinus(t,g,ex){return t.difference(t.featureCollection([g,ex]));}
  function clipUnion(t,parcel,features,contributors=null,ren=false){
    const cuts=[];
    for(const f of polyFeatures(features)){
@@ -4652,8 +4661,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
  // Measure only complete areal layers against disjoint CRUS cuts. Never infer buildable area by subtraction.
  function lpZoneReserves(t,c){
    if(c.zones.length<2||!lpSplitReady(c))return;
-   for(const [id,name] of [["ranv","RAN"],["renv","REN"]]){
-     const hit=c.hits.find(h=>h.d.id===id);
+   for(const [id,name] of [["ranv","RAN"],["renv","REN"],["renMunicipal","REN"]]){
+     const hit=c.hits.find(h=>h.d.id===id||id==="renMunicipal"&&h.d.renMunicipal);
      if(!hit?.clippedGeometry||hit.limited||!(hit.area>.01))continue;
      try{
        const parts=c.zones.map(z=>{
@@ -4993,7 +5002,9 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       if(data.features.length&&!polyFeatures(data.features).length){areaUnavailable++;row.replaceWith(hitRow(s.d.label,"Sem geometria de área calculável."));return;}
       const contributors=s.d.scope==="lot"||["plot","lpp","lpu","firev"].includes(s.d.id)||s.d.renChange?[]:null;
       // A área de exclusão não soma à da REN: só conta sozinha se nenhuma REN tocar o terreno.
-      const ren=s.d.id==="renv"?data.features.filter(f=>!f.properties?.lpExclusao):data.features,g=(ren.length<data.features.length&&clipUnion(t,parcel,ren,contributors))||clipUnion(t,parcel,data.features,contributors,!!s.d.renChange);
+      const ren=s.d.id==="renv"?data.features.filter(f=>!f.properties?.lpExclusao):data.features;let g=(ren.length<data.features.length&&clipUnion(t,parcel,ren,contributors))||clipUnion(t,parcel,data.features,contributors,!!s.d.renChange);
+      // Carta municipal da REN: tipologias menos exclusões (a exclusão conta à parte, na camada de exclusões, como «Fora»). Se a subtração falhar, fica parcial com a área sem desconto.
+      if(s.d.renMunicipal&&g&&data.exclusions?.length){const ex=clipUnion(t,parcel,data.exclusions);if(ex){try{g=lpRenMinus(t,g,ex);}catch{data.limited=true;}}}
       // Um vizinho com sobreposição residual (até 0,01 m²) não torna o limite num conjunto de vários lotes.
       if(contributors&&s.d.scope==="lot"&&contributors.length>1){const cuts=contributors.map(f=>{try{const c=clipUnion(t,parcel,[f]);return c?t.area(c):0;}catch{return 1;}});if(cuts.some(a=>a>.01)){const keep=contributors.filter((f,k)=>cuts[k]>.01);contributors.length=0;contributors.push(...keep);}}
       const features=contributors??data.features.filter(f=>f.geometry&&t.booleanIntersects(parcel,f));
@@ -5739,7 +5750,7 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
    return [...out].slice(0,2).join("; ")+(out.size>2?" +"+(out.size-2):"");
  }
  const lpHitLabel=(d,fs)=>lpRenExcluded({d,features:fs})?"Área excluída da REN":d.label;
- const lpRenExcluded=h=>h?.d?.id==="renv"&&!!h.features?.length&&h.features.every(f=>f.properties?.lpExclusao);
+  const lpRenExcluded=h=>h?.d?.id==="renv"&&!!h.features?.length&&h.features.every(f=>f.properties?.lpExclusao);
  function lpReportKind(h){const id=h.d.id||"",label=amlNorm(h.d.label);if(h.d.renChange==="Exclusao"||lpRenExcluded(h))return "context";// Loures, PDM 2023, art. 185.º, n.º 2: até haver PU, PP ou unidade de execução, as operações regem-se pela qualificação do espaço. A UOPG/SUOPG é contexto.
 if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto","maPdm"].includes(id)||h.d.base||h.d.visualOnly)return "omit";if(/medidas preventivas|suspens/.test(label))return "restriction";if(/em elaboracao|em preparacao|nao eficaz|revogad/.test(label))return "procedure";if(/^(?:aru\b|aru \/ oru)|zona[s]? de pressao urbanistica|^poc — area de intervencao/.test(label))return "context";if(h.planning||lpRegimeSensitive(h.d)||/\bpip\b|licencas? de construcao|outros igt/.test(label))return "instrument";return "restriction";}
  // Fontes secundárias: condicionantes e levantamentos nacionais cuja incidência nunca dá pior do que «Potencial condicionado»
@@ -5774,7 +5785,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  }
  // Reproduzir com node scripts/audit-ren-aml.mjs. A presença de registos não prova cobertura integral.
  const lpRanReview = {"1106":"lisboa","1115":"amadora"};
- const lpRenReview = {"1502":"alcochete","1115":"amadora","1504":"barreiro","1107":"loures","1507":"montijo","1511":"sesimbra"};
+ // Loures saiu a 18/12/2026: a carta da REN de 2025 entra como vetor da Câmara (loRen, loRenL), igual ao depósito SNIT 64/2025.
+ const lpRenReview = {"1502":"alcochete","1115":"amadora","1504":"barreiro","1507":"montijo","1511":"sesimbra"};
+ // Concelhos sem polígonos da REN na DGT mas com a carta em vigor em vetor municipal, conferida com o depósito SNIT (Loures: 64/2025, 18/12/2026).
+ const lpRenMunicipalVector = {"1107":"loures"};
  const lpRenOnlyAreas = {"1106":"lisboa","1508":"palmela","1512":"setubal","1111":"sintra","1114":"vila franca de xira"};
  const lpRenSources = {
    alcochete:["Alcochete · PP do Passil, artigo 32.º · referência local à planta do PDM","https://diariodarepublica.pt/dr/detalhe/aviso/26638-2026-1186534832"],
@@ -6679,8 +6693,10 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        ["Sintra · correção de 2025","https://diariodarepublica.pt/dr/detalhe/despacho/3993-2025-913037364"]);
    }
    if(lpRenMunicipalities(ctx,lpRenReview).includes("loures")&&!lpCasalDosReis(ctx))sources.push(["Loures · vetores SNIT para conferir (ZIP)","https://snit-sgt.dgterritorio.gov.pt/SNIT/Ficheiros/AcessoSimples/1107_PLANTA_TEMA_7t7oqati.zip"]);
+   // Carta municipal da REN em vetor (Loures 2025): o ato publicado de cada camada com ocorrência.
+   for(const h of (ctx.hits||[]).filter(h=>h.d.renMunicipal&&h.d.documentUrl)){const link=[titleCase(h.d.group)+" · carta da REN em vigor (Aviso 30872/2025/2)",h.d.documentUrl];if(!sources.some(([,u])=>u===link[1]))sources.push(link);}
    if(sources.length)sources.push(["SNIT · consultar registo e alterações da REN","https://snit-sgt.dgterritorio.gov.pt/ren"]);
-   if(sources.length||lpRenLineNote(ctx)||ctx.hits?.some(h=>["renv","renl"].includes(h.d.id))){
+   if(sources.length||lpRenLineNote(ctx)||ctx.hits?.some(h=>["renv","renl"].includes(h.d.id)||h.d.renMunicipal)){
      sources.unshift(["Geoportal SNIT · consultar carta georreferenciada","https://snit-mais.dgterritorio.gov.pt/PortalSNIT/"]);
      sources.push(lpRenExtract);
    }

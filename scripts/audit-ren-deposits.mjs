@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const host='https://snit-sgt.dgterritorio.gov.pt';
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const inventory=key=>JSON.parse(html.match(new RegExp('const '+key+' = (.*);'))[1]);
-const names={...inventory('lpRenReview'),...inventory('lpRenOnlyAreas')};
+const names={...inventory('lpRenReview'),...inventory('lpRenOnlyAreas'),...inventory('lpRenMunicipalVector')};
 const verify=process.argv.includes('--verify');
 const requested=process.argv.slice(2).filter(s=>s!=='--verify');
 const ids=requested.length?[...new Set(requested)]:Object.keys(names);
