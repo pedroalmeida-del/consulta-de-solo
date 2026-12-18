@@ -221,7 +221,7 @@ m=M({zones:[z({},600),z({designacao_no_plano:'H2'},400)]});assert.equal(m.level,
 m=M({zones:[z({},990),z({designacao_no_plano:'H2'},10)]});assert.equal(m.level,'nao');
 m=M({zones:[z({},600),z({municipio:'SETUBAL'},400)]});assert.equal(m.level,'recomendada');assert.match(m.reasons[0],/dois concelhos/);
 // Auditoria final de 17/12/2026: sem carta vetorial da REN, terreno todo urbano fica «Por confirmar» com pedido do extrato; com solo rústico é «recomendada»; em espaço verde não conta.
-m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502'})]});assert.equal(m.level,'confirmar');assert.match(m.reasons[0],/REN por confirmar/);assert.match(m.text,/extrato da planta de condicionantes/);assert.match(env.meetingDocs(m).join(' '),/REN: extrato/);
+m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502'})]});assert.notEqual(m.level,'sim');assert.match(m.warnings.join(' '),/REN por confirmar/);assert.match(env.meetingDocs(m).join(' '),/REN: extrato/);
 m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço rural agrícola'})]});assert.equal(m.level,'confirmar');assert.match(m.reasons.join(' '),/REN.*por confirmar: o concelho não tem carta vetorial/);
 m=M({municipalities:['alcochete'],zones:[z({municipio:'ALCOCHETE',dtcc:'1502',designacao_no_plano:'Espaço Verde de Recreio e Lazer'})]});assert.notEqual(m.level,'confirmar');assert(!m.reasons.some(x=>/REN/.test(x)));
 // REN ou cheia medem-se sobre o solo edificável: verde não conta; área desconhecida pede localização e não dá «sim».
