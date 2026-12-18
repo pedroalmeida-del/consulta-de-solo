@@ -4647,9 +4647,9 @@ async function verifyPointNavigation({page,select}){
       assert.equal(await local.count(),1);
       assert(await local.evaluate(el=>{
         const box=el.getBoundingClientRect();
-        return box.bottom<=document.querySelector('.lp-toolbar .lp-mini-label').getBoundingClientRect().top
-          && box.bottom<=document.querySelector('#lp-point-quick').getBoundingClientRect().top;
-      }),'As camadas devem ficar antes da localização');
+        // Desde 18/12 o resultado vem primeiro e as camadas do local logo a seguir.
+        return box.top>=document.querySelector('#lp-point-quick').getBoundingClientRect().bottom-1;
+      }),'As camadas devem ficar depois do resultado');
       await page.locator('#lp-open-layers').click();
       assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
       assert(await local.locator('#lp-zone-toggle').isVisible());

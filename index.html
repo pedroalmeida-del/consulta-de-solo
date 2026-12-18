@@ -681,7 +681,27 @@
 .lp-theory-row span{color:#625850}
 .lp-theory-row b{white-space:nowrap}</style>
 <style>#lp-pq-zone{display:grid;gap:3px;font-size:12px;color:#625850}#lp-pq-zone b{font-weight:600}.lp-point-quick:not([hidden])~#out>.pad>.muni,.lp-point-quick:not([hidden])~#out>.pad>.klass,.lp-point-quick:not([hidden])~#out>.pad>.kat,.lp-point-quick:not([hidden])~#out>.pad>.desig{display:none}.lp-pq-area-suggest{font:inherit;font-size:11px;padding:5px 8px;border:1px solid #d5c6b8;border-radius:6px;background:#fff;color:#934d34;cursor:pointer}</style>
-<style>a.lp-article-link,a.lp-legal-document{display:inline;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px} .lp-article-link{text-decoration-thickness:1px}.lp-article-link.lp-article-fallback{text-decoration-style:dashed!important}.lp-legal-document{font:inherit;text-decoration:underline;text-underline-offset:2px;color:inherit}#aml-print .lp-article-link,#lp-preview-content .lp-article-link,#aml-print .lp-legal-document,#lp-preview-content .lp-legal-document{color:#245b79;text-decoration:underline}</style></head>
+<style>a.lp-article-link,a.lp-legal-document{display:inline;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px} .lp-article-link{text-decoration-thickness:1px}.lp-article-link.lp-article-fallback{text-decoration-style:dashed!important}.lp-legal-document{font:inherit;text-decoration:underline;text-underline-offset:2px;color:inherit}#aml-print .lp-article-link,#lp-preview-content .lp-article-link,#aml-print .lp-legal-document,#lp-preview-content .lp-legal-document{color:#245b79;text-decoration:underline}</style><style>
+/* Ecrã 18/12: o resultado vem primeiro, a pesquisa fica compacta por cima e as ferramentas descem. */
+@media(min-width:1201px){.panel{flex-basis:520px;width:520px}}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) .lp-toolbar{display:contents}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) .lp-toolbar>*{margin-left:16px;margin-right:16px}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) .lp-toolbar>.lp-mini-label{display:none}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #aml-address-search{order:-10;margin-top:12px}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #aml-address-results{order:-9}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #lp-cad-offer{order:-8}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #lp-nav{order:-7}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #aml-area-results,.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #lp-point-quick,.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #out{order:-6}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) #lp-local{order:-5;margin-top:10px}
+.panel:is(:has(#lp-point-quick:not([hidden])),:has(#aml-area-results:not(:empty))) .lp-quick{order:-4;margin-top:6px}
+.lp-hero-list{list-style:none;margin:4px auto 14px;padding:0;max-width:400px;text-align:left;display:grid;gap:8px}
+.lp-hero-list li{display:grid;gap:1px;padding:9px 12px;border:1px solid #ebe3da;border-radius:10px;background:#fff}
+.lp-hero-list b{font-size:14px;color:#232323}.lp-hero-list span{font-size:12.5px;color:#6b625b;line-height:1.4}
+.lp-hero-ex{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:14px 0 10px}
+.lp-hero-ex span{font-size:12.5px;color:#6b625b;width:100%}
+.lp-hero-ex button{font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:0 12px;border:1px solid #C57B60;border-radius:999px;background:#fff;color:#9A4A2C;cursor:pointer}
+.lp-hero-ex button:hover{background:#FBF5F1}
+</style></head>
 <style>
 @media screen{
  #lp-nav:not([hidden]){position:sticky;top:0;z-index:6;display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:6px;padding:7px 12px;box-shadow:0 3px 8px #33221208}
@@ -976,8 +996,10 @@
     pt:{
       title:"Consulta de Solo",
       own:"Sou proprietário", pro:"Sou profissional",
-      emptyH:"Onde fica o terreno?",
-      emptyP:"Pesquise uma morada ou toque no mapa para consultar um ponto. Para analisar toda a área, desenhe os limites do terreno.",
+      emptyH:"O que pode construir neste terreno?",
+      emptyP:"Pesquise uma morada ou NIC, ou toque no mapa. Em segundos a ficha responde, com ligação à regra:",
+      heroItems:[["Classe do solo e regras","zona do PDM até à subzona, com os artigos"],["Área e fogos","potencial máximo pela regra e o que o limita"],["Condicionantes","REN, RAN, cheias, servidões e o que pode impedir"],["Planos e loteamentos","PP, PU e alvarás que mandam no terreno"],["Reunião na câmara","se é precisa e que documentos pedir"]],
+      heroEx:"Experimente:",
       loc:"Usar a minha localização",
       hint:"Toque no mapa",
       zonesOn:"Ocultar zonas", zonesOff:"Mostrar zonas",
@@ -1041,8 +1063,10 @@
     en:{
       title:"Land Lookup",
       own:"I own land", pro:"I'm a professional",
-      emptyH:"Where is the property?",
-      emptyP:"Search for an address or tap the map to check one point. Draw the boundary to assess the entire property.",
+      emptyH:"What can be built on this plot?",
+      emptyP:"Search an address or NIC, or tap the map. In seconds the sheet answers, linked to the rule:",
+      heroItems:[["Land class and rules","PDM zone down to the sub-zone, with the articles"],["Floor area and dwellings","maximum potential under the rule and what limits it"],["Constraints","REN, RAN, floods, easements and what may prevent building"],["Plans and subdivisions","detailed and urbanisation plans and permits that govern the plot"],["Meeting at the council","whether it is needed and which documents to request"]],
+      heroEx:"Try:",
       loc:"Use my location",
       hint:"Tap the map",
       zonesOn:"Hide zones", zonesOff:"Show zones",
@@ -3213,6 +3237,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
           '<path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13M15 4v13"/></svg>' +
         '<h2>' + esc(L_.emptyH) + '</h2>' +
         '<p>' + esc(L_.emptyP) + '</p>' +
+        '<div class="lp-hero-ex"><span>' + esc(L_.heroEx) + '</span>' + lpHeroPlots.map(function(x,i){return '<button type="button" data-ex="' + i + '">' + esc(x[0]) + '</button>';}).join('') + '</div>' +
+        '<ul class="lp-hero-list">' + L_.heroItems.map(function(x){return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';}).join('') + '</ul>' +
         '<button class="locbtn" id="btLoc">' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/></svg>' +
@@ -3220,7 +3246,10 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
       '</div>';
     var b = $("btLoc");
     if(b) b.addEventListener("click", locate);
+    $("out").querySelectorAll(".lp-hero-ex button").forEach(function(x){x.addEventListener("click",function(){var e=lpHeroPlots[+x.dataset.ex];map.setView([e[1],e[2]],18);query(e[1],e[2]);});});
   }
+  // Terrenos de exemplo do ecrã inicial (pontos da prova com terrenos reais).
+  var lpHeroPlots=[["Lisboa · Alvalade",38.74858,-9.175291],["Oeiras · centro",38.709722,-9.239197],["Alcochete · São Francisco",38.732631,-8.969597]];
 
   function locate(){
     if(!navigator.geolocation){ render_error(t().noGeo); return; }
@@ -7408,7 +7437,8 @@ function lpLegacyExtraBox(p,box){const v=lpLegalVersion(p),r=lpLegacyExtraRefere
        else{rows.push([k,"Sem número na regra; depende da envolvente, de plano ou de título"]);open++;}
      }
      if(!any)return null;
-     rows.push(open?["Soma das zonas com número firme","Pelo menos "+m2(total)+"; falta a resposta de "+open+(open>1?" zonas":" zona")]:["Soma das zonas",m2(total)]);
+     // Sem nenhuma zona com número firme não há soma a mostrar: «pelo menos 0 m²» não informa.
+     if(!open)rows.push(["Soma das zonas",m2(total)]);else if(sumN||list.some(z=>z.zero))rows.push(["Soma das zonas com número firme","Pelo menos "+m2(total)+"; falta a resposta de "+open+(open>1?" zonas":" zona")]);
      // fogos: soma dos máximos quando todas as zonas somadas o fixam; null se nenhuma o fixa; undefined se só algumas. pisos: o menor máximo fixado.
      return {rows,total,complete:!open,fogos:fgN===0?null:fgN===sumN?fg:undefined,pisos:ps};
    }
