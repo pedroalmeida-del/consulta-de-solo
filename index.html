@@ -8132,6 +8132,24 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  let lpParkTable=null,lpTaxTable=null;
  // Taxa de infraestruturas (TRIU/TMU) por concelho: só há número onde a taxa de habitação é um valor por m² de construção (data/aml-taxas.json); nos outros, a ligação ao regulamento.
  function lpTaxLoad(){return lpTaxTable||(lpTaxTable=fetch("./data/aml-taxas.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpTaxTable=null;return null;}));}
+ // Rampa da cave: cerca de 20 m de rampa a 15 % para vencer um piso, mais um patamar de 3 m (REUMS de Setúbal, arts. 39.º e 40.º; regras parecidas noutros regulamentos).
+ // Os 35 m² por lugar já incluem rampa e acessos: não se desconta nada. Só se avisa quando o terreno parece curto ou estreito demais para a rampa caber.
+ function lpSimDims(c){
+   const g=c?.geometry||c?.parcel?.geometry,rings=g?.type==="Polygon"?[g.coordinates[0]]:g?.type==="MultiPolygon"?g.coordinates.map(x=>x[0]):[];if(rings.length!==1)return null;
+   const r=rings[0],lat=r[0][1]*Math.PI/180,k=111320*Math.cos(lat),xy=r.map(([x,y])=>[x*k,y*110540]);let A=0,P=0;
+   for(let i=1;i<xy.length;i++){A+=xy[i-1][0]*xy[i][1]-xy[i][0]*xy[i-1][1];P+=Math.hypot(xy[i][0]-xy[i-1][0],xy[i][1]-xy[i-1][1]);}
+   A=Math.abs(A)/2;const h=P/2,d=h*h-4*A;if(!(A>0)||d<0)return {long:Math.sqrt(A),short:Math.sqrt(A)};const L=(h+Math.sqrt(d))/2;return {long:L,short:A/L};
+ }
+ function lpSimRampNote(dims,caves){
+   if(!dims||!(caves>0))return "";
+   if(dims.long<23||dims.short<6)return "Rampa da cave: o terreno parece "+(dims.short<6?"estreito":"curto")+" para a rampa (cerca de 20 m a 15 % por piso de cave, mais um patamar de 3 m, e pelo menos 3 m de largura, 6 m em dois sentidos). Confirme com o projetista se cabe; sem rampa, a alternativa é um elevador de automóveis ou lugares à superfície.";
+   return "";
+ }
+ // Cedências pelo quadro do PDM (Setúbal, art. 157.º, n.º 2, na redação do Aviso 24171/2026): fora de PP ou UE com perequação, em loteamento e operações de impacte relevante.
+ function lpSimCedencia(r,base){
+   const c=base.cedPdm;if(!c||!(r.abc>0))return "";const v=Math.round(r.abc*c.m2/100);
+   return "Se for loteamento ou operação de impacte relevante: cedência de "+c.m2+" m² por 100 m² de construção ("+c.area+"), cerca de "+v.toLocaleString("pt-PT")+" m² para espaços verdes, equipamentos ou habitação pública ("+c.ref+"). A construção existente a demolir pode ser deduzida; quando não se cede no terreno, em regra paga-se compensação (REUMS e RTORMS).";
+ }
  function lpSimTax(r,base){
    const t=base.tax;if(!t)return null;const eur=n=>Math.round(n/10)*10,f=n=>n.toLocaleString("pt-PT"),abc=r.abc;
    if(Array.isArray(t.eur_m2)&&abc>0){const [a,b]=t.eur_m2.map(x=>eur(x*abc)),v=a===b?f(a)+" €":f(a)+" a "+f(b)+" €";
@@ -8180,6 +8198,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const pc=lpSimCavesLine(r,pick);if(pc)rows.push(["Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves",pc]);
    const pt=(r.porTipo||[]).filter(x=>x.porFogo);
    if(pt.length)rows.push(["Lugares que a regra pede por fogo",pt.map(x=>x.t+": "+lpSimPerFogo(x)).join(" · ")+(pt.some(x=>x.porFogo.porArea)?" (por m² de construção; por fogo com "+pt.map(x=>x.area).join("/")+" m²)":"")+(r.regs?.length?" ("+r.regs.join("; ")+")":"")]);
+   {const rn=lpSimRampNote(base.dims,pick.caves);if(rn)rows.push(["Rampa da cave",rn.replace(/^Rampa da cave: /,"")]);}
+   {const ce=lpSimCedencia(r,base);if(ce)rows.push(["Cedências (se for loteamento ou impacte relevante)",ce.replace(/^Se for loteamento ou operação de impacte relevante: /,"")]);}
    {const tx=lpSimTax(r,base);if(tx)rows.push(["Taxa de infraestruturas",tx.text.replace(/^Taxa de infraestruturas(?: \(estimativa\))?: /,"")]);}
    if(r.porTipo?.length)rows.push(["Fogos por tipologia neste cenário",r.porTipo.filter(x=>x.fogos!==null).map(x=>x.t+": "+x.fogos).join(" · ")]);
    return rows;
@@ -8235,6 +8255,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    right.append(lpSimTipTable(r,pick));
    {const pc=lpSimCavesLine(r,pick);if(pc)right.append(lpEl("p","lp-sim-range","Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves: "+pc+"."));}
    right.append(lpEl("p","lp-sim-limit","O que limita: "+lpSimLimit(r,pick)));
+   {const rn=lpSimRampNote(b.dims,pick.caves);if(rn)right.append(lpEl("p","lp-note lp-sim-pending",rn));}
+   {const ce=lpSimCedencia(r,b);if(ce)right.append(lpEl("p","lp-note",ce));}
    {const tx=lpSimTax(r,b);if(tx){const p=lpEl("p","lp-note",tx.text+" ");if(b.tax?.url&&/^https:\/\//.test(b.tax.url)){const a=lpEl("a","lp-src","Regulamento ↗");a.href=b.tax.url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);}right.append(p);}}
    if(b.pending?.length)right.append(lpEl("p","lp-note lp-sim-pending","Por confirmar antes de usar: "+b.pending.map(x=>x.replace(/\.$/,"")).join("; ")+"."));
    const reg=b.conc?.regulamento;
@@ -8287,7 +8309,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    else if(z&&z.complete&&z.total>0)base={abcMax:z.total,implRegra:null,pisosMax:z.pisos||null,fogosMax:z.fogos,area};
    else base={none:(host.querySelector(".lp-r-capacity > .lp-cap-lead")?.textContent||"A regra não dá, por si só, uma área de construção para este terreno.")+" Por isso não há simulação de fogos: a ficha diz o que falta e a quem pedir."};
    if(!base.none){
-     const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;base.tax=taxes&&m?taxes[m]||null:null;
+     const m=(c.municipalities||[]).length===1?amlNorm(c.municipalities[0]).replace(/\s+/g,"-"):"";base.conc=table&&m?table[m]||null:null;base.tax=taxes&&m?taxes[m]||null:null;base.dims=c.point?null:lpSimDims(c);
+     {const zs=c.zones||[],d=zs.length===1?amlNorm(zs[0].p?.designacao_no_plano||""):"",plan=(c.hits||[]).some(h=>lpPlanKind(h));
+      if(m==="setubal"&&!plan&&/espacos? (habitaciona|centra)/.test(d)&&/consolidad/.test(d))base.cedPdm={m2:/a consolidar/.test(d)?60:50,area:/a consolidar/.test(d)?"área a consolidar":"área consolidada",ref:"PDM de Setúbal, art. 157.º, n.º 2"};}
      base.parkWhy=!table?"falha":!m?"varios":base.conc?"":"sem-regra";base.pending=pend;base.key=lpSimKey(inputs);
      // Pisos da envolvente (LiDAR) só quando a regra do PDM remete a altura para a envolvente: por defeito os dominantes, seletor até ao mais alto que a regra admite.
      // Quando a regra fixa pisos ou índice, vale a regra e a envolvente não entra no cálculo.

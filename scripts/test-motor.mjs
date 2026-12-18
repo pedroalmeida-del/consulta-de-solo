@@ -167,3 +167,10 @@ console.log('Envolvente VFX e Mafra: testes passaram');
  assert.match(c.T({abc:600},{tax:tx.seixal}).text,/^Taxa de infraestruturas \(estimativa\): 22[\s\u00a0.]?600 € \(37,66 €\/m² × 600 m², tabela de 2026\)/);
  assert.match(c.T({abc:600},{tax:tx.almada}).value,/a/);assert.match(c.T({abc:600},{tax:tx.sintra}).text,/peça a estimativa à Câmara/);assert.equal(c.T({abc:600},{tax:null}),null);}
 console.log('Taxas: testes passaram');
+// Rampa (só aviso em terreno curto ou estreito; nunca desconta) e cedências de Setúbal (art. 157.º, n.º 2)
+{const sim=html.slice(html.indexOf('// LP_SIM_START'),html.indexOf('// LP_SIM_END')),c=vm.createContext({});vm.runInContext(block+';'+sim+';this.S={lpSimDims,lpSimRampNote,lpSimCedencia};',c);const S=c.S;
+ const rect=(w,h)=>{const k=111320*Math.cos(38.5*Math.PI/180),x=w/k,y=h/110540;return {geometry:{type:'Polygon',coordinates:[[[-9,38.5],[-9+x,38.5],[-9+x,38.5+y],[-9,38.5+y],[-9,38.5]]]}};};
+ let d=S.lpSimDims(rect(40,30));assert.ok(Math.abs(d.long-40)<.5&&Math.abs(d.short-30)<.5);assert.equal(S.lpSimRampNote(d,2),'');assert.equal(S.lpSimRampNote(S.lpSimDims(rect(18,12)),0),'');
+ assert.match(S.lpSimRampNote(S.lpSimDims(rect(18,12)),1),/curto/);assert.match(S.lpSimRampNote(S.lpSimDims(rect(60,5)),2),/estreito/);
+ assert.equal(S.lpSimCedencia({abc:1000},{cedPdm:{m2:50,area:'área consolidada',ref:'art. 157.º'}}).match(/cerca de ([\d\s.]+) m²/)[1].trim(),'500');assert.equal(S.lpSimCedencia({abc:1000},{}),'');}
+console.log('Rampa e cedências: testes passaram');
