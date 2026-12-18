@@ -113,7 +113,14 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  const cap=M.teto({...c,condicaoBase:null,indiceAlternativo:null,indiceMax:['índice do n.º 9',1.5,'interior']},1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}});assert.equal(cap.total,1798.5);assert.match(cap.limit,/índice do n\.º 9/);
  {const n=M.teto(c,1199,'Habitação',{});assert.equal(n.total,null,'sem envolvente não há teto');assert.match(row(n,'Pisos pela envolvente'),/não lida/);assert.equal(row(n,'Se a construção for para o interior'),'1799 m² (índice do n.º 9 1,5 × área)');}
  const low=M.teto({...c,alturaMax:12.5,indiceMax:null},1000,'Habitação',{env:{h:30,pisos:8,cells:5}});assert.equal(low.total,2800,'12,5 m dá no máximo 4 pisos');
- assert.equal(M.teto({...c,pisosPelaEnvolvente:false},1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}}),null);}
+ assert.equal(M.teto({...c,pisosPelaEnvolvente:false},1199,'Habitação',{env:{h:16.5,pisos:4,cells:18}}),null);
+ // Intervalo da envolvente: dominante no cálculo; cenário alto só quando a regra admite ir até ao mais alto; teto de altura respeitado.
+ const hi=M.teto({...c,pisosAteMaisAlto:true},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});
+ assert.equal(hi.total,1400);assert.deepEqual({...hi.envolvente},{dominante:2,alto:5,usa:5});assert.equal(hi.alto.total,3500);assert.match(row(hi,'Pisos pela envolvente'),/2 a 5 pisos/);
+ const media=M.teto({...c,alturaMax:12.5},1000,'Habitação',{env:{h:7.6,pisos:2,hMax:19,pisosMax:5,cells:20}});
+ assert.equal(media.alto,null);assert.equal(media.envolvente.usa,2);assert.equal(media.envolvente.alto,4,'12,5 m: no máximo 4 pisos');assert.match(row(media,'Pisos pela envolvente'),/média da envolvente/);
+ // Regra com pisos fixados: a envolvente não entra
+ const fix=M.teto({ocupacao:.5,pisos:3,pisosPelaEnvolvente:true,usos:['habitacao'],basis:'x'},1000,'Habitação',{env:{h:20,pisos:5,pisosMax:7,cells:9}});assert.equal(fix.total,1500);assert.equal(fix.envolvente,null);}
 // Condição da regra: o número aparece como «se…»
 {const t=M.teto({ocupacao:.4,implMax:250,pisos:2,condicaoBase:'lote_constituido',base:'lote',basis:'x',usos:['habitacao']},1200,'Habitação');assert.match(t.condicao,/^Se o terreno for um lote/);assert.equal(t.total,500);}
 console.log('Motor único: testes passaram');
