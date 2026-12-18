@@ -6866,6 +6866,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // REN, RAN e cheias medem-se sobre o solo urbano edificável: espaços verdes, de proteção, infraestruturas e planos de água não contam (auditoria de 17/12/2026).
    const bare=z=>/verde|recreio e lazer|protec+ao e enquadramento|infraestrutur|estuario|plano de agua|nao classificad/.test(amlNorm(z.p?.designacao_no_plano||"")),allBare=c.zones.every(bare),bareArea=c.point?0:c.zones.filter(bare).reduce((a,z)=>a+(Number.isFinite(z.area)?z.area:0),0),build=c.point?null:total-bareArea;
    doc("Câmara Municipal","Planta de localização e extratos das plantas de ordenamento e de condicionantes");
+   // Verdes e proteção têm regra fixa (não construir): não contam como «zonas com regras diferentes». Equipamentos e infraestruturas contam.
+   const green=z=>/verde|recreio e lazer|protec+ao e enquadramento|estuario|plano de agua/.test(amlNorm(z.p?.designacao_no_plano||""));
    const munis=muniSet;
    if(munis.size>1)sim.push("O terreno fica em dois concelhos.");
    if(H.top==="mp"){sim.push("Há medidas preventivas ou suspensão de plano na área.");doc("Câmara Municipal","Aviso das medidas preventivas, planta, prazo e informação sobre a pretensão");}
@@ -6874,7 +6876,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(H.top==="pp"||H.top==="pu"){doc("Câmara Municipal","Regulamento e planta de implantação ou de zonamento do plano");if(lpPlanBare(c).length)rec.push("Há um plano de pormenor ou de urbanização em vigor cujas regras a app ainda não tem.");
      // Terreno atravessado pelo limite do plano: uma parte segue o plano e outra o PDM (prova de 18/12/2026, setubal-09).
      const ph=(c.hits||[]).filter(h=>lpPlanKind(h)&&Number.isFinite(h.area)),pa=ph.length&&total>0?Math.max(...ph.map(h=>h.area))/total:null;
-     if(pa!==null&&pa>=.05&&pa<=.95&&pa*total>=20&&(1-pa)*total>=20)rec.push("O limite do plano atravessa o terreno: uma parte segue o plano e a outra o PDM.");}
+     if(pa!==null&&!allBare&&pa>=.05&&pa<=.95&&pa*total>=20&&(1-pa)*total>=20)rec.push("O limite do plano atravessa o terreno: uma parte segue o plano e a outra o PDM.");}
    if(c.zones.some(z=>z.versionUnique===false))sim.push("As plantas oficiais não coincidem neste terreno.");
    if(c.zones.some(lpZoneGap)||(decision?.reasons||[]).includes("Qualificação funcional insuficiente")){sim.push("Falta saber a subcategoria que fixa os parâmetros.");doc("Câmara Municipal","Extrato da planta de ordenamento com a subcategoria do terreno");}
    for(const h of hits){
@@ -6895,7 +6897,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      }
    }
    // REN na maior parte de um aglomerado rural ou de edificação dispersa (solo rústico onde se pode edificar): o mesmo critério do solo urbano (prova de 18/12/2026, cascais-05).
-   if(!urban&&!c.point&&c.zones.every(z=>/aglomerados? rura|edificacao dispersa/.test(amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" "))))){
+   if(!urban&&!c.point&&c.zones.every(z=>/aglomerados? rura|edificacao dispersa/.test(amlNorm([z.p?.categoria_2021,z.p?.designacao_no_plano].join(" ")))&&!(typeof lpZoneProhibition==="function"&&lpProhibition(lpZoneProhibition(z.p,lpRuleData),"habitacao",total)))){
      const rh=hits.filter(h=>/\bren\b/.test(n(h))&&lpReportKind(h)==="restriction"&&!h.d.renChange&&!lpRenExcluded(h)&&Number.isFinite(h.area)),rs=rh.length&&total>0?Math.max(...rh.map(h=>h.area))/total:0;
      if(rs>=.5)sim.push("REN na maior parte do aglomerado rural: confirmar a exclusão ou o uso admitido.");else if(rs>=.02)rec.push("REN em parte do aglomerado rural: confirmar a área livre.");}
    // Regras de reunião das UOPG e categorias (auditadas fora do repositório a 18/12/2026: /mnt/project-files/regras/uopg/). Só sem plano, alvará ou medidas, e só na zona dominante.
@@ -6908,7 +6910,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
        else if(m==="setubal"&&/habitaciona(l|is)/.test(d)&&/consolidad|a consolidar/.test(d))rec.push("Em Setúbal a altura de referência e a aplicação do índice são apreciadas caso a caso pela Câmara (PDM, art. 123.º).");
      }}
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||"")))sim.push("Categoria de equipamento: o uso privado depende da Câmara.");
-   if(!c.point&&munis.size===1&&c.zones.filter(z=>!bare(z)).length>1){const areas=c.zones.filter(z=>!bare(z)).map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
+   if(!c.point&&munis.size===1&&c.zones.filter(z=>!green(z)).length>1){const areas=c.zones.filter(z=>!green(z)).map(z=>z.area).filter(Number.isFinite).sort((a,b)=>b-a),minor=areas.slice(1).reduce((a,b)=>a+b,0);if(total>0&&minor>=.05*total&&minor>=20&&!allBare)rec.push("O terreno tem zonas com regras diferentes.");}
    // A RAN não abrange solo urbano (DL 73/2009, art. 10.º): em terreno todo urbano só a falta da carta da REN justifica a ida à Câmara.
    // A falta da carta da REN só recomenda a reunião quando há solo rústico. Em terreno todo urbano impede o «não é preciso» e pede o extrato da planta.
    let renUrban=false;
