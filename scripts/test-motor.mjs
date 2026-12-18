@@ -76,7 +76,17 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  const base={abcMax:599,implRegra:null,pisosMax:4,fogosMax:null,area:1199};
  let r=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab.loures);
  assert.equal(Math.round(r.abc),599);assert.equal(r.reduced,false);assert.equal(r.p.fogos,5);assert.equal(r.p.estacionamento.privados,8);assert.equal(r.p.estacionamento.publicos,2);assert.equal(r.p.lugaresPossiveis,10,"35 m² por lugar");
- assert.equal(r.min,3);assert.equal(r.max,7);assert.equal(S.lpSimLimit(r,{caves:1}),'a área de construção.');
+ assert.equal(r.min,3);assert.equal(r.max,9,'o máximo é com T0');
+ // Quadro por tipologia: T0 a T4, lugares por fogo pela regra (Loures: 1 em T0/T1, 1,5 em T2/T3, 2 em T4, mais 20 % de públicos)
+ assert.equal(r.porTipo.map(x=>x.t).join(),'T0,T1,T2,T3,T4');assert.equal(r.porTipo.map(x=>x.porFogo.lo).join(),'1,1,1.5,1.5,2');assert.ok(Math.abs(r.porTipo[2].porFogo.pub-.3)<1e-9);
+ assert.equal(r.porTipo.map(x=>x.fogos).join(),'9,7,5,4,3');assert.match(S.lpSimRows(r,{t:'T2',pisos:4,caves:1,impl:.3},base).find(x=>x[0]==='Lugares que a regra pede por fogo')[1],/^T0: 1 \+ 0,2 públ\. · T1: 1 \+ 0,2 públ\. · T2: 1,5 \+ 0,3 públ\./);
+ // Mistura com mais fogos: o mesmo número que T0, com fogos maiores enquanto cabem na área e nos lugares
+ {const m=S.lpSimCompute(base,{t:'M',pisos:4,caves:1,impl:.3},tab.loures);assert.equal(m.p.fogos,9);assert.ok(m.p.areaFogos<=599*.82+1e-6);assert.ok(m.p.porTipologia.some(f=>f.t!=='T0'&&f.n>0),'sobe tipologias');assert.ok(m.p.estacionamento.privados<=m.p.lugaresPossiveis);
+  // Estacionamento apertado: a mistura nunca passa os lugares que cabem
+  const q=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,area:400},{t:'M',pisos:10,caves:1,impl:.3},tab.cascais),q0=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,area:400},{t:'T0',pisos:10,caves:1,impl:.3},tab.cascais);
+  assert.equal(q.p.fogos,q0.p.fogos);assert.ok(q.p.estacionamento.privados<=q.p.lugaresPossiveis);assert.match(S.lpSimAssumed(q,{t:'M',pisos:10,caves:1,impl:.3},{implRegra:200,pisosMax:10}),/^Assumido: a mistura com mais fogos \(\d+ T/);}
+ // Odivelas chama «multifamiliar» à habitação coletiva: o simulador (coletiva) tem de encontrar a regra
+ assert.equal(S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},tab.odivelas).p.estacionamento.privados,8);assert.equal(S.lpSimLimit(r,{caves:1}),'a área de construção.');
  // Sem tabela do estacionamento, a frase diz que o estacionamento não foi verificado e a linha diz porquê
  {const q=S.lpSimCompute(base,{t:'T2',pisos:4,caves:1,impl:.3},null);assert.equal(q.p.fogos,5);assert.equal(S.lpSimLimit(q,{caves:1}),'a área de construção; o estacionamento não foi verificado.');assert.match(S.lpSimRows(q,{t:'T2',pisos:4,caves:1,impl:.3},{...base,parkWhy:'falha'}).find(x=>x[0]==='Lugares exigidos')[1],/não foi possível ler a tabela/);}
  // Um piso com 30 % de implantação fica abaixo do teto: o cenário é do utilizador

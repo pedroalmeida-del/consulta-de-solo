@@ -822,6 +822,12 @@ body.lp-hdr-tools .lp-toolbar>.lp-mini-label{display:none}
 #lp-sim .lp-sim-cell>b{font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap}
 #lp-sim .lp-sim-cell>small{font-size:12px;font-weight:600;color:#9A4A2C}
 #lp-sim .lp-sim-limit{font-size:15px}
+#lp-sim .lp-sim-tip table{width:100%;border-collapse:collapse;font-size:13px}
+#lp-sim .lp-sim-tip th{text-align:left;font-size:12px;font-weight:600;color:#5E5E5E;padding:4px 6px;border-bottom:1px solid #E6E2DC}
+#lp-sim .lp-sim-tip td{padding:6px;border-bottom:1px solid #F0ECE6;cursor:pointer}
+#lp-sim .lp-sim-tip tr.on td{background:#FBF5F1;font-weight:700}
+#lp-sim .lp-sim-tip tbody tr:hover td{background:#F7EFE9}
+#lp-sim .lp-sim-tip .lp-note{margin:6px 0 0}
 #lp-sim .lp-sim-cell>b{color:#1E1E1E}
 #aml-area-results .lp-pot-row b{color:#1E1E1E}#aml-area-results .lp-pot-kind{color:#5E5E5E;font-size:13px}
 #lp-sim .lp-note{font-size:13px;color:#5E5E5E;line-height:1.45}
@@ -7711,7 +7717,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // Estacionamento exigido pela tabela única. fogos: [{t:"T2",area:95,n:4}]; tipo: coletiva, unifamiliar ou multifamiliar; zona: A a D (Lisboa).
    function banda(conc,{t=null,area=null,tipo="coletiva",loteamento=false}={}){
      for(const b of conc?.habitacao||[]){
-       if(b.habitacao!==tipo&&b.habitacao!=="todas")continue;
+       // «coletiva» e «multifamiliar» são o mesmo tipo com nomes diferentes nos regulamentos (Odivelas diz multifamiliar).
+       const multi=x=>x==="coletiva"||x==="multifamiliar";
+       if(b.habitacao!==tipo&&b.habitacao!=="todas"&&!(multi(b.habitacao)&&multi(tipo)))continue;
        const tOk=b.tipologias==null||t==null||b.tipologias.includes(t);let aOk=true;
        if((b.area_min_m2!=null||b.area_max_m2!=null)&&area!=null){if(b.area_min_m2!=null&&area<b.area_min_m2)aOk=false;if(b.area_max_m2!=null&&area>b.area_max_m2)aOk=false;}
        const ok=b.combinacao_tipologia_area==="ou"?(tOk&&t!=null)||(aOk&&area!=null):tOk&&aOk;
@@ -7743,7 +7751,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      }
      if(!n||missing.length===fogos.filter(f=>f.n>0).length)return null;
      const up=x=>Math.ceil(x-1e-9)||0;
-     return {fogos:n,privados:up(priv),privadosMax:up(privMax),publicos:up(pub),total:up(priv)+up(pub),totalMax:up(privMax)+up(pub),exato:{privados:priv,publicos:pub},artigos:[...arts],porArea:crit.size===1&&crit.has("abc_total"),regulamento:conc.regulamento||null,arredondamento:"Arredondado por excesso"+(typeof conc.arredondamento==="string"&&/n[aã]o (?:fixa|fixado)/i.test(conc.arredondamento)?" (o regulamento não fixa o arredondamento)":""),semRegra:missing,notas:[...notes]};
+     return {fogos:n,privados:up(priv),privadosMax:up(privMax),publicos:up(pub),total:up(priv)+up(pub),totalMax:up(privMax)+up(pub),exato:{privados:priv,privadosMax:privMax,publicos:pub},artigos:[...arts],porArea:crit.size===1&&crit.has("abc_total"),regulamento:conc.regulamento||null,arredondamento:"Arredondado por excesso"+(typeof conc.arredondamento==="string"&&/n[aã]o (?:fixa|fixado)/i.test(conc.arredondamento)?" (o regulamento não fixa o arredondamento)":""),semRegra:missing,notas:[...notes]};
    }
    // Programa declarado: fogos por tipologia que cabem na área de construção, lugares exigidos, lugares possíveis em cave e o que limita.
    // p: {abc, mix:{T2:.4,...}, areas:{T2:95,...}, eficiencia, tipo, fogosDensidade, implantacao, caves, m2Lugar, lugaresSuperficie, conc, loteamento, zona}
@@ -8063,7 +8071,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  // Página 2 («Ficha PDF»): cenário com botões antes de descarregar. Tudo vem calculado; cada valor escolhido pela app diz «assumido».
  // As contas são do motor único (lpMotor.programa e lpMotor.lugares) sobre o teto que a ficha dá. É uma simulação, nunca o número de fogos autorizado.
  // 35 m² de cave por lugar, com rampa e circulação (30 é o mínimo legal em vários regulamentos; casos reais deram 33 a 39 m²).
- const lpSimAreas={T1:70,T2:95,T3:115,T4:135},lpSimM2Lugar=35,lpSim={token:"",t:"T2",pisos:null,caves:2,impl:.3,base:null,result:null,seq:0};
+ const lpSimAreas={T0:50,T1:70,T2:95,T3:115,T4:135},lpSimM2Lugar=35,lpSim={token:"",t:"T2",pisos:null,caves:2,impl:.3,base:null,result:null,seq:0};
  let lpParkTable=null;
  function lpParkLoad(){return lpParkTable||(lpParkTable=fetch("./data/aml-estacionamento.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>d&&d.concelhos&&typeof d.concelhos==="object"?d.concelhos:null).catch(()=>{lpParkTable=null;return null;}));}
  // Conta pura do cenário: base {abcMax, implRegra, pisosMax, fogosMax, area}, escolha {t, pisos, caves, impl}, conc = linha do concelho na tabela do estacionamento.
@@ -8073,18 +8081,41 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const abc=implArea!==null&&pisos>0?Math.min(base.abcMax,implArea*pisos):base.abcMax;
    // Cave: a área impermeabilizável que a regra admite, quando a fixa (hipótese); senão a da implantação.
    const caveArea=base.caveRegra>0&&implArea!==null?Math.max(implArea,base.caveRegra):implArea;
-   const run=(t,cv=pick.caves)=>lpMotor.programa({abc,mix:{[t]:1},areas:lpSimAreas,eficiencia:.82,tipo:"coletiva",fogosDensidade:Number.isInteger(base.fogosMax)?base.fogosMax:undefined,implantacao:caveArea??undefined,caves:cv>0?cv:undefined,m2Lugar:lpSimM2Lugar,conc,loteamento:!!base.lot});
+   const prog=(mix,cv)=>lpMotor.programa({abc,mix,areas:lpSimAreas,eficiencia:.82,tipo:"coletiva",fogosDensidade:Number.isInteger(base.fogosMax)?base.fogosMax:undefined,implantacao:caveArea??undefined,caves:cv>0?cv:undefined,m2Lugar:lpSimM2Lugar,conc,loteamento:!!base.lot});
+   const run=(t,cv=pick.caves)=>{if(t!=="M")return prog({[t]:1},cv);const m=lpSimMix(prog,cv,conc,!!base.lot,abc);return m?prog(m,cv):null;};
    const p=run(pick.t);if(!p)return null;
+   // Comparação por tipologia: fogos neste cenário e lugares que a regra pede por fogo (1 fogo, sem arredondar).
+   const porTipo=Object.keys(lpSimAreas).map(t=>{const q=t===pick.t?p:run(t),e=conc?lpMotor.lugares(conc,{fogos:[{t,area:lpSimAreas[t],n:1}],tipo:"coletiva",loteamento:!!base.lot,eficiencia:.82}):null;
+     return {t,area:lpSimAreas[t],fogos:q?q.fogos:null,parque:!!q&&/estacionamento/.test(q.limite),porFogo:e&&!e.semRegra.length?{lo:e.exato.privados,hi:e.exato.privadosMax,pub:e.exato.publicos,porArea:e.porArea}:null};});
    // Fogos com 1, 2 e 3 caves (o número de caves é a alavanca quando o estacionamento limita).
    const porCaves=conc&&caveArea>0?[1,2,3].map(k=>[k,run(pick.t,k)]).filter(([,q])=>q&&!q.estacionamentoPorDeterminar).map(([k,q])=>[k,q.fogos,/estacionamento/.test(q.limite)]):[];
-   return {abc,implArea,caveArea,reduced:!base.semTeto&&abc<(base.abcRegra??base.abcMax)-.5,areaUsada:area,p,min:run("T4")?.fogos??null,max:run("T1")?.fogos??null,porCaves};
+   return {abc,implArea,caveArea,reduced:!base.semTeto&&abc<(base.abcRegra??base.abcMax)-.5,areaUsada:area,p,min:run("T4")?.fogos??null,max:run("T0")?.fogos??null,porCaves,porTipo,regs:conc?[...new Set((conc.habitacao||[]).filter(b=>b.habitacao!=="unifamiliar"&&b.habitacao!=="social").map(b=>b.artigo).filter(Boolean))]:[]};
  }
+ // Mistura com mais fogos: o número máximo de fogos (todos T0, o fogo mais pequeno e o que pede menos lugares) e, com esse número,
+ // os fogos maiores que ainda cabem na área de construção e nos lugares das caves. Sobe um fogo de cada vez a partir da tipologia mais pequena.
+ function lpSimMix(prog,cv,conc,lot,abc){
+   const ts=Object.keys(lpSimAreas),q0=prog({T0:1},cv);if(!q0||!(q0.fogos>0))return null;
+   const n={};ts.forEach(t=>n[t]=0);n.T0=q0.fogos;
+   const park=q0.lugaresPossiveis!==null&&conc&&!q0.estacionamentoPorDeterminar?q0.lugaresPossiveis:null;
+   const fits=()=>{if(ts.reduce((s,t)=>s+n[t]*lpSimAreas[t],0)>abc*.82+1e-6)return false;if(park===null)return true;
+     const l=lpMotor.lugares(conc,{fogos:ts.map(t=>({t,area:lpSimAreas[t],n:n[t]})),tipo:"coletiva",loteamento:lot,eficiencia:.82});return !!l&&!l.semRegra.length&&l.privadosMax<=park;};
+   for(let moved=true,guard=0;moved&&guard<5000;guard++){moved=false;for(let i=0;i<ts.length-1;i++){if(!n[ts[i]])continue;n[ts[i]]--;n[ts[i+1]]++;if(fits()){moved=true;break;}n[ts[i]]++;n[ts[i+1]]--;}}
+   const out={};for(const t of ts)if(n[t])out[t]=n[t];return out;
+ }
+ function lpSimMixText(p){return (p?.porTipologia||[]).filter(f=>f.n>0).map(f=>f.n+" "+f.t).join(" · ");}
+ function lpSimTName(pick,r){return pick.t==="M"?"da mistura com mais fogos"+(r?" ("+lpSimMixText(r.p)+")":""):pick.t+" de "+lpSimAreas[pick.t]+" m²";}
+ const lpSimNum=x=>Number(x).toLocaleString("pt-PT",{maximumFractionDigits:2});
+ // Lugares por fogo de uma tipologia: privados (intervalo quando a zona de Lisboa não é conhecida) e públicos adicionais, por fogo.
+ function lpSimPerFogo(x){const f=x.porFogo;if(!f)return "sem regra";return lpSimNum(f.lo)+(f.hi>f.lo+1e-9?" a "+lpSimNum(f.hi):"")+(f.pub>1e-9?" + "+lpSimNum(f.pub)+" públ.":"");}
  function lpSimRows(r,pick,base){
-   const m2=n=>Math.round(n).toLocaleString("pt-PT")+" m²",e=r.p.estacionamento,rows=[["Área de construção do cenário",m2(r.abc)+(base.semTeto?" (implantação de "+Math.round(pick.impl*100)+"% de "+m2(r.areaUsada)+" × "+pick.pisos+" pisos, assumido: o PDM não fixa índice nem implantação)":base.envRegra?" (implantação × pisos pela envolvente, assumido; teto com os pisos dominantes: "+m2(base.abcRegra)+")":r.reduced?" (abaixo do teto de "+m2(base.abcRegra??base.abcMax)+")":base.lot?" (o teto da regra em loteamento)":" (o teto da regra)")],["Fogos "+pick.t+" de "+lpSimAreas[pick.t]+" m²",String(r.p.fogos)],["Pisos acima do solo",String(pick.pisos)+" ("+lpSimPisosMark(pick.pisos,base)+(base.pisosMax&&pick.pisos!==base.pisosMax?"; máximo da regra: "+base.pisosMax:"")+")"]];
+   const m2=n=>Math.round(n).toLocaleString("pt-PT")+" m²",e=r.p.estacionamento,rows=[["Área de construção do cenário",m2(r.abc)+(base.semTeto?" (implantação de "+Math.round(pick.impl*100)+"% de "+m2(r.areaUsada)+" × "+pick.pisos+" pisos, assumido: o PDM não fixa índice nem implantação)":base.envRegra?" (implantação × pisos pela envolvente, assumido; teto com os pisos dominantes: "+m2(base.abcRegra)+")":r.reduced?" (abaixo do teto de "+m2(base.abcRegra??base.abcMax)+")":base.lot?" (o teto da regra em loteamento)":" (o teto da regra)")],["Fogos "+lpSimTName(pick),String(r.p.fogos)+(pick.t==="M"?" ("+lpSimMixText(r.p)+")":"")],["Pisos acima do solo",String(pick.pisos)+" ("+lpSimPisosMark(pick.pisos,base)+(base.pisosMax&&pick.pisos!==base.pisosMax?"; máximo da regra: "+base.pisosMax:"")+")"]];
    if(e&&!r.p.estacionamentoPorDeterminar)rows.push(["Lugares exigidos",e.privados+(e.privadosMax>e.privados?" a "+e.privadosMax:"")+" privados"+(e.publicos?" e "+e.publicos+" públicos":"")+(e.artigos?.length?" ("+e.artigos.join("; ")+")":"")]);
    else rows.push(["Lugares exigidos",lpSimParkWhy(base)]);
    if(r.p.lugaresPossiveis!==null)rows.push(["Lugares que cabem em "+pick.caves+(pick.caves===1?" cave":" caves"),String(r.p.lugaresPossiveis)+" ("+m2(r.caveArea)+" por cave"+(r.caveArea>r.implArea+.5?", a impermeabilização máxima da regra":"")+", "+lpSimM2Lugar+" m² por lugar com rampa e circulação, assumido)"]);
-   const pc=lpSimCavesLine(r,pick);if(pc)rows.push(["Fogos "+pick.t+" consoante as caves",pc]);
+   const pc=lpSimCavesLine(r,pick);if(pc)rows.push(["Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves",pc]);
+   const pt=(r.porTipo||[]).filter(x=>x.porFogo);
+   if(pt.length)rows.push(["Lugares que a regra pede por fogo",pt.map(x=>x.t+": "+lpSimPerFogo(x)).join(" · ")+(pt.some(x=>x.porFogo.porArea)?" (por m² de construção; por fogo com "+pt.map(x=>x.area).join("/")+" m²)":"")+(r.regs?.length?" ("+r.regs.join("; ")+")":"")]);
+   if(r.porTipo?.length)rows.push(["Fogos por tipologia neste cenário",r.porTipo.filter(x=>x.fogos!==null).map(x=>x.t+": "+x.fogos).join(" · ")]);
    return rows;
  }
  function lpSimCavesLine(r,pick){
@@ -8104,11 +8135,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  function lpSimLimit(r,pick){
    const other=Math.min(...r.p.limites.filter(x=>!/estacionamento/.test(x[0])).map(x=>x[1])),e=r.p.estacionamento;
    const porAbc=lpSimPorAbc(r);
-   if(/estacionamento/.test(r.p.limite))return "o estacionamento. Com "+pick.caves+(pick.caves===1?" cave":" caves")+" cabem "+r.p.lugaresPossiveis+" lugares"+(porAbc?". Aqui os lugares contam-se por m² de construção: o estacionamento limita a área de habitação a cerca de "+Math.round(r.p.areaFogos/r.p.eficiencia).toLocaleString("pt-PT")+" m², e com fogos mais pequenos cabem mais fogos nessa área. Com "+pick.t+" cabem "+r.p.fogos+" (sem o estacionamento, "+other+")":"; sem o estacionamento caberiam "+other+" fogos, mas só há lugar para os carros de "+r.p.fogos)+". Mais caves dão mais lugares até outro limite (confirme se a regra admite caves e se há cheias, lugares à superfície ou dispensa).";
+   if(/estacionamento/.test(r.p.limite))return "o estacionamento. Com "+pick.caves+(pick.caves===1?" cave":" caves")+" cabem "+r.p.lugaresPossiveis+" lugares"+(porAbc?". Aqui os lugares contam-se por m² de construção: o estacionamento limita a área de habitação a cerca de "+Math.round(r.p.areaFogos/r.p.eficiencia).toLocaleString("pt-PT")+" m², e com fogos mais pequenos cabem mais fogos nessa área. Com "+(pick.t==="M"?"a mistura":pick.t)+" cabem "+r.p.fogos+" (sem o estacionamento, "+other+")":"; sem o estacionamento caberiam "+other+" fogos, mas só há lugar para os carros de "+r.p.fogos)+". Mais caves dão mais lugares até outro limite (confirme se a regra admite caves e se há cheias, lugares à superfície ou dispensa).";
    return r.p.limite+(pick&&!(pick.caves>0)?"; sem caves, os lugares teriam de caber à superfície, o que não é simulado":!e||r.p.estacionamentoPorDeterminar||r.p.lugaresPossiveis===null?"; o estacionamento não foi verificado":"")+".";
  }
  function lpSimAssumed(r,pick,base){
-   return (base.lot?"A regra dá este teto para loteamento ou operação equiparada; numa construção isolada, confirme na câmara se se aplica. ":"")+"Assumido: tipologia "+pick.t+" com "+lpSimAreas[pick.t]+" m² por fogo; 82% da construção em fogos (o resto são escadas, elevadores e átrios); "+(base.pisosMax&&pick.pisos===base.pisosMax?"":pick.pisos+" pisos"+(base.envRange&&pick.pisos===base.envRange[0]?" (os dominantes na envolvente pelo LiDAR de 2024)":"")+"; ")+(base.implRegra>0?"":"implantação de "+Math.round(pick.impl*100)+"% "+(r.areaUsada<base.area-.5?"dos "+Math.round(r.areaUsada).toLocaleString("pt-PT")+" m² que ficam depois de ceder "+Math.round(base.area-r.areaUsada).toLocaleString("pt-PT")+" m² ("+base.cedencia.ref+")":"do terreno")+"; ")+pick.caves+(pick.caves===1?" cave":" caves")+" com a área "+(r.caveArea>r.implArea+.5?"da impermeabilização máxima da regra":"da implantação")+" e "+lpSimM2Lugar+" m² por lugar, com rampa e circulação"+(r.caveArea>r.implArea+.5?" (limite superior: muitos regulamentos limitam a cave à implantação ou exigem área permeável)":"")+"; "+(r.p.estacionamento?.publicos>0?"os "+r.p.estacionamento.publicos+" lugares públicos ficam fora da cave, na via ou à superfície (a confirmar com a Câmara)":r.p.estacionamento?.notas?.some(x=>/incluídos/.test(x))?"os lugares públicos estão incluídos no total exigido e contam-se na cave":"sem lugares públicos adicionais")+". É uma simulação, não o número de fogos autorizado.";
+   return (base.lot?"A regra dá este teto para loteamento ou operação equiparada; numa construção isolada, confirme na câmara se se aplica. ":"")+"Assumido: "+(pick.t==="M"?"a mistura com mais fogos ("+lpSimMixText(r.p)+"; "+Object.entries(lpSimAreas).map(([t,a])=>t+" "+a).join(", ")+" m²), que mantém o número máximo de fogos e sobe à tipologia maior que ainda cabe na construção e nos lugares":"tipologia "+pick.t+" com "+lpSimAreas[pick.t]+" m² por fogo")+"; 82% da construção em fogos (o resto são escadas, elevadores e átrios); "+(base.pisosMax&&pick.pisos===base.pisosMax?"":pick.pisos+" pisos"+(base.envRange&&pick.pisos===base.envRange[0]?" (os dominantes na envolvente pelo LiDAR de 2024)":"")+"; ")+(base.implRegra>0?"":"implantação de "+Math.round(pick.impl*100)+"% "+(r.areaUsada<base.area-.5?"dos "+Math.round(r.areaUsada).toLocaleString("pt-PT")+" m² que ficam depois de ceder "+Math.round(base.area-r.areaUsada).toLocaleString("pt-PT")+" m² ("+base.cedencia.ref+")":"do terreno")+"; ")+pick.caves+(pick.caves===1?" cave":" caves")+" com a área "+(r.caveArea>r.implArea+.5?"da impermeabilização máxima da regra":"da implantação")+" e "+lpSimM2Lugar+" m² por lugar, com rampa e circulação"+(r.caveArea>r.implArea+.5?" (limite superior: muitos regulamentos limitam a cave à implantação ou exigem área permeável)":"")+"; "+(r.p.estacionamento?.publicos>0?"os "+r.p.estacionamento.publicos+" lugares públicos ficam fora da cave, na via ou à superfície (a confirmar com a Câmara)":r.p.estacionamento?.notas?.some(x=>/incluídos/.test(x))?"os lugares públicos estão incluídos no total exigido e contam-se na cave":"sem lugares públicos adicionais")+". É uma simulação, não o número de fogos autorizado.";
  }
  function lpSimRender(){
    const box=document.getElementById("lp-sim"),b=lpSim.base;box.replaceChildren();lpSim.result=null;
@@ -8122,7 +8153,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      g.append(btns,lpEl("small","",lpSim.touched?.has(key)?"escolhido por si":mark));return g;
    };
    const left=lpEl("div","lp-sim-controls"),right=lpEl("div","lp-sim-out");
-   left.append(lpEl("strong","lp-kicker","O seu cenário"),group("Tipologia",Object.keys(lpSimAreas).map(t=>[t,t]),"t","assumido"));
+   left.append(lpEl("strong","lp-kicker","O seu cenário"),group("Tipologia",[...Object.keys(lpSimAreas).map(t=>[t,t]),["M","Mais fogos"]],"t","assumido"));
    left.append(group("Pisos",Array.from({length:b.pisosOpts[1]-b.pisosOpts[0]+1},(_,i)=>[b.pisosOpts[0]+i,String(b.pisosOpts[0]+i)]),"pisos",lpSimPisosMark(pick.pisos,b)));
    left.append(group("Caves",[[0,"0"],[1,"1"],[2,"2"],[3,"3"]],"caves","assumido"));
    if(!(b.implRegra>0))left.append(group("Implantação",(b.semTeto?[.3,.4,.5,.6,.7]:[.2,.3,.4]).map(v=>[v,Math.round(v*100)+"%"]),"impl","assumido"));
@@ -8131,12 +8162,12 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    if(!r){right.append(lpEl("p","lp-note","Não foi possível simular com estes valores."));box.append(left,right);return;}
    const e=r.p.estacionamento,grid=lpEl("div","lp-sim-grid"),cell=(k,v,s)=>{const c=lpEl("div","lp-sim-cell");c.append(lpEl("span","",k),lpEl("b","",v),lpEl("small","",s));grid.append(c);};
    cell("Construção",Math.round(r.abc).toLocaleString("pt-PT")+" m²",b.semTeto?"implantação × pisos (assumido)":b.envRegra&&!r.reduced&&!(r.abc<r.implArea*pick.pisos-.5)?"implantação × pisos (assumido)":!r.reduced?(b.lot?"pela regra, em loteamento":"pela regra"):lpSim.touched?.has("pisos")||lpSim.touched?.has("impl")?"cenário seu":"limitada pela implantação assumida");
-   cell("Fogos",String(r.p.fogos),pick.t+" de "+lpSimAreas[pick.t]+" m²");
+   cell("Fogos",String(r.p.fogos),pick.t==="M"?lpSimMixText(r.p):pick.t+" de "+lpSimAreas[pick.t]+" m²");
    cell("Pisos",String(pick.pisos),lpSim.touched?.has("pisos")?"escolhido por si":lpSimPisosMark(pick.pisos,b));
    cell("Lugares",e&&!r.p.estacionamentoPorDeterminar?String(e.total)+(e.totalMax>e.total?" a "+e.totalMax:""):"—",e&&!r.p.estacionamentoPorDeterminar?"exigidos"+(r.p.lugaresPossiveis!==null?" · cabem "+r.p.lugaresPossiveis+" em cave":""):b.parkWhy?"por confirmar":"regra por determinar");
    right.append(grid);
-   if(r.min!==null&&r.max!==null)right.append(lpEl("p","lp-sim-range","De "+r.min+" fogos T4 a "+r.max+" fogos T1, com os mesmos pisos e caves."));
-   {const pc=lpSimCavesLine(r,pick);if(pc)right.append(lpEl("p","lp-sim-range","Fogos "+pick.t+" consoante as caves: "+pc+"."));}
+   right.append(lpSimTipTable(r,pick));
+   {const pc=lpSimCavesLine(r,pick);if(pc)right.append(lpEl("p","lp-sim-range","Fogos "+(pick.t==="M"?"":pick.t+" ")+"consoante as caves: "+pc+"."));}
    right.append(lpEl("p","lp-sim-limit","O que limita: "+lpSimLimit(r,pick)));
    if(b.pending?.length)right.append(lpEl("p","lp-note lp-sim-pending","Por confirmar antes de usar: "+b.pending.map(x=>x.replace(/\.$/,"")).join("; ")+"."));
    const reg=b.conc?.regulamento;
@@ -8144,6 +8175,26 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    right.append(lpEl("p","lp-note lp-sim-assumed",lpSimAssumed(r,pick,b)),lpEl("p","lp-note","O PDF inclui: enquadramento, potencial pela regra, este cenário, condicionantes, reunião na câmara e documentos a pedir, com as ligações aos artigos."));
    box.append(left,right);
    lpSim.result={rows:lpSimRows(r,pick,b),limit:"O que limita neste cenário: "+lpSimLimit(r,pick),assumed:lpSimAssumed(r,pick,b),key:b.key};
+ }
+ // Quadro por tipologia: quantos lugares a regra pede por fogo, quanta cave isso ocupa e quantos fogos cabem neste cenário. Clicar numa linha escolhe a tipologia.
+ function lpSimTipTable(r,pick){
+   const w=lpEl("div","lp-sim-tip"),t=lpEl("table"),hd=lpEl("tr"),pt=r.porTipo||[];
+   for(const h of ["Tipologia","Lugares por fogo","Cave por fogo","Fogos aqui"])hd.append(lpEl("th","",h));
+   const head=lpEl("thead");head.append(hd);const body=lpEl("tbody");
+   const best=Math.max(...pt.map(x=>x.fogos??-1));
+   for(const x of pt){const tr=lpEl("tr");if(x.t===pick.t)tr.className="on";tr.tabIndex=0;tr.setAttribute("role","button");tr.setAttribute("aria-label","Escolher "+x.t);
+     const go=()=>{lpSim.t=x.t;lpSim.touched??=new Set();lpSim.touched.add("t");lpSimRender();};tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
+     tr.append(lpEl("td","",x.t+" · "+x.area+" m²"),lpEl("td","",lpSimPerFogo(x)),lpEl("td","",x.porFogo?Math.round(x.porFogo.hi*lpSimM2Lugar)+" m²":"—"),lpEl("td","",x.fogos===null?"—":String(x.fogos)+(x.parque?" (lugares)":"")));
+     body.append(tr);}
+   t.append(head,body);w.append(t);
+   const notes=[];
+   if(pt.some(x=>x.porFogo?.porArea))notes.push("Aqui os lugares contam-se por m² de construção: o fogo maior pede mais lugares.");
+   if(pt.some(x=>x.porFogo?.pub>1e-9))notes.push("Os lugares públicos ficam fora da cave.");
+   if(pt.some(x=>x.parque))notes.push("«(lugares)»: limitado pelos lugares que cabem nas caves.");
+   const m=pt.filter(x=>x.fogos===best).map(x=>x.t);
+   if(best>0&&pick.t!=="M")notes.push("Mais fogos: "+best+" com "+m.join(" ou ")+"; o botão «Mais fogos» mantém esse número com os fogos maiores que ainda cabem.");
+   w.append(lpEl("p","lp-note","Cave: "+lpSimM2Lugar+" m² por lugar, já com rampa e acessos (assumido). "+(r.regs?.length?"Regra: "+r.regs.join("; ")+". ":"")+notes.join(" ")));
+   return w;
  }
  function lpSimKey(i){return JSON.stringify([i.use,i.operation,i.area,!!i.calc]);}
  // Lê o teto na ficha gerada em silêncio com o que está no formulário e prepara a simulação. Não mexe no formulário.
