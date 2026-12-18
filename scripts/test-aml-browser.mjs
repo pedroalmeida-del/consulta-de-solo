@@ -1688,10 +1688,20 @@ async function verifyLandSummary({page,state}){
     await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#lp-import-file').setInputFiles({name:'teste.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(zone))});
     await card.locator('.lp-area-split').waitFor();
+    // Os blocos novos (potencial, condicionantes, reunião) chegam com a ficha gerada em silêncio.
+    await page.waitForFunction(()=>document.querySelector('#aml-area-results .lp-decision')?.dataset.ecra==='1');
   };
   try{
     Object.assign(props,{classe_2021:'Solo Urbano',categoria_2021:'Espaço Habitacional',designacao_no_plano:'Solo Urbano - Espaços Habitacionais Consolidados — Tipo I',data_pub_origem:'2025-01-28'});
     await analyse();
+    // Página do mapa: enquadramento até à subzona, potencial, condicionantes e reunião, sempre com a mesma informação da ficha.
+    assert.match(await card.locator('.lp-frame').innerText(),/ENQUADRAMENTO NO PDM\s+Solo Urbano\s*›\s*Espaços Habitacionais Consolidados\s*›\s*Tipo I/i);
+    assert.match(await card.locator('.lp-frame .lp-frame-ref a').first().getAttribute('href'),/^https:\/\//);
+    assert.match(await card.locator('.lp-potential').innerText(),/POTENCIAL MÁXIMO PELA REGRA/i);
+    assert.match(await card.locator('.lp-conds').innerText(),/CONDICIONANTES/i);
+    assert.match(await card.locator('.lp-meet > summary').innerText(),/^Reunião na câmara: (sim|recomendada|não é preciso|por confirmar)/);
+    assert.equal(await card.locator('.lp-land-actions button').innerText(),'Simular e gerar a ficha PDF');
+    assert.equal(await page.locator('#lp-report-dialog').evaluate(d=>d.open),false);
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:844});
       const visible=await results.innerText();
@@ -1699,7 +1709,7 @@ async function verifyLandSummary({page,state}){
       assert.match(visible,/Setúbal[\s\S]*Tipo I[\s\S]*Área de construção por confirmar[\s\S]*carta da REN/);
       assert.doesNotMatch(visible,/Cálculo agregado|inventário da DGT|Regime de edificabilidade|Síntese de viabilidade/);
       const size=await card.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,height:el.offsetHeight}));
-      assert(size.scroll<=size.width+1&&size.height<390,JSON.stringify(size));
+      assert(size.scroll<=size.width+1&&size.height<760,JSON.stringify(size));
     }
     await page.locator('#aml-export').evaluate(b=>b.click());
     await page.locator('#lp-report-generate').click();
