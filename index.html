@@ -6900,7 +6900,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    [/aeronau|aeroporto/,"ANAC ou Força Aérea","Parecer sobre a altura admitida na servidão aeronáutica"],[/rede eletrica/,"REN ou E-Redes","Distâncias de segurança à linha de alta tensão"],[/defesa militar/,"Ministério da Defesa Nacional","Parecer ou licença em servidão militar"],[/portuaria/,"Administração portuária (APL ou APSS)","Parecer em área de jurisdição portuária"]];
  function lpMeeting(c,decision){
    if(!c||c.pending||c.classificationPending||!(c.zones||[]).length)return null;
-   const ask=[],q=(...x)=>{for(const s of x)if(s&&!ask.includes(s))ask.push(s);};
+   const ask=[],askR=[],q=(...x)=>{for(const s of x)if(s&&!ask.includes(s))ask.push(s);},qr=(...x)=>{for(const s of x)if(s&&!askR.includes(s))askR.push(s);};
    // Terreno em dois concelhos: há duas câmaras e duas regras; a articulação é apreciação municipal (Recomendada), mesmo com a classificação por fechar.
    // Uma franja de outro concelho abaixo de 20 m² e de 2 % do terreno é acerto de limites, não um terreno em dois concelhos (prova de 18/12/2026, amadora-07).
    const real=z=>c.point||!(c.total>0)||!Number.isFinite(z.area)||z.area>=Math.min(20,.02*c.total),muniSet=new Set(c.zones.filter(real).map(z=>amlNorm(z.p?.municipio)).filter(Boolean));
@@ -6913,8 +6913,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // REN, RAN e cheias medem-se sobre o solo urbano edificável: espaços verdes, de proteção, infraestruturas e planos de água não contam (auditoria de 17/12/2026).
    const bare=z=>/verde|recreio e lazer|protec+ao e enquadramento|infraestrutur|estuario|plano de agua|nao classificad/.test(amlNorm(z.p?.designacao_no_plano||"")),allBare=c.zones.every(bare),bareArea=c.point?0:c.zones.filter(bare).reduce((a,z)=>a+(Number.isFinite(z.area)?z.area:0),0),build=c.point?null:total-bareArea;
    doc("Câmara Municipal","Planta de localização e extratos das plantas de ordenamento e de condicionantes");
-   if(muniSet.size>1){rec.push("O terreno fica em dois concelhos.");q(twoQ);}
-   if(H.top==="mp"){sim.push("Há medidas preventivas ou suspensão de plano na área: o que se pode fazer depende do ato e da Câmara.");q("Que operações são admitidas durante as medidas preventivas ou a suspensão, e até quando?","Esta pretensão está abrangida ou ressalvada (RJIGT, art. 134.º)?");doc("Câmara Municipal","Aviso das medidas preventivas, planta, prazo e informação sobre a pretensão");}
+   if(muniSet.size>1){rec.push("O terreno fica em dois concelhos.");qr(twoQ);}
+   // Medidas preventivas do novo aeroporto (RCM 30/2026): parecer vinculativo da ANAC ou proibição, conforme a zona; não dependem da Câmara (auditoria de 18/12/2026).
+   const mpHits=hits.filter(h=>/medidas preventivas|suspens|normas provisorias/.test(n(h))&&!h.d.ended),airport=mpHits.length>0&&mpHits.every(h=>/aeroporto|aeronau/.test(n(h)));
+   if(H.top==="mp"&&airport){doc("ANAC","Parecer vinculativo nas medidas preventivas do novo aeroporto (RCM 30/2026) e confirmação da zona: em algumas zonas não se admite construção");warn.push("Medidas preventivas do novo aeroporto: o efeito é um parecer da ANAC ou uma proibição, conforme a zona; não depende da Câmara.");}
+   else if(H.top==="mp"){sim.push("Há medidas preventivas ou suspensão de plano na área: o que se pode fazer depende do ato e da Câmara.");q("Que operações são admitidas durante as medidas preventivas ou a suspensão, e até quando?","Esta pretensão está abrangida ou ressalvada (RJIGT, art. 134.º)?");doc("Câmara Municipal","Aviso das medidas preventivas, planta, prazo e informação sobre a pretensão");}
    // Lote por confirmar ou alvará sem parâmetros: é documento, não reunião.
    if(H.top==="alvara?"){pc.push("O terreno pode pertencer a um loteamento e o lote não está confirmado: peça o alvará primeiro.");doc("Câmara Municipal","Alvará de loteamento, aditamentos e planta de síntese");}
    if(H.top==="alvara"){doc("Câmara Municipal","Certidão do alvará, aditamentos e planta de síntese");if((c.hits||[]).some(h=>h.d.scope==="lot"&&h.features.some(f=>lpEmptyLotValues(f.properties||{}))))pc.push("O lote não tem parâmetros publicados: confirme no alvará o que vale para o lote.");}
@@ -6925,6 +6928,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      if(pa!==null&&!allBare&&pa>=.05&&pa<=.95&&pa*total>=20&&(1-pa)*total>=20)pc.push("O limite do plano atravessa o terreno: confirme na planta do plano a parte abrangida.");}
    if(c.zones.some(z=>z.versionUnique===false)){pc.push("As plantas oficiais não coincidem neste terreno: peça o extrato certificado da planta de ordenamento.");doc("Câmara Municipal","Extrato certificado da planta de ordenamento");}
    if(c.zones.some(lpZoneGap)||(decision?.reasons||[]).includes("Qualificação funcional insuficiente")){pc.push("Falta saber a subcategoria que fixa os parâmetros: peça o extrato da planta de ordenamento.");doc("Câmara Municipal","Extrato da planta de ordenamento com a subcategoria do terreno");}
+   let legalMax=0;
    for(const h of hits){
      const l=n(h);
      for(const [re,who,what] of lpMeetingDocs)if(re.test(l)&&lpReportKind(h)==="restriction")doc(who,what);
@@ -6937,12 +6941,12 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
      if(!(reserve||flood)||allBare)continue;
      const name=reserve?"REN ou RAN":"Zona inundável",s=share(h);
      if(s===null){pc.push(name+" no terreno: localize-a na planta de condicionantes.");continue;}
-     const ex=c.point?1:build>0?Math.max(0,h.area-bareArea)/build:0;
-     if(ex>=.5)warn.push(name+" na maior parte do solo edificável: a exclusão ou o uso admitido decide-se na "+(reserve?"CCDR ou na entidade da RAN":"APA")+", não na Câmara.");
+     const ex=c.point?1:build>0?Math.max(0,h.area-bareArea)/build:0;legalMax=Math.max(legalMax,ex);
+     if(ex>=.5)warn.push(name+" na maior parte do "+(urban?"solo edificável":"terreno")+": a exclusão ou o uso admitido decide-se na "+(reserve?"CCDR ou na entidade da RAN":"APA")+", não na Câmara.");
      else if(ex>=.02)warn.push(name+" em parte do terreno: a área livre confirma-se na planta de condicionantes.");
    }
    // Loures, art. 173.º: na ZOEC-II só excecionalmente se admitem obras novas em espaços intercalares, por apreciação da Câmara (margem de interpretação).
-   {const z2=(c.hits||[]).some(h=>h.d?.id==="loflood"&&(h.features||[]).some(f=>/^zoec ii$/.test(amlNorm(String(f.properties?.Designacao??f.properties?.designacao??"")).replace(/[\s\u2010-\u2015-]+/g," ").trim())));
+   {const z2=(c.hits||[]).some(h=>h.d?.id==="loflood"&&(c.point||!(total>0)||!Number.isFinite(h.area)||h.area>=Math.max(20,.02*total))&&(h.features||[]).some(f=>/^zoec ii$/.test(amlNorm(String(f.properties?.Designacao??f.properties?.designacao??"")).replace(/[\s\u2010-\u2015-]+/g," ").trim())));
     if(z2&&!allBare){rec.push("Cheias do PDM de Loures (ZOEC-II): obras novas só excecionalmente, em espaços intercalares de áreas consolidadas, por apreciação da Câmara (arts. 171.º a 173.º).");q("O terreno é um espaço intercalar de área consolidada onde a Câmara admite a exceção do art. 173.º? Em que condições?");}}
    // Regras de reunião das UOPG e categorias (auditadas fora do repositório a 18/12/2026: /mnt/project-files/regras/uopg/). Só sem plano, alvará ou medidas, e só na zona dominante.
    if(H.top==="pdm"){const dom=[...c.zones].sort((a,b)=>(b.area||0)-(a.area||0))[0],share0=c.point?1:total>0&&Number.isFinite(dom?.area)?dom.area/total:0;
@@ -6972,6 +6976,8 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    // Equipamento ou uso especial: o uso privado depende de decisão municipal. Com proibição total na regra a resposta é fixa (sesimbra-02, auditoria de 18/12/2026).
    if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||""))
      &&!(typeof lpZoneProhibition==="function"&&lpProhibition(lpZoneProhibition(c.zones[0].p,lpRuleData),"habitacao",total))){sim.push("Categoria de equipamento: o uso privado depende de decisão da Câmara.");q("A Câmara admite uso privado nesta área de equipamento? Em que termos?");}
+   // REN, RAN ou cheia em quase todo o solo edificável: a resposta é fixa por lei; o juízo da Câmara só contaria na área livre, que é residual (auditoria (c), 18/12/2026).
+   {const free=c.point?(legalMax>=.5?0:1):build*(1-legalMax);if(legalMax>=.5&&(c.point||free<Math.max(20,.02*build))){const ks=sim.filter(x=>/medidas preventivas|AUGI/.test(x)),kr=rec.filter(x=>/ZOEC-II/.test(x));sim.length=0;sim.push(...ks);rec.length=0;rec.push(...kr);askR.length=0;if(!ks.length){const k=ask.filter(x=>/art\. 173\.º/.test(x));ask.length=0;ask.push(...k);}warn.unshift("A área livre de REN, RAN ou cheia é residual: uma reunião na Câmara não altera o resultado.");}}
    // Sem carta vetorial da REN ou da RAN: pede-se o extrato (documento). Em espaço verde não conta.
    let renUrban=false;
    {const rg=lpRenGap(c),ag=lpRanGap(c)&&!urban;if(rg&&urban&&!allBare){renUrban=true;doc("Câmara Municipal","REN: extrato da planta de condicionantes à escala do terreno");}
@@ -6980,10 +6986,11 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    const gaps=[...new Set([...(c.missing||[]),...(c.hits||[]).filter(h=>h.limited&&lpReportKind(h)!=="omit").map(h=>h.d.label)])];
    let level=sim.length?"sim":rec.length?"recomendada":pc.length?"confirmar":"nao",kind=level==="confirmar"?"doc":level;
    const reasons=[...new Set([...sim,...rec,...pc])].slice(0,3);
+   if(level==="confirmar"&&gaps.length)reasons.push("Sem resposta completa: "+gaps.slice(0,3).join("; ")+(gaps.length>3?" e mais "+(gaps.length-3):"")+".");
    if(level==="nao"&&gaps.length){level="confirmar";kind="confirmar";reasons.push("Sem resposta completa: "+gaps.slice(0,3).join("; ")+(gaps.length>3?" e mais "+(gaps.length-3):"")+".");}
    else if(level==="nao"&&renUrban){level="confirmar";kind="carta";reasons.push("REN por confirmar: a carta deste concelho não está publicada em formato vetorial.");}
    else if(level==="nao"&&!lpInterpretGate(c).ok)kind="parecer";
-   return {level,label:lpMeetingLevels[kind][0],text:lpMeetingLevels[kind][1],reasons,questions:level==="sim"||level==="recomendada"?ask.slice(0,4):[],warnings:[...new Set(warn)].slice(0,2),docs:[...docs.values()]};
+   return {level,label:lpMeetingLevels[kind][0],text:lpMeetingLevels[kind][1],reasons,questions:level==="sim"||level==="recomendada"?[...ask,...askR.filter(x=>!ask.includes(x))].slice(0,4):[],warnings:[...new Set(warn)].slice(0,2),docs:[...docs.values()]};
  }
  function lpMeetingLine(m){return "Reunião na Câmara: "+m.label+". "+(m.reasons.length?m.reasons.join(" ")+" ":"")+(m.warnings?.length?m.warnings.join(" ")+" ":"")+m.text+(m.questions?.length?" Perguntas a colocar: "+m.questions.join(" "):"");}
  function lpMeetingDocList(m){const by=new Map();for(const [who,what] of m.docs){if(!by.has(who))by.set(who,[]);by.get(who).push(what);}return [...by].map(([who,list])=>who+": "+list.join("; ")+".");}

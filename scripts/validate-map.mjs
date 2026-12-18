@@ -181,7 +181,7 @@ const h=(id,label,area,extra={})=>({d:{id,label,...extra},features:[{properties:
 let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Sem necessidade identificada\./);
 m=M({hits:[h('aero','Servidões aeronáuticas',1000),h('zec','Rede Natura — ZEC',1000),h('elec','Rede elétrica de alta tensão — zona de servidão',50)]});assert.equal(m.level,'nao');assert.equal(m.docs.length,4);assert.match(env.meetingDocs(m).join(' '),/ANAC ou Força Aérea.*ICNF.*REN ou E-Redes/);
 // Auditoria de 17/12/2026: fonte sem resposta nunca dá «não é preciso»; bloqueio por parecer muda o texto.
-assert.match(m.text,/não depende de apreciação da Câmara|depende de apreciação da Câmara\. Faltam os pareceres/);
+assert.match(m.text,/Nada do que a ficha apurou depende de apreciação da Câmara\. Faltam os pareceres/);
 m=M({missing:['REN — área vetorial']});assert.equal(m.level,'confirmar');assert.match(env.meetingLine(m),/^Reunião na Câmara: Por confirmar\./);assert.match(m.reasons.join(' '),/Sem resposta completa: REN — área vetorial/);
 m=M({hits:[{...h('aero','Servidões aeronáuticas',1000),limited:true}]});assert.equal(m.level,'confirmar');
 // Critério v2 (PA, 18/12/2026): REN, RAN e cheias nunca sobem o nível; avisam e vão para os documentos.
@@ -191,7 +191,12 @@ m=M({complete:false,zones:[z(),z({municipio:'SINTRA'})]});assert.equal(m.level,'
 m=M({hits:[h('renv','REN — área vetorial',700)]});assert.equal(m.level,'nao');assert.equal(m.questions.length,0);assert.match(env.meetingDocs(m).join(' '),/CCDR LVT/);
 m=M({hits:[h('renv','REN — área vetorial',200)]});assert.equal(m.level,'nao');assert.match(m.warnings.join(' '),/em parte do terreno/);
 m=M({zones:[z({classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Agrícola'})],hits:[h('renv','REN — área vetorial',1000)]});assert.equal(m.level,'nao');
-m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.equal(m.level,'sim');assert(m.questions.length>=1);
+m=M({hits:[h('mnal','Medidas preventivas — novo aeroporto',1000)]});assert.notEqual(m.level,'sim');assert.match(env.meetingDocs(m).join(' '),/ANAC/);
+m=M({hits:[h('xmp','Medidas preventivas — PDM',1000)]});assert.equal(m.level,'sim');assert(m.questions.length>=1);
+// REN em todo o solo edificável: a área livre é residual e o juízo municipal (centro histórico) não muda o resultado.
+assert.equal(M({zones:[z({designacao_no_plano:'Espaço Central Histórico'})],hits:[h('renv','REN — área vetorial',1000)]}).level,'nao');
+// Todo o Necessária/Recomendada traz pergunta.
+for(const o of [{hits:[h('laugi','AUGI — delimitação municipal',1000)]},{zones:[z({designacao_no_plano:'Espaço Central Histórico'})]},{zones:[z({categoria_2021:'Espaço de Uso Especial',designacao_no_plano:'Espaço de equipamento'})]},{zones:[z(),z({municipio:'SETUBAL'})]}]){const x=M(o);assert(['sim','recomendada'].includes(x.level)&&x.questions.length>=1&&x.questions.length<=4);}
 m=M({hits:[h('laugi','AUGI — delimitação municipal',1000)]});assert.equal(m.level,'sim');
 m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'confirmar');assert.match(m.reasons.join(' '),/termos de referência/);
 // Prova cega de 18/12/2026 (regras gerais): núcleo histórico e solo urbanizável recomendam a reunião; uma designação corrente não.
@@ -207,7 +212,7 @@ assert.notEqual(g({hits:[h('cheia','Zonas inundáveis',1000)]}),null);
 // Loures, arts. 171.º-173.º (lote de 18/12/2026): ZOEP/ZOEC-I/ZOEC-II suspendem o teto; o ARPSI (camada 602) não; zona menor que metade não suspende.
 {const fl=(d,a,extra=[])=>({d:{id:'loflood',label:'Cheias e risco de inundação'},features:[{properties:{Designacao:d}},...extra],area:a});
 assert.equal(g({hits:[fl('ZOEC-II',1000)]}),null);assert.match(env.capacityReason(C({hits:[fl('ZOEC-II',1000)]}),null),/cheias do PDM de Loures \(ZOEC-II\) em 100 % do solo edificável: o PDM de Loures não permite/);
-assert.equal(g({hits:[fl('ZOEP',600)]}),null);assert.notEqual(g({hits:[fl('ZOEC-I',300)]}),null);assert.match(g({hits:[fl('ZOEC-I',300)]}).join(' '),/cheias do PDM de Loures \(ZOEC-I\): aí não se admitem/);assert.equal(g({hits:[fl('ZOEC - II',1000)]}),null,'grafia com espaços');
+assert.equal(g({hits:[fl('ZOEP',600)]}),null);{const mz=M({hits:[fl('ZOEC-II',600)]});assert.equal(mz.level,'recomendada');assert.match(mz.questions.join(' '),/art\. 173\.º/);assert.equal(M({hits:[fl('ZOEC-II',5)]}).level,'nao');assert.equal(M({hits:[fl('ZOEC-II',1000)]}).level,'recomendada');}assert.notEqual(g({hits:[fl('ZOEC-I',300)]}),null);assert.match(g({hits:[fl('ZOEC-I',300)]}).join(' '),/cheias do PDM de Loures \(ZOEC-I\): aí não se admitem/);assert.equal(g({hits:[fl('ZOEC - II',1000)]}),null,'grafia com espaços');
 assert.notEqual(g({hits:[{d:{id:'loflood',label:'Cheias e risco de inundação'},features:[{properties:{perigo:'Alto - Muito Alto'}}],area:1000}]}),null,'ARPSI não suspende');
 assert.notEqual(g({hits:[fl('ZOEC-II',1000,[{properties:{perigo:'Alto'}}])]}),null,'mistura sem geometria: área por confirmar, não suspende');}assert.notEqual(g({hits:[h('ari','Inundação — 20 anos (probabilidade elevada)',1000)]}),null);
 assert.doesNotMatch(env.capacityReason(C({zones:[z({designacao_no_plano:'Espaço verde'},500),z({},500)],hits:[h('renv','REN — área vetorial',500)]}),null),/REN ou RAN em/);
