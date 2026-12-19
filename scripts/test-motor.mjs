@@ -84,7 +84,7 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  {const m=S.lpSimCompute(base,{t:'M',pisos:4,caves:1,impl:.3},tab.loures);assert.equal(m.p.fogos,9);assert.ok(m.p.areaFogos<=599*.82+1e-6);assert.ok(m.p.porTipologia.some(f=>f.t!=='T0'&&f.n>0),'sobe tipologias');assert.ok(m.p.estacionamento.privados<=m.p.lugaresPossiveis);
   // Estacionamento apertado: a mistura nunca passa os lugares que cabem
   const q=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,area:400},{t:'M',pisos:10,caves:1,impl:.3},tab.cascais),q0=S.lpSimCompute({abcMax:2000,implRegra:200,pisosMax:10,area:400},{t:'T0',pisos:10,caves:1,impl:.3},tab.cascais);
-  assert.equal(q.p.fogos,q0.p.fogos);assert.ok(q.p.estacionamento.privados<=q.p.lugaresPossiveis);assert.match(S.lpSimAssumed(q,{t:'M',pisos:10,caves:1,impl:.3},{implRegra:200,pisosMax:10}),/^Assumido: a mistura com mais fogos \(\d+ T/);}
+  assert.equal(q.p.fogos,q0.p.fogos);assert.ok(q.p.estacionamento.privados<=q.p.lugaresPossiveis);assert.match(S.lpSimAssumed(q,{t:'M',pisos:10,caves:1,impl:.3},{implRegra:200,pisosMax:10}),/^Assumido: mistura com mais fogos \(\d+ T/);}
  // Em loteamento valem as bandas da Portaria (Moita: T2 1,5 e T4 2), fora dele a regra geral (1 por fogo)
  assert.equal(S.M.banda(tab.moita,{t:'T4',area:135,tipo:'coletiva',loteamento:true}).privados,2);assert.equal(S.M.banda(tab.moita,{t:'T4',area:135,tipo:'coletiva'}).privados,1);
  // Odivelas chama «multifamiliar» à habitação coletiva: o simulador (coletiva) tem de encontrar a regra
@@ -109,7 +109,7 @@ assert.equal(M.programa({abc:0,mix:{T2:1},areas}),null);assert.match(p.aviso,/N�
  // A regra que fixa a implantação manda: a escolha de implantação não entra
  r=S.lpSimCompute({abcMax:1000,implRegra:200,pisosMax:3,fogosMax:4,area:1000},{t:'T3',pisos:2,caves:2,impl:.4},tab.setubal);assert.equal(r.abc,400);assert.equal(r.implArea,200);assert.ok(r.p.fogos<=4);
  const rows=S.lpSimRows(r,{t:'T3',pisos:2,caves:2,impl:.4},{abcMax:1000,implRegra:200,pisosMax:3});assert.match(rows[0][1],/400 m² \(abaixo do teto de 1[\s\u00a0.]?000 m²\)/);
- assert.match(S.lpSimAssumed(r,{t:'T3',pisos:2,caves:2,impl:.4},{implRegra:200,pisosMax:3}),/^Assumido: tipologia T3 com 115 m² por fogo.*É uma simulação, não o número de fogos autorizado\.$/);
+ assert.match(S.lpSimAssumed(r,{t:'T3',pisos:2,caves:2,impl:.4},{implRegra:200,pisosMax:3}),/^Assumido: T3 de 115 m².*Fogos em simulação, não autorizados\.$/);
  // Sem teto na regra: implantação escolhida × pisos; a cedência em espécie muda a área de cálculo
  {const b={abcMax:Infinity,semTeto:true,implRegra:null,area:5000,cedencia:{deducao:2000,ref:'n.º 18'}};
   assert.equal(Math.round(S.lpSimCompute(b,{t:'T2',pisos:2,caves:1,impl:.7,ced:'b'},tab.seixal).abc),4200);assert.equal(Math.round(S.lpSimCompute(b,{t:'T2',pisos:2,caves:1,impl:.7,ced:'nao'},tab.seixal).abc),7000);

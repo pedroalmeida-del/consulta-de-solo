@@ -297,6 +297,8 @@ async function preview(page) {
   if (!await dialog.isVisible()) throw Error(await error.innerText());
 }
 
+// O selo mostra o texto simples (especificação de textos, 19/12/2026); o estado original da ficha fica em data-status.
+const lpStatusOf=loc=>loc.locator('[data-status]').evaluateAll(es=>es.map(e=>e.dataset.status).join(' '));
 async function verifyIdentity(page, fixture, renFailed=false) {
   const zone = page.locator('#lp-pq-zone');
   assert(await page.locator('#lp-point-quick').isVisible(), 'Ficha rápida deve estar visível');
@@ -316,11 +318,11 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   if(['oeiras','lisboa','seixal'].includes(fixture.municipio))assert(!asked,'Sem pergunta da envolvente em '+fixture.municipio);
   // Cenário pela regra: só com área indicada e só em regras com valores conferidos; nunca como capacidade autorizada.
   const theory=page.locator('#lp-point-quick .lp-theory'),hasTheory=await theory.count()>0;
-  if(hasTheory){const t=await theory.first().innerText();assert.match(t,/Cenário pela regra · não é capacidade autorizada/u);assert.match(t,/Área indicada\s+1\s?000 m²/u);assert.match(t,/O que limita: /u);assert.match(t,/Art\. \d+\.º/u);assert.equal(await theory.first().locator('.lp-metric').count(),0);theoryShown.add(fixture.municipio);}
+  if(hasTheory){const t=await theory.first().innerText();assert.match(t,/Cenário pela regra/u);assert.match(t,/Área indicada\s+1\s?000 m²/u);assert.match(t,/O que limita: /u);assert.match(t,/Art\. \d+\.º/u);assert.equal(await theory.first().locator('.lp-metric').count(),0);theoryShown.add(fixture.municipio);}
   if(['lisboa','oeiras','almada','amadora','barreiro'].includes(fixture.municipio))assert(!hasTheory,'Sem cenário pela regra em '+fixture.municipio);
   await preview(page);
   const report = page.locator('#lp-preview-content');
-  if(hasTheory)assert.match(await report.innerText(),/Cenário pela regra · não é capacidade autorizada[\s\S]*O que limita: /u);else assert.doesNotMatch(await report.innerText(),/Cenário pela regra/u);
+  if(hasTheory)assert.match(await report.innerText(),/Cenário pela regra[\s\S]*O que limita: /u);else assert.doesNotMatch(await report.innerText(),/Cenário pela regra/u);
   if(asked)assert.match(await report.innerText(),/Estimativa pela envolvente, a confirmar com a câmara · prédios vizinhos declarados com 3 pisos/u);
   else assert.doesNotMatch(await report.innerText(),/Estimativa pela envolvente/u);
   const identity = report.locator(':scope > p').first();
@@ -361,12 +363,12 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   }
   assert.match(await report.innerText(), /Área indicada \(não delimitada\)/u);
   const gap = ['alcochete','amadora','barreiro','montijo','sesimbra'].includes(fixture.municipio);
-  const warning = 'REN · sem vetor oficial';
+  const warning = 'REN · sem carta vetorial oficial';
   // O ponto 18153 fica fora da janela da peça 828. Em 18224 testamos as duas folhas.
   const sheets=({amadora:1,sesimbra:1})[fixture.municipio]??0;
   const ranGap=['lisboa','amadora'].includes(fixture.municipio);
   for(const scope of [page.locator('#lp-pq-findings'),report]){
-    assert.equal((await scope.innerText()).includes('RAN · sem vetor oficial'),ranGap);
+    assert.equal((await scope.innerText()).includes('RAN · sem carta vetorial oficial'),ranGap);
     assert.equal(await scope.locator('a[href*="dgadr.gov.pt/cartografia/reserva-agricola-nacional"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href$="/localizacao-predio-face-a-ran/"]').count(),ranGap?1:0);
     assert.equal(await scope.locator('a[href*="pdm_planta_condicionantes_ran_ren.pdf"]').count(),fixture.municipio==='amadora'?1:0);
@@ -395,7 +397,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
   if(ranGap){
-    assert.match(details,/Potencial condicionado — não confirmado/);
+    assert.match(await lpStatusOf(report),/Potencial condicionado — não confirmado/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
     assert.doesNotMatch(details,/Sem incidências identificadas nas fontes consultadas|Cenário base pelo índice global/);
   }
@@ -435,8 +437,8 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   assert.equal(findings.includes(warning),gap);
   assert.equal(details.includes(warning),gap);
   const areasOnly=['lisboa','palmela','setubal','sintra','vila franca de xira'].includes(fixture.municipio);
-  assert.equal(findings.includes('não contém registos lineares'),areasOnly);
-  assert.equal(details.includes('não contém registos lineares'),areasOnly);
+  assert.equal(findings.includes('elementos lineares não disponíveis'),areasOnly);
+  assert.equal(details.includes('elementos lineares não disponíveis'),areasOnly);
   assert.equal(await report.locator('a[href*="pedido-extrato-carta-ren-2"]').count(),gap||areasOnly?1:0);
   if (gap) {
     const ref={alcochete:'26638-2026',amadora:'0033200334.pdf',barreiro:'33903391.pdf',loures:'DisplayId=1939',montijo:'1091-2026',sesimbra:'8200-2020'};
@@ -446,10 +448,10 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
     assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
     // A falta de carta vetorial fica como condição expressa. Sem cenário pela regra, a capacidade continua por determinar; com cenário, a REN aparece como ressalva.
-    assert.match(details,/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
+    assert.match(await lpStatusOf(report),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
-    assert.match(details,/Capacidade máxima não determinada|Cenário pela regra · não é capacidade autorizada[\s\S]*REN por confirmar/);
-    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · sem vetor oficial/);
+    assert.match(details,/Sem teto pela regra|Cenário pela regra[\s\S]*REN por confirmar/);
+    assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · sem carta vetorial oficial/);
   }
   return item;
 }
@@ -464,7 +466,7 @@ async function verifyPrint(page, fixture) {
   const text = normalize(await print.innerText());
   assert(text.includes(normalize(fixture.designation)), 'Designação no documento de impressão');
   assert(text.includes('nao foi possivel consultar agora · ren — area vetorial')
-    && text.includes('capacidade maxima nao determinada'),
+    && text.includes('sem teto pela regra'),
     'Suspensão e fonte crítica no documento de impressão');
   const pdf = await page.pdf({path: path.join(output, 'aml-palmela-ren-indisponivel.pdf'),
     preferCSSPageSize: true, printBackground: true});
@@ -615,7 +617,7 @@ async function verifyRen(harness) {
     assert.match(await page.locator('#lp-preview-content').innerText(),
       failure);
     assert.equal(await page.locator('#lp-preview-content .lp-gap a[href$="/ren"]').count(),1);
-    assert.match(await reportCapacity.innerText(), /Capacidade máxima não determinada/u);
+    assert.match(await reportCapacity.innerText(), /Sem teto pela regra/u);
     assert.match(await reportCapacity.innerText(), /Consulta incompleta de «REN — área vetorial»/u);
     assert.doesNotMatch(await reportCapacity.innerText(), expectedCapacity);
     assert.doesNotMatch(await reportCapacity.innerText(), /Cenário (?:base )?pelo índice global/u);
@@ -672,8 +674,8 @@ async function verifyReserveSheet({page,select}){
     await preview(page);
     assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
     assert.equal((await pdf.innerText()).includes("Não foi possível abrir a imagem agora."),failed);
-    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem vetor oficial'}).locator('a[href$="REN1511_262020_A1.jpg"]').count(),1);
-    assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado/);
+    assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem carta vetorial oficial'}).locator('a[href$="REN1511_262020_A1.jpg"]').count(),1);
+    assert.match(await lpStatusOf(pdf),/Potencial condicionado — não confirmado/);
     await closeDialogs(page);
   };
   try{
@@ -719,7 +721,7 @@ async function verifyRioSheet({page,select}){
   assert.equal(await quick.locator('.lp-lx-locator').count(),2);
   await preview(page);
   await check(pdf,true);
-  assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
+  assert.match(await lpStatusOf(pdf),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
   await closeDialogs(page);
   await page.locator('#lp-import-file').setInputFiles({name:'rio.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
   const card=page.locator('#aml-area-results .lp-decision');
@@ -1398,10 +1400,10 @@ async function verifyRanParcel({page,select}){
       name:'ran-simulada.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample))),
     });
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
-    const results=page.locator('#aml-area-results'),warning=/RAN · sem vetor oficial em Lisboa/;
+    const results=page.locator('#aml-area-results'),warning=/RAN · sem carta vetorial oficial em Lisboa/;
     assert.match(await results.locator('.lp-decision').innerText(),warning);
     const audit=await results.locator('.lp-area-audit').textContent();
-    assert.match(audit,/RAN — área vetorial\s*Sem vetor oficial · peça a delimitação/);
+    assert.match(audit,/RAN — área vetorial\s*Sem carta vetorial oficial · peça a delimitação/);
     assert.doesNotMatch(audit,/RAN — área vetorial\s*0 m²/);
     await page.locator('#aml-export').evaluate(b=>b.click());
     await page.locator('#lp-report-generate').click();
@@ -1453,11 +1455,11 @@ async function verifyCaves({page,select,state}){
     assert.equal(await page.locator('#lp-report-imp').inputValue(),'');
     const before=await out.locator('table').innerText();
     await page.locator('#lp-report-generate').click();
-    const section=page.locator('#lp-preview-content .lp-cave-print');
-    await section.waitFor({timeout:6000});
-    assert.equal(await section.locator('table').innerText(),before);
-    assert.match(await section.innerText(),/50% de/);
-    assert(await section.locator('a[href*="15851-2025"]').count());
+    // O quadro de caves saiu da ficha (especificação de textos, 19/12/2026, A4): ficam os avisos de Setúbal na capacidade.
+    await page.locator('#lp-preview-content .lp-r-capacity').waitFor({timeout:6000});
+    assert.equal(await page.locator('#lp-preview-content .lp-cave-print').count(),0);
+    assert.match(await page.locator('#lp-preview-content .lp-r-capacity').innerText(),/proibidas em zonas inundáveis[\s\S]*inferior a 70 %/);
+    void before;
     assert.match(await page.locator('#lp-preview-content .lp-r-capacity').innerText(),/70%.*cópia pontual/);
     await closeDialogs(page);
     await page.setViewportSize(original);
@@ -1739,10 +1741,10 @@ async function verifyLandSummary({page,state}){
     await card.locator('.lp-land-law>summary').click();
     assert.match(await card.innerText(),/Regime de edificabilidade/);
     await card.locator('.lp-coverage>summary').click();
-    assert.match(await card.innerText(),/inventário da DGT/);
+    assert.match(await card.innerText(),/elementos lineares não disponíveis/);
     Object.assign(props,{classe_2021:'Solo Rústico',categoria_2021:'Espaço Agrícola',designacao_no_plano:'Espaço agrícola'});
     await analyse();
-    assert.match(await card.innerText(),/Regime restritivo/);
+    assert.match(await card.innerText(),/Regime restritivo|Solo rústico · /);
     assert.equal(await card.locator('a[href*="A7-Compromissos"]').count(),0);
     Object.assign(props,{municipio:'Montijo',dtcc:'1507',classe_2021:'Solo Urbano',categoria_2021:'Espaço Verde',designacao_no_plano:'Espaço verde urbano'});
     await analyse();
@@ -1768,7 +1770,7 @@ async function verifyParcelLayers({page,select,state}){
     await page.locator('#lp-cad-offer').getByText('Analisar terreno').click();
     await page.waitForFunction(()=>/Análise do terreno concluída/.test(document.querySelector('#aml-message').textContent));
     const summary=await page.locator('.lp-area-split').innerText();
-    assert.match(summary,/REN: Confirmar a tipologia|Incidências · [^\n]*\bREN\b/);
+    assert.match(summary,/REN: só as exceções|Incidências · [^\n]*\bREN\b/);
     assert.match(summary,/Incêndio rural/);
     assert.equal(await page.locator('.lp-land-hits .lp-hit-detail').count(),2);
     const layers=page.locator('#lp-local'),legend=page.locator('#lp-local-legend');
@@ -2503,7 +2505,7 @@ async function verifyPermit176({page,state,select}){
   const validate=async (scope,area)=>{
     if(scope===report){
       const table=report.locator('.lp-r-capacity');
-      assert.match(normalize(await table.innerText()),/area do lote no titulo 420 m².*habitacao.*164 m².*anexos 25 m².*capacidade maxima nao determinada/);
+      assert.match(normalize(await table.innerText()),/area do lote no titulo 420 m².*habitacao.*164 m².*anexos 25 m².*sem teto pela regra/);
       assert.equal((await report.innerText()).split("Confirmar vigência do título e correspondência ao prédio.").length,2);
     }else assert.match(await scope.innerText(),/420 m² por lote, 164 m².*25 m² para anexos/);
     assert((await scope.innerText()).includes('cerca de '+area+' m²'));
@@ -2675,7 +2677,8 @@ async function verifyFireClass({page,select,state}){
       assert.equal(await point.locator(gap).count(),Number(missing));
       // Classe por confirmar suspende a simulação. Classe baixa conhecida deixa simular, com ressalva (decisão de 17/12/2026).
       assert.equal(await point.locator('.lp-try-lot').count(),Number(!missing));
-      if(!missing)assert.match(await point.innerText(),/Incêndio rural · DGT · Muito Baixa/);
+      // Incêndio de classe baixa deixou de ser o próximo passo (especificação de textos, F13): a classe continua visível nas incidências.
+      if(!missing)assert.doesNotMatch(await point.innerText(),/Próximo passo\s*Incêndio rural/);
       await page.locator('#lp-pq-pdf').click();await page.locator('#lp-report-operation').selectOption({label:'Loteamento'});
       assert.match(await page.locator('#lp-operation-live').innerText(),missing?/classe de incêndio rural está por confirmar/:/Indique a área|Com ressalva · Perigosidade de incêndio rural/);
       await page.locator('#lp-report-generate').click();await report.waitFor();
@@ -2685,7 +2688,7 @@ async function verifyFireClass({page,select,state}){
       await closeDialogs(page);
       const land=await imported();
       assert.equal(await land.locator(gap).count(),Number(missing));
-      if(!missing)assert.match(await land.locator('.lp-area-split').innerText(),/Incêndio rural · DGT · Muito Baixa/);
+      if(!missing)assert.match(await land.innerText(),/Muito Baixa/i);
       await page.locator('#aml-export').evaluate(b=>b.click());await page.locator('#lp-report-generate').click();await report.waitFor();
       assert.equal(await report.locator(gap).count(),Number(missing));
       await closeDialogs(page);
@@ -4053,7 +4056,7 @@ async function verifyResidual({page, state}) {
   await preview(page);
   assert.match(await page.locator('#lp-preview-content').innerText(),/Contacto cartográfico com um elemento linear da REN/);
   for(const scope of [page.locator('#lp-point-quick'),page.locator('#lp-preview-content')])
-    assert.doesNotMatch(await scope.innerText(),/não contém registos lineares/);
+    assert.doesNotMatch(await scope.innerText(),/elementos lineares não disponíveis/);
   await closeDialogs(page);
   for (const mode of ['control','residual','linear','invalid']) {
     const residual=mode==='residual';

@@ -198,7 +198,7 @@ def avalia(e, cap):
     # 6. capacidade
     c = e['capacidade']; det = c.get('determinavel')
     scen = re.search(r'Constru[cç][aã]o pelo [ií]ndice|Fogos pela densidade|Teto pela regra do PDM|Implantação (?:máxima|recomendada) \(|Área de construção — art\.|Capacidade m[aá]xima\s*[:\t]\s*\d|Área de constru[cç][aã]o máxima\s*\t', R)
-    nd = re.search(r'Capacidade m[aá]xima n[aã]o determinada', R)
+    nd = re.search(r'Capacidade m[aá]xima n[aã]o determinada|Sem teto pela regra', R)
     # 18/12/2026: o quadro «zona a zona» sem soma (falta a resposta de alguma zona) não é um número de capacidade do terreno:
     # é a resposta pedida («mostrar cada parte com a sua regra»). Só conta como cenário se houver outro número de cenário.
     if det == 'nao' and scen and 'zona a zona' in R and re.search(r'falta a resposta de \d+ zona', R):
