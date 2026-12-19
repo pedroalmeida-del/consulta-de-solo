@@ -291,11 +291,17 @@ assert.equal(env.dedupPlans([hit('snitpp','x',{planKind:'pp'}),hit('lpu','PU ind
  r=env.hierarchy({hits:[hit('lplanHist','PU / PP — elaboração, alteração ou revogados')]},T);assert.equal(r.top,'pdm');assert.match(r.notes[0],/^Procedimento de plano registado/);
  r=env.hierarchy({hits:[hit('lpp','PP indicados como eficazes pela Câmara',{},[{properties:{NOME:'A'}},{properties:{NOME:'B'}}])]},T);assert.match(r.line,/2 planos neste local \(A; B\)/);
  {const free={...base,municipalities:['moita']};assert.notEqual(env.ruleTheoryGate(free,1000,false),null,'controlo: sem medidas preventivas o cenário não é suprimido');}
- // Servidão militar sobre o terreno: o cenário aritmético não aparece (as duas coleções da DGT).
- {const free={...base,municipalities:['moita']};for(const [id,label] of [['militars','Defesa militar — servidão'],['militar','Defesa militar — zonas']])assert.equal(env.ruleTheoryGate({...free,hits:[...(free.hits||[]),{d:{id,label,group:'Condicionantes vetoriais DGT'},features:[{properties:{}}]}]},1000,false),null,'servidão militar tem de suprimir o cenário: '+id);}
+ // Servidão militar sobre o terreno: o cenário aparece como condicional, com o parecer da Defesa à cabeça do que falta (desempate de 19/12/2026; as duas coleções da DGT).
+ {const free={...base,municipalities:['moita']};for(const [id,label] of [['militars','Defesa militar — servidão'],['militar','Defesa militar — zonas']]){const r=env.ruleTheoryGate({...free,hits:[...(free.hits||[]),{d:{id,label,group:'Condicionantes vetoriais DGT'},features:[{properties:{}}]}]},1000,false);assert.ok(Array.isArray(r)&&/^Servidão militar: .*Defesa Nacional/.test(r[0]),'servidão militar passa a condição do cenário: '+id);}}
+ // Carta anterior ao diploma: o cenário aparece, com a confirmação da planta em vigor.
+ {const free={...base,municipalities:['moita']};const r=env.ruleTheoryGate(free,1000,true);assert.ok(Array.isArray(r)&&r.some(x=>/anterior à última alteração do PDM/.test(x)),'carta anterior passa a condição do cenário');}
  const mpCtx={...base,hits:[{d:{id:'mnal',label:'Medidas preventivas — novo aeroporto'},features:[{properties:{}}]}]};
  assert.equal(env.reportDecision(mpCtx).status,'Regime restritivo — admissibilidade por confirmar');
  assert.equal(env.ruleTheoryGate({...mpCtx,municipalities:['montijo']},1000,false),null);
+ // Medidas preventivas do aeroporto: zona com parecer da ANAC mostra o cenário condicional; zona de proibição (art. 3.º da RCM 30/2026) ou sem zona lida continua a esconder.
+ {const z=d=>({...base,municipalities:['montijo'],hits:[{d:{id:'mnal',label:'Medidas preventivas — novo aeroporto'},features:[{properties:{DESIGNACAO:d}}]}]});
+  const r=env.ruleTheoryGate(z('Zona 6A'),1000,false);assert.ok(Array.isArray(r)&&r.some(x=>/parecer vinculativo da ANAC.*Zona 6A|Zona 6A.*ANAC/.test(x)),'MP do aeroporto, zona 6A: cenário com parecer da ANAC');
+  for(const d of ['Zona 1','Zona 5N','Zona 5AA','Zona 5CC'])assert.equal(env.ruleTheoryGate(z(d),1000,false),null,'MP do aeroporto, zona de proibição: '+d);}
  assert.match(env.reportNextAction({...mpCtx,municipalities:['montijo']}),/medidas preventivas/);
  const ppCtx={...base,hits:[{d:{id:'snitpp',label:'Planos de pormenor em vigor (SNIT)',planKind:'pp'},planning:true,features:[{properties:{nome:'Plano de Pormenor X'}}]}]};
  assert(env.reportDecision(ppCtx).reasons.some(x=>/^Manda: Plano de Pormenor X/.test(x)));
