@@ -1702,7 +1702,8 @@ async function verifyLandSummary({page,state}){
     await analyse();
     // Página do mapa: enquadramento até à subzona, potencial, condicionantes e reunião, sempre com a mesma informação da ficha.
     assert.match(await card.locator('.lp-frame').innerText(),/ENQUADRAMENTO NO PDM\s+Solo Urbano\s*›\s*Espaços Habitacionais Consolidados\s*›\s*Tipo I/i);
-    assert.match(await card.locator('.lp-frame .lp-frame-ref a').first().getAttribute('href'),/^https:\/\//);
+    // Desde 19/12 (PA) os artigos saem do quadro do enquadramento: ficam nas zonas e nos parâmetros.
+    assert.equal(await card.locator('.lp-frame .lp-frame-ref').count(),0);
     assert.match(await card.locator('.lp-potential').innerText(),/POTENCIAL MÁXIMO PELA REGRA/i);
     assert.match(await card.locator('.lp-conds').innerText(),/CONDICIONANTES/i);
     assert.match(await card.locator('.lp-meet > summary').innerText(),/^Reunião na câmara: (sim|recomendada|não é preciso|por confirmar)/);
@@ -4662,9 +4663,9 @@ async function verifyPointNavigation({page,select}){
       assert.equal(await local.count(),1);
       assert(await local.evaluate(el=>{
         const box=el.getBoundingClientRect();
-        // Desde 18/12 o resultado vem primeiro e as camadas do local logo a seguir.
-        return box.top>=document.querySelector('#lp-point-quick').getBoundingClientRect().bottom-1;
-      }),'As camadas devem ficar depois do resultado');
+        // Desde 19/12 (PA) as camadas que tocam o terreno vêm logo antes da resposta.
+        return box.bottom<=document.querySelector('#lp-point-quick').getBoundingClientRect().top+1;
+      }),'As camadas devem ficar antes do resultado');
       await page.locator('#lp-open-layers').click();
       assert(await local.evaluate(el=>document.activeElement===el&&el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
       assert(await local.locator('#lp-zone-toggle').isVisible());
