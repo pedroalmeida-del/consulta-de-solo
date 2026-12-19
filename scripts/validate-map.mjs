@@ -201,7 +201,8 @@ m=M({hits:[h('laugi','AUGI — delimitação municipal',1000)]});assert.equal(m.
 m=M({hits:[h('suopg','UOPG',1000)]});assert.equal(m.level,'confirmar');assert.match(m.reasons.join(' '),/termos de referência/);
 // Prova cega de 18/12/2026 (regras gerais): núcleo histórico e solo urbanizável recomendam a reunião; uma designação corrente não.
 m=M({zones:[z({designacao_no_plano:'Espaço Central Histórico'})]});assert.equal(m.level,'recomendada');assert.match(m.reasons.join(' '),/centro histórico/);
-m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'sim');assert(m.questions.length>=1);
+m=M({zones:[z({classe_2021:'Solo Urbano (urbanizável – transitório)',designacao_no_plano:'Espaço habitacional urbanizável'})]});assert.equal(m.level,'confirmar');
+assert.notEqual(M({zones:[z({categoria_2021:'Espaço Urbano',designacao_no_plano:'Área urbanizada mista habitacional e equipamento industrial'})]}).level,'sim','misto habitacional não é equipamento');
 assert(!M({zones:[z({designacao_no_plano:'Espaço urbano e urbanizável — Espaço urbano — Área consolidada'})]}).reasons.some(x=>/urbanizável/.test(x)),'categoria-mãe «urbano e urbanizável» não é solo urbanizável');assert.match(m.reasons.join(' '),/urbanizável/);
 // Prova cega (lote 2, regra geral): REN/RAN em metade do solo edificável retira o teto da regra; as camadas somam-se; cheias e exclusões não bloqueiam.
 {const T={total:500,limite:'o índice',rows:[]},g=o=>env.ruleTheoryGate(C(o),1000,false,false,T);

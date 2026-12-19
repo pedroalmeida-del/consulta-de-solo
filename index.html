@@ -6971,16 +6971,16 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
          if((cen||rule)&&noIdx&&env){rec.push("A regra do PDM não fixa índice: a área de construção resulta da envolvente (cérceas, alinhamentos, volumetria), que a Câmara aprecia.");q("Que cércea, número de pisos e alinhamento a Câmara admite tendo em conta a envolvente?");}
        }
        // Solo urbanizável: a urbanização depende, em regra, de plano ou unidade de execução, e o estatuto (art. 199.º do RJIGT) prova-se por documento.
-       if(/(?<!nao )urbanizavel/.test(amlNorm(dom.p?.classe_2021||"")+" "+d.replace(/urbanos? e urbanizave(l|is)/g,""))&&!bare(dom)){sim.push("Solo urbanizável: a urbanização depende, em regra, de plano de pormenor ou unidade de execução que a Câmara programa; confirme também se o prédio está abrangido pela declaração do art. 199.º do RJIGT.");q("A Câmara admite a operação sem plano? Há plano ou unidade de execução previstos e com que prazo?","O prédio está abrangido pela declaração do art. 199.º do RJIGT?");doc("Câmara Municipal","Declaração do art. 199.º do RJIGT com a planta, e programação da unidade (se houver)");}
+       if(/(?<!nao )urbanizavel/.test(amlNorm(dom.p?.classe_2021||"")+" "+d.replace(/urbanos? e urbanizave(l|is)/g,""))&&!bare(dom)){pc.push("Solo urbanizável: confirme no regulamento se a urbanização depende de plano ou unidade de execução e se o prédio está abrangido pela declaração do art. 199.º do RJIGT.");doc("Câmara Municipal","Declaração do art. 199.º do RJIGT com a planta, e programação da unidade (se houver)");}
      }}
    // Equipamento ou uso especial: o uso privado depende de decisão municipal. Com proibição total na regra a resposta é fixa (sesimbra-02, auditoria de 18/12/2026).
-   if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||""))
+   if(urban&&c.zones.length===1&&/equipamento|uso especial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/habitac|mist[ao]|equipamento industrial/.test(amlNorm([c.zones[0].p?.categoria_2021,c.zones[0].p?.designacao_no_plano].join(" ")))&&!/^(?!.*equipament).*infraestrutur/.test(amlNorm(c.zones[0].p?.designacao_no_plano||""))
      &&!(typeof lpZoneProhibition==="function"&&lpProhibition(lpZoneProhibition(c.zones[0].p,lpRuleData),"habitacao",total))){sim.push("Categoria de equipamento: o uso privado depende de decisão da Câmara.");q("A Câmara admite uso privado nesta área de equipamento? Em que termos?");}
    // REN, RAN ou cheia em quase todo o solo edificável: a resposta é fixa por lei; o juízo da Câmara só contaria na área livre, que é residual (auditoria (c), 18/12/2026).
    {const free=c.point?(legalMax>=.5?0:1):build*(1-legalMax);if(legalMax>=.5&&(c.point||free<Math.max(20,.02*build))){const ks=sim.filter(x=>/medidas preventivas|AUGI/.test(x)),kr=rec.filter(x=>/ZOEC-II/.test(x));sim.length=0;sim.push(...ks);rec.length=0;rec.push(...kr);askR.length=0;if(!ks.length){const k=ask.filter(x=>/art\. 173\.º/.test(x));ask.length=0;ask.push(...k);}warn.unshift("A área livre de REN, RAN ou cheia é residual: uma reunião na Câmara não altera o resultado.");}}
+   const banned=!c.point&&!allBare&&typeof lpZoneProhibition==="function"&&c.zones.every(z=>bare(z)||lpProhibition(lpZoneProhibition(z.p,lpRuleData),"habitacao",total));
    // Sem carta vetorial da REN ou da RAN: pede-se o extrato (documento). Em espaço verde não conta.
    {const rg=lpRenGap(c),ag=lpRanGap(c)&&!urban;if(rg&&urban&&!allBare){warn.push("REN por confirmar: a carta deste concelho não está publicada em formato vetorial; peça o extrato da planta de condicionantes.");doc("Câmara Municipal","REN: extrato da planta de condicionantes à escala do terreno");}
-    const banned=!c.point&&typeof lpZoneProhibition==="function"&&c.zones.every(z=>bare(z)||lpProhibition(lpZoneProhibition(z.p,lpRuleData),"habitacao",total));
     if((rg&&!urban||ag)&&banned){warn.push("REN ou RAN por confirmar, mas a regra do PDM já não admite construção nova aqui; uma reunião não altera isto.");doc("Câmara Municipal","REN e RAN: delimitação à escala do terreno");}
     else if(rg&&!urban||ag){const w=[rg&&!urban&&"REN",ag&&"RAN"].filter(Boolean).join(" e ");pc.push(w+" por confirmar: o concelho não tem carta vetorial publicada; peça o extrato da planta de condicionantes.");doc("Câmara Municipal",w+": delimitação à escala do terreno");}}
    // Fontes em falta não sobem o nível, mas impedem um «sem necessidade».
@@ -6988,7 +6988,9 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
    let level=sim.length?"sim":rec.length?"recomendada":pc.length?"confirmar":"nao",kind=level==="confirmar"?"doc":level;
    const reasons=[...new Set([...sim,...rec,...pc])].slice(0,3);
    if(level==="confirmar"&&gaps.length)reasons.push("Sem resposta completa: "+gaps.slice(0,3).join("; ")+(gaps.length>3?" e mais "+(gaps.length-3):"")+".");
-   if(level==="nao"&&gaps.length){level="confirmar";kind="confirmar";reasons.push("Sem resposta completa: "+gaps.slice(0,3).join("; ")+(gaps.length>3?" e mais "+(gaps.length-3):"")+".");}
+   const closed=banned||(warn[0]||"").startsWith("A área livre");
+   if(level==="nao"&&gaps.length&&closed)warn.push("A consulta não respondeu por completo ("+gaps.slice(0,2).join("; ")+"), mas o resultado já está fechado pela regra ou pela condicionante.");
+   else if(level==="nao"&&gaps.length){level="confirmar";kind="confirmar";reasons.push("Sem resposta completa: "+gaps.slice(0,3).join("; ")+(gaps.length>3?" e mais "+(gaps.length-3):"")+".");}
    else if(level==="nao"&&!lpInterpretGate(c).ok)kind="parecer";
    return {level,label:lpMeetingLevels[kind][0],text:lpMeetingLevels[kind][1],reasons,questions:level==="sim"||level==="recomendada"?[...ask,...askR.filter(x=>!ask.includes(x))].slice(0,4):[],warnings:[...new Set(warn)].slice(0,2),docs:[...docs.values()]};
  }
@@ -6997,7 +6999,7 @@ if(id==="louopg"||id==="losuopg")return "context";if(["cad","caop","cos25","orto
  // Edificabilidade pela envolvente, lida do teto que a ficha calculou (estimado pelos vizinhos, implantação livre ou regra sem índice): a Câmara aprecia a cércea e o alinhamento,
  // e daí resulta a área (critério v2: «construção dependente da envolvente → recomendada»). Não sobe com proibição, com área livre residual nem quando a consulta falhou.
  function lpMeetingEnvolvente(m,th,lead,ban){
-   if(!m||ban?.all||m.level==="sim"||m.level==="recomendada"||m.text===lpMeetingLevels.confirmar[1]||(m.warnings||[]).some(x=>/residual/.test(x)))return false;
+   if(!m||ban?.all||m.level==="sim"||m.level==="recomendada"||m.text===lpMeetingLevels.confirmar[1]||(m.warnings||[]).some(x=>/residual|já está fechado|não admite construção/.test(x))||m.reasons.some(x=>/plano de pormenor ou de urbanização|regras diferentes por zona|limite do plano/.test(x)))return false;
    let why=null,ask=null;
    if(th?.recomendacao){why="Os valores do PDM para esta zona são recomendações e não limites: a Câmara fixa os parâmetros concretos, e o volume pode variar muito.";ask="Que índice, ocupação e altura a Câmara aceita para este terreno?";}
    else if(th?.loteamento&&th.total>0){why="O número da regra só vale em loteamento ou operação equiparada; numa parcela isolada a edificabilidade segue a envolvente. A Câmara decide o enquadramento da operação.";ask="A operação é tratada como loteamento (ou equiparada) ou como parcela isolada? Que cércea e pisos admite?";}
