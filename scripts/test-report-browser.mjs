@@ -84,7 +84,7 @@ const fixture=String.raw`
  check(lpReportSetubalContext(pSet,1699.03)===null,"art. 123 n.º 9 pelo motor");
  await lpBuildReport(setCtx,{area:1699.03,existing:null,target:null,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Construção nova"});
  check(root.textContent.includes("Se a construção for para o interior da parcela850 m²")&&root.textContent.includes("Envolvente LiDAR não lida"),"cenário condicional não é direito de construção");
- check(root.textContent.includes("Implantação até à impermeabilização máxima (70%, assumido)"),"impermeabilização como teto da implantação, assumido");
+ check(!root.textContent.includes("Implantação até à impermeabilização")&&root.textContent.includes("Cenário condicional pela regra"),"a impermeabilização não é implantação nem teto");
   const legalItem=root.querySelector(".lp-r-item");
   check(legalItem.querySelectorAll("a.lp-legal-document").length===1,"publicação integral uma vez no cabeçalho PDF");
   check(!legalItem.textContent.includes("Regulamento republicado — artigo 123"),"eliminar ligação de regulamento repetida");
