@@ -1,9 +1,9 @@
 # Estado do projeto (ponto de retoma)
 
-> **Última atualização: 18/12/2026 ~22:30 UTC · `main` em `cccf087` (PR 180); meta do PA: 90 % em todos. A passagem foi publicada no PR 178 e completada neste PR.**
+> **Última atualização: 19/12/2026 ~01:30 UTC · `main` em `5259133` (PR 181) + PR da reunião v2 (este ponto de retoma); meta do PA: 90 % em todos.**
 > **Regra: cada PR que muda o estado do projeto atualiza este ficheiro** (linha acima, resultados das provas e a lista «O que falta») **e acrescenta um evento a `aplicacao.jsonl`**. Se a data acima for anterior ao último PR de `git log`, o ponto de retoma está desatualizado: corrige-o antes de avançar.
 
-**Ponto de retoma imediato** (18/12 ~22:00 UTC): o thread de desenvolvimento (Opus 5.5) fechou o lote «reunião por regras gerais, envolvente VFX/Mafra, taxas, cedências de Setúbal» (PR 177) e o seguinte (PR 179: envolvente de Lisboa 42.º n.º 7 e Cascais 63.º, ZOEP/ZOEC de Loures suspendem o teto, Odivelas Anexo VII e T3/T4 com 2 lugares, cenários condicionais de Setúbal; prova local 131 em 844/1048, sem regressões nos 34 casos tocados) e vai continuar. Próximos itens por ordem: [FILA-RESUMO.md](FILA-RESUMO.md). Critérios para dar a beta como concluída: [CRITERIOS-BETA.md](CRITERIOS-BETA.md).
+**Ponto de retoma imediato** (19/12 ~01:30 UTC): o thread «Rever a reunião na câmara e medir a prova» (Opus 5.5) implementou o **critério v2 da reunião** pedido pelo PA (consultor imobiliário; 4 estados Necessária / Recomendada / Por confirmar / Sem necessidade identificada; condicionantes, pareceres e documentos nunca sobem o nível; motivo e perguntas à Câmara; «recomendação técnica»), com especificação e 297 respostas esperadas auditadas por Opus ([trabalho/reuniao-camara-v2/](trabalho/reuniao-camara-v2/)). Fez também a **revisão a olho** das duas provas na versão publicada e um **desempate às cegas** (Opus) de todas as divergências de capacidade, regras e reunião ([trabalho/revisao-olho-2026-12-18/](trabalho/revisao-olho-2026-12-18/), [trabalho/desempate-2026-12-19/](trabalho/desempate-2026-12-19/)). Plano por ganho para os 90 %: [PLANO-90.md](trabalho/revisao-olho-2026-12-18/PLANO-90.md). Os terrenos cegos foram lidos neste diagnóstico: a próxima medição limpa precisa de um lote cego novo.
 
 Fonte de verdade operacional: [fila.json](../orquestracao/fila.json) e [aplicacao.jsonl](../orquestracao/aplicacao.jsonl). Este ficheiro é o resumo para quem chega de fora. Se divergir da fila, a fila manda; confirma com `git log`.
 
@@ -14,6 +14,21 @@ Fonte de verdade operacional: [fila.json](../orquestracao/fila.json) e [aplicaca
 - **Motor único** (`lpMotor` no `index.html`, bloco `LP_MOTOR_START/END`; testes `node scripts/test-motor.mjs`): teto, provável, zonas, banda, lugares, programa. As páginas da app lêem uma ficha gerada em silêncio (`lpBuildReport`); a ficha **não pede nada ao utilizador**: calcula tudo com valores «assumido» e perguntas opcionais.
 - **Dados**: regras em `data/aml-pdm-parameter-rules.json` (cenário, proibição, envolvente por regra), `data/aml-estacionamento.json` e `aml-simulador-pressupostos.json` (tabela única dos 18 concelhos), `data/aml-taxas.json`, `data/aml-planos-parametros.json` e limites de 165 PP/PU, `data/cartografia/` (cópia própria de 53 camadas ArcGIS, SRUP, ICNF, LiDAR 50 m de alturas e declive), `data/legislacao/` (vigência dos 256 artigos e vigilância diária do DR), `data/palmela-lotes-parametros.json` (4568 lotes), textos legais em `data/legal-sections/`.
 - **Gap register**: [20 bloqueios ativos](../registo-lacunas.csv) (REN vetorial de Alcochete, Amadora, Barreiro, Montijo e Sesimbra; plantas e subzonas de Sesimbra e Amadora; alvarás de Palmela e Seixal; loteamentos sem inventário em 14 concelhos; LiDAR da DGT; taxas de Lisboa e Oeiras) e [histórico](../registo-lacunas-historico.csv).
+
+## Medição a olho com desempate (18-19/12, versão publicada PR 179)
+
+% certas depois do desempate às cegas (o desempate deu razão ao esperado em 116 de 151 divergências de capacidade e regras e em 115 de 122 da reunião; 8 esperados corrigidos com o campo `revisao_desempate`):
+
+| Pergunta | Desenvolvimento (113) | Cegos (167) |
+|---|---|---|
+| Classe | 93 % | 93 % |
+| Planos | 96 % | 97 % |
+| Loteamentos | 90 % | 93 % |
+| Regras | 92 % | 79 % |
+| Estacionamento | 92 % | 78 % |
+| Condicionantes | 93 % | 78 % |
+| Capacidade | 83 % | 66 % |
+| Reunião v2 (antes → depois deste PR) | 36 % → 59 % | lote 1 31 % → 67 %; lote 2 39 % → 56 % (medição da penúltima versão; a final corre a seguir) |
 
 ## Resultados das provas
 
@@ -33,7 +48,7 @@ Atenção: o comparador é heurístico (texto). Confirma a olho os «errado» e 
 
 ## O que falta para a beta (ordem aproximada; a lista completa e atualizada está no fim do campo `proximo_passo` da PDM-023 em `fila.json`)
 
-1. **Reunião na câmara** (68 %): plano que prevalece, centro histórico, regra sem índice, REN em rústico, ZOEC-II de Loures por ler, critérios `plano_obrigatorio`, `capacidade_pela_envolvente`, `estacionamento_excecao`, `pdm_estudo`, `reserva_solo`. Regras gerais em `trabalho/reuniao-camara/` e `trabalho/dev/reuniao-auditoria-final.md`.
+1. **Reunião na câmara** (critério v2 integrado): faltam a classificação das 679 UOPG (execução prévia → necessária; teto global com regra de prédio → recomendada), cheias com exceção municipal fora de Loures (VFX 102.º, Seixal 16.º), PP/PU com margem de interpretação, operação de impacte relevante e cedências; ver [PLANO-90.md](trabalho/revisao-olho-2026-12-18/PLANO-90.md).
 2. **Capacidade** (≈27 casos): carta do Barreiro de 1994 «anterior ao diploma» esconde o cenário (decidir com auditor), Montijo (verde com designação composta, medidas preventivas do aeroporto, RCM 30/2026), VFX indústria (carta de 2009 anterior à Declaração 106/2024), planos de pormenor que mandam, 2 números falsos da prova cega.
 3. **Condicionantes** (39 a rever): interpretação das camadas, frases repetidas, sítios arqueológicos a 50 m, faixas de gestão de combustível municipais, ARU de Lisboa.
 4. **Estacionamento**: Odivelas Anexo VII (T4 sem banda), Lisboa zonas A-D (folha 7) e Anexos XI/XII, Montijo em loteamento (Portaria 1182/92 revogada: intervalo), Sesimbra e Barreiro por zona, Portaria 75/2024 (comércio sem público), alternativa «por fogo e/ou 120 m²» da Amadora, moradias e lugares à superfície no simulador. Confirmar os outros usos da Amadora contra a Declaração 85/2003.
