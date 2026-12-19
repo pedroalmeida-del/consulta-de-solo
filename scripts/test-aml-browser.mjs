@@ -297,6 +297,8 @@ async function preview(page) {
   if (!await dialog.isVisible()) throw Error(await error.innerText());
 }
 
+// O selo mostra o texto simples (especificação de textos, 19/12/2026); o estado original da ficha fica em data-status.
+const lpStatusOf=loc=>loc.locator('[data-status]').evaluateAll(es=>es.map(e=>e.dataset.status).join(' '));
 async function verifyIdentity(page, fixture, renFailed=false) {
   const zone = page.locator('#lp-pq-zone');
   assert(await page.locator('#lp-point-quick').isVisible(), 'Ficha rápida deve estar visível');
@@ -395,7 +397,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
   const findings = await page.locator('#lp-pq-findings').innerText();
   const details = await report.innerText();
   if(ranGap){
-    assert.match(details,/Potencial condicionado — não confirmado|Teto pela regra|Depende|Estimado pela envolvente|Referência do PDM|Não admite|Alvará de loteamento|Zona inundável|Solo rústico|Reunião necessária/);
+    assert.match(await lpStatusOf(report),/Potencial condicionado — não confirmado/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
     assert.doesNotMatch(details,/Sem incidências identificadas nas fontes consultadas|Cenário base pelo índice global/);
   }
@@ -446,7 +448,7 @@ async function verifyIdentity(page, fixture, renFailed=false) {
     assert.doesNotMatch(findings+details,/Sem incidências (identificadas|devolvidas)/);
     assert.equal(await report.locator('a[href*="delimitacao-da-reserva-ecologica-nacional-ren"]').count(),1);
     // A falta de carta vetorial fica como condição expressa. Sem cenário pela regra, a capacidade continua por determinar; com cenário, a REN aparece como ressalva.
-    assert.match(details,/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar|Teto pela regra|Depende|Estimado pela envolvente|Referência do PDM|Não admite|Alvará de loteamento|Zona inundável|Solo rústico|Reunião necessária/);
+    assert.match(await lpStatusOf(report),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
     assert.doesNotMatch(details,/Viabilidade não determinada/);
     assert.match(details,/Sem teto pela regra|Cenário pela regra[\s\S]*REN por confirmar/);
     assert.match(await report.locator('.lp-r-verdict').innerText(),/REN · sem carta vetorial oficial/);
@@ -673,7 +675,7 @@ async function verifyReserveSheet({page,select}){
     assert.equal((await pdf.innerText()).includes('falhou a localização na imagem'),failed);
     assert.equal((await pdf.innerText()).includes("Não foi possível abrir a imagem agora."),failed);
     assert.equal(await pdf.locator('.lp-r-item').filter({hasText:'REN · sem carta vetorial oficial'}).locator('a[href$="REN1511_262020_A1.jpg"]').count(),1);
-    assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado|Teto pela regra|Depende|Estimado pela envolvente|Referência do PDM|Não admite|Alvará de loteamento|Zona inundável|Solo rústico|Reunião necessária/);
+    assert.match(await lpStatusOf(pdf),/Potencial condicionado — não confirmado/);
     await closeDialogs(page);
   };
   try{
@@ -719,7 +721,7 @@ async function verifyRioSheet({page,select}){
   assert.equal(await quick.locator('.lp-lx-locator').count(),2);
   await preview(page);
   await check(pdf,true);
-  assert.match(await pdf.innerText(),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar|Teto pela regra|Depende|Estimado pela envolvente|Referência do PDM|Não admite|Alvará de loteamento|Zona inundável|Solo rústico|Reunião necessária/);
+  assert.match(await lpStatusOf(pdf),/Potencial condicionado — não confirmado|Regime restritivo — admissibilidade por confirmar/);
   await closeDialogs(page);
   await page.locator('#lp-import-file').setInputFiles({name:'rio.geojson',mimeType:'application/geo+json',buffer:Buffer.from(JSON.stringify(feature(sample)))});
   const card=page.locator('#aml-area-results .lp-decision');
@@ -1453,11 +1455,11 @@ async function verifyCaves({page,select,state}){
     assert.equal(await page.locator('#lp-report-imp').inputValue(),'');
     const before=await out.locator('table').innerText();
     await page.locator('#lp-report-generate').click();
-    const section=page.locator('#lp-preview-content .lp-cave-print');
-    await section.waitFor({timeout:6000});
-    assert.equal(await section.locator('table').innerText(),before);
-    assert.match(await section.innerText(),/50% de/);
-    assert(await section.locator('a[href*="15851-2025"]').count());
+    // O quadro de caves saiu da ficha (especificação de textos, 19/12/2026, A4): ficam os avisos de Setúbal na capacidade.
+    await page.locator('#lp-preview-content .lp-r-capacity').waitFor({timeout:6000});
+    assert.equal(await page.locator('#lp-preview-content .lp-cave-print').count(),0);
+    assert.match(await page.locator('#lp-preview-content .lp-r-capacity').innerText(),/proibidas em zonas inundáveis[\s\S]*inferior a 70 %/);
+    void before;
     assert.match(await page.locator('#lp-preview-content .lp-r-capacity').innerText(),/70%.*cópia pontual/);
     await closeDialogs(page);
     await page.setViewportSize(original);
