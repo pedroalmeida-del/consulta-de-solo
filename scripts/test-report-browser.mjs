@@ -127,7 +127,7 @@ const fixture=String.raw`
  lpRenReview["0000"]="simulado";lpRenSources.simulado=["Simulado · carta da REN (ensaio)","https://snit-sgt.dgterritorio.gov.pt/ren"];
  const loures={...ctx,total:2000,municipalities:["simulado"],exactLot:null,hits:[],zones:[{p:{municipio:"simulado",classe_2021:"Solo Urbano",categoria_2021:"Espaço Habitacional",designacao_no_plano:"Habitacional de teste"},area:2000,versionUnique:true}],covered:2000};
  await lpBuildReport(loures,{area:2000,existing:null,target:1300,dwellings:null,calc:null,ref:"",use:"Habitação",operation:"Loteamento"});
- check(root.textContent.includes("REN · sem vetor oficial em Simulado. Verifique a carta em vigor."),"lacuna vetorial identificada");
+ check(root.textContent.includes("REN · sem carta vetorial oficial em Simulado. Peça o extrato à CCDR."),"lacuna vetorial identificada");
  check(root.textContent.includes("Construção por IUS máximo (loteamento)")&&root.textContent.includes("Com ressalva · REN por confirmar: não sabemos se o terreno está na REN"),"cenário com ressalva expressa quando a REN está por confirmar");
  check(!root.textContent.includes("Sem incidências"),"não excluir REN por consulta vazia");
  // Isolate the arithmetic regression using a fictitious district with the same test table.

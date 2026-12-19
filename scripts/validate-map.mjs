@@ -181,7 +181,7 @@ const h=(id,label,area,extra={})=>({d:{id,label,...extra},features:[{properties:
 let m=M();assert.equal(m.level,'nao');assert.equal(m.reasons.length,0);assert.equal(m.docs.length,1);assert.match(env.meetingLine(m),/^Reunião na Câmara: Sem necessidade identificada\./);
 m=M({hits:[h('aero','Servidões aeronáuticas',1000),h('zec','Rede Natura — ZEC',1000),h('elec','Rede elétrica de alta tensão — zona de servidão',50)]});assert.equal(m.level,'nao');assert.equal(m.docs.length,4);assert.match(env.meetingDocs(m).join(' '),/ANAC ou Força Aérea.*ICNF.*REN ou E-Redes/);
 // Auditoria de 17/12/2026: fonte sem resposta nunca dá «não é preciso»; bloqueio por parecer muda o texto.
-assert.match(m.text,/Nada do que a ficha apurou depende de apreciação da Câmara\. Faltam os pareceres/);
+assert.match(m.text,/Faltam só os pareceres/);
 m=M({missing:['REN — área vetorial']});assert.equal(m.level,'confirmar');assert.match(env.meetingLine(m),/^Reunião na Câmara: Por confirmar\./);assert.match(m.reasons.join(' '),/Sem resposta completa: REN — área vetorial/);
 m=M({hits:[{...h('aero','Servidões aeronáuticas',1000),limited:true}]});assert.equal(m.level,'confirmar');
 // Critério v2 (PA, 18/12/2026): REN, RAN e cheias nunca sobem o nível; avisam e vão para os documentos.
@@ -616,7 +616,7 @@ assert.equal(env.reportArithmetic(1000,.6,101,'art. 1',true),false);
 assert.equal(env.reportArithmetic(null,null,null,'',false),null);
 assert.match(env.reportNextAction({...base,point:true}),/limites reais/);
 assert.match(env.reportNextAction({...base,hits:[{planning:true,d:{label:'Loteamento',scope:'lot'}}]}),/alvará/);
-assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}}]}),/tipologia de REN/);
+assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}}]}),/exceções do RJREN/);
 {
   const fire=(...classes)=>({d:{id:'firev',label:'Perigosidade de incêndio rural'},features:classes.map(tipologia=>({properties:{tipologia}}))});
   const aviation={d:{label:'Servidões aeronáuticas'}};
@@ -627,9 +627,10 @@ assert.match(env.reportNextAction({...base,hits:[{planning:false,d:{label:'REN'}
     assert.doesNotMatch(action(other),/rio Judeu/);
   assert.match(action(seixal("UOPG41"),{d:{label:'Medidas preventivas'}}),/medidas preventivas/);
   for(const f of [fire('Muito Baixa'),fire('Baixa'),fire(null),fire('não identificada'),{...fire('Alta'),limited:true}]){
-    assert.match(action(f,aviation),/aeronáutica/);
+    assert.match(action(f,aviation),f.limited?/aeronáutica|Repita a consulta/:/aeronáutica/);
     assert.equal(action(f,aviation),action(aviation,f));
-    assert.match(action(f),/Incêndio rural/);
+    // Incêndio de classe baixa nunca é o próximo passo (especificação de textos, 19/12/2026, F13).
+    if(!f.limited&&/^(Muito Baixa|Baixa)$/.test(f.features[0]?.properties?.tipologia??''))assert.doesNotMatch(action(f),/Incêndio rural/);else assert.match(action(f),/incêndio rural/i);
   }
   assert.match(action(fire(null)),/classe/);
   assert.match(action(aviation,fire('Baixa','Muito Alta',null)),/Muito Alta/);
@@ -673,7 +674,7 @@ for(const m of ['Alcochete','Amadora','Barreiro','Montijo','Sesimbra']){
  for(const g of [env.interpretGate(noRen,{area:1000}),env.interpretGate({...noRen,point:true},{area:1000})]){assert(g.ok);assert(g.caveats.some(x=>/REN por confirmar/.test(x)));}
  assert(env.ruleTheoryGate(noRen,1000,false).some(x=>/REN por confirmar/.test(x)));
  assert.match(env.reportDecision(noRen).status,/Potencial condicionado/);
- assert.match(env.reportDecision(noRen).reasons.join(' '),/REN · sem vetor oficial/);
+ assert.match(env.reportDecision(noRen).reasons.join(' '),/REN · sem carta vetorial oficial/);
  assert.match(env.reportDecision({...noRen,missing:['REN']}).status,/Viabilidade não determinada/);
  assert.match(env.reportDecision({...noRen,pending:1}).status,/Viabilidade não determinada/);
  assert.match(env.reportDecision({...noRen,residuals:['CRUS · outra classificação']}).status,/Viabilidade não determinada/);
@@ -757,7 +758,7 @@ for(const [dtcc,name] of [['1106','Lisboa'],['1115','Amadora']]){
    const terrain={...ctx,point};
    assert.match(env.interpretGate(terrain,{area:1000}).caveats.join(' '),/RAN por confirmar/);
    assert.match(env.reportDecision(terrain).status,/Potencial condicionado/);
-   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · sem vetor oficial em (Lisboa|Amadora)\. Confirme o limite na planta municipal em vigor\./);
+   assert.match(env.reportDecision(terrain).reasons.join(' '),/RAN · sem carta vetorial oficial em (Lisboa|Amadora)\. Confirme o limite na planta municipal em vigor\./);
    assert.match(env.reportNextAction(terrain),/RAN/);
    const suspension={...terrain,hits:[{d:{label:'Medidas preventivas e suspensão'}}]};
    assert.match(env.reportNextAction(suspension),/medidas preventivas/);

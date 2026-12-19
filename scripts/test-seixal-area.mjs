@@ -46,7 +46,7 @@ try {
   await page.click('#lp-report-generate');
   await page.locator('#lp-report-preview').waitFor();
   const text=(await page.locator('#lp-preview-content').innerText()).replace(/\s+/gu,' ');
-  assert.match(text,/Capacidade máxima não determinada/);
+  assert.match(text,/Sem teto pela regra/);
   assert.equal(await page.locator('#lp-preview-content '+channel).count(),1);
   assert.match(text,/30A82 · alvará 8\/88.*Sem ligação no mapa/);
   assert.doesNotMatch(text,/Documentação a obter junto do município: alvará/);

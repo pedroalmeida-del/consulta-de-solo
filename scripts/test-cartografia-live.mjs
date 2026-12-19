@@ -153,8 +153,8 @@ async function srupPoint(lat,lng,{block=false}={}){
   console.log('Área de exclusão (Cascais):',exc.preview.trim());
   for(const [name,lat,lng] of [['Barreiro',38.6633,-9.0722],['Montijo',38.7063,-8.9735]]){
     const r=await srupPoint(lat,lng);
-    assert.match(r.audit,/REN — área vetorial — sem resultados · sem vetor oficial: peça a delimitação/);assert.match(r.quick,/REN · sem vetor oficial/);
-    console.log(name+':',r.audit.split('\n')[0],'|',r.quick.split('\n').find(l=>/sem vetor oficial/.test(l)));
+    assert.match(r.audit,/REN — área vetorial — sem resultados · sem carta vetorial oficial: peça a delimitação/);assert.match(r.quick,/REN · sem carta vetorial oficial/);
+    console.log(name+':',r.audit.split('\n')[0],'|',r.quick.split('\n').find(l=>/sem carta vetorial oficial/.test(l)));
   }
 }
 // 7. Perímetro de ~1 ha que toca a REN de Cascais: a área com o oficial bloqueado (cópia) e ativo tem de coincidir (< 1 m²).
